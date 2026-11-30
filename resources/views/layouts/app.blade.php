@@ -274,216 +274,223 @@
     </main>
 
     @if(!$isStudioRoute)
-        <footer id="nyakola-footer-vista" class="bg-nyakola-forest text-nyakola-cream mt-20 relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-6 relative z-10">
-                @if($isLanding)
-                    <div class="mb-8 rounded-[2rem] bg-white/[0.06] border border-nyakola-yellow/35 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div class="space-y-1.5 max-w-2xl">
-                            <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-nyakola-yellow">
-                                <span class="w-2 h-2 rounded-full bg-nyakola-yellow animate-pulse"></span>
-                                Visi Besar NYAKOLA • SDG 4 Pendidikan STEM Inklusif
-                            </span>
-                            <h2 class="font-display font-extrabold text-xl sm:text-3xl text-white leading-snug">
-                                Dari Ruang Belajar Desa Hingga Teknologi Masa Depan Indonesia
-                            </h2>
-                            <p class="text-xs sm:text-sm text-nyakola-mint/85 leading-relaxed">
-                                NYAKOLA hadir menjawab kesenjangan literasi STEM di Indonesia agar setiap pelajar—tanpa terhalang biaya atau ketiadaan alat lab fisik—bisa memahami sains secara visual, mulai dari matematika terapan hingga simulasi energi bersih Nusantara.
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-3 shrink-0">
-                            <a href="#nyakola-hero-top" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full nyakola-btn-primary text-sm shadow-xl">
-                                <span>Naik ke Atas & Mulai Belajar</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-                                </svg>
-                            </a>
-                            <a href="{{ route('modules.index') }}" class="inline-flex items-center px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
-                                Katalog Modul
-                            </a>
-                        </div>
-                    </div>
-                @endif
-
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-nyakola-mint/15">
-                    <div class="md:col-span-5 space-y-4">
+        <footer id="nyakola-footer-vista" class="scroll-mt-20 mt-16 border-t border-nyakola-forest/10 bg-[#FCF7EA] text-nyakola-forest relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-3 relative z-20">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-6 border-b border-nyakola-forest/10">
+                    <div class="md:col-span-5 space-y-3">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-nyakola-yellow text-nyakola-forest flex items-center justify-center font-display font-extrabold text-lg">N</div>
+                            <div class="w-10 h-10 rounded-xl bg-nyakola-forest text-nyakola-yellow flex items-center justify-center font-display font-extrabold text-lg shadow-sm">N</div>
                             <div>
-                                <span class="font-display font-bold text-xl tracking-tight text-white block leading-none">NYAKOLA</span>
-                                <span class="text-[11px] text-nyakola-yellow font-semibold">Platform Pembelajaran STEM Inklusif</span>
+                                <span class="font-display font-bold text-xl tracking-tight text-nyakola-forest block leading-none">NYAKOLA</span>
+                                <span class="text-[11px] text-nyakola-fresh font-bold">Platform Pembelajaran STEM Inklusif</span>
                             </div>
                         </div>
-                        <p class="text-sm text-nyakola-mint/85 leading-relaxed max-w-md">
+                        <p class="text-xs sm:text-sm text-nyakola-forest/75 leading-relaxed max-w-md">
                             Platform belajar STEM gratis berbasis sains pedagogis modern dan laboratorium virtual interaktif, dengan salah satu jalur modul unggulan Energi Terbarukan hasil semangat vokasi Polman Bandung – RESD.
                         </p>
                     </div>
 
-                    <div class="md:col-span-2 space-y-3">
-                        <h4 class="font-display font-bold text-sm text-nyakola-yellow">Navigasi</h4>
-                        <ul class="space-y-2 text-sm text-nyakola-mint/80">
-                            <li><a href="{{ url('/') }}" class="hover:text-white transition">Beranda</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-white transition">Katalog STEM</a></li>
-                            <li><a href="{{ url('/balai-karsa') }}" class="hover:text-white transition">Balai Karsa</a></li>
-                            <li><a href="{{ url('/tentang') }}" class="hover:text-white transition">Landasan Riset</a></li>
+                    <div class="md:col-span-2 space-y-2.5">
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Navigasi</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75">
+                            <li><a href="{{ url('/') }}" class="hover:text-nyakola-fresh font-medium transition">Beranda</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Katalog STEM</a></li>
+                            <li><a href="{{ url('/balai-karsa') }}" class="hover:text-nyakola-fresh font-medium transition">Balai Karsa</a></li>
+                            <li><a href="{{ url('/tentang') }}" class="hover:text-nyakola-fresh font-medium transition">Landasan Riset</a></li>
                         </ul>
                     </div>
 
-                    <div class="md:col-span-2 space-y-3">
-                        <h4 class="font-display font-bold text-sm text-nyakola-yellow">Rumpun STEM</h4>
-                        <ul class="space-y-2 text-sm text-nyakola-mint/80">
-                            <li><a href="{{ url('/modul/solar-cell-photovoltaic') }}" class="hover:text-white transition">Fotovoltaik 3D</a></li>
-                            <li><a href="{{ url('/modul/battery-energy-storage') }}" class="hover:text-white transition">Penyimpanan Baterai</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-white transition">Matematika Terapan</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-white transition">Mekatronika & Fluida</a></li>
+                    <div class="md:col-span-2 space-y-2.5">
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Rumpun STEM</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75">
+                            <li><a href="{{ url('/modul/solar-cell-photovoltaic') }}" class="hover:text-nyakola-fresh font-medium transition">Fotovoltaik 3D</a></li>
+                            <li><a href="{{ url('/modul/battery-energy-storage') }}" class="hover:text-nyakola-fresh font-medium transition">Penyimpanan Baterai</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Matematika Terapan</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Mekatronika &amp; Fluida</a></li>
                         </ul>
                     </div>
 
-                    <div class="md:col-span-3 space-y-3">
-                        <h4 class="font-display font-bold text-sm text-nyakola-yellow">Falsafah & SDG 4</h4>
-                        <p class="text-xs sm:text-sm text-nyakola-mint/80 leading-relaxed">
-                            <em>Ing Ngarsa Sung Tuladha</em> (Raka), <em>Ing Madya Mangun Karsa</em> (Aru), <em>Tut Wuri Handayani</em> (Bara). Pendidikan berkualitas yang adil dan setara untuk seluruh pelajar Indonesia.
+                    <div class="md:col-span-3 space-y-2.5">
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Falsafah &amp; SDG 4</h4>
+                        <p class="text-xs text-nyakola-forest/75 leading-relaxed">
+                            <em>Ing Ngarsa Sung Tuladha</em> — Raka, <em>Ing Madya Mangun Karsa</em> — Aru, <em>Tut Wuri Handayani</em> — Bara. Pendidikan berkualitas yang adil untuk seluruh pelajar Indonesia.
                         </p>
                     </div>
                 </div>
 
-                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-nyakola-mint/70">
+                <div class="pt-3.5 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nyakola-forest/65 font-medium">
                     <span>NYAKOLA — HORIZON 2026 Web Development (SDG 4 • STEM Inklusif)</span>
                     <span>Cikaracak ninggang batu, laun-laun jadi legok.</span>
                 </div>
-            </div>
 
-            {{-- Panoramic Animated Eco-STEM Nusantara Footer Illustration (Figma Ponte/Wren Inspired) --}}
-            <div class="relative w-full overflow-hidden border-t border-nyakola-mint/10 bg-gradient-to-b from-[#123F30] via-[#1B5841] to-[#0E3326]">
                 @if($isLanding)
-                    <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
-                        <a href="#nyakola-hero-top" class="absolute top-3 right-5 sm:right-8 z-20 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-nyakola-yellow text-nyakola-forest font-display font-bold text-xs shadow-xl hover:scale-105 transition">
-                            <span>↑ Naik ke Hero &amp; Mulai Belajar</span>
-                        </a>
+                    <div id="nyakola-landing-vista-entry" class="scroll-mt-[84px] mt-1 mb-1 rounded-2xl bg-white/90 backdrop-blur-md border border-nyakola-forest/15 shadow-md px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-3 min-w-0">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-nyakola-mint text-nyakola-forest text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                                <span class="w-1.5 h-1.5 rounded-full bg-nyakola-coral animate-pulse"></span>
+                                SDG 4 • STEM Inklusif
+                            </span>
+                            <p class="text-xs sm:text-sm font-bold text-nyakola-forest truncate">
+                                Visi NYAKOLA: Laboratorium STEM Gratis dari Ruang Belajar Desa Hingga Teknologi Masa Depan
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <a href="{{ route('modules.index') }}" class="inline-flex items-center px-4 py-2 rounded-full bg-nyakola-mint hover:bg-nyakola-forest hover:text-white text-nyakola-forest text-xs font-bold transition">
+                                Katalog STEM
+                            </a>
+                            <a href="#nyakola-hero-top" class="inline-flex items-center gap-2 px-5 py-2 rounded-full nyakola-btn-primary text-xs sm:text-sm shadow">
+                                <span>Naik ke Atas &amp; Mulai Belajar ↑</span>
+                            </a>
+                        </div>
                     </div>
                 @endif
-                <svg viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-52 sm:h-64 lg:h-72 object-cover block" preserveAspectRatio="xMidYMax slice">
+            </div>
+
+            {{-- Seamless Ponte/Wren-Inspired Painted Eco-Nusantara Panorama with Interactive Kinetic Overlays --}}
+            <div class="relative w-full -mt-3 overflow-hidden select-none">
+                {{-- Soft Cream Top Feather Blending Seamless from Editorial Area into Morning Sky --}}
+                <div class="pointer-events-none absolute top-0 inset-x-0 h-14 sm:h-20 bg-gradient-to-b from-[#FCF7EA] via-[#FCF7EA]/50 to-transparent z-10"></div>
+
+                <svg viewBox="0 130 1600 660" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full aspect-[1600/660] max-h-[730px] block" preserveAspectRatio="xMidYMax slice">
                     <defs>
-                        <linearGradient id="skyGlow" x1="720" y1="0" x2="720" y2="260" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#123F30"/>
-                            <stop offset="55%" stop-color="#296E50"/>
-                            <stop offset="100%" stop-color="#68AC7B" stop-opacity="0.55"/>
-                        </linearGradient>
-                        <radialGradient id="sunAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1140 82) scale(130)">
-                            <stop offset="0%" stop-color="#FED13A" stop-opacity="0.85"/>
-                            <stop offset="50%" stop-color="#FED13A" stop-opacity="0.22"/>
+                        <radialGradient id="nyakolaSunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1108 240) scale(165)">
+                            <stop offset="0%" stop-color="#FED13A" stop-opacity="0.55"/>
+                            <stop offset="55%" stop-color="#FED13A" stop-opacity="0.16"/>
                             <stop offset="100%" stop-color="#FED13A" stop-opacity="0"/>
                         </radialGradient>
-                        <linearGradient id="solarPanelGrad" x1="0" y1="0" x2="1" y2="1">
+                        <linearGradient id="nyakolaPvGlass" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="#103766"/>
-                            <stop offset="100%" stop-color="#1E5CA8"/>
+                            <stop offset="55%" stop-color="#1A4F8F"/>
+                            <stop offset="100%" stop-color="#0E294D"/>
                         </linearGradient>
+                        <linearGradient id="nyakolaGlintGrad" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.68"/>
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        </linearGradient>
+                        <clipPath id="nyakolaPvClip1">
+                            <polygon points="1165,626 1270,616 1245,676 1135,688"/>
+                        </clipPath>
+                        <clipPath id="nyakolaPvClip2">
+                            <polygon points="1290,614 1396,604 1372,664 1262,676"/>
+                        </clipPath>
                     </defs>
 
-                    <rect width="1440" height="340" fill="url(#skyGlow)"/>
-                    <circle cx="1140" cy="82" r="130" fill="url(#sunAura)"/>
-                    <circle cx="1140" cy="82" r="34" fill="#FED13A"/>
+                    {{-- Bespoke Painterly Nusantara Countryside Illustration --}}
+                    <image href="{{ asset('images/nyakola/footer-eco-nusantara.jpg') }}" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
 
-                    {{-- Drifting Clouds --}}
-                    <g class="nyakola-cloud-drift" opacity="0.28">
-                        <path d="M180 78 C200 62 232 64 246 76 C262 68 286 74 294 86 H168 C170 81 174 78 180 78 Z" fill="#FDF4E3"/>
-                        <path d="M740 58 C762 40 798 44 812 58 C832 50 860 56 870 70 H728 C730 64 734 60 740 58 Z" fill="#FDF4E3"/>
+                    {{-- Subtle Warm Morning Sun Halo & Light Shafts onto Village/PLTS --}}
+                    <circle cx="1108" cy="240" r="165" fill="url(#nyakolaSunGlow)"/>
+                    <g opacity="0.24">
+                        <line x1="1108" y1="240" x2="1220" y2="645" stroke="#FED13A" stroke-width="3" class="nyakola-flow-dash"/>
+                        <line x1="1108" y1="240" x2="1340" y2="635" stroke="#FED13A" stroke-width="2.5" class="nyakola-flow-dash"/>
                     </g>
 
-                    {{-- Distant Nusantara Mountains --}}
-                    <path d="M0 225 Q190 120 390 190 Q590 105 830 185 Q1070 110 1280 175 L1440 155 L1440 340 L0 340 Z" fill="#215B43"/>
-                    <path d="M0 245 Q230 165 480 218 Q740 150 990 212 Q1210 170 1440 205 L1440 340 L0 340 Z" fill="#2F7955"/>
-
-                    {{-- Spinning Wind Turbines on Hilltop --}}
-                    <g transform="translate(220, 108)">
-                        <rect x="-3" y="28" width="6" height="84" rx="3" fill="#FDF4E3"/>
+                    {{-- PLTB: 3 Kinetic Wind Turbines Perched Cleanly on Smooth Emerald Ridge --}}
+                    {{-- Turbine 3 (Far Small Crest) --}}
+                    <g transform="translate(268, 342)">
+                        <ellipse cx="0" cy="64" rx="14" ry="4" fill="#123F30" fill-opacity="0.22"/>
+                        <path d="M-2.8 64 L-1.4 0 L1.4 0 L2.8 64 Z" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.45" stroke-width="0.8"/>
                         <g class="nyakola-spin-blade">
-                            <circle cx="0" cy="28" r="5" fill="#FED13A"/>
-                            <path d="M0 28 L-4 -10 L3 -10 Z" fill="#FFFDF8"/>
-                            <path d="M0 28 L34 45 L30 51 Z" fill="#FFFDF8"/>
-                            <path d="M0 28 L-31 48 L-34 41 Z" fill="#FFFDF8"/>
+                            <circle cx="0" cy="0" r="34" fill="transparent"/>
+                            <path d="M0 0 L-2.4 -33 C-1 -34 1 -34 2 -33 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <path d="M0 0 L29 16 C29.5 17.5 28 19 26.5 19.5 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <path d="M0 0 L-27 19.5 C-29 18.5 -29.5 17 -28.5 15.5 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <circle cx="0" cy="0" r="3.4" fill="#FED13A" stroke="#123F30" stroke-opacity="0.65" stroke-width="0.9"/>
                         </g>
                     </g>
-                    <g transform="translate(310, 126) scale(0.8)">
-                        <rect x="-3" y="28" width="6" height="84" rx="3" fill="#E9F2DF"/>
+
+                    {{-- Turbine 1 (Main Hilltop Focal PLTB) --}}
+                    <g transform="translate(348, 276)">
+                        <ellipse cx="0" cy="112" rx="20" ry="5.5" fill="#123F30" fill-opacity="0.25"/>
+                        <path d="M-4.2 112 L-1.8 0 L1.8 0 L4.2 112 Z" fill="#FFFDF8" stroke="#475569" stroke-opacity="0.45" stroke-width="0.9"/>
                         <g class="nyakola-spin-blade">
-                            <circle cx="0" cy="28" r="5" fill="#FED13A"/>
-                            <path d="M0 28 L-4 -10 L3 -10 Z" fill="#FFFDF8"/>
-                            <path d="M0 28 L34 45 L30 51 Z" fill="#FFFDF8"/>
-                            <path d="M0 28 L-31 48 L-34 41 Z" fill="#FFFDF8"/>
+                            <circle cx="0" cy="0" r="54" fill="transparent"/>
+                            <path d="M0 0 L-3.8 -52 C-2 -54 2 -54 3.4 -52 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.5" stroke-width="0.8"/>
+                            <path d="M0 0 L46 26 C47 28 45 30 43 31 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.5" stroke-width="0.8"/>
+                            <path d="M0 0 L-43 31 C-45 29.5 -46.5 27.5 -45 25.5 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.5" stroke-width="0.8"/>
+                            <circle cx="0" cy="0" r="5.2" fill="#FED13A" stroke="#123F30" stroke-opacity="0.7" stroke-width="1.1"/>
                         </g>
                     </g>
 
-                    {{-- Lush Indonesian Rice Terraces (Terasering Sawah) --}}
-                    <path d="M0 265 Q280 215 620 258 Q960 295 1440 232 L1440 340 L0 340 Z" fill="#398B60"/>
-                    <path d="M0 288 Q360 250 740 285 Q1100 315 1440 268 L1440 340 L0 340 Z" fill="#4FA171"/>
-                    <path d="M0 310 Q420 288 860 310 Q1180 326 1440 296 L1440 340 L0 340 Z" fill="#68AC7B"/>
-
-                    {{-- Flowing River & Spinning PLTA Waterwheel (Kincir Cikaracak) --}}
-                    <path d="M470 252 C505 274 525 298 510 340 L615 340 C600 296 560 272 512 248 Z" fill="#38BDF8" fill-opacity="0.55"/>
-                    <path d="M500 258 C535 280 555 305 552 340" stroke="#E0F2FE" stroke-width="3" class="nyakola-flow-dash"/>
-
-                    {{-- PLTA Generator House & Spinning Hydro Wheel --}}
-                    <g transform="translate(555, 226)">
-                        <rect x="26" y="18" width="54" height="36" rx="4" fill="#FDF4E3" stroke="#123F30" stroke-width="2.5"/>
-                        <path d="M18 22 L53 0 L88 22 Z" fill="#854D27" stroke="#123F30" stroke-width="2.5" stroke-linejoin="round"/>
-                        <rect x="46" y="34" width="14" height="20" rx="2" fill="#123F30"/>
-                        {{-- Spinning Kincir Air PLTA --}}
-                        <g transform="translate(10, 42)" class="nyakola-spin-wheel">
-                            <circle cx="0" cy="0" r="22" stroke="#FED13A" stroke-width="4" fill="#123F30" fill-opacity="0.45"/>
-                            <line x1="-22" y1="0" x2="22" y2="0" stroke="#FDF4E3" stroke-width="3"/>
-                            <line x1="0" y1="-22" x2="0" y2="22" stroke="#FDF4E3" stroke-width="3"/>
-                            <line x1="-15" y1="-15" x2="15" y2="15" stroke="#FDF4E3" stroke-width="2.5"/>
-                            <line x1="-15" y1="15" x2="15" y2="-15" stroke="#FDF4E3" stroke-width="2.5"/>
-                            <circle cx="0" cy="0" r="5" fill="#FED13A"/>
+                    {{-- Turbine 2 (Mid Ridge PLTB) --}}
+                    <g transform="translate(456, 322)">
+                        <ellipse cx="0" cy="90" rx="17" ry="4.8" fill="#123F30" fill-opacity="0.24"/>
+                        <path d="M-3.6 90 L-1.6 0 L1.6 0 L3.6 90 Z" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.45" stroke-width="0.8"/>
+                        <g class="nyakola-spin-blade">
+                            <circle cx="0" cy="0" r="42" fill="transparent"/>
+                            <path d="M0 0 L-2.8 -40 C-1.4 -42 1.4 -42 2.6 -40 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <path d="M0 0 L36 20 C36.6 21.8 35.4 23.5 33.6 24 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <path d="M0 0 L-33.6 24 C-35.4 23 -36.4 21.5 -35.2 19.5 Z" fill="#FFFDF8" stroke="#334155" stroke-opacity="0.45" stroke-width="0.7"/>
+                            <circle cx="0" cy="0" r="4" fill="#FED13A" stroke="#123F30" stroke-opacity="0.65" stroke-width="1"/>
                         </g>
                     </g>
 
-                    {{-- Nusantara Village School & Rumah Adat with Glowing Windows --}}
-                    <g transform="translate(770, 218)">
-                        <rect x="16" y="28" width="110" height="44" rx="4" fill="#FDF4E3" stroke="#123F30" stroke-width="2.5"/>
-                        <path d="M4 32 Q71 -6 138 32 Z" fill="#9A5B32" stroke="#123F30" stroke-width="2.5" stroke-linejoin="round"/>
-                        <rect x="30" y="40" width="20" height="18" rx="3" fill="#FED13A"/>
-                        <rect x="62" y="42" width="18" height="30" rx="2" fill="#123F30"/>
-                        <rect x="92" y="40" width="20" height="18" rx="3" fill="#FED13A"/>
-                    </g>
-
-                    {{-- Solar PV Array with Animated Sunlight Glint --}}
-                    <g transform="translate(1030, 224)">
-                        <line x1="34" y1="42" x2="34" y2="66" stroke="#123F30" stroke-width="4.5" stroke-linecap="round"/>
-                        <line x1="126" y1="42" x2="126" y2="66" stroke="#123F30" stroke-width="4.5" stroke-linecap="round"/>
-                        <line x1="218" y1="42" x2="218" y2="66" stroke="#123F30" stroke-width="4.5" stroke-linecap="round"/>
-                        <g>
-                            <polygon points="22,6 138,6 116,48 0,48" fill="url(#solarPanelGrad)" stroke="#FDF4E3" stroke-width="2.5" stroke-linejoin="round"/>
-                            <polygon points="154,6 270,6 248,48 132,48" fill="url(#solarPanelGrad)" stroke="#FDF4E3" stroke-width="2.5" stroke-linejoin="round"/>
-                            <line x1="60" y1="6" x2="38" y2="48" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <line x1="98" y1="6" x2="76" y2="48" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <line x1="192" y1="6" x2="170" y2="48" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <line x1="230" y1="6" x2="208" y2="48" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <line x1="11" y1="27" x2="127" y2="27" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <line x1="143" y1="27" x2="259" y2="27" stroke="#E9F2DF" stroke-opacity="0.45" stroke-width="1.5"/>
-                            {{-- Animated Solar Glint Shimmer --}}
-                            <rect x="28" y="8" width="24" height="38" fill="#FED13A" fill-opacity="0.38" class="nyakola-solar-glint"/>
-                            <rect x="162" y="8" width="24" height="38" fill="#FED13A" fill-opacity="0.38" class="nyakola-solar-glint"/>
+                    {{-- PLTA: Rotating Wooden Micro-Hydro Waterwheel + Axle Timber to Riverside Station --}}
+                    <g transform="translate(856, 596)">
+                        <line x1="0" y1="0" x2="26" y2="-6" stroke="#5C3A21" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="0" cy="24" rx="28" ry="7" fill="#E0F2FE" fill-opacity="0.62"/>
+                        <g class="nyakola-spin-wheel">
+                            <circle cx="0" cy="0" r="27" fill="transparent"/>
+                            <circle cx="0" cy="0" r="23" stroke="#854D27" stroke-width="5.2" fill="#123F30" fill-opacity="0.18"/>
+                            <circle cx="0" cy="0" r="23" stroke="#FED13A" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
+                            <line x1="-23" y1="0" x2="23" y2="0" stroke="#FDF4E3" stroke-width="2.8"/>
+                            <line x1="0" y1="-23" x2="0" y2="23" stroke="#FDF4E3" stroke-width="2.8"/>
+                            <line x1="-16" y1="-16" x2="16" y2="16" stroke="#FDF4E3" stroke-width="2.2"/>
+                            <line x1="-16" y1="16" x2="16" y2="-16" stroke="#FDF4E3" stroke-width="2.2"/>
+                            <circle cx="0" cy="0" r="4.8" fill="#FED13A" stroke="#5C3A21" stroke-width="1.3"/>
                         </g>
-                        {{-- Animated Energy Transmission Line to Village --}}
-                        <path d="M0 54 C-45 64 -90 64 -130 56" stroke="#FED13A" stroke-width="3" fill="none" class="nyakola-flow-dash"/>
+                    </g>
+                    <path d="M838 618 C775 645 712 688 648 742" stroke="#E0F2FE" stroke-width="3" stroke-opacity="0.72" class="nyakola-flow-dash"/>
+
+                    {{-- PLTS: Dual Ground-Mounted Solar PV Arrays on Open Sunlit Grassy Slope --}}
+                    <g>
+                        {{-- Cast Grass Shadows --}}
+                        <polygon points="1138,692 1248,680 1258,702 1144,712" fill="#123F30" fill-opacity="0.22"/>
+                        <polygon points="1264,680 1375,668 1385,690 1270,700" fill="#123F30" fill-opacity="0.22"/>
+                        {{-- Mounting Posts --}}
+                        <line x1="1165" y1="680" x2="1165" y2="706" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="1225" y1="674" x2="1225" y2="700" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="1290" y1="668" x2="1290" y2="694" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="1352" y1="662" x2="1352" y2="688" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+
+                        {{-- Solar Array 1 --}}
+                        <polygon points="1165,626 1270,616 1245,676 1135,688" fill="url(#nyakolaPvGlass)" stroke="#FFFDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="1200" y1="622" x2="1172" y2="684" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <line x1="1235" y1="619" x2="1208" y2="680" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <line x1="1150" y1="656" x2="1257" y2="646" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <g clip-path="url(#nyakolaPvClip1)">
+                            <rect x="1150" y="609" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
+                        </g>
+
+                        {{-- Solar Array 2 --}}
+                        <polygon points="1290,614 1396,604 1372,664 1262,676" fill="url(#nyakolaPvGlass)" stroke="#FFFDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="1325" y1="610" x2="1298" y2="672" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <line x1="1361" y1="607" x2="1335" y2="668" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <line x1="1276" y1="644" x2="1384" y2="634" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
+                        <g clip-path="url(#nyakolaPvClip2)">
+                            <rect x="1275" y="596" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
+                        </g>
+
+                        {{-- Energy Flow Pulses from PLTS & PLTA toward Village School --}}
+                        <path d="M1230 622 C1222 600 1214 584 1205 568" stroke="#FED13A" stroke-width="2.8" fill="none" class="nyakola-flow-dash"/>
+                        <path d="M940 580 C1000 570 1055 564 1110 560" stroke="#FED13A" stroke-width="2.5" fill="none" class="nyakola-flow-dash"/>
                     </g>
 
-                    {{-- Sunbeams onto Solar Array --}}
-                    <g opacity="0.32">
-                        <line x1="1135" y1="118" x2="1088" y2="224" stroke="#FED13A" stroke-width="2.5" class="nyakola-flow-dash"/>
-                        <line x1="1152" y1="120" x2="1210" y2="224" stroke="#FED13A" stroke-width="2.5" class="nyakola-flow-dash"/>
+                    {{-- Tiga Sahabat Full-Body Companions Naturally Grounded in Sunlit Grassy Meadow --}}
+                    <g>
+                        <ellipse cx="972" cy="706" rx="38" ry="9.5" fill="#123F30" fill-opacity="0.28"/>
+                        <image href="{{ asset('images/nyakola/raka_ready.png') }}" x="920" y="600" width="106" height="106"/>
+                    </g>
+                    <g>
+                        <ellipse cx="1065" cy="702" rx="32" ry="8.5" fill="#123F30" fill-opacity="0.25"/>
+                        <image href="{{ asset('images/nyakola/aru_ready.png') }}" x="1020" y="608" width="92" height="92"/>
+                    </g>
+                    <g>
+                        <ellipse cx="1474" cy="696" rx="40" ry="10" fill="#123F30" fill-opacity="0.28"/>
+                        <image href="{{ asset('images/nyakola/bara_main.png') }}" x="1420" y="588" width="110" height="110"/>
                     </g>
                 </svg>
-
-                {{-- Mini Mascot Companions Standing in the Eco-Nusantara Vista --}}
-                <div class="pointer-events-none max-w-7xl mx-auto px-6 relative -mt-14 sm:-mt-20 pb-2 flex items-end justify-between">
-                    <div class="flex items-end gap-2">
-                        <x-nyakola-art name="raka-ready" alt="Raka di alam Nusantara" class="w-14 h-14 sm:w-20 sm:h-20 drop-shadow-lg" />
-                        <x-nyakola-art name="aru-happy" alt="Aru terbang ceria" class="w-14 h-14 sm:w-20 sm:h-20 drop-shadow-lg" />
-                    </div>
-                    <x-nyakola-art name="bara-main" alt="Bara menjaga energi bersih" class="w-14 h-14 sm:w-20 sm:h-20 drop-shadow-lg" />
-                </div>
             </div>
         </footer>
 

@@ -114,6 +114,11 @@ body {
     100% { stroke-dashoffset: 0; }
 }
 
+@keyframes nyakolaFloatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+
 .nyakola-spin-blade {
     transform-box: fill-box;
     transform-origin: center;
@@ -123,7 +128,7 @@ body {
 .nyakola-spin-wheel {
     transform-box: fill-box;
     transform-origin: center;
-    animation: nyakolaSpinBlade 4.8s linear infinite;
+    animation: nyakolaSpinBlade 5.2s linear infinite;
 }
 
 .nyakola-solar-glint {
@@ -132,6 +137,10 @@ body {
 
 .nyakola-cloud-drift {
     animation: nyakolaCloudDrift 11s ease-in-out infinite;
+}
+
+.nyakola-float-soft {
+    animation: nyakolaFloatSoft 4.2s ease-in-out infinite;
 }
 
 .nyakola-flow-dash {
