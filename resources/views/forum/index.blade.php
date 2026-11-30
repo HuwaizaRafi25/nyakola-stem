@@ -5,7 +5,7 @@
     <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-nyakola-forest/10 pb-10">
         <div class="flex items-center gap-5">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-nyakola-cream border border-nyakola-forest/10 p-2 shrink-0">
-                <x-nyakola-art name="aru-cendrawasih" alt="Tara si Cendrawasih" class="w-full h-full" />
+                <x-nyakola-art name="aru-ready" alt="Aru si Cendrawasih" class="w-full h-full" />
             </div>
             <div class="space-y-1">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ing Madya Mangun Karsa • Forum Terbuka</span>
@@ -103,7 +103,10 @@
                     </div>
                 </article>
             @empty
-                <div class="nyakola-surface rounded-3xl p-12 text-center space-y-2">
+                <div class="nyakola-surface rounded-3xl p-12 text-center space-y-3">
+                    <div class="w-20 h-20 mx-auto">
+                        <x-nyakola-art name="aru-curious" alt="Belum ada topik" class="w-full h-full" />
+                    </div>
                     <p class="font-display font-bold text-lg text-nyakola-forest hc-ink">Belum Ada Topik pada Filter Ini</p>
                     <p class="text-sm text-nyakola-forest/70 hc-muted">Jadilah yang pertama membuka percakapan di kanal ini.</p>
                 </div>
@@ -119,7 +122,10 @@
         <div x-show="newThreadOpen" x-transition class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
             <div @click.outside="newThreadOpen = false" class="max-w-xl w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">
                 <div class="flex items-center justify-between">
-                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Buka Topik Diskusi Baru</h2>
+                    <div class="flex items-center gap-3">
+                        <x-nyakola-art name="aru-digital" alt="Aru dengan laptop" class="w-10 h-10" />
+                        <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Buka Topik Diskusi Baru</h2>
+                    </div>
                     <button type="button" @click="newThreadOpen = false" class="text-xs font-bold text-nyakola-forest/65">Tutup</button>
                 </div>
 
