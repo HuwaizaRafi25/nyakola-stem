@@ -3,10 +3,15 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-10">
     <header class="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-nyakola-forest/10 pb-8">
-        <div class="space-y-1">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Tata Kelola Sistem & Kurikulum</span>
-            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Panel Administrator NYAKOLA</h1>
-            <p class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted">Kendali penuh atas kurasi modul, hak akses pengguna, tema Balai Karsa, dan log aktivitas sistem.</p>
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                <x-nyakola-art name="bara-digital" alt="Bara Administrator" class="w-full h-full" />
+            </div>
+            <div class="space-y-1">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Tata Kelola Sistem & Kurikulum</span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Panel Administrator NYAKOLA</h1>
+                <p class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted">Kendali penuh atas kurasi modul, hak akses pengguna, tema Balai Karsa, dan log aktivitas sistem.</p>
+            </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="{{ route('emails.index') }}" class="px-5 py-2.5 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
@@ -64,8 +69,8 @@
                     </div>
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
                         <span class="text-[11px] font-bold uppercase text-nyakola-fresh">Mesin AI & Runtime</span>
-                        <p class="font-display font-extrabold text-sm text-nyakola-forest mt-1 hc-ink">{{ $health['gemini_ready'] ? 'Gemini Aktif' : 'Mode Fallback Fisika' }}</p>
-                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">PHP {{ $health['php_version'] }}</span>
+                        <p class="font-display font-extrabold text-sm text-nyakola-forest mt-1 hc-ink">{{ $health['gemini_ready'] ? 'Gemini (' . $health['gemini_model'] . ')' : 'Mode Fallback Fisika' }}</p>
+                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">Status: {{ $health['gemini_status'] }} • PHP {{ $health['php_version'] }}</span>
                     </div>
                 </div>
 
@@ -111,7 +116,7 @@
                             <div class="p-5 rounded-2xl bg-nyakola-cream/75 border border-nyakola-forest/10 space-y-4 hc-panel">
                                 <div class="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} • {{ $mod->chapters_count }} Bab • {{ $mod->diagnostic_questions_count }} Soal • {{ $mod->roadmap_votes }} Vote</span>
+                                        <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} • {{ $mod->chapters_count }} Bab • {{ $mod->diagnostic_questions_count }} Soal • {{ $mod->roadmap_votes }} Dukungan</span>
                                         <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $mod->title }}</h3>
                                     </div>
                                     <div class="flex items-center gap-2">
@@ -175,7 +180,7 @@
                                     <form action="{{ route('admin.users.role', $u->id) }}" method="POST" class="flex items-center gap-1.5 text-xs">
                                         @csrf
                                         <select name="role" class="px-3 py-1.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
-                                            <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Student</option>
+                                            <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Pelajar</option>
                                             <option value="mentor" {{ $u->role === 'mentor' ? 'selected' : '' }}>Mentor</option>
                                             <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin</option>
                                         </select>

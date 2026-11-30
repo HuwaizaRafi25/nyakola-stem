@@ -7,8 +7,11 @@ use App\Models\DiagnosticQuestion;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\Module;
+use App\Models\User;
+use App\Models\UserModuleProgress;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class NyakolaFullSystemTest extends TestCase
@@ -101,5 +104,39 @@ class NyakolaFullSystemTest extends TestCase
         $this->assertDatabaseHas('forum_threads', [
             'title' => 'Pengujian Panel Surya 320Wp pada Cuaca Mendung Bandung',
         ]);
+    }
+
+    public function test_learning_flow_pages_render_and_security_guards_enforce_boundaries(): void
+    {
+        $this->post('/auth/demo/siswa_aktif');
+        $this->get('/modul/solar-cell-photovoltaic')->assertStatus(200);
+        $this->get('/modul/solar-cell-photovoltaic/bab/1')->assertStatus(200);
+        $this->get('/modul/solar-cell-photovoltaic/bab/5')->assertStatus(200);
+        $this->get('/modul/solar-cell-photovoltaic/simulasi')->assertStatus(200);
+        $this->get('/modul/solar-cell-photovoltaic/diskusi')->assertStatus(200);
+        $this->get('/halaman-yang-tidak-ada')->assertStatus(404)->assertSee('Raka');
+
+        // Student cannot access pending_review module diagnostic directly
+        $this->get('/modul/mikrohidro-pltmh-desa/cek')->assertRedirect('/modul');
+
+        // Completing simulation mission without post-test should not grant nyakola_tuntas
+        $this->post('/auth/demo/siswa_baru');
+        $siswaBaru = User::where('email', 'siswa.baru@nyakola.id')->firstOrFail();
+        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])->assertStatus(200);
+        $prog = UserModuleProgress::where('user_id', $siswaBaru->id)->where('module_id', $solar->id)->firstOrFail();
+        $this->assertTrue((bool) $prog->mission_completed);
+        $this->assertNotEquals('nyakola_tuntas', $prog->mastery_level);
+
+        // Mentor IDOR protection: a second mentor cannot manage Ir. Hendra's module
+        $otherMentor = User::create([
+            'name' => 'Mentor Lain',
+            'email' => 'mentor.lain@nyakola.id',
+            'password' => Hash::make('secret123'),
+            'role' => 'mentor',
+            'institution' => 'SMK Lain',
+        ]);
+        $this->actingAs($otherMentor);
+        $this->get("/mentor/modul/{$solar->id}/kelola")->assertStatus(403);
     }
 }
