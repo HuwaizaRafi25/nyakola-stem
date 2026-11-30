@@ -1,0 +1,264 @@
+@extends('layouts.app')
+
+@section('content')
+@php
+    $totalChapters = max(1, $chapters->count());
+    $currentPos = $chapters->search(fn($c) => $c->id === $chapter->id) + 1;
+    $progressPercent = (int) round(($currentPos / $totalChapters) * 100);
+    $paragraphs = array_filter(array_map('trim', preg_split("/\r\n\r\n|\n\n/", $chapter->body_narrative)));
+    $workedSteps = $chapter->worked_example_json['steps'] ?? [];
+@endphp
+
+<div
+    x-data="chapterReader()"
+    x-init="initReader()"
+    @keydown.window.arrow-left="goPrev()"
+    @keydown.window.arrow-right="goNext()"
+    class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-10"
+>
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
+            </svg>
+            <span>Peta Modul {{ $module->code }}</span>
+        </a>
+
+        <div class="flex items-center gap-2.5">
+            <button
+                type="button"
+                @click="toggleReadAloud()"
+                :class="readingAloud ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint'"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition hc-panel"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.54 8.46a5 5 0 010 7.07"/>
+                </svg>
+                <span x-text="readingAloud ? 'Hentikan Audio' : 'Dengarkan Bab'"></span>
+            </button>
+
+            <div class="relative" x-data="{ tocOpen: false }">
+                <button
+                    type="button"
+                    @click="tocOpen = !tocOpen"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel"
+                >
+                    <span>Daftar Bab ({{ $currentPos }}/{{ $totalChapters }})</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
+                    </svg>
+                </button>
+
+                <div
+                    x-show="tocOpen"
+                    @click.outside="tocOpen = false"
+                    x-transition
+                    class="absolute right-0 mt-2 w-72 rounded-2xl nyakola-surface p-2 z-40 space-y-1"
+                    style="display: none;"
+                >
+                    @foreach($chapters as $c)
+                        <a
+                            href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $c->order_index]) }}"
+                            class="block px-3.5 py-2.5 rounded-xl text-xs transition {{ $c->id === $chapter->id ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
+                        >
+                            <span class="block text-[10px] opacity-75">{{ $c->badge_label }}</span>
+                            <span class="block mt-0.5 leading-snug">{{ $c->title }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-2">
+        <div class="w-full h-1.5 rounded-full bg-nyakola-mint overflow-hidden">
+            <div class="h-full rounded-full bg-nyakola-fresh transition-all duration-500" style="width: {{ $progressPercent }}%"></div>
+        </div>
+        <div class="flex items-center justify-between text-[11px] font-semibold text-nyakola-forest/60 hc-muted">
+            <span>{{ $chapter->badge_label }}</span>
+            <span>Estimasi {{ $chapter->reading_minutes }} menit baca • Panah keyboard aktif</span>
+        </div>
+    </div>
+
+    <article id="chapter-reading-body" class="nyakola-surface rounded-[2.25rem] p-7 sm:p-12 space-y-9">
+        <header class="space-y-3 border-b border-nyakola-forest/10 pb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $chapter->badge_label }}</span>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
+                {{ $chapter->title }}
+            </h1>
+        </header>
+
+        <div class="space-y-5 text-base sm:text-[1.06rem] text-nyakola-forest/85 leading-[1.85] hc-ink">
+            @foreach($paragraphs as $p)
+                <p>{{ $p }}</p>
+            @endforeach
+        </div>
+
+        @if($chapter->local_analogy)
+            <aside class="rounded-3xl bg-nyakola-cream/90 border border-nyakola-forest/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5 hc-panel">
+                <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/70 p-2 shrink-0">
+                    <x-nyakola-art name="raka-komodo" alt="Raka si Komodo" class="w-full h-full" />
+                </div>
+                <div class="space-y-1.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Analogi Kearifan Lokal Nusantara</span>
+                    <p class="text-sm sm:text-base text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->local_analogy }}</p>
+                </div>
+            </aside>
+        @endif
+
+        @if(!empty($chapter->process_steps_json))
+            <section class="space-y-4">
+                <h2 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Urutan Mekanisme & Konsep Kunci</h2>
+                <div class="space-y-3">
+                    @foreach($chapter->process_steps_json as $idx => $step)
+                        <div class="p-5 rounded-2xl bg-nyakola-mint/50 border border-nyakola-fresh/15 flex items-start gap-4 hc-panel">
+                            <span class="w-7 h-7 rounded-xl bg-nyakola-forest text-nyakola-yellow font-display font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                {{ $idx + 1 }}
+                            </span>
+                            <p class="text-sm sm:text-base text-nyakola-forest/90 leading-relaxed hc-ink">{{ $step }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        @if(!empty($chapter->worked_example_json))
+            <section class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-6 sm:p-9 space-y-6">
+                <div class="space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">Contoh Perhitungan Rekayasa (Worked Example)</span>
+                    @if(!empty($chapter->worked_example_json['formula']))
+                        <div class="p-4 rounded-2xl bg-black/25 font-mono text-xs sm:text-sm text-nyakola-yellow overflow-x-auto">
+                            {{ $chapter->worked_example_json['formula'] }}
+                        </div>
+                    @endif
+                    <p class="text-sm text-nyakola-mint/90 leading-relaxed pt-1">
+                        {{ $chapter->worked_example_json['case'] ?? '' }}
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    @foreach($workedSteps as $sIdx => $wStep)
+                        <div
+                            x-show="revealedSteps > {{ $sIdx }}"
+                            x-transition
+                            class="p-4 rounded-2xl bg-white/[0.08] border border-nyakola-mint/15 text-xs sm:text-sm leading-relaxed text-white"
+                        >
+                            {{ $wStep }}
+                        </div>
+                    @endforeach
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button
+                        type="button"
+                        x-show="revealedSteps < totalWorkedSteps"
+                        @click="revealedSteps++"
+                        class="px-5 py-2.5 rounded-full nyakola-btn-primary text-xs"
+                    >
+                        Buka Langkah Berikutnya (<span x-text="revealedSteps"></span>/<span x-text="totalWorkedSteps"></span>)
+                    </button>
+
+                    <div
+                        x-show="revealedSteps >= totalWorkedSteps"
+                        class="w-full p-4 rounded-2xl bg-nyakola-yellow/15 border border-nyakola-yellow/40 text-xs sm:text-sm text-nyakola-yellow font-semibold"
+                        style="display: none;"
+                    >
+                        Kesimpulan: {{ $chapter->worked_example_json['conclusion'] ?? '' }}
+                    </div>
+                </div>
+            </section>
+        @endif
+
+        @if($chapter->key_takeaway)
+            <div class="p-6 rounded-3xl nyakola-surface-mint border-l-4 border-nyakola-fresh space-y-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Intisari Bab Ini</span>
+                <p class="text-sm sm:text-base font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->key_takeaway }}</p>
+            </div>
+        @endif
+    </article>
+
+    <nav class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        @if($prevChapter)
+            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) }}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs sm:text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
+                </svg>
+                <span>Bab Sebelumnya</span>
+            </a>
+        @else
+            <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
+                Ulangi Cek Awal
+            </a>
+        @endif
+
+        @if($nextChapter)
+            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
+                <span>Lanjut ke Bab {{ str_pad($nextChapter->order_index, 2, '0', STR_PAD_LEFT) }}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                </svg>
+            </a>
+        @else
+            <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
+                <span>Buktikan di Studio Simulasi</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                </svg>
+            </a>
+        @endif
+    </nav>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    function chapterReader() {
+        return {
+            revealedSteps: 1,
+            totalWorkedSteps: {{ count($workedSteps) }},
+            readingAloud: false,
+            prevUrl: @js($prevChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) : null),
+            nextUrl: @js($nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : url('/modul/' . $module->slug . '/simulasi')),
+            initReader() {
+                setInterval(() => {
+                    if (document.visibilityState === 'visible') {
+                        fetch(@js(route('learn.track-time', $module->slug)), {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                            },
+                            body: JSON.stringify({ seconds: 30 })
+                        }).catch(() => {});
+                    }
+                }, 30000);
+            },
+            goPrev() {
+                if (this.prevUrl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                    window.location.href = this.prevUrl;
+                }
+            },
+            goNext() {
+                if (this.nextUrl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                    window.location.href = this.nextUrl;
+                }
+            },
+            toggleReadAloud() {
+                if (!('speechSynthesis' in window)) return;
+                if (this.readingAloud) {
+                    window.speechSynthesis.cancel();
+                    this.readingAloud = false;
+                    return;
+                }
+                const el = document.getElementById('chapter-reading-body');
+                const utter = new SpeechSynthesisUtterance(el ? el.innerText : '');
+                utter.lang = 'id-ID';
+                utter.rate = 0.96;
+                utter.onend = () => { this.readingAloud = false; };
+                this.readingAloud = true;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+    }
+</script>
+@endpush

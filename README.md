@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NYAKOLA — Platform Pembelajaran STEM Adaptif & Laboratorium Virtual Energi Terbarukan Nusantara
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **"Every Shell Holds a Secret. Every Clue Leads to the Truth."**  
+> Karya Kompetisi Web Development **HORIZON 2026 (Crack The Egg)**  
+> **Sub-Tema 2:** *Membangun Platform Pembelajaran Digital Interaktif melalui Visualisasi dan Simulasi*  
+> **Mendukung:** SDG 4 (*Quality Education* — Target 4.7) & SDG 7 (*Affordable and Clean Energy* — Net Zero Emission 2060)
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 1. Latar Belakang & Esensi "Crack The Egg"
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Di permukaan (*cangkang telur*), rendahnya capaian literasi STEM pelajar Indonesia pada asesmen PISA sering disalahartikan sebagai kurangnya minat belajar siswa. Namun ketika cangkang tersebut dikupas, terdapat **tiga akar masalah struktural** yang tersembunyi:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+1. **Ilusi Pemahaman (*The Illusion of Competence*):** Pembelajaran konvensional melompat langsung ke hafalan rumus tanpa jembatan konseptual, dan sistem evaluasi biasa gagal membedakan antara siswa yang benar-benar paham, menebak beruntung (*lucky guess*), atau memegang miskonsepsi fatal dengan keyakinan tinggi (*critical misconception*).
+2. **Kesenjangan Akses Laboratorium Fisik Energi Terbarukan:** Indonesia tengah mempercepat transisi menuju **Net Zero Emission (NZE) 2060**, dan institusi vokasi seperti **Politeknik Manufaktur Bandung (Polman Bandung)** melalui kolaborasi bilateral Indonesia–Swiss (**RESD — Renewable Energy Skills Development**) aktif mengembangkan pusat kompetensi PLTS dan penyimpanan baterai. Namun perangkat laboratorium fisik berstandar industri sangat mahal dan belum terjangkau oleh ribuan sekolah menengah maupun daerah 3T.
+3. **Keterbatasan Kreasi Konten Simulasi bagi Pendidik:** Banyak platform simulasi statis mengharuskan pemrograman ulang setiap kali dosen atau guru ingin menambahkan modul dan studi kasus baru.
 
-## Learning Laravel
+**NYAKOLA** hadir memecahkan ketiga lapisan masalah tersebut dalam satu ekosistem terbuka yang memadukan **sains pedagogis modern**, **simulasi WebGL 3D interaktif**, serta **falsafah pendidikan Nusantara**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 2. Falsafah Budaya Nusantara & Sains Pedagogis
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Kata **Nyakola** diambil dari falsafah masyarakat adat Sunda (seperti di Kampung Naga), yang berarti bukan sekadar bersekolah mengejar nilai kognitif, melainkan membentuk manusia yang *bener* (berintegritas), peka terhadap kelestarian lingkungan, dan bijak menerapkan ilmu di masyarakat.
 
-## Agentic Development
+| Falsafah & Sains Pedagogi | Landasan Literatur / Budaya | Implementasi Nyata pada Arsitektur NYAKOLA |
+| :--- | :--- | :--- |
+| ***Ing Ngarsa Sung Tuladha*** | Ki Hajar Dewantara (*Di depan memberi teladan*) | **Raka si Komodo** memandu pengantar kasus lapangan (*Crack the Egg*) dan ruang baca kontekstual. |
+| ***Ing Madya Mangun Karsa*** | Ki Hajar Dewantara (*Di tengah membangun karsa*) | **Tara si Cendrawasih** menghidupkan dialektika di **Ruang Karsa** & forum komunitas **Balai Karsa** beserta ringkasan diskusi AI (*Kilas Karsa*). |
+| ***Tut Wuri Handayani*** | Ki Hajar Dewantara (*Di belakang memberi dorongan*) | **Bara si Badak Jawa** mendampingi eksperimen 3D dan menjadi **Socratic AI Tutor** yang menuntun lewat pertanyaan, bukan menyuapi jawaban instan. |
+| ***Cikaracak Ninggang Batu*** | Peribahasa Sunda & **Cognitive Load Theory** (Sweller, 1988, 2011) | Materi dipecah bertahap (Analogi Lokal $\rightarrow$ Mekanisme Fisis $\rightarrow$ Analisis Kurva $\rightarrow$ *Step-Reveal Worked Example* $\rightarrow$ Misi Simulasi). |
+| **Confidence-Based Marking (CBM)** | Gardner-Medwin (2006) & **Self-Regulated Learning** (Zimmerman, 2002) | Memadukan jawaban diagnostik (1 soal per layar) dengan tingkat keyakinan siswa untuk mendeteksi miskonsepsi kritis dan menyusun *Class Misconception Heatmap* bagi pendidik. |
+| **Zone of Proximal Development & Spaced Repetition** | Vygotsky (1978); Ebbinghaus; Bantahan Mitos VAK (Pashler dkk., 2008; Rohrer & Pashler, 2012) | Kalibrasi profil kognitif awal, penyajian multimodal sesuai sifat materi, serta pengiriman **Email Rapor & Pengingat Kurva Lupa** otomatis. |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
+## 3. Tujuan & Keunggulan NYAKOLA Dibanding PhET
+
+PhET Colorado merupakan referensi simulasi sains yang sangat baik dan menginspirasi pengembangan NYAKOLA. Keunggulan spesifik yang ditawarkan NYAKOLA untuk konteks Indonesia meliputi:
+* **Integrasi Sistem Hulu ke Hilir:** Merangkai langsung konversi fotovoltai panel surya (**Modul EBT-01: Solar Cell**) menuju regulasi MPPT/PWM, tahapan CC-CV, dan manajemen *State of Charge / Depth of Discharge* baterai (**Modul EBT-02: Battery & Battery Charger**).
+* **Koreografi Video Mentor Tersinkronisasi 3D (*Human Touch*):** Penjelasan video 3 menit fasilitator manusia menggerakkan parameter objek 3D secara otomatis sebelum diambil alih oleh siswa (*Student Override*).
+* **Studio Authoring Pendidik Tanpa Koding:** Dosen dan guru dapat menyusun bab baru, soal ber-tag miskonsepsi, serta skema *hotspot* dan rumus simulasi dinamis langsung melalui web.
+* **Context-Aware Socratic AI:** Bara AI membaca posisi *slider* simulasi 3D siswa secara *real-time* saat merumuskan pertanyaan bimbingan Sokrates.
+
+---
+
+## 4. Fitur Utama & Arsitektur 3 Peran (3-Tier RBAC)
+
+1. **Peran Pelajar (`student`):**
+   * Dashboard tenang dengan saran ritme belajar sirkadian (`Asia/Jakarta`), kartu lanjutkan belajar, dan pencatat waktu eksplorasi (*Time-on-Task*).
+   * Ruang Cek Pemahaman Fokus (1 soal per layar + tingkat keyakinan CBM + pengiriman Email Rapor *Spaced Repetition*).
+   * Ruang Baca Fokus (`max-w-3xl`) dengan *Step-Reveal Worked Examples* dan narasi suara Bahasa Indonesia (Web Speech API).
+   * Studio Simulasi 3D WebGL (`OrbitControls` $360^\circ$, 4 *Camera Presets*, *Raycasting Click-to-Inspect* komponen 3D, Plotter Kurva I-V/MPP & CC-CV *real-time*, Synthesizer Audio Fisika Prosedural Web Audio API, dan Sinkronisasi Video Mentor).
+   * Laci **Bara AI Socratic Tutor**, **Ruang Karsa** per modul, dan forum bebas bertema **Balai Karsa**.
+2. **Peran Mentor Pendidik (`mentor`):**
+   * **Peta Panas Miskonsepsi Kelas (*Class Misconception Heatmap*)** dan distribusi 4 kuadran CBM.
+   * **Studio Pembuat Modul & Simulasi Dinamis Tanpa Koding** (menggunakan *Safe Arithmetic Parser* bebas `eval()`).
+   * Kelola Bab Materi, Bank Soal CBM, dan **Verifikasi Ilmiah Diskusi** (otomatis mengirim email apresiasi ke pelajar).
+3. **Peran Administrator (`admin`):**
+   * Kurasi & Publikasi modul kiriman Mentor (otomatis mengirim email persetujuan ke Mentor).
+   * Full CRUD Modul, Bab, Soal, Pengguna & RBAC, Kanal Tema & Moderasi **Balai Karsa**, Pratinjau **Kotak Surat Email** (`/kotak-surat`), serta **Audit Activity Log** transparan.
+
+---
+
+## 5. Tech Stack
+
+* **Backend & Framework:** Laravel (PHP 8.3+), MySQL 8.0, Eloquent ORM, Native Session & RBAC Middleware (`EnsureUserRole`).
+* **Frontend & Desain:** Blade Templates, Tailwind CSS, Custom Design System *"Fengshui Nusantara"* (`nyakola.css`), Alpine.js, Driver.js (*Interactive Step-by-Step Guide*).
+* **Visualisasi 3D, Grafik & Audio:** Three.js (WebGL r128 + `OrbitControls` + Raycasting + Procedural Canvas Textures), HTML5 Canvas 2D Physics Curve Plotter, Web Audio API Procedural Physics Synthesizer, Web Speech API (TTS `id-ID`).
+* **Kecerdasan Buatan:** Google Gemini 2.5 Flash API (`generativelanguage.googleapis.com`) dengan *Context-Aware Socratic Physics Fallback* & *Database Caching*.
+* **Infrastruktur & Pengujian:** Docker (`Dockerfile` + `entrypoint.sh`), Railway Cloud Hosting, PHPUnit Automated Feature & Security Tests.
+
+---
+
+## 6. Cara Penggunaan & Akun Demo Penjurian
+
+### A. Akses Instan 4 Peran (One-Click Demo)
+Pada aplikasi yang telah di-*deploy* maupun lokal, klik tombol **"Mode Penguji"** di pojok kiri bawah layar atau buka halaman `/login` untuk masuk dengan 1 klik:
+
+| Peran Demo | Nama & Institusi | Email Login Manual | Kata Sandi |
+| :--- | :--- | :--- | :--- |
+| **1. Pelajar Pemula** | Galih Pratama (SMKN 1 Majalengka) | `siswa.baru@nyakola.id` | `nyakola2026` |
+| **2. Pelajar Aktif** | Nadia Suryani (Polman Bandung) | `siswa.aktif@nyakola.id` | `nyakola2026` |
+| **3. Mentor Pendidik** | Ir. Hendra Wijaya, M.T. (RESD Polman) | `mentor.ebt@nyakola.id` | `nyakola2026` |
+| **4. Administrator** | Administrator Nyakola | `admin@nyakola.id` | `nyakola2026` |
+
+### B. Instalasi Lokal
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+git clone <url-repository-github-nyakola>
+cd nyakola
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+php artisan serve

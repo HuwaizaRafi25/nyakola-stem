@@ -1,0 +1,154 @@
+:root {
+    --nyakola-forest: #123F30;
+    --nyakola-fresh: #398B60;
+    --nyakola-leaf: #68AC7B;
+    --nyakola-yellow: #FED13A;
+    --nyakola-cream: #FDF4E3;
+    --nyakola-paper: #FFFDF8;
+    --nyakola-mint: #E9F2DF;
+    --font-scale: 1;
+}
+
+html {
+    font-size: calc(16px * var(--font-scale));
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--nyakola-cream);
+    color: var(--nyakola-forest);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+.font-display {
+    font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.025em;
+}
+
+.nyakola-watermark {
+    background-image: url("data:image/svg+xml,%3Csvg width='96' height='96' viewBox='0 0 96 96' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23123F30' stroke-width='1.1' stroke-opacity='0.045'%3E%3Cpath d='M48 6 C62 26 70 34 90 48 C70 62 62 70 48 90 C34 70 26 62 6 48 C26 34 34 26 48 6 Z'/%3E%3Cpath d='M38 50 L48 54 L58 50 L58 41 L48 45 L38 41 Z'/%3E%3Cpath d='M48 27 C52 33 53 37 48 41 C43 37 44 33 48 27 Z'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Ccircle cx='84' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='84' r='2.5'/%3E%3Ccircle cx='84' cy='84' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.nyakola-surface {
+    background-color: var(--nyakola-paper);
+    border: 1px solid rgba(18, 63, 48, 0.09);
+    box-shadow: 0 18px 45px -24px rgba(18, 63, 48, 0.14);
+}
+
+.nyakola-surface-mint {
+    background-color: rgba(233, 242, 223, 0.72);
+    border: 1px solid rgba(57, 139, 96, 0.14);
+}
+
+.nyakola-highlight {
+    background: linear-gradient(180deg, transparent 58%, rgba(254, 209, 58, 0.78) 58%, rgba(254, 209, 58, 0.78) 92%, transparent 92%);
+    padding: 0 0.18em;
+}
+
+.nyakola-btn-primary {
+    background-color: var(--nyakola-yellow);
+    color: var(--nyakola-forest);
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    box-shadow: 0 8px 20px -8px rgba(18, 63, 48, 0.25);
+}
+
+.nyakola-btn-primary:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.97);
+    box-shadow: 0 12px 26px -10px rgba(18, 63, 48, 0.32);
+}
+
+.nyakola-btn-secondary {
+    background-color: var(--nyakola-forest);
+    color: var(--nyakola-cream);
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nyakola-btn-secondary:hover {
+    background-color: var(--nyakola-fresh);
+    transform: translateY(-1px);
+}
+
+body.high-contrast {
+    background-color: #081C15 !important;
+    color: #FDF4E3 !important;
+}
+
+body.high-contrast .nyakola-surface,
+body.high-contrast .nyakola-surface-mint,
+body.high-contrast .hc-panel {
+    background-color: #103226 !important;
+    color: #FFFFFF !important;
+    border-color: rgba(254, 209, 58, 0.55) !important;
+}
+
+body.high-contrast .hc-ink {
+    color: #FDF4E3 !important;
+}
+
+body.high-contrast .hc-muted {
+    color: #CFE3D5 !important;
+}
+
+body.dyslexia-mode * {
+    letter-spacing: 0.055em !important;
+    word-spacing: 0.13em !important;
+    line-height: 1.9 !important;
+}
+
+body.reduced-motion *,
+body.reduced-motion *::before,
+body.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+.driver-popover.nyakola-tour-theme {
+    background-color: #123F30;
+    color: #FDF4E3;
+    border: 1.5px solid #FED13A;
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 24px 48px -12px rgba(8, 28, 21, 0.45);
+}
+
+.driver-popover.nyakola-tour-theme .driver-popover-title {
+    color: #FED13A;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.driver-popover.nyakola-tour-theme .driver-popover-description {
+    color: #E9F2DF;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 0.45rem;
+}
+
+.driver-popover.nyakola-tour-theme button.driver-popover-next-btn {
+    background-color: #FED13A !important;
+    color: #123F30 !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+    border-radius: 0.65rem !important;
+    border: none !important;
+    padding: 0.45rem 0.95rem !important;
+}
+
+.driver-popover.nyakola-tour-theme button.driver-popover-prev-btn {
+    background-color: rgba(233, 242, 223, 0.14) !important;
+    color: #FDF4E3 !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+    border-radius: 0.65rem !important;
+    border: none !important;
+    padding: 0.45rem 0.85rem !important;
+}
