@@ -43,7 +43,7 @@
                 bio: 'Di belakang memberi dorongan. Tangguh seperti tetes air cikaracak, Bara menemanimu mengutak-atik simulasi 3D dan tidak pernah menyuapi jawaban instan.',
                 where: 'Hadir di Studio Simulasi 3D, Bara AI, & Evaluasi CBM',
                 poses: [
-                    { label: 'Siap Menopang', img: @js(asset('images/nyakola/badak_main.png')), quote: 'Cikaracak ninggang batu, laun-laun jadi legok. Pelan-pelan pasti tembus!' },
+                    { label: 'Siap Menopang', img: @js(asset('images/nyakola/bara_main.png')), quote: 'Cikaracak ninggang batu, laun-laun jadi legok. Pelan-pelan pasti tembus!' },
                     { label: 'Asisten AI', img: @js(asset('images/nyakola/bara_digital.png')), quote: 'Aku membaca langsung posisi slider 3D-mu untuk memberimu petunjuk yang tepat.' },
                     { label: 'Peringatan Fisis', img: @js(asset('images/nyakola/bara_surprised.png')), quote: 'Awas! Suhu sel menembus batas aman—amati apa yang terjadi pada tegangannya!' },
                     { label: 'Tuntas Misi', img: @js(asset('images/nyakola/bara_proud.png')), quote: 'Bukti visual dan hitunganmu kini sejalan. Siap lanjut ke tantangan berikutnya!' }
