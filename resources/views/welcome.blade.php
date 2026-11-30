@@ -61,13 +61,13 @@
         if (!window.location.hash) {
             setTimeout(() => {
                 const f = document.getElementById('nyakola-footer-vista');
-                if (f) f.scrollIntoView({ behavior: 'instant' });
+                if (f) f.scrollIntoView({ behavior: 'instant', block: 'start' });
             }, 60);
         }
     "
 >
     {{-- HERO SECTION --}}
-    <section id="nyakola-hero-top" class="pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <section id="nyakola-hero-top" class="scroll-mt-24 pt-12 pb-20 lg:pt-16 lg:pb-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6 space-y-6">
