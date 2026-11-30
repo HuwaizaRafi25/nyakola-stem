@@ -1,832 +1,1591 @@
 (function () {
-    function safeEvaluateMath(expr, vars) {
-        if (!expr || typeof expr !== 'string') return 0;
-        let replaced = expr;
-        Object.keys(vars || {}).sort((a, b) => b.length - a.length).forEach((key) => {
-            const val = Number(vars[key]);
-            const safeVal = Number.isFinite(val) ? val : 0;
-            replaced = replaced.replace(new RegExp('\\b' + key + '\\b', 'g'), '(' + safeVal + ')');
-        });
-        if (/[^0-9+\-*/().,\s^]/.test(replaced)) return 0;
+    'use strict';
 
-        let pos = 0;
-        const src = replaced.replace(/\s+/g, '');
+    // Safe recursive-descent mathematical expression evaluator (no eval / Function)
+    class SafeMathEvaluator {
+        constructor(vars = {}) {
+            this.vars = vars;
+        }
 
-        function parseExpression() {
-            let val = parseTerm();
-            while (pos < src.length && (src[pos] === '+' || src[pos] === '-')) {
-                const op = src[pos++];
-                const rhs = parseTerm();
-                val = op === '+' ? val + rhs : val - rhs;
+        eval(expr, vars = {}) {
+            this.vars = vars;
+            this.str = String(expr || '0');
+            this.pos = 0;
+            const val = this.parseExpression();
+            return Number.isFinite(val) ? val : 0;
+        }
+
+        skipSpaces() {
+            while (this.pos < this.str.length && /\s/.test(this.str[this.pos])) {
+                this.pos++;
             }
-            return val;
         }
 
-        function parseTerm() {
-            let val = parsePower();
-            while (pos < src.length && (src[pos] === '*' || src[pos] === '/')) {
-                const op = src[pos++];
-                const rhs = parsePower();
-                val = op === '*' ? val * rhs : (rhs === 0 ? 0 : val / rhs);
+        parseExpression() {
+            let left = this.parseTerm();
+            while (true) {
+                this.skipSpaces();
+                const ch = this.str[this.pos];
+                if (ch === '+') {
+                    this.pos++;
+                    left += this.parseTerm();
+                } else if (ch === '-') {
+                    this.pos++;
+                    left -= this.parseTerm();
+                } else {
+                    break;
+                }
             }
-            return val;
+            return left;
         }
 
-        function parsePower() {
-            let val = parseUnary();
-            if (pos < src.length && src[pos] === '^') {
-                pos++;
-                return Math.pow(val, parsePower());
+        parseTerm() {
+            let left = this.parsePower();
+            while (true) {
+                this.skipSpaces();
+                const ch = this.str[this.pos];
+                if (ch === '*') {
+                    this.pos++;
+                    left *= this.parsePower();
+                } else if (ch === '/') {
+                    this.pos++;
+                    const divisor = this.parsePower();
+                    left = Math.abs(divisor) < 1e-9 ? 0 : left / divisor;
+                } else {
+                    break;
+                }
             }
-            return val;
+            return left;
         }
 
-        function parseUnary() {
-            if (src[pos] === '+') { pos++; return parseUnary(); }
-            if (src[pos] === '-') { pos++; return -parseUnary(); }
-            return parsePrimary();
+        parsePower() {
+            const base = this.parseUnary();
+            this.skipSpaces();
+            if (this.str[this.pos] === '^') {
+                this.pos++;
+                const exp = this.parsePower();
+                return Math.pow(base, exp);
+            }
+            return base;
         }
 
-        function parsePrimary() {
-            if (src[pos] === '(') {
-                pos++;
-                const val = parseExpression();
-                if (src[pos] === ')') pos++;
+        parseUnary() {
+            this.skipSpaces();
+            if (this.str[this.pos] === '-') {
+                this.pos++;
+                return -this.parseUnary();
+            }
+            if (this.str[this.pos] === '+') {
+                this.pos++;
+                return this.parseUnary();
+            }
+            return this.parsePrimary();
+        }
+
+        parsePrimary() {
+            this.skipSpaces();
+            if (this.str[this.pos] === '(') {
+                this.pos++;
+                const val = this.parseExpression();
+                this.skipSpaces();
+                if (this.str[this.pos] === ')') {
+                    this.pos++;
+                }
                 return val;
             }
-            const start = pos;
-            while (pos < src.length && /[0-9.]/.test(src[pos])) pos++;
-            const num = parseFloat(src.slice(start, pos));
-            return Number.isFinite(num) ? num : 0;
+
+            const rest = this.str.slice(this.pos);
+            const numMatch = rest.match(/^\d+(\.\d+)?/);
+            if (numMatch) {
+                this.pos += numMatch[0].length;
+                return parseFloat(numMatch[0]);
+            }
+
+            const idMatch = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
+            if (idMatch) {
+                const name = idMatch[0];
+                this.pos += name.length;
+                this.skipSpaces();
+                if (this.str[this.pos] === '(') {
+                    this.pos++;
+                    const args = [];
+                    this.skipSpaces();
+                    if (this.str[this.pos] !== ')') {
+                        args.push(this.parseExpression());
+                        while (true) {
+                            this.skipSpaces();
+                            if (this.str[this.pos] === ',') {
+                                this.pos++;
+                                args.push(this.parseExpression());
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                    this.skipSpaces();
+                    if (this.str[this.pos] === ')') {
+                        this.pos++;
+                    }
+                    return this.callFunc(name, args);
+                }
+                return Object.prototype.hasOwnProperty.call(this.vars, name)
+                    ? Number(this.vars[name])
+                    : 0;
+            }
+
+            return 0;
         }
 
-        const out = parseExpression();
-        return Number.isFinite(out) ? out : 0;
+        callFunc(name, args) {
+            const a = args[0] ?? 0;
+            const b = args[1] ?? 0;
+            switch (name) {
+                case 'max': return Math.max(...args);
+                case 'min': return Math.min(...args);
+                case 'abs': return Math.abs(a);
+                case 'sqrt': return Math.sqrt(Math.max(0, a));
+                case 'cos': return Math.cos(a);
+                case 'sin': return Math.sin(a);
+                case 'pow': return Math.pow(a, b);
+                case 'round': return Math.round(a);
+                default: return 0;
+            }
+        }
     }
 
-    window.NyakolaSafeMath = { eval: safeEvaluateMath };
+    window.NyakolaSafeMath = new SafeMathEvaluator();
 
-    class NyakolaStudio3D {
+    class NyakolaStudio3DEngine {
         constructor() {
+            this.container = null;
             this.scene = null;
             this.camera = null;
             this.renderer = null;
             this.controls = null;
-            this.container = null;
             this.engineType = 'solar_pv_3d';
             this.state = {};
-            this.onInspect = null;
-            this.inspectables = [];
-            this.cableFlows = [];
-            this.solarArrayGroup = null;
-            this.solarGlassMat = null;
-            this.sunMesh = null;
-            this.sunLight = null;
-            this.photonPoints = null;
-            this.batteryLiquid = null;
-            this.mpptLcdCtx = null;
-            this.mpptLcdTex = null;
-            this.houseWindows = [];
-            this.camGoalPos = null;
-            this.camGoalTarget = null;
-            this.rafId = null;
-            this.raycaster = null;
+            this.inspectables = {};
+            this.raycastTargets = [];
+            this.hoveredKey = null;
+            this.selectedKey = null;
+            this.onInspectCb = null;
+            this.onAnchorsCb = null;
+            this.animFrameId = null;
+            this.clock = null;
+            this.electrons = [];
+            this.photons = [];
+            this.envTrees = [];
+            this.selectionRing = null;
+            this.camAnim = null;
             this.pointerDownPos = { x: 0, y: 0 };
+            this.lastAnchorPush = 0;
+            this.resizeObserver = null;
+            this.boundHandlers = {};
+
+            // Shared references for live telemetry textures & anims
+            this.solarRefs = {};
+            this.batteryRefs = {};
         }
 
-        createSolarTexture() {
-            const c = document.createElement('canvas');
-            c.width = 512;
-            c.height = 512;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#E8EEF5';
-            ctx.fillRect(0, 0, 512, 512);
-
-            const cols = 6;
-            const rows = 4;
-            const pad = 6;
-            const cw = (512 - pad * (cols + 1)) / cols;
-            const ch = (512 - pad * (rows + 1)) / rows;
-
-            for (let r = 0; r < rows; r++) {
-                for (let col = 0; col < cols; col++) {
-                    const x = pad + col * (cw + pad);
-                    const y = pad + r * (ch + pad);
-                    const grad = ctx.createLinearGradient(x, y, x + cw, y + ch);
-                    grad.addColorStop(0, '#0B2344');
-                    grad.addColorStop(0.5, '#133A6B');
-                    grad.addColorStop(1, '#091D38');
-                    ctx.fillStyle = grad;
-
-                    ctx.beginPath();
-                    const cut = 8;
-                    ctx.moveTo(x + cut, y);
-                    ctx.lineTo(x + cw - cut, y);
-                    ctx.lineTo(x + cw, y + cut);
-                    ctx.lineTo(x + cw, y + ch - cut);
-                    ctx.lineTo(x + cw - cut, y + ch);
-                    ctx.lineTo(x + cut, y + ch);
-                    ctx.lineTo(x, y + ch - cut);
-                    ctx.lineTo(x, y + cut);
-                    ctx.closePath();
-                    ctx.fill();
-
-                    ctx.strokeStyle = 'rgba(215, 232, 250, 0.25)';
-                    ctx.lineWidth = 1;
-                    for (let f = 1; f < 10; f++) {
-                        const fy = y + (ch / 10) * f;
-                        ctx.beginPath();
-                        ctx.moveTo(x + 2, fy);
-                        ctx.lineTo(x + cw - 2, fy);
-                        ctx.stroke();
-                    }
-
-                    ctx.fillStyle = 'rgba(226, 238, 250, 0.72)';
-                    ctx.fillRect(x + cw * 0.28, y, 2.5, ch);
-                    ctx.fillRect(x + cw * 0.72, y, 2.5, ch);
-                }
-            }
-
-            const tex = new THREE.CanvasTexture(c);
-            tex.anisotropy = 4;
-            return tex;
-        }
-
-        init(containerId, engineType, initialState, onInspectCb) {
-            const container = document.getElementById(containerId);
-            if (!container || typeof THREE === 'undefined') return false;
-
+        init(containerId, engineType, initialState, onInspectCb, onAnchorsCb) {
             this.dispose();
-            this.container = container;
-            this.engineType = engineType;
-            this.state = Object.assign({}, initialState);
-            this.onInspect = onInspectCb || null;
-            this.inspectables = [];
-            this.cableFlows = [];
-            this.houseWindows = [];
-            this.raycaster = new THREE.Raycaster();
-            container.innerHTML = '';
 
-            const width = Math.max(320, container.clientWidth || 720);
-            const height = Math.max(320, container.clientHeight || 440);
-
-            this.scene = new THREE.Scene();
-            this.scene.background = new THREE.Color(0x0b241b);
-            this.scene.fog = new THREE.FogExp2(0x0b241b, 0.022);
-
-            this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
-            this.camera.position.set(8.5, 6.2, 10.5);
-
-            try {
-                this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-            } catch (e) {
+            this.container = document.getElementById(containerId);
+            if (!this.container || typeof THREE === 'undefined') {
                 return false;
             }
 
+            this.engineType = engineType || 'solar_pv_3d';
+            this.state = { ...(initialState || {}) };
+            this.onInspectCb = typeof onInspectCb === 'function' ? onInspectCb : null;
+            this.onAnchorsCb = typeof onAnchorsCb === 'function' ? onAnchorsCb : null;
+            this.inspectables = {};
+            this.raycastTargets = [];
+            this.electrons = [];
+            this.photons = [];
+            this.envTrees = [];
+            this.hoveredKey = null;
+            this.selectedKey = null;
+            this.clock = new THREE.Clock();
+
+            const width = Math.max(320, this.container.clientWidth || 800);
+            const height = Math.max(320, this.container.clientHeight || 600);
+
+            this.scene = new THREE.Scene();
+            const isNight = this.engineType === 'battery_ess_3d' && this.state.timeMode === 'malam';
+            const bgColor = isNight ? 0x102030 : 0xf3ede0;
+            this.scene.background = new THREE.Color(bgColor);
+            this.scene.fog = new THREE.FogExp2(bgColor, 0.016);
+
+            this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
+            this.camera.position.set(10.5, 7.2, 11.2);
+
+            this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
             this.renderer.setSize(width, height);
-            this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+            this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             this.renderer.shadowMap.enabled = true;
             this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-            this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            this.renderer.toneMappingExposure = 1.15;
-            container.appendChild(this.renderer.domElement);
+            this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+            this.container.innerHTML = '';
+            this.container.appendChild(this.renderer.domElement);
 
-            if (typeof THREE.OrbitControls !== 'undefined') {
-                this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+            const ControlsCtor = THREE.OrbitControls || window.OrbitControls;
+            if (ControlsCtor) {
+                this.controls = new ControlsCtor(this.camera, this.renderer.domElement);
                 this.controls.enableDamping = true;
-                this.controls.dampingFactor = 0.06;
-                this.controls.maxPolarAngle = Math.PI / 2 - 0.04;
-                this.controls.minDistance = 4.2;
-                this.controls.maxDistance = 22;
-                this.controls.target.set(0.5, 0.4, 0);
+                this.controls.dampingFactor = 0.07;
+                this.controls.minDistance = 5;
+                this.controls.maxDistance = 24;
+                this.controls.maxPolarAngle = Math.PI / 2.08;
+                this.controls.target.set(0, 1.3, 0);
             }
 
-            const hemi = new THREE.HemisphereLight(0xfdf4e3, 0x1a4731, 0.7);
-            this.scene.add(hemi);
+            this.setupLights();
+            this.buildWarmTopographyStage();
+            this.buildSelectionRing();
 
-            this.sunLight = new THREE.DirectionalLight(0xfff4d4, 1.5);
-            this.sunLight.position.set(6, 11, 5);
-            this.sunLight.castShadow = true;
-            this.sunLight.shadow.mapSize.width = 1024;
-            this.sunLight.shadow.mapSize.height = 1024;
-            this.sunLight.shadow.camera.near = 1;
-            this.sunLight.shadow.camera.far = 35;
-            this.sunLight.shadow.camera.left = -10;
-            this.sunLight.shadow.camera.right = 10;
-            this.sunLight.shadow.camera.top = 10;
-            this.sunLight.shadow.camera.bottom = -10;
-            this.scene.add(this.sunLight);
-
-            const ground = new THREE.Mesh(
-                new THREE.CylinderGeometry(13, 13.8, 0.6, 48),
-                new THREE.MeshStandardMaterial({ color: 0x1e4d37, roughness: 0.9, metalness: 0.05 })
-            );
-            ground.position.y = -1.8;
-            ground.receiveShadow = true;
-            this.scene.add(ground);
-
-            const pad = new THREE.Mesh(
-                new THREE.BoxGeometry(11.2, 0.14, 6.2),
-                new THREE.MeshStandardMaterial({ color: 0x2a3b34, roughness: 0.8 })
-            );
-            pad.position.set(0.4, -1.45, 0);
-            pad.receiveShadow = true;
-            this.scene.add(pad);
-
-            if (this.engineType === 'solar_pv_3d') {
-                this.buildSolarStudio();
+            if (this.engineType === 'battery_ess_3d') {
+                this.buildBatteryEssScene();
             } else {
-                this.buildBatteryStudio();
+                this.buildSolarPvScene();
             }
 
-            this.bindRaycasting();
-
-            if (typeof ResizeObserver !== 'undefined') {
-                const ro = new ResizeObserver(() => this.refreshSize());
-                ro.observe(container);
-            }
-
+            this.bindPointerAndResizeEvents();
+            this.updateState(this.state);
+            this.setCameraPreset('isometrik');
             this.animate();
             return true;
         }
 
-        registerInspectable(mesh, info) {
-            mesh.userData.inspect = info;
-            this.inspectables.push(mesh);
+        setupLights() {
+            this.hemiLight = new THREE.HemisphereLight(0xfffaf0, 0xcbd5c0, 0.92);
+            this.scene.add(this.hemiLight);
+
+            this.dirLight = new THREE.DirectionalLight(0xfff3d6, 1.35);
+            this.dirLight.position.set(8, 12, 6);
+            this.dirLight.castShadow = true;
+            this.dirLight.shadow.mapSize.width = 1024;
+            this.dirLight.shadow.mapSize.height = 1024;
+            this.dirLight.shadow.camera.near = 1;
+            this.dirLight.shadow.camera.far = 36;
+            const d = 10;
+            this.dirLight.shadow.camera.left = -d;
+            this.dirLight.shadow.camera.right = d;
+            this.dirLight.shadow.camera.top = d;
+            this.dirLight.shadow.camera.bottom = -d;
+            this.dirLight.shadow.bias = -0.0005;
+            this.scene.add(this.dirLight);
+
+            this.fillLight = new THREE.DirectionalLight(0xd9f0f4, 0.38);
+            this.fillLight.position.set(-8, 5, -6);
+            this.scene.add(this.fillLight);
         }
 
-        addCurvedCable(pointsArr, colorHex) {
-            const curve = new THREE.CatmullRomCurve3(pointsArr);
-            const tube = new THREE.Mesh(
-                new THREE.TubeGeometry(curve, 28, 0.055, 8, false),
-                new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.5, metalness: 0.3 })
-            );
-            tube.castShadow = true;
-            this.scene.add(tube);
+        buildWarmTopographyStage() {
+            // Warm cream architectural plinth & stylized topographic rings (Backcountry-101 feel)
+            const groundGeo = new THREE.CylinderGeometry(16, 16, 0.2, 64);
+            const groundMat = new THREE.MeshStandardMaterial({
+                color: 0xeae3cf,
+                roughness: 0.95,
+                metalness: 0.02,
+            });
+            this.groundMesh = new THREE.Mesh(groundGeo, groundMat);
+            this.groundMesh.position.y = -0.1;
+            this.groundMesh.receiveShadow = true;
+            this.scene.add(this.groundMesh);
 
-            const orbs = [];
-            for (let i = 0; i < 6; i++) {
-                const orb = new THREE.Mesh(
-                    new THREE.SphereGeometry(0.095, 10, 10),
-                    new THREE.MeshBasicMaterial({ color: colorHex })
-                );
-                this.scene.add(orb);
-                orbs.push({ mesh: orb, offset: i / 6 });
-            }
-            this.cableFlows.push({ curve, orbs });
-        }
-
-        buildSolarStudio() {
-            const metalMat = new THREE.MeshStandardMaterial({ color: 0xb8c4ce, metalness: 0.72, roughness: 0.28 });
-            const darkMetal = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.55, roughness: 0.4 });
-
-            [-1.7, 1.7].forEach((px) => {
-                const base = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 0.65), darkMetal);
-                base.position.set(px - 1.2, -1.28, 0);
-                base.castShadow = true;
-                this.scene.add(base);
-
-                const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 2.35, 16), metalMat);
-                pole.position.set(px - 1.2, -0.08, 0);
-                pole.castShadow = true;
-                this.scene.add(pole);
-                this.registerInspectable(pole, {
-                    title: 'Rangka Aluminium & Celah Ventilasi',
-                    spec: 'Air-Gap Konveksi 15 cm',
-                    desc: 'Menyangga sudut kemiringan panel sekaligus menyediakan ruang aliran angin di bawah modul agar suhu sel silikon tidak mengalami overheat.',
-                    camPos: [-1.2, 1.4, 5.2],
-                    camTarget: [-1.2, 0.2, 0]
+            // Topographic contour rings around workbench
+            const ringRadii = [3.6, 5.4, 7.3, 9.6, 12.4];
+            this.topoRings = [];
+            ringRadii.forEach((r, idx) => {
+                const ringGeo = new THREE.RingGeometry(r, r + 0.045, 72);
+                const ringMat = new THREE.MeshBasicMaterial({
+                    color: idx % 2 === 0 ? 0xcfc5ad : 0xd9d0bc,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.65,
                 });
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.rotation.x = -Math.PI / 2;
+                ring.position.y = 0.01 + idx * 0.002;
+                this.scene.add(ring);
+                this.topoRings.push(ring);
             });
 
-            this.solarArrayGroup = new THREE.Group();
-            this.solarArrayGroup.position.set(-1.2, 1.15, 0);
+            // Soft low-poly Nusantara pines around edge of diorama
+            const treePositions = [
+                [-7.8, -5.2, 0.85], [-8.8, -3.5, 0.65], [-6.6, -6.7, 1.0],
+                [7.4, -6.2, 0.95], [8.8, -4.4, 0.72], [6.1, -7.4, 0.7],
+                [-8.3, 4.9, 0.78], [8.5, 5.3, 0.82],
+            ];
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x7c5838, roughness: 0.9 });
+            const leafMat = new THREE.MeshStandardMaterial({ color: 0x628b69, roughness: 0.85 });
 
-            const frame = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.14, 3.1), metalMat);
-            frame.castShadow = true;
-            frame.receiveShadow = true;
-            this.solarArrayGroup.add(frame);
+            treePositions.forEach(([tx, tz, scale]) => {
+                const tree = new THREE.Group();
+                const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 0.65, 6), trunkMat);
+                trunk.position.y = 0.32;
+                trunk.castShadow = true;
+                tree.add(trunk);
 
-            const solarTex = this.createSolarTexture();
-            this.solarGlassMat = new THREE.MeshStandardMaterial({
-                map: solarTex,
-                metalness: 0.42,
-                roughness: 0.16,
-                emissive: 0x05152b,
-                emissiveIntensity: 0.35
-            });
-            const surface = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.04, 2.9), this.solarGlassMat);
-            surface.position.y = 0.08;
-            surface.receiveShadow = true;
-            this.solarArrayGroup.add(surface);
-            this.registerInspectable(surface, {
-                title: 'Sel Silikon Monokristalin (P-N Junction)',
-                spec: '320 Wp • 60 Sel • Kaca Anti-Reflektif',
-                desc: 'Menyerap foton cahaya matahari untuk melepaskan elektron bebas. Jalur perak (busbar) mengumpulkan arus searah menuju kotak sambungan.',
-                camPos: [-1.2, 4.4, 4.6],
-                camTarget: [-1.2, 1.1, 0]
-            });
+                const cone1 = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.0, 6), leafMat);
+                cone1.position.y = 0.95;
+                cone1.castShadow = true;
+                tree.add(cone1);
 
-            const jBox = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 0.5), darkMetal);
-            jBox.position.set(0, -0.15, -0.8);
-            this.solarArrayGroup.add(jBox);
-            this.scene.add(this.solarArrayGroup);
+                const cone2 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.85, 6), leafMat);
+                cone2.position.y = 1.48;
+                cone2.castShadow = true;
+                tree.add(cone2);
 
-            const inverter = new THREE.Mesh(
-                new THREE.BoxGeometry(1.0, 1.35, 0.65),
-                new THREE.MeshStandardMaterial({ color: 0x123f30, roughness: 0.35, metalness: 0.25 })
-            );
-            inverter.position.set(2.35, -0.7, 0);
-            inverter.castShadow = true;
-            this.scene.add(inverter);
-            this.registerInspectable(inverter, {
-                title: 'Unit MPPT & Inverter Pompa DC',
-                spec: 'Tracking Efisiensi 97%',
-                desc: 'Menyesuaikan impedansi beban agar panel surya selalu bekerja tepat di titik daya maksimum (MPP) pada kurva I-V.',
-                camPos: [2.4, 1.2, 4.2],
-                camTarget: [2.35, -0.6, 0]
-            });
-
-            this.buildNusantaraHouse(4.65, -0.7, 0, 'Rumah Pompa Irigasi Desa');
-
-            this.addCurvedCable([
-                new THREE.Vector3(-1.2, 0.7, -0.4),
-                new THREE.Vector3(0.4, -1.15, -0.2),
-                new THREE.Vector3(1.85, -1.0, 0)
-            ], 0xfed13a);
-
-            this.addCurvedCable([
-                new THREE.Vector3(2.85, -1.0, 0),
-                new THREE.Vector3(3.45, -1.2, 0),
-                new THREE.Vector3(4.0, -1.0, 0)
-            ], 0x38bdf8);
-
-            this.sunMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(0.68, 24, 24),
-                new THREE.MeshBasicMaterial({ color: 0xfed13a })
-            );
-            this.scene.add(this.sunMesh);
-
-            const count = 85;
-            const pos = new Float32Array(count * 3);
-            for (let i = 0; i < count; i++) {
-                pos[i * 3] = -1.2 + (Math.random() - 0.5) * 4.4;
-                pos[i * 3 + 1] = 1.4 + Math.random() * 5.2;
-                pos[i * 3 + 2] = (Math.random() - 0.5) * 2.8;
-            }
-            const pGeo = new THREE.BufferGeometry();
-            pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-            this.photonPoints = new THREE.Points(
-                pGeo,
-                new THREE.PointsMaterial({ color: 0xfed13a, size: 0.14, transparent: true, opacity: 0.85 })
-            );
-            this.scene.add(this.photonPoints);
-        }
-
-        buildBatteryStudio() {
-            const metalMat = new THREE.MeshStandardMaterial({ color: 0xb8c4ce, metalness: 0.7, roughness: 0.3 });
-            const solarTex = this.createSolarTexture();
-
-            const pvGroup = new THREE.Group();
-            pvGroup.position.set(-3.9, 0.15, 0);
-            const pvPole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 1.6, 12), metalMat);
-            pvPole.position.y = -0.8;
-            pvGroup.add(pvPole);
-            const pvPanel = new THREE.Mesh(
-                new THREE.BoxGeometry(2.3, 0.1, 1.6),
-                new THREE.MeshStandardMaterial({ map: solarTex, metalness: 0.4, roughness: 0.2 })
-            );
-            pvPanel.rotation.x = 0.32;
-            pvPanel.castShadow = true;
-            pvGroup.add(pvPanel);
-            this.scene.add(pvGroup);
-            this.registerInspectable(pvPanel, {
-                title: 'Array Panel Surya (Hulu — Modul 01)',
-                spec: 'Input Variabel 32V DC • 280W Siang',
-                desc: 'Menghasilkan energi DC dari sinar matahari siang hari yang dikirim ke Solar Charge Controller.',
-                camPos: [-3.9, 2.5, 4.4],
-                camTarget: [-3.9, 0.1, 0]
-            });
-
-            const ctrl = new THREE.Mesh(
-                new THREE.BoxGeometry(1.5, 1.9, 0.85),
-                new THREE.MeshStandardMaterial({ color: 0x123f30, roughness: 0.35, metalness: 0.2 })
-            );
-            ctrl.position.set(-1.1, -0.45, 0);
-            ctrl.castShadow = true;
-            this.scene.add(ctrl);
-
-            const lcdCanvas = document.createElement('canvas');
-            lcdCanvas.width = 256;
-            lcdCanvas.height = 128;
-            this.mpptLcdCtx = lcdCanvas.getContext('2d');
-            this.mpptLcdTex = new THREE.CanvasTexture(lcdCanvas);
-            const lcdPlane = new THREE.Mesh(
-                new THREE.PlaneGeometry(1.16, 0.62),
-                new THREE.MeshBasicMaterial({ map: this.mpptLcdTex })
-            );
-            lcdPlane.position.set(-1.1, -0.15, 0.44);
-            this.scene.add(lcdPlane);
-            this.registerInspectable(ctrl, {
-                title: 'Solar Charge Controller (MPPT / PWM)',
-                spec: 'Algoritma 3-Tahap CC-CV',
-                desc: 'Mengonversi tegangan panel surya menjadi arus pengisian aman dan memutus lonjakan tegangan agar sel baterai tidak overcharge.',
-                camPos: [-1.1, 1.0, 3.8],
-                camTarget: [-1.1, -0.3, 0]
-            });
-
-            const battGroup = new THREE.Group();
-            battGroup.position.set(1.65, -0.35, 0);
-
-            const casing = new THREE.Mesh(
-                new THREE.BoxGeometry(2.3, 2.15, 1.5),
-                new THREE.MeshStandardMaterial({ color: 0xe9f2df, transparent: true, opacity: 0.24, roughness: 0.1, metalness: 0.1 })
-            );
-            battGroup.add(casing);
-
-            const lid = new THREE.Mesh(
-                new THREE.BoxGeometry(2.36, 0.18, 1.56),
-                new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.4 })
-            );
-            lid.position.y = 1.12;
-            battGroup.add(lid);
-
-            const copperMat = new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.2 });
-            [-0.55, 0.55].forEach((tx) => {
-                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 14), copperMat);
-                post.position.set(tx, 1.3, 0);
-                battGroup.add(post);
-            });
-
-            this.batteryLiquid = new THREE.Mesh(
-                new THREE.BoxGeometry(2.05, 1.9, 1.28),
-                new THREE.MeshStandardMaterial({ color: 0x398b60, emissive: 0x14532d, transparent: true, opacity: 0.88 })
-            );
-            battGroup.add(this.batteryLiquid);
-            this.scene.add(battGroup);
-            this.registerInspectable(casing, {
-                title: 'Bank Baterai LiFePO4 12.8V 100Ah + BMS',
-                spec: 'Kapasitas 1.280 Wh • Batas Aman DoD ≤ 80%',
-                desc: 'Menyimpan energi elektrokimia siang hari untuk menyuplai Posyandu di malam hari. BMS melindungi sel dari pengurasan di bawah 20% SoC.',
-                camPos: [1.65, 1.4, 4.3],
-                camTarget: [1.65, -0.3, 0]
-            });
-
-            this.buildNusantaraHouse(4.6, -0.7, 0, 'Posyandu & Lampu Belajar Desa');
-
-            this.addCurvedCable([
-                new THREE.Vector3(-3.3, -0.4, 0),
-                new THREE.Vector3(-2.5, -1.25, 0),
-                new THREE.Vector3(-1.85, -0.9, 0)
-            ], 0xfed13a);
-            this.addCurvedCable([
-                new THREE.Vector3(-0.35, -0.9, 0),
-                new THREE.Vector3(0.1, -1.25, 0),
-                new THREE.Vector3(0.55, -0.9, 0)
-            ], 0x4ade80);
-            this.addCurvedCable([
-                new THREE.Vector3(2.8, -0.9, 0),
-                new THREE.Vector3(3.3, -1.25, 0),
-                new THREE.Vector3(3.8, -0.9, 0)
-            ], 0x38bdf8);
-
-            this.sunMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(0.62, 24, 24),
-                new THREE.MeshBasicMaterial({ color: 0xfed13a })
-            );
-            this.sunMesh.position.set(-4.2, 4.5, -2.5);
-            this.scene.add(this.sunMesh);
-            this.updateMpptLcd();
-        }
-
-        buildNusantaraHouse(x, y, z, label) {
-            const house = new THREE.Group();
-            house.position.set(x, y, z);
-
-            const body = new THREE.Mesh(
-                new THREE.BoxGeometry(1.9, 1.45, 1.7),
-                new THREE.MeshStandardMaterial({ color: 0xfdf4e3, roughness: 0.85 })
-            );
-            body.castShadow = true;
-            body.receiveShadow = true;
-            house.add(body);
-
-            const roof = new THREE.Mesh(
-                new THREE.ConeGeometry(1.65, 1.15, 4),
-                new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.75 })
-            );
-            roof.position.y = 1.28;
-            roof.rotation.y = Math.PI / 4;
-            roof.castShadow = true;
-            house.add(roof);
-
-            [-0.45, 0.45].forEach((wx) => {
-                const win = new THREE.Mesh(
-                    new THREE.BoxGeometry(0.38, 0.42, 0.08),
-                    new THREE.MeshBasicMaterial({ color: 0xfed13a })
-                );
-                win.position.set(wx, 0.08, 0.86);
-                house.add(win);
-                this.houseWindows.push(win);
-            });
-
-            this.scene.add(house);
-            this.registerInspectable(body, {
-                title: label,
-                spec: 'Beban Listrik Masyarakat Desa',
-                desc: 'Menunjukkan dampak langsung kualitas sistem energi bersih bagi kebutuhan pompa air, penerangan belajar, dan pendingin vaksin.',
-                camPos: [4.6, 1.6, 4.4],
-                camTarget: [4.6, -0.4, 0]
+                tree.position.set(tx, 0, tz);
+                tree.scale.setScalar(scale);
+                this.scene.add(tree);
+                this.envTrees.push(tree);
             });
         }
 
-        updateMpptLcd() {
-            if (!this.mpptLcdCtx || !this.mpptLcdTex) return;
-            const ctx = this.mpptLcdCtx;
-            const mode = (this.state.chargerType || 'mppt').toUpperCase();
-            const soc = Math.round(this.state.soc || 60);
-            const stage = this.state.chargeStage || 'Bulk CC';
-            const curr = (this.state.netCurrent || 0).toFixed(1);
-
-            ctx.fillStyle = mode === 'DIRECT' && soc > 85 ? '#450a0a' : '#052e16';
-            ctx.fillRect(0, 0, 256, 128);
-            ctx.strokeStyle = '#FED13A';
-            ctx.lineWidth = 4;
-            ctx.strokeRect(4, 4, 248, 120);
-
-            ctx.fillStyle = '#FED13A';
-            ctx.font = 'bold 24px monospace';
-            ctx.fillText(mode + '  SoC:' + soc + '%', 16, 42);
-            ctx.fillStyle = '#E9F2DF';
-            ctx.font = 'bold 20px monospace';
-            ctx.fillText('I: ' + curr + ' A', 16, 78);
-            ctx.fillStyle = '#68AC7B';
-            ctx.font = 'bold 17px monospace';
-            ctx.fillText(stage, 16, 108);
-            this.mpptLcdTex.needsUpdate = true;
+        buildSelectionRing() {
+            const geo = new THREE.RingGeometry(0.65, 0.78, 40);
+            const mat = new THREE.MeshBasicMaterial({
+                color: 0xe66858,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.9,
+            });
+            this.selectionRing = new THREE.Mesh(geo, mat);
+            this.selectionRing.rotation.x = -Math.PI / 2;
+            this.selectionRing.visible = false;
+            this.scene.add(this.selectionRing);
         }
 
-        bindRaycasting() {
-            const dom = this.renderer.domElement;
-            dom.addEventListener('pointerdown', (e) => {
-                this.pointerDownPos = { x: e.clientX, y: e.clientY };
-            });
-            dom.addEventListener('pointerup', (e) => {
-                const moved = Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y);
-                if (moved > 6 || !this.onInspect) return;
-                const rect = dom.getBoundingClientRect();
-                const mouse = new THREE.Vector2(
-                    ((e.clientX - rect.left) / rect.width) * 2 - 1,
-                    -((e.clientY - rect.top) / rect.height) * 2 + 1
-                );
-                this.raycaster.setFromCamera(mouse, this.camera);
-                const hits = this.raycaster.intersectObjects(this.inspectables, false);
-                if (hits.length > 0 && hits[0].object.userData.inspect) {
-                    const info = hits[0].object.userData.inspect;
-                    this.focusCamera(info.camPos, info.camTarget);
-                    this.onInspect(info);
+        registerInspectable(key, meta, group, anchorLocalVec) {
+            const meshes = [];
+            group.traverse((obj) => {
+                if (obj.isMesh) {
+                    obj.userData.inspectKey = key;
+                    if (obj.material && typeof obj.material.clone === 'function') {
+                        obj.material = obj.material.clone();
+                    }
+                    obj.userData.baseEmissive = obj.material && obj.material.emissive
+                        ? obj.material.emissive.getHex()
+                        : 0x000000;
+                    obj.userData.baseEmissiveIntensity = obj.material && obj.material.emissiveIntensity !== undefined
+                        ? obj.material.emissiveIntensity
+                        : 0;
+                    meshes.push(obj);
+                    this.raycastTargets.push(obj);
                 }
             });
+
+            this.inspectables[key] = {
+                key,
+                title: meta.title,
+                shortLabel: meta.shortLabel || meta.title,
+                badge: meta.badge || 'KOMPONEN 3D',
+                categoryColor: meta.categoryColor || '#134035',
+                spec: meta.spec || '',
+                desc: meta.desc || '',
+                camPos: meta.camPos || [7.5, 5.5, 7.5],
+                camTarget: meta.camTarget || [0, 1.3, 0],
+                group,
+                anchorLocal: anchorLocalVec || new THREE.Vector3(0, 0.6, 0),
+                meshes,
+            };
+        }
+
+        createPvCellTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 384;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#0e2d4a';
+            ctx.fillRect(0, 0, 512, 384);
+
+            const cols = 8;
+            const rows = 5;
+            const cellW = 512 / cols;
+            const cellH = 384 / rows;
+
+            for (let c = 0; c < cols; c++) {
+                for (let r = 0; r < rows; r++) {
+                    const grad = ctx.createLinearGradient(c * cellW, r * cellH, (c + 1) * cellW, (r + 1) * cellH);
+                    grad.addColorStop(0, '#133a5e');
+                    grad.addColorStop(1, '#1d4f7a');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(c * cellW + 3, r * cellH + 3, cellW - 6, cellH - 6);
+
+                    // Busbars
+                    ctx.fillStyle = 'rgba(215, 232, 245, 0.45)';
+                    ctx.fillRect(c * cellW + cellW * 0.3, r * cellH + 4, 2, cellH - 8);
+                    ctx.fillRect(c * cellW + cellW * 0.7, r * cellH + 4, 2, cellH - 8);
+                }
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        createTelemetryCanvasTexture(width = 256, height = 160) {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return { canvas, ctx, tex };
+        }
+
+        createTubeLine(points, colorHex, radius = 0.055) {
+            const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(p[0], p[1], p[2])));
+            const geo = new THREE.TubeGeometry(curve, 36, radius, 10, false);
+            const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.45, metalness: 0.15 });
+            const mesh = new THREE.Mesh(geo, mat);
+            mesh.castShadow = true;
+            return { mesh, curve };
+        }
+
+        spawnElectronBeads(curve, count, colorHex, reverse = false) {
+            const geo = new THREE.SphereGeometry(0.085, 10, 10);
+            const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+            for (let i = 0; i < count; i++) {
+                const mesh = new THREE.Mesh(geo, mat);
+                this.scene.add(mesh);
+                this.electrons.push({
+                    mesh,
+                    curve,
+                    t: i / count,
+                    reverse,
+                });
+            }
+        }
+
+        // =========================================================================
+        // 1. MODUL EBT-01: SOLAR PV BENCHMARK STUDIO
+        // =========================================================================
+        buildSolarPvScene() {
+            // 1. Sun & Photon Emitter
+            const sunGroup = new THREE.Group();
+            sunGroup.position.set(2.5, 6.2, -1.8);
+            const sunCore = new THREE.Mesh(
+                new THREE.SphereGeometry(0.68, 24, 24),
+                new THREE.MeshBasicMaterial({ color: 0xffd154 })
+            );
+            sunGroup.add(sunCore);
+
+            const sunHalo = new THREE.Mesh(
+                new THREE.RingGeometry(0.82, 1.02, 32),
+                new THREE.MeshBasicMaterial({ color: 0xffb703, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
+            );
+            sunGroup.add(sunHalo);
+            this.scene.add(sunGroup);
+            this.solarRefs.sunGroup = sunGroup;
+            this.solarRefs.sunHalo = sunHalo;
+
+            // Photon droplets traveling from sun toward panel pivot
+            const photonGeo = new THREE.SphereGeometry(0.08, 8, 8);
+            const photonMat = new THREE.MeshBasicMaterial({ color: 0xffdb6e, transparent: true, opacity: 0.9 });
+            for (let i = 0; i < 12; i++) {
+                const pMesh = new THREE.Mesh(photonGeo, photonMat.clone());
+                pMesh.position.set((Math.random() - 0.5) * 2.2, 2 + Math.random() * 3.5, (Math.random() - 0.5) * 1.8);
+                this.scene.add(pMesh);
+                this.photons.push({
+                    mesh: pMesh,
+                    progress: i / 12,
+                    offsetX: (Math.random() - 0.5) * 1.9,
+                    offsetZ: (Math.random() - 0.5) * 1.2,
+                });
+            }
+
+            this.registerInspectable('sun', {
+                title: 'Matahari & Foton Radiasi (G)',
+                shortLabel: 'FOTON (G)',
+                badge: 'SUMBER RADIASI',
+                categoryColor: '#d97706',
+                spec: 'Spektrum AM1.5 | Puncak 1.000 W/m²',
+                desc: 'Mengirimkan paket energi foton menuju permukaan silikon. Makin tegak sudut datang sinar matahari (cos θ ≈ 1), makin tinggi iradiasi efektif yang ditangkap.',
+                camPos: [5.5, 7.0, 7.5],
+                camTarget: [0, 3.6, 0],
+            }, sunGroup, new THREE.Vector3(0, 0.95, 0));
+
+            // 2. Solar Array Pivot Assembly (Frame + Panel Surface + Junction Box)
+            const tiltPivot = new THREE.Group();
+            tiltPivot.position.set(-1.5, 2.05, 0);
+            this.scene.add(tiltPivot);
+            this.solarRefs.tiltPivot = tiltPivot;
+
+            // 2A. PV Silicon Cell Surface
+            const pvSurfaceGroup = new THREE.Group();
+            const cellTex = this.createPvCellTexture();
+            const pvGeo = new THREE.BoxGeometry(3.4, 0.09, 2.4);
+            const pvMat = new THREE.MeshStandardMaterial({
+                map: cellTex,
+                roughness: 0.25,
+                metalness: 0.35,
+            });
+            const pvMesh = new THREE.Mesh(pvGeo, pvMat);
+            pvMesh.castShadow = true;
+            pvMesh.receiveShadow = true;
+            pvSurfaceGroup.add(pvMesh);
+
+            // Thermal stress glow overlay sheet
+            const heatGeo = new THREE.PlaneGeometry(3.34, 2.34);
+            const heatMat = new THREE.MeshBasicMaterial({
+                color: 0xff4d4d,
+                transparent: true,
+                opacity: 0.0,
+                depthWrite: false,
+            });
+            const heatOverlay = new THREE.Mesh(heatGeo, heatMat);
+            heatOverlay.rotation.x = -Math.PI / 2;
+            heatOverlay.position.y = 0.052;
+            pvSurfaceGroup.add(heatOverlay);
+            this.solarRefs.heatOverlay = heatOverlay;
+
+            tiltPivot.add(pvSurfaceGroup);
+
+            this.registerInspectable('pv_surface', {
+                title: 'Sel Surya Silikon P-N Junction',
+                shortLabel: 'SEL P-N',
+                badge: 'KONVERSI PV',
+                categoryColor: '#0284c7',
+                spec: 'Monokristalin | Koef. Suhu -0.45%/°C',
+                desc: 'Mengubah energi foton menjadi arus listrik searah (Isc proporsional dengan G). Namun kenaikan suhu sel di atas 25°C menaikkan rekombinasi pembawa muatan sehingga Voc dan efisiensi menurun.',
+                camPos: [-0.8, 4.9, 5.2],
+                camTarget: [-1.5, 2.1, 0],
+            }, pvSurfaceGroup, new THREE.Vector3(0, 0.45, 0));
+
+            // 2B. Aluminium Frame & Tilting Pedestal Rack
+            const rackGroup = new THREE.Group();
+            const metalMat = new THREE.MeshStandardMaterial({ color: 0xb8c0c8, roughness: 0.38, metalness: 0.72 });
+            const edgeFB = new THREE.BoxGeometry(3.56, 0.14, 0.08);
+            const frontBar = new THREE.Mesh(edgeFB, metalMat);
+            frontBar.position.set(0, 0, 1.24);
+            const backBar = new THREE.Mesh(edgeFB, metalMat);
+            backBar.position.set(0, 0, -1.24);
+            const edgeLR = new THREE.BoxGeometry(0.08, 0.14, 2.56);
+            const leftBar = new THREE.Mesh(edgeLR, metalMat);
+            leftBar.position.set(-1.74, 0, 0);
+            const rightBar = new THREE.Mesh(edgeLR, metalMat);
+            rightBar.position.set(1.74, 0, 0);
+            rackGroup.add(frontBar, backBar, leftBar, rightBar);
+            tiltPivot.add(rackGroup);
+
+            // Static support pillar below pivot
+            const baseStandGroup = new THREE.Group();
+            baseStandGroup.position.set(-1.5, 0, 0);
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 2.05, 16), metalMat);
+            post.position.y = 1.02;
+            post.castShadow = true;
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.16, 1.4), new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.85 }));
+            plinth.position.y = 0.08;
+            plinth.receiveShadow = true;
+            baseStandGroup.add(post, plinth);
+            this.scene.add(baseStandGroup);
+
+            this.registerInspectable('frame_rack', {
+                title: 'Rangka Tilt & Celah Ventilasi Udara',
+                shortLabel: 'RANGKA TILT',
+                badge: 'STRUKTUR & TERMAL',
+                categoryColor: '#475569',
+                spec: 'Aluminium Anodized | Kemiringan 0°–60°',
+                desc: 'Menyangga sudut tilt panel surya agar sejajar optimal dengan lintasan matahari Nusantara (~10°–15°), sekaligus memberi ruang konveksi udara di kolong panel untuk melepas panas.',
+                camPos: [-4.8, 3.3, 4.4],
+                camTarget: [-1.5, 1.3, 0],
+            }, baseStandGroup, new THREE.Vector3(-0.9, 1.2, 0.7));
+
+            // 2C. Junction Box & Bypass Diode mounted under panel
+            const jboxGroup = new THREE.Group();
+            jboxGroup.position.set(0, -0.14, -0.65);
+            const jboxMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.65, 0.16, 0.42),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
+            );
+            const diodeLed = new THREE.Mesh(
+                new THREE.SphereGeometry(0.065, 12, 12),
+                new THREE.MeshBasicMaterial({ color: 0x22c55e })
+            );
+            diodeLed.position.set(0.22, -0.02, 0.14);
+            jboxGroup.add(jboxMesh, diodeLed);
+            tiltPivot.add(jboxGroup);
+            this.solarRefs.diodeLed = diodeLed;
+
+            this.registerInspectable('junction_box', {
+                title: 'Junction Box & Dioda Bypass',
+                shortLabel: 'DIODA BYPASS',
+                badge: 'PROTEKSI HOTSPOT',
+                categoryColor: '#dc2626',
+                spec: 'Rating IP67 | Dioda Schottky Paralel',
+                desc: 'Menghubungkan string sel surya ke kabel keluaran serta mengalihkan arus melalui jalur bypass ketika sebagian sel tertutup bayangan atau kotoran (mencegah hotspot merusak modul).',
+                camPos: [-3.8, 2.2, -3.9],
+                camTarget: [-1.5, 1.7, -0.4],
+            }, jboxGroup, new THREE.Vector3(0, -0.2, -0.35));
+
+            // 3. DC Conduit Cables + Moving Electron Beads
+            const cablesGroup = new THREE.Group();
+            const posPath = [
+                [-1.35, 1.8, -0.4], [-1.35, 0.16, -0.2], [0.4, 0.16, -0.2], [1.6, 0.45, 0.25], [1.85, 0.95, 0.3],
+            ];
+            const negPath = [
+                [-1.65, 1.8, -0.4], [-1.65, 0.12, 0.12], [0.4, 0.12, 0.12], [1.5, 0.35, 0.45], [1.75, 0.95, 0.45],
+            ];
+            const loadPath = [
+                [2.6, 0.85, 0.2], [3.5, 0.16, 0.2], [4.45, 0.16, -0.2], [4.65, 0.75, -0.2],
+            ];
+            const cablePos = this.createTubeLine(posPath, 0xd9483b, 0.048);
+            const cableNeg = this.createTubeLine(negPath, 0x1d4ed8, 0.048);
+            const cableLoad = this.createTubeLine(loadPath, 0x0f766e, 0.052);
+            cablesGroup.add(cablePos.mesh, cableNeg.mesh, cableLoad.mesh);
+            this.scene.add(cablesGroup);
+
+            this.spawnElectronBeads(cablePos.curve, 8, 0xffd166);
+            this.spawnElectronBeads(cableLoad.curve, 6, 0x38bdf8);
+
+            this.registerInspectable('cables_dc', {
+                title: 'Kabel Surya DC & Aliran Elektron',
+                shortLabel: 'KABEL DC',
+                badge: 'TRANSMISI ARUS',
+                categoryColor: '#e66858',
+                spec: 'Kabel PV 4mm² Tahan UV (+/-)',
+                desc: 'Menyalurkan arus listrik searah (DC) dari modul PV menuju kontroler MPPT. Kecepatan butiran elektron memvisualisasikan besar daya sesaat yang mengalir.',
+                camPos: [0.3, 3.0, 4.6],
+                camTarget: [0.2, 0.4, 0.2],
+            }, cablesGroup, new THREE.Vector3(0.2, 0.35, 0.15));
+
+            // 4. MPPT Controller & Inverter Cabinet with Live Canvas Screen
+            const mpptGroup = new THREE.Group();
+            mpptGroup.position.set(2.15, 0, 0.25);
+
+            const cabinetBase = new THREE.Mesh(
+                new THREE.BoxGeometry(1.15, 1.45, 0.85),
+                new THREE.MeshStandardMaterial({ color: 0x134035, roughness: 0.42, metalness: 0.18 })
+            );
+            cabinetBase.position.y = 0.725;
+            cabinetBase.castShadow = true;
+            cabinetBase.receiveShadow = true;
+            mpptGroup.add(cabinetBase);
+
+            const lcdTexObj = this.createTelemetryCanvasTexture(256, 160);
+            this.solarRefs.lcd = lcdTexObj;
+            const lcdPlane = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.86, 0.56),
+                new THREE.MeshBasicMaterial({ map: lcdTexObj.tex })
+            );
+            lcdPlane.position.set(0, 1.02, 0.435);
+            mpptGroup.add(lcdPlane);
+
+            const dialRing = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.14, 0.14, 0.08, 16),
+                new THREE.MeshStandardMaterial({ color: 0xf4b942, metalness: 0.5, roughness: 0.3 })
+            );
+            dialRing.rotation.x = Math.PI / 2;
+            dialRing.position.set(0, 0.46, 0.43);
+            mpptGroup.add(dialRing);
+
+            this.scene.add(mpptGroup);
+
+            this.registerInspectable('mppt_inverter', {
+                title: 'Kontroler MPPT & Inverter DC-AC',
+                shortLabel: 'MPPT UNIT',
+                badge: 'PELACAK DAYA PUNCAK',
+                categoryColor: '#134035',
+                spec: 'Efisiensi Konversi ~96% | Pelacak MPP',
+                desc: 'Menjaga titik kerja tegangan panel tepat di Vmp agar perkalian V × I selalu maksimum (Pmax) meskipun iradiasi dan temperatur berubah-ubah.',
+                camPos: [3.2, 2.7, 4.4],
+                camTarget: [2.15, 0.8, 0.25],
+            }, mpptGroup, new THREE.Vector3(0, 1.65, 0.15));
+
+            // 5. Load: Village Agricultural Irrigation Pump House & Spinning Water Turbine
+            const pumpGroup = new THREE.Group();
+            pumpGroup.position.set(4.85, 0, -0.2);
+
+            const tankMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.75, 0.75, 1.15, 24),
+                new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.35 })
+            );
+            tankMesh.position.set(0, 0.58, 0);
+            tankMesh.castShadow = true;
+            pumpGroup.add(tankMesh);
+
+            const capMesh = new THREE.Mesh(
+                new THREE.ConeGeometry(0.82, 0.38, 24),
+                new THREE.MeshStandardMaterial({ color: 0xe66858, roughness: 0.6 })
+            );
+            capMesh.position.set(0, 1.32, 0);
+            pumpGroup.add(capMesh);
+
+            // Spinning impeller gauge on top of tank
+            const rotorGroup = new THREE.Group();
+            rotorGroup.position.set(0, 1.56, 0);
+            const bladeGeo = new THREE.BoxGeometry(0.95, 0.06, 0.16);
+            const bladeMat = new THREE.MeshStandardMaterial({ color: 0xf4b942 });
+            const b1 = new THREE.Mesh(bladeGeo, bladeMat);
+            const b2 = new THREE.Mesh(bladeGeo, bladeMat);
+            b2.rotation.y = Math.PI / 2;
+            rotorGroup.add(b1, b2);
+            pumpGroup.add(rotorGroup);
+            this.solarRefs.pumpRotor = rotorGroup;
+
+            // Pipe discharge splash disk
+            const poolMesh = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.95, 1.0, 0.14, 20),
+                new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.25 })
+            );
+            poolMesh.position.set(0, 0.07, 1.1);
+            pumpGroup.add(poolMesh);
+
+            this.scene.add(pumpGroup);
+
+            this.registerInspectable('pump_house', {
+                title: 'Beban Nyata: Pompa Irigasi Mikro',
+                shortLabel: 'POMPA AIR',
+                badge: 'BEBAN DESA',
+                categoryColor: '#0284c7',
+                spec: 'Target Misi ≥ 185 W untuk Debit Penuh',
+                desc: 'Pompa air pertanian membutuhkan daya mekanik stabil ≥ 185 W dari panel surya. Kecepatan putaran turbin di atas tandon langsung mencerminkan daya listrik nyata.',
+                camPos: [7.4, 3.2, 4.2],
+                camTarget: [4.85, 0.9, 0.1],
+            }, pumpGroup, new THREE.Vector3(0, 1.85, 0));
+        }
+
+        // =========================================================================
+        // 2. MODUL EBT-02: BATTERY ESS MICROGRID STUDIO
+        // =========================================================================
+        buildBatteryEssScene() {
+            // 1. Rooftop PV Array Input
+            const pvGroup = new THREE.Group();
+            pvGroup.position.set(-4.3, 0, -0.3);
+
+            const pole = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.12, 0.16, 1.9, 12),
+                new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 })
+            );
+            pole.position.y = 0.95;
+            pole.castShadow = true;
+
+            const panel = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 0.08, 1.8),
+                new THREE.MeshStandardMaterial({ map: this.createPvCellTexture(), roughness: 0.28 })
+            );
+            panel.position.y = 1.95;
+            panel.rotation.x = 0.35;
+            panel.castShadow = true;
+            pvGroup.add(pole, panel);
+            this.scene.add(pvGroup);
+            this.batteryRefs.pvPanel = panel;
+
+            this.registerInspectable('ess_sun_pv', {
+                title: 'Array Panel Surya Atap (PV Input)',
+                shortLabel: 'PV ARRAY',
+                badge: 'PEMBANGKIT SIANG',
+                categoryColor: '#0284c7',
+                spec: 'Keluaran Siang ~240 Wp',
+                desc: 'Menyuplai energi utama saat mode Siang untuk sekaligus mengisi baterai LiFePO4 dan menghidupkan beban Posyandu. Pada mode Malam, keluaran PV turun menjadi 0 W.',
+                camPos: [-6.4, 3.9, 4.2],
+                camTarget: [-4.3, 1.4, -0.2],
+            }, pvGroup, new THREE.Vector3(0, 2.3, 0));
+
+            // 2. Solar Charge Controller (SCC: MPPT vs PWM)
+            const sccGroup = new THREE.Group();
+            sccGroup.position.set(-1.3, 0, 0.1);
+
+            const sccPedestal = new THREE.Mesh(
+                new THREE.BoxGeometry(1.3, 1.55, 0.72),
+                new THREE.MeshStandardMaterial({ color: 0x134035, roughness: 0.45 })
+            );
+            sccPedestal.position.y = 0.78;
+            sccPedestal.castShadow = true;
+            sccGroup.add(sccPedestal);
+
+            const lcdTexObj = this.createTelemetryCanvasTexture(256, 160);
+            this.batteryRefs.lcd = lcdTexObj;
+            const sccScreen = new THREE.Mesh(
+                new THREE.PlaneGeometry(1.0, 0.65),
+                new THREE.MeshBasicMaterial({ map: lcdTexObj.tex })
+            );
+            sccScreen.position.set(0, 1.05, 0.37);
+            sccGroup.add(sccScreen);
+            this.scene.add(sccGroup);
+
+            this.registerInspectable('scc_controller', {
+                title: 'Solar Charge Controller (MPPT vs PWM)',
+                shortLabel: 'SCC CONTROLLER',
+                badge: 'MANAJEMEN DAYA',
+                categoryColor: '#134035',
+                spec: 'Efisiensi MPPT 96% vs PWM ~74%',
+                desc: 'Mengatur profil pengisian baterai (Bulk -> Absorption -> Float). MPPT mengonversi kelebihan tegangan panel menjadi arus ekstra sehingga baterai terisi jauh lebih cepat.',
+                camPos: [-1.1, 2.8, 4.8],
+                camTarget: [-1.3, 0.95, 0.1],
+            }, sccGroup, new THREE.Vector3(0, 1.75, 0.1));
+
+            // 3. Battery LiFePO4 Bank + Liquid Level Visualization
+            const batGroup = new THREE.Group();
+            batGroup.position.set(1.55, 0, -0.15);
+
+            const chassis = new THREE.Mesh(
+                new THREE.BoxGeometry(1.6, 1.65, 1.15),
+                new THREE.MeshPhysicalMaterial({
+                    color: 0xdbeafe,
+                    transparent: true,
+                    opacity: 0.36,
+                    roughness: 0.15,
+                    metalness: 0.1,
+                })
+            );
+            chassis.position.y = 0.85;
+            batGroup.add(chassis);
+
+            const coreGeo = new THREE.BoxGeometry(1.32, 1.35, 0.9);
+            coreGeo.translate(0, 0.675, 0);
+            const coreMat = new THREE.MeshStandardMaterial({
+                color: 0x22c55e,
+                emissive: 0x16a34a,
+                emissiveIntensity: 0.35,
+                roughness: 0.3,
+            });
+            const liquidCore = new THREE.Mesh(coreGeo, coreMat);
+            liquidCore.position.y = 0.16;
+            batGroup.add(liquidCore);
+            this.batteryRefs.liquidCore = liquidCore;
+
+            const basePlate = new THREE.Mesh(
+                new THREE.BoxGeometry(1.75, 0.14, 1.28),
+                new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 })
+            );
+            basePlate.position.y = 0.07;
+            basePlate.receiveShadow = true;
+            batGroup.add(basePlate);
+            this.scene.add(batGroup);
+
+            this.registerInspectable('battery_bank', {
+                title: 'Bank Baterai LiFePO4 48V 200Ah',
+                shortLabel: 'BATERAI LiFePO4',
+                badge: 'PENYIMPAN ENERGI',
+                categoryColor: '#16a34a',
+                spec: 'Kapasitas 9.6 kWh | Aman 20%–90% SoC',
+                desc: 'Menyimpan energi kimia secara stabil dengan ribuan siklus. Pengosongan di bawah 20% SoC mempercepat degradasi, sementara pengisian >95% tanpa cutoff memicu overcharge.',
+                camPos: [2.6, 3.0, 4.9],
+                camTarget: [1.55, 0.9, -0.15],
+            }, batGroup, new THREE.Vector3(0, 1.9, 0));
+
+            // 4. BMS & Copper Busbar Terminals
+            const bmsGroup = new THREE.Group();
+            bmsGroup.position.set(1.55, 1.68, -0.15);
+
+            const bmsLid = new THREE.Mesh(
+                new THREE.BoxGeometry(1.66, 0.18, 1.2),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 })
+            );
+            const posTerm = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.11, 0.11, 0.18, 16),
+                new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.85, roughness: 0.2 })
+            );
+            posTerm.position.set(-0.48, 0.16, 0.25);
+            const negTerm = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.11, 0.11, 0.18, 16),
+                new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.85, roughness: 0.2 })
+            );
+            negTerm.position.set(0.48, 0.16, 0.25);
+            bmsGroup.add(bmsLid, posTerm, negTerm);
+            this.scene.add(bmsGroup);
+
+            this.registerInspectable('bms_terminals', {
+                title: 'Battery Management System (BMS)',
+                shortLabel: 'BMS & BUSBAR',
+                badge: 'PROTEKSI SEL',
+                categoryColor: '#d97706',
+                spec: 'Balancing Aktif & Cutoff Over-Current',
+                desc: 'Memantau tegangan tiap sel dan arus bersih I_net = I_PV - I_beban, serta memutus rangkaian jika terjadi overcharge atau pemadaman darurat (DoD berlebih).',
+                camPos: [1.6, 4.0, 3.8],
+                camTarget: [1.55, 1.75, -0.15],
+            }, bmsGroup, new THREE.Vector3(0, 0.42, 0.2));
+
+            // 5. Bidirectional Bus Cables
+            const cableGroup = new THREE.Group();
+            const pvToScc = this.createTubeLine([[-4.0, 1.2, -0.2], [-2.8, 0.18, 0.0], [-1.95, 0.65, 0.1]], 0x0284c7, 0.052);
+            const sccToBat = this.createTubeLine([[-0.65, 0.8, 0.1], [0.25, 0.18, -0.1], [0.75, 1.2, -0.1]], 0xf59e0b, 0.055);
+            const batToLoad = this.createTubeLine([[2.35, 1.0, -0.1], [3.3, 0.18, 0.1], [4.15, 0.7, 0.1]], 0x10b981, 0.055);
+            cableGroup.add(pvToScc.mesh, sccToBat.mesh, batToLoad.mesh);
+            this.scene.add(cableGroup);
+
+            this.batteryRefs.pvElectrons = [];
+            this.batteryRefs.batElectrons = [];
+            this.batteryRefs.loadElectrons = [];
+
+            const addChannelElectrons = (curve, arr, color) => {
+                const geo = new THREE.SphereGeometry(0.085, 10, 10);
+                const mat = new THREE.MeshBasicMaterial({ color });
+                for (let i = 0; i < 6; i++) {
+                    const m = new THREE.Mesh(geo, mat);
+                    this.scene.add(m);
+                    arr.push({ mesh: m, curve, t: i / 6 });
+                }
+            };
+            addChannelElectrons(pvToScc.curve, this.batteryRefs.pvElectrons, 0x38bdf8);
+            addChannelElectrons(sccToBat.curve, this.batteryRefs.batElectrons, 0xfbbf24);
+            addChannelElectrons(batToLoad.curve, this.batteryRefs.loadElectrons, 0x34d399);
+
+            this.registerInspectable('ess_cables', {
+                title: 'Bus DC Dua Arah (Charge & Discharge)',
+                shortLabel: 'BUS DC',
+                badge: 'ALIRAN ENERGI',
+                categoryColor: '#e66858',
+                spec: 'Bus DC 48V | Arah Arus Dinamis',
+                desc: 'Menghubungkan aliran listrik saat pengisian (siang hari dari PV -> Baterai) dan pelepasan daya (malam hari dari Baterai -> Posyandu).',
+                camPos: [0.3, 3.2, 5.2],
+                camTarget: [0.6, 0.5, 0.1],
+            }, cableGroup, new THREE.Vector3(-0.3, 0.55, 0.05));
+
+            // 6. Critical Village Load: Posyandu Nusantara
+            const loadGroup = new THREE.Group();
+            loadGroup.position.set(4.8, 0, 0.1);
+
+            const wall = new THREE.Mesh(
+                new THREE.BoxGeometry(1.75, 1.35, 1.45),
+                new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.78 })
+            );
+            wall.position.y = 0.68;
+            wall.castShadow = true;
+            wall.receiveShadow = true;
+
+            const roof = new THREE.Mesh(
+                new THREE.ConeGeometry(1.42, 0.85, 4),
+                new THREE.MeshStandardMaterial({ color: 0xe66858, roughness: 0.65 })
+            );
+            roof.rotation.y = Math.PI / 4;
+            roof.position.y = 1.75;
+            roof.castShadow = true;
+
+            const windowMat = new THREE.MeshStandardMaterial({
+                color: 0xffd166,
+                emissive: 0xffb703,
+                emissiveIntensity: 0.8,
+            });
+            const winFront = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.48), windowMat);
+            winFront.position.set(0, 0.78, 0.735);
+            const crossBadge = new THREE.Mesh(
+                new THREE.BoxGeometry(0.28, 0.28, 0.06),
+                new THREE.MeshStandardMaterial({ color: 0xef4444 })
+            );
+            crossBadge.position.set(0, 1.22, 0.73);
+
+            loadGroup.add(wall, roof, winFront, crossBadge);
+            this.scene.add(loadGroup);
+            this.batteryRefs.windowMat = windowMat;
+
+            this.registerInspectable('posyandu_load', {
+                title: 'Beban Kritis: Posyandu & Rantai Dingin Vaksin',
+                shortLabel: 'POSYANDU',
+                badge: 'BEBAN DESA',
+                categoryColor: '#e11d48',
+                spec: 'Kulkas Vaksin + Lampu Klinik (50–350 W)',
+                desc: 'Fasilitas kesehatan desa bergantung penuh pada pasokan baterai di malam hari. Jika SoC turun di bawah 10%, lampu Posyandu padam (blackout).',
+                camPos: [7.6, 3.3, 4.4],
+                camTarget: [4.8, 0.9, 0.1],
+            }, loadGroup, new THREE.Vector3(0, 2.25, 0));
+        }
+
+        // =========================================================================
+        // POINTER INTERACTION (HOVER HIGHLIGHT + CLICK TO INSPECT)
+        // =========================================================================
+        bindPointerAndResizeEvents() {
+            const dom = this.renderer.domElement;
+
+            const getHitKey = (clientX, clientY) => {
+                const rect = dom.getBoundingClientRect();
+                const mouse = new THREE.Vector2(
+                    ((clientX - rect.left) / rect.width) * 2 - 1,
+                    -((clientY - rect.top) / rect.height) * 2 + 1
+                );
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(mouse, this.camera);
+                const hits = raycaster.intersectObjects(this.raycastTargets, false);
+                if (hits.length > 0) {
+                    return hits[0].object.userData.inspectKey || null;
+                }
+                return null;
+            };
+
+            const onPointerMove = (e) => {
+                const key = getHitKey(e.clientX, e.clientY);
+                if (key !== this.hoveredKey) {
+                    this.setHoveredKey(key);
+                }
+                dom.style.cursor = key ? 'pointer' : 'grab';
+            };
+
+            const onPointerDown = (e) => {
+                this.pointerDownPos = { x: e.clientX, y: e.clientY };
+                if (!this.hoveredKey) {
+                    dom.style.cursor = 'grabbing';
+                }
+            };
+
+            const onPointerUp = (e) => {
+                const dx = e.clientX - this.pointerDownPos.x;
+                const dy = e.clientY - this.pointerDownPos.y;
+                if (Math.hypot(dx, dy) < 6) {
+                    const key = getHitKey(e.clientX, e.clientY);
+                    if (key) {
+                        this.focusByKey(key);
+                    }
+                }
+            };
+
+            dom.addEventListener('pointermove', onPointerMove);
+            dom.addEventListener('pointerdown', onPointerDown);
+            dom.addEventListener('pointerup', onPointerUp);
+
+            this.boundHandlers = { dom, onPointerMove, onPointerDown, onPointerUp };
+
+            this.resizeObserver = new ResizeObserver(() => this.handleResize());
+            this.resizeObserver.observe(this.container);
+        }
+
+        handleResize() {
+            if (!this.container || !this.renderer || !this.camera) {
+                return;
+            }
+            const width = Math.max(320, this.container.clientWidth);
+            const height = Math.max(320, this.container.clientHeight);
+            this.camera.aspect = width / height;
+            this.camera.updateProjectionMatrix();
+            this.renderer.setSize(width, height);
+            this.pushProjectedAnchors(true);
+        }
+
+        setHoveredKey(key) {
+            this.hoveredKey = key;
+            Object.values(this.inspectables).forEach((item) => {
+                const isActive = item.key === key || item.key === this.selectedKey;
+                item.meshes.forEach((m) => {
+                    if (m.material && m.material.emissive) {
+                        if (isActive) {
+                            m.material.emissive.setHex(item.key === this.selectedKey ? 0xe66858 : 0xf4b942);
+                            m.material.emissiveIntensity = item.key === this.selectedKey ? 0.38 : 0.25;
+                        } else {
+                            m.material.emissive.setHex(m.userData.baseEmissive || 0x000000);
+                            m.material.emissiveIntensity = m.userData.baseEmissiveIntensity || 0;
+                        }
+                    }
+                });
+            });
+        }
+
+        focusByKey(key) {
+            const item = this.inspectables[key];
+            if (!item) {
+                return;
+            }
+            this.selectedKey = key;
+            this.setHoveredKey(this.hoveredKey);
+
+            // Place pulsing selection ring around inspected component
+            const worldPos = item.group.getWorldPosition(new THREE.Vector3());
+            this.selectionRing.position.set(worldPos.x, 0.035, worldPos.z);
+            this.selectionRing.visible = true;
+
+            this.camAnim = {
+                targetPos: new THREE.Vector3(...item.camPos),
+                targetLook: new THREE.Vector3(...item.camTarget),
+                progress: 0,
+            };
+
+            if (window.NyakolaAudio && typeof window.NyakolaAudio.playClick === 'function') {
+                window.NyakolaAudio.playClick();
+            }
+
+            if (this.onInspectCb) {
+                this.onInspectCb({
+                    key: item.key,
+                    title: item.title,
+                    shortLabel: item.shortLabel,
+                    badge: item.badge,
+                    categoryColor: item.categoryColor,
+                    spec: item.spec,
+                    desc: item.desc,
+                });
+            }
+        }
+
+        clearInspection() {
+            this.selectedKey = null;
+            this.selectionRing.visible = false;
+            this.setHoveredKey(this.hoveredKey);
         }
 
         setCameraPreset(preset) {
-            const map = {
-                isometrik: { pos: [8.5, 6.2, 10.5], target: [0.5, 0.4, 0] },
-                atas: { pos: [0.5, 13.5, 0.8], target: [0.5, 0, 0] },
-                komponen: this.engineType === 'solar_pv_3d'
-                    ? { pos: [-1.2, 3.8, 4.8], target: [-1.2, 1.0, 0] }
-                    : { pos: [0.4, 2.2, 5.2], target: [0.4, -0.3, 0] },
-                sirkuit: { pos: [1.5, 2.6, 8.8], target: [1.5, -0.5, 0] }
+            const presets = {
+                isometrik: { pos: [9.8, 6.6, 10.6], look: [0.3, 1.35, 0] },
+                atas: { pos: [0.3, 14.2, 2.2], look: [0.3, 0.5, 0] },
+                komponen: { pos: [-4.6, 3.6, 5.4], look: [-1.4, 1.7, 0] },
+                sirkuit: { pos: [3.4, 3.2, 6.2], look: [1.8, 0.95, 0] },
             };
-            const picked = map[preset] || map.isometrik;
-            this.focusCamera(picked.pos, picked.target);
+            const p = presets[preset] || presets.isometrik;
+            this.camAnim = {
+                targetPos: new THREE.Vector3(...p.pos),
+                targetLook: new THREE.Vector3(...p.look),
+                progress: 0,
+            };
         }
 
-        focusCamera(posArr, targetArr) {
-            this.camGoalPos = new THREE.Vector3(posArr[0], posArr[1], posArr[2]);
-            this.camGoalTarget = new THREE.Vector3(targetArr[0], targetArr[1], targetArr[2]);
-        }
-
-        refreshSize() {
-            if (!this.container || !this.renderer || !this.camera) return;
-            const w = this.container.clientWidth;
-            const h = this.container.clientHeight;
-            if (w > 50 && h > 50) {
-                this.camera.aspect = w / h;
-                this.camera.updateProjectionMatrix();
-                this.renderer.setSize(w, h);
+        // =========================================================================
+        // STATE UPDATE (PHYSICS -> VISUALS & LIVE LCD TEXTURES)
+        // =========================================================================
+        updateState(newState = {}) {
+            this.state = { ...this.state, ...newState };
+            if (!this.scene) {
+                return;
             }
-        }
-
-        updateState(newState) {
-            this.state = Object.assign(this.state, newState);
-            if (this.engineType === 'battery_ess_3d') {
-                this.updateMpptLcd();
-            }
-        }
-
-        animate() {
-            this.rafId = requestAnimationFrame(() => this.animate());
-            const now = performance.now() * 0.001;
-
-            if (this.camGoalPos && this.camGoalTarget) {
-                this.camera.position.lerp(this.camGoalPos, 0.08);
-                if (this.controls) {
-                    this.controls.target.lerp(this.camGoalTarget, 0.08);
-                }
-                if (this.camera.position.distanceTo(this.camGoalPos) < 0.08) {
-                    this.camGoalPos = null;
-                    this.camGoalTarget = null;
-                }
-            }
-
-            if (this.controls) this.controls.update();
 
             if (this.engineType === 'solar_pv_3d') {
-                const tiltRad = ((this.state.tiltAngle || 15) * Math.PI) / 180;
-                if (this.solarArrayGroup) {
-                    this.solarArrayGroup.rotation.x += (tiltRad - this.solarArrayGroup.rotation.x) * 0.12;
+                const tiltRad = ((this.state.tiltAngle ?? 15) * Math.PI) / 180;
+                if (this.solarRefs.tiltPivot) {
+                    this.solarRefs.tiltPivot.rotation.z = -tiltRad * 0.65;
                 }
-                const hour = this.state.sunHour || 12;
-                const angle = ((hour - 6) / 12) * Math.PI;
-                const sx = -1.2 - Math.cos(angle) * 7.2;
-                const sy = Math.max(0.8, Math.sin(angle) * 6.8);
-                if (this.sunMesh) this.sunMesh.position.set(sx, sy, -2.5);
-                if (this.sunLight) {
-                    this.sunLight.position.set(sx, sy, 3.2);
-                    this.sunLight.intensity = 0.35 + ((this.state.irradiance || 0) / 1000) * 1.65;
+
+                // Sun arc from 07:00 to 17:00
+                const sunHour = this.state.sunHour ?? 12;
+                const dayNorm = (sunHour - 7) / 10; // 0..1
+                const angle = Math.PI * (0.15 + dayNorm * 0.7);
+                if (this.solarRefs.sunGroup) {
+                    this.solarRefs.sunGroup.position.set(
+                        Math.cos(angle) * -5.2,
+                        2.5 + Math.sin(angle) * 4.5,
+                        -1.6
+                    );
                 }
-                if (this.solarGlassMat) {
-                    const hot = (this.state.temperature || 25) > 48;
-                    this.solarGlassMat.emissive.setHex(hot ? 0x6b1818 : 0x05152b);
+
+                // Thermal derating heat glow on PV panel
+                const temp = this.state.temperature ?? 25;
+                if (this.solarRefs.heatOverlay) {
+                    const heatRatio = Math.max(0, Math.min(1, (temp - 35) / 35));
+                    this.solarRefs.heatOverlay.material.opacity = heatRatio * 0.42;
                 }
-                if (this.photonPoints) {
-                    const attr = this.photonPoints.geometry.attributes.position;
-                    const irr = this.state.irradiance || 0;
-                    this.photonPoints.visible = irr > 20;
-                    const spd = 0.025 + (irr / 1000) * 0.14;
-                    for (let i = 0; i < attr.count; i++) {
-                        let y = attr.getY(i) - spd;
-                        if (y < 1.2) y = 6.4;
-                        attr.setY(i, y);
-                    }
-                    attr.needsUpdate = true;
+
+                // Diode indicator LED (amber if heavy derating)
+                if (this.solarRefs.diodeLed) {
+                    this.solarRefs.diodeLed.material.color.setHex(temp > 52 ? 0xf59e0b : 0x22c55e);
                 }
+
+                this.refreshSolarLcd();
             } else {
-                const isDay = (this.state.timeMode || 'day') === 'day';
-                this.scene.background.setHex(isDay ? 0x0b241b : 0x05101a);
-                this.scene.fog.color.setHex(isDay ? 0x0b241b : 0x05101a);
-                if (this.sunMesh) this.sunMesh.visible = isDay;
-                if (this.sunLight) this.sunLight.intensity = isDay ? 1.5 : 0.35;
+                const isNight = this.state.timeMode === 'malam';
+                const targetBg = new THREE.Color(isNight ? 0x102030 : 0xf3ede0);
+                this.scene.background.copy(targetBg);
+                this.scene.fog.color.copy(targetBg);
+                if (this.dirLight) {
+                    this.dirLight.intensity = isNight ? 0.35 : 1.35;
+                    this.hemiLight.intensity = isNight ? 0.42 : 0.92;
+                }
+                if (this.groundMesh) {
+                    this.groundMesh.material.color.setHex(isNight ? 0x1e3448 : 0xeae3cf);
+                }
 
-                if (this.batteryLiquid) {
-                    const soc = Math.max(5, Math.min(100, this.state.soc || 50));
-                    const sy = soc / 100;
-                    this.batteryLiquid.scale.y = sy;
-                    this.batteryLiquid.position.y = -0.95 + sy * 0.95;
+                // Liquid battery level + semantic color
+                const soc = Math.max(3, Math.min(100, this.state.soc ?? 50));
+                if (this.batteryRefs.liquidCore) {
+                    this.batteryRefs.liquidCore.scale.y = soc / 100;
+                    const colorHex = soc <= 15 ? 0xef4444 : soc >= 94 ? 0xf59e0b : 0x22c55e;
+                    this.batteryRefs.liquidCore.material.color.setHex(colorHex);
+                    this.batteryRefs.liquidCore.material.emissive.setHex(colorHex);
+                }
 
-                    if (this.state.chargerType === 'direct' && isDay && soc > 85) {
-                        this.batteryLiquid.material.color.setHex(0xef4444);
-                        this.batteryLiquid.material.emissive.setHex(0x7f1d1d);
-                    } else if (soc < 22) {
-                        this.batteryLiquid.material.color.setHex(0xf59e0b);
-                        this.batteryLiquid.material.emissive.setHex(0x78350f);
-                    } else {
-                        this.batteryLiquid.material.color.setHex(0x398b60);
-                        this.batteryLiquid.material.emissive.setHex(0x14532d);
-                    }
+                // Posyandu window glow (blackout if soc <= 10 at night)
+                if (this.batteryRefs.windowMat) {
+                    const blackout = (this.state.soc ?? 50) <= 10 && isNight;
+                    this.batteryRefs.windowMat.emissiveIntensity = blackout ? 0.0 : isNight ? 1.1 : 0.35;
+                    this.batteryRefs.windowMat.color.setHex(blackout ? 0x1e293b : 0xffd166);
+                }
+
+                this.refreshBatteryLcd();
+            }
+        }
+
+        refreshSolarLcd() {
+            const lcd = this.solarRefs.lcd;
+            if (!lcd) {
+                return;
+            }
+            const { ctx, tex } = lcd;
+            ctx.fillStyle = '#09241e';
+            ctx.fillRect(0, 0, 256, 160);
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(4, 4, 248, 152);
+
+            ctx.fillStyle = '#9ca3af';
+            ctx.font = 'bold 16px monospace';
+            ctx.fillText('NYAKOLA MPPT 3.0', 18, 28);
+
+            ctx.fillStyle = '#f4b942';
+            ctx.font = 'bold 34px monospace';
+            ctx.fillText(`${Number(this.state.powerOutput ?? 0).toFixed(1)} W`, 18, 72);
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = '18px monospace';
+            ctx.fillText(`Vmp: ${Number(this.state.vmp ?? 0).toFixed(1)} V`, 18, 108);
+            ctx.fillText(`Imp: ${Number(this.state.imp ?? 0).toFixed(2)} A`, 18, 134);
+            tex.needsUpdate = true;
+        }
+
+        refreshBatteryLcd() {
+            const lcd = this.batteryRefs.lcd;
+            if (!lcd) {
+                return;
+            }
+            const { ctx, tex } = lcd;
+            ctx.fillStyle = '#09241e';
+            ctx.fillRect(0, 0, 256, 160);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(4, 4, 248, 152);
+
+            ctx.fillStyle = '#fcd34d';
+            ctx.font = 'bold 17px monospace';
+            ctx.fillText(`${String(this.state.chargerType || 'mppt').toUpperCase()} | ${String(this.state.chargeStage || 'BULK')}`, 16, 30);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 32px monospace';
+            ctx.fillText(`SoC ${Number(this.state.soc ?? 0).toFixed(0)}%`, 16, 76);
+
+            const net = Number(this.state.netCurrent ?? 0);
+            ctx.fillStyle = net >= 0 ? '#34d399' : '#f87171';
+            ctx.font = 'bold 20px monospace';
+            ctx.fillText(`I_net: ${net >= 0 ? '+' : ''}${net.toFixed(1)} A`, 16, 114);
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = '15px monospace';
+            ctx.fillText(`MODE: ${String(this.state.timeMode || 'siang').toUpperCase()}`, 16, 140);
+            tex.needsUpdate = true;
+        }
+
+        // =========================================================================
+        // ANIMATION LOOP & 3D->2D HOTSPOT PIN PROJECTION
+        // =========================================================================
+        animate() {
+            this.animFrameId = requestAnimationFrame(() => this.animate());
+            if (!this.renderer || !this.scene || !this.camera) {
+                return;
+            }
+
+            const dt = Math.min(0.05, this.clock.getDelta());
+            const elapsed = this.clock.elapsedTime;
+
+            // Smooth camera transitions
+            if (this.camAnim && this.controls) {
+                this.camAnim.progress += dt * 3.0;
+                const alpha = Math.min(1, this.camAnim.progress);
+                this.camera.position.lerp(this.camAnim.targetPos, 0.12);
+                this.controls.target.lerp(this.camAnim.targetLook, 0.12);
+                if (alpha >= 1 && this.camera.position.distanceTo(this.camAnim.targetPos) < 0.08) {
+                    this.camAnim = null;
                 }
             }
 
-            const powerFactor = Math.max(0, Math.min(1.4, (this.state.powerOutput || 0) / 260));
-            this.cableFlows.forEach((flow) => {
-                flow.orbs.forEach((item) => {
-                    item.mesh.visible = powerFactor > 0.03;
-                    if (item.mesh.visible) {
-                        const t = (now * (0.2 + powerFactor * 0.65) + item.offset) % 1;
-                        item.mesh.position.copy(flow.curve.getPointAt(t));
-                    }
-                });
-            });
+            if (this.controls) {
+                this.controls.update();
+            }
 
-            this.houseWindows.forEach((w, idx) => {
-                const lit = this.engineType === 'solar_pv_3d'
-                    ? (this.state.powerOutput || 0) >= (idx === 0 ? 90 : 220)
-                    : (this.state.activeLoads || 1) > idx;
-                w.material.color.setHex(lit ? 0xfed13a : 0x334155);
-            });
+            if (this.selectionRing && this.selectionRing.visible) {
+                const s = 1 + Math.sin(elapsed * 4.5) * 0.09;
+                this.selectionRing.scale.set(s, s, 1);
+            }
+
+            if (this.engineType === 'solar_pv_3d') {
+                const irr = this.state.irradiance ?? 0;
+                const power = this.state.powerOutput ?? 0;
+
+                if (this.solarRefs.sunHalo) {
+                    this.solarRefs.sunHalo.lookAt(this.camera.position);
+                    const pulse = 1 + Math.sin(elapsed * 2.5) * 0.05;
+                    this.solarRefs.sunHalo.scale.setScalar(pulse);
+                }
+
+                // Animate photons traveling from sun toward panel
+                const sunPos = this.solarRefs.sunGroup ? this.solarRefs.sunGroup.position : new THREE.Vector3(0, 6, 0);
+                this.photons.forEach((p) => {
+                    p.mesh.visible = irr > 60;
+                    if (!p.mesh.visible) {
+                        return;
+                    }
+                    p.progress = (p.progress + dt * (0.3 + irr / 1800)) % 1;
+                    p.mesh.position.set(
+                        THREE.MathUtils.lerp(sunPos.x, -1.5 + p.offsetX, p.progress),
+                        THREE.MathUtils.lerp(sunPos.y, 2.15, p.progress),
+                        THREE.MathUtils.lerp(sunPos.z, p.offsetZ, p.progress)
+                    );
+                });
+
+                // Animate DC electrons
+                const eSpeed = Math.max(0, power / 240) * 0.7;
+                this.electrons.forEach((e) => {
+                    e.mesh.visible = eSpeed > 0.03;
+                    if (!e.mesh.visible) {
+                        return;
+                    }
+                    e.t = (e.t + dt * eSpeed) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+
+                // Spin water pump rotor proportional to power
+                if (this.solarRefs.pumpRotor) {
+                    this.solarRefs.pumpRotor.rotation.y += dt * (power / 35);
+                }
+            } else {
+                const isDay = this.state.timeMode !== 'malam';
+                const net = this.state.netCurrent ?? 0;
+                const loads = this.state.activeLoads ?? 0;
+                const blackout = (this.state.soc ?? 50) <= 10 && !isDay;
+
+                (this.batteryRefs.pvElectrons || []).forEach((e) => {
+                    e.mesh.visible = isDay;
+                    if (!isDay) {
+                        return;
+                    }
+                    e.t = (e.t + dt * 0.45) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+
+                (this.batteryRefs.batElectrons || []).forEach((e) => {
+                    const flowing = Math.abs(net) > 0.4 && !blackout;
+                    e.mesh.visible = flowing;
+                    if (!flowing) {
+                        return;
+                    }
+                    const dir = net >= 0 ? 1 : -1;
+                    e.t = (e.t + dt * Math.min(0.9, Math.abs(net) / 14) * dir + 1) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+
+                (this.batteryRefs.loadElectrons || []).forEach((e) => {
+                    const active = loads > 10 && !blackout;
+                    e.mesh.visible = active;
+                    if (!active) {
+                        return;
+                    }
+                    e.t = (e.t + dt * Math.min(0.85, loads / 300)) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+            }
 
             this.renderer.render(this.scene, this.camera);
+
+            const now = performance.now();
+            if (now - this.lastAnchorPush > 45) {
+                this.lastAnchorPush = now;
+                this.pushProjectedAnchors(false);
+            }
         }
 
-        drawCurve(canvasId) {
+        pushProjectedAnchors() {
+            if (!this.onAnchorsCb || !this.camera || !this.container) {
+                return;
+            }
+            const width = this.container.clientWidth || 800;
+            const height = this.container.clientHeight || 600;
+            const pins = [];
+
+            Object.values(this.inspectables).forEach((item) => {
+                const worldAnchor = new THREE.Vector3();
+                item.group.getWorldPosition(worldAnchor);
+                worldAnchor.add(item.anchorLocal);
+
+                const projected = worldAnchor.clone().project(this.camera);
+                const visible = projected.z > -1 && projected.z < 1;
+                const xPct = ((projected.x * 0.5 + 0.5) * 100);
+                const yPct = ((-projected.y * 0.5 + 0.5) * 100);
+
+                if (visible && xPct > 4 && xPct < 94 && yPct > 8 && yPct < 88) {
+                    pins.push({
+                        key: item.key,
+                        title: item.title,
+                        shortLabel: item.shortLabel,
+                        categoryColor: item.categoryColor,
+                        xPct: Number(xPct.toFixed(2)),
+                        yPct: Number(yPct.toFixed(2)),
+                        selected: this.selectedKey === item.key,
+                        hovered: this.hoveredKey === item.key,
+                    });
+                }
+            });
+
+            this.onAnchorsCb(pins);
+        }
+
+        // =========================================================================
+        // 2D TELEMETRY CURVE PLOTTER (I-V/P-V OR SoC CHARGING CURVE)
+        // =========================================================================
+        drawCurve(canvasId, engineType, sim) {
             const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
+            if (!canvas) {
+                return;
+            }
             const ctx = canvas.getContext('2d');
             const w = canvas.width;
             const h = canvas.height;
-            ctx.clearRect(0, 0, w, h);
 
-            ctx.fillStyle = '#092218';
+            // Warm paper card chart canvas
+            ctx.fillStyle = '#FAF6EC';
             ctx.fillRect(0, 0, w, h);
 
-            ctx.strokeStyle = 'rgba(233, 242, 223, 0.12)';
+            // Grid lines
+            ctx.strokeStyle = 'rgba(19, 64, 53, 0.1)';
             ctx.lineWidth = 1;
-            for (let x = 44; x < w - 16; x += 50) {
-                ctx.beginPath(); ctx.moveTo(x, 16); ctx.lineTo(x, h - 26); ctx.stroke();
+            for (let gx = 40; gx < w - 16; gx += 48) {
+                ctx.beginPath();
+                ctx.moveTo(gx, 14);
+                ctx.lineTo(gx, h - 28);
+                ctx.stroke();
             }
-            for (let y = 20; y < h - 26; y += 34) {
-                ctx.beginPath(); ctx.moveTo(44, y); ctx.lineTo(w - 16, y); ctx.stroke();
+            for (let gy = 20; gy < h - 28; gy += 32) {
+                ctx.beginPath();
+                ctx.moveTo(36, gy);
+                ctx.lineTo(w - 14, gy);
+                ctx.stroke();
             }
 
-            ctx.strokeStyle = '#E9F2DF';
-            ctx.lineWidth = 1.6;
+            // Axes
+            ctx.strokeStyle = '#134035';
+            ctx.lineWidth = 1.5;
             ctx.beginPath();
-            ctx.moveTo(44, 16); ctx.lineTo(44, h - 26); ctx.lineTo(w - 16, h - 26);
+            ctx.moveTo(36, 12);
+            ctx.lineTo(36, h - 28);
+            ctx.lineTo(w - 14, h - 28);
             ctx.stroke();
 
-            if (this.engineType === 'solar_pv_3d') {
-                const voc = Math.max(0, this.state.voc || 0);
-                const isc = Math.max(0, this.state.isc || 0);
-                const vmp = this.state.vmp || 0;
-                const imp = this.state.imp || 0;
+            const plotW = w - 56;
+            const plotH = h - 46;
 
-                if (isc > 0.05 && voc > 1) {
-                    ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 2.4;
-                    ctx.beginPath();
-                    for (let i = 0; i <= 50; i++) {
-                        const r = i / 50;
-                        const v = r * voc;
-                        const cur = isc * (1 - Math.pow(r, 4.5));
-                        const px = 44 + (v / 45) * (w - 70);
-                        const py = (h - 26) - (Math.max(0, cur) / 11) * (h - 50);
-                        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+            if (engineType === 'solar_pv_3d') {
+                const voc = Math.max(10, Number(sim.voc ?? 42));
+                const isc = Math.max(0.5, Number(sim.isc ?? 8));
+                const vmp = Number(sim.vmp ?? 33);
+                const pwr = Number(sim.powerOutput ?? 180);
+
+                // I-V Curve (Coral Red)
+                ctx.strokeStyle = '#E66858';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let i = 0; i <= 50; i++) {
+                    const vFrac = i / 50;
+                    const v = vFrac * voc;
+                    const cur = isc * (1 - Math.pow(vFrac, 6.2));
+                    const x = 36 + (v / 48) * plotW;
+                    const y = (h - 28) - (cur / 12) * plotH;
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
                     }
-                    ctx.stroke();
-
-                    ctx.strokeStyle = '#FED13A';
-                    ctx.lineWidth = 2.4;
-                    ctx.beginPath();
-                    for (let i = 0; i <= 50; i++) {
-                        const r = i / 50;
-                        const v = r * voc;
-                        const cur = isc * (1 - Math.pow(r, 4.5));
-                        const pwr = v * Math.max(0, cur);
-                        const px = 44 + (v / 45) * (w - 70);
-                        const py = (h - 26) - (pwr / 360) * (h - 50);
-                        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-                    }
-                    ctx.stroke();
-
-                    const mx = 44 + (vmp / 45) * (w - 70);
-                    const my = (h - 26) - ((vmp * imp) / 360) * (h - 50);
-                    ctx.fillStyle = '#FED13A';
-                    ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2); ctx.fill();
-                    ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
-                    ctx.fillText('MPP ' + Math.round(vmp * imp) + 'W', Math.min(w - 90, mx + 8), Math.max(28, my - 6));
                 }
-                ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
-                ctx.fillText('Kurva I-V (Arus)', 54, 28);
-                ctx.fillStyle = '#FED13A'; ctx.fillText('Kurva P-V (Daya)', 165, 28);
+                ctx.stroke();
+
+                // P-V Curve (Forest Teal)
+                ctx.strokeStyle = '#134035';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let i = 0; i <= 50; i++) {
+                    const vFrac = i / 50;
+                    const v = vFrac * voc;
+                    const cur = isc * (1 - Math.pow(vFrac, 6.2));
+                    const p = v * cur;
+                    const x = 36 + (v / 48) * plotW;
+                    const y = (h - 28) - (p / 300) * plotH;
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                }
+                ctx.stroke();
+
+                // Live Operating MPP Dot
+                const mppX = 36 + Math.min(plotW, (vmp / 48) * plotW);
+                const mppY = (h - 28) - Math.min(plotH, (pwr / 300) * plotH);
+                ctx.fillStyle = '#F4B942';
+                ctx.beginPath();
+                ctx.arc(mppX, mppY, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#134035';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+
+                ctx.fillStyle = '#134035';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('Tegangan V (0 - 48V)', w / 2 - 42, h - 8);
+                ctx.fillStyle = '#E66858';
+                ctx.fillText('— Kurva I-V', 44, 22);
+                ctx.fillStyle = '#134035';
+                ctx.fillText('— Kurva P-V (MPP)', 120, 22);
             } else {
-                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.beginPath();
-                for (let s = 0; s <= 100; s += 2) {
-                    const cc = s < 80 ? 18 : 18 * Math.exp(-(s - 80) / 8);
-                    const px = 44 + (s / 100) * (w - 70);
-                    const py = (h - 26) - (cc / 24) * (h - 50);
-                    s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                const soc = Number(sim.soc ?? 50);
+                // Charge Phase Curve (Bulk 0..80, Absorption 80..95, Float 95..100)
+                ctx.fillStyle = 'rgba(34, 197, 94, 0.1)';
+                ctx.fillRect(36, (h - 28) - plotH * 0.9, plotW, plotH * 0.7); // Safe 20-90% window
+
+                ctx.strokeStyle = '#0F766E';
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                for (let i = 0; i <= 50; i++) {
+                    const xFrac = i / 50;
+                    const socVal = Math.min(100, 100 * (1 - Math.exp(-3.2 * xFrac)) + 10);
+                    const x = 36 + xFrac * plotW;
+                    const y = (h - 28) - (socVal / 100) * plotH;
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
                 }
                 ctx.stroke();
 
-                ctx.strokeStyle = '#FED13A'; ctx.lineWidth = 2.4; ctx.beginPath();
-                for (let s = 0; s <= 100; s += 2) {
-                    const cv = s < 80 ? 12.2 + (s / 80) * 2.2 : 14.4;
-                    const px = 44 + (s / 100) * (w - 70);
-                    const py = (h - 26) - ((cv - 10) / 6) * (h - 50);
-                    s === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
-                }
+                const dotX = 36 + (soc / 100) * plotW;
+                const dotY = (h - 28) - (soc / 100) * plotH;
+                ctx.fillStyle = '#F4B942';
+                ctx.beginPath();
+                ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#134035';
+                ctx.lineWidth = 1.8;
                 ctx.stroke();
 
-                const socNow = Math.max(0, Math.min(100, this.state.soc || 50));
-                const mx = 44 + (socNow / 100) * (w - 70);
-                ctx.strokeStyle = '#4ade80'; ctx.setLineDash([4, 3]);
-                ctx.beginPath(); ctx.moveTo(mx, 18); ctx.lineTo(mx, h - 26); ctx.stroke();
-                ctx.setLineDash([]);
-                ctx.fillStyle = '#4ade80'; ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
-                ctx.fillText('SoC ' + Math.round(socNow) + '%', Math.min(w - 74, mx + 6), 44);
-                ctx.fillStyle = '#38bdf8'; ctx.fillText('Arus Bulk (CC)', 54, 28);
-                ctx.fillStyle = '#FED13A'; ctx.fillText('Tegangan Absorption (CV)', 155, 28);
+                ctx.fillStyle = '#134035';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('Zona Sehat Baterai (20% - 90% SoC)', 44, 22);
+                ctx.fillText(`SoC Saat Ini: ${soc.toFixed(0)}%`, w / 2 - 44, h - 8);
             }
         }
 
         dispose() {
-            if (this.rafId) cancelAnimationFrame(this.rafId);
-            this.rafId = null;
-            if (this.controls) { this.controls.dispose(); this.controls = null; }
-            if (this.renderer) { this.renderer.dispose(); this.renderer = null; }
+            if (this.animFrameId) {
+                cancelAnimationFrame(this.animFrameId);
+                this.animFrameId = null;
+            }
+            if (this.resizeObserver) {
+                this.resizeObserver.disconnect();
+                this.resizeObserver = null;
+            }
+            if (this.boundHandlers && this.boundHandlers.dom) {
+                const { dom, onPointerMove, onPointerDown, onPointerUp } = this.boundHandlers;
+                dom.removeEventListener('pointermove', onPointerMove);
+                dom.removeEventListener('pointerdown', onPointerDown);
+                dom.removeEventListener('pointerup', onPointerUp);
+                this.boundHandlers = {};
+            }
+            if (this.renderer) {
+                this.renderer.dispose();
+                this.renderer = null;
+            }
+            if (this.controls && typeof this.controls.dispose === 'function') {
+                this.controls.dispose();
+                this.controls = null;
+            }
+            this.scene = null;
+            this.camera = null;
         }
     }
 
-    window.NyakolaStudio = new NyakolaStudio3D();
+    window.NyakolaStudio = new NyakolaStudio3DEngine();
 })();
