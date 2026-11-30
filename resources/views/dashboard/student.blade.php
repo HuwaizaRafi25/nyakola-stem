@@ -41,9 +41,14 @@
                             <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-yellow">
                                 {{ $resumeProgress ? 'Lanjutkan Perjalanan Belajarmu' : 'Langkah Pertama yang Disarankan' }}
                             </span>
-                            <span class="px-3.5 py-1 rounded-full bg-white/10 text-nyakola-mint text-xs font-semibold">
-                                {{ $resumeModule->code }} • {{ $resumeModule->chapters->count() }} Bab
-                            </span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-3.5 py-1 rounded-full bg-white/10 text-nyakola-mint text-xs font-semibold">
+                                    {{ $resumeModule->code }} • {{ $resumeModule->chapters->count() }} Bab
+                                </span>
+                                <span class="w-10 h-10 rounded-xl bg-nyakola-cream p-1 shadow-sm flex items-center justify-center">
+                                    <x-nyakola-art :name="$resumeProgress ? 'raka-happy' : 'raka-ready'" alt="Raka si Komodo" class="w-full h-full" />
+                                </span>
+                            </div>
                         </div>
 
                         <div class="space-y-2.5 max-w-2xl">
@@ -136,8 +141,8 @@
             @if($reviewItems->count() > 0)
                 <section class="nyakola-surface-mint rounded-[2rem] p-7 sm:p-8 space-y-5">
                     <div class="flex items-start gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-nyakola-paper p-2 shrink-0 border border-nyakola-fresh/15">
-                            <x-nyakola-art name="bara-badak" alt="Bara si Badak" class="w-full h-full" />
+                        <div class="w-16 h-16 rounded-2xl bg-nyakola-paper p-2 shrink-0 border border-nyakola-fresh/15">
+                            <x-nyakola-art name="bara-observing" alt="Bara mengamati catatan miskonsepsi" class="w-full h-full" />
                         </div>
                         <div class="space-y-1">
                             <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Catatan Pendampingan Bara</span>
@@ -169,7 +174,12 @@
 
         <aside class="lg:col-span-4 space-y-7">
             <section class="nyakola-surface rounded-[2rem] p-7 space-y-6">
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Ringkasan Perjalananmu</h3>
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Ringkasan Perjalananmu</h3>
+                    @if($completedModules > 0)
+                        <x-nyakola-art name="raka-proud" alt="Raka bangga" class="w-10 h-10" />
+                    @endif
+                </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 hc-panel">
                         <span class="font-display font-extrabold text-2xl text-nyakola-forest block hc-ink">{{ $completedModules }}/{{ $modules->count() }}</span>
@@ -235,7 +245,10 @@
 
             <section class="nyakola-surface-mint rounded-[2rem] p-7 space-y-5">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Hangat di Balai Karsa</h3>
+                    <div class="flex items-center gap-2.5">
+                        <x-nyakola-art name="aru-curious" alt="Aru Balai Karsa" class="w-8 h-8" />
+                        <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Hangat di Balai Karsa</h3>
+                    </div>
                     <a href="{{ url('/balai-karsa') }}" class="text-xs font-bold text-nyakola-fresh hover:underline">Semua</a>
                 </div>
                 <div class="space-y-3">

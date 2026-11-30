@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-2xl mx-auto px-5 py-24 text-center space-y-6">
     <div class="w-36 h-36 mx-auto">
-        <x-nyakola-art name="bara-badak" alt="Bara si Badak" class="w-full h-full" />
+        <x-nyakola-art name="bara-surprised" alt="Bara si Badak terkejut" class="w-full h-full" />
     </div>
     <p class="text-xs font-bold uppercase tracking-widest text-nyakola-fresh">Akses Terbatas • 403</p>
     <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">

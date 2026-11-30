@@ -26,7 +26,7 @@ Kata **Nyakola** diambil dari falsafah masyarakat adat Sunda (seperti di Kampung
 | Falsafah & Sains Pedagogi | Landasan Literatur / Budaya | Implementasi Nyata pada Arsitektur NYAKOLA |
 | :--- | :--- | :--- |
 | ***Ing Ngarsa Sung Tuladha*** | Ki Hajar Dewantara (*Di depan memberi teladan*) | **Raka si Komodo** memandu pengantar kasus lapangan (*Crack the Egg*) dan ruang baca kontekstual. |
-| ***Ing Madya Mangun Karsa*** | Ki Hajar Dewantara (*Di tengah membangun karsa*) | **Tara si Cendrawasih** menghidupkan dialektika di **Ruang Karsa** & forum komunitas **Balai Karsa** beserta ringkasan diskusi AI (*Kilas Karsa*). |
+| ***Ing Madya Mangun Karsa*** | Ki Hajar Dewantara (*Di tengah membangun karsa*) | **Aru si Cendrawasih** menghidupkan dialektika di **Ruang Karsa** & forum komunitas **Balai Karsa** beserta ringkasan diskusi AI (*Kilas Karsa*). |
 | ***Tut Wuri Handayani*** | Ki Hajar Dewantara (*Di belakang memberi dorongan*) | **Bara si Badak Jawa** mendampingi eksperimen 3D dan menjadi **Socratic AI Tutor** yang menuntun lewat pertanyaan, bukan menyuapi jawaban instan. |
 | ***Cikaracak Ninggang Batu*** | Peribahasa Sunda & **Cognitive Load Theory** (Sweller, 1988, 2011) | Materi dipecah bertahap (Analogi Lokal $\rightarrow$ Mekanisme Fisis $\rightarrow$ Analisis Kurva $\rightarrow$ *Step-Reveal Worked Example* $\rightarrow$ Misi Simulasi). |
 | **Confidence-Based Marking (CBM)** | Gardner-Medwin (2006) & **Self-Regulated Learning** (Zimmerman, 2002) | Memadukan jawaban diagnostik (1 soal per layar) dengan tingkat keyakinan siswa untuk mendeteksi miskonsepsi kritis dan menyusun *Class Misconception Heatmap* bagi pendidik. |
