@@ -229,16 +229,33 @@
             this.container.innerHTML = '';
             this.container.appendChild(this.renderer.domElement);
 
-            const ControlsCtor = THREE.OrbitControls || window.OrbitControls;
-            if (ControlsCtor) {
-                this.controls = new ControlsCtor(this.camera, this.renderer.domElement);
-                this.controls.enableDamping = true;
-                this.controls.dampingFactor = 0.07;
-                this.controls.minDistance = 5;
-                this.controls.maxDistance = 24;
-                this.controls.maxPolarAngle = Math.PI / 2.08;
-                this.controls.target.set(0, 1.3, 0);
-            }
+            this.controls = {
+                target: new THREE.Vector3(0.3, 1.35, 0),
+                spherical: new THREE.Spherical(),
+                targetSpherical: new THREE.Spherical(),
+                isDragging: false,
+                lastPos: { x: 0, y: 0 },
+                minDistance: 5,
+                maxDistance: 24,
+                minPhi: 0.18,
+                maxPhi: Math.PI / 2.08,
+                syncFromCamera: () => {
+                    const offset = this.camera.position.clone().sub(this.controls.target);
+                    this.controls.spherical.setFromVector3(offset);
+                    this.controls.targetSpherical.copy(this.controls.spherical);
+                },
+                update: () => {
+                    const c = this.controls;
+                    c.spherical.radius += (c.targetSpherical.radius - c.spherical.radius) * 0.14;
+                    c.spherical.phi += (c.targetSpherical.phi - c.spherical.phi) * 0.14;
+                    c.spherical.theta += (c.targetSpherical.theta - c.spherical.theta) * 0.14;
+                    const offset = new THREE.Vector3().setFromSpherical(c.spherical);
+                    this.camera.position.copy(c.target).add(offset);
+                    this.camera.lookAt(c.target);
+                },
+            };
+            this.camera.lookAt(this.controls.target);
+            this.controls.syncFromCamera();
 
             this.setupLights();
             this.buildWarmTopographyStage();
@@ -868,7 +885,7 @@
                 desc: 'Menyimpan energi kimia secara stabil dengan ribuan siklus. Pengosongan di bawah 20% SoC mempercepat degradasi, sementara pengisian >95% tanpa cutoff memicu overcharge.',
                 camPos: [2.6, 3.0, 4.9],
                 camTarget: [1.55, 0.9, -0.15],
-            }, batGroup, new THREE.Vector3(0, 1.9, 0));
+            }, batGroup, new THREE.Vector3(-0.35, 1.35, -0.35));
 
             // 4. BMS & Copper Busbar Terminals
             const bmsGroup = new THREE.Group();
@@ -900,7 +917,7 @@
                 desc: 'Memantau tegangan tiap sel dan arus bersih I_net = I_PV - I_beban, serta memutus rangkaian jika terjadi overcharge atau pemadaman darurat (DoD berlebih).',
                 camPos: [1.6, 4.0, 3.8],
                 camTarget: [1.55, 1.75, -0.15],
-            }, bmsGroup, new THREE.Vector3(0, 0.42, 0.2));
+            }, bmsGroup, new THREE.Vector3(0.45, 0.62, 0.45));
 
             // 5. Bidirectional Bus Cables
             const cableGroup = new THREE.Group();
@@ -1009,6 +1026,21 @@
             };
 
             const onPointerMove = (e) => {
+                if (this.controls && this.controls.isDragging) {
+                    const dx = e.clientX - this.controls.lastPos.x;
+                    const dy = e.clientY - this.controls.lastPos.y;
+                    this.controls.lastPos = { x: e.clientX, y: e.clientY };
+                    if (Math.hypot(e.clientX - this.pointerDownPos.x, e.clientY - this.pointerDownPos.y) > 4) {
+                        this.camAnim = null;
+                    }
+                    this.controls.targetSpherical.theta -= dx * 0.0075;
+                    this.controls.targetSpherical.phi = Math.max(
+                        this.controls.minPhi,
+                        Math.min(this.controls.maxPhi, this.controls.targetSpherical.phi - dy * 0.0075)
+                    );
+                    dom.style.cursor = 'grabbing';
+                    return;
+                }
                 const key = getHitKey(e.clientX, e.clientY);
                 if (key !== this.hoveredKey) {
                     this.setHoveredKey(key);
@@ -1018,12 +1050,20 @@
 
             const onPointerDown = (e) => {
                 this.pointerDownPos = { x: e.clientX, y: e.clientY };
+                if (this.controls) {
+                    this.controls.isDragging = true;
+                    this.controls.lastPos = { x: e.clientX, y: e.clientY };
+                }
                 if (!this.hoveredKey) {
                     dom.style.cursor = 'grabbing';
                 }
             };
 
             const onPointerUp = (e) => {
+                if (this.controls) {
+                    this.controls.isDragging = false;
+                }
+                dom.style.cursor = this.hoveredKey ? 'pointer' : 'grab';
                 const dx = e.clientX - this.pointerDownPos.x;
                 const dy = e.clientY - this.pointerDownPos.y;
                 if (Math.hypot(dx, dy) < 6) {
@@ -1034,11 +1074,31 @@
                 }
             };
 
+            const onPointerLeave = () => {
+                if (this.controls) {
+                    this.controls.isDragging = false;
+                }
+            };
+
+            const onWheel = (e) => {
+                if (!this.controls) {
+                    return;
+                }
+                e.preventDefault();
+                this.camAnim = null;
+                this.controls.targetSpherical.radius = Math.max(
+                    this.controls.minDistance,
+                    Math.min(this.controls.maxDistance, this.controls.targetSpherical.radius + e.deltaY * 0.01)
+                );
+            };
+
             dom.addEventListener('pointermove', onPointerMove);
             dom.addEventListener('pointerdown', onPointerDown);
             dom.addEventListener('pointerup', onPointerUp);
+            dom.addEventListener('pointerleave', onPointerLeave);
+            dom.addEventListener('wheel', onWheel, { passive: false });
 
-            this.boundHandlers = { dom, onPointerMove, onPointerDown, onPointerUp };
+            this.boundHandlers = { dom, onPointerMove, onPointerDown, onPointerUp, onPointerLeave, onWheel };
 
             this.resizeObserver = new ResizeObserver(() => this.handleResize());
             this.resizeObserver.observe(this.container);
@@ -1275,16 +1335,20 @@
 
             // Smooth camera transitions
             if (this.camAnim && this.controls) {
-                this.camAnim.progress += dt * 3.0;
+                this.camAnim.progress += dt * 3.2;
                 const alpha = Math.min(1, this.camAnim.progress);
-                this.camera.position.lerp(this.camAnim.targetPos, 0.12);
-                this.controls.target.lerp(this.camAnim.targetLook, 0.12);
+                this.camera.position.lerp(this.camAnim.targetPos, 0.14);
+                this.controls.target.lerp(this.camAnim.targetLook, 0.14);
+                this.camera.lookAt(this.controls.target);
+                this.controls.syncFromCamera();
                 if (alpha >= 1 && this.camera.position.distanceTo(this.camAnim.targetPos) < 0.08) {
+                    this.camera.position.copy(this.camAnim.targetPos);
+                    this.controls.target.copy(this.camAnim.targetLook);
+                    this.camera.lookAt(this.controls.target);
+                    this.controls.syncFromCamera();
                     this.camAnim = null;
                 }
-            }
-
-            if (this.controls) {
+            } else if (this.controls) {
                 this.controls.update();
             }
 
@@ -1568,10 +1632,12 @@
                 this.resizeObserver = null;
             }
             if (this.boundHandlers && this.boundHandlers.dom) {
-                const { dom, onPointerMove, onPointerDown, onPointerUp } = this.boundHandlers;
+                const { dom, onPointerMove, onPointerDown, onPointerUp, onPointerLeave, onWheel } = this.boundHandlers;
                 dom.removeEventListener('pointermove', onPointerMove);
                 dom.removeEventListener('pointerdown', onPointerDown);
                 dom.removeEventListener('pointerup', onPointerUp);
+                dom.removeEventListener('pointerleave', onPointerLeave);
+                dom.removeEventListener('wheel', onWheel);
                 this.boundHandlers = {};
             }
             if (this.renderer) {

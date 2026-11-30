@@ -24,6 +24,8 @@
                             cream: '#FDF4E3',
                             paper: '#FFFDF8',
                             mint: '#E9F2DF',
+                            coral: '#E66858',
+                            ink: '#123F30',
                         }
                     }
                 }
@@ -273,15 +275,15 @@
 
     @if(!$isStudioRoute)
         <footer id="nyakola-footer-vista" class="bg-nyakola-forest text-nyakola-cream mt-20 relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-16 pb-10 relative z-10">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-6 relative z-10">
                 @if($isLanding)
-                    <div class="mb-12 rounded-[2rem] bg-white/[0.06] border border-nyakola-yellow/35 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                        <div class="space-y-2 max-w-2xl">
+                    <div class="mb-8 rounded-[2rem] bg-white/[0.06] border border-nyakola-yellow/35 p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="space-y-1.5 max-w-2xl">
                             <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-nyakola-yellow">
                                 <span class="w-2 h-2 rounded-full bg-nyakola-yellow animate-pulse"></span>
                                 Visi Besar NYAKOLA • SDG 4 Pendidikan STEM Inklusif
                             </span>
-                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-snug">
+                            <h2 class="font-display font-extrabold text-xl sm:text-3xl text-white leading-snug">
                                 Dari Ruang Belajar Desa Hingga Teknologi Masa Depan Indonesia
                             </h2>
                             <p class="text-xs sm:text-sm text-nyakola-mint/85 leading-relaxed">
@@ -289,13 +291,13 @@
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 shrink-0">
-                            <a href="#nyakola-hero-top" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm shadow-xl">
+                            <a href="#nyakola-hero-top" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full nyakola-btn-primary text-sm shadow-xl">
                                 <span>Naik ke Atas & Mulai Belajar</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
                                 </svg>
                             </a>
-                            <a href="{{ route('modules.index') }}" class="inline-flex items-center px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
+                            <a href="{{ route('modules.index') }}" class="inline-flex items-center px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
                                 Katalog Modul
                             </a>
                         </div>
@@ -352,7 +354,14 @@
 
             {{-- Panoramic Animated Eco-STEM Nusantara Footer Illustration (Figma Ponte/Wren Inspired) --}}
             <div class="relative w-full overflow-hidden border-t border-nyakola-mint/10 bg-gradient-to-b from-[#123F30] via-[#1B5841] to-[#0E3326]">
-                <svg viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-56 sm:h-72 lg:h-80 object-cover block" preserveAspectRatio="xMidYMax slice">
+                @if($isLanding)
+                    <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
+                        <a href="#nyakola-hero-top" class="absolute top-3 right-5 sm:right-8 z-20 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-nyakola-yellow text-nyakola-forest font-display font-bold text-xs shadow-xl hover:scale-105 transition">
+                            <span>↑ Naik ke Hero &amp; Mulai Belajar</span>
+                        </a>
+                    </div>
+                @endif
+                <svg viewBox="0 0 1440 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-52 sm:h-64 lg:h-72 object-cover block" preserveAspectRatio="xMidYMax slice">
                     <defs>
                         <linearGradient id="skyGlow" x1="720" y1="0" x2="720" y2="260" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#123F30"/>
@@ -479,7 +488,7 @@
         </footer>
 
         {{-- Unified Relocated Left-Edge Utility Dock: Accessibility + Judge Mode (outside navbar!) --}}
-        <div class="fixed bottom-5 left-4 z-40 flex items-center gap-2" x-data="{ openA11y: false, openJudge: false }">
+        <div class="fixed bottom-3 left-3 z-40 flex items-center gap-1.5 opacity-95 hover:opacity-100 transition" x-data="{ openA11y: false, openJudge: false }">
             {{-- Accessibility Popover --}}
             <div class="relative">
                 <div

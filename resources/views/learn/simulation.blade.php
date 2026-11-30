@@ -171,7 +171,7 @@
                 </div>
                 <label class="flex items-center justify-between text-xs font-semibold cursor-pointer">
                     <span>Font Ramah Disleksia</span>
-                    <input type="checkbox" x-model="prefs.dyslexiaFont" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
+                    <input type="checkbox" x-model="prefs.dyslexia" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
                 </label>
                 <label class="flex items-center justify-between text-xs font-semibold cursor-pointer">
                     <span>Mode Kontras Tinggi</span>
@@ -180,9 +180,9 @@
                 <div class="flex items-center justify-between text-xs font-semibold">
                     <span>Ukuran Teks</span>
                     <div class="flex gap-1">
-                        <button type="button" @click="setFontScale('sm')" class="px-2 py-1 rounded border text-[11px]" :class="fontScale === 'sm' ? 'bg-nyakola-forest text-white' : ''">A-</button>
-                        <button type="button" @click="setFontScale('md')" class="px-2 py-1 rounded border text-[11px]" :class="fontScale === 'md' ? 'bg-nyakola-forest text-white' : ''">A</button>
-                        <button type="button" @click="setFontScale('lg')" class="px-2 py-1 rounded border text-[11px]" :class="fontScale === 'lg' ? 'bg-nyakola-forest text-white' : ''">A+</button>
+                        <button type="button" @click="setFontScale(0.92)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale <= 0.94 ? 'bg-nyakola-forest text-white' : ''">A-</button>
+                        <button type="button" @click="setFontScale(1)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale === 1 ? 'bg-nyakola-forest text-white' : ''">A</button>
+                        <button type="button" @click="setFontScale(1.12)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale >= 1.1 ? 'bg-nyakola-forest text-white' : ''">A+</button>
                     </div>
                 </div>
                 <div class="flex gap-2 pt-1">
@@ -299,7 +299,7 @@
                 <div x-show="guidedOpen"
                      x-cloak
                      x-transition
-                     class="absolute bottom-3 right-3 sm:left-3 sm:right-auto w-[340px] max-w-[calc(100%-1.5rem)] bg-nyakola-forest text-nyakola-paper rounded-2xl shadow-2xl border-2 border-nyakola-yellow/70 p-3.5 z-30">
+                     class="absolute bottom-3 right-3 w-[340px] max-w-[calc(100%-1.5rem)] bg-nyakola-forest text-nyakola-paper rounded-2xl shadow-2xl border-2 border-nyakola-yellow/70 p-3.5 z-30">
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full" :class="guidedPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-nyakola-yellow'"></span>
@@ -664,9 +664,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/examples/js/controls/OrbitControls.js"></script>
-<script src="{{ asset('js/nyakola-audio.js') }}"></script>
-<script src="{{ asset('js/nyakola-studio-3d.js') }}"></script>
+<script src="{{ asset('js/nyakola-audio.js') }}?v={{ filemtime(public_path('js/nyakola-audio.js')) }}"></script>
+<script src="{{ asset('js/nyakola-studio-3d.js') }}?v={{ filemtime(public_path('js/nyakola-studio-3d.js')) }}"></script>
 <script>
 function nyakolaSimulationPage() {
     return {
@@ -755,6 +754,12 @@ function nyakolaSimulationPage() {
         },
 
         init() {
+            this.sim.timeMode = String(this.sim.timeMode || this.sim.time_of_day || 'siang').toLowerCase() === 'malam' ? 'malam' : 'siang';
+            this.sim.chargerType = String(this.sim.chargerType || this.sim.charger_type || 'mppt').toLowerCase() === 'pwm' ? 'pwm' : 'mppt';
+            if (Number(this.sim.activeLoads || 0) < 40) {
+                const rawUnits = Number(this.sim.activeLoads || 2);
+                this.sim.activeLoads = Math.min(360, Math.max(40, rawUnits < 15 ? rawUnits * 60 : rawUnits));
+            }
             this.recalculate(false);
             this.$nextTick(() => {
                 if (window.NyakolaStudio) {
@@ -869,8 +874,9 @@ function nyakolaSimulationPage() {
         },
 
         formatHour(val) {
-            const hrs = Math.floor(val);
-            const mins = Math.round((val - hrs) * 60);
+            const totalMins = Math.round(Number(val) * 60);
+            const hrs = Math.floor(totalMins / 60);
+            const mins = totalMins % 60;
             return String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0');
         },
 
