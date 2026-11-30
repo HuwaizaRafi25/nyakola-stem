@@ -100,7 +100,14 @@ class MentorController extends Controller
         $slug = Str::slug($data['title']) . '-' . strtolower(Str::random(4));
         $v1 = $data['var1_key'] ?: 'Q';
         $v2 = $data['var2_key'] ?: 'H';
-        $formula = $data['output_formula'] ?: "9.81 * {$v1} * {$v2} * 0.75";
+        $rawFormula = trim((string) ($data['output_formula'] ?? ''));
+        $formula = $rawFormula !== '' ? $rawFormula : "9.81 * {$v1} * {$v2} * 0.75";
+
+        if (! preg_match('/^[0-9A-Za-z_+\-*\/().\s^]+$/', $formula)) {
+            return back()->withInput()->withErrors([
+                'output_formula' => 'Rumus hanya boleh berisi angka, variabel, dan operator matematika (+ - * / ^).',
+            ]);
+        }
 
         $simConfig = [
             'inputs' => [
@@ -173,14 +180,62 @@ class MentorController extends Controller
             ->with('status', "Modul {$module->code} berhasil dibuat! Silakan lengkapi bab materi dan soal diagnostiknya.");
     }
 
+    protected function authorizeModuleOwnership(Module $module): void
+    {
+        $user = Auth::user();
+        if (! $user || (! $user->isAdmin() && $module->author_id !== $user->id)) {
+            abort(403, 'Anda hanya dapat mengelola modul yang Anda susun sendiri.');
+        }
+    }
+
+    public function exportCbmCsv()
+    {
+        $attempts = UserQuestionAttempt::with(['user', 'module', 'question'])
+            ->latest()
+            ->get();
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="nyakola-rekap-cbm-' . now()->format('Ymd') . '.csv"',
+        ];
+
+        $callback = function () use ($attempts): void {
+            $out = fopen('php://output', 'w');
+            fwrite($out, "\xEF\xBB\xBF");
+            fputcsv($out, ['Tanggal', 'Pelajar', 'Institusi', 'Modul', 'Fase', 'Benar', 'Keyakinan', 'Kuadran CBM', 'Tag Miskonsepsi', 'Catatan']);
+
+            foreach ($attempts as $a) {
+                fputcsv($out, [
+                    $a->created_at?->format('Y-m-d H:i'),
+                    $a->user->name ?? '-',
+                    $a->user->institution ?? '-',
+                    $a->module->code ?? '-',
+                    $a->phase,
+                    $a->is_correct ? 'Ya' : 'Tidak',
+                    $a->confidence_level,
+                    $a->cbm_quadrant,
+                    $a->misconception_tag ?? '-',
+                    $a->misconception_title ?? '-',
+                ]);
+            }
+            fclose($out);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
     public function manageModule(Module $module)
     {
+        $this->authorizeModuleOwnership($module);
         $module->load(['chapters', 'diagnosticQuestions']);
+
         return view('mentor.manage-module', compact('module'));
     }
 
     public function storeChapter(Request $request, Module $module)
     {
+        $this->authorizeModuleOwnership($module);
+
         $data = $request->validate([
             'badge_label' => ['required', 'string', 'max:120'],
             'title' => ['required', 'string', 'max:180'],
@@ -208,8 +263,38 @@ class MentorController extends Controller
         return back()->with('status', 'Bab materi baru berhasil ditambahkan ke modul.');
     }
 
+    public function updateChapter(Request $request, Chapter $chapter)
+    {
+        $chapter->load('module');
+        $this->authorizeModuleOwnership($chapter->module);
+
+        $data = $request->validate([
+            'badge_label' => ['required', 'string', 'max:120'],
+            'title' => ['required', 'string', 'max:180'],
+            'reading_minutes' => ['required', 'integer', 'min:1', 'max:30'],
+            'body_narrative' => ['required', 'string', 'min:20'],
+            'local_analogy' => ['nullable', 'string'],
+            'key_takeaway' => ['nullable', 'string'],
+        ]);
+
+        $chapter->update($data);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'chapter.updated',
+            "Memperbarui bab materi \"{$chapter->title}\".",
+            'Chapter',
+            $chapter->id
+        );
+
+        return back()->with('status', 'Bab materi berhasil diperbarui.');
+    }
+
     public function deleteChapter(Chapter $chapter)
     {
+        $chapter->load('module');
+        $this->authorizeModuleOwnership($chapter->module);
+
         $title = $chapter->title;
         $chapter->delete();
 
@@ -226,6 +311,8 @@ class MentorController extends Controller
 
     public function storeQuestion(Request $request, Module $module)
     {
+        $this->authorizeModuleOwnership($module);
+
         $data = $request->validate([
             'question_text' => ['required', 'string'],
             'option_a' => ['required', 'string'],
@@ -269,9 +356,50 @@ class MentorController extends Controller
         return back()->with('status', 'Soal diagnostik CBM beserta tag miskonsepsi berhasil disimpan.');
     }
 
+    public function updateQuestion(Request $request, DiagnosticQuestion $question)
+    {
+        $question->load('module');
+        $this->authorizeModuleOwnership($question->module);
+
+        $data = $request->validate([
+            'question_text' => ['required', 'string'],
+            'option_a' => ['required', 'string'],
+            'option_b' => ['required', 'string'],
+            'option_c' => ['required', 'string'],
+            'option_d' => ['required', 'string'],
+            'correct_option' => ['required', 'in:A,B,C,D'],
+            'misconception_tag' => ['required', 'string', 'max:60'],
+            'misconception_title' => ['required', 'string', 'max:180'],
+            'scientific_explanation' => ['required', 'string'],
+        ]);
+
+        $options = [];
+        foreach (['A' => $data['option_a'], 'B' => $data['option_b'], 'C' => $data['option_c'], 'D' => $data['option_d']] as $key => $text) {
+            $isCorrect = $key === $data['correct_option'];
+            $options[] = [
+                'key' => $key,
+                'text' => $text,
+                'misconception_tag' => $isCorrect ? null : strtoupper(Str::slug($data['misconception_tag'], '_')),
+                'misconception_title' => $isCorrect ? null : $data['misconception_title'],
+            ];
+        }
+
+        $question->update([
+            'question_text' => $data['question_text'],
+            'options_json' => $options,
+            'correct_option' => $data['correct_option'],
+            'scientific_explanation' => $data['scientific_explanation'],
+        ]);
+
+        return back()->with('status', 'Soal diagnostik CBM berhasil diperbarui.');
+    }
+
     public function deleteQuestion(DiagnosticQuestion $question)
     {
+        $question->load('module');
+        $this->authorizeModuleOwnership($question->module);
         $question->delete();
+
         return back()->with('status', 'Soal diagnostik berhasil dihapus.');
     }
 

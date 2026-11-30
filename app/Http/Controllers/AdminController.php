@@ -14,6 +14,7 @@ use App\Models\UserQuestionAttempt;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -35,9 +36,12 @@ class AdminController extends Controller
         $discussions = Discussion::with(['user', 'module'])->latest()->take(15)->get();
         $activityLogs = ActivityLog::latest()->take(35)->get();
 
+        $geminiStatus = Cache::get('nyakola_gemini_last_status', NyakolaSystemService::hasGeminiKey() ? 'configured' : 'unconfigured');
+
         $health = [
-            'gemini_ready' => !empty(env('GEMINI_API_KEY')) && env('GEMINI_API_KEY') !== 'isi_api_key_gemini_kamu_di_sini',
-            'gemini_model' => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+            'gemini_ready' => NyakolaSystemService::hasGeminiKey() && ! str_starts_with((string) $geminiStatus, 'http_401') && ! str_starts_with((string) $geminiStatus, 'http_403'),
+            'gemini_status' => $geminiStatus,
+            'gemini_model' => config('services.gemini.model', 'gemini-flash-latest'),
             'users_count' => $users->count(),
             'modules_published' => $modules->where('status', 'published')->count(),
             'pending_count' => $pendingModules->count(),
