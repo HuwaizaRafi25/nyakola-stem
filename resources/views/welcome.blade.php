@@ -60,7 +60,7 @@
     x-init="
         if (!window.location.hash) {
             setTimeout(() => {
-                const f = document.getElementById('nyakola-footer-vista');
+                const f = document.getElementById('nyakola-landing-vista-entry') || document.getElementById('nyakola-footer-vista');
                 if (f) f.scrollIntoView({ behavior: 'instant', block: 'start' });
             }, 60);
         }
