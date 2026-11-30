@@ -30,6 +30,7 @@ main (8d64344 Batch 1)
       ├── feat/editorial-paper-and-footer-vista  [ac88931] ─▶ merge [64e7ff7]
       ├── feat/inclusive-stem-landing-and-book-auth [24b3fa3] ─▶ merge [ddace9e]
       ├── feat/immersive-3d-studio-and-audio     [b6e02ec] ─▶ merge [843e0bd]
+      ├── fix/browser-qa-and-3d-polish           [53d5afb] ─▶ merge [f44e40b]
       └── docs/revisi-dan-git-workflow           (branch dokumentasi ini)
 ```
 
@@ -55,7 +56,11 @@ main (8d64344 Batch 1)
    - **Pesan:** `feat(studio): build Backcountry-style 100vh 3D lab with clickable hotspots, guided video slider lock + Escape override, and clean photon/electric audio`
    - **File utama:** `public/js/nyakola-audio.js`, `public/js/nyakola-studio-3d.js`, `resources/views/learn/simulation.blade.php`.
 
-6. **Branch `docs/revisi-dan-git-workflow`**
+6. **Branch `fix/browser-qa-and-3d-polish` — Commit `53d5afb`**
+   - **Pesan:** `fix(qa): embed native OrbitControls, add Tailwind coral/ink tokens, separate guided video card, and normalize battery ESS studio state`
+   - **File utama:** `public/js/nyakola-studio-3d.js`, `resources/views/learn/simulation.blade.php`, `resources/views/layouts/app.blade.php`, `resources/views/welcome.blade.php`.
+
+7. **Branch `docs/revisi-dan-git-workflow`**
    - **Pesan:** `docs(steps): add step13 revision summary, verified git branch log, PR guide, and panorama prompt`
    - **File utama:** `steps/step13_revisi_dan_git_workflow.md`.
 
@@ -76,6 +81,7 @@ git push -u origin fix/backend-ai-security-and-modules
 git push -u origin feat/editorial-paper-and-footer-vista
 git push -u origin feat/inclusive-stem-landing-and-book-auth
 git push -u origin feat/immersive-3d-studio-and-audio
+git push -u origin fix/browser-qa-and-3d-polish
 git push -u origin docs/revisi-dan-git-workflow
 
 # 2. Push branch develop (yang sudah memuat integrasi ke-6 branch di atas)
