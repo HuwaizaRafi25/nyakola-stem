@@ -14,6 +14,7 @@
         'raka-teaching' => 'Raka Komodo Mengajar di Papan Tulis.png',
         'raka-observing' => 'Raka Mengamati dengan Kaca Pembesar.png',
         'raka-digital' => 'Raka Si Komodo Ceria dengan Laptop.png',
+        'raka-celebrate' => 'raka_proud.png',
 
         'aru-cendrawasih' => 'aru_main.png',
         'aru-main' => 'aru_main.png',
@@ -40,9 +41,10 @@
         'tara-thinking' => 'aru_thinking.png',
         'tara-digital' => 'Maskot Burung Ceria dengan Laptop Hijau.png',
 
-        'bara-badak' => 'badak_main.png',
-        'badak-main' => 'badak_main.png',
-        'bara-main' => 'badak_main.png',
+        'bara-badak' => 'bara_main.png',
+        'badak-main' => 'bara_main.png',
+        'bara-main' => 'bara_main.png',
+        'bara-stand' => 'bara_ready.png',
         'bara-curious' => 'bara_curious.png',
         'bara-digital' => 'bara_digital.png',
         'bara-happy' => 'bara_happy.png',
@@ -82,5 +84,5 @@
 @if($customAsset)
     <img src="{{ $customAsset }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>
 @else
-    <img src="{{ asset('images/nyakola/badak_main.png') }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>
+    <img src="{{ asset('images/nyakola/bara_main.png') }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>
 @endif
