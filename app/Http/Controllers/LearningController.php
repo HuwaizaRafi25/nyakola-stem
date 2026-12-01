@@ -359,8 +359,10 @@ class LearningController extends Controller
         }
 
         return response()->json([
+            'ok' => true,
             'status' => 'ok',
-            'message' => 'Misi simulasi berhasil dituntaskan.',
+            'message' => 'Misi simulasi berhasil dituntaskan! Mengarahkan ke Evaluasi Akhir...',
+            'redirect' => route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']),
         ]);
     }
 

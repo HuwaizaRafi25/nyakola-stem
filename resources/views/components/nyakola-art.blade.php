@@ -11,9 +11,9 @@
         'raka-ready' => 'raka_ready.png',
         'raka-surprised' => 'raka_surprised.png',
         'raka-thinking' => 'raka_thinking.png',
-        'raka-teaching' => 'Raka Komodo Mengajar di Papan Tulis.png',
-        'raka-observing' => 'Raka Mengamati dengan Kaca Pembesar.png',
-        'raka-digital' => 'Raka Si Komodo Ceria dengan Laptop.png',
+        'raka-teaching' => 'raka_teaching.png',
+        'raka-observing' => 'raka_observing.png',
+        'raka-digital' => 'raka_digital.png',
         'raka-celebrate' => 'raka_proud.png',
 
         'aru-cendrawasih' => 'aru_main.png',
@@ -27,7 +27,7 @@
         'aru-surprised' => 'aru_surprised.png',
         'aru-teaching' => 'aru_teaching.png',
         'aru-thinking' => 'aru_thinking.png',
-        'aru-digital' => 'Maskot Burung Ceria dengan Laptop Hijau.png',
+        'aru-digital' => 'aru_digital.png',
         'tara-cendrawasih' => 'aru_main.png',
         'tara-main' => 'aru_main.png',
         'tara-curious' => 'aru_curious.png',
@@ -39,10 +39,9 @@
         'tara-surprised' => 'aru_surprised.png',
         'tara-teaching' => 'aru_teaching.png',
         'tara-thinking' => 'aru_thinking.png',
-        'tara-digital' => 'Maskot Burung Ceria dengan Laptop Hijau.png',
+        'tara-digital' => 'aru_digital.png',
 
         'bara-badak' => 'bara_main.png',
-        'bara-main' => 'bara_main.png',
         'bara-main' => 'bara_main.png',
         'bara-stand' => 'bara_ready.png',
         'bara-curious' => 'bara_curious.png',
@@ -60,18 +59,23 @@
         'megamendung' => 'megamendung.png',
         'sulur-flora' => 'sulur_bunga.png',
         'sulur-bunga' => 'sulur_bunga.png',
+        'logo-full' => 'logo_nyakola_full.webp',
+        'logo-mark' => 'logo_nyakola_mark.webp',
     ];
 
     $customAsset = null;
     if (isset($assetMap[$name])) {
         $mappedFile = $assetMap[$name];
-        if (file_exists(public_path("images/nyakola/{$mappedFile}"))) {
+        $webpFile = preg_replace('/\.(png|jpe?g)$/i', '.webp', $mappedFile);
+        if (file_exists(public_path("images/nyakola/{$webpFile}"))) {
+            $customAsset = asset('images/nyakola/' . rawurlencode($webpFile));
+        } elseif (file_exists(public_path("images/nyakola/{$mappedFile}"))) {
             $customAsset = asset('images/nyakola/' . rawurlencode($mappedFile));
         }
     }
 
     if (!$customAsset) {
-        foreach (['png', 'webp', 'svg'] as $ext) {
+        foreach (['webp', 'png', 'svg'] as $ext) {
             $relative = "images/nyakola/{$name}.{$ext}";
             if (file_exists(public_path($relative))) {
                 $customAsset = asset($relative);
@@ -79,10 +83,10 @@
             }
         }
     }
+
+    $fallbackAsset = file_exists(public_path('images/nyakola/bara_main.webp'))
+        ? asset('images/nyakola/bara_main.webp')
+        : asset('images/nyakola/bara_main.png');
 @endphp
 
-@if($customAsset)
-    <img src="{{ $customAsset }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>
-@else
-    <img src="{{ asset('images/nyakola/bara_main.png') }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>
-@endif
+<img src="{{ $customAsset ?: $fallbackAsset }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => 'object-contain select-none', 'decoding' => 'async']) }}>

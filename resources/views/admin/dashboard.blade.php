@@ -121,7 +121,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <a href="{{ route('mentor.modules.manage', $mod->id) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-forest text-nyakola-cream text-xs font-bold">Kelola Bab & Soal</a>
-                                        <form action="{{ route('admin.modules.delete', $mod->id) }}" method="POST" onsubmit="return confirm('Hapus modul ini beserta seluruh babnya?')">
+                                        <form action="{{ route('admin.modules.delete', $mod->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Modul {{ $mod->code }}?', 'Seluruh bab materi dan soal diagnostik modul ini akan ikut dihapus permanen.')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-xs font-bold transition">Hapus</button>
@@ -187,7 +187,7 @@
                                         <button type="submit" class="px-3.5 py-1.5 rounded-xl nyakola-btn-secondary text-xs">Ubah</button>
                                     </form>
                                     @if($u->id !== auth()->id())
-                                        <form action="{{ route('admin.users.delete', $u->id) }}" method="POST" onsubmit="return confirm('Hapus akun pengguna ini?')">
+                                        <form action="{{ route('admin.users.delete', $u->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Akun {{ $u->name }}?', 'Akun dan seluruh progres belajarnya akan dihapus dari sistem.')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-xs font-bold transition">Hapus</button>
@@ -216,7 +216,7 @@
                                     <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $cat->name }}</span>
                                     <span class="text-[11px] text-nyakola-fresh">{{ $cat->threads_count }} Topik</span>
                                 </div>
-                                <form action="{{ route('admin.forum.categories.delete', $cat->id) }}" method="POST" onsubmit="return confirm('Hapus tema beserta seluruh topiknya?')">
+                                <form action="{{ route('admin.forum.categories.delete', $cat->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Kanal {{ $cat->name }}?', 'Seluruh topik di dalam kanal tema ini akan ikut terhapus.')">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 text-xs font-bold">Hapus</button>
@@ -238,7 +238,7 @@
                                 <div class="flex flex-wrap items-center gap-1.5 text-xs shrink-0">
                                     <form action="{{ route('admin.forum.threads.pin', $th->id) }}" method="POST">@csrf<button type="submit" class="px-3 py-1 rounded-lg {{ $th->is_pinned ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }} font-bold">{{ $th->is_pinned ? 'Lepas Semat' : 'Sematkan' }}</button></form>
                                     <form action="{{ route('admin.forum.threads.lock', $th->id) }}" method="POST">@csrf<button type="submit" class="px-3 py-1 rounded-lg {{ $th->is_locked ? 'bg-amber-600 text-white' : 'bg-nyakola-mint text-nyakola-forest' }} font-bold">{{ $th->is_locked ? 'Buka Kunci' : 'Kunci' }}</button></form>
-                                    <form action="{{ route('admin.forum.threads.delete', $th->id) }}" method="POST" onsubmit="return confirm('Hapus topik ini?')">@csrf @method('DELETE')<button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 font-bold">Hapus</button></form>
+                                    <form action="{{ route('admin.forum.threads.delete', $th->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Topik Balai Karsa?', 'Topik diskusi ini beserta seluruh balasannya akan dihapus.')">@csrf @method('DELETE')<button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 font-bold">Hapus</button></form>
                                 </div>
                             </div>
                         @endforeach

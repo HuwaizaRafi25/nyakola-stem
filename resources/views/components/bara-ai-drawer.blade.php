@@ -60,7 +60,7 @@
             <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-nyakola-cream p-1 shrink-0 flex items-center justify-center shadow-sm">
                     <img
-                        :src="loading ? @js(asset('images/nyakola/bara_thinking.png')) : @js(asset('images/nyakola/bara_happy.png'))"
+                        :src="loading ? @js(asset('images/nyakola/bara_thinking.webp')) : @js(asset('images/nyakola/bara_happy.webp'))"
                         alt="Bara si Badak"
                         class="w-full h-full object-contain select-none"
                     >

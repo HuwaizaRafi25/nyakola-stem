@@ -4,27 +4,54 @@
 
 @section('content')
 @php
-    $simConfig = is_array($module->sim_config) ? $module->sim_config : [];
-    $isSolar = $module->engine_type !== 'battery_ess_3d';
+    $simConfig = is_array($module->simulation_config_json) ? $module->simulation_config_json : [];
+    $isBattery = $module->engine_type === 'battery_ess_3d';
+    $isDiagram = $module->engine_type === 'interactive_diagram';
+    $isSolar = !$isBattery && !$isDiagram;
+
+    $diagramInputs = is_array($simConfig['inputs'] ?? null) ? $simConfig['inputs'] : [];
+    $diagramOutputs = is_array($simConfig['outputs'] ?? null) ? $simConfig['outputs'] : [];
+    $diagramHotspots = is_array($simConfig['hotspots'] ?? null) ? $simConfig['hotspots'] : [];
+    $diagramMission = is_array($simConfig['mission'] ?? null) ? $simConfig['mission'] : [];
+    $diagramStyle = $simConfig['diagram_style'] ?? 'generic_stem';
+
+    $missionGoalText = $module->mission_goal_text
+        ?: ($diagramMission['description'] ?? $module->summary);
+
+    $videoPath = ltrim((string) ($module->video_url ?? ''), '/');
+    $landscapeCandidate = preg_replace('/\.mp4$/i', '-landscape.mp4', $videoPath);
+    if ($landscapeCandidate && $landscapeCandidate !== $videoPath && file_exists(public_path($landscapeCandidate))) {
+        $videoPath = $landscapeCandidate;
+    }
+    $hasRealVideo = $videoPath !== '' && file_exists(public_path($videoPath));
+    $hasAnidaAvatar = file_exists(public_path('images/nyakola/anida_mentor.webp'))
+        || file_exists(public_path('images/nyakola/anida_mentor.png'));
+
     $tipsList = $simConfig['tips'] ?? [];
     if (!is_array($tipsList) || count($tipsList) === 0) {
-        $tipsList = $isSolar
+        $tipsList = $isBattery
             ? [
-                'Sudut kemiringan (Tilt Angle) paling efektif di sekitar lintang Nusantara berkisar 10°–18° menghadap lintasan matahari.',
-                'Panel tidak mendingin otomatis saat iradiasi tinggi; kenaikan suhu >45°C menurunkan tegangan Voc sekitar -0,45%/°C.',
-                'Coba klik setiap objek di area 3D (Matahari, Sel P-N, Junction Box, Kontroler MPPT, Pompa) untuk membaca fungsi fisika komponennya.',
-            ]
-            : [
                 'Jaga State of Charge (SoC) berada pada rentang sehat 20%–90% agar umur siklus sel LiFePO4 awet bertahun-tahun.',
                 'Bandingkan mode MPPT (efisiensi ~96%) versus PWM (~74%) pada kondisi radiasi siang hari yang sama.',
                 'Aktifkan mode Malam untuk menguji ketahanan beban kritis Posyandu ketika pasokan PV turun ke 0 W.',
-            ];
+            ]
+            : ($isDiagram
+                ? [
+                    'Klik setiap titik pin komponen pada diagram untuk memahami peran fisiknya dalam sistem.',
+                    'Ubah satu variabel masukan sambil menahan variabel lain untuk mengamati kelengkungan kurva keluaran.',
+                    'Pastikan target misi pada tab Misi terlampaui sebelum menyimpan eksperimen.',
+                ]
+                : [
+                    'Sudut kemiringan (Tilt Angle) paling efektif di sekitar lintang Nusantara berkisar 10°–18° menghadap lintasan matahari.',
+                    'Panel tidak mendingin otomatis saat iradiasi tinggi; kenaikan suhu >45°C menurunkan tegangan Voc sekitar -0,45%/°C.',
+                    'Coba klik setiap objek di area 3D (Matahari, Sel P-N, Junction Box, Kontroler MPPT, Pompa) untuk membaca fungsi fisika komponennya.',
+                ]);
     }
 
     $choreography = $simConfig['choreography'] ?? null;
     if (!is_array($choreography) || count($choreography) === 0) {
-        $choreography = $isSolar
-            ? [
+        if ($isSolar) {
+            $choreography = [
                 [
                     'babak' => 1,
                     'title' => 'Orientasi & Panen Foton',
@@ -57,8 +84,9 @@
                     'caption' => 'Babak 4: Dengan pendinginan pasif 25°C, tilt 12°, dan pelacakan MPPT, daya mencapai ≥ 210 W — pompa irigasi desa mengalir penuh!',
                     'params' => ['tiltAngle' => 12, 'sunHour' => 12.0, 'temperature' => 25],
                 ],
-            ]
-            : [
+            ];
+        } elseif ($isBattery) {
+            $choreography = [
                 [
                     'babak' => 1,
                     'title' => 'Panen Siang & Arsitektur ESS',
@@ -92,19 +120,74 @@
                     'params' => ['timeMode' => 'siang', 'chargerType' => 'mppt', 'soc' => 78, 'activeLoads' => 140],
                 ],
             ];
+        } else {
+            $lowParams = [];
+            $midParams = [];
+            $highParams = [];
+            foreach ($diagramInputs as $inp) {
+                $k = $inp['key'];
+                $min = (float) ($inp['min'] ?? 0);
+                $max = (float) ($inp['max'] ?? 100);
+                $def = (float) ($inp['default'] ?? (($min + $max) / 2));
+                $lowParams[$k] = round($min + ($max - $min) * 0.2, 1);
+                $midParams[$k] = $def;
+                $highParams[$k] = round($min + ($max - $min) * 0.85, 1);
+            }
+            $choreography = [
+                [
+                    'babak' => 1,
+                    'title' => 'Kondisi Aliran Rendah',
+                    'duration' => 6,
+                    'focusKey' => 'hotspot-0',
+                    'caption' => 'Babak 1: Mengamati keluaran sistem saat variabel masukan masih rendah di tahap awal.',
+                    'params' => $lowParams,
+                ],
+                [
+                    'babak' => 2,
+                    'title' => 'Kalibrasi Operasi Normal',
+                    'duration' => 6,
+                    'focusKey' => 'hotspot-1',
+                    'caption' => 'Babak 2: Memasuki kondisi normal—perhatikan bagaimana kurva naik seiring variabel utama dinaikkan.',
+                    'params' => $midParams,
+                ],
+                [
+                    'babak' => 3,
+                    'title' => 'Keluaran Tinggi Menuju Target',
+                    'duration' => 7,
+                    'focusKey' => 'hotspot-2',
+                    'caption' => 'Babak 3: Mengoptimalkan seluruh masukan hingga target misi lapangan terpenuhi!',
+                    'params' => $highParams,
+                ],
+            ];
+        }
     }
 @endphp
 
 <style>
     .nyakola-studio-bara-host > div {
-        bottom: 6.75rem !important;
-        right: 1.5rem !important;
+        bottom: 1rem !important;
+        right: 1rem !important;
+        z-index: 40;
+    }
+    @media (min-width: 1024px) {
+        .nyakola-studio-bara-host > div {
+            bottom: 6.75rem !important;
+            right: 26.75rem !important;
+        }
+        .nyakola-studio-bara-host > div > div {
+            max-width: 360px;
+        }
+    }
+    @media (min-width: 1280px) {
+        .nyakola-studio-bara-host > div {
+            right: 28rem !important;
+        }
     }
 </style>
 
 <div id="nyakola-studio-root"
      x-data="nyakolaSimulationPage()"
-     @keydown.window.escape="escapeGuidedMode()"
+     @keydown.window.escape="a11yOpen = false; escapeGuidedMode()"
      class="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F3EDE0] text-nyakola-forest flex flex-col lg:flex-row relative select-none">
 
     {{-- ===================================================================== --}}
@@ -145,6 +228,13 @@
         </div>
 
         <div class="flex lg:flex-col items-center gap-2.5 relative">
+            <button type="button"
+                    onclick="if (window.startNyakolaStudioTour) window.startNyakolaStudioTour(true)"
+                    title="Panduan Singkat Studio"
+                    class="w-10 h-10 rounded-xl bg-white/10 hover:bg-nyakola-yellow hover:text-nyakola-forest flex items-center justify-center text-xs font-extrabold transition">
+                ?
+            </button>
+
             {{-- Relocated Accessibility Trigger inside Studio Rail --}}
             <button type="button"
                     @click="a11yOpen = !a11yOpen"
@@ -164,18 +254,24 @@
             <div x-show="a11yOpen"
                  x-cloak
                  @click.away="a11yOpen = false"
-                 class="fixed left-4 bottom-16 lg:left-20 lg:bottom-6 w-72 bg-white text-nyakola-forest rounded-2xl shadow-2xl border border-nyakola-forest/15 p-4 z-50 text-left space-y-3">
+                 role="dialog"
+                 aria-modal="true"
+                 class="fixed left-4 bottom-16 lg:left-20 lg:bottom-6 w-72 bg-white text-nyakola-forest rounded-2xl shadow-2xl border border-nyakola-forest/15 p-4 z-50 text-left space-y-3 hc-panel">
                 <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-2">
-                    <span class="font-bold text-xs uppercase tracking-wider">Aksesibilitas Lab</span>
-                    <button type="button" @click="a11yOpen = false" class="text-xs font-bold opacity-60 hover:opacity-100">✕</button>
+                    <span class="font-bold text-xs uppercase tracking-wider hc-ink">Aksesibilitas Lab</span>
+                    <button type="button" @click="a11yOpen = false" class="text-xs font-bold opacity-60 hover:opacity-100 hc-ink">✕</button>
                 </div>
-                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer">
+                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
                     <span>Font Ramah Disleksia</span>
                     <input type="checkbox" x-model="prefs.dyslexia" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
                 </label>
-                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer">
+                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
                     <span>Mode Kontras Tinggi</span>
                     <input type="checkbox" x-model="prefs.highContrast" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
+                </label>
+                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
+                    <span>Kurangi Animasi Gerak</span>
+                    <input type="checkbox" x-model="prefs.reducedMotion" @change="savePrefs(); syncMotionRuntime()" class="w-4 h-4 accent-nyakola-forest rounded">
                 </label>
                 <div class="flex items-center justify-between text-xs font-semibold">
                     <span>Ukuran Teks</span>
@@ -201,154 +297,155 @@
         {{-- UPPER WORKSPACE: 3D STAGE (left/center) + FLOATING INSPECTOR CARD (right) --}}
         <div class="flex-1 flex flex-col lg:flex-row min-h-0 relative">
 
-            {{-- FULL-BLEED 3D STAGE --}}
-            <div class="relative flex-1 min-h-[380px] lg:min-h-0 overflow-hidden bg-[#F3EDE0]">
-                <div id="nyakola-3d-viewport" class="w-full h-full"></div>
+            {{-- FULL-BLEED 3D OR INTERACTIVE DIAGRAM STAGE --}}
+            <div id="tour-studio-canvas" class="relative flex-1 min-h-[380px] lg:min-h-0 overflow-hidden bg-[#F3EDE0] hc-panel">
+                @if($isDiagram)
+                    {{-- Dynamic Interactive Diagram Stage (PLTMH / Biogas / Custom STEM Mentor Module) --}}
+                    <div class="w-full h-full flex flex-col justify-between p-4 sm:p-6 pt-20 lg:pt-20 pb-6 relative overflow-hidden">
+                        <div class="flex-1 rounded-3xl bg-gradient-to-b from-[#E9F2DF] via-[#F7EFE0] to-[#E2EBD7] border border-nyakola-forest/15 relative overflow-hidden flex items-center justify-center p-4 hc-panel">
+                            @if($diagramStyle === 'microhydro_schematic')
+                                <svg viewBox="0 0 900 420" class="w-full h-full max-h-[360px] select-none" fill="none">
+                                    {{-- Highland Terrain Slope --}}
+                                    <path d="M0 110 L260 110 L590 310 L900 310 L900 420 L0 420 Z" fill="#C9DEC0"/>
+                                    <path d="M0 135 L250 135 L580 335 L900 335 L900 420 L0 420 Z" fill="#9BBF92" fill-opacity="0.55"/>
+                                    {{-- Reservoir Forebay Water --}}
+                                    <rect x="45" y="72" width="165" height="58" rx="12" fill="#0EA5E9" fill-opacity="0.85" stroke="#123F30" stroke-width="3"/>
+                                    <text x="128" y="60" text-anchor="middle" fill="#123F30" font-size="13" font-weight="bold">Bak Penenang (Q)</text>
+                                    {{-- Penstock Pipe --}}
+                                    <path d="M210 108 L595 305" stroke="#334155" stroke-width="24" stroke-linecap="round"/>
+                                    <path d="M210 108 L595 305" stroke="#38BDF8" stroke-width="11" stroke-linecap="round" class="nyakola-flow-dash"/>
+                                    {{-- Powerhouse & Spinning Turbine --}}
+                                    <rect x="575" y="245" width="120" height="82" rx="14" fill="#FFFDF8" stroke="#123F30" stroke-width="3"/>
+                                    <g transform="translate(612, 305)">
+                                        <g class="nyakola-spin-wheel" :style="`animation-duration: ${Math.max(0.4, 5 - Math.min(4.4, (diagramPrimaryOut / 3500)))}s`">
+                                            <circle cx="0" cy="0" r="24" stroke="#854D27" stroke-width="5" fill="#FED13A" fill-opacity="0.35"/>
+                                            <line x1="-24" y1="0" x2="24" y2="0" stroke="#123F30" stroke-width="3"/>
+                                            <line x1="0" y1="-24" x2="0" y2="24" stroke="#123F30" stroke-width="3"/>
+                                            <circle cx="0" cy="0" r="5" fill="#FED13A"/>
+                                        </g>
+                                    </g>
+                                    <text x="635" y="234" text-anchor="middle" fill="#123F30" font-size="13" font-weight="bold">Turbin Crossflow</text>
+                                    {{-- Transmission to Village --}}
+                                    <path d="M695 275 Q755 245 815 272" stroke="#FED13A" stroke-width="4" class="nyakola-flow-dash"/>
+                                    <g transform="translate(790, 240)">
+                                        <polygon points="0,35 38,6 76,35" fill="#E66858"/>
+                                        <rect x="8" y="35" width="60" height="44" rx="4" fill="#FFFDF8" stroke="#123F30" stroke-width="2.5"/>
+                                        <rect x="24" y="48" width="28" height="18" rx="3" :fill="missionMet ? '#FED13A' : '#CBD5E1'"/>
+                                    </g>
+                                    <text x="828" y="336" text-anchor="middle" fill="#123F30" font-size="12" font-weight="bold">15 Rumah Desa</text>
+                                </svg>
+                            @else
+                                <svg viewBox="0 0 900 420" class="w-full h-full max-h-[360px] select-none" fill="none">
+                                    <rect x="75" y="130" width="190" height="130" rx="22" fill="#FFFDF8" stroke="#123F30" stroke-width="3"/>
+                                    <text x="170" y="185" text-anchor="middle" fill="#398B60" font-size="13" font-weight="bold">MASUKAN ENERGI</text>
+                                    <text x="170" y="212" text-anchor="middle" fill="#123F30" font-size="18" font-weight="bold" x-text="diagramInputs[0] ? (sim[diagramInputs[0].key] + ' ' + diagramInputs[0].unit) : '-'"></text>
+
+                                    <path d="M265 195 L355 195" stroke="#398B60" stroke-width="5" class="nyakola-flow-dash"/>
+
+                                    <rect x="355" y="110" width="190" height="170" rx="26" fill="#123F30"/>
+                                    <text x="450" y="175" text-anchor="middle" fill="#FED13A" font-size="13" font-weight="bold">UNIT KONVERSI</text>
+                                    <text x="450" y="208" text-anchor="middle" fill="#FFFDF8" font-size="22" font-weight="bold" x-text="diagramPrimaryOut.toFixed(0)"></text>
+                                    <text x="450" y="232" text-anchor="middle" fill="#E9F2DF" font-size="12" x-text="diagramOutputsMeta[0]?.unit || 'Unit'"></text>
+
+                                    <path d="M545 195 L635 195" stroke="#FED13A" stroke-width="5" class="nyakola-flow-dash"/>
+
+                                    <rect x="635" y="130" width="190" height="130" rx="22" :fill="missionMet ? '#FED13A' : '#FFFDF8'" stroke="#123F30" stroke-width="3"/>
+                                    <text x="730" y="185" text-anchor="middle" fill="#123F30" font-size="13" font-weight="bold">KELUARAN DESA</text>
+                                    <text x="730" y="212" text-anchor="middle" fill="#123F30" font-size="15" font-weight="bold" x-text="missionMet ? 'TARGET TERCAPAI' : 'OPTIMALKAN INPUT'"></text>
+                                </svg>
+                            @endif
+
+                            {{-- Clickable Diagram Hotspot Pins --}}
+                            @foreach($diagramHotspots as $hIdx => $hs)
+                                <button type="button"
+                                        @click="selectDiagramHotspot({{ $hIdx }})"
+                                        style="left: {{ $hs['x'] ?? 50 }}%; top: {{ $hs['y'] ?? 50 }}%; transform: translate(-50%, -50%);"
+                                        :class="inspectedPart?.key === 'hotspot-{{ $hIdx }}' ? 'bg-nyakola-coral text-white border-white scale-105 shadow-xl' : 'bg-nyakola-forest/90 text-nyakola-paper border-white/50 shadow'"
+                                        class="absolute px-3 py-1.5 rounded-xl border text-[11px] font-extrabold uppercase tracking-wider whitespace-nowrap transition flex items-center gap-1.5 z-10">
+                                    <span class="w-2 h-2 rounded-full bg-nyakola-yellow"></span>
+                                    <span>{{ $hs['title'] ?? 'Titik ' . ($hIdx + 1) }}</span>
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+                @else
+                    <div id="nyakola-3d-viewport" class="w-full h-full"></div>
+                @endif
 
                 {{-- TOP FLOATING HEADER PILLS (Backcountry 101 Inspired) --}}
                 <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none z-20">
-                    <div class="pointer-events-auto flex items-center gap-2.5 bg-nyakola-paper/95 backdrop-blur px-3.5 py-2 rounded-2xl border border-nyakola-forest/15 shadow-sm">
-                        <x-nyakola-art name="bara-stand" class="w-8 h-8 object-contain" />
+                    <div class="pointer-events-auto flex items-center gap-2.5 bg-nyakola-paper/95 backdrop-blur px-3.5 py-2 rounded-2xl border border-nyakola-forest/15 shadow-sm hc-panel">
+                        <x-nyakola-art name="logo-mark" alt="NYAKOLA" class="w-8 h-8 object-contain" />
                         <div>
                             <div class="flex items-center gap-1.5">
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded bg-nyakola-forest text-nyakola-yellow">{{ $module->code }}</span>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/65">Studio Lab 3D Interaktif</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $isDiagram ? 'Diagram Lab Interaktif' : 'Studio Lab 3D Interaktif' }}</span>
                             </div>
-                            <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-nyakola-forest">{{ $module->title }}</h1>
+                            <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-nyakola-forest hc-ink">{{ $module->title }}</h1>
                         </div>
                     </div>
 
                     <div class="pointer-events-auto flex flex-wrap items-center gap-2">
                         {{-- Mission Status Pill --}}
                         <div class="px-3 py-1.5 rounded-full text-xs font-extrabold border shadow-sm flex items-center gap-1.5 transition"
-                             :class="missionMet ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-nyakola-paper/95 text-nyakola-forest border-nyakola-forest/15'">
+                             :class="missionMet ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-nyakola-paper/95 text-nyakola-forest border-nyakola-forest/15 hc-panel hc-ink'">
                             <span class="w-2 h-2 rounded-full" :class="missionMet ? 'bg-nyakola-yellow animate-ping' : 'bg-nyakola-coral'"></span>
                             <span x-text="missionMet ? 'Misi Lab Tercapai!' : 'Target: ' + targetText"></span>
                         </div>
 
-                        {{-- Camera Presets Pill --}}
-                        <div class="hidden xl:flex items-center bg-nyakola-paper/95 backdrop-blur rounded-full border border-nyakola-forest/15 p-0.5 shadow-sm">
-                            @foreach(['isometrik' => 'Iso', 'atas' => 'Atas', 'komponen' => 'Panel', 'sirkuit' => 'Sirkuit'] as $presetKey => $presetLabel)
-                                <button type="button"
-                                        @click="setCam('{{ $presetKey }}')"
-                                        :class="activeCam === '{{ $presetKey }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest hover:bg-nyakola-mint'"
-                                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition">
-                                    {{ $presetLabel }}
-                                </button>
-                            @endforeach
-                        </div>
+                        @if(!$isDiagram)
+                            {{-- Camera Presets Pill --}}
+                            <div class="hidden xl:flex items-center bg-nyakola-paper/95 backdrop-blur rounded-full border border-nyakola-forest/15 p-0.5 shadow-sm hc-panel">
+                                @foreach(['isometrik' => 'Iso', 'atas' => 'Atas', 'komponen' => 'Panel', 'sirkuit' => 'Sirkuit'] as $presetKey => $presetLabel)
+                                    <button type="button"
+                                            @click="setCam('{{ $presetKey }}')"
+                                            :class="activeCam === '{{ $presetKey }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink'"
+                                            class="px-2.5 py-1 rounded-full text-[11px] font-bold transition">
+                                        {{ $presetLabel }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endif
 
                         {{-- Audio Toggle --}}
                         <button type="button"
                                 id="tour-sim-audio"
                                 @click="togglePhysicsAudio()"
-                                :class="audioActive ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper/95 text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint'"
+                                :class="audioActive ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper/95 text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint hc-panel hc-ink'"
                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition">
                             <span x-text="audioActive ? '🔊 Suara Aktif' : '🔇 Suara Foton/Arus'"></span>
                         </button>
 
-                        {{-- Guided Mentor Video Popup Trigger --}}
+                        {{-- Guided Mentor Video / Choreography Popup Trigger --}}
                         <button type="button"
+                                id="tour-studio-video-btn"
                                 @click="toggleGuidedVideo()"
                                 :class="guidedPlaying ? 'bg-nyakola-coral text-white ring-2 ring-nyakola-yellow' : 'bg-nyakola-yellow text-nyakola-forest hover:brightness-95'"
                                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm transition">
-                            <span x-text="guidedPlaying ? '🎬 Video Mentor Aktif' : '▶ Video Pengiring'"></span>
+                            <span x-text="guidedPlaying ? '🎬 Panduan Aktif' : '{{ $hasRealVideo ? '▶ Video Pengiring' : '▶ Panduan Simulasi' }}'"></span>
                         </button>
                     </div>
                 </div>
 
-                {{-- 3D->2D PROJECTED FLOATING COMPONENT HOTSPOT PINS (Backcountry 101 Style) --}}
-                <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
-                    <template x-for="pin in projectedPins" :key="pin.key">
-                        <button type="button"
-                                @click="selectPin(pin.key)"
-                                @mouseenter="hoverPin(pin.key)"
-                                @mouseleave="hoverPin(null)"
-                                :style="`left: ${pin.xPct}%; top: ${pin.yPct}%; transform: translate(-50%, -100%);`"
-                                :class="pin.selected
-                                    ? 'bg-nyakola-coral text-white border-white scale-105 shadow-xl'
-                                    : (pin.hovered ? 'bg-nyakola-yellow text-nyakola-forest border-nyakola-forest scale-105 shadow-lg' : 'bg-nyakola-forest/85 text-nyakola-paper border-white/40 shadow')"
-                                class="pointer-events-auto absolute px-2.5 py-1 rounded-lg border text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap transition duration-150 flex items-center gap-1.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                            <span x-text="pin.shortLabel"></span>
-                        </button>
-                    </template>
-                </div>
-
-                {{-- FLOATING INSPECTED COMPONENT POPUP CARD (BOTTOM-LEFT OVER 3D) --}}
-                <div x-show="inspectedPart"
-                     x-cloak
-                     x-transition
-                     class="absolute bottom-3 left-3 max-w-sm bg-nyakola-paper/95 backdrop-blur-md rounded-2xl border border-nyakola-forest/20 shadow-xl p-3.5 z-20">
-                    <div class="flex items-start gap-3">
-                        <x-nyakola-art name="bara-observing" class="w-11 h-11 object-contain shrink-0 bg-white rounded-xl p-1 border border-nyakola-forest/10" />
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-nyakola-mint text-nyakola-forest"
-                                      x-text="inspectedPart?.badge || 'INSPEKSI'"></span>
-                                <button type="button" @click="clearPart()" class="text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-coral">Tutup ✕</button>
-                            </div>
-                            <h3 class="font-display font-bold text-sm text-nyakola-forest mt-1" x-text="inspectedPart?.title"></h3>
-                            <p class="text-[11px] font-mono font-bold text-nyakola-coral mt-0.5" x-text="inspectedPart?.spec"></p>
-                            <p class="text-xs text-nyakola-ink/85 leading-relaxed mt-1" x-text="inspectedPart?.desc"></p>
-                        </div>
+                @if(!$isDiagram)
+                    {{-- 3D->2D PROJECTED FLOATING COMPONENT HOTSPOT PINS --}}
+                    <div class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+                        <template x-for="pin in projectedPins" :key="pin.key">
+                            <button type="button"
+                                    @click="selectPin(pin.key)"
+                                    @mouseenter="hoverPin(pin.key)"
+                                    @mouseleave="hoverPin(null)"
+                                    :style="`left: ${pin.xPct}%; top: ${pin.yPct}%; transform: translate(-50%, -100%);`"
+                                    :class="pin.selected
+                                        ? 'bg-nyakola-coral text-white border-white scale-105 shadow-xl'
+                                        : (pin.hovered ? 'bg-nyakola-yellow text-nyakola-forest border-nyakola-forest scale-105 shadow-lg' : 'bg-nyakola-forest/85 text-nyakola-paper border-white/40 shadow')"
+                                    class="pointer-events-auto absolute px-2.5 py-1 rounded-lg border text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap transition duration-150 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+                                <span x-text="pin.shortLabel"></span>
+                            </button>
+                        </template>
                     </div>
-                </div>
-
-                {{-- FLOATING GUIDED MENTOR VIDEO PENGIRING POPUP (Locks Manual Sliders While Playing!) --}}
-                <div x-show="guidedOpen"
-                     x-cloak
-                     x-transition
-                     class="absolute bottom-3 right-3 w-[340px] max-w-[calc(100%-1.5rem)] bg-nyakola-forest text-nyakola-paper rounded-2xl shadow-2xl border-2 border-nyakola-yellow/70 p-3.5 z-30">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full" :class="guidedPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-nyakola-yellow'"></span>
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-yellow">
-                                Video Pengiring Mentor
-                            </span>
-                        </div>
-                        <button type="button"
-                                @click="escapeGuidedMode()"
-                                class="px-2.5 py-1 rounded-full bg-nyakola-coral hover:brightness-110 text-white text-[10px] font-extrabold tracking-wide shadow">
-                            Escape / Ambil Alih (Esc)
-                        </button>
-                    </div>
-
-                    {{-- Simulated or Real Video Viewport --}}
-                    <div class="rounded-xl bg-[#09221b] border border-white/10 p-3 flex items-center gap-3 relative overflow-hidden">
-                        <div class="relative shrink-0">
-                            <x-nyakola-art name="raka-teaching" class="w-16 h-16 object-contain" />
-                            <span x-show="guidedPlaying" class="absolute -bottom-1 right-0 text-[9px] px-1.5 py-0.5 rounded bg-emerald-500 text-white font-bold">LIVE</span>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="text-[10px] font-bold uppercase text-nyakola-yellow/90"
-                                 x-text="'Babak ' + (currentStage.babak || 1) + ' / ' + choreography.length + ' · ' + (currentStage.title || '')"></div>
-                            <p class="text-xs text-white/95 leading-snug mt-1" x-text="currentStage.caption || ''"></p>
-                        </div>
-                    </div>
-
-                    {{-- Guided Timeline Progress + Controls --}}
-                    <div class="mt-2.5 space-y-2">
-                        <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
-                            <div class="h-full bg-nyakola-yellow transition-all duration-200" :style="`width: ${guidedProgressPct}%`"></div>
-                        </div>
-                        <div class="flex items-center justify-between gap-2 text-[11px]">
-                            <div class="flex items-center gap-1.5">
-                                <button type="button"
-                                        @click="guidedPlaying ? pauseGuidedVideo() : startGuidedVideo(activeStageIndex)"
-                                        class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold">
-                                    <span x-text="guidedPlaying ? '⏸ Jeda' : '▶ Lanjut'"></span>
-                                </button>
-                                <button type="button"
-                                        @click="toggleVoiceOver()"
-                                        class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">
-                                    <span x-text="ttsEnabled ? '🗣 Suara Mentor: On' : '💬 Teks Saja'"></span>
-                                </button>
-                            </div>
-                            <span class="text-white/65 font-mono text-[10px]" x-text="guidedPlaying ? 'Input terkunci' : 'Bebas'"></span>
-                        </div>
-                    </div>
-                </div>
+                @endif
 
                 {{-- THERMAL / BLACKOUT BANNER WHEN WARNING OCCURS --}}
                 <div x-show="warningBanner"
@@ -357,35 +454,148 @@
                     <span>⚠</span>
                     <span x-text="warningBanner"></span>
                 </div>
+
+                {{-- FLOATING INSPECTED COMPONENT POPUP CARD (Desktop bottom-left, never overlaps guidedOpen!) --}}
+                <div x-show="inspectedPart && !guidedOpen"
+                     x-cloak
+                     x-transition
+                     class="hidden lg:block absolute bottom-3 left-3 max-w-sm bg-nyakola-paper/95 backdrop-blur-md rounded-2xl border border-nyakola-forest/20 shadow-xl p-3.5 z-20 hc-panel">
+                    <div class="flex items-start gap-3">
+                        <x-nyakola-art name="bara-observing" class="w-11 h-11 object-contain shrink-0 bg-white rounded-xl p-1 border border-nyakola-forest/10" />
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded bg-nyakola-mint text-nyakola-forest"
+                                      x-text="inspectedPart?.badge || 'INSPEKSI'"></span>
+                                <button type="button" @click="clearPart()" class="text-xs font-bold text-nyakola-forest/65 hover:text-nyakola-coral hc-ink">Tutup ✕</button>
+                            </div>
+                            <h3 class="font-display font-bold text-sm text-nyakola-forest mt-1 hc-ink" x-text="inspectedPart?.title"></h3>
+                            <p class="text-[11px] font-mono font-bold text-nyakola-coral mt-0.5" x-text="inspectedPart?.spec"></p>
+                            <p class="text-xs text-nyakola-ink/85 leading-relaxed mt-1 hc-muted" x-text="inspectedPart?.desc"></p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            {{-- RIGHT FLOATING TABBED INSPECTOR PANEL (Backcountry 101 Card Style) --}}
-            <aside class="lg:w-[410px] xl:w-[430px] shrink-0 p-3 flex flex-col min-h-0 bg-[#E8DFCB]/80 border-t lg:border-t-0 lg:border-l border-nyakola-forest/15 z-20">
-                <div class="bg-nyakola-paper rounded-2xl border border-nyakola-forest/15 shadow-lg flex-1 flex flex-col min-h-0 overflow-hidden">
+            {{-- UNIFIED FLOATING / STACKED GUIDED MENTOR VIDEO CARD (Enlarged Nida 16:9 frame, zero overlap on desktop & mobile) --}}
+            <div x-show="guidedOpen"
+                 x-cloak
+                 x-transition
+                 :class="videoExpanded ? 'lg:w-[500px] xl:w-[540px]' : '{{ $hasRealVideo ? 'lg:w-[376px] xl:w-[410px]' : 'lg:w-[340px]' }}'"
+                 class="mx-3 mt-2 lg:mx-0 lg:mt-0 lg:absolute lg:bottom-3 lg:left-3 lg:max-w-[calc(100%-28rem)] bg-nyakola-forest text-nyakola-paper rounded-2xl shadow-2xl border-2 border-nyakola-yellow/70 p-3.5 z-30 transition-all duration-200">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" :class="guidedPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-nyakola-yellow'"></span>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-yellow">
+                            {{ $hasRealVideo ? 'Video Pengiring Mentor' : 'Panduan Terkoreografi Mentor' }}
+                        </span>
+                    </div>
+                    <button type="button"
+                            @click="escapeGuidedMode()"
+                            class="px-2.5 py-1 rounded-full bg-nyakola-coral hover:brightness-110 text-white text-[10px] font-extrabold tracking-wide shadow">
+                        Escape / Ambil Alih (Esc)
+                    </button>
+                </div>
+
+                @if($hasRealVideo)
+                    <div class="rounded-xl bg-[#09221b] border border-white/10 overflow-hidden">
+                        <div class="relative bg-black">
+                            <video x-ref="mentorVideo"
+                                   @click="guidedPlaying ? pauseGuidedVideo() : startGuidedVideo(activeStageIndex)"
+                                   class="w-full aspect-video object-cover object-top bg-black cursor-pointer"
+                                   playsinline preload="metadata" src="{{ asset($videoPath) }}"></video>
+                            <span x-show="guidedPlaying" class="absolute top-2 left-2 text-[9px] px-2 py-0.5 rounded-full bg-emerald-500 text-white font-extrabold tracking-wider shadow">LIVE</span>
+                            <button type="button"
+                                    @click="videoExpanded = !videoExpanded"
+                                    class="hidden lg:inline-flex items-center gap-1 absolute top-2 right-2 px-2.5 py-1 rounded-full bg-black/65 hover:bg-black/85 text-white text-[10px] font-bold border border-white/20 transition"
+                                    x-text="videoExpanded ? '⤡ Perkecil' : '⤢ Perbesar'"></button>
+                        </div>
+                        <div class="p-2.5 sm:p-3">
+                            <div class="text-[10px] font-bold uppercase text-nyakola-yellow/90"
+                                 x-text="'Babak ' + (currentStage.babak || 1) + ' / ' + choreography.length + ' · ' + (currentStage.title || '')"></div>
+                            <p class="text-xs text-white/95 leading-snug mt-1" x-text="currentStage.caption || ''"></p>
+                        </div>
+                    </div>
+                @else
+                    <div class="rounded-xl bg-[#09221b] border border-white/10 p-3 flex items-center gap-3 relative overflow-hidden">
+                        <div class="relative shrink-0">
+                            @if($hasAnidaAvatar)
+                                <x-nyakola-art name="anida_mentor" alt="Anida Mentor Nyakola" class="w-16 h-16 rounded-xl object-cover" />
+                            @else
+                                <x-nyakola-art name="raka-teaching" class="w-16 h-16 object-contain" />
+                            @endif
+                            <span x-show="guidedPlaying" class="absolute -bottom-1 right-0 text-[9px] px-1.5 py-0.5 rounded bg-emerald-500 text-white font-bold">LIVE</span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[10px] font-bold uppercase text-nyakola-yellow/90"
+                                 x-text="'Babak ' + (currentStage.babak || 1) + ' / ' + choreography.length + ' · ' + (currentStage.title || '')"></div>
+                            <p class="text-xs text-white/95 leading-snug mt-1" x-text="currentStage.caption || ''"></p>
+                        </div>
+                    </div>
+                @endif
+
+                <div class="mt-2.5 space-y-2">
+                    <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                        <div class="h-full bg-nyakola-yellow transition-all duration-200" :style="`width: ${guidedProgressPct}%`"></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button"
+                                    @click="guidedPlaying ? pauseGuidedVideo() : startGuidedVideo(activeStageIndex)"
+                                    class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold">
+                                <span x-text="guidedPlaying ? '⏸ Jeda' : '▶ Lanjut'"></span>
+                            </button>
+                            <button type="button"
+                                    @click="toggleVoiceOver()"
+                                    class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold">
+                                <span x-text="ttsEnabled ? '🗣 Suara Mentor: On' : '💬 Teks Saja'"></span>
+                            </button>
+                        </div>
+                        <span class="text-white/75 font-mono text-[10px]" x-text="guidedPlaying ? 'Input terkunci' : 'Bebas'"></span>
+                    </div>
+                </div>
+            </div>
+
+            {{-- MOBILE / TABLET NON-OVERLAPPING INSPECTION CARD (Below canvas so zero overlap on small screens) --}}
+            <div x-show="inspectedPart && !guidedOpen" x-cloak class="lg:hidden mx-3 mt-2 bg-nyakola-paper rounded-2xl border border-nyakola-forest/20 shadow p-3.5 hc-panel">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-fresh" x-text="inspectedPart?.badge || 'INSPEKSI'"></span>
+                        <h3 class="font-display font-bold text-sm text-nyakola-forest hc-ink" x-text="inspectedPart?.title"></h3>
+                        <p class="text-[11px] font-mono font-bold text-nyakola-coral" x-text="inspectedPart?.spec"></p>
+                    </div>
+                    <button type="button" @click="clearPart()" class="text-xs font-bold text-nyakola-forest/70 hc-ink">Tutup ✕</button>
+                </div>
+                <p class="text-xs text-nyakola-ink/85 leading-relaxed mt-1 hc-muted" x-text="inspectedPart?.desc"></p>
+            </div>
+
+            {{-- RIGHT FLOATING TABBED INSPECTOR PANEL --}}
+            <aside id="tour-studio-panel" class="lg:w-[410px] xl:w-[430px] shrink-0 p-3 flex flex-col min-h-0 bg-[#E8DFCB]/80 border-t lg:border-t-0 lg:border-l border-nyakola-forest/15 z-20 hc-panel">
+                <div class="bg-nyakola-paper rounded-2xl border border-nyakola-forest/15 shadow-lg flex-1 flex flex-col min-h-0 overflow-hidden hc-panel">
 
                     {{-- Panel Tabs --}}
-                    <div class="grid grid-cols-4 border-b border-nyakola-forest/10 bg-[#FAF6EC] shrink-0">
+                    <div class="grid grid-cols-4 border-b border-nyakola-forest/10 bg-[#FAF6EC] shrink-0 hc-panel">
                         <button type="button"
                                 @click="rightTab = 'kendali'"
-                                :class="rightTab === 'kendali' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white' : 'text-nyakola-forest/65 hover:text-nyakola-forest'"
+                                :class="rightTab === 'kendali' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white hc-panel' : 'text-nyakola-forest/70 hover:text-nyakola-forest hc-muted'"
                                 class="py-3 text-[11px] font-extrabold uppercase tracking-wider transition">
                             Kendali
                         </button>
                         <button type="button"
                                 @click="rightTab = 'kurva'; $nextTick(() => redrawCurve())"
-                                :class="rightTab === 'kurva' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white' : 'text-nyakola-forest/65 hover:text-nyakola-forest'"
+                                :class="rightTab === 'kurva' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white hc-panel' : 'text-nyakola-forest/70 hover:text-nyakola-forest hc-muted'"
                                 class="py-3 text-[11px] font-extrabold uppercase tracking-wider transition">
                             Kurva
                         </button>
                         <button type="button"
                                 @click="rightTab = 'tips'"
-                                :class="rightTab === 'tips' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white' : 'text-nyakola-forest/65 hover:text-nyakola-forest'"
+                                :class="rightTab === 'tips' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white hc-panel' : 'text-nyakola-forest/70 hover:text-nyakola-forest hc-muted'"
                                 class="py-3 text-[11px] font-extrabold uppercase tracking-wider transition">
                             Tips & Alat
                         </button>
                         <button type="button"
                                 @click="rightTab = 'misi'"
-                                :class="rightTab === 'misi' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white' : 'text-nyakola-forest/65 hover:text-nyakola-forest'"
+                                :class="rightTab === 'misi' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white hc-panel' : 'text-nyakola-forest/70 hover:text-nyakola-forest hc-muted'"
                                 class="py-3 text-[11px] font-extrabold uppercase tracking-wider transition relative">
                             Misi
                             <span x-show="missionMet" class="inline-block w-2 h-2 rounded-full bg-emerald-500 ml-1"></span>
@@ -417,22 +627,22 @@
                                         <div class="font-display font-bold text-2xl mt-0.5"><span x-text="sim.powerOutput.toFixed(1)"></span> <span class="text-xs font-normal">W</span></div>
                                         <div class="text-[11px] text-white/75 mt-0.5">Efisiensi: <strong x-text="sim.efficiency.toFixed(1) + '%'"></strong></div>
                                     </div>
-                                    <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3">
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/65">Titik MPPT</div>
-                                        <div class="text-xs font-mono font-bold text-nyakola-forest mt-1">
+                                    <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3 hc-panel">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Titik MPPT</div>
+                                        <div class="text-xs font-mono font-bold text-nyakola-forest mt-1 hc-ink">
                                             Vmp: <span x-text="sim.vmp.toFixed(1)"></span> V
                                         </div>
                                         <div class="text-xs font-mono font-bold text-nyakola-coral">
                                             Imp: <span x-text="sim.imp.toFixed(2)"></span> A
                                         </div>
-                                        <div class="text-[11px] text-nyakola-ink/70 mt-0.5">G: <span x-text="sim.irradiance.toFixed(0)"></span> W/m²</div>
+                                        <div class="text-[11px] text-nyakola-ink/75 mt-0.5 hc-muted">G: <span x-text="sim.irradiance.toFixed(0)"></span> W/m²</div>
                                     </div>
                                 </div>
 
                                 {{-- Sliders (Locked while Guided Video Plays) --}}
                                 <div class="space-y-3 pt-1" :class="isGuidedLocked ? 'opacity-65' : ''">
                                     <div>
-                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                        <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
                                             <label for="sim-tilt">1. Sudut Kemiringan Panel (Tilt)</label>
                                             <span class="font-mono text-nyakola-coral" x-text="Math.round(sim.tiltAngle) + '°'"></span>
                                         </div>
@@ -443,7 +653,7 @@
                                     </div>
 
                                     <div>
-                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                        <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
                                             <label for="sim-hour">2. Jam Posisi Matahari</label>
                                             <span class="font-mono text-nyakola-coral" x-text="formatHour(sim.sunHour)"></span>
                                         </div>
@@ -454,18 +664,18 @@
                                     </div>
 
                                     <div>
-                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                        <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
                                             <label for="sim-temp">3. Suhu Sel Silikon (Thermal)</label>
-                                            <span class="font-mono" :class="sim.temperature > 45 ? 'text-red-600 font-extrabold' : 'text-nyakola-forest'" x-text="Math.round(sim.temperature) + ' °C'"></span>
+                                            <span class="font-mono" :class="sim.temperature > 45 ? 'text-red-600 font-extrabold' : 'text-nyakola-forest hc-ink'" x-text="Math.round(sim.temperature) + ' °C'"></span>
                                         </div>
                                         <input id="sim-temp" type="range" min="20" max="65" step="1"
                                                :disabled="isGuidedLocked"
                                                x-model.number="sim.temperature" @input="recalculate()"
                                                class="w-full accent-nyakola-coral cursor-pointer disabled:cursor-not-allowed">
-                                        <p class="text-[11px] text-nyakola-ink/70 mt-0.5">Kenaikan di atas 25°C mengaktifkan <em>Thermal Derating</em> pada tegangan Voc.</p>
+                                        <p class="text-[11px] text-nyakola-ink/75 mt-0.5 hc-muted">Kenaikan di atas 25°C mengaktifkan <em>Thermal Derating</em> pada tegangan Voc.</p>
                                     </div>
                                 </div>
-                            @else
+                            @elseif($isBattery)
                                 {{-- Battery ESS Live Metrics --}}
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <div class="rounded-xl bg-nyakola-forest text-white p-3">
@@ -473,44 +683,44 @@
                                         <div class="font-display font-bold text-2xl mt-0.5"><span x-text="Math.round(sim.soc)"></span> <span class="text-xs font-normal">%</span></div>
                                         <div class="text-[11px] text-white/80 mt-0.5">Fase: <strong x-text="sim.chargeStage"></strong></div>
                                     </div>
-                                    <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3">
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/65">Neraca Arus</div>
+                                    <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3 hc-panel">
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Neraca Arus</div>
                                         <div class="text-lg font-mono font-bold mt-0.5"
                                              :class="sim.netCurrent >= 0 ? 'text-emerald-700' : 'text-red-600'">
                                             <span x-text="(sim.netCurrent >= 0 ? '+' : '') + sim.netCurrent.toFixed(1) + ' A'"></span>
                                         </div>
-                                        <div class="text-[11px] text-nyakola-ink/70" x-text="sim.timeMode === 'siang' ? 'PV Menyala (Siang)' : 'PV 0W (Malam)'"></div>
+                                        <div class="text-[11px] text-nyakola-ink/75 hc-muted" x-text="sim.timeMode === 'siang' ? 'PV Menyala (Siang)' : 'PV 0W (Malam)'"></div>
                                     </div>
                                 </div>
 
                                 <div class="space-y-3 pt-1" :class="isGuidedLocked ? 'opacity-65' : ''">
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
-                                            <span class="block text-[11px] font-bold mb-1">Siklus Waktu</span>
-                                            <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-nyakola-forest/15">
+                                            <span class="block text-[11px] font-bold mb-1 hc-ink">Siklus Waktu</span>
+                                            <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-nyakola-forest/15 hc-panel">
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.timeMode = 'siang'; recalculate()"
-                                                        :class="sim.timeMode === 'siang' ? 'bg-nyakola-yellow text-nyakola-forest font-bold' : ''"
+                                                        :class="sim.timeMode === 'siang' ? 'bg-nyakola-yellow text-nyakola-forest font-bold' : 'hc-ink'"
                                                         class="py-1.5 rounded-lg text-xs disabled:cursor-not-allowed">☀ Siang</button>
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.timeMode = 'malam'; recalculate()"
-                                                        :class="sim.timeMode === 'malam' ? 'bg-nyakola-forest text-white font-bold' : ''"
+                                                        :class="sim.timeMode === 'malam' ? 'bg-nyakola-forest text-white font-bold' : 'hc-ink'"
                                                         class="py-1.5 rounded-lg text-xs disabled:cursor-not-allowed">🌙 Malam</button>
                                             </div>
                                         </div>
                                         <div>
-                                            <span class="block text-[11px] font-bold mb-1">Kontroler SCC</span>
-                                            <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-nyakola-forest/15">
+                                            <span class="block text-[11px] font-bold mb-1 hc-ink">Kontroler SCC</span>
+                                            <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-nyakola-forest/15 hc-panel">
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.chargerType = 'mppt'; recalculate()"
-                                                        :class="sim.chargerType === 'mppt' ? 'bg-nyakola-forest text-white font-bold' : ''"
+                                                        :class="sim.chargerType === 'mppt' ? 'bg-nyakola-forest text-white font-bold' : 'hc-ink'"
                                                         class="py-1.5 rounded-lg text-xs disabled:cursor-not-allowed">MPPT</button>
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.chargerType = 'pwm'; recalculate()"
-                                                        :class="sim.chargerType === 'pwm' ? 'bg-nyakola-coral text-white font-bold' : ''"
+                                                        :class="sim.chargerType === 'pwm' ? 'bg-nyakola-coral text-white font-bold' : 'hc-ink'"
                                                         class="py-1.5 rounded-lg text-xs disabled:cursor-not-allowed">PWM</button>
                                             </div>
                                         </div>
                                     </div>
 
                                     <div>
-                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                        <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
                                             <label for="sim-soc">Kapasitas Awal Baterai (SoC)</label>
                                             <span class="font-mono text-nyakola-coral" x-text="Math.round(sim.soc) + '%'"></span>
                                         </div>
@@ -521,7 +731,7 @@
                                     </div>
 
                                     <div>
-                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                        <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
                                             <label for="sim-loads">Beban Posyandu Desa (W)</label>
                                             <span class="font-mono text-nyakola-coral" x-text="Math.round(sim.activeLoads) + ' W'"></span>
                                         </div>
@@ -531,15 +741,43 @@
                                                class="w-full accent-nyakola-coral cursor-pointer disabled:cursor-not-allowed">
                                     </div>
                                 </div>
+                            @else
+                                {{-- Dynamic Interactive Diagram Live Metrics & Authoring Inputs --}}
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <template x-for="(out, oIdx) in diagramOutputsMeta" :key="'out-' + oIdx">
+                                        <div :class="oIdx === 0 ? 'bg-nyakola-forest text-white' : 'bg-white border border-nyakola-forest/15 text-nyakola-forest hc-panel hc-ink'" class="rounded-xl p-3">
+                                            <div class="text-[10px] font-bold uppercase tracking-wider opacity-80" x-text="out.label"></div>
+                                            <div class="font-display font-bold text-xl mt-0.5">
+                                                <span x-text="Number(diagramOutputs[out.key] ?? 0).toFixed(1)"></span>
+                                                <span class="text-xs font-normal" x-text="out.unit"></span>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <div class="space-y-3 pt-1" :class="isGuidedLocked ? 'opacity-65' : ''">
+                                    <template x-for="(inp, iIdx) in diagramInputs" :key="'inp-' + inp.key">
+                                        <div>
+                                            <div class="flex justify-between text-xs font-bold mb-1 hc-ink">
+                                                <label :for="'dyn-' + inp.key" x-text="(iIdx + 1) + '. ' + inp.label"></label>
+                                                <span class="font-mono text-nyakola-coral" x-text="Number(sim[inp.key] ?? 0).toFixed(1) + ' ' + inp.unit"></span>
+                                            </div>
+                                            <input :id="'dyn-' + inp.key" type="range" :min="inp.min" :max="inp.max" :step="inp.step || 1"
+                                                   :disabled="isGuidedLocked"
+                                                   x-model.number="sim[inp.key]" @input="recalculate()"
+                                                   class="w-full accent-nyakola-forest cursor-pointer disabled:cursor-not-allowed">
+                                        </div>
+                                    </template>
+                                </div>
                             @endif
 
                             {{-- Instant Feedback & Reset --}}
-                            <div class="rounded-xl bg-nyakola-mint/70 border border-nyakola-forest/15 p-3 flex items-center justify-between gap-2">
-                                <span class="text-xs font-medium text-nyakola-forest" x-text="statusSummary"></span>
+                            <div class="rounded-xl bg-nyakola-mint/70 border border-nyakola-forest/15 p-3 flex items-center justify-between gap-2 hc-panel">
+                                <span class="text-xs font-medium text-nyakola-forest hc-ink" x-text="statusSummary"></span>
                                 <button type="button"
                                         :disabled="isGuidedLocked"
                                         @click="resetDefaults()"
-                                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-nyakola-forest/20 text-[11px] font-bold hover:bg-nyakola-yellow disabled:opacity-40">
+                                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-nyakola-forest/20 text-[11px] font-bold hover:bg-nyakola-yellow disabled:opacity-40 hc-panel hc-ink">
                                     Reset
                                 </button>
                             </div>
@@ -550,56 +788,68 @@
                             <div class="rounded-xl border border-nyakola-forest/15 bg-[#FAF6EC] p-2">
                                 <canvas id="nyakola-live-curve" width="350" height="210" class="w-full h-auto rounded-lg"></canvas>
                             </div>
-                            <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3 space-y-1.5 text-xs">
-                                <div class="font-bold text-nyakola-forest uppercase tracking-wider text-[10px]">Model Matematika Nyata</div>
+                            <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3 space-y-1.5 text-xs hc-panel">
+                                <div class="font-bold text-nyakola-forest uppercase tracking-wider text-[10px] hc-ink">Model Matematika Nyata</div>
                                 @if($isSolar)
-                                    <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg">P = Vmp × Imp × [1 - 0.0045 × (T - 25)]</p>
-                                    <p class="text-nyakola-ink/80">Voc terukur: <strong x-text="sim.voc.toFixed(1) + ' V'"></strong> · Isc terukur: <strong x-text="sim.isc.toFixed(2) + ' A'"></strong></p>
+                                    <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg hc-panel">P = Vmp × Imp × [1 - 0.0045 × (T - 25)]</p>
+                                    <p class="text-nyakola-ink/80 hc-muted">Voc terukur: <strong x-text="sim.voc.toFixed(1) + ' V'"></strong> · Isc terukur: <strong x-text="sim.isc.toFixed(2) + ' A'"></strong></p>
+                                @elseif($isBattery)
+                                    <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg hc-panel">I_net = (P_pv × eff_SCC - P_beban) / 48V</p>
+                                    <p class="text-nyakola-ink/80 hc-muted">Efisiensi konversi <strong x-text="sim.chargerType.toUpperCase()"></strong> saat ini mengolah arus bersih <strong x-text="sim.netCurrent.toFixed(1) + ' A'"></strong>.</p>
                                 @else
-                                    <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg">I_net = (P_pv × eff_SCC - P_beban) / 48V</p>
-                                    <p class="text-nyakola-ink/80">Efisiensi konversi <strong x-text="sim.chargerType.toUpperCase()"></strong> saat ini mengolah arus bersih <strong x-text="sim.netCurrent.toFixed(1) + ' A'"></strong>.</p>
+                                    <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg hc-panel" x-text="(diagramOutputsMeta[0]?.key || 'OUT') + ' = ' + (diagramOutputsMeta[0]?.formula || '-')"></p>
+                                    <p class="text-nyakola-ink/80 hc-muted">Dievaluasi aman secara real-time oleh parser matematika Nyakola tanpa eval().</p>
                                 @endif
                             </div>
                         </div>
 
-                        {{-- TAB 3: TIPS & DAFTAR KOMPONEN 3D --}}
+                        {{-- TAB 3: TIPS & DAFTAR KOMPONEN --}}
                         <div x-show="rightTab === 'tips'" x-cloak class="space-y-3">
                             <div class="space-y-2">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/65">Panduan Eksperimen Modul</div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Panduan Eksperimen Modul</div>
                                 @foreach($tipsList as $tip)
-                                    <div class="flex gap-2 items-start bg-white rounded-xl p-2.5 border border-nyakola-forest/10 text-xs">
+                                    <div class="flex gap-2 items-start bg-white rounded-xl p-2.5 border border-nyakola-forest/10 text-xs hc-panel">
                                         <span class="w-5 h-5 rounded-full bg-nyakola-yellow text-nyakola-forest font-bold flex items-center justify-center shrink-0 text-[10px]">{{ $loop->iteration }}</span>
-                                        <p class="text-nyakola-ink/85 leading-relaxed">{{ $tip }}</p>
+                                        <p class="text-nyakola-ink/85 leading-relaxed hc-ink">{{ $tip }}</p>
                                     </div>
                                 @endforeach
                             </div>
 
                             <div class="pt-1">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/65 mb-2">Klik Untuk Fokus Objek 3D</div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 mb-2 hc-muted">Klik Untuk Fokus Komponen</div>
                                 <div class="flex flex-wrap gap-1.5">
-                                    <template x-for="pin in projectedPins" :key="'list-' + pin.key">
-                                        <button type="button"
-                                                @click="selectPin(pin.key)"
-                                                :class="pin.selected ? 'bg-nyakola-coral text-white' : 'bg-white text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint'"
-                                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
-                                                x-text="pin.shortLabel"></button>
-                                    </template>
+                                    @if($isDiagram)
+                                        @foreach($diagramHotspots as $hIdx => $hs)
+                                            <button type="button"
+                                                    @click="selectDiagramHotspot({{ $hIdx }})"
+                                                    :class="inspectedPart?.key === 'hotspot-{{ $hIdx }}' ? 'bg-nyakola-coral text-white' : 'bg-white text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint hc-panel hc-ink'"
+                                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition">{{ $hs['title'] ?? 'Titik ' . ($hIdx + 1) }}</button>
+                                        @endforeach
+                                    @else
+                                        <template x-for="pin in projectedPins" :key="'list-' + pin.key">
+                                            <button type="button"
+                                                    @click="selectPin(pin.key)"
+                                                    :class="pin.selected ? 'bg-nyakola-coral text-white' : 'bg-white text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint hc-panel hc-ink'"
+                                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition"
+                                                    x-text="pin.shortLabel"></button>
+                                        </template>
+                                    @endif
                                 </div>
                             </div>
                         </div>
 
                         {{-- TAB 4: MISI PRAKTIKUM & PENYELESAIAN --}}
                         <div x-show="rightTab === 'misi'" x-cloak class="space-y-3.5">
-                            <div class="rounded-xl p-4 border"
+                            <div class="rounded-xl p-4 border hc-panel"
                                  :class="missionMet ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-nyakola-forest/15'">
                                 <div class="flex items-center gap-2 mb-1.5">
                                     <x-nyakola-art name="raka-celebrate" class="w-10 h-10 object-contain" />
                                     <div>
-                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/60">Misi Tantangan Studio</span>
-                                        <h3 class="font-display font-bold text-sm text-nyakola-forest" x-text="missionMet ? 'Luar Biasa! Syarat Terpenuhi' : 'Capai Target Operasi Aman'"></h3>
+                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $diagramMission['title'] ?? 'Misi Tantangan Studio' }}</span>
+                                        <h3 class="font-display font-bold text-sm text-nyakola-forest hc-ink" x-text="missionMet ? 'Luar Biasa! Syarat Terpenuhi' : 'Capai Target Operasi Aman'"></h3>
                                     </div>
                                 </div>
-                                <p class="text-xs text-nyakola-ink/85 leading-relaxed">{{ $module->mission_goal_text }}</p>
+                                <p class="text-xs text-nyakola-ink/85 leading-relaxed hc-muted">{{ $missionGoalText }}</p>
                             </div>
 
                             <button type="button"
@@ -621,10 +871,10 @@
         {{-- ===================================================================== --}}
         {{-- 3. BOTTOM HORIZONTAL CHOREOGRAPHY STRIP (Backcountry 101 Bottom Bar)  --}}
         {{-- ===================================================================== --}}
-        <footer class="lg:h-24 bg-[#FAF6EC] border-t border-nyakola-forest/15 px-3 sm:px-5 py-2 flex items-center gap-3 overflow-x-auto shrink-0 z-20">
+        <footer class="lg:h-24 bg-[#FAF6EC] border-t border-nyakola-forest/15 px-3 sm:px-5 pt-2 pb-16 lg:pb-2 flex items-center gap-3 overflow-x-auto shrink-0 z-20 hc-panel">
             <div class="hidden md:flex flex-col shrink-0 pr-3 border-r border-nyakola-forest/15">
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-forest/60">Koreografi Video</span>
-                <span class="font-display font-bold text-xs text-nyakola-forest">4 Babak Praktik</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-forest/70 hc-muted">Koreografi Panduan</span>
+                <span class="font-display font-bold text-xs text-nyakola-forest hc-ink" x-text="choreography.length + ' Babak Praktik'"></span>
             </div>
 
             <div class="flex items-center gap-2.5 flex-1">
@@ -632,15 +882,15 @@
                     <button type="button"
                             @click="startGuidedVideo(idx)"
                             :class="activeStageIndex === idx && guidedOpen
-                                ? 'bg-white border-nyakola-coral ring-2 ring-nyakola-coral/25 shadow-sm'
-                                : 'bg-nyakola-paper/80 border-nyakola-forest/15 hover:bg-white'"
+                                ? 'bg-white border-nyakola-coral ring-2 ring-nyakola-coral/25 shadow-sm hc-panel'
+                                : 'bg-nyakola-paper/80 border-nyakola-forest/15 hover:bg-white hc-panel'"
                             class="flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left transition min-w-[190px] max-w-[235px] shrink-0">
                         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0"
                               :class="activeStageIndex === idx && guidedPlaying ? 'bg-nyakola-coral text-white' : 'bg-nyakola-forest text-nyakola-yellow'"
                               x-text="stage.babak || (idx + 1)"></span>
                         <div class="min-w-0">
-                            <div class="text-[11px] font-bold text-nyakola-forest truncate" x-text="stage.title"></div>
-                            <div class="text-[10px] text-nyakola-ink/65 truncate" x-text="activeStageIndex === idx && guidedPlaying ? '▶ Berjalan...' : 'Klik putar panduan'"></div>
+                            <div class="text-[11px] font-bold text-nyakola-forest truncate hc-ink" x-text="stage.title"></div>
+                            <div class="text-[10px] text-nyakola-ink/70 truncate hc-muted" x-text="activeStageIndex === idx && guidedPlaying ? '▶ Berjalan...' : 'Klik putar panduan'"></div>
                         </div>
                     </button>
                 </template>
@@ -657,22 +907,36 @@
         </footer>
     </div>
 
-    {{-- Bara Socratic AI Floating Assistant anchored above bottom strip --}}
-    <div class="nyakola-studio-bara-host">
+    {{-- Bara Socratic AI Floating Assistant cleanly positioned over bottom-right of 3D Stage on desktop --}}
+    <div id="tour-studio-bara-btn" class="nyakola-studio-bara-host">
         <x-bara-ai-drawer :module="$module" :chatLogs="$chatLogs" />
     </div>
 </div>
 
+@if(!$isDiagram)
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+@endif
 <script src="{{ asset('js/nyakola-audio.js') }}?v={{ filemtime(public_path('js/nyakola-audio.js')) }}"></script>
 <script src="{{ asset('js/nyakola-studio-3d.js') }}?v={{ filemtime(public_path('js/nyakola-studio-3d.js')) }}"></script>
 <script>
 function nyakolaSimulationPage() {
+    const dynInputs = @js($diagramInputs);
+    const dynDefaults = {};
+    dynInputs.forEach((inp) => {
+        dynDefaults[inp.key] = Number(inp.default ?? inp.min ?? 10);
+    });
+
     return {
         engineType: @js($module->engine_type),
         simConfig: @js($simConfig),
         choreography: @js($choreography),
-        missionGoal: @js($module->mission_goal_text),
+        diagramInputs: dynInputs,
+        diagramOutputsMeta: @js($diagramOutputs),
+        diagramHotspots: @js($diagramHotspots),
+        diagramMission: @js($diagramMission),
+        diagramOutputs: {},
+        diagramPrimaryOut: 0,
+        missionGoal: @js($missionGoalText),
         rightTab: 'kendali',
         activeCam: 'isometrik',
         a11yOpen: false,
@@ -684,6 +948,7 @@ function nyakolaSimulationPage() {
         // Guided Mentor Video Pengiring state
         guidedOpen: false,
         guidedPlaying: false,
+        videoExpanded: false,
         studentOverridden: false,
         ttsEnabled: false,
         activeStageIndex: 0,
@@ -713,7 +978,7 @@ function nyakolaSimulationPage() {
             activeLoads: 150,
             chargeStage: 'BULK',
             netCurrent: 4.5,
-        }, @js($initialSimState ?? [])),
+        }, dynDefaults, @js($initialSimState ?? [])),
 
         get isGuidedLocked() {
             return this.guidedPlaying && !this.studentOverridden;
@@ -727,11 +992,23 @@ function nyakolaSimulationPage() {
             if (this.engineType === 'solar_pv_3d') {
                 return Number(this.sim.powerOutput) >= 185 && Number(this.sim.temperature) <= 50;
             }
+            if (this.engineType === 'interactive_diagram') {
+                const targetKey = this.diagramMission.target_output || (this.diagramOutputsMeta[0]?.key || 'OUT');
+                const targetVal = Number(this.diagramMission.target_value ?? 5000);
+                return Number(this.diagramOutputs[targetKey] ?? this.diagramPrimaryOut) >= targetVal;
+            }
             return Number(this.sim.soc) >= 20 && Number(this.sim.soc) <= 92 && !this.warningBanner;
         },
 
         get targetText() {
-            return this.engineType === 'solar_pv_3d' ? 'Daya ≥ 185 W & T ≤ 50°C' : 'SoC 20–92% & Beban Aman';
+            if (this.engineType === 'solar_pv_3d') {
+                return 'Daya ≥ 185 W & T ≤ 50°C';
+            }
+            if (this.engineType === 'interactive_diagram') {
+                const unit = this.diagramOutputsMeta[0]?.unit || 'Unit';
+                return (this.diagramMission.target_output || 'Output') + ' ≥ ' + Number(this.diagramMission.target_value ?? 5000).toLocaleString('id-ID') + ' ' + unit;
+            }
+            return 'SoC 20–92% & Beban Aman';
         },
 
         get statusSummary() {
@@ -743,6 +1020,11 @@ function nyakolaSimulationPage() {
                     return 'Optimal! Daya pompa irigasi melampaui target misi 185 W.';
                 }
                 return 'Sesuaikan sudut tilt & jam matahari untuk mendorong daya ≥ 185 W.';
+            }
+            if (this.engineType === 'interactive_diagram') {
+                return this.missionMet
+                    ? 'Luar biasa! Konfigurasi variabelmu memenuhi target misi modul.'
+                    : 'Sesuaikan parameter masukan hingga mencapai target misi modul.';
             }
             if (this.sim.timeMode === 'malam' && this.sim.soc <= 12) {
                 return 'Darurat! Baterai hampir habis saat malam — kurangi beban Posyandu.';
@@ -762,7 +1044,7 @@ function nyakolaSimulationPage() {
             }
             this.recalculate(false);
             this.$nextTick(() => {
-                if (window.NyakolaStudio) {
+                if (this.engineType !== 'interactive_diagram' && window.NyakolaStudio) {
                     window.NyakolaStudio.init(
                         'nyakola-3d-viewport',
                         this.engineType,
@@ -782,8 +1064,21 @@ function nyakolaSimulationPage() {
                 module: @js($module->code),
                 engine: this.engineType,
                 ...this.sim,
+                diagramOutputs: this.diagramOutputs,
                 missionMet: this.missionMet,
             });
+        },
+
+        selectDiagramHotspot(idx) {
+            const hs = this.diagramHotspots[idx];
+            if (!hs) return;
+            this.inspectedPart = {
+                key: 'hotspot-' + idx,
+                title: hs.title || 'Komponen',
+                badge: 'KOMPONEN SISTEM',
+                spec: 'Titik Inspeksi #' + (idx + 1),
+                desc: hs.desc || '',
+            };
         },
 
         recalculate(syncAudio = true) {
@@ -792,7 +1087,6 @@ function nyakolaSimulationPage() {
                 const hour = Number(this.sim.sunHour || 12);
                 const temp = Number(this.sim.temperature || 25);
 
-                // Solar elevation factor peaking around 12:00 and tilt ~ 12 deg
                 const hourDelta = Math.abs(hour - 12);
                 const sunFactor = Math.max(0.08, Math.cos((hourDelta / 5.5) * (Math.PI / 2)));
                 const tiltFactor = Math.max(0.45, Math.cos(((tilt - 12) * Math.PI) / 180));
@@ -808,21 +1102,20 @@ function nyakolaSimulationPage() {
                 this.sim.vmp = Number((this.sim.voc * 0.81).toFixed(1));
                 this.sim.imp = Number((this.sim.isc * 0.91).toFixed(2));
 
-                let power = this.sim.vmp * this.sim.imp * Math.max(0.5, tempDerate);
-                if (this.simConfig && this.simConfig.formula && window.NyakolaSafeMath) {
-                    const customVal = window.NyakolaSafeMath.eval(this.simConfig.formula, {
-                        G: this.sim.irradiance,
-                        T: temp,
-                        tilt: tilt,
-                    });
-                    if (Number.isFinite(customVal) && customVal > 1) {
-                        power = customVal;
-                    }
-                }
-
+                const power = this.sim.vmp * this.sim.imp * Math.max(0.5, tempDerate);
                 this.sim.powerOutput = Number(Math.max(0, power).toFixed(1));
                 this.sim.efficiency = Number(Math.min(24, (this.sim.powerOutput / Math.max(1, this.sim.irradiance * 1.45)) * 100).toFixed(1));
                 this.warningBanner = temp > 50 ? 'Thermal Derating Aktif (' + Math.round(temp) + '°C): Tegangan Sel Menurun' : '';
+            } else if (this.engineType === 'interactive_diagram') {
+                const resMap = {};
+                this.diagramOutputsMeta.forEach((out) => {
+                    const val = window.NyakolaSafeMath ? window.NyakolaSafeMath.eval(out.formula || '0', this.sim) : 0;
+                    resMap[out.key] = Number(Math.max(0, val).toFixed(2));
+                });
+                this.diagramOutputs = resMap;
+                const firstKey = this.diagramOutputsMeta[0]?.key;
+                this.diagramPrimaryOut = firstKey ? Number(resMap[firstKey] ?? 0) : 0;
+                this.warningBanner = '';
             } else {
                 const isDay = this.sim.timeMode === 'siang';
                 const eff = this.sim.chargerType === 'mppt' ? 0.96 : 0.74;
@@ -849,7 +1142,7 @@ function nyakolaSimulationPage() {
                 }
             }
 
-            if (window.NyakolaStudio) {
+            if (this.engineType !== 'interactive_diagram' && window.NyakolaStudio) {
                 window.NyakolaStudio.updateState(this.sim);
             }
             if (this.rightTab === 'kurva') {
@@ -857,9 +1150,9 @@ function nyakolaSimulationPage() {
             }
             if (syncAudio && window.NyakolaAudio) {
                 window.NyakolaAudio.update({
-                    irradiance: this.sim.irradiance,
-                    powerWatts: this.sim.powerOutput,
-                    currentAmps: this.engineType === 'solar_pv_3d' ? this.sim.imp : this.sim.netCurrent,
+                    irradiance: this.engineType === 'interactive_diagram' ? 850 : this.sim.irradiance,
+                    powerWatts: this.engineType === 'interactive_diagram' ? Math.min(260, this.diagramPrimaryOut / 50) : this.sim.powerOutput,
+                    currentAmps: this.engineType === 'solar_pv_3d' ? this.sim.imp : (this.engineType === 'battery_ess_3d' ? this.sim.netCurrent : 6),
                     temperature: this.sim.temperature,
                     timeMode: this.sim.timeMode,
                     warning: Boolean(this.warningBanner),
@@ -869,7 +1162,17 @@ function nyakolaSimulationPage() {
 
         redrawCurve() {
             if (window.NyakolaStudio) {
-                window.NyakolaStudio.drawCurve('nyakola-live-curve', this.engineType, this.sim);
+                const payload = this.engineType === 'interactive_diagram'
+                    ? {
+                        ...this.sim,
+                        _diagramMeta: {
+                            primaryInput: this.diagramInputs[0] || null,
+                            primaryOutput: this.diagramOutputsMeta[0] || null,
+                            currentOut: this.diagramPrimaryOut,
+                        },
+                    }
+                    : this.sim;
+                window.NyakolaStudio.drawCurve('nyakola-live-curve', this.engineType, payload);
             }
         },
 
@@ -946,8 +1249,16 @@ function nyakolaSimulationPage() {
                 return;
             }
 
-            if (stage.focusKey && window.NyakolaStudio) {
-                window.NyakolaStudio.focusByKey(stage.focusKey);
+            if (stage.focusKey) {
+                if (this.engineType === 'interactive_diagram' && String(stage.focusKey).startsWith('hotspot-')) {
+                    this.selectDiagramHotspot(Number(stage.focusKey.replace('hotspot-', '')));
+                } else if (window.NyakolaStudio) {
+                    window.NyakolaStudio.focusByKey(stage.focusKey);
+                }
+            }
+
+            if (this.$refs.mentorVideo) {
+                this.$refs.mentorVideo.play().catch(() => {});
             }
 
             if (this.ttsEnabled && 'speechSynthesis' in window && stage.caption) {
@@ -997,7 +1308,10 @@ function nyakolaSimulationPage() {
             if (this.sliderAnimRaf) {
                 cancelAnimationFrame(this.sliderAnimRaf);
             }
-            const numericKeys = ['tiltAngle', 'sunHour', 'temperature', 'soc', 'activeLoads'];
+            const numericKeys = Array.from(new Set([
+                'tiltAngle', 'sunHour', 'temperature', 'soc', 'activeLoads',
+                ...this.diagramInputs.map((i) => i.key),
+            ]));
             const startVals = {};
             numericKeys.forEach((k) => {
                 if (targetParams[k] !== undefined) {
@@ -1030,6 +1344,9 @@ function nyakolaSimulationPage() {
         pauseGuidedVideo() {
             this.guidedPlaying = false;
             this.clearGuidedTimers();
+            if (this.$refs.mentorVideo) {
+                this.$refs.mentorVideo.pause();
+            }
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1043,6 +1360,9 @@ function nyakolaSimulationPage() {
             this.studentOverridden = true;
             this.guidedOpen = false;
             this.clearGuidedTimers();
+            if (this.$refs.mentorVideo) {
+                this.$refs.mentorVideo.pause();
+            }
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
@@ -1055,6 +1375,9 @@ function nyakolaSimulationPage() {
             this.guidedPlaying = false;
             this.guidedProgressPct = 100;
             this.clearGuidedTimers();
+            if (this.$refs.mentorVideo) {
+                this.$refs.mentorVideo.pause();
+            }
         },
 
         toggleVoiceOver() {
@@ -1083,6 +1406,10 @@ function nyakolaSimulationPage() {
                 this.sim.tiltAngle = 25;
                 this.sim.sunHour = 11.0;
                 this.sim.temperature = 28;
+            } else if (this.engineType === 'interactive_diagram') {
+                this.diagramInputs.forEach((inp) => {
+                    this.sim[inp.key] = Number(inp.default ?? inp.min ?? 10);
+                });
             } else {
                 this.sim.timeMode = 'siang';
                 this.sim.chargerType = 'mppt';
@@ -1132,4 +1459,69 @@ function nyakolaSimulationPage() {
     };
 }
 </script>
+
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+<script>
+    (function () {
+        const tourKey = 'nyakola_tour_studio_v1_' + @json((string) (auth()->id() ?? 'guest'));
+        window.startNyakolaStudioTour = function (force = false) {
+            if (typeof window.driver === 'undefined') return;
+            if (!force && localStorage.getItem(tourKey)) return;
+            if (!force && document.body.classList.contains('reduced-motion')) return;
+
+            localStorage.setItem(tourKey, '1');
+            const steps = [
+                {
+                    element: '#tour-studio-canvas',
+                    popover: {
+                        title: 'Area Eksperimen Interaktif',
+                        description: 'Putar model 3D dengan mouse/jari atau klik titik pin komponen untuk membaca fungsi fisikanya.'
+                    }
+                },
+                {
+                    element: '#tour-studio-panel',
+                    popover: {
+                        title: 'Panel Kendali, Kurva & Misi',
+                        description: 'Geser parameter, pantau grafik respons secara real-time, lalu selesaikan target di tab Misi.'
+                    }
+                },
+                {
+                    element: '#tour-studio-video-btn',
+                    popover: {
+                        title: 'Video Pengiring Mentor',
+                        description: 'Putar penjelasan Anida yang otomatis menggerakkan simulasi, lalu tekan Esc kapan saja untuk ambil alih kendali.'
+                    }
+                },
+                {
+                    element: '#tour-studio-bara-btn',
+                    popover: {
+                        title: 'Bara AI — Pendamping Sokrates',
+                        description: 'Bingung kenapa grafik berubah? Klik Tanya Bara AI — Bara membaca posisi slider simulasimu langsung.'
+                    }
+                }
+            ].filter((s) => document.querySelector(s.element));
+
+            if (!steps.length) return;
+            const d = window.driver.js.driver({
+                showProgress: true,
+                nextBtnText: 'Lanjut',
+                prevBtnText: 'Kembali',
+                doneBtnText: 'Mulai Praktik',
+                popoverClass: 'nyakola-tour-theme',
+                steps,
+            });
+            d.drive();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => window.startNyakolaStudioTour(false), 750);
+        });
+    })();
+</script>
+@endpush
 @endsection

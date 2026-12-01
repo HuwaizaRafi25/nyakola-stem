@@ -18,7 +18,7 @@
 
                 <div class="w-28 h-28 rounded-3xl bg-nyakola-cream p-3 shadow-lg mx-auto lg:mx-0">
                     <img
-                        :src="step === 1 ? @js(asset('images/nyakola/raka_ready.png')) : @js(asset('images/nyakola/bara_ready.png'))"
+                        :src="step === 1 ? @js(asset('images/nyakola/raka_ready.webp')) : @js(asset('images/nyakola/bara_ready.webp'))"
                         :alt="step === 1 ? 'Raka menyambutmu' : 'Bara mendampingi penyesuaian belajarmu'"
                         class="w-full h-full object-contain select-none"
                     >

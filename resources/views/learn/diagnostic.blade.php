@@ -32,7 +32,7 @@
         </div>
     @else
         <div x-show="!result" class="space-y-8">
-            <div class="space-y-2.5">
+            <div id="tour-cbm-progress" class="space-y-2.5">
                 <div class="flex items-center justify-between text-xs font-bold text-nyakola-forest/70 hc-muted">
                     <span x-text="'Pertanyaan ' + (currentIndex + 1) + ' dari ' + questions.length"></span>
                     <span x-text="Math.round(((currentIndex + 1) / questions.length) * 100) + '%'"></span>
@@ -43,11 +43,11 @@
             </div>
 
             <template x-if="currentQuestion">
-                <div class="nyakola-surface rounded-[2.25rem] p-7 sm:p-10 space-y-8">
+                <div id="tour-cbm-card" class="nyakola-surface rounded-[2.25rem] p-7 sm:p-10 space-y-8">
                     <div class="flex items-start gap-4">
                         <div class="w-12 h-12 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
                             <img
-                                :src="answers[currentQuestion.id] ? @js(asset('images/nyakola/raka_thinking.png')) : @js(asset('images/nyakola/raka_curious.png'))"
+                                :src="answers[currentQuestion.id] ? @js(asset('images/nyakola/raka_thinking.webp')) : @js(asset('images/nyakola/raka_curious.webp'))"
                                 alt="Raka menemani pemetaan pemahaman"
                                 class="w-full h-full object-contain select-none"
                             >
@@ -150,8 +150,8 @@
                         <div class="w-24 h-24 rounded-3xl bg-nyakola-cream p-2 shadow-md shrink-0 flex items-center justify-center">
                             <img
                                 :src="result.score >= 85 && (!result.detected_misconceptions || result.detected_misconceptions.length === 0)
-                                    ? @js(asset('images/nyakola/bara_proud.png'))
-                                    : (result.score >= 60 ? @js(asset('images/nyakola/bara_happy.png')) : @js(asset('images/nyakola/bara_curious.png')))"
+                                    ? @js(asset('images/nyakola/bara_proud.webp'))
+                                    : (result.score >= 60 ? @js(asset('images/nyakola/bara_happy.webp')) : @js(asset('images/nyakola/bara_curious.webp')))"
                                 alt="Respons Bara si Badak"
                                 class="w-full h-full object-contain select-none"
                             >
@@ -208,7 +208,50 @@
 </div>
 @endsection
 
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+<script>
+    (function () {
+        const tourKey = 'nyakola_tour_cbm_v1_' + @json((string) (auth()->id() ?? 'guest'));
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                if (typeof window.driver === 'undefined') return;
+                if (localStorage.getItem(tourKey)) return;
+                if (document.body.classList.contains('reduced-motion')) return;
+                const steps = [
+                    {
+                        element: '#tour-cbm-progress',
+                        popover: {
+                            title: 'Satu Pertanyaan per Layar',
+                            description: 'Fokus menjawab satu soal setiap layar tanpa terburu-buru.'
+                        }
+                    },
+                    {
+                        element: '#tour-cbm-card',
+                        popover: {
+                            title: 'Pilih Jawaban + Tingkat Keyakinan (CBM)',
+                            description: 'Setelah memilih A–D, pilih seberapa yakin kamu. Jawab sejujurnya — masih ragu tidak mengurangi nilai, justru membantu Bara mendeteksi bagian yang perlu diuji di Simulasi.'
+                        }
+                    }
+                ].filter((s) => document.querySelector(s.element));
+                if (!steps.length) return;
+                localStorage.setItem(tourKey, '1');
+                window.driver.js.driver({
+                    showProgress: true,
+                    nextBtnText: 'Lanjut',
+                    prevBtnText: 'Kembali',
+                    doneBtnText: 'Mengerti',
+                    popoverClass: 'nyakola-tour-theme',
+                    steps,
+                }).drive();
+            }, 750);
+        });
+    })();
+</script>
 <script>
     function diagnosticFlow() {
         return {
@@ -250,7 +293,12 @@
                         })
                     });
                     this.result = await res.json();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    const reduceMotion = document.body.classList.contains('reduced-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (window._lenis && !reduceMotion) {
+                        window._lenis.scrollTo(0, { duration: 0.9 });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    }
                     if (window.nyakolaToast) {
                         window.nyakolaToast('Pemetaan Selesai', 'Analisis pemahamanmu dan rapor email telah siap.');
                     }

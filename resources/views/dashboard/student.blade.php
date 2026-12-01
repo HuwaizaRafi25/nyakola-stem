@@ -18,7 +18,10 @@
             </div>
         </div>
 
-        <div class="flex items-center gap-3 shrink-0">
+        <div id="tour-dash-inbox" class="flex items-center gap-3 shrink-0">
+            <button type="button" onclick="if (window.startNyakolaDashTour) window.startNyakolaDashTour(true)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink" title="Panduan Ruang Belajar">
+                <span>? Panduan</span>
+            </button>
             <a href="{{ route('emails.index') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
                 <svg class="w-4 h-4 text-nyakola-fresh" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
@@ -31,7 +34,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8 space-y-10">
             @if($resumeModule)
-                <section class="rounded-[2.25rem] bg-nyakola-forest text-nyakola-cream p-8 sm:p-10 relative overflow-hidden shadow-xl">
+                <section id="tour-dash-resume" class="rounded-[2.25rem] bg-nyakola-forest text-nyakola-cream p-8 sm:p-10 relative overflow-hidden shadow-xl">
                     <div class="pointer-events-none absolute -top-6 right-0 w-60 opacity-20">
                         <x-nyakola-art name="mega-mendung" alt="Mega Mendung" class="w-full h-auto" />
                     </div>
@@ -75,7 +78,7 @@
                 </section>
             @endif
 
-            <section class="space-y-6">
+            <section id="tour-dash-modules" class="space-y-6">
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Modul Energi Terbarukan</h2>
                     <a href="{{ route('modules.index') }}" class="text-xs font-bold text-nyakola-fresh hover:text-nyakola-forest transition">
@@ -264,7 +267,7 @@
         </aside>
     </div>
 
-    <div x-show="editProfileOpen" x-transition class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
+    <div x-show="editProfileOpen" x-transition @keydown.window.escape="editProfileOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
         <div @click.outside="editProfileOpen = false" class="max-w-lg w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">
             <div class="flex items-center justify-between">
                 <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Sesuaikan Cara Belajarmu</h3>
@@ -303,4 +306,58 @@
         </div>
     </div>
 </div>
+
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
+@endpush
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
+<script>
+    (function () {
+        const tourKey = 'nyakola_tour_dashboard_v1_' + @json((string) ($user->id ?? 'guest'));
+        window.startNyakolaDashTour = function (force = false) {
+            if (typeof window.driver === 'undefined') return;
+            if (!force && localStorage.getItem(tourKey)) return;
+            if (!force && document.body.classList.contains('reduced-motion')) return;
+            localStorage.setItem(tourKey, '1');
+            const steps = [
+                {
+                    element: '#tour-dash-resume',
+                    popover: {
+                        title: 'Mulai atau Lanjutkan Belajar',
+                        description: 'Kartu ini otomatis menunjuk modul dan bab terakhir yang paling pas untuk langkahmu hari ini.'
+                    }
+                },
+                {
+                    element: '#tour-dash-modules',
+                    popover: {
+                        title: 'Peta Kemajuan Modul STEM',
+                        description: 'Pantau persentase tuntas tiap modul, hasil skor awal/akhir, dan buka simulasi 3D langsung.'
+                    }
+                },
+                {
+                    element: '#tour-dash-inbox',
+                    popover: {
+                        title: 'Kotak Surat & Rapor Memori',
+                        description: 'Setiap selesai cek pemahaman atau mendapat balasan mentor, rapor belajar masuk ke Kotak Surat ini.'
+                    }
+                }
+            ].filter((s) => document.querySelector(s.element));
+            if (!steps.length) return;
+            window.driver.js.driver({
+                showProgress: true,
+                nextBtnText: 'Lanjut',
+                prevBtnText: 'Kembali',
+                doneBtnText: 'Mulai Belajar',
+                popoverClass: 'nyakola-tour-theme',
+                steps,
+            }).drive();
+        };
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => window.startNyakolaDashTour(false), 700);
+        });
+    })();
+</script>
+@endpush
 @endsection

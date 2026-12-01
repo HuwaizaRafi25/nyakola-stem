@@ -243,10 +243,19 @@
 </div>
 @endsection
 
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
-    function startModuleOverviewTour() {
+    const overviewTourKey = 'nyakola_tour_overview_v1_' + @json((string) (auth()->id() ?? 'guest'));
+    function startModuleOverviewTour(force = true) {
         if (typeof window.driver === 'undefined') return;
+        if (!force && localStorage.getItem(overviewTourKey)) return;
+        if (!force && document.body.classList.contains('reduced-motion')) return;
+        localStorage.setItem(overviewTourKey, '1');
         const driverFn = window.driver.js.driver;
         const tour = driverFn({
             showProgress: true,
@@ -283,9 +292,13 @@
                         description: 'Lihat penjelasan video Anida yang menggerakkan simulasi 3D otomatis, lalu ambil alih kendali untuk menuntaskan misi.'
                     }
                 }
-            ]
+            ].filter((s) => document.querySelector(s.element))
         });
         tour.drive();
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => startModuleOverviewTour(false), 650);
+    });
 </script>
 @endpush

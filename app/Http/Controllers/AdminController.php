@@ -68,6 +68,7 @@ class AdminController extends Controller
     {
         $admin = Auth::user();
         $module->update(['status' => 'published']);
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             $admin,
@@ -104,6 +105,7 @@ class AdminController extends Controller
         ]);
 
         $module->update($data);
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
@@ -120,6 +122,7 @@ class AdminController extends Controller
     {
         $code = $module->code;
         $module->delete();
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
