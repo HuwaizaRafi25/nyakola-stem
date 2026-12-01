@@ -42,7 +42,7 @@
         'tara-digital' => 'Maskot Burung Ceria dengan Laptop Hijau.png',
 
         'bara-badak' => 'bara_main.png',
-        'badak-main' => 'bara_main.png',
+        'bara-main' => 'bara_main.png',
         'bara-main' => 'bara_main.png',
         'bara-stand' => 'bara_ready.png',
         'bara-curious' => 'bara_curious.png',

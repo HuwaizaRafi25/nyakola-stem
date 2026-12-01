@@ -427,7 +427,7 @@
                     </g>
 
                     {{-- PLTA: Rotating Wooden Micro-Hydro Waterwheel + Axle Timber to Riverside Station --}}
-                    <g transform="translate(856, 596)">
+                    <g transform="translate(746, 616)">
                         <line x1="0" y1="0" x2="26" y2="-6" stroke="#5C3A21" stroke-width="6" stroke-linecap="round"/>
                         <ellipse cx="0" cy="24" rx="28" ry="7" fill="#E0F2FE" fill-opacity="0.62"/>
                         <g class="nyakola-spin-wheel">
@@ -441,8 +441,7 @@
                             <circle cx="0" cy="0" r="4.8" fill="#FED13A" stroke="#5C3A21" stroke-width="1.3"/>
                         </g>
                     </g>
-                    <path d="M838 618 C775 645 712 688 648 742" stroke="#E0F2FE" stroke-width="3" stroke-opacity="0.72" class="nyakola-flow-dash"/>
-
+                    
                     {{-- PLTS: Dual Ground-Mounted Solar PV Arrays on Open Sunlit Grassy Slope --}}
                     <g>
                         {{-- Cast Grass Shadows --}}
@@ -460,7 +459,7 @@
                         <line x1="1235" y1="619" x2="1208" y2="680" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1150" y1="656" x2="1257" y2="646" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <g clip-path="url(#nyakolaPvClip1)">
-                            <rect x="1150" y="609" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
+                            <rect x="1160" y="609" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
                         </g>
 
                         {{-- Solar Array 2 --}}
@@ -469,22 +468,22 @@
                         <line x1="1361" y1="607" x2="1335" y2="668" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1276" y1="644" x2="1384" y2="634" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <g clip-path="url(#nyakolaPvClip2)">
-                            <rect x="1275" y="596" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
+                            <rect x="1285" y="596" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
                         </g>
 
                         {{-- Energy Flow Pulses from PLTS & PLTA toward Village School --}}
-                        <path d="M1230 622 C1222 600 1214 584 1205 568" stroke="#FED13A" stroke-width="2.8" fill="none" class="nyakola-flow-dash"/>
-                        <path d="M940 580 C1000 570 1055 564 1110 560" stroke="#FED13A" stroke-width="2.5" fill="none" class="nyakola-flow-dash"/>
+                        <path d="M1230 622 C1238 600 1246 584 1255 568" stroke="#FED13A" stroke-width="2.8" fill="none" class="nyakola-flow-dash"/>
+                        <path d="M755 607 C815 597 870 591 925 587" stroke="#FED13A" stroke-width="2.5" fill="none" class="nyakola-flow-dash"/>
                     </g>
 
                     {{-- Tiga Sahabat Full-Body Companions Naturally Grounded in Sunlit Grassy Meadow --}}
                     <g>
-                        <ellipse cx="972" cy="706" rx="38" ry="9.5" fill="#123F30" fill-opacity="0.28"/>
-                        <image href="{{ asset('images/nyakola/raka_ready.png') }}" x="920" y="600" width="106" height="106"/>
+                        <ellipse cx="972" cy="726" rx="38" ry="9.5" fill="#123F30" fill-opacity="0.28"/>
+                        <image href="{{ asset('images/nyakola/raka_ready.png') }}" x="920" y="630" width="106" height="106"/>
                     </g>
                     <g>
                         <ellipse cx="1065" cy="702" rx="32" ry="8.5" fill="#123F30" fill-opacity="0.25"/>
-                        <image href="{{ asset('images/nyakola/aru_ready.png') }}" x="1020" y="608" width="92" height="92"/>
+                        <image href="{{ asset('images/nyakola/aru_ready.png') }}" x="1020" y="630" width="92" height="92"/>
                     </g>
                     <g>
                         <ellipse cx="1474" cy="696" rx="40" ry="10" fill="#123F30" fill-opacity="0.28"/>
@@ -678,6 +677,37 @@
             }
         }
     </script>
+    @if(!$isStudioRoute)
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const lenis = new Lenis({
+                lerp: 0.08,         // Semakin kecil (misal 0.05), semakin terasa "delay" halus
+                smoothWheel: true,
+                wheelMultiplier: 0.95
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Supaya tombol anchor seperti #nyakola-hero-top ikut meluncur halus
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener('click', (e) => {
+                    const target = document.querySelector(anchor.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        lenis.scrollTo(target, { offset: -84, duration: 1.4 });
+                    }
+                });
+            });
+        });
+    </script>
+    @endif
     @stack('scripts')
 </body>
 </html>

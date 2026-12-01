@@ -11,7 +11,7 @@
 
 html {
     font-size: calc(16px * var(--font-scale));
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
 }
 
 body {
@@ -100,8 +100,8 @@ body {
 }
 
 @keyframes nyakolaSolarGlint {
-    0%, 100% { opacity: 0.2; transform: translateX(-18px) skewX(-18deg); }
-    50% { opacity: 0.78; transform: translateX(36px) skewX(-18deg); }
+    0%, 100% { opacity: 0.2; transform: translateX(-18px) translateX(-30); }
+    50% { opacity: 0.78; transform: translateX(36px) translateX(130); }
 }
 
 @keyframes nyakolaCloudDrift {
@@ -128,7 +128,7 @@ body {
 .nyakola-spin-wheel {
     transform-box: fill-box;
     transform-origin: center;
-    animation: nyakolaSpinBlade 5.2s linear infinite;
+    animation: nyakolaSpinBlade 5.2s linear infinite reverse;
 }
 
 .nyakola-solar-glint {

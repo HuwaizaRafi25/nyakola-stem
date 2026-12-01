@@ -218,7 +218,7 @@
                         :class="activeMascot === 'bara' ? 'bg-nyakola-forest text-nyakola-yellow shadow-md' : 'nyakola-surface text-nyakola-forest hover:bg-nyakola-mint'"
                         class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full text-xs font-bold transition"
                     >
-                        <x-nyakola-art name="badak-main" alt="Bara" class="w-7 h-7 rounded-full bg-nyakola-cream" />
+                        <x-nyakola-art name="bara-main" alt="Bara" class="w-7 h-7 rounded-full bg-nyakola-cream" />
                         <span>Bara (Badak Jawa)</span>
                     </button>
                 </div>
