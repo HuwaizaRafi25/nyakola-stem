@@ -61,27 +61,27 @@ Berangkat dari semangat pendidikan vokasi **Politeknik Manufaktur Bandung (Polma
 ## Galeri Tampilan Aplikasi
 
 ### 1. Halaman Utama — Panorama Visi & Falsafah NYAKOLA
-![Halaman Utama — Panorama Visi NYAKOLA](docs/screenshots/01-landing-panorama.png)
+![Halaman Utama — Panorama Visi NYAKOLA](docs/screenshots/01-landing-panorama.jpg)
 
 *Ilustrasi panorama energi terbarukan Nusantara (turbin angin, kincir mikrohidro, panel surya pedesaan) bersama tiga sahabat maskot NYAKOLA: Raka, Aru, dan Bara.*
 
 ### 2. Halaman Masuk & Pembatas Buku Penguji (4 Peran Instan)
-![Halaman Masuk & Pembatas Buku Penguji](docs/screenshots/02-login-role-switcher.png)
+![Halaman Masuk & Pembatas Buku Penguji](docs/screenshots/02-login-role-switcher.jpg)
 
 *Antarmuka buku catatan belajar untuk masuk ke ruang belajar sekaligus fitur **Coba 4 Peran Secara Instan** (Pelajar Pemula, Pelajar Aktif, Mentor Pendidik, dan Administrator).*
 
 ### 3. Hero Beranda & Katalog Modul STEM
-![Hero Beranda & Katalog Modul STEM](docs/screenshots/03-hero-katalog.png)
+![Hero Beranda & Katalog Modul STEM](docs/screenshots/03-hero-katalog.jpg)
 
 *Daftar modul pembelajaran STEM terstruktur berdasarkan rumpun keilmuan dan tingkat kesulitan.*
 
 ### 4. Studio Simulasi Interaktif (3D & Diagram Telemetri)
-![Studio Simulasi Interaktif](docs/screenshots/04-studio-simulasi.png)
+![Studio Simulasi Interaktif](docs/screenshots/04-studio-simulasi.jpg)
 
 *Ruang laboratorium virtual interaktif untuk menguji parameter fisika secara real-time dengan panduan misi.*
 
 ### 5. Dashboard Mentor & Analitik Miskonsepsi
-![Dashboard Mentor & Analitik Miskonsepsi](docs/screenshots/05-dashboard-mentor.png)
+![Dashboard Mentor & Analitik Miskonsepsi](docs/screenshots/05-dashboard-mentor.jpg)
 
 *Panel analitik pendidik untuk memantau pemetaan miskonsepsi siswa dan menyunting bank soal.*
 
