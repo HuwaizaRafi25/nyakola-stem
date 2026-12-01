@@ -170,7 +170,7 @@
         </aside>
     </div>
 
-    <div x-show="newModOpen" x-transition class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5 overflow-y-auto" style="display: none;">
+    <div x-show="newModOpen" x-transition @keydown.window.escape="newModOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5 overflow-y-auto" style="display: none;">
         <div @click.outside="newModOpen = false" class="max-w-2xl w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 my-8 space-y-6 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-4">
                 <div>

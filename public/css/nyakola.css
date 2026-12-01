@@ -9,6 +9,10 @@
     --font-scale: 1;
 }
 
+@view-transition {
+    navigation: auto;
+}
+
 html {
     font-size: calc(16px * var(--font-scale));
     scroll-behavior: auto;
@@ -25,6 +29,11 @@ body {
 .font-display {
     font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
     letter-spacing: -0.025em;
+}
+
+/* Smooth Apple/Expo easing curve for AOS synced cleanly with Lenis */
+[data-aos] {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 /* Warm kraft / kertas buram editorial paper surface (no batik watermark) */
@@ -48,6 +57,16 @@ body {
     border: 1px solid rgba(57, 139, 96, 0.16);
 }
 
+.nyakola-card-lift {
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
+    will-change: transform;
+}
+
+.nyakola-card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 50px -22px rgba(18, 63, 48, 0.2);
+}
+
 .nyakola-highlight {
     background: linear-gradient(180deg, transparent 58%, rgba(254, 209, 58, 0.78) 58%, rgba(254, 209, 58, 0.78) 92%, transparent 92%);
     padding: 0 0.18em;
@@ -57,7 +76,7 @@ body {
     background-color: var(--nyakola-yellow);
     color: var(--nyakola-forest);
     font-weight: 700;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, filter 0.2s ease;
     box-shadow: 0 8px 20px -8px rgba(18, 63, 48, 0.25);
 }
 
@@ -71,7 +90,7 @@ body {
     background-color: var(--nyakola-forest);
     color: var(--nyakola-cream);
     font-weight: 600;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nyakola-btn-secondary:hover {
@@ -100,8 +119,8 @@ body {
 }
 
 @keyframes nyakolaSolarGlint {
-    0%, 100% { opacity: 0.2; transform: translateX(-18px) translateX(-30); }
-    50% { opacity: 0.78; transform: translateX(36px) translateX(130); }
+    0%, 100% { opacity: 0.15; transform: translateX(-35px); }
+    50% { opacity: 0.78; transform: translateX(115px); }
 }
 
 @keyframes nyakolaCloudDrift {
@@ -122,24 +141,31 @@ body {
 .nyakola-spin-blade {
     transform-box: fill-box;
     transform-origin: center;
+    will-change: transform;
     animation: nyakolaSpinBlade 6.5s linear infinite;
 }
 
 .nyakola-spin-wheel {
     transform-box: fill-box;
     transform-origin: center;
+    will-change: transform;
     animation: nyakolaSpinBlade 5.2s linear infinite reverse;
 }
 
 .nyakola-solar-glint {
+    transform-box: fill-box;
+    transform-origin: center;
+    will-change: transform, opacity;
     animation: nyakolaSolarGlint 3.6s ease-in-out infinite;
 }
 
 .nyakola-cloud-drift {
+    will-change: transform;
     animation: nyakolaCloudDrift 11s ease-in-out infinite;
 }
 
 .nyakola-float-soft {
+    will-change: transform;
     animation: nyakolaFloatSoft 4.2s ease-in-out infinite;
 }
 
@@ -152,6 +178,12 @@ body {
 body.high-contrast {
     background-color: #081C15 !important;
     background-image: none !important;
+    color: #FDF4E3 !important;
+}
+
+body.high-contrast #nyakola-footer-vista,
+body.high-contrast #nyakola-studio-root {
+    background-color: #081C15 !important;
     color: #FDF4E3 !important;
 }
 
@@ -172,6 +204,14 @@ body.high-contrast .hc-muted {
     color: #CFE3D5 !important;
 }
 
+body.high-contrast input,
+body.high-contrast select,
+body.high-contrast textarea {
+    background-color: #081C15 !important;
+    color: #FDF4E3 !important;
+    border-color: rgba(254, 209, 58, 0.55) !important;
+}
+
 body.dyslexia-mode * {
     letter-spacing: 0.055em !important;
     word-spacing: 0.13em !important;
@@ -185,6 +225,10 @@ body.reduced-motion *::after {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+}
+
+body.reduced-motion .nyakola-card-lift:hover {
+    transform: none !important;
 }
 
 .driver-popover.nyakola-tour-theme {

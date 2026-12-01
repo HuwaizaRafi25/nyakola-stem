@@ -80,8 +80,10 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             @foreach($publishedModules as $mod)
                 <article
+                    data-aos="fade-up"
+                    data-aos-delay="{{ ($loop->index % 2) * 100 }}"
                     x-show="matches(@js($mod->title . ' ' . $mod->summary), @js($mod->category))"
-                    class="nyakola-surface rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between space-y-7"
+                    class="nyakola-surface nyakola-card-lift rounded-[2rem] p-8 sm:p-9 flex flex-col justify-between space-y-7"
                 >
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
@@ -146,8 +148,10 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
             @foreach($roadmapModules as $rm)
                 <article
+                    data-aos="fade-up"
+                    data-aos-delay="{{ ($loop->index % 3) * 80 }}"
                     x-show="matches(@js($rm->title . ' ' . $rm->summary), @js($rm->category))"
-                    class="nyakola-surface-mint rounded-[2rem] p-7 flex flex-col justify-between space-y-6"
+                    class="nyakola-surface-mint nyakola-card-lift rounded-[2rem] p-7 flex flex-col justify-between space-y-6"
                 >
                     <div class="space-y-3">
                         <div class="flex items-center justify-between gap-2">
@@ -192,7 +196,10 @@
     <div
         x-show="previewModule !== null"
         x-transition
-        class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5"
+        @keydown.window.escape="previewModule = null"
+        role="dialog"
+        aria-modal="true"
+        class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5"
         style="display: none;"
     >
         <div @click.outside="previewModule = null" class="max-w-lg w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">

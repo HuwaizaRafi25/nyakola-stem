@@ -49,7 +49,7 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            <div class="nyakola-surface rounded-3xl p-7 space-y-2.5">
+            <div data-aos="fade-up" data-aos-delay="0" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
                 <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Vygotsky (1978)</span>
                 <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Zone of Proximal Development</h3>
                 <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">

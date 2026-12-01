@@ -17,10 +17,10 @@
                 bio: 'Di depan memberi teladan. Raka mengajakmu mengupas kasus nyata di lapangan, memetakan pemahaman awal tanpa tekanan, lalu membaca materi secara runtut.',
                 where: 'Hadir di Pengantar Modul, Cek Awal, & Ruang Baca Bab',
                 poses: [
-                    { label: 'Siap Eksplorasi', img: @js(asset('images/nyakola/raka_ready.png')), quote: 'Siapkan rasa ingin tahumu—setiap rumus STEM berawal dari fenomena nyata di sekitar kita!' },
-                    { label: 'Detektif Kasus', img: @js(asset('images/nyakola/Raka%20Mengamati%20dengan%20Kaca%20Pembesar.png')), quote: 'Mari kupas cangkang masalahnya pelan-pelan bersama kaca pembesarku.' },
-                    { label: 'Papan Analogi', img: @js(asset('images/nyakola/Raka%20Komodo%20Mengajar%20di%20Papan%20Tulis.png')), quote: 'Sebelum menghitung, pahami dulu perumpamaannya lewat kisah Nusantara.' },
-                    { label: 'Baca Fokus', img: @js(asset('images/nyakola/raka_reading.png')), quote: 'Satu konsep mikro per halaman—pelan tapi kokoh mengakar.' }
+                    { label: 'Siap Eksplorasi', img: @js(asset('images/nyakola/raka_ready.webp')), quote: 'Siapkan rasa ingin tahumu—setiap rumus STEM berawal dari fenomena nyata di sekitar kita!' },
+                    { label: 'Detektif Kasus', img: @js(asset('images/nyakola/raka_observing.webp')), quote: 'Mari kupas cangkang masalahnya pelan-pelan bersama kaca pembesarku.' },
+                    { label: 'Papan Analogi', img: @js(asset('images/nyakola/raka_teaching.webp')), quote: 'Sebelum menghitung, pahami dulu perumpamaannya lewat kisah Nusantara.' },
+                    { label: 'Baca Fokus', img: @js(asset('images/nyakola/raka_reading.webp')), quote: 'Satu konsep mikro per halaman—pelan tapi kokoh mengakar.' }
                 ]
             },
             aru: {
@@ -30,10 +30,10 @@
                 bio: 'Di tengah membangun karsa. Aru menemani percakapan di Ruang Karsa dan forum terbuka Balai Karsa, membantu merangkum argumen terbaik agar setiap siswa berani bertanya.',
                 where: 'Hadir di Ruang Karsa, Balai Karsa, & Studio Mentor',
                 poses: [
-                    { label: 'Ceria Menyapa', img: @js(asset('images/nyakola/aru_main.png')), quote: 'Jangan takut salah berpendapat! Di Balai Karsa kita saling menguji nalar dengan hangat.' },
-                    { label: 'Diskusi Daring', img: @js(asset('images/nyakola/Maskot%20Burung%20Ceria%20dengan%20Laptop%20Hijau.png')), quote: 'Punya proyek atau soal STEM yang membingungkan? Yuk buka topik di Balai Karsa!' },
-                    { label: 'Rangkum AI', img: @js(asset('images/nyakola/aru_observing.png')), quote: 'Kilas Karsa menyarikan inti perdebatan kelas agar diskusi tetap fokus.' },
-                    { label: 'Apresiasi Mentor', img: @js(asset('images/nyakola/aru_proud.png')), quote: 'Argumen ilmiah yang teruji di simulasi layak mendapat verifikasi mentor!' }
+                    { label: 'Ceria Menyapa', img: @js(asset('images/nyakola/aru_main.webp')), quote: 'Jangan takut salah berpendapat! Di Balai Karsa kita saling menguji nalar dengan hangat.' },
+                    { label: 'Diskusi Daring', img: @js(asset('images/nyakola/aru_digital.webp')), quote: 'Punya proyek atau soal STEM yang membingungkan? Yuk buka topik di Balai Karsa!' },
+                    { label: 'Rangkum AI', img: @js(asset('images/nyakola/aru_observing.webp')), quote: 'Kilas Karsa menyarikan inti perdebatan kelas agar diskusi tetap fokus.' },
+                    { label: 'Apresiasi Mentor', img: @js(asset('images/nyakola/aru_proud.webp')), quote: 'Argumen ilmiah yang teruji di simulasi layak mendapat verifikasi mentor!' }
                 ]
             },
             bara: {
@@ -43,10 +43,10 @@
                 bio: 'Di belakang memberi dorongan. Tangguh seperti tetes air cikaracak, Bara menemanimu mengutak-atik simulasi 3D dan tidak pernah menyuapi jawaban instan.',
                 where: 'Hadir di Studio Simulasi 3D, Bara AI, & Evaluasi CBM',
                 poses: [
-                    { label: 'Siap Menopang', img: @js(asset('images/nyakola/bara_main.png')), quote: 'Cikaracak ninggang batu, laun-laun jadi legok. Pelan-pelan pasti tembus!' },
-                    { label: 'Asisten AI', img: @js(asset('images/nyakola/bara_digital.png')), quote: 'Aku membaca langsung posisi slider 3D-mu untuk memberimu petunjuk yang tepat.' },
-                    { label: 'Peringatan Fisis', img: @js(asset('images/nyakola/bara_surprised.png')), quote: 'Awas! Suhu sel menembus batas aman—amati apa yang terjadi pada tegangannya!' },
-                    { label: 'Tuntas Misi', img: @js(asset('images/nyakola/bara_proud.png')), quote: 'Bukti visual dan hitunganmu kini sejalan. Siap lanjut ke tantangan berikutnya!' }
+                    { label: 'Siap Menopang', img: @js(asset('images/nyakola/bara_main.webp')), quote: 'Cikaracak ninggang batu, laun-laun jadi legok. Pelan-pelan pasti tembus!' },
+                    { label: 'Asisten AI', img: @js(asset('images/nyakola/bara_digital.webp')), quote: 'Aku membaca langsung posisi slider 3D-mu untuk memberimu petunjuk yang tepat.' },
+                    { label: 'Peringatan Fisis', img: @js(asset('images/nyakola/bara_surprised.webp')), quote: 'Awas! Suhu sel menembus batas aman—amati apa yang terjadi pada tegangannya!' },
+                    { label: 'Tuntas Misi', img: @js(asset('images/nyakola/bara_proud.webp')), quote: 'Bukti visual dan hitunganmu kini sejalan. Siap lanjut ke tantangan berikutnya!' }
                 ]
             }
         },
@@ -62,6 +62,7 @@
             setTimeout(() => {
                 const f = document.getElementById('nyakola-landing-vista-entry') || document.getElementById('nyakola-footer-vista');
                 if (f) f.scrollIntoView({ behavior: 'instant', block: 'start' });
+                if (typeof AOS !== 'undefined') setTimeout(() => AOS.refreshHard(), 80);
             }, 60);
         }
     "
@@ -71,7 +72,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                 <div class="lg:col-span-6 space-y-6">
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-3" data-aos="fade-down" data-aos-duration="500">
                         <span class="px-3.5 py-1 rounded-full bg-nyakola-mint text-nyakola-forest text-[11px] font-bold uppercase tracking-wider border border-nyakola-fresh/20">
                             SDG 4 • Pendidikan STEM Inklusif
                         </span>
@@ -80,17 +81,17 @@
                         </a>
                     </div>
 
-                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-nyakola-forest leading-[1.08] hc-ink">
+                    <h1 data-aos="fade-up" data-aos-duration="550" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] text-nyakola-forest leading-[1.08] hc-ink">
                         Kuasai Logika STEM,<br>
                         dari <span class="nyakola-highlight">Fenomena Nyata</span><br>
                         Hingga Lab Interaktif.
                     </h1>
 
-                    <p class="text-base sm:text-lg text-nyakola-forest/80 leading-relaxed max-w-xl hc-muted">
+                    <p data-aos="fade-up" data-aos-delay="80" class="text-base sm:text-lg text-nyakola-forest/80 leading-relaxed max-w-xl hc-muted">
                         <strong>NYAKOLA</strong> adalah platform belajar STEM terbuka bagi seluruh pelajar Indonesia—mengubah rumus hafalan menjadi eksperimen visual interaktif, dengan salah satu jalur modul perdananya mengangkat teknologi energi bersih Nusantara.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                    <div data-aos="fade-up" data-aos-delay="140" class="flex flex-wrap items-center gap-3.5 pt-2">
                         <a href="{{ route('modules.index') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm sm:text-base">
                             <span>Mulai Belajar Gratis</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -104,8 +105,8 @@
                 </div>
 
                 {{-- Interactive Mini-Lab Hero Preview Widget --}}
-                <div class="lg:col-span-6">
-                    <div class="nyakola-surface rounded-[2.25rem] p-6 sm:p-8 space-y-6 relative">
+                <div class="lg:col-span-6" data-aos="fade-left" data-aos-delay="120" data-aos-duration="750">
+                    <div class="nyakola-surface nyakola-card-lift rounded-[2.25rem] p-6 sm:p-8 space-y-6 relative">
                         <div class="flex items-center justify-between gap-3 border-b border-nyakola-forest/10 pb-4">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-widest text-nyakola-fresh">Cuplikan Lab Interaktif</span>
@@ -117,8 +118,10 @@
                         <div class="rounded-2xl bg-nyakola-mint/55 border border-nyakola-fresh/15 p-5 flex items-center gap-4 hc-panel">
                             <div class="w-16 h-16 rounded-2xl bg-nyakola-paper p-1.5 border border-nyakola-forest/10 shrink-0">
                                 <img
-                                    :src="demoTemp > 48 ? @js(asset('images/nyakola/bara_surprised.png')) : @js(asset('images/nyakola/bara_happy.png'))"
+                                    :src="demoTemp > 48 ? @js(asset('images/nyakola/bara_surprised.webp')) : @js(asset('images/nyakola/bara_happy.webp'))"
                                     alt="Reaksi Bara terhadap suhu panel"
+                                    fetchpriority="high"
+                                    decoding="async"
                                     class="w-full h-full object-contain select-none"
                                 >
                             </div>
@@ -154,22 +157,22 @@
 
             {{-- 4 Pillars of Inclusive STEM --}}
             <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="nyakola-surface-mint rounded-3xl p-6 space-y-2">
+                <div data-aos="fade-up" data-aos-delay="0" class="nyakola-surface-mint nyakola-card-lift rounded-3xl p-6 space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">01 • Bebas Hafalan Buta</span>
                     <h3 class="font-display font-bold text-base text-nyakola-forest hc-ink">Deteksi Miskonsepsi CBM</h3>
                     <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">Membedakan paham sejati, menebak beruntung, dan keliru yang terasa yakin.</p>
                 </div>
-                <div class="nyakola-surface rounded-3xl p-6 space-y-2">
+                <div data-aos="fade-up" data-aos-delay="70" class="nyakola-surface nyakola-card-lift rounded-3xl p-6 space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">02 • Kontekstual Nusantara</span>
                     <h3 class="font-display font-bold text-base text-nyakola-forest hc-ink">Kasus Sehari-hari</h3>
                     <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">Dari arus kas warung, irigasi sawah, hingga kelistrikan Posyandu desa.</p>
                 </div>
-                <div class="nyakola-surface-mint rounded-3xl p-6 space-y-2">
+                <div data-aos="fade-up" data-aos-delay="140" class="nyakola-surface-mint nyakola-card-lift rounded-3xl p-6 space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">03 • Visual & Lab 3D</span>
                     <h3 class="font-display font-bold text-base text-nyakola-forest hc-ink">Eksperimen Tanpa Alat Mahal</h3>
                     <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">Bisa dijalankan di browser sekolah maupun daerah 3T tanpa berlangganan.</p>
                 </div>
-                <div class="nyakola-surface rounded-3xl p-6 space-y-2">
+                <div data-aos="fade-up" data-aos-delay="210" class="nyakola-surface nyakola-card-lift rounded-3xl p-6 space-y-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">04 • Ekosistem Pendidik</span>
                     <h3 class="font-display font-bold text-base text-nyakola-forest hc-ink">Studio Guru & Mentor</h3>
                     <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">Guru bebas menambah modul fisika, matematika, atau teknik tanpa koding.</p>
@@ -182,7 +185,7 @@
     <section id="tiga-sahabat" class="py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-                <div class="max-w-2xl space-y-3">
+                <div data-aos="fade-up" class="max-w-2xl space-y-3">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Falsafah Nyakola & Trilogi Ki Hajar Dewantara</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
                         Berkenalan dengan Raka, Aru, dan Bara
@@ -196,39 +199,45 @@
                 <div class="flex flex-wrap items-center gap-2">
                     <button
                         type="button"
+                        data-aos="zoom-in"
+                        data-aos-delay="0"
                         @click="activeMascot = 'raka'; activePoseIdx = 0"
                         :class="activeMascot === 'raka' ? 'bg-nyakola-forest text-nyakola-yellow shadow-md' : 'nyakola-surface text-nyakola-forest hover:bg-nyakola-mint'"
                         class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full text-xs font-bold transition"
                     >
-                        <x-nyakola-art name="raka-main" alt="Raka" class="w-7 h-7 rounded-full bg-nyakola-cream" />
+                        <x-nyakola-art name="raka-main" alt="Raka" loading="lazy" class="w-7 h-7 rounded-full bg-nyakola-cream" />
                         <span>Raka (Komodo)</span>
                     </button>
                     <button
                         type="button"
+                        data-aos="zoom-in"
+                        data-aos-delay="80"
                         @click="activeMascot = 'aru'; activePoseIdx = 0"
                         :class="activeMascot === 'aru' ? 'bg-nyakola-forest text-nyakola-yellow shadow-md' : 'nyakola-surface text-nyakola-forest hover:bg-nyakola-mint'"
                         class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full text-xs font-bold transition"
                     >
-                        <x-nyakola-art name="aru-main" alt="Aru" class="w-7 h-7 rounded-full bg-nyakola-cream" />
+                        <x-nyakola-art name="aru-main" alt="Aru" loading="lazy" class="w-7 h-7 rounded-full bg-nyakola-cream" />
                         <span>Aru (Cendrawasih)</span>
                     </button>
                     <button
                         type="button"
+                        data-aos="zoom-in"
+                        data-aos-delay="160"
                         @click="activeMascot = 'bara'; activePoseIdx = 0"
                         :class="activeMascot === 'bara' ? 'bg-nyakola-forest text-nyakola-yellow shadow-md' : 'nyakola-surface text-nyakola-forest hover:bg-nyakola-mint'"
                         class="inline-flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full text-xs font-bold transition"
                     >
-                        <x-nyakola-art name="bara-main" alt="Bara" class="w-7 h-7 rounded-full bg-nyakola-cream" />
+                        <x-nyakola-art name="bara-main" alt="Bara" loading="lazy" class="w-7 h-7 rounded-full bg-nyakola-cream" />
                         <span>Bara (Badak Jawa)</span>
                     </button>
                 </div>
             </div>
 
             {{-- Active Interactive Character Spotlight Card --}}
-            <div class="nyakola-surface rounded-[2.5rem] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div data-aos="fade-up" data-aos-duration="650" class="nyakola-surface rounded-[2.5rem] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div class="lg:col-span-5 flex flex-col items-center space-y-5">
                     <div class="w-full h-64 sm:h-72 rounded-[2rem] bg-nyakola-mint/65 border border-nyakola-fresh/15 flex items-center justify-center p-6 relative overflow-hidden hc-panel">
-                        <img :src="currentPose.img" :alt="currentMascot.name" class="w-48 h-48 sm:w-56 sm:h-56 object-contain select-none transition-all duration-300">
+                        <img :src="currentPose.img" :alt="currentMascot.name" loading="lazy" decoding="async" class="w-48 h-48 sm:w-56 sm:h-56 object-contain select-none transition-all duration-300 nyakola-float-soft">
                     </div>
 
                     {{-- Pose / Expression Switcher --}}
@@ -276,10 +285,10 @@
     <section id="mengupas-masalah" class="py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="rounded-[2.5rem] bg-nyakola-forest text-nyakola-cream p-8 sm:p-12 lg:p-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div class="lg:col-span-6 space-y-6">
+                <div data-aos="fade-right" data-aos-duration="700" class="lg:col-span-6 space-y-6">
                     <div class="flex items-center gap-4">
                         <div class="w-16 h-16 rounded-2xl bg-nyakola-cream p-1.5 shadow-md shrink-0">
-                            <x-nyakola-art name="raka-observing" alt="Raka meneliti masalah STEM Indonesia" class="w-full h-full" />
+                            <x-nyakola-art name="raka-observing" alt="Raka meneliti masalah STEM Indonesia" loading="lazy" class="w-full h-full" />
                         </div>
                         <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-yellow">SDG 4 • Mengupas Krisis STEM (Crack The Egg)</span>
                     </div>
@@ -295,21 +304,21 @@
                 </div>
 
                 <div class="lg:col-span-6 space-y-4">
-                    <div class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
+                    <div data-aos="fade-up" data-aos-delay="0" class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider text-nyakola-yellow">Lapisan 01 • Ilusi Pemahaman</span>
                         <h3 class="font-display font-bold text-lg text-white">Menjebak Hafalan Lewat Confidence-Based Marking</h3>
                         <p class="text-xs sm:text-sm text-nyakola-mint/80 leading-relaxed">
                             Sistem membaca tingkat keyakinan siswa pada setiap jawaban sehingga miskonsepsi yang diyakini benar langsung ditangani sebelum menjadi lubang fondasi.
                         </p>
                     </div>
-                    <div class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
+                    <div data-aos="fade-up" data-aos-delay="90" class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider text-nyakola-yellow">Lapisan 02 • Ketimpangan Akses Lab</span>
                         <h3 class="font-display font-bold text-lg text-white">Laboratorium Virtual 3D Gratis untuk Semua Sekolah</h3>
                         <p class="text-xs sm:text-sm text-nyakola-mint/80 leading-relaxed">
                             Membawa simulasi perangkat teknik berstandar industri ke laptop sekolah negeri maupun daerah 3T tanpa biaya langganan.
                         </p>
                     </div>
-                    <div class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
+                    <div data-aos="fade-up" data-aos-delay="180" class="p-6 rounded-3xl bg-white/[0.06] border border-nyakola-mint/15 space-y-1.5">
                         <span class="text-xs font-bold uppercase tracking-wider text-nyakola-yellow">Lapisan 03 • Kemandirian Pendidik</span>
                         <h3 class="font-display font-bold text-lg text-white">Studio Authoring Multi-Rumpun Tanpa Koding</h3>
                         <p class="text-xs sm:text-sm text-nyakola-mint/80 leading-relaxed">
@@ -324,7 +333,7 @@
     {{-- FEATURED MODULES SHOWCASE --}}
     <section id="modul-unggulan" class="py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div data-aos="fade-up" class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div class="max-w-2xl space-y-3">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Jalur Unggulan Pertama • Energi Terbarukan & Sistem Kelistrikan</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
@@ -341,7 +350,7 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
                 @foreach($featuredModules as $mod)
-                    <article class="nyakola-surface rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-7">
+                    <article data-aos="fade-up" data-aos-delay="{{ $loop->index * 120 }}" class="nyakola-surface nyakola-card-lift rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-7">
                         <div class="space-y-5">
                             <div class="flex items-center justify-between gap-3">
                                 <span class="text-xs font-bold uppercase tracking-widest text-nyakola-fresh">
@@ -391,11 +400,11 @@
     {{-- COMMUNITY & EDUCATOR CALLOUTS --}}
     <section class="py-12 lg:py-16">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="nyakola-surface-mint rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-6">
+            <div data-aos="fade-up" data-aos-delay="0" class="nyakola-surface-mint nyakola-card-lift rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Komunitas Terbuka • Bersama Aru</span>
-                        <x-nyakola-art name="aru-digital" alt="Aru dengan Laptop" class="w-14 h-14" />
+                        <x-nyakola-art name="aru-digital" alt="Aru dengan Laptop" loading="lazy" class="w-14 h-14" />
                     </div>
                     <h3 class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">Balai Karsa: Forum Diskusi STEM Lintas Sekolah</h3>
                     <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
@@ -409,11 +418,11 @@
                 </div>
             </div>
 
-            <div class="nyakola-surface rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-6">
+            <div data-aos="fade-up" data-aos-delay="100" class="nyakola-surface nyakola-card-lift rounded-[2.25rem] p-8 sm:p-10 flex flex-col justify-between space-y-6">
                 <div class="space-y-3">
                     <div class="flex items-center justify-between gap-4">
                         <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Untuk Guru & Dosen Vokasi</span>
-                        <x-nyakola-art name="raka-teaching" alt="Raka Mengajar" class="w-14 h-14" />
+                        <x-nyakola-art name="raka-teaching" alt="Raka Mengajar" loading="lazy" class="w-14 h-14" />
                     </div>
                     <h3 class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">Susun Modul STEM & Pantau Peta Miskonsepsi</h3>
                     <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">

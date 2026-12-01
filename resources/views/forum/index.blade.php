@@ -119,7 +119,7 @@
     </div>
 
     @auth
-        <div x-show="newThreadOpen" x-transition class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
+        <div x-show="newThreadOpen" x-transition @keydown.window.escape="newThreadOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
             <div @click.outside="newThreadOpen = false" class="max-w-xl w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
