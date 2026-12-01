@@ -7,6 +7,7 @@ use App\Models\ForumThread;
 use App\Models\Module;
 use App\Services\NyakolaSystemService;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 
 class PublicPageController extends Controller
 {
@@ -17,14 +18,14 @@ class PublicPageController extends Controller
             ->orderBy('order_index')
             ->get();
 
-        $roadmapCount = Module::whereIn('status', ['coming_soon', 'pending_review'])->count();
-
-        $stats = [
-            'published_modules' => $featuredModules->count(),
-            'total_chapters' => Chapter::count(),
-            'roadmap_modules' => $roadmapCount,
-            'forum_threads' => ForumThread::count(),
-        ];
+        $stats = Cache::remember('nyakola_landing_stats', 60, function () use ($featuredModules) {
+            return [
+                'published_modules' => $featuredModules->count(),
+                'total_chapters' => Chapter::count(),
+                'roadmap_modules' => Module::whereIn('status', ['coming_soon', 'pending_review'])->count(),
+                'forum_threads' => ForumThread::count(),
+            ];
+        });
 
         return view('welcome', compact('featuredModules', 'stats'));
     }

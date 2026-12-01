@@ -8,6 +8,7 @@ use App\Models\ForumThread;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class ForumController extends Controller
@@ -63,6 +64,7 @@ class ForumController extends Controller
             'body' => $data['body'],
             'upvotes' => 1,
         ]);
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             $user,
