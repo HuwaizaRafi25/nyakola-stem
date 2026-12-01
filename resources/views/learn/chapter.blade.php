@@ -81,11 +81,16 @@
     </div>
 
     <article id="chapter-reading-body" class="nyakola-surface rounded-[2.25rem] p-7 sm:p-12 space-y-9">
-        <header class="space-y-3 border-b border-nyakola-forest/10 pb-8">
-            <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $chapter->badge_label }}</span>
-            <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
-                {{ $chapter->title }}
-            </h1>
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 border-b border-nyakola-forest/10 pb-8">
+            <div class="space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $chapter->badge_label }}</span>
+                <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
+                    {{ $chapter->title }}
+                </h1>
+            </div>
+            <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/70 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                <x-nyakola-art name="raka-reading" alt="Raka membaca materi" class="w-full h-full" />
+            </div>
         </header>
 
         <div class="space-y-5 text-base sm:text-[1.06rem] text-nyakola-forest/85 leading-[1.85] hc-ink">
@@ -94,10 +99,25 @@
             @endforeach
         </div>
 
+        @if(isset($progress) && $progress && !empty($progress->detected_misconceptions_json))
+            <aside class="rounded-3xl bg-nyakola-yellow/25 border border-nyakola-forest/15 p-5 sm:p-6 flex items-start gap-4 hc-panel">
+                <div class="w-12 h-12 rounded-2xl bg-nyakola-paper p-1.5 shrink-0 border border-nyakola-forest/10">
+                    <x-nyakola-art name="bara-observing" alt="Catatan adaptif Bara" class="w-full h-full" />
+                </div>
+                <div class="space-y-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest hc-ink">Penyesuaian Belajar Adaptif • Catatan Bara</span>
+                    <p class="text-xs sm:text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
+                        Dari pemetaan awalmu, perhatikan bagian mekanisme fisis dan contoh hitungan di modul ini yang terkait topik:
+                        <strong class="font-mono">{{ implode(', ', $progress->detected_misconceptions_json) }}</strong>, lalu uji pembuktiannya di Studio Simulasi 3D.
+                    </p>
+                </div>
+            </aside>
+        @endif
+
         @if($chapter->local_analogy)
             <aside class="rounded-3xl bg-nyakola-cream/90 border border-nyakola-forest/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5 hc-panel">
-                <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/70 p-2 shrink-0">
-                    <x-nyakola-art name="raka-komodo" alt="Raka si Komodo" class="w-full h-full" />
+                <div class="w-20 h-20 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0">
+                    <x-nyakola-art name="raka-teaching" alt="Raka menjelaskan analogi lokal" class="w-full h-full" />
                 </div>
                 <div class="space-y-1.5">
                     <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Analogi Kearifan Lokal Nusantara</span>
@@ -124,16 +144,25 @@
 
         @if(!empty($chapter->worked_example_json))
             <section class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-6 sm:p-9 space-y-6">
-                <div class="space-y-2">
-                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">Contoh Perhitungan Rekayasa (Worked Example)</span>
-                    @if(!empty($chapter->worked_example_json['formula']))
-                        <div class="p-4 rounded-2xl bg-black/25 font-mono text-xs sm:text-sm text-nyakola-yellow overflow-x-auto">
-                            {{ $chapter->worked_example_json['formula'] }}
-                        </div>
-                    @endif
-                    <p class="text-sm text-nyakola-mint/90 leading-relaxed pt-1">
-                        {{ $chapter->worked_example_json['case'] ?? '' }}
-                    </p>
+                <div class="flex items-start justify-between gap-4">
+                    <div class="space-y-2 flex-1">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">Contoh Perhitungan Rekayasa (Worked Example)</span>
+                        @if(!empty($chapter->worked_example_json['formula']))
+                            <div class="p-4 rounded-2xl bg-black/25 font-mono text-xs sm:text-sm text-nyakola-yellow overflow-x-auto">
+                                {{ $chapter->worked_example_json['formula'] }}
+                            </div>
+                        @endif
+                        <p class="text-sm text-nyakola-mint/90 leading-relaxed pt-1">
+                            {{ $chapter->worked_example_json['case'] ?? '' }}
+                        </p>
+                    </div>
+                    <div class="w-14 h-14 rounded-2xl bg-nyakola-cream p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                        <img
+                            :src="revealedSteps >= totalWorkedSteps ? @js(asset('images/nyakola/raka_happy.png')) : @js(asset('images/nyakola/raka_thinking.png'))"
+                            alt="Raka menemani contoh hitungan"
+                            class="w-full h-full object-contain select-none"
+                        >
+                    </div>
                 </div>
 
                 <div class="space-y-3">
@@ -170,12 +199,23 @@
         @endif
 
         @if($chapter->key_takeaway)
-            <div class="p-6 rounded-3xl nyakola-surface-mint border-l-4 border-nyakola-fresh space-y-1">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Intisari Bab Ini</span>
-                <p class="text-sm sm:text-base font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->key_takeaway }}</p>
+            <div class="p-6 rounded-3xl nyakola-surface-mint border-l-4 border-nyakola-fresh flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-nyakola-paper p-1.5 border border-nyakola-fresh/15 shrink-0">
+                    <x-nyakola-art name="raka-proud" alt="Intisari Bab" class="w-full h-full" />
+                </div>
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Intisari Bab Ini</span>
+                    <p class="text-sm sm:text-base font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->key_takeaway }}</p>
+                </div>
             </div>
         @endif
     </article>
+
+    <div class="flex justify-center opacity-70">
+        <div class="w-48">
+            <x-nyakola-art name="sulur-flora" alt="Sulur Flora" class="w-full h-auto" />
+        </div>
+    </div>
 
     <nav class="flex flex-wrap items-center justify-between gap-4 pt-2">
         @if($prevChapter)

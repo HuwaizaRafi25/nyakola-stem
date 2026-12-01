@@ -20,7 +20,7 @@
     @if($module->diagnosticQuestions->isEmpty())
         <div class="nyakola-surface rounded-[2.25rem] p-10 text-center space-y-5">
             <div class="w-28 h-28 mx-auto">
-                <x-nyakola-art name="raka-komodo" alt="Raka si Komodo" class="w-full h-full" />
+                <x-nyakola-art name="raka-surprised" alt="Raka si Komodo" class="w-full h-full" />
             </div>
             <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Belum Ada Soal Diagnostik pada Modul Ini</h1>
             <p class="text-sm text-nyakola-forest/75 hc-muted">Kamu bisa langsung mulai membaca Bab 01 atau membuka Studio Simulasi.</p>
@@ -44,7 +44,16 @@
 
             <template x-if="currentQuestion">
                 <div class="nyakola-surface rounded-[2.25rem] p-7 sm:p-10 space-y-8">
-                    <h1 class="font-display font-bold text-xl sm:text-2xl text-nyakola-forest leading-snug hc-ink" x-text="currentQuestion.question_text"></h1>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                            <img
+                                :src="answers[currentQuestion.id] ? @js(asset('images/nyakola/raka_thinking.png')) : @js(asset('images/nyakola/raka_curious.png'))"
+                                alt="Raka menemani pemetaan pemahaman"
+                                class="w-full h-full object-contain select-none"
+                            >
+                        </div>
+                        <h1 class="font-display font-bold text-xl sm:text-2xl text-nyakola-forest leading-snug hc-ink flex-1" x-text="currentQuestion.question_text"></h1>
+                    </div>
 
                     <div class="space-y-3">
                         <template x-for="opt in currentQuestion.options_json" :key="opt.key">
@@ -138,8 +147,14 @@
             <template x-if="result">
                 <div class="space-y-8">
                     <div class="rounded-[2.25rem] bg-nyakola-forest text-nyakola-cream p-8 sm:p-10 flex flex-col sm:flex-row items-center gap-7 shadow-xl">
-                        <div class="w-24 h-24 rounded-3xl bg-nyakola-mint/15 p-2.5 shrink-0">
-                            <x-nyakola-art name="bara-badak" alt="Bara si Badak" class="w-full h-full" />
+                        <div class="w-24 h-24 rounded-3xl bg-nyakola-cream p-2 shadow-md shrink-0 flex items-center justify-center">
+                            <img
+                                :src="result.score >= 85 && (!result.detected_misconceptions || result.detected_misconceptions.length === 0)
+                                    ? @js(asset('images/nyakola/bara_proud.png'))
+                                    : (result.score >= 60 ? @js(asset('images/nyakola/bara_happy.png')) : @js(asset('images/nyakola/bara_curious.png')))"
+                                alt="Respons Bara si Badak"
+                                class="w-full h-full object-contain select-none"
+                            >
                         </div>
                         <div class="space-y-2 text-center sm:text-left">
                             <span class="text-xs font-bold uppercase tracking-widest text-nyakola-yellow">

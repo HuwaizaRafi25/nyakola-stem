@@ -56,11 +56,14 @@ Route::post('/balai-karsa/{slug}/ringkas', [ForumController::class, 'summarizeTh
 
 Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor.')->group(function () {
     Route::get('/', [MentorController::class, 'dashboard'])->name('dashboard');
+    Route::get('/ekspor-cbm', [MentorController::class, 'exportCbmCsv'])->name('export-cbm');
     Route::post('/modul', [MentorController::class, 'storeModule'])->name('modules.store');
     Route::get('/modul/{module}/kelola', [MentorController::class, 'manageModule'])->name('modules.manage');
     Route::post('/modul/{module}/bab', [MentorController::class, 'storeChapter'])->name('chapters.store');
+    Route::patch('/bab/{chapter}', [MentorController::class, 'updateChapter'])->name('chapters.update');
     Route::delete('/bab/{chapter}', [MentorController::class, 'deleteChapter'])->name('chapters.delete');
     Route::post('/modul/{module}/soal', [MentorController::class, 'storeQuestion'])->name('questions.store');
+    Route::patch('/soal/{question}', [MentorController::class, 'updateQuestion'])->name('questions.update');
     Route::delete('/soal/{question}', [MentorController::class, 'deleteQuestion'])->name('questions.delete');
     Route::post('/diskusi/{discussion}/verifikasi', [MentorController::class, 'verifyDiscussion'])->name('discussions.verify');
 });

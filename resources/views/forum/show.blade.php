@@ -19,7 +19,10 @@
                     <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Topik Dikunci</span>
                 @endif
             </div>
-            <span class="text-xs text-nyakola-forest/60 hc-muted">{{ $thread->created_at->translatedFormat('d F Y, H:i') }} WIB</span>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-nyakola-forest/60 hc-muted">{{ $thread->created_at->translatedFormat('d F Y, H:i') }} WIB</span>
+                <x-nyakola-art :name="$thread->is_locked ? 'aru-surprised' : ($thread->is_solved ? 'aru-proud' : 'aru-reading')" alt="Aru menyimak diskusi" class="w-9 h-9" />
+            </div>
         </div>
 
         <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
@@ -52,9 +55,12 @@
     </article>
 
     @if($thread->ai_summary_text)
-        <aside class="nyakola-surface-mint rounded-3xl p-6 sm:p-7 border-l-4 border-nyakola-fresh space-y-1.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ringkasan Diskusi AI</span>
-            <p class="text-sm text-nyakola-forest leading-relaxed hc-ink">{{ $thread->ai_summary_text }}</p>
+        <aside class="nyakola-surface-mint rounded-3xl p-6 sm:p-7 border-l-4 border-nyakola-fresh flex items-start gap-4">
+            <x-nyakola-art name="aru-observing" alt="Aru merangkum" class="w-12 h-12 shrink-0 hidden sm:block" />
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ringkasan Diskusi AI</span>
+                <p class="text-sm text-nyakola-forest leading-relaxed hc-ink">{{ $thread->ai_summary_text }}</p>
+            </div>
         </aside>
     @endif
 

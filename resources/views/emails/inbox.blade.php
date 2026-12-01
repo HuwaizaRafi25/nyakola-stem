@@ -3,14 +3,19 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-10" x-data="{ activeId: {{ $emails->first()?->id ?? 'null' }} }">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-nyakola-forest/10 pb-8">
-        <div class="space-y-2">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Sistem Surat Elektronik & Pengingat Belajar</span>
-            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
-                Kotak Surat NYAKOLA
-            </h1>
-            <p class="text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
-                Seluruh laporan ketuntasan belajar, pengingat <em>spaced repetition</em>, notifikasi balasan mentor, dan status kurasi modul dikirim melalui email sekaligus direkam di sini agar dapat ditinjau kapan saja.
-            </p>
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                <x-nyakola-art name="bara-reading" alt="Bara membaca laporan surat" class="w-full h-full" />
+            </div>
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Sistem Surat Elektronik & Pengingat Belajar</span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
+                    Kotak Surat NYAKOLA
+                </h1>
+                <p class="text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
+                    Seluruh laporan ketuntasan belajar, pengingat <em>spaced repetition</em>, notifikasi balasan mentor, dan status kurasi modul dikirim melalui email sekaligus direkam di sini agar dapat ditinjau kapan saja.
+                </p>
+            </div>
         </div>
         <span class="px-4 py-2 rounded-full bg-nyakola-mint text-nyakola-forest text-xs font-bold shrink-0">
             {{ $emails->count() }} Surat Tercatat
@@ -19,6 +24,9 @@
 
     @if($emails->isEmpty())
         <div class="nyakola-surface rounded-[2rem] p-12 text-center space-y-3">
+            <div class="w-20 h-20 mx-auto">
+                <x-nyakola-art name="bara-curious" alt="Belum ada surat" class="w-full h-full" />
+            </div>
             <p class="font-display font-bold text-lg text-nyakola-forest hc-ink">Belum Ada Surat Masuk</p>
             <p class="text-sm text-nyakola-forest/70 hc-muted">Coba daftar akun baru atau selesaikan sebuah modul untuk melihat laporan otomatis yang dikirimkan sistem.</p>
         </div>

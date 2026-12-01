@@ -44,8 +44,8 @@
 
                     @if($module->mystery_hook)
                         <div class="p-6 rounded-3xl bg-white/[0.07] border border-nyakola-yellow/35 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-                            <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/15 p-2 shrink-0">
-                                <x-nyakola-art name="raka-komodo" alt="Raka si Komodo" class="w-full h-full" />
+                            <div class="w-20 h-20 rounded-2xl bg-nyakola-cream p-1.5 shadow-md shrink-0">
+                                <x-nyakola-art name="raka-observing" alt="Raka meneliti kasus lapangan" class="w-full h-full" />
                             </div>
                             <div class="space-y-1">
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Kasus Lapangan yang Akan Kamu Pecahkan</span>
@@ -88,10 +88,12 @@
 
                 <div id="tour-step-diagnostic" class="nyakola-surface rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div class="flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-2xl bg-nyakola-mint text-nyakola-forest font-display font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
+                        <span class="w-11 h-11 rounded-2xl bg-nyakola-mint p-1.5 flex items-center justify-center shrink-0">
+                            <x-nyakola-art name="raka-curious" alt="Cek Pemahaman Awal" class="w-full h-full" />
+                        </span>
                         <div class="space-y-1">
                             <div class="flex items-center gap-2.5">
-                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Cek Pemahaman Awal</h3>
+                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">01 • Cek Pemahaman Awal</h3>
                                 @if($progress && $progress->pre_score !== null)
                                     <span class="px-2.5 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest text-[11px] font-bold">
                                         Skor Awal: {{ $progress->pre_score }}%
@@ -110,9 +112,11 @@
 
                 <div id="tour-step-chapters" class="nyakola-surface rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-2xl bg-nyakola-mint text-nyakola-forest font-display font-extrabold text-sm flex items-center justify-center shrink-0">02</span>
+                        <span class="w-11 h-11 rounded-2xl bg-nyakola-mint p-1.5 flex items-center justify-center shrink-0">
+                            <x-nyakola-art name="raka-reading" alt="Membaca Modul" class="w-full h-full" />
+                        </span>
                         <div class="space-y-1">
-                            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Membaca Modul Bertahap ({{ $module->chapters->count() }} Bab)</h3>
+                            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">02 • Membaca Modul Bertahap ({{ $module->chapters->count() }} Bab)</h3>
                             <p class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted">
                                 Disusun perlahan dari analogi keseharian Nusantara, mekanisme fisis, analisis grafik, hingga contoh perhitungan nyata.
                             </p>
@@ -144,10 +148,12 @@
 
                 <div id="tour-step-simulasi" class="nyakola-surface-mint rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div class="flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-2xl bg-nyakola-forest text-nyakola-yellow font-display font-extrabold text-sm flex items-center justify-center shrink-0">03</span>
+                        <span class="w-11 h-11 rounded-2xl bg-nyakola-cream p-1.5 flex items-center justify-center shrink-0 border border-nyakola-forest/10">
+                            <x-nyakola-art name="bara-digital" alt="Studio Simulasi 3D" class="w-full h-full" />
+                        </span>
                         <div class="space-y-1">
                             <div class="flex items-center gap-2.5">
-                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Studio Simulasi Interaktif & Video Mentor</h3>
+                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">03 • Studio Simulasi Interaktif & Video Mentor</h3>
                                 @if($progress && $progress->mission_completed)
                                     <span class="px-2.5 py-0.5 rounded-full bg-nyakola-forest text-nyakola-yellow text-[11px] font-bold">Misi Tuntas</span>
                                 @endif
@@ -164,10 +170,12 @@
 
                 <div id="tour-step-karsa" class="nyakola-surface rounded-3xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div class="flex items-start gap-4">
-                        <span class="w-10 h-10 rounded-2xl bg-nyakola-mint text-nyakola-forest font-display font-extrabold text-sm flex items-center justify-center shrink-0">04</span>
+                        <span class="w-11 h-11 rounded-2xl bg-nyakola-mint p-1.5 flex items-center justify-center shrink-0">
+                            <x-nyakola-art name="aru-happy" alt="Ruang Karsa" class="w-full h-full" />
+                        </span>
                         <div class="space-y-1">
                             <div class="flex items-center gap-2.5">
-                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Ruang Karsa & Evaluasi Akhir</h3>
+                                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">04 • Ruang Karsa & Evaluasi Akhir</h3>
                                 @if($progress && $progress->post_score !== null)
                                     <span class="px-2.5 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest text-[11px] font-bold">
                                         Skor Akhir: {{ $progress->post_score }}%

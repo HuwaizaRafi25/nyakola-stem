@@ -3,17 +3,25 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12" x-data="{ newModOpen: false }">
     <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-nyakola-forest/10 pb-10">
-        <div class="space-y-1.5">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ruang Pendidik & Kreator Kurikulum</span>
-            <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
-                Studio Mentor — {{ $user->name }}
-            </h1>
-            <p class="text-xs sm:text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
-                {{ $user->institution }} • Susun modul interaktif tanpa koding, pantau miskonsepsi kelas berbasis CBM, dan verifikasi penalaran ilmiah pelajar.
-            </p>
+        <div class="flex items-center gap-5">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-nyakola-cream border border-nyakola-forest/10 p-2 shrink-0 hidden sm:flex items-center justify-center">
+                <x-nyakola-art name="aru-teaching" alt="Aru Mendampingi Mentor" class="w-full h-full" />
+            </div>
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ruang Pendidik & Kreator Kurikulum</span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
+                    Studio Mentor — {{ $user->name }}
+                </h1>
+                <p class="text-xs sm:text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
+                    {{ $user->institution }} • Susun modul interaktif tanpa koding, pantau miskonsepsi kelas berbasis CBM, dan verifikasi penalaran ilmiah pelajar.
+                </p>
+            </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="{{ route('mentor.export-cbm') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
+                Unduh Rekap CBM (.csv)
+            </a>
             <a href="{{ route('forum.index') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
                 Jawab di Balai Karsa
             </a>
@@ -81,10 +89,13 @@
             </section>
 
             <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-5">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas Pembahasan Kelas</span>
-                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Panas Miskonsepsi (Heatmap)</h2>
-                    <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Diurutkan otomatis dari hasil diagnostik CBM seluruh pelajar.</p>
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas Pembahasan Kelas</span>
+                        <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Panas Miskonsepsi (Heatmap)</h2>
+                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Diurutkan otomatis dari hasil diagnostik CBM seluruh pelajar.</p>
+                    </div>
+                    <x-nyakola-art name="aru-surprised" alt="Temuan miskonsepsi kelas" class="w-11 h-11 shrink-0" />
                 </div>
 
                 <div class="space-y-3">

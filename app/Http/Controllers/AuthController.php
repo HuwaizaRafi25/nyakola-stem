@@ -73,7 +73,7 @@ class AuthController extends Controller
             'institution' => $data['institution'],
             'role' => $data['role'],
             'password' => Hash::make($data['password']),
-            'avatar_code' => $data['role'] === 'mentor' ? 'tara-cendrawasih' : 'bara-badak',
+            'avatar_code' => $data['role'] === 'mentor' ? 'aru-cendrawasih' : 'bara-badak',
             'is_demo' => false,
             'cognitive_profile_json' => $data['role'] === 'student' ? [
                 'prior_exposure' => $prior,
