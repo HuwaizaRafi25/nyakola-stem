@@ -26,6 +26,7 @@
 
         <div class="flex items-center gap-2.5">
             <button
+                id="tour-chapter-audio"
                 type="button"
                 @click="toggleReadAloud()"
                 :class="readingAloud ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint'"
@@ -37,7 +38,7 @@
                 <span x-text="readingAloud ? 'Hentikan Audio' : 'Dengarkan Bab'"></span>
             </button>
 
-            <div class="relative" x-data="{ tocOpen: false }">
+            <div id="tour-chapter-toc" class="relative" x-data="{ tocOpen: false }">
                 <button
                     type="button"
                     @click="tocOpen = !tocOpen"
@@ -158,7 +159,7 @@
                     </div>
                     <div class="w-14 h-14 rounded-2xl bg-nyakola-cream p-1.5 shrink-0 hidden sm:flex items-center justify-center">
                         <img
-                            :src="revealedSteps >= totalWorkedSteps ? @js(asset('images/nyakola/raka_happy.png')) : @js(asset('images/nyakola/raka_thinking.png'))"
+                            :src="revealedSteps >= totalWorkedSteps ? @js(asset('images/nyakola/raka_happy.webp')) : @js(asset('images/nyakola/raka_thinking.webp'))"
                             alt="Raka menemani contoh hitungan"
                             class="w-full h-full object-contain select-none"
                         >
@@ -250,7 +251,12 @@
 </div>
 @endsection
 
+@push('styles')
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
+@endpush
+
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
     function chapterReader() {
         return {
@@ -300,5 +306,49 @@
             }
         }
     }
+
+    (function () {
+        const tourKey = 'nyakola_tour_chapter_v1_' + @json((string) (auth()->id() ?? 'guest'));
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof window.driver === 'undefined') return;
+            if (localStorage.getItem(tourKey)) return;
+            if (document.body.classList.contains('reduced-motion')) return;
+            localStorage.setItem(tourKey, '1');
+            const steps = [
+                {
+                    element: '#chapter-reading-body',
+                    popover: {
+                        title: 'Ruang Baca Fokus Bebas Distraksi',
+                        description: 'Materi dipecah bertahap dilengkapi contoh terungkap bertahap agar mudah dicerna tanpa menumpuk rumus.'
+                    }
+                },
+                {
+                    element: '#tour-chapter-audio',
+                    popover: {
+                        title: 'Dengarkan Narasi Bahasa Indonesia',
+                        description: 'Lebih nyaman menyimak sambil membaca? Klik tombol ini untuk mengaktifkan suara pembaca bab.'
+                    }
+                },
+                {
+                    element: '#tour-chapter-toc',
+                    popover: {
+                        title: 'Pindah Bab & Panah Keyboard',
+                        description: 'Buka daftar bab di sini atau tekan tombol panah kiri/kanan pada keyboard untuk berpindah bab cepat.'
+                    }
+                }
+            ].filter((s) => document.querySelector(s.element));
+            if (!steps.length) return;
+            setTimeout(() => {
+                window.driver.js.driver({
+                    showProgress: true,
+                    nextBtnText: 'Lanjut',
+                    prevBtnText: 'Kembali',
+                    doneBtnText: 'Selamat Membaca',
+                    popoverClass: 'nyakola-tour-theme',
+                    steps,
+                }).drive();
+            }, 700);
+        });
+    })();
 </script>
 @endpush
