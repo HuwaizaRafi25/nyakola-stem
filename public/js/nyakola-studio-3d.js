@@ -1583,6 +1583,50 @@
                 ctx.fillText('— Kurva I-V', 44, 22);
                 ctx.fillStyle = '#134035';
                 ctx.fillText('— Kurva P-V (MPP)', 120, 22);
+            } else if (engineType === 'interactive_diagram' && sim._diagramMeta) {
+                const meta = sim._diagramMeta;
+                const primaryIn = meta.primaryInput || { key: 'Q', label: 'Masukan', min: 0, max: 100 };
+                const primaryOut = meta.primaryOutput || { key: 'OUT', label: 'Keluaran', formula: '0', unit: '' };
+                const minV = Number(primaryIn.min ?? 0);
+                const maxV = Math.max(minV + 1, Number(primaryIn.max ?? 100));
+                const samples = [];
+                let maxOut = 10;
+                for (let i = 0; i <= 40; i++) {
+                    const v = minV + (maxV - minV) * (i / 40);
+                    const vars = { ...sim, [primaryIn.key]: v };
+                    const yVal = Math.max(0, window.NyakolaSafeMath ? window.NyakolaSafeMath.eval(primaryOut.formula, vars) : 0);
+                    if (yVal > maxOut) maxOut = yVal;
+                    samples.push({ v, yVal });
+                }
+                maxOut *= 1.15;
+
+                ctx.strokeStyle = '#398B60';
+                ctx.lineWidth = 2.6;
+                ctx.beginPath();
+                samples.forEach((pt, idx) => {
+                    const x = 36 + ((pt.v - minV) / (maxV - minV)) * plotW;
+                    const y = (h - 28) - (pt.yVal / maxOut) * plotH;
+                    if (idx === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                const curIn = Math.max(minV, Math.min(maxV, Number(sim[primaryIn.key] ?? minV)));
+                const curOut = Math.max(0, Number(meta.currentOut ?? 0));
+                const dotX = 36 + ((curIn - minV) / (maxV - minV)) * plotW;
+                const dotY = (h - 28) - Math.min(1, curOut / maxOut) * plotH;
+                ctx.fillStyle = '#FED13A';
+                ctx.beginPath();
+                ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#123F30';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+
+                ctx.fillStyle = '#134035';
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText(`${primaryOut.label} vs ${primaryIn.label}`, 44, 22);
+                ctx.fillText(`${primaryIn.key}: ${curIn.toFixed(1)} -> ${curOut.toFixed(1)} ${primaryOut.unit || ''}`, 44, h - 8);
             } else {
                 const soc = Number(sim.soc ?? 50);
                 // Charge Phase Curve (Bulk 0..80, Absorption 80..95, Float 95..100)

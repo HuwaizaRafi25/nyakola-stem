@@ -123,10 +123,35 @@ class NyakolaFullSystemTest extends TestCase
         $this->post('/auth/demo/siswa_baru');
         $siswaBaru = User::where('email', 'siswa.baru@nyakola.id')->firstOrFail();
         $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
-        $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])->assertStatus(200);
+        $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])
+            ->assertStatus(200)
+            ->assertJson(['ok' => true, 'status' => 'ok'])
+            ->assertJsonStructure(['redirect']);
         $prog = UserModuleProgress::where('user_id', $siswaBaru->id)->where('module_id', $solar->id)->firstOrFail();
         $this->assertTrue((bool) $prog->mission_completed);
         $this->assertNotEquals('nyakola_tuntas', $prog->mastery_level);
+
+        // Interactive diagram module renders its own schematic & inputs
+        $this->post('/auth/demo/mentor');
+        $this->get('/modul/mikrohidro-pltmh-desa/simulasi')
+            ->assertStatus(200)
+            ->assertSee('Diagram Lab Interaktif')
+            ->assertSee('Debit Aliran Sungai');
+
+        // Mentor can update a diagnostic question cleanly
+        $qSolar = DiagnosticQuestion::where('module_id', $solar->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qSolar->id}", [
+            'question_text' => $qSolar->question_text,
+            'option_a' => 'Opsi A diperbarui',
+            'option_b' => 'Opsi B diperbarui',
+            'option_c' => 'Opsi C diperbarui',
+            'option_d' => 'Opsi D diperbarui',
+            'correct_option' => 'B',
+            'misconception_tag' => 'TEMP_PARADOX',
+            'misconception_title' => 'Paradoks Panas',
+            'scientific_explanation' => 'Penjelasan ilmiah teruji.',
+        ])->assertRedirect();
+        $this->assertEquals('Penjelasan ilmiah teruji.', $qSolar->fresh()->scientific_explanation);
 
         // Mentor IDOR protection: a second mentor cannot manage Ir. Hendra's module
         $otherMentor = User::create([
