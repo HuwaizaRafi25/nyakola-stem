@@ -57,7 +57,14 @@ class PublicPageController extends Controller
 
     public function voteModule(Module $module)
     {
+        $voted = session('voted_modules', []);
+        if (in_array($module->id, $voted, true)) {
+            return back()->with('status', "Dukunganmu untuk modul {$module->code} sudah tercatat pada sesi ini.");
+        }
+
         $module->increment('roadmap_votes');
+        $voted[] = $module->id;
+        session(['voted_modules' => $voted]);
 
         NyakolaSystemService::logActivity(
             Auth::user(),

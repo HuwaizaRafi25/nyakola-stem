@@ -62,7 +62,7 @@ class DatabaseSeeder extends Seeder
             'password' => $password,
             'role' => 'mentor',
             'institution' => 'Polman Bandung — Pusat EBT RESD',
-            'avatar_code' => 'tara-cendrawasih',
+            'avatar_code' => 'aru-cendrawasih',
             'is_demo' => true,
         ]);
 
@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
             'password' => $password,
             'role' => 'student',
             'institution' => 'Polman Bandung',
-            'avatar_code' => 'tara-cendrawasih',
+            'avatar_code' => 'aru-cendrawasih',
             'is_demo' => false,
         ]);
 
@@ -151,6 +151,11 @@ class DatabaseSeeder extends Seeder
                     'target_value' => 265,
                 ],
                 'formula' => 'P_out = V_mp * I_mp = P_stc * (G / 1000) * cos(dTheta) * [1 - 0.0042 * (T_cell - 25)]',
+                'tips' => [
+                    'Sisakan celah udara 10–15 cm di bawah rangka aluminium panel agar konveksi angin menurunkan suhu sel.',
+                    'Untuk wilayah khatulistiwa seperti Jawa Barat, kemiringan 12°–18° memanen cahaya sekaligus membersihkan debu saat hujan.',
+                    'Satu sel yang tertutup bayangan daun bisa menyeret arus seluruh string seri bila tidak dilengkapi bypass diode.',
+                ],
                 'prompt_chips' => [
                     'Jelaskan dengan perumpamaan sederhana mengapa suhu panel yang terlalu panas justru menurunkan tegangan listrik?',
                     'Berdasarkan posisi slider simulasiku saat ini, variabel mana yang paling menahan kenaikan daya Watt?',
@@ -227,6 +232,22 @@ class DatabaseSeeder extends Seeder
             'key_takeaway' => 'Sekarang kamu siap memverifikasi perhitungan ini secara langsung pada Studio Simulasi 3D Sel Surya.',
         ]);
 
+        Chapter::create([
+            'module_id' => $modulSolar->id,
+            'order_index' => 5,
+            'badge_label' => 'Bab 05 • Proteksi & Aplikasi Lapangan',
+            'title' => 'Bayangan Parsial (Partial Shading), Bypass Diode, dan Desain Atap Tropis',
+            'reading_minutes' => 4,
+            'body_narrative' => "Sebanyak 60 sel silikon di dalam satu modul surya dirangkai secara seri agar tegangannya cukup tinggi (~38V Voc). Karena tersusun seri seperti gerbong kereta, arus yang mengalir pada seluruh modul dibatasi oleh sel yang paling lemah. Jika hanya satu sudut panel tertutup bayangan daun atau kotoran burung, sel yang terbayangi berubah dari penghasil listrik menjadi beban pemanas (hotspot).\n\nUntuk mencegah kerusakan permanen tersebut, kotak sambungan (junction box) di balik panel memasang komponen Bypass Diode yang mengalihkan jalur arus melewati kelompok sel yang sedang tertutup bayangan.",
+            'local_analogy' => 'Bayangkan saluran irigasi sawah yang terhubung seri. Jika satu petak tersumbat daun kering, air di seluruh saluran meluap dan merusak pematang. Bypass diode berperan seperti saluran pelimpah darurat (by-pass) yang mengalirkan air melewati petak tersumbat agar sawah berikutnya tetap terairi.',
+            'process_steps_json' => [
+                'Hotspot Termal: Sel yang tertutup bayangan menerima arus paksa dari sel lain yang terang dan berubah menjadi resistor pemanas.',
+                'Aktivasi Bypass Diode: Umumnya 1 modul 60-sel dibagi menjadi 3 sub-string masing-masing 20 sel yang dilindungi 1 dioda Schottky di Junction Box.',
+                'Sinergi Ventilasi & Orientasi: Pemasangan rangka aluminium berjarak 10–15 cm dari atap seng mencegah penurunan Voc akibat panas konduksi.',
+            ],
+            'key_takeaway' => 'Keandalan panel surya di Indonesia ditentukan oleh tiga pilar praktis: orientasi sudut khatulistiwa, celah ventilasi anti-panas, dan proteksi bayangan lewat bypass diode.',
+        ]);
+
         $modulBattery = Module::create([
             'author_id' => $mentor->id,
             'slug' => 'battery-energy-storage',
@@ -282,6 +303,11 @@ class DatabaseSeeder extends Seeder
                     'target_value' => 75,
                 ],
                 'formula' => 'SoC(t) = SoC(0) + [((I_charge - I_load) * dt) / C_nominal] * 100%  |  DoD = 100% - SoC',
+                'tips' => [
+                    'Gunakan MPPT untuk mengonversi selisih tegangan panel (32V) menjadi arus pengisian ekstra menuju baterai 12V.',
+                    'Jangan pernah menyambung panel langsung (Direct) ke baterai tanpa pengatur CC-CV karena berisiko overcharge.',
+                    'Jaga Depth of Discharge harian maksimal 70%–80% agar umur siklus LiFePO4 bertahan bertahun-tahun.',
+                ],
                 'prompt_chips' => [
                     'Mengapa saat pengisian baterai melewati 80% (tahap CV), arus pengisiannya justru harus dikecilkan?',
                     'Lihat simulasiku sekarang, apa perbedaan efisiensi nyata antara memilih MPPT, PWM, dan Direct?',
@@ -355,6 +381,22 @@ class DatabaseSeeder extends Seeder
                 'conclusion' => 'Kombinasi MPPT dan target SoC sore minimal 75% menjamin Posyandu menyala semalaman penuh sekaligus menjaga kesehatan sel baterai.',
             ],
             'key_takeaway' => 'Gunakan angka hasil perhitungan ini untuk menuntaskan Misi Ketahanan Listrik Posyandu di Studio Simulasi 3D.',
+        ]);
+
+        Chapter::create([
+            'module_id' => $modulBattery->id,
+            'order_index' => 5,
+            'badge_label' => 'Bab 05 • C-Rate, Days of Autonomy & LCOE',
+            'title' => 'Menentukan Kapasitas Bank Baterai untuk Hari Mendung & Umur Pakai Desa',
+            'reading_minutes' => 4,
+            'body_narrative' => "Di daerah pedesaan Indonesia yang sering mengalami hujan dua hari berturut-turut, merancang baterai hanya untuk satu malam saja membuat listrik desa padam ketika cuaca mendung. Insinyur energi terbarukan memperhitungkan Days of Autonomy (DoA) dan C-Rate pengisian aman.\n\nIstilah C-Rate menyatakan laju arus relatif terhadap kapasitas nominal (Ah). Baterai 100 Ah pada laju 0.2C aman diisi maksimal 0.2 × 100 = 20 Ampere. Selain itu, membandingkan biaya awal (CAPEX) dengan jumlah siklus hidup (LCOE per siklus) membuktikan bahwa teknologi LiFePO4 yang tahan ribuan siklus hingga DoD 80% jauh lebih hemat dalam jangka 5 tahun dibanding aki VRLA biasa.",
+            'local_analogy' => 'Menghitung Days of Autonomy mirip menyiapkan cadangan beras di Leuit untuk menghadapi masa paceklik hujan 2–3 hari berturut-turut, sementara C-Rate adalah batas kecepatan mengisi gentong agar tidak meluber dan retak.',
+            'process_steps_json' => [
+                'Rumus Kapasitas Mandiri (Ah): C_bank = (Energi_harian_Wh × Days_of_Autonomy) / (V_sistem × DoD_maks × η_sistem).',
+                'Batas Arus Aman (C-Rate): Untuk baterai 100 Ah dengan batas 0.2C–0.3C, arus dari MPPT idealnya dijaga pada rentang 18–25 Ampere.',
+                'Integrasi BMS (Battery Management System): Memantau tegangan tiap sel, suhu kerja, serta memutus beban otomatis (Low Voltage Disconnect) sebelum SoC jatuh di bawah 20%.',
+            ],
+            'key_takeaway' => 'Merancang penyimpanan energi desa wajib memperhitungkan cadangan hari mendung (DoA), laju aman C-Rate, dan keekonomian siklus jangka panjang.',
         ]);
 
         $modulMikrohidro = Module::create([
@@ -480,6 +522,29 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
 
+        Module::create([
+            'author_id' => $mentor->id,
+            'slug' => 'applied-math-financial-rates',
+            'code' => 'MTK-01',
+            'title' => 'Logika Laju Perubahan & Bunga Majemuk Kontekstual',
+            'subtitle' => 'Dari Manajemen Arus Kas Warung Desa hingga Pemodelan Pertumbuhan Eksponensial',
+            'category' => 'Matematika Terapan',
+            'order_index' => 7,
+            'status' => 'coming_soon',
+            'engine_type' => 'coming_soon',
+            'summary' => 'Membuktikan bahwa aljabar, fungsi eksponen, dan laju perubahan sangat dekat dengan keputusan finansial sehari-hari masyarakat.',
+            'roadmap_votes' => 176,
+            'simulation_config_json' => [
+                'syllabus_preview' => [
+                    'Bab 01: Mengapa Laju Perubahan Linear Berbeda Drastis dari Pertumbuhan Majemuk?',
+                    'Bab 02: Simulasi Arus Kas Harian dan Titik Impas Usaha Mikro Desa',
+                    'Bab 03: Membaca Grafik Eksponensial pada Pinjaman vs Tabungan Jangka Panjang',
+                    'Bab 04: Optimasi Alokasi Biaya Energi & Investasi Peralatan Produktif',
+                ],
+                'target_kompetensi' => 'Menghubungkan penalaran aljabar dan fungsi matematis dengan literasi finansial praktis (mendukung perbaikan literasi numerasi PISA Indonesia).',
+            ],
+        ]);
+
         $solarQuestions = [
             [
                 'order_index' => 1,
@@ -516,6 +581,18 @@ class DatabaseSeeder extends Seeder
                 ],
                 'correct_option' => 'C',
                 'scientific_explanation' => 'Pada titik Voc (I = 0) dan titik Isc (V = 0), daya listrik sama dengan nol. Daya maksimum berada tepat di titik lutut kurva (Vmp × Imp).',
+            ],
+            [
+                'order_index' => 4,
+                'question_text' => 'Mengapa satu daun kering yang menutupi hanya 1 sel dari 60 sel surya tersusun seri dapat menurunkan daya modul secara drastis, dan komponen apa yang melindunginya?',
+                'options_json' => [
+                    ['key' => 'A', 'text' => 'Tidak berpengaruh, 59 sel lain tetap menyalurkan 98% daya tanpa gangguan.', 'misconception_tag' => 'SHADING_LINEAR_MYTH', 'misconception_title' => 'Mengira bayangan pada 1 sel hanya mengurangi daya sebesar 1/60 secara linear'],
+                    ['key' => 'B', 'text' => 'Sel yang terbayangi menghambat arus seluruh rangkaian seri sehingga memicu panas (hotspot), sehingga Bypass Diode di Junction Box mengalihkan arus melewati sub-string tersebut.', 'misconception_tag' => null, 'misconception_title' => null],
+                    ['key' => 'C', 'text' => 'Karena seluruh kaca panel langsung retak oleh bayangan daun.', 'misconception_tag' => 'GLASS_THERMAL_MYTH', 'misconception_title' => 'Salah memahami efek listrik seri pada partial shading'],
+                    ['key' => 'D', 'text' => 'Tegangan Voc naik dua kali lipat dan memutus kabel inverter.', 'misconception_tag' => 'SHADING_VOC_SPIKE', 'misconception_title' => 'Mengira bayangan menaikkan tegangan rangkaian terbuka'],
+                ],
+                'correct_option' => 'B',
+                'scientific_explanation' => 'Dalam rangkaian seri, arus seluruh sel dibatasi oleh sel dengan iluminasi terendah. Bypass diode memotong jalur sub-string yang terbayangi agar tidak menjadi hotspot dan mempertahankan sisa produksi modul.',
             ],
         ];
 
@@ -560,6 +637,18 @@ class DatabaseSeeder extends Seeder
                 'correct_option' => 'B',
                 'scientific_explanation' => 'Semakin dalam DoD harian, semakin cepat degradasi material aktif elektroda. Membatasi DoD di bawah 70%–80% menjaga umur siklus jauh lebih panjang.',
             ],
+            [
+                'order_index' => 4,
+                'question_text' => 'Sebuah baterai LiFePO4 12.8V 100 Ah memiliki batas rekomendasi pengisian aman 0.2C. Berapakah arus pengisian maksimum dari MPPT yang disarankan?',
+                'options_json' => [
+                    ['key' => 'A', 'text' => '2 Ampere agar baterai tetap dingin.', 'misconception_tag' => 'CRATE_FACTOR_10X_LOW', 'misconception_title' => 'Salah menggeser koma desimal saat mengalikan C-Rate dengan kapasitas Ah'],
+                    ['key' => 'B', 'text' => '20 Ampere (0.2 × 100 Ah), sesuai definisi laju C-Rate terhadap kapasitas nominal baterai.', 'misconception_tag' => null, 'misconception_title' => null],
+                    ['key' => 'C', 'text' => '200 Ampere karena harus mengisi penuh dalam 30 menit.', 'misconception_tag' => 'CRATE_OVER_LIMIT', 'misconception_title' => 'Mengira laju 0.2C lebih besar daripada kapasitas nominal 1C'],
+                    ['key' => 'D', 'text' => '12.8 Ampere mengikuti nilai tegangan sistem baterai.', 'misconception_tag' => 'VOLT_AS_CRATE', 'misconception_title' => 'Tertukar antara satuan tegangan (Volt) dan kapasitas muatan (Ah)'],
+                ],
+                'correct_option' => 'B',
+                'scientific_explanation' => 'Laju 1C setara dengan arus sebesar angka kapasitas Ah dalam 1 jam (100 A). Jadi 0.2C berarti 0.2 × 100 Ah = 20 Ampere.',
+            ],
         ];
 
         foreach ($batteryQuestions as $q) {
@@ -569,7 +658,7 @@ class DatabaseSeeder extends Seeder
         UserModuleProgress::create([
             'user_id' => $siswaAktif->id,
             'module_id' => $modulSolar->id,
-            'last_chapter_order' => 4,
+            'last_chapter_order' => 5,
             'pre_score' => 67,
             'post_score' => 100,
             'cbm_mastery_index' => 94.0,

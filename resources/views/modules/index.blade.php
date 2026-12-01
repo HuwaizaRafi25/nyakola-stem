@@ -15,14 +15,19 @@
     class="max-w-7xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-16"
 >
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div class="lg:col-span-7 space-y-4">
-            <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Katalog Pembelajaran STEM</span>
-            <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-nyakola-forest leading-tight hc-ink">
-                Pilih Modul dan Pecahkan Kasus Nyatanya
-            </h1>
-            <p class="text-sm sm:text-base text-nyakola-forest/75 leading-relaxed max-w-2xl hc-muted">
-                Setiap modul aktif disusun secara bertahap bersama Raka si Komodo dan Bara si Badak—mulai dari pemetaan pemahaman awal, bacaan terstruktur, hingga studio simulasi interaktif.
-            </p>
+        <div class="lg:col-span-7 flex items-start gap-5">
+            <div class="hidden sm:flex w-24 h-24 rounded-3xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-2 shrink-0 items-center justify-center">
+                <x-nyakola-art name="raka-ready" alt="Raka siap menjelajahi modul" class="w-full h-full" />
+            </div>
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">SDG 4 • Katalog Pembelajaran STEM Inklusif</span>
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-nyakola-forest leading-tight hc-ink">
+                    Pilih Rumpun STEM dan Pecahkan Kasus Nyatanya
+                </h1>
+                <p class="text-sm sm:text-base text-nyakola-forest/75 leading-relaxed max-w-2xl hc-muted">
+                    Mulai dari jalur energi terbarukan hingga matematika terapan, mekatronika, dan sistem kendali—setiap modul dipandu Raka, Aru, dan Bara secara bertahap.
+                </p>
+            </div>
         </div>
 
         <div class="lg:col-span-5 flex flex-col sm:flex-row gap-3">
@@ -126,11 +131,16 @@
     </section>
 
     <section class="space-y-8 pt-6">
-        <div class="space-y-2 border-b border-nyakola-forest/10 pb-4">
-            <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Jalan Rumpun STEM Lainnya</h2>
-            <p class="text-sm text-nyakola-forest/75 hc-muted">
-                Kamu dapat meninjau rancangan silabus setiap modul mendatang dan memberikan dukungan prioritas pengembangan.
-            </p>
+        <div class="flex items-center justify-between gap-4 border-b border-nyakola-forest/10 pb-4">
+            <div class="space-y-2">
+                <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Jalan Rumpun STEM Lainnya</h2>
+                <p class="text-sm text-nyakola-forest/75 hc-muted">
+                    Kamu dapat meninjau rancangan silabus setiap modul mendatang dan memberikan dukungan prioritas pengembangan.
+                </p>
+            </div>
+            <div class="hidden sm:block w-48 opacity-85 shrink-0">
+                <x-nyakola-art name="sulur-flora" alt="Ornamen Sulur Flora" class="w-full h-auto" />
+            </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7">

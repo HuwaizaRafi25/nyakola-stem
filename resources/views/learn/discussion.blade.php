@@ -5,7 +5,7 @@
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-b border-nyakola-forest/10 pb-8">
         <div class="flex items-center gap-5">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-nyakola-cream border border-nyakola-forest/10 p-2 shrink-0">
-                <x-nyakola-art name="tara-cendrawasih" alt="Tara si Cendrawasih" class="w-full h-full" />
+                <x-nyakola-art name="aru-happy" alt="Aru si Cendrawasih" class="w-full h-full" />
             </div>
             <div class="space-y-1">
                 <div class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
@@ -25,9 +25,14 @@
 
     <section class="nyakola-surface-mint rounded-[2rem] p-7 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <div>
-                <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Kilas Karsa • Ringkasan Diskusi AI</span>
-                <h2 class="font-display font-bold text-xl text-nyakola-forest mt-0.5 hc-ink">Intisari Pembahasan Tanpa Perlu Menggulir Panjang</h2>
+            <div class="flex items-center gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-nyakola-paper border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                    <x-nyakola-art name="aru-observing" alt="Aru merangkum diskusi" class="w-full h-full" />
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Kilas Karsa • Ringkasan Diskusi AI</span>
+                    <h2 class="font-display font-bold text-xl text-nyakola-forest mt-0.5 hc-ink">Intisari Pembahasan Tanpa Perlu Menggulir Panjang</h2>
+                </div>
             </div>
             <form action="{{ route('learn.discussion.summarize', $module->slug) }}" method="POST">
                 @csrf
@@ -45,13 +50,19 @@
                 </p>
             </div>
             <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/10 space-y-1.5 hc-panel">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Perspektif Menonjol</span>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Perspektif Menonjol</span>
+                    <x-nyakola-art name="aru-proud" alt="Apresiasi Aru" class="w-6 h-6" />
+                </div>
                 <p class="text-xs sm:text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
                     {{ $module->ai_discussion_summary_json['perspektif_terbaik'] ?? 'Menunggu argumen kritis pelajar.' }}
                 </p>
             </div>
             <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/10 space-y-1.5 hc-panel">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Pertanyaan Pemicu</span>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Pertanyaan Pemicu</span>
+                    <x-nyakola-art name="aru-curious" alt="Aru memantik pertanyaan" class="w-6 h-6" />
+                </div>
                 <p class="text-xs sm:text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
                     {{ $module->ai_discussion_summary_json['pertanyaan_pemicu'] ?? 'Temuan apa yang paling mengejutkanmu dari simulasi tadi?' }}
                 </p>
@@ -60,7 +71,10 @@
     </section>
 
     <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-4">
-        <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Bagikan Pengamatan atau Pertanyaanmu</h3>
+        <div class="flex items-center gap-3">
+            <x-nyakola-art name="aru-thinking" alt="Aru menyimak pendapatmu" class="w-9 h-9 shrink-0" />
+            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Bagikan Pengamatan atau Pertanyaanmu</h3>
+        </div>
         @auth
             <form action="{{ route('learn.discussion.post', $module->slug) }}" method="POST" class="space-y-4">
                 @csrf

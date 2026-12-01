@@ -8,7 +8,6 @@ use App\Models\ForumThread;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 class ForumController extends Controller
@@ -165,7 +164,15 @@ class ForumController extends Controller
 
     public function upvoteThread(ForumThread $thread)
     {
+        $upvoted = session('upvoted_threads', []);
+        if (in_array($thread->id, $upvoted, true)) {
+            return back()->with('status', 'Dukunganmu pada topik ini sudah tercatat pada sesi ini.');
+        }
+
         $thread->increment('upvotes');
+        $upvoted[] = $thread->id;
+        session(['upvoted_threads' => $upvoted]);
+
         return back()->with('status', 'Dukungan pada topik berhasil ditambahkan.');
     }
 
@@ -178,25 +185,13 @@ class ForumController extends Controller
             $text .= ($r->user->name ?? 'Anggota') . ': ' . $r->body . "\n";
         }
 
-        $apiKey = env('GEMINI_API_KEY');
-        $model = env('GEMINI_MODEL', 'gemini-2.5-flash');
-        $summary = null;
-
-        if (!empty($apiKey) && $apiKey !== 'isi_api_key_gemini_kamu_di_sini') {
-            try {
-                $res = Http::timeout(12)->post(
-                    "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}",
-                    [
-                        'contents' => [['parts' => [['text' => "Buat ringkasan padat 2-3 kalimat tanpa emoji dari diskusi komunitas pendidikan berikut:\n" . $text]]]],
-                        'generationConfig' => ['temperature' => 0.4, 'maxOutputTokens' => 200]
-                    ]
-                );
-                if ($res->successful()) {
-                    $summary = trim((string) $res->json('candidates.0.content.parts.0.text'));
-                }
-            } catch (\Throwable $e) {
-            }
-        }
+        $summary = NyakolaSystemService::callGemini(
+            [['role' => 'user', 'parts' => [['text' => "Buat ringkasan padat 2-3 kalimat tanpa emoji dari diskusi komunitas pendidikan STEM berikut:\n" . $text]]]],
+            null,
+            false,
+            0.4,
+            220
+        );
 
         if (empty($summary)) {
             $count = $thread->replies->count();

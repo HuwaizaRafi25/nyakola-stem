@@ -3,16 +3,21 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-10">
     <header class="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-nyakola-forest/10 pb-8">
-        <div class="space-y-1.5">
-            <div class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
-                <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard') }}" class="hover:text-nyakola-forest">
-                    {{ auth()->user()->isAdmin() ? 'Panel Admin' : 'Studio Mentor' }}
-                </a>
-                <span>/</span>
-                <span class="text-nyakola-fresh font-bold">Kelola {{ $module->code }}</span>
+        <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                <x-nyakola-art name="aru-digital" alt="Aru menyusun modul" class="w-full h-full" />
             </div>
-            <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-nyakola-forest hc-ink">{{ $module->title }}</h1>
-            <p class="text-xs text-nyakola-forest/70 hc-muted">Status: <strong class="uppercase text-nyakola-fresh">{{ $module->status }}</strong> • Mesin: {{ $module->engine_type }}</p>
+            <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
+                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard') }}" class="hover:text-nyakola-forest">
+                        {{ auth()->user()->isAdmin() ? 'Panel Admin' : 'Studio Mentor' }}
+                    </a>
+                    <span>/</span>
+                    <span class="text-nyakola-fresh font-bold">Kelola {{ $module->code }}</span>
+                </div>
+                <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-nyakola-forest hc-ink">{{ $module->title }}</h1>
+                <p class="text-xs text-nyakola-forest/70 hc-muted">Status: <strong class="uppercase text-nyakola-fresh">{{ $module->status }}</strong> • Mesin: {{ $module->engine_type }}</p>
+            </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -31,17 +36,38 @@
                 <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Daftar Bab Materi ({{ $module->chapters->count() }})</h2>
                 <div class="space-y-3">
                     @foreach($module->chapters as $chap)
-                        <div class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 flex items-start justify-between gap-3 hc-panel">
-                            <div class="space-y-0.5">
-                                <span class="text-[11px] font-bold text-nyakola-fresh">{{ $chap->badge_label }} • {{ $chap->reading_minutes }} mnt</span>
-                                <h3 class="font-bold text-sm text-nyakola-forest hc-ink">{{ $chap->title }}</h3>
+                        <div x-data="{ editing: false }" class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-3 hc-panel">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="space-y-0.5">
+                                    <span class="text-[11px] font-bold text-nyakola-fresh">{{ $chap->badge_label }} • {{ $chap->reading_minutes }} mnt</span>
+                                    <h3 class="font-bold text-sm text-nyakola-forest hc-ink">{{ $chap->title }}</h3>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" @click="editing = !editing" class="px-3 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-yellow text-[11px] font-bold transition">
+                                        <span x-text="editing ? 'Batal' : 'Ubah'"></span>
+                                    </button>
+                                    <form action="{{ route('mentor.chapters.delete', $chap->id) }}" method="POST" onsubmit="return confirm('Hapus bab materi ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
-                            <form action="{{ route('mentor.chapters.delete', $chap->id) }}" method="POST" onsubmit="return confirm('Hapus bab materi ini?')">
+
+                            <form x-show="editing" x-transition action="{{ route('mentor.chapters.update', $chap->id) }}" method="POST" class="space-y-2.5 pt-3 border-t border-nyakola-forest/10 text-xs" style="display: none;">
                                 @csrf
-                                @method('DELETE')
-                                <button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition">
-                                    Hapus
-                                </button>
+                                @method('PATCH')
+                                <div class="grid grid-cols-3 gap-2">
+                                    <input type="text" name="badge_label" value="{{ $chap->badge_label }}" required class="col-span-2 px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                                    <input type="number" name="reading_minutes" value="{{ $chap->reading_minutes }}" min="1" max="30" required class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                                </div>
+                                <input type="text" name="title" value="{{ $chap->title }}" required class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                                <textarea name="body_narrative" rows="3" required class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">{{ $chap->body_narrative }}</textarea>
+                                <input type="text" name="local_analogy" value="{{ $chap->local_analogy }}" placeholder="Analogi lokal (opsional)" class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                                <input type="text" name="key_takeaway" value="{{ $chap->key_takeaway }}" placeholder="Intisari bab" class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                                <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-[11px]">Simpan Perubahan Bab</button>
                             </form>
                         </div>
                     @endforeach
@@ -88,17 +114,50 @@
                 <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Bank Soal Diagnostik CBM ({{ $module->diagnosticQuestions->count() }})</h2>
                 <div class="space-y-3">
                     @forelse($module->diagnosticQuestions as $q)
-                        <div class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 flex items-start justify-between gap-3 hc-panel">
-                            <div class="space-y-1">
-                                <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $q->order_index }} • Kunci: {{ $q->correct_option }}</span>
-                                <p class="text-xs font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $q->question_text }}</p>
+                        <div x-data="{ editQ: false }" class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-3 hc-panel">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="space-y-1">
+                                    <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $q->order_index }} • Kunci: {{ $q->correct_option }} @if($q->misconception_tag) • Tag: {{ $q->misconception_tag }} @endif</span>
+                                    <p class="text-xs font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $q->question_text }}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" @click="editQ = !editQ"
+                                            class="px-2.5 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-forest hover:text-white text-[11px] font-bold transition">
+                                        Edit
+                                    </button>
+                                    <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" onsubmit="return confirm('Hapus soal ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition">
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </div>
-                            <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" onsubmit="return confirm('Hapus soal ini?')">
+
+                            <form x-show="editQ" x-cloak action="{{ route('mentor.questions.update', $q->id) }}" method="POST" class="pt-3 border-t border-nyakola-forest/10 space-y-2 text-xs">
                                 @csrf
-                                @method('DELETE')
-                                <button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition shrink-0">
-                                    Hapus
-                                </button>
+                                @method('PATCH')
+                                <textarea name="question_text" rows="2" required class="w-full px-3 py-2 rounded-xl bg-white border border-nyakola-forest/15">{{ $q->question_text }}</textarea>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="text" name="option_a" value="{{ $q->option_a }}" required placeholder="Pilihan A" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                    <input type="text" name="option_b" value="{{ $q->option_b }}" required placeholder="Pilihan B" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                    <input type="text" name="option_c" value="{{ $q->option_c }}" required placeholder="Pilihan C" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                    <input type="text" name="option_d" value="{{ $q->option_d }}" required placeholder="Pilihan D" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <select name="correct_option" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                        @foreach(['A', 'B', 'C', 'D'] as $opt)
+                                            <option value="{{ $opt }}" {{ $q->correct_option === $opt ? 'selected' : '' }}>Kunci: {{ $opt }}</option>
+                                        @endforeach
+                                    </select>
+                                    <input type="text" name="misconception_tag" value="{{ $q->misconception_tag }}" placeholder="Tag miskonsepsi (opsional)" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                </div>
+                                <input type="text" name="explanation" value="{{ $q->explanation }}" placeholder="Pembahasan ilmiah" class="w-full px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15">
+                                <div class="flex gap-2 justify-end">
+                                    <button type="button" @click="editQ = false" class="px-3 py-1 rounded-lg bg-white border border-nyakola-forest/15 font-semibold">Batal</button>
+                                    <button type="submit" class="px-3 py-1 rounded-lg bg-nyakola-forest text-nyakola-yellow font-bold">Simpan Soal</button>
+                                </div>
                             </form>
                         </div>
                     @empty
