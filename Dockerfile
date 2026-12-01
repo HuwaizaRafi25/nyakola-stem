@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libonig-dev \
     libsqlite3-dev \
-    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring bcmath zip opcache \
+    && docker-php-ext-install pdo_mysql pdo_sqlite mbstring bcmath zip \
     && { \
         echo 'opcache.enable=1'; \
         echo 'opcache.enable_cli=1'; \
