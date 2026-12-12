@@ -31,6 +31,16 @@
         </div>
     </header>
 
+    @if($user->hasPendingMentorRequest())
+        <div class="p-5 rounded-3xl bg-nyakola-yellow/25 border border-nyakola-yellow/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-forest">Status Pengajuan Mentor</span>
+                <p class="text-xs sm:text-sm text-nyakola-forest/85">Pengajuan peran <strong>Guru / Dosen Mentor</strong> kamu sedang ditinjau oleh Administrator. Sambil menunggu, kamu dapat menjelajahi modul STEM yang tersedia.</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold shrink-0">Menunggu Verifikasi</span>
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8 space-y-10">
             @if($resumeModule)
@@ -63,9 +73,15 @@
                             </p>
                         </div>
 
+                        @php
+                            $resumeChapNum = $resumeProgress ? max(1, (int) $resumeProgress->last_chapter_order) : 1;
+                            $resumeHref = $resumeProgress
+                                ? route('learn.chapter', ['slug' => $resumeModule->slug, 'order' => $resumeChapNum])
+                                : route('learn.overview', $resumeModule->slug);
+                        @endphp
                         <div class="flex flex-wrap items-center gap-4 pt-2">
-                            <a href="{{ url('/modul/' . $resumeModule->slug) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                                <span>{{ $resumeProgress ? 'Lanjutkan di Bab ' . str_pad($resumeProgress->last_chapter_order, 2, '0', STR_PAD_LEFT) : 'Mulai Modul Ini' }}</span>
+                            <a href="{{ $resumeHref }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                                <span>{{ $resumeProgress ? 'Lanjutkan di Bab ' . str_pad($resumeChapNum, 2, '0', STR_PAD_LEFT) : 'Mulai Modul Ini' }}</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                                 </svg>
@@ -80,7 +96,7 @@
 
             <section id="tour-dash-modules" class="space-y-6">
                 <div class="flex items-center justify-between gap-4">
-                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Modul Energi Terbarukan</h2>
+                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Modul STEM</h2>
                     <a href="{{ route('modules.index') }}" class="text-xs font-bold text-nyakola-fresh hover:text-nyakola-forest transition">
                         Lihat Katalog Lengkap
                     </a>
@@ -226,7 +242,7 @@
                     ];
                     $goalMap = [
                         'konsep_dasar' => 'Memperkuat pemahaman konsep',
-                        'proyek_vokasi' => 'Merancang proyek energi nyata',
+                        'proyek_vokasi' => 'Merancang proyek STEM nyata',
                     ];
                 @endphp
 
@@ -267,17 +283,23 @@
         </aside>
     </div>
 
-    <div x-show="editProfileOpen" x-transition @keydown.window.escape="editProfileOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
+    <div x-show="editProfileOpen" x-cloak x-transition @keydown.window.escape="editProfileOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/65 flex items-center justify-center p-5">
         <div @click.outside="editProfileOpen = false" class="max-w-lg w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">
             <div class="flex items-center justify-between">
                 <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Sesuaikan Cara Belajarmu</h3>
                 <button type="button" @click="editProfileOpen = false" class="text-xs font-bold text-nyakola-forest/70">Tutup</button>
             </div>
 
+            @if($errors->any())
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
             <form action="{{ route('dashboard.profile.update') }}" method="POST" class="space-y-4 text-xs">
                 @csrf
                 <div class="space-y-1.5">
-                    <label class="font-bold text-nyakola-forest block hc-ink">Pengalaman Awal Energi Terbarukan</label>
+                    <label class="font-bold text-nyakola-forest block hc-ink">Pengalaman Awal Bidang STEM</label>
                     <select name="prior_exposure" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-nyakola-forest font-semibold hc-panel">
                         <option value="pemula_murni" {{ $profile['prior_exposure'] === 'pemula_murni' ? 'selected' : '' }}>Baru memulai dari dasar (Panduan layar aktif)</option>
                         <option value="pernah_teori" {{ $profile['prior_exposure'] === 'pernah_teori' ? 'selected' : '' }}>Pernah mengenal teori di kelas</option>
@@ -295,7 +317,7 @@
                     <label class="font-bold text-nyakola-forest block hc-ink">Tujuan Belajar Saat Ini</label>
                     <select name="learning_goal" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-nyakola-forest font-semibold hc-panel">
                         <option value="konsep_dasar" {{ $profile['learning_goal'] === 'konsep_dasar' ? 'selected' : '' }}>Memperkuat pemahaman konsep</option>
-                        <option value="proyek_vokasi" {{ $profile['learning_goal'] === 'proyek_vokasi' ? 'selected' : '' }}>Merancang proyek energi nyata</option>
+                        <option value="proyek_vokasi" {{ $profile['learning_goal'] === 'proyek_vokasi' ? 'selected' : '' }}>Merancang proyek STEM nyata</option>
                     </select>
                 </div>
                 <div class="pt-3 flex justify-end gap-3">

@@ -29,7 +29,7 @@ class AuthController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember', true))) {
+        if (Auth::attempt($credentials, $request->boolean('remember', false))) {
             $request->session()->regenerate();
             /** @var User $user */
             $user = Auth::user();
@@ -67,40 +67,55 @@ class AuthController extends Controller
         $math = $data['math_comfort'] ?? 'worked_example';
         $goal = $data['learning_goal'] ?? 'konsep_dasar';
 
+        $requestedMentor = $data['role'] === 'mentor';
+
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'institution' => $data['institution'],
-            'role' => $data['role'],
+            'role' => 'student',
+            'mentor_request_status' => $requestedMentor ? 'pending' : null,
             'password' => Hash::make($data['password']),
-            'avatar_code' => $data['role'] === 'mentor' ? 'aru-cendrawasih' : 'bara-badak',
+            'avatar_code' => $requestedMentor ? 'aru-cendrawasih' : 'bara-badak',
             'is_demo' => false,
-            'cognitive_profile_json' => $data['role'] === 'student' ? [
+            'cognitive_profile_json' => [
                 'prior_exposure' => $prior,
                 'math_comfort' => $math,
                 'learning_goal' => $goal,
                 'auto_tour' => $prior === 'pemula_murni',
-            ] : null,
+            ],
         ]);
 
         Auth::login($user, true);
+        $request->session()->regenerate();
 
         NyakolaSystemService::logActivity(
             $user,
             'auth.register',
-            "Pendaftaran akun baru {$user->name} ({$user->institution}) dengan peran {$user->role}.",
+            $requestedMentor
+                ? "Pendaftaran akun baru {$user->name} ({$user->institution}) dengan pengajuan peran Mentor (menunggu persetujuan Admin)."
+                : "Pendaftaran akun baru {$user->name} ({$user->institution}) dengan peran Pelajar.",
             'User',
             $user->id
         );
 
+        $roleInfo = $requestedMentor
+            ? 'Pelajar (Pengajuan Mentor menunggu persetujuan Administrator)'
+            : 'Pelajar';
+
+        $mentorNote = $requestedMentor
+            ? '<p style="background:#FFF8D6;padding:12px 14px;border-left:4px solid #FED13A;border-radius:10px;margin:0 0 16px;font-size:13px;">Pengajuan akun <strong>Mentor / Pendidik</strong> kamu telah tercatat dan sedang menunggu verifikasi Administrator. Sementara itu, kamu sudah dapat menjelajahi katalog dan laboratorium STEM NYAKOLA.</p>'
+            : '';
+
         $welcomeHtml = '<div style="font-family:sans-serif;background:#FDF4E3;padding:28px;color:#123F30;border-radius:16px;">'
-            .'<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">NYAKOLA — PENDIDIKAN ENERGI NUSANTARA</p>'
+            .'<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">NYAKOLA — PENDIDIKAN STEM NUSANTARA</p>'
             .'<h2 style="margin:0 0 12px;font-size:22px;">Wilujeng Sumping, '.e($user->name).'</h2>'
-            .'<p style="line-height:1.7;margin:0 0 16px;">Terima kasih telah bergabung bersama ekosistem pembelajaran STEM terbuka NYAKOLA. Profil belajarmu telah disesuaikan agar perjalanan memahami energi terbarukan berlangsung bertahap, tenang, dan bermakna.</p>'
+            .'<p style="line-height:1.7;margin:0 0 16px;">Terima kasih telah bergabung bersama ekosistem pembelajaran STEM terbuka NYAKOLA. Profil belajarmu telah disesuaikan agar perjalanan memahami sains & rekayasa berlangsung bertahap, tenang, dan bermakna.</p>'
+            .$mentorNote
             .'<div style="background:#E9F2DF;padding:16px;border-radius:12px;margin-bottom:16px;">'
             .'<strong>Ringkasan Profil Akun:</strong><br>'
             .'Institusi: '.e($user->institution).'<br>'
-            .'Peran: '.e(ucfirst($user->role))
+            .'Peran: '.e($roleInfo)
             .'</div>'
             .'<p style="font-size:13px;color:#398B60;margin:0;">Cikaracak ninggang batu, laun-laun jadi legok.</p>'
             .'</div>';
@@ -112,11 +127,19 @@ class AuthController extends Controller
             $welcomeHtml
         );
 
-        return $this->redirectByRole($user)->with('status', 'Akun berhasil dibuat dan email sambutan telah dikirim ke Kotak Surat.');
+        $flash = $requestedMentor
+            ? 'Akun berhasil dibuat! Pengajuan peran Mentor sedang menunggu verifikasi Administrator.'
+            : 'Akun berhasil dibuat dan email sambutan telah dikirim ke Kotak Surat.';
+
+        return $this->redirectByRole($user)->with('status', $flash);
     }
 
-    public function demoLogin(string $persona)
+    public function demoLogin(Request $request, string $persona)
     {
+        if (! config('nyakola.demo_login_enabled', true)) {
+            abort(403, 'Mode akun demo dinonaktifkan pada lingkungan ini.');
+        }
+
         $emailMap = [
             'siswa_baru' => 'siswa.baru@nyakola.id',
             'siswa_aktif' => 'siswa.aktif@nyakola.id',
@@ -124,8 +147,11 @@ class AuthController extends Controller
             'admin' => 'admin@nyakola.id',
         ];
 
-        $targetEmail = $emailMap[$persona] ?? 'siswa.aktif@nyakola.id';
-        $user = User::where('email', $targetEmail)->first();
+        if (! isset($emailMap[$persona])) {
+            abort(404, 'Persona demo tidak dikenali.');
+        }
+
+        $user = User::where('email', $emailMap[$persona])->first();
 
         if (! $user) {
             return redirect()->route('login')->withErrors([
@@ -134,6 +160,7 @@ class AuthController extends Controller
         }
 
         Auth::login($user, true);
+        $request->session()->regenerate();
 
         NyakolaSystemService::logActivity(
             $user,
@@ -166,20 +193,19 @@ class AuthController extends Controller
         return redirect()->route('home')->with('status', 'Kamu telah keluar dengan aman.');
     }
 
-    public function emailInbox()
+    public function emailInbox(Request $request)
     {
-        /** @var User|null $user */
+        /** @var User $user */
         $user = Auth::user();
+        $scope = ($user->isAdmin() && $request->query('cakupan') === 'sistem') ? 'sistem' : 'pribadi';
 
-        if ($user && ($user->isAdmin() || $user->is_demo)) {
-            $emails = EmailLog::latest('sent_at')->take(25)->get();
-        } elseif ($user) {
-            $emails = EmailLog::where('user_id', $user->id)->latest('sent_at')->take(25)->get();
+        if ($user->isAdmin() && $scope === 'sistem') {
+            $emails = EmailLog::latest('sent_at')->take(40)->get();
         } else {
-            $emails = EmailLog::latest('sent_at')->take(10)->get();
+            $emails = EmailLog::where('user_id', $user->id)->latest('sent_at')->take(25)->get();
         }
 
-        return view('emails.inbox', compact('emails', 'user'));
+        return view('emails.inbox', compact('emails', 'user', 'scope'));
     }
 
     protected function redirectByRole(User $user)

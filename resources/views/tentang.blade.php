@@ -1,7 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<article class="max-w-4xl mx-auto px-5 sm:px-8 py-14 lg:py-20 space-y-16">
+<article class="max-w-4xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-14">
+    <div>
+        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← Kembali ke Beranda</span>
+        </a>
+    </div>
     <header class="space-y-6 border-b border-nyakola-forest/10 pb-12">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh block">SDG 4 • Falsafah Nusantara & Sains Pedagogi</span>
         <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-nyakola-forest leading-tight hc-ink">
@@ -57,15 +62,15 @@
                 </p>
             </div>
 
-            <div class="nyakola-surface rounded-3xl p-7 space-y-2.5">
+            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
                 <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Sweller (1988, 2011)</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Cognitive Load & Worked Examples</h3>
+                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Cognitive Load &amp; Worked Examples</h3>
                 <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
                     Setiap modul dipecah menjadi bab-bab tenang tanpa distraksi, menyajikan analogi lokal dan contoh perhitungan bertahap sebelum tantangan pemecahan kasus.
                 </p>
             </div>
 
-            <div class="nyakola-surface rounded-3xl p-7 space-y-2.5">
+            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
                 <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Gardner-Medwin (2006)</span>
                 <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Confidence-Based Marking (CBM)</h3>
                 <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
@@ -73,9 +78,9 @@
                 </p>
             </div>
 
-            <div class="nyakola-surface rounded-3xl p-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ebbinghaus & Zimmerman</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Spaced Repetition & Regulasi Diri</h3>
+            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ebbinghaus &amp; Zimmerman</span>
+                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Spaced Repetition &amp; Regulasi Diri</h3>
                 <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
                     Rapor email berkala dan ritme belajar berbasis waktu setempat membantu pelajar meninjau kembali konsep kunci sebelum tergerus kurva lupa.
                 </p>
@@ -99,7 +104,7 @@
             <ul class="space-y-3 text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
                 <li class="flex items-start gap-3">
                     <span class="w-2 h-2 rounded-full bg-nyakola-fresh mt-2 shrink-0"></span>
-                    <span><strong>Satu Kesatuan Sistem Hulu ke Hilir:</strong> Tidak mengajarkan hukum fisika terpisah, melainkan merangkai konversi fotovoltai panel surya (Modul 01) langsung ke penyimpanan energi dan proteksi baterai (Modul 02).</span>
+                    <span><strong>Satu Kesatuan Sistem Hulu ke Hilir:</strong> Tidak mengajarkan hukum fisika terpisah, melainkan merangkai konversi fotovoltaik panel surya (Modul 01) langsung ke penyimpanan energi dan proteksi baterai (Modul 02).</span>
                 </li>
                 <li class="flex items-start gap-3">
                     <span class="w-2 h-2 rounded-full bg-nyakola-fresh mt-2 shrink-0"></span>

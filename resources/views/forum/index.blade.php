@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12" x-data="{ newThreadOpen: false }">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12" x-data="{ newThreadOpen: @json($errors->any()) }">
     <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-nyakola-forest/10 pb-10">
         <div class="flex items-center gap-5">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-nyakola-cream border border-nyakola-forest/10 p-2 shrink-0">
@@ -43,21 +43,24 @@
                     name="cari"
                     value="{{ $search }}"
                     placeholder="Cari diskusi..."
-                    class="w-full px-4 py-3 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 text-xs text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                    class="w-full px-4 pr-9 py-3 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 text-xs text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
                 >
+                @if($search !== '')
+                    <a href="{{ route('forum.index', $activeCategorySlug ? ['tema' => $activeCategorySlug] : []) }}" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-forest" aria-label="Hapus pencarian">✕</a>
+                @endif
             </form>
 
             <div class="nyakola-surface rounded-3xl p-5 space-y-2">
                 <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55 block mb-2 hc-muted">Kanal Tema</span>
                 <a
-                    href="{{ route('forum.index') }}"
+                    href="{{ route('forum.index', $search !== '' ? ['cari' => $search] : []) }}"
                     class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition {{ !$activeCategorySlug ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
                 >
                     <span>Semua Tema</span>
                 </a>
                 @foreach($categories as $cat)
                     <a
-                        href="{{ route('forum.index', ['tema' => $cat->slug]) }}"
+                        href="{{ route('forum.index', array_filter(['tema' => $cat->slug, 'cari' => $search])) }}"
                         class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition {{ $activeCategorySlug === $cat->slug ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
                     >
                         <span class="truncate">{{ $cat->name }}</span>
@@ -119,7 +122,7 @@
     </div>
 
     @auth
-        <div x-show="newThreadOpen" x-transition @keydown.window.escape="newThreadOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/60 backdrop-blur-sm flex items-center justify-center p-5" style="display: none;">
+        <div x-show="newThreadOpen" x-cloak x-transition @keydown.window.escape="newThreadOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/65 flex items-center justify-center p-5">
             <div @click.outside="newThreadOpen = false" class="max-w-xl w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 space-y-6">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-3">
@@ -129,23 +132,31 @@
                     <button type="button" @click="newThreadOpen = false" class="text-xs font-bold text-nyakola-forest/65">Tutup</button>
                 </div>
 
+                @if($errors->any())
+                    <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold space-y-0.5">
+                        @foreach($errors->all() as $err)
+                            <p>• {{ $err }}</p>
+                        @endforeach
+                    </div>
+                @endif
+
                 <form action="{{ route('forum.store') }}" method="POST" class="space-y-4">
                     @csrf
                     <div class="space-y-1.5">
                         <label class="block text-xs font-bold text-nyakola-forest hc-ink">Pilih Tema Kanal</label>
                         <select name="forum_category_id" required class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm font-semibold text-nyakola-forest hc-panel">
                             @foreach($categories as $cat)
-                                <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                <option value="{{ $cat->id }}" {{ (string) old('forum_category_id') === (string) $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="space-y-1.5">
-                        <label class="block text-xs font-bold text-nyakola-forest hc-ink">Judul Topik</label>
-                        <input type="text" name="title" required minlength="8" placeholder="Tulis pertanyaan atau gagasanmu dengan jelas..." class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest hc-panel">
+                        <label class="block text-xs font-bold text-nyakola-forest hc-ink">Judul Topik (min. 8 karakter)</label>
+                        <input type="text" name="title" value="{{ old('title') }}" required minlength="8" placeholder="Tulis pertanyaan atau gagasanmu dengan jelas..." class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest hc-panel">
                     </div>
                     <div class="space-y-1.5">
-                        <label class="block text-xs font-bold text-nyakola-forest hc-ink">Uraian Lengkap</label>
-                        <textarea name="body" rows="5" required minlength="15" placeholder="Jelaskan latar belakang, angka percobaan, atau konteks diskusinya..." class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest hc-panel"></textarea>
+                        <label class="block text-xs font-bold text-nyakola-forest hc-ink">Uraian Lengkap (min. 15 karakter)</label>
+                        <textarea name="body" rows="5" required minlength="15" placeholder="Jelaskan latar belakang, angka percobaan, atau konteks diskusinya..." class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest hc-panel">{{ old('body') }}</textarea>
                     </div>
                     <div class="pt-2 flex justify-end gap-3">
                         <button type="button" @click="newThreadOpen = false" class="px-5 py-2.5 rounded-full text-xs font-bold text-nyakola-forest">Batal</button>

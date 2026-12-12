@@ -1,0 +1,28 @@
+{
+	auto_https off
+	admin off
+	frankenphp
+}
+
+:{$PORT:8080} {
+	root * /app/public
+	encode zstd br gzip
+
+	@immutable {
+		path /build/*
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	@media {
+		path /images/* /videos/* /js/* /css/* /favicon.ico /favicon.svg /manifest.webmanifest
+	}
+	header @media Cache-Control "public, max-age=604800, stale-while-revalidate=86400"
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	php_server
+}

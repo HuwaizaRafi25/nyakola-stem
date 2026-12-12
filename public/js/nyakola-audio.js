@@ -5,13 +5,16 @@
         constructor() {
             this.ctx = null;
             this.muted = true;
+            this.ducked = false;
             this.initialized = false;
             this.masterGain = null;
+            this.sfxGain = null;
             this.photonGain = null;
             this.photonFilter = null;
             this.currentGain = null;
             this.currentOscA = null;
             this.currentOscB = null;
+            this.suspendTimer = null;
             this.lastTickAt = 0;
             this.lastAlertAt = 0;
             this.state = {
@@ -22,6 +25,15 @@
                 timeMode: 'siang',
                 warning: false,
             };
+
+            document.addEventListener('visibilitychange', () => {
+                if (!this.ctx) return;
+                if (document.hidden) {
+                    this.ctx.suspend().catch(() => {});
+                } else if (!this.muted) {
+                    this.ctx.resume().catch(() => {});
+                }
+            });
         }
 
         ensureContext() {
@@ -31,6 +43,11 @@
                     return false;
                 }
                 this.ctx = new AudioCtx();
+            }
+
+            if (this.suspendTimer) {
+                clearTimeout(this.suspendTimer);
+                this.suspendTimer = null;
             }
 
             if (this.ctx.state === 'suspended') {
@@ -51,7 +68,11 @@
             this.masterGain.gain.setValueAtTime(0.0001, now);
             this.masterGain.connect(this.ctx.destination);
 
-            // Airy sunlit shimmer layer (bandpass pink-like noise, zero motor hum)
+            // Dedicated SFX bus isolated from ambient masterGain so muted ambient never leaks
+            this.sfxGain = this.ctx.createGain();
+            this.sfxGain.gain.setValueAtTime(0.45, now);
+            this.sfxGain.connect(this.ctx.destination);
+
             const bufferSize = this.ctx.sampleRate * 2;
             const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
             const data = noiseBuffer.getChannelData(0);
@@ -83,7 +104,6 @@
             this.photonGain.connect(this.masterGain);
             noiseSource.start(now);
 
-            // Pure sine harmonic electrical flow layer (gentle, clean, non-buzzy)
             this.currentOscA = this.ctx.createOscillator();
             this.currentOscA.type = 'sine';
             this.currentOscA.frequency.setValueAtTime(220, now);
@@ -105,26 +125,42 @@
             this.initialized = true;
         }
 
+        targetMasterLevel() {
+            if (this.muted) return 0.0001;
+            return this.ducked ? 0.08 : 0.72;
+        }
+
+        setDucked(flag) {
+            this.ducked = Boolean(flag);
+            if (!this.ctx || !this.initialized || this.muted) return;
+            const now = this.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setTargetAtTime(this.targetMasterLevel(), now, 0.12);
+        }
+
         setMuted(flag) {
             this.muted = Boolean(flag);
             if (!this.muted && this.ensureContext()) {
                 const now = this.ctx.currentTime;
                 this.masterGain.gain.cancelScheduledValues(now);
-                this.masterGain.gain.setTargetAtTime(0.75, now, 0.12);
+                this.masterGain.gain.setTargetAtTime(this.targetMasterLevel(), now, 0.12);
                 this.applyAudioParameters();
             } else if (this.ctx && this.initialized) {
                 const now = this.ctx.currentTime;
                 this.masterGain.gain.cancelScheduledValues(now);
-                this.masterGain.gain.setTargetAtTime(0.0001, now, 0.08);
+                this.masterGain.gain.setTargetAtTime(0.0001, now, 0.06);
+                if (this.suspendTimer) clearTimeout(this.suspendTimer);
+                this.suspendTimer = setTimeout(() => {
+                    if (this.muted && this.ctx && this.ctx.state === 'running') {
+                        this.ctx.suspend().catch(() => {});
+                    }
+                }, 260);
             }
         }
 
         update(params = {}) {
             this.state = { ...this.state, ...params };
-            if (this.muted) {
-                return;
-            }
-            if (!this.ensureContext()) {
+            if (this.muted || !this.ensureContext()) {
                 return;
             }
             this.applyAudioParameters();
@@ -142,13 +178,11 @@
             const currentRatio = Math.max(0, Math.min(1, currentMag / 15));
             const isNight = this.state.timeMode === 'malam';
 
-            // 1. Photon shimmer proportional to irradiance (silent at night or 0 irradiance)
             const shimmerTarget = isNight ? 0.0001 : Math.max(0.0001, irrRatio * 0.065);
             const filterFreq = 900 + irrRatio * 2200;
             this.photonGain.gain.setTargetAtTime(shimmerTarget, now, 0.18);
             this.photonFilter.frequency.setTargetAtTime(filterFreq, now, 0.18);
 
-            // 2. Electrical harmonic resonance proportional to actual power/current
             const energyLevel = Math.max(powerRatio, currentRatio);
             const electricTarget = energyLevel > 0.02 ? 0.004 + energyLevel * 0.024 : 0.0001;
             const baseHz = isNight ? 146.83 : (196 + energyLevel * 98);
@@ -156,25 +190,21 @@
             this.currentOscB.frequency.setTargetAtTime(baseHz * 1.5, now, 0.2);
             this.currentGain.gain.setTargetAtTime(electricTarget, now, 0.18);
 
-            // 3. Occasional crystalline photon/electron sparkle ping when flow is healthy
             const perfNow = performance.now();
             const tickInterval = Math.max(420, 1750 - energyLevel * 1250);
-            if (energyLevel > 0.22 && perfNow - this.lastTickAt > tickInterval) {
+            if (!this.ducked && energyLevel > 0.22 && perfNow - this.lastTickAt > tickInterval) {
                 this.lastTickAt = perfNow;
                 this.spawnSparkleGrain(irrRatio, isNight);
             }
 
-            // 4. Calm amber warning cue for thermal derating / overcharge / blackout
-            if (this.state.warning && perfNow - this.lastAlertAt > 2600) {
+            if (!this.ducked && this.state.warning && perfNow - this.lastAlertAt > 2600) {
                 this.lastAlertAt = perfNow;
                 this.playWarningCue();
             }
         }
 
         spawnSparkleGrain(irrRatio, isNight) {
-            if (!this.ctx || this.muted) {
-                return;
-            }
+            if (!this.ctx || this.muted) return;
             const notes = isNight ? [293.66, 392.0, 440.0] : [523.25, 659.25, 783.99, 987.77, 1046.5];
             const freq = notes[Math.floor(Math.random() * notes.length)];
             const now = this.ctx.currentTime;
@@ -196,9 +226,7 @@
         }
 
         playWarningCue() {
-            if (!this.ctx || this.muted) {
-                return;
-            }
+            if (!this.ctx || this.muted) return;
             const now = this.ctx.currentTime;
             [523.25, 440.0].forEach((freq, idx) => {
                 const osc = this.ctx.createOscillator();
@@ -216,9 +244,7 @@
         }
 
         playClick() {
-            if (this.muted || !this.ensureContext()) {
-                return;
-            }
+            if (this.muted || !this.ensureContext()) return;
             const now = this.ctx.currentTime;
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
@@ -231,15 +257,13 @@
             gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
 
             osc.connect(gain);
-            gain.connect(this.masterGain);
+            gain.connect(this.sfxGain);
             osc.start(now);
             osc.stop(now + 0.06);
         }
 
         playEscape() {
-            if (this.muted || !this.ensureContext()) {
-                return;
-            }
+            if (this.muted || !this.ensureContext()) return;
             const now = this.ctx.currentTime;
             [659.25, 493.88].forEach((freq, idx) => {
                 const osc = this.ctx.createOscillator();
@@ -250,20 +274,15 @@
                 gain.gain.exponentialRampToValueAtTime(0.045, now + idx * 0.09 + 0.015);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.16);
                 osc.connect(gain);
-                gain.connect(this.masterGain);
+                gain.connect(this.sfxGain);
                 osc.start(now + idx * 0.09);
                 osc.stop(now + idx * 0.09 + 0.18);
             });
         }
 
         playChime() {
-            if (!this.ensureContext()) {
-                return;
-            }
+            if (!this.ensureContext()) return;
             const now = this.ctx.currentTime;
-            const targetMaster = this.muted ? 0.28 : 0.75;
-            this.masterGain.gain.setTargetAtTime(targetMaster, now, 0.04);
-
             const notes = [523.25, 659.25, 783.99, 987.77, 1046.5];
             notes.forEach((freq, idx) => {
                 const start = now + idx * 0.075;
@@ -273,21 +292,22 @@
                 osc.frequency.setValueAtTime(freq, start);
 
                 gain.gain.setValueAtTime(0.0001, start);
-                gain.gain.exponentialRampToValueAtTime(0.06, start + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.09, start + 0.02);
                 gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
 
                 osc.connect(gain);
-                gain.connect(this.masterGain);
+                gain.connect(this.sfxGain);
                 osc.start(start);
                 osc.stop(start + 0.48);
             });
 
             if (this.muted) {
-                setTimeout(() => {
-                    if (this.muted && this.ctx && this.initialized) {
-                        this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.1);
+                if (this.suspendTimer) clearTimeout(this.suspendTimer);
+                this.suspendTimer = setTimeout(() => {
+                    if (this.muted && this.ctx && this.ctx.state === 'running') {
+                        this.ctx.suspend().catch(() => {});
                     }
-                }, 750);
+                }, 900);
             }
         }
     }

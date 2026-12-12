@@ -59,11 +59,10 @@
     }"
     x-init="
         if (!window.location.hash) {
-            setTimeout(() => {
+            requestAnimationFrame(() => {
                 const f = document.getElementById('nyakola-landing-vista-entry') || document.getElementById('nyakola-footer-vista');
                 if (f) f.scrollIntoView({ behavior: 'instant', block: 'start' });
-                if (typeof AOS !== 'undefined') setTimeout(() => AOS.refreshHard(), 80);
-            }, 60);
+            });
         }
     "
 >
@@ -337,7 +336,7 @@
                 <div class="max-w-2xl space-y-3">
                     <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Jalur Unggulan Pertama • Energi Terbarukan & Sistem Kelistrikan</span>
                     <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight hc-ink">
-                        Dua Modul Lab 3D Lengkap, Pembuka Ekosistem STEM NYAKOLA
+                        {{ $featuredModules->count() }} Modul Lab Interaktif Pembuka Ekosistem STEM NYAKOLA
                     </h2>
                 </div>
                 <a href="{{ route('modules.index') }}" class="inline-flex items-center gap-2 text-sm font-bold text-nyakola-fresh hover:text-nyakola-forest transition shrink-0">
@@ -357,7 +356,7 @@
                                     {{ $mod->code }} • {{ $mod->category }}
                                 </span>
                                 <span class="px-3 py-1 rounded-full bg-nyakola-mint text-nyakola-forest text-xs font-bold">
-                                    {{ $mod->chapters->count() }} Bab + Lab 3D
+                                    {{ $mod->chapters->count() }} Bab + {{ $mod->engine_type === 'interactive_diagram' ? 'Diagram Lab' : 'Lab 3D' }}
                                 </span>
                             </div>
 
@@ -382,7 +381,13 @@
 
                         <div class="pt-4 border-t border-nyakola-forest/10 flex items-center justify-between gap-4">
                             <span class="text-xs font-semibold text-nyakola-forest/65 hc-muted">
-                                {{ $mod->engine_type === 'solar_pv_3d' ? 'Hulu: Konversi Fotovoltaik' : 'Hilir: Penyimpanan & BMS' }}
+                                @if($mod->engine_type === 'solar_pv_3d')
+                                    Hulu: Konversi Fotovoltaik
+                                @elseif($mod->engine_type === 'battery_ess_3d')
+                                    Hilir: Penyimpanan &amp; BMS
+                                @else
+                                    Simulasi Interaktif: {{ $mod->category }}
+                                @endif
                             </span>
                             <a href="{{ url('/modul/' . $mod->slug) }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full {{ $loop->first ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">
                                 <span>Buka Modul</span>

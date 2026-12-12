@@ -1,12 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-4xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-10">
-    <nav class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
-        <a href="{{ route('forum.index') }}" class="hover:text-nyakola-forest">Balai Karsa</a>
-        <span>/</span>
-        <a href="{{ route('forum.index', ['tema' => $thread->category->slug ?? '']) }}" class="text-nyakola-fresh font-bold">{{ $thread->category->name ?? 'Umum' }}</a>
-    </nav>
+<div class="max-w-4xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="{{ route('forum.index') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← Kembali ke Balai Karsa</span>
+        </a>
+        <nav class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
+            <a href="{{ route('forum.index') }}" class="hover:text-nyakola-forest">Balai Karsa</a>
+            <span>/</span>
+            <a href="{{ route('forum.index', ['tema' => $thread->category->slug ?? '']) }}" class="text-nyakola-fresh font-bold">{{ $thread->category->name ?? 'Umum' }}</a>
+        </nav>
+    </div>
 
     <article class="nyakola-surface rounded-[2.25rem] p-7 sm:p-10 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -38,18 +43,22 @@
                 Ditulis oleh <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong> ({{ $thread->user->institution ?? '' }})
             </div>
             <div class="flex items-center gap-2.5">
-                <form action="{{ route('forum.summarize', $thread->slug) }}" method="POST">
-                    @csrf
-                    <button type="submit" class="px-4 py-2 rounded-full bg-nyakola-mint hover:bg-nyakola-leaf/30 text-nyakola-forest text-xs font-bold transition">
-                        Ringkas dengan AI
-                    </button>
-                </form>
-                <form action="{{ route('forum.upvote', $thread->id) }}" method="POST">
-                    @csrf
-                    <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-xs">
-                        Dukung Topik ({{ $thread->upvotes }})
-                    </button>
-                </form>
+                @auth
+                    <form action="{{ route('forum.summarize', $thread->slug) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="px-4 py-2 rounded-full bg-nyakola-mint hover:bg-nyakola-leaf/30 text-nyakola-forest text-xs font-bold transition">
+                            Ringkas dengan AI
+                        </button>
+                    </form>
+                    <form action="{{ route('forum.upvote', $thread->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-xs">
+                            Dukung Topik ({{ $thread->upvotes }})
+                        </button>
+                    </form>
+                @else
+                    <span class="px-4 py-2 rounded-full bg-nyakola-mint/70 text-nyakola-forest text-xs font-bold">{{ $thread->upvotes }} Dukungan</span>
+                @endauth
             </div>
         </div>
     </article>
@@ -73,7 +82,9 @@
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span class="font-display font-bold text-sm text-nyakola-forest hc-ink">{{ $reply->user->name ?? 'Anggota' }}</span>
                         @if($reply->user && $reply->user->isMentor())
-                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-forest text-nyakola-yellow text-[10px] font-bold uppercase">Mentor EBT</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-forest text-nyakola-yellow text-[10px] font-bold uppercase">Mentor</span>
+                        @elseif($reply->user && $reply->user->isAdmin())
+                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-fresh text-white text-[10px] font-bold uppercase">Admin</span>
                         @endif
                         @if($reply->is_best_answer)
                             <span class="px-2.5 py-0.5 rounded-full bg-nyakola-fresh text-white text-[10px] font-bold uppercase">Jawaban Terbaik</span>
@@ -101,12 +112,17 @@
 
     <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-4">
         <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tulis Balasan</h3>
+        @if($errors->any())
+            <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold">
+                {{ $errors->first() }}
+            </div>
+        @endif
         @if($thread->is_locked)
             <p class="text-sm text-amber-900 bg-amber-50 p-4 rounded-2xl border border-amber-200">Topik diskusi ini telah dikunci oleh Administrator.</p>
         @elseif(auth()->check())
             <form action="{{ route('forum.reply', $thread->slug) }}" method="POST" class="space-y-4">
                 @csrf
-                <textarea name="body" rows="4" required minlength="6" placeholder="Tuliskan penjelasan, referensi, atau pengalaman lapanganmu..." class="w-full p-4 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"></textarea>
+                <textarea name="body" rows="4" required minlength="6" placeholder="Tuliskan penjelasan, referensi, atau pengalaman lapanganmu..." class="w-full p-4 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">{{ old('body') }}</textarea>
                 <div class="flex justify-end">
                     <button type="submit" class="px-7 py-3 rounded-full nyakola-btn-primary text-xs sm:text-sm">Kirim Balasan</button>
                 </div>

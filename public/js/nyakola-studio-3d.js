@@ -220,7 +220,12 @@
             this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
             this.camera.position.set(10.5, 7.2, 11.2);
 
-            this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            try {
+                this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            } catch (err) {
+                this.container.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#123F30;font-size:13px;font-weight:600;">Browser tidak mendukung akselerasi WebGL 3D. Kamu tetap dapat menggunakan panel kendali dan kurva live di sebelah kanan.</div>';
+                return false;
+            }
             this.renderer.setSize(width, height);
             this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             this.renderer.shadowMap.enabled = true;
@@ -228,6 +233,17 @@
             this.renderer.outputColorSpace = THREE.SRGBColorSpace;
             this.container.innerHTML = '';
             this.container.appendChild(this.renderer.domElement);
+
+            // Reusable scratch objects (zero per-frame / per-pointermove allocations)
+            this._mouse = new THREE.Vector2();
+            this._raycaster = new THREE.Raycaster();
+            this._camOffset = new THREE.Vector3();
+            this._anchorVec = new THREE.Vector3();
+            this._projVec = new THREE.Vector3();
+            this._defaultSunPos = new THREE.Vector3(0, 6, 0);
+            this._lastPinSig = '';
+            this._lastLcdUpdateAt = 0;
+            this._pausedByVisibility = document.hidden;
 
             this.controls = {
                 target: new THREE.Vector3(0.3, 1.35, 0),
@@ -240,17 +256,18 @@
                 minPhi: 0.18,
                 maxPhi: Math.PI / 2.08,
                 syncFromCamera: () => {
-                    const offset = this.camera.position.clone().sub(this.controls.target);
-                    this.controls.spherical.setFromVector3(offset);
+                    this._camOffset.copy(this.camera.position).sub(this.controls.target);
+                    this.controls.spherical.setFromVector3(this._camOffset);
                     this.controls.targetSpherical.copy(this.controls.spherical);
                 },
-                update: () => {
+                update: (dt = 0.016) => {
                     const c = this.controls;
-                    c.spherical.radius += (c.targetSpherical.radius - c.spherical.radius) * 0.14;
-                    c.spherical.phi += (c.targetSpherical.phi - c.spherical.phi) * 0.14;
-                    c.spherical.theta += (c.targetSpherical.theta - c.spherical.theta) * 0.14;
-                    const offset = new THREE.Vector3().setFromSpherical(c.spherical);
-                    this.camera.position.copy(c.target).add(offset);
+                    const factor = 1 - Math.exp(-9.5 * dt);
+                    c.spherical.radius += (c.targetSpherical.radius - c.spherical.radius) * factor;
+                    c.spherical.phi += (c.targetSpherical.phi - c.spherical.phi) * factor;
+                    c.spherical.theta += (c.targetSpherical.theta - c.spherical.theta) * factor;
+                    this._camOffset.setFromSpherical(c.spherical);
+                    this.camera.position.copy(c.target).add(this._camOffset);
                     this.camera.lookAt(c.target);
                 },
             };
@@ -1009,16 +1026,17 @@
         // =========================================================================
         bindPointerAndResizeEvents() {
             const dom = this.renderer.domElement;
+            dom.style.touchAction = 'none';
 
             const getHitKey = (clientX, clientY) => {
                 const rect = dom.getBoundingClientRect();
-                const mouse = new THREE.Vector2(
+                if (!rect.width || !rect.height) return null;
+                this._mouse.set(
                     ((clientX - rect.left) / rect.width) * 2 - 1,
                     -((clientY - rect.top) / rect.height) * 2 + 1
                 );
-                const raycaster = new THREE.Raycaster();
-                raycaster.setFromCamera(mouse, this.camera);
-                const hits = raycaster.intersectObjects(this.raycastTargets, false);
+                this._raycaster.setFromCamera(this._mouse, this.camera);
+                const hits = this._raycaster.intersectObjects(this.raycastTargets, false);
                 if (hits.length > 0) {
                     return hits[0].object.userData.inspectKey || null;
                 }
@@ -1074,9 +1092,34 @@
                 }
             };
 
+            const onPointerCancel = () => {
+                if (this.controls) {
+                    this.controls.isDragging = false;
+                }
+                this.setHoveredKey(null);
+                dom.style.cursor = 'grab';
+            };
+
+            const onWindowPointerUp = () => {
+                if (this.controls && this.controls.isDragging) {
+                    this.controls.isDragging = false;
+                    dom.style.cursor = 'grab';
+                }
+            };
+
             const onPointerLeave = () => {
                 if (this.controls) {
                     this.controls.isDragging = false;
+                }
+                if (this.hoveredKey) {
+                    this.setHoveredKey(null);
+                }
+            };
+
+            const onVisibilityChange = () => {
+                this._pausedByVisibility = document.hidden;
+                if (!document.hidden && this.clock) {
+                    this.clock.getDelta();
                 }
             };
 
@@ -1095,10 +1138,13 @@
             dom.addEventListener('pointermove', onPointerMove);
             dom.addEventListener('pointerdown', onPointerDown);
             dom.addEventListener('pointerup', onPointerUp);
+            dom.addEventListener('pointercancel', onPointerCancel);
             dom.addEventListener('pointerleave', onPointerLeave);
             dom.addEventListener('wheel', onWheel, { passive: false });
+            window.addEventListener('pointerup', onWindowPointerUp);
+            document.addEventListener('visibilitychange', onVisibilityChange);
 
-            this.boundHandlers = { dom, onPointerMove, onPointerDown, onPointerUp, onPointerLeave, onWheel };
+            this.boundHandlers = { dom, onPointerMove, onPointerDown, onPointerUp, onPointerCancel, onPointerLeave, onWheel, onWindowPointerUp, onVisibilityChange };
 
             this.resizeObserver = new ResizeObserver(() => this.handleResize());
             this.resizeObserver.observe(this.container);
@@ -1200,38 +1246,7 @@
                 return;
             }
 
-            if (this.engineType === 'solar_pv_3d') {
-                const tiltRad = ((this.state.tiltAngle ?? 15) * Math.PI) / 180;
-                if (this.solarRefs.tiltPivot) {
-                    this.solarRefs.tiltPivot.rotation.z = -tiltRad * 0.65;
-                }
-
-                // Sun arc from 07:00 to 17:00
-                const sunHour = this.state.sunHour ?? 12;
-                const dayNorm = (sunHour - 7) / 10; // 0..1
-                const angle = Math.PI * (0.15 + dayNorm * 0.7);
-                if (this.solarRefs.sunGroup) {
-                    this.solarRefs.sunGroup.position.set(
-                        Math.cos(angle) * -5.2,
-                        2.5 + Math.sin(angle) * 4.5,
-                        -1.6
-                    );
-                }
-
-                // Thermal derating heat glow on PV panel
-                const temp = this.state.temperature ?? 25;
-                if (this.solarRefs.heatOverlay) {
-                    const heatRatio = Math.max(0, Math.min(1, (temp - 35) / 35));
-                    this.solarRefs.heatOverlay.material.opacity = heatRatio * 0.42;
-                }
-
-                // Diode indicator LED (amber if heavy derating)
-                if (this.solarRefs.diodeLed) {
-                    this.solarRefs.diodeLed.material.color.setHex(temp > 52 ? 0xf59e0b : 0x22c55e);
-                }
-
-                this.refreshSolarLcd();
-            } else {
+            if (this.engineType === 'battery_ess_3d') {
                 const isNight = this.state.timeMode === 'malam';
                 const targetBg = new THREE.Color(isNight ? 0x102030 : 0xf3ede0);
                 this.scene.background.copy(targetBg);
@@ -1253,14 +1268,60 @@
                     this.batteryRefs.liquidCore.material.emissive.setHex(colorHex);
                 }
 
-                // Posyandu window glow (blackout if soc <= 10 at night)
+                // Posyandu window glow: critical dim-amber warning at soc <= 12 & high load, blackout at soc <= 10 at night
                 if (this.batteryRefs.windowMat) {
-                    const blackout = (this.state.soc ?? 50) <= 10 && isNight;
-                    this.batteryRefs.windowMat.emissiveIntensity = blackout ? 0.0 : isNight ? 1.1 : 0.35;
-                    this.batteryRefs.windowMat.color.setHex(blackout ? 0x1e293b : 0xffd166);
+                    const rawSoc = this.state.soc ?? 50;
+                    const blackout = rawSoc <= 10 && isNight;
+                    const blackoutRisk = rawSoc <= 15 && isNight && (this.state.activeLoads ?? 0) >= 240;
+                    if (blackout) {
+                        this.batteryRefs.windowMat.emissiveIntensity = 0.0;
+                        this.batteryRefs.windowMat.color.setHex(0x1e293b);
+                    } else if (blackoutRisk) {
+                        this.batteryRefs.windowMat.emissiveIntensity = 0.45;
+                        this.batteryRefs.windowMat.color.setHex(0xf87171);
+                    } else {
+                        this.batteryRefs.windowMat.emissiveIntensity = isNight ? 1.1 : 0.35;
+                        this.batteryRefs.windowMat.color.setHex(0xffd166);
+                    }
                 }
 
-                this.refreshBatteryLcd();
+                const nowLcd = performance.now();
+                if (nowLcd - this._lastLcdUpdateAt > 65) {
+                    this._lastLcdUpdateAt = nowLcd;
+                    this.refreshBatteryLcd();
+                }
+            } else {
+                const tiltRad = ((this.state.tiltAngle ?? 15) * Math.PI) / 180;
+                if (this.solarRefs.tiltPivot) {
+                    this.solarRefs.tiltPivot.rotation.z = -tiltRad * 0.65;
+                }
+
+                const sunHour = this.state.sunHour ?? 12;
+                const dayNorm = (sunHour - 7) / 10;
+                const angle = Math.PI * (0.15 + dayNorm * 0.7);
+                if (this.solarRefs.sunGroup) {
+                    this.solarRefs.sunGroup.position.set(
+                        Math.cos(angle) * -5.2,
+                        2.5 + Math.sin(angle) * 4.5,
+                        -1.6
+                    );
+                }
+
+                const temp = this.state.temperature ?? 25;
+                if (this.solarRefs.heatOverlay) {
+                    const heatRatio = Math.max(0, Math.min(1, (temp - 35) / 35));
+                    this.solarRefs.heatOverlay.material.opacity = heatRatio * 0.42;
+                }
+
+                if (this.solarRefs.diodeLed) {
+                    this.solarRefs.diodeLed.material.color.setHex(temp > 52 ? 0xf59e0b : 0x22c55e);
+                }
+
+                const nowLcd = performance.now();
+                if (nowLcd - this._lastLcdUpdateAt > 65) {
+                    this._lastLcdUpdateAt = nowLcd;
+                    this.refreshSolarLcd();
+                }
             }
         }
 
@@ -1326,19 +1387,19 @@
         // =========================================================================
         animate() {
             this.animFrameId = requestAnimationFrame(() => this.animate());
-            if (!this.renderer || !this.scene || !this.camera) {
+            if (this._pausedByVisibility || !this.renderer || !this.scene || !this.camera) {
                 return;
             }
 
             const dt = Math.min(0.05, this.clock.getDelta());
             const elapsed = this.clock.elapsedTime;
+            const camFactor = 1 - Math.exp(-9.5 * dt);
 
-            // Smooth camera transitions
             if (this.camAnim && this.controls) {
                 this.camAnim.progress += dt * 3.2;
                 const alpha = Math.min(1, this.camAnim.progress);
-                this.camera.position.lerp(this.camAnim.targetPos, 0.14);
-                this.controls.target.lerp(this.camAnim.targetLook, 0.14);
+                this.camera.position.lerp(this.camAnim.targetPos, camFactor);
+                this.controls.target.lerp(this.camAnim.targetLook, camFactor);
                 this.camera.lookAt(this.controls.target);
                 this.controls.syncFromCamera();
                 if (alpha >= 1 && this.camera.position.distanceTo(this.camAnim.targetPos) < 0.08) {
@@ -1349,7 +1410,7 @@
                     this.camAnim = null;
                 }
             } else if (this.controls) {
-                this.controls.update();
+                this.controls.update(dt);
             }
 
             if (this.selectionRing && this.selectionRing.visible) {
@@ -1357,7 +1418,36 @@
                 this.selectionRing.scale.set(s, s, 1);
             }
 
-            if (this.engineType === 'solar_pv_3d') {
+            if (this.engineType === 'battery_ess_3d') {
+                const isDay = this.state.timeMode !== 'malam';
+                const net = this.state.netCurrent ?? 0;
+                const loads = this.state.activeLoads ?? 0;
+                const blackout = (this.state.soc ?? 50) <= 10 && !isDay;
+
+                (this.batteryRefs.pvElectrons || []).forEach((e) => {
+                    e.mesh.visible = isDay;
+                    if (!isDay) return;
+                    e.t = (e.t + dt * 0.45) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+
+                (this.batteryRefs.batElectrons || []).forEach((e) => {
+                    const flowing = Math.abs(net) > 0.4 && !blackout;
+                    e.mesh.visible = flowing;
+                    if (!flowing) return;
+                    const dir = net >= 0 ? 1 : -1;
+                    e.t = (e.t + dt * Math.min(0.9, Math.abs(net) / 14) * dir + 1) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+
+                (this.batteryRefs.loadElectrons || []).forEach((e) => {
+                    const active = loads > 10 && !blackout;
+                    e.mesh.visible = active;
+                    if (!active) return;
+                    e.t = (e.t + dt * Math.min(0.85, loads / 300)) % 1;
+                    e.curve.getPointAt(e.t, e.mesh.position);
+                });
+            } else {
                 const irr = this.state.irradiance ?? 0;
                 const power = this.state.powerOutput ?? 0;
 
@@ -1367,13 +1457,10 @@
                     this.solarRefs.sunHalo.scale.setScalar(pulse);
                 }
 
-                // Animate photons traveling from sun toward panel
-                const sunPos = this.solarRefs.sunGroup ? this.solarRefs.sunGroup.position : new THREE.Vector3(0, 6, 0);
+                const sunPos = this.solarRefs.sunGroup ? this.solarRefs.sunGroup.position : this._defaultSunPos;
                 this.photons.forEach((p) => {
                     p.mesh.visible = irr > 60;
-                    if (!p.mesh.visible) {
-                        return;
-                    }
+                    if (!p.mesh.visible) return;
                     p.progress = (p.progress + dt * (0.3 + irr / 1800)) % 1;
                     p.mesh.position.set(
                         THREE.MathUtils.lerp(sunPos.x, -1.5 + p.offsetX, p.progress),
@@ -1382,207 +1469,188 @@
                     );
                 });
 
-                // Animate DC electrons
                 const eSpeed = Math.max(0, power / 240) * 0.7;
                 this.electrons.forEach((e) => {
                     e.mesh.visible = eSpeed > 0.03;
-                    if (!e.mesh.visible) {
-                        return;
-                    }
+                    if (!e.mesh.visible) return;
                     e.t = (e.t + dt * eSpeed) % 1;
                     e.curve.getPointAt(e.t, e.mesh.position);
                 });
 
-                // Spin water pump rotor proportional to power
                 if (this.solarRefs.pumpRotor) {
                     this.solarRefs.pumpRotor.rotation.y += dt * (power / 35);
                 }
-            } else {
-                const isDay = this.state.timeMode !== 'malam';
-                const net = this.state.netCurrent ?? 0;
-                const loads = this.state.activeLoads ?? 0;
-                const blackout = (this.state.soc ?? 50) <= 10 && !isDay;
-
-                (this.batteryRefs.pvElectrons || []).forEach((e) => {
-                    e.mesh.visible = isDay;
-                    if (!isDay) {
-                        return;
-                    }
-                    e.t = (e.t + dt * 0.45) % 1;
-                    e.curve.getPointAt(e.t, e.mesh.position);
-                });
-
-                (this.batteryRefs.batElectrons || []).forEach((e) => {
-                    const flowing = Math.abs(net) > 0.4 && !blackout;
-                    e.mesh.visible = flowing;
-                    if (!flowing) {
-                        return;
-                    }
-                    const dir = net >= 0 ? 1 : -1;
-                    e.t = (e.t + dt * Math.min(0.9, Math.abs(net) / 14) * dir + 1) % 1;
-                    e.curve.getPointAt(e.t, e.mesh.position);
-                });
-
-                (this.batteryRefs.loadElectrons || []).forEach((e) => {
-                    const active = loads > 10 && !blackout;
-                    e.mesh.visible = active;
-                    if (!active) {
-                        return;
-                    }
-                    e.t = (e.t + dt * Math.min(0.85, loads / 300)) % 1;
-                    e.curve.getPointAt(e.t, e.mesh.position);
-                });
             }
 
             this.renderer.render(this.scene, this.camera);
 
             const now = performance.now();
-            if (now - this.lastAnchorPush > 45) {
+            if (now - this.lastAnchorPush > 75) {
                 this.lastAnchorPush = now;
                 this.pushProjectedAnchors(false);
             }
         }
 
-        pushProjectedAnchors() {
+        pushProjectedAnchors(force = true) {
             if (!this.onAnchorsCb || !this.camera || !this.container) {
                 return;
             }
-            const width = this.container.clientWidth || 800;
-            const height = this.container.clientHeight || 600;
             const pins = [];
+            let sig = '';
 
             Object.values(this.inspectables).forEach((item) => {
-                const worldAnchor = new THREE.Vector3();
-                item.group.getWorldPosition(worldAnchor);
-                worldAnchor.add(item.anchorLocal);
+                item.group.getWorldPosition(this._anchorVec);
+                this._anchorVec.add(item.anchorLocal);
 
-                const projected = worldAnchor.clone().project(this.camera);
-                const visible = projected.z > -1 && projected.z < 1;
-                const xPct = ((projected.x * 0.5 + 0.5) * 100);
-                const yPct = ((-projected.y * 0.5 + 0.5) * 100);
+                this._projVec.copy(this._anchorVec).project(this.camera);
+                const visible = this._projVec.z > -1 && this._projVec.z < 1;
+                const xPct = (this._projVec.x * 0.5 + 0.5) * 100;
+                const yPct = (-this._projVec.y * 0.5 + 0.5) * 100;
 
                 if (visible && xPct > 4 && xPct < 94 && yPct > 8 && yPct < 88) {
+                    const rx = Number(xPct.toFixed(1));
+                    const ry = Number(yPct.toFixed(1));
+                    const sel = this.selectedKey === item.key;
+                    const hov = this.hoveredKey === item.key;
+                    sig += `${item.key}:${rx},${ry},${sel ? 1 : 0},${hov ? 1 : 0}|`;
                     pins.push({
                         key: item.key,
                         title: item.title,
                         shortLabel: item.shortLabel,
                         categoryColor: item.categoryColor,
-                        xPct: Number(xPct.toFixed(2)),
-                        yPct: Number(yPct.toFixed(2)),
-                        selected: this.selectedKey === item.key,
-                        hovered: this.hoveredKey === item.key,
+                        xPct: rx,
+                        yPct: ry,
+                        selected: sel,
+                        hovered: hov,
                     });
                 }
             });
 
-            this.onAnchorsCb(pins);
+            if (force || sig !== this._lastPinSig) {
+                this._lastPinSig = sig;
+                this.onAnchorsCb(pins);
+            }
         }
 
         // =========================================================================
-        // 2D TELEMETRY CURVE PLOTTER (I-V/P-V OR SoC CHARGING CURVE)
+        // 2D TELEMETRY CURVE PLOTTER (HiDPI SHARP I-V/P-V, DIAGRAM, & LIVE BATTERY ESS)
         // =========================================================================
         drawCurve(canvasId, engineType, sim) {
             const canvas = document.getElementById(canvasId);
             if (!canvas) {
                 return;
             }
+            const cssW = Math.max(260, Math.round(canvas.clientWidth || 350));
+            const cssH = Math.max(145, Math.round(canvas.clientHeight || 165));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
+                canvas.width = Math.round(cssW * dpr);
+                canvas.height = Math.round(cssH * dpr);
+            }
             const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const w = cssW;
+            const h = cssH;
 
-            // Warm paper card chart canvas
             ctx.fillStyle = '#FAF6EC';
             ctx.fillRect(0, 0, w, h);
 
-            // Grid lines
+            const padL = 34;
+            const padR = 14;
+            const padT = 26;
+            const padB = 24;
+            const plotW = w - padL - padR;
+            const plotH = h - padT - padB;
+
             ctx.strokeStyle = 'rgba(19, 64, 53, 0.1)';
             ctx.lineWidth = 1;
-            for (let gx = 40; gx < w - 16; gx += 48) {
+            for (let i = 1; i <= 4; i++) {
+                const gx = padL + (plotW * i) / 4;
                 ctx.beginPath();
-                ctx.moveTo(gx, 14);
-                ctx.lineTo(gx, h - 28);
+                ctx.moveTo(gx, padT);
+                ctx.lineTo(gx, h - padB);
                 ctx.stroke();
             }
-            for (let gy = 20; gy < h - 28; gy += 32) {
+            for (let j = 1; j <= 3; j++) {
+                const gy = padT + (plotH * j) / 4;
                 ctx.beginPath();
-                ctx.moveTo(36, gy);
-                ctx.lineTo(w - 14, gy);
+                ctx.moveTo(padL, gy);
+                ctx.lineTo(w - padR, gy);
                 ctx.stroke();
             }
 
-            // Axes
             ctx.strokeStyle = '#134035';
-            ctx.lineWidth = 1.5;
+            ctx.lineWidth = 1.4;
             ctx.beginPath();
-            ctx.moveTo(36, 12);
-            ctx.lineTo(36, h - 28);
-            ctx.lineTo(w - 14, h - 28);
+            ctx.moveTo(padL, padT - 4);
+            ctx.lineTo(padL, h - padB);
+            ctx.lineTo(w - padR, h - padB);
             ctx.stroke();
-
-            const plotW = w - 56;
-            const plotH = h - 46;
 
             if (engineType === 'solar_pv_3d') {
                 const voc = Math.max(10, Number(sim.voc ?? 42));
                 const isc = Math.max(0.5, Number(sim.isc ?? 8));
                 const vmp = Number(sim.vmp ?? 33);
                 const pwr = Number(sim.powerOutput ?? 180);
+                const temp = Number(sim.temperature ?? 25);
+                const tempDerate = Math.max(0.65, 1 - (temp - 25) * 0.0045);
 
                 // I-V Curve (Coral Red)
                 ctx.strokeStyle = '#E66858';
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 2.3;
                 ctx.beginPath();
                 for (let i = 0; i <= 50; i++) {
                     const vFrac = i / 50;
                     const v = vFrac * voc;
                     const cur = isc * (1 - Math.pow(vFrac, 6.2));
-                    const x = 36 + (v / 48) * plotW;
-                    const y = (h - 28) - (cur / 12) * plotH;
-                    if (i === 0) {
-                        ctx.moveTo(x, y);
-                    } else {
-                        ctx.lineTo(x, y);
-                    }
+                    const x = padL + Math.min(1, v / 48) * plotW;
+                    const y = (h - padB) - Math.min(1, cur / 12) * plotH;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
                 }
                 ctx.stroke();
 
-                // P-V Curve (Forest Teal)
+                // P-V Curve (Forest Teal) — includes tempDerate so MPP dot sits directly on curve peak
                 ctx.strokeStyle = '#134035';
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
+                let peakV = vmp;
+                let peakP = pwr;
+                let maxSampleP = 0;
                 for (let i = 0; i <= 50; i++) {
                     const vFrac = i / 50;
                     const v = vFrac * voc;
                     const cur = isc * (1 - Math.pow(vFrac, 6.2));
-                    const p = v * cur;
-                    const x = 36 + (v / 48) * plotW;
-                    const y = (h - 28) - (p / 300) * plotH;
-                    if (i === 0) {
-                        ctx.moveTo(x, y);
-                    } else {
-                        ctx.lineTo(x, y);
+                    const p = v * cur * tempDerate;
+                    if (p > maxSampleP) {
+                        maxSampleP = p;
+                        peakV = v;
+                        peakP = p;
                     }
+                    const x = padL + Math.min(1, v / 48) * plotW;
+                    const y = (h - padB) - Math.min(1, p / 300) * plotH;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
                 }
                 ctx.stroke();
 
-                // Live Operating MPP Dot
-                const mppX = 36 + Math.min(plotW, (vmp / 48) * plotW);
-                const mppY = (h - 28) - Math.min(plotH, (pwr / 300) * plotH);
+                const mppX = padL + Math.min(plotW, (peakV / 48) * plotW);
+                const mppY = (h - padB) - Math.min(plotH, (peakP / 300) * plotH);
                 ctx.fillStyle = '#F4B942';
                 ctx.beginPath();
-                ctx.arc(mppX, mppY, 5.5, 0, Math.PI * 2);
+                ctx.arc(mppX, mppY, 5, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = '#134035';
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = 1.6;
                 ctx.stroke();
 
-                ctx.fillStyle = '#134035';
-                ctx.font = 'bold 10px sans-serif';
-                ctx.fillText('Tegangan V (0 - 48V)', w / 2 - 42, h - 8);
                 ctx.fillStyle = '#E66858';
-                ctx.fillText('— Kurva I-V', 44, 22);
+                ctx.font = 'bold 10px sans-serif';
+                ctx.fillText('— I-V (A)', padL + 4, 15);
                 ctx.fillStyle = '#134035';
-                ctx.fillText('— Kurva P-V (MPP)', 120, 22);
+                ctx.fillText('— P-V (W)', padL + 66, 15);
+                ctx.fillText(`MPP: ${pwr.toFixed(0)}W`, w - padR - 66, 15);
+                ctx.fillText('Tegangan V (0 - 48V)', padL + plotW / 2 - 48, h - 7);
             } else if (engineType === 'interactive_diagram' && sim._diagramMeta) {
                 const meta = sim._diagramMeta;
                 const primaryIn = meta.primaryInput || { key: 'Q', label: 'Masukan', min: 0, max: 100 };
@@ -1594,18 +1662,19 @@
                 for (let i = 0; i <= 40; i++) {
                     const v = minV + (maxV - minV) * (i / 40);
                     const vars = { ...sim, [primaryIn.key]: v };
-                    const yVal = Math.max(0, window.NyakolaSafeMath ? window.NyakolaSafeMath.eval(primaryOut.formula, vars) : 0);
-                    if (yVal > maxOut) maxOut = yVal;
-                    samples.push({ v, yVal });
+                    const yVal = window.NyakolaSafeMath ? window.NyakolaSafeMath.eval(primaryOut.formula, vars) : 0;
+                    const clampedY = Math.max(0, yVal);
+                    if (clampedY > maxOut) maxOut = clampedY;
+                    samples.push({ v, yVal: clampedY });
                 }
                 maxOut *= 1.15;
 
                 ctx.strokeStyle = '#398B60';
-                ctx.lineWidth = 2.6;
+                ctx.lineWidth = 2.4;
                 ctx.beginPath();
                 samples.forEach((pt, idx) => {
-                    const x = 36 + ((pt.v - minV) / (maxV - minV)) * plotW;
-                    const y = (h - 28) - (pt.yVal / maxOut) * plotH;
+                    const x = padL + ((pt.v - minV) / (maxV - minV)) * plotW;
+                    const y = (h - padB) - (pt.yVal / maxOut) * plotH;
                     if (idx === 0) ctx.moveTo(x, y);
                     else ctx.lineTo(x, y);
                 });
@@ -1613,56 +1682,82 @@
 
                 const curIn = Math.max(minV, Math.min(maxV, Number(sim[primaryIn.key] ?? minV)));
                 const curOut = Math.max(0, Number(meta.currentOut ?? 0));
-                const dotX = 36 + ((curIn - minV) / (maxV - minV)) * plotW;
-                const dotY = (h - 28) - Math.min(1, curOut / maxOut) * plotH;
+                const dotX = padL + ((curIn - minV) / (maxV - minV)) * plotW;
+                const dotY = (h - padB) - Math.min(1, curOut / maxOut) * plotH;
                 ctx.fillStyle = '#FED13A';
                 ctx.beginPath();
-                ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+                ctx.arc(dotX, dotY, 5, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = '#123F30';
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = 1.6;
                 ctx.stroke();
 
                 ctx.fillStyle = '#134035';
                 ctx.font = 'bold 10px sans-serif';
-                ctx.fillText(`${primaryOut.label} vs ${primaryIn.label}`, 44, 22);
-                ctx.fillText(`${primaryIn.key}: ${curIn.toFixed(1)} -> ${curOut.toFixed(1)} ${primaryOut.unit || ''}`, 44, h - 8);
+                ctx.fillText(`${primaryOut.label} vs ${primaryIn.label}`, padL + 4, 15);
+                ctx.fillText(`${primaryIn.key}: ${curIn.toFixed(1)} -> ${curOut.toFixed(1)} ${primaryOut.unit || ''}`, padL + 4, h - 7);
             } else {
-                const soc = Number(sim.soc ?? 50);
-                // Charge Phase Curve (Bulk 0..80, Absorption 80..95, Float 95..100)
-                ctx.fillStyle = 'rgba(34, 197, 94, 0.1)';
-                ctx.fillRect(36, (h - 28) - plotH * 0.9, plotW, plotH * 0.7); // Safe 20-90% window
+                // Live Reactive Battery ESS Curve: Net Battery Current (A) vs SoC (0-100%)
+                const soc = Math.max(0, Math.min(100, Number(sim.soc ?? 50)));
+                const isDay = sim.timeMode !== 'malam';
+                const isMppt = String(sim.chargerType || 'mppt').toLowerCase() === 'mppt';
+                const loadW = Math.max(0, Number(sim.activeLoads ?? 140));
+                const pvW = isDay ? 340 * (isMppt ? 0.96 : 0.74) : 0;
 
-                ctx.strokeStyle = '#0F766E';
-                ctx.lineWidth = 2.6;
+                // Healthy SoC Window (20% - 90%) vertical band
+                ctx.fillStyle = 'rgba(34, 197, 94, 0.11)';
+                ctx.fillRect(padL + 0.2 * plotW, padT, 0.7 * plotW, plotH);
+
+                // Zero-current horizontal baseline (I_net = 0A)
+                const minI = -10;
+                const maxI = 10;
+                const zeroY = (h - padB) - ((0 - minI) / (maxI - minI)) * plotH;
+                ctx.strokeStyle = 'rgba(19, 64, 53, 0.35)';
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(padL, zeroY);
+                ctx.lineTo(w - padR, zeroY);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                const computeNetI = (s) => {
+                    let chargeW = pvW;
+                    if (isDay && s > 80) {
+                        const taper = Math.max(0.12, 1 - ((s - 80) / 20) * 0.85);
+                        chargeW = pvW * taper;
+                    }
+                    return (chargeW - loadW) / 48;
+                };
+
+                ctx.strokeStyle = isDay ? (isMppt ? '#0F766E' : '#D97706') : '#E66858';
+                ctx.lineWidth = 2.5;
                 ctx.beginPath();
                 for (let i = 0; i <= 50; i++) {
-                    const xFrac = i / 50;
-                    const socVal = Math.min(100, 100 * (1 - Math.exp(-3.2 * xFrac)) + 10);
-                    const x = 36 + xFrac * plotW;
-                    const y = (h - 28) - (socVal / 100) * plotH;
-                    if (i === 0) {
-                        ctx.moveTo(x, y);
-                    } else {
-                        ctx.lineTo(x, y);
-                    }
+                    const sVal = i * 2;
+                    const iNet = Math.max(minI, Math.min(maxI, computeNetI(sVal)));
+                    const x = padL + (sVal / 100) * plotW;
+                    const y = (h - padB) - ((iNet - minI) / (maxI - minI)) * plotH;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
                 }
                 ctx.stroke();
 
-                const dotX = 36 + (soc / 100) * plotW;
-                const dotY = (h - 28) - (soc / 100) * plotH;
+                const liveI = Math.max(minI, Math.min(maxI, computeNetI(soc)));
+                const dotX = padL + (soc / 100) * plotW;
+                const dotY = (h - padB) - ((liveI - minI) / (maxI - minI)) * plotH;
                 ctx.fillStyle = '#F4B942';
                 ctx.beginPath();
-                ctx.arc(dotX, dotY, 5.5, 0, Math.PI * 2);
+                ctx.arc(dotX, dotY, 5.2, 0, Math.PI * 2);
                 ctx.fill();
                 ctx.strokeStyle = '#134035';
-                ctx.lineWidth = 1.8;
+                ctx.lineWidth = 1.6;
                 ctx.stroke();
 
                 ctx.fillStyle = '#134035';
                 ctx.font = 'bold 10px sans-serif';
-                ctx.fillText('Zona Sehat Baterai (20% - 90% SoC)', 44, 22);
-                ctx.fillText(`SoC Saat Ini: ${soc.toFixed(0)}%`, w / 2 - 44, h - 8);
+                ctx.fillText(`I_net (${isMppt ? 'MPPT' : 'PWM'}, ${isDay ? 'Siang' : 'Malam'})`, padL + 4, 15);
+                ctx.fillText(`SoC ${soc.toFixed(0)}% | ${liveI >= 0 ? '+' : ''}${liveI.toFixed(1)}A`, w - padR - 102, 15);
+                ctx.fillText('SoC Baterai (0% - 100% | Zona Hijau 20-90%)', padL + 12, h - 7);
             }
         }
 
@@ -1676,13 +1771,28 @@
                 this.resizeObserver = null;
             }
             if (this.boundHandlers && this.boundHandlers.dom) {
-                const { dom, onPointerMove, onPointerDown, onPointerUp, onPointerLeave, onWheel } = this.boundHandlers;
+                const { dom, onPointerMove, onPointerDown, onPointerUp, onPointerCancel, onPointerLeave, onWheel, onWindowPointerUp, onVisibilityChange } = this.boundHandlers;
                 dom.removeEventListener('pointermove', onPointerMove);
                 dom.removeEventListener('pointerdown', onPointerDown);
                 dom.removeEventListener('pointerup', onPointerUp);
+                dom.removeEventListener('pointercancel', onPointerCancel);
                 dom.removeEventListener('pointerleave', onPointerLeave);
                 dom.removeEventListener('wheel', onWheel);
+                window.removeEventListener('pointerup', onWindowPointerUp);
+                document.removeEventListener('visibilitychange', onVisibilityChange);
                 this.boundHandlers = {};
+            }
+            if (this.scene) {
+                this.scene.traverse((obj) => {
+                    if (obj.geometry) obj.geometry.dispose();
+                    if (obj.material) {
+                        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                        mats.forEach((m) => {
+                            if (m.map) m.map.dispose();
+                            m.dispose();
+                        });
+                    }
+                });
             }
             if (this.renderer) {
                 this.renderer.dispose();

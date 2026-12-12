@@ -61,6 +61,7 @@
         'sulur-bunga' => 'sulur_bunga.png',
         'logo-full' => 'logo_nyakola_full.webp',
         'logo-mark' => 'logo_nyakola_mark.webp',
+        'microhydro-diagram' => 'microhydro_diagram.webp',
     ];
 
     $customAsset = null;

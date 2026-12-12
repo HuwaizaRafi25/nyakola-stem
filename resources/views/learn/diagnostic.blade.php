@@ -1,19 +1,30 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $isPreview = $isPreviewMode ?? false;
+    $canManage = $canManageModule ?? false;
+    $firstChap = $firstChapterOrder ?? 1;
+@endphp
 <div
     x-data="diagnosticFlow()"
     class="max-w-2xl mx-auto px-5 sm:px-6 py-12 lg:py-20 space-y-8"
 >
+    @if($isPreview)
+        <div class="p-4 rounded-2xl bg-nyakola-yellow/25 border border-nyakola-yellow/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="font-bold text-nyakola-forest">Mode Uji Coba Soal ({{ $user->isAdmin() ? 'Admin' : 'Mentor' }}) — Jawaban tidak dicatat ke CBM kelas.</span>
+            @if($canManage)
+                <a href="{{ route('mentor.modules.manage', $module->id) }}" class="px-3.5 py-1.5 rounded-full nyakola-btn-primary text-[11px]">Kelola Bank Soal</a>
+            @endif
+        </div>
+    @endif
+
     <div class="flex items-center justify-between gap-4">
-        <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
-            </svg>
-            <span>Kembali ke {{ $module->code }}</span>
+        <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← Kembali ke {{ $module->code }}</span>
         </a>
         <span class="text-xs font-bold uppercase tracking-widest text-nyakola-fresh">
-            {{ $phase === 'post' ? 'Evaluasi Akhir Pemahaman' : 'Cek Pemahaman Awal' }}
+            {{ $isPreview ? 'Pratinjau Soal CBM' : ($phase === 'post' ? 'Evaluasi Akhir Pemahaman' : 'Cek Pemahaman Awal') }}
         </span>
     </div>
 
@@ -25,8 +36,8 @@
             <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Belum Ada Soal Diagnostik pada Modul Ini</h1>
             <p class="text-sm text-nyakola-forest/75 hc-muted">Kamu bisa langsung mulai membaca Bab 01 atau membuka Studio Simulasi.</p>
             <div class="pt-2">
-                <a href="{{ url('/modul/' . $module->slug . '/bab/1') }}" class="inline-flex px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                    Mulai Membaca Bab 01
+                <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="inline-flex px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                    Mulai Membaca Bab {{ str_pad($firstChap, 2, '0', STR_PAD_LEFT) }}
                 </a>
             </div>
         </div>
@@ -162,9 +173,10 @@
                             </span>
                             <h2 class="font-display font-extrabold text-3xl text-white" x-text="result.correct_count + ' dari ' + result.total_questions + ' Tepat (' + result.score + '%)'"></h2>
                             <p class="text-xs sm:text-sm text-nyakola-mint/85 leading-relaxed">
-                                <span x-show="result.phase === 'post' && result.previous_pre_score !== null" x-text="'Skormu berkembang dari ' + result.previous_pre_score + '% (Cek Awal) menjadi ' + result.score + '%! '"></span>
-                                <span x-show="result.email_dispatched">Rapor belajar dan pengingat kurva lupa telah dikirim ke Kotak Suratmu.</span>
-                                <span x-show="!result.email_dispatched">Masuk dengan akunmu kapan saja agar progres dan rapor email tersimpan otomatis.</span>
+                                <span x-show="result.preview_mode">Mode pratinjau pendidik: hasil uji coba ini tidak disimpan ke database CBM siswa.</span>
+                                <span x-show="!result.preview_mode && result.phase === 'post' && result.previous_pre_score !== null" x-text="'Skormu berkembang dari ' + result.previous_pre_score + '% (Cek Awal) menjadi ' + result.score + '%! '"></span>
+                                <span x-show="!result.preview_mode && result.email_dispatched">Rapor belajar dan pengingat kurva lupa telah dikirim ke Kotak Suratmu.</span>
+                                <span x-show="!result.preview_mode && !result.email_dispatched">Masuk dengan akunmu kapan saja agar progres dan rapor email tersimpan otomatis.</span>
                             </p>
                         </div>
                     </div>
@@ -193,11 +205,11 @@
                             Lihat Rapor di Kotak Surat Email
                         </a>
                         <div class="flex flex-wrap items-center gap-3 ml-auto">
-                            <a href="{{ url('/modul/' . $module->slug . '/bab/1') }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                                Lanjut Membaca Bab 01
+                            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                                {{ $isPreview ? 'Pratinjau Bab Materi' : 'Lanjut Membaca Bab ' . str_pad($firstChap, 2, '0', STR_PAD_LEFT) }}
                             </a>
                             <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="px-6 py-3.5 rounded-full nyakola-btn-secondary text-sm">
-                                Buka Studio Simulasi
+                                {{ $isPreview ? 'Pratinjau Studio Simulasi' : 'Buka Studio Simulasi' }}
                             </a>
                         </div>
                     </div>
@@ -215,6 +227,7 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
+    @if(!($isPreviewMode ?? false))
     (function () {
         const tourKey = 'nyakola_tour_cbm_v1_' + @json((string) (auth()->id() ?? 'guest'));
         document.addEventListener('DOMContentLoaded', () => {
@@ -251,11 +264,12 @@
             }, 750);
         });
     })();
+    @endif
 </script>
 <script>
     function diagnosticFlow() {
         return {
-            questions: @js($module->diagnosticQuestions->values()),
+            questions: @js($safeQuestions),
             phase: @js($phase),
             currentIndex: 0,
             answers: {},
@@ -284,7 +298,7 @@
                         headers: {
                             'Content-Type': 'application/json',
                             'Accept': 'application/json',
-                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
                         },
                         body: JSON.stringify({
                             phase: this.phase,
@@ -292,19 +306,22 @@
                             confidences: this.confidences
                         })
                     });
-                    this.result = await res.json();
-                    const reduceMotion = document.body.classList.contains('reduced-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                    if (window._lenis && !reduceMotion) {
-                        window._lenis.scrollTo(0, { duration: 0.9 });
-                    } else {
-                        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || data.status !== 'ok') {
+                        throw new Error(data.message || 'Gagal memproses jawaban diagnostik.');
                     }
+                    this.result = data;
+                    const reduceMotion = document.body.classList.contains('reduced-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
                     if (window.nyakolaToast) {
-                        window.nyakolaToast('Pemetaan Selesai', 'Analisis pemahamanmu dan rapor email telah siap.');
+                        window.nyakolaToast(
+                            data.preview_mode ? 'Pratinjau Selesai' : 'Pemetaan Selesai',
+                            data.preview_mode ? 'Hasil pratinjau tampil tanpa mengubah data CBM kelas.' : 'Analisis pemahamanmu telah siap.'
+                        );
                     }
                 } catch (e) {
                     if (window.nyakolaToast) {
-                        window.nyakolaToast('Gangguan Koneksi', 'Silakan coba kirim ulang jawabanmu.');
+                        window.nyakolaToast('Gagal Mengirim', e?.message || 'Silakan coba kirim ulang jawabanmu.', 'error');
                     }
                 } finally {
                     this.submitting = false;

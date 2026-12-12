@@ -31,20 +31,22 @@ class AdminController extends Controller
 
         $pendingModules = $modules->where('status', 'pending_review');
         $users = User::orderBy('id')->get();
+        $pendingMentors = $users->where('mentor_request_status', 'pending')->where('role', 'student')->values();
         $forumCategories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
         $forumThreads = ForumThread::with(['category', 'user'])->withCount('replies')->latest()->take(20)->get();
-        $discussions = Discussion::with(['user', 'module'])->latest()->take(15)->get();
+        $discussions = Discussion::with(['user', 'module'])->latest()->take(20)->get();
         $activityLogs = ActivityLog::latest()->take(35)->get();
 
         $geminiStatus = Cache::get('nyakola_gemini_last_status', NyakolaSystemService::hasGeminiKey() ? 'configured' : 'unconfigured');
 
         $health = [
-            'gemini_ready' => NyakolaSystemService::hasGeminiKey() && ! str_starts_with((string) $geminiStatus, 'http_401') && ! str_starts_with((string) $geminiStatus, 'http_403'),
+            'gemini_ready' => NyakolaSystemService::isGeminiStatusHealthy((string) $geminiStatus),
             'gemini_status' => $geminiStatus,
-            'gemini_model' => config('services.gemini.model', 'gemini-flash-latest'),
+            'gemini_model' => config('services.gemini.model', 'gemini-2.5-flash'),
             'users_count' => $users->count(),
             'modules_published' => $modules->where('status', 'published')->count(),
             'pending_count' => $pendingModules->count(),
+            'pending_mentors_count' => $pendingMentors->count(),
             'attempts_count' => UserQuestionAttempt::count(),
             'ai_logs_count' => AiChatLog::count(),
             'emails_count' => EmailLog::count(),
@@ -55,6 +57,7 @@ class AdminController extends Controller
             'activeTab',
             'modules',
             'pendingModules',
+            'pendingMentors',
             'users',
             'forumCategories',
             'forumThreads',
@@ -99,9 +102,9 @@ class AdminController extends Controller
     public function updateModule(Request $request, Module $module)
     {
         $data = $request->validate([
-            'title' => ['required', 'string', 'max:180'],
+            'title' => ['required', 'string', 'min:4', 'max:180'],
             'status' => ['required', 'in:draft,pending_review,published,coming_soon'],
-            'video_url' => ['nullable', 'string', 'max:255'],
+            'video_url' => ['nullable', 'string', 'max:255', 'regex:/^(\/[A-Za-z0-9._\-\/]+|https:\/\/[^\s]+)$/'],
         ]);
 
         $module->update($data);
@@ -121,6 +124,7 @@ class AdminController extends Controller
     public function deleteModule(Module $module)
     {
         $code = $module->code;
+        $moduleId = $module->id;
         $module->delete();
         Cache::forget('nyakola_landing_stats');
 
@@ -129,7 +133,7 @@ class AdminController extends Controller
             'module.deleted',
             "Menghapus modul {$code} dari katalog.",
             'Module',
-            $module->id
+            $moduleId
         );
 
         return back()->with('status', "Modul {$code} berhasil dihapus.");
@@ -168,7 +172,18 @@ class AdminController extends Controller
     public function updateUserRole(Request $request, User $targetUser)
     {
         $data = $request->validate(['role' => ['required', 'in:student,mentor,admin']]);
-        $targetUser->update(['role' => $data['role']]);
+
+        if ($targetUser->id === Auth::id() && $data['role'] !== 'admin') {
+            return back()->withErrors([
+                'role' => 'Tidak dapat menurunkan peran akun Administrator yang sedang Anda gunakan.',
+            ]);
+        }
+
+        $update = ['role' => $data['role']];
+        if ($data['role'] === 'mentor' && $targetUser->mentor_request_status === 'pending') {
+            $update['mentor_request_status'] = 'approved';
+        }
+        $targetUser->update($update);
 
         NyakolaSystemService::logActivity(
             Auth::user(),
@@ -181,12 +196,62 @@ class AdminController extends Controller
         return back()->with('status', "Peran {$targetUser->name} diubah menjadi {$data['role']}.");
     }
 
+    public function approveMentorRequest(User $targetUser)
+    {
+        $targetUser->update([
+            'role' => 'mentor',
+            'mentor_request_status' => 'approved',
+            'avatar_code' => 'aru-cendrawasih',
+        ]);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'user.mentor_approved',
+            "Administrator menyetujui pengajuan peran Mentor untuk {$targetUser->name}.",
+            'User',
+            $targetUser->id
+        );
+
+        $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;border-radius:14px;">'
+            . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">VERIFIKASI MENTOR NYAKOLA</p>'
+            . '<h2 style="margin:0 0 10px;">Akun Mentor Kamu Telah Disetujui!</h2>'
+            . '<p style="line-height:1.6;">Selamat, <strong>' . e($targetUser->name) . '</strong>. Pengajuan peran Pendidik / Mentor telah disetujui Administrator. Kamu kini dapat mengakses Studio Mentor dan menyusun modul STEM baru.</p>'
+            . '</div>';
+
+        NyakolaSystemService::sendAndLogEmail(
+            $targetUser,
+            'module_approval',
+            '[NYAKOLA] Pengajuan Peran Mentor Disetujui',
+            $html
+        );
+
+        return back()->with('status', "Pengajuan Mentor untuk {$targetUser->name} telah disetujui.");
+    }
+
+    public function rejectMentorRequest(User $targetUser)
+    {
+        $targetUser->update([
+            'mentor_request_status' => 'rejected',
+        ]);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'user.mentor_rejected',
+            "Administrator menolak pengajuan peran Mentor untuk {$targetUser->name}.",
+            'User',
+            $targetUser->id
+        );
+
+        return back()->with('status', "Pengajuan Mentor untuk {$targetUser->name} ditolak (akun tetap aktif sebagai Pelajar).");
+    }
+
     public function deleteUser(User $targetUser)
     {
         if ($targetUser->id === Auth::id()) {
             return back()->with('status', 'Tidak dapat menghapus akun yang sedang digunakan.');
         }
         $name = $targetUser->name;
+        $targetId = $targetUser->id;
         $targetUser->delete();
 
         NyakolaSystemService::logActivity(
@@ -194,7 +259,7 @@ class AdminController extends Controller
             'user.deleted',
             "Menghapus akun pengguna {$name}.",
             'User',
-            $targetUser->id
+            $targetId
         );
 
         return back()->with('status', "Akun {$name} berhasil dihapus.");
@@ -228,14 +293,16 @@ class AdminController extends Controller
     public function deleteForumCategory(ForumCategory $category)
     {
         $name = $category->name;
+        $catId = $category->id;
         $category->delete();
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
             'forum.category_deleted',
             "Menghapus kanal tema Balai Karsa: {$name}.",
             'ForumCategory',
-            $category->id
+            $catId
         );
 
         return back()->with('status', "Tema \"{$name}\" berhasil dihapus.");
@@ -243,27 +310,47 @@ class AdminController extends Controller
 
     public function togglePinThread(ForumThread $thread)
     {
-        $thread->update(['is_pinned' => !$thread->is_pinned]);
+        $thread->update(['is_pinned' => ! $thread->is_pinned]);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'forum.thread_pinned',
+            "Mengubah status sematan topik Balai Karsa: {$thread->title}.",
+            'ForumThread',
+            $thread->id
+        );
+
         return back()->with('status', 'Status sematan topik diperbarui.');
     }
 
     public function toggleLockThread(ForumThread $thread)
     {
-        $thread->update(['is_locked' => !$thread->is_locked]);
+        $thread->update(['is_locked' => ! $thread->is_locked]);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'forum.thread_locked',
+            "Mengubah status kunci topik Balai Karsa: {$thread->title}.",
+            'ForumThread',
+            $thread->id
+        );
+
         return back()->with('status', 'Status kunci topik diperbarui.');
     }
 
     public function deleteThread(ForumThread $thread)
     {
         $title = $thread->title;
+        $threadId = $thread->id;
         $thread->delete();
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
             'forum.thread_deleted',
             "Menghapus topik Balai Karsa: {$title}.",
             'ForumThread',
-            $thread->id
+            $threadId
         );
 
         return back()->with('status', 'Topik diskusi berhasil dihapus.');
@@ -271,7 +358,17 @@ class AdminController extends Controller
 
     public function deleteDiscussion(Discussion $discussion)
     {
+        $discussionId = $discussion->id;
         $discussion->delete();
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'discussion.deleted',
+            "Administrator menghapus komentar Ruang Karsa #{$discussionId}.",
+            'Discussion',
+            $discussionId
+        );
+
         return back()->with('status', 'Komentar Ruang Karsa berhasil dihapus.');
     }
 }
