@@ -358,7 +358,8 @@
                 @if($isLanding)
                     <div class="pt-16 pb-8 lg:pt-20 flex flex-col items-center text-center gap-4">
                         <p class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-nyakola-forest leading-tight text-balance max-w-3xl hc-ink">
-                            Belajar agar nyakola — paham ilmunya, terasa manfaatnya.
+                            <span class="lg:block">Mulai dari rasa penasaran,</span>
+                            <span class="lg:block">lanjut sampai paham.</span>
                         </p>
                         <p class="text-base text-nyakola-forest/80 hc-muted">Gratis untuk siapa saja yang ingin mulai belajar.</p>
                         <a href="{{ $authUser ? $workspaceUrl : route('modules.index') }}" class="mt-2 inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">

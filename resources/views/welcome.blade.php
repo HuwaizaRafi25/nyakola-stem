@@ -1,5 +1,20 @@
 @extends('layouts.app')
 
+@push('styles')
+    <style>
+        .reveal-pending > li { opacity: 0; transform: translateY(18px); }
+        .reveal-run > li { transition: opacity 850ms cubic-bezier(0.16, 1, 0.3, 1), transform 850ms cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-run > li:nth-child(2) { transition-delay: 240ms; }
+        .reveal-run > li:nth-child(3) { transition-delay: 480ms; }
+
+        body.reduced-motion .reveal-pending > li { opacity: 1; transform: none; }
+
+        @media print {
+            .reveal-pending > li { opacity: 1; transform: none; }
+        }
+    </style>
+@endpush
+
 @section('content')
 @php
     $visitor = auth()->user();
@@ -57,9 +72,10 @@
         [
             'number' => '01',
             'title' => 'Cek Awal & Tahu',
-            'body' => 'Sebelum mulai, kamu menjawab beberapa soal singkat beserta seberapa yakin kamu dengan jawaban tersebut—tanpa memengaruhi nilai akhir. Setelah itu, Raka membantumu memahami konsep lewat analogi sehari-hari.',
+            'body' => 'Sebelum mulai, jawab beberapa soal singkat dan tingkat keyakinanmu—tanpa memengaruhi nilai. Setelah itu, Raka menjelaskan konsep lewat analogi sehari-hari.',
             'art' => 'raka-teaching',
             'alt' => 'Raka si Komodo',
+            'fit' => '',
         ],
         [
             'number' => '02',
@@ -67,24 +83,28 @@
             'body' => 'Ubah konsep menjadi pengalaman langsung. Atur sendiri variabel di ruang simulasi interaktif hingga cara kerjanya benar-benar terbukti.',
             'art' => 'bara-digital',
             'alt' => 'Bara si Badak Jawa',
+            'fit' => '',
         ],
         [
             'number' => '03',
             'title' => 'Berdampak lewat Misi Nyata',
             'body' => 'Tuntaskan misi mandiri berbasis permasalahan sekitar, lengkap dengan pembahasan jawaban dan refleksi agar ilmu yang dipelajari terasa manfaatnya.',
-            'art' => null,
-            'alt' => null,
+            'art' => 'aru-digital',
+            'alt' => 'Aru si Cendrawasih',
+            // Gambar Aru punya ruang kosong lebih lebar, jadi diperbesar agar setara Raka dan Bara.
+            'fit' => 'origin-bottom scale-[1.2] translate-y-1.5 max-lg:translate-y-1',
         ],
     ];
 @endphp
 
 <div>
     {{-- Hero --}}
-    <section class="pt-10 pb-16 lg:pt-14 lg:pb-24">
+    <section class="pt-10 pb-16 lg:pt-14">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div class="flex flex-col gap-6">
                 <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.4rem] text-nyakola-forest leading-[1.08] text-balance hc-ink">
-                    Belajar STEM Bukan Sekadar Hafal, Melainkan Paham hingga Berdampak.
+                    Belajar STEM Bukan Sekadar Hafal, Melainkan Paham hingga
+                    <span class="relative inline-block whitespace-nowrap">Berdampak.<svg class="absolute left-0 top-full w-full h-3 fill-nyakola-yellow pointer-events-none" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 9C48 3.5 122 .6 196 1.6c3.8.3 4 4.4.4 4.8C128 6.6 62 8.6 4 11.8.8 12-.4 9.4 2 9Z"/></svg></span>
                 </h1>
                 <p class="text-base sm:text-lg text-nyakola-forest/85 leading-relaxed max-w-xl hc-muted">
                     Platform belajar STEM gratis untuk pelajar SMA—mengubah rumus Sains, Teknologi, Teknik, dan Matematika dari dasar Kelas 10 hingga inovasi Kelas 12 menjadi pemahaman nyata lewat analogi sehari-hari, Lab 3D, dan misi pemecahan masalah.
@@ -178,7 +198,7 @@
     </section>
 
     {{-- Peta alur belajar: tiga jenjang disusun seperti sawah berundak --}}
-    <section class="py-16 lg:py-24">
+    <section class="pt-6 pb-16 lg:pb-20">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
             <div class="max-w-2xl flex flex-col gap-4">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
@@ -189,7 +209,7 @@
                 </p>
             </div>
 
-            <ol class="grid grid-cols-1 lg:grid-cols-3 lg:items-end lg:-mt-6">
+            <ol data-reveal-stairs class="grid grid-cols-1 lg:grid-cols-3 lg:items-end">
                 @foreach($stages as $stage)
                     <li class="flex flex-col gap-3 p-7 sm:p-9 {{ $stage['surface'] }}">
                         <h3 class="font-display font-extrabold text-2xl {{ $stage['heading'] }}">{{ $stage['title'] }}</h3>
@@ -230,8 +250,14 @@
         </div>
     </section>
 
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center gap-4 sm:gap-6" aria-hidden="true">
+        <span class="h-px flex-1 bg-linear-to-r from-transparent to-nyakola-forest/20"></span>
+        <x-nyakola-art name="sulur-flora" alt="" width="960" height="320" class="h-11 w-auto shrink-0 opacity-85" />
+        <span class="h-px flex-1 bg-linear-to-l from-transparent to-nyakola-forest/20"></span>
+    </div>
+
     {{-- Cara belajar --}}
-    <section class="py-16 lg:py-24">
+    <section class="pt-16 pb-20 lg:pt-20 lg:pb-32">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
             <div class="max-w-2xl flex flex-col gap-4">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
@@ -246,14 +272,10 @@
                 @foreach($steps as $step)
                     <li class="flex flex-col gap-3">
                         <div class="hidden lg:flex h-20 items-end">
-                            @if($step['art'])
-                                <x-nyakola-art :name="$step['art']" :alt="$step['alt']" loading="lazy" class="w-20 h-20" />
-                            @endif
+                            <x-nyakola-art :name="$step['art']" :alt="$step['alt']" loading="lazy" class="w-20 h-20 {{ $step['fit'] }}" />
                         </div>
                         <div class="flex items-center gap-4 lg:border-t-2 lg:border-nyakola-forest lg:pt-5">
-                            @if($step['art'])
-                                <x-nyakola-art :name="$step['art']" :alt="$step['alt']" loading="lazy" class="w-14 h-14 lg:hidden" />
-                            @endif
+                            <x-nyakola-art :name="$step['art']" :alt="$step['alt']" loading="lazy" class="w-14 h-14 lg:hidden {{ $step['fit'] }}" />
                             <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $step['number'] }} · {{ $step['title'] }}</h3>
                         </div>
                         <p class="text-[0.95rem] text-nyakola-forest/80 leading-relaxed max-w-prose hc-muted">{{ $step['body'] }}</p>
@@ -264,7 +286,7 @@
     </section>
 
     {{-- Balai Karsa --}}
-    <section class="mt-8 py-16 lg:py-20 bg-nyakola-mint hc-panel">
+    <section class="mt-8 py-20 lg:py-28 bg-nyakola-mint hc-panel">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div class="flex flex-col gap-6">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
@@ -298,4 +320,30 @@
         </div>
     </section>
 </div>
+
+{{-- Kartu tangga muncul berurutan. Skrip ini yang menyembunyikannya, jadi tanpa JS kartu tetap terlihat. --}}
+<script>
+    (() => {
+        const stairs = document.querySelector('[data-reveal-stairs]');
+
+        if (!stairs || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            const alreadyPassed = entry.boundingClientRect.bottom < 0;
+
+            if (entry.intersectionRatio < 0.2 && !alreadyPassed) {
+                return;
+            }
+
+            observer.disconnect();
+            stairs.classList.add('reveal-run');
+            stairs.classList.remove('reveal-pending');
+        }, { threshold: 0.2, rootMargin: '0px 0px -60px 0px' });
+
+        stairs.classList.add('reveal-pending');
+        observer.observe(stairs);
+    })();
+</script>
 @endsection
