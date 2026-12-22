@@ -86,3 +86,43 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::delete('/forum/topik/{thread}', [AdminController::class, 'deleteThread'])->name('forum.threads.delete');
     Route::delete('/diskusi/{discussion}', [AdminController::class, 'deleteDiscussion'])->name('discussions.delete');
 });
+// ========================================
+// NYAKOLA - SAINS KELAS 10 (S10)
+// ========================================
+
+Route::middleware(['auth'])->prefix('sains/10')->group(function () {
+
+    Route::get('/', function () {
+        return redirect('/sains/10/index.html');
+    })->name('sains10.index');
+
+    Route::get('/{file}', function (string $file) {
+
+        $allowedFiles = [
+            'index.html',
+            'besaran-pengukuran.html',
+            'vektor.html',
+            'kinematika.html',
+            'hukum-newton.html',
+        ];
+
+        abort_unless(in_array($file, $allowedFiles, true), 404);
+
+        $path = resource_path('nyakola-sains-10/' . $file);
+
+        abort_unless(is_file($path), 404);
+
+        return response()->file($path, [
+            'Content-Type' => 'text/html; charset=UTF-8',
+        ]);
+
+    })->name('sains10.chapter');
+
+});
+
+// Kompatibilitas untuk tautan yang pernah dibagikan.
+Route::middleware('auth')->group(function () {
+    Route::get('/fisika', fn () => redirect()->route('sains10.index'));
+    Route::get('/fisika/{file}', fn (string $file) => redirect()->route('sains10.chapter', ['file' => $file]))
+        ->whereIn('file', ['index.html', 'besaran-pengukuran.html', 'vektor.html', 'kinematika.html', 'hukum-newton.html']);
+});
