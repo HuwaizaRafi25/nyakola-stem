@@ -23,6 +23,14 @@
         </div>
     </header>
 
+    @if($errors->any())
+        <div class="rounded-2xl bg-rose-50 border border-rose-200 px-5 py-4 text-xs font-semibold text-rose-900 space-y-1">
+            @foreach($errors->all() as $err)
+                <p>• {{ $err }}</p>
+            @endforeach
+        </div>
+    @endif
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <aside class="lg:col-span-3">
             <nav class="nyakola-surface rounded-3xl p-3 flex lg:flex-col gap-1.5 overflow-x-auto" aria-label="Menu Admin">
@@ -41,8 +49,10 @@
                         class="px-4 py-3 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center justify-between gap-2 transition {{ $activeTab === $key ? 'bg-nyakola-forest text-nyakola-yellow shadow-sm' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
                     >
                         <span>{{ $label }}</span>
-                        @if($key === 'ringkasan' && $health['pending_count'] > 0)
-                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $health['pending_count'] }}</span>
+                        @if($key === 'ringkasan' && ($health['pending_count'] + ($health['pending_mentors_count'] ?? 0)) > 0)
+                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $health['pending_count'] + ($health['pending_mentors_count'] ?? 0) }}</span>
+                        @elseif($key === 'pengguna' && ($health['pending_mentors_count'] ?? 0) > 0)
+                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $health['pending_mentors_count'] }}</span>
                         @endif
                     </a>
                 @endforeach
@@ -102,6 +112,35 @@
                         <p class="text-sm text-nyakola-forest/75 hc-muted">Seluruh pengajuan modul Mentor telah ditinjau.</p>
                     @endforelse
                 </div>
+
+                @if(isset($pendingMentors) && $pendingMentors->isNotEmpty())
+                    <div class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-5 border-2 border-nyakola-yellow/60">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Verifikasi RBAC Pendidik</span>
+                            <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Pengajuan Akun Mentor Menunggu Persetujuan ({{ $pendingMentors->count() }})</h2>
+                        </div>
+                        <div class="space-y-3">
+                            @foreach($pendingMentors as $pmUser)
+                                <div class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
+                                    <div>
+                                        <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $pmUser->name }}</span>
+                                        <span class="text-xs text-nyakola-forest/70 hc-muted">{{ $pmUser->email }} • {{ $pmUser->institution }}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <form action="{{ route('admin.users.approve-mentor', $pmUser->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-xs">Setujui Mentor</button>
+                                        </form>
+                                        <form action="{{ route('admin.users.reject-mentor', $pmUser->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="px-3.5 py-2 rounded-full bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-xs font-bold transition">Tolak</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @endif
 
             @if($activeTab === 'modul')
@@ -148,20 +187,40 @@
             @endif
 
             @if($activeTab === 'pengguna')
+                @if(isset($pendingMentors) && $pendingMentors->isNotEmpty())
+                    <div class="nyakola-surface rounded-[2rem] p-7 space-y-4 border-2 border-nyakola-yellow/60">
+                        <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Antrean Verifikasi Mentor ({{ $pendingMentors->count() }})</h2>
+                        <div class="space-y-2.5">
+                            @foreach($pendingMentors as $pmUser)
+                                <div class="p-4 rounded-2xl bg-nyakola-cream/75 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
+                                    <div>
+                                        <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $pmUser->name }}</span>
+                                        <span class="text-xs text-nyakola-forest/70 hc-muted">{{ $pmUser->email }} • {{ $pmUser->institution }}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <form action="{{ route('admin.users.approve-mentor', $pmUser->id) }}" method="POST">@csrf<button type="submit" class="px-4 py-1.5 rounded-full nyakola-btn-primary text-xs">Setujui</button></form>
+                                        <form action="{{ route('admin.users.reject-mentor', $pmUser->id) }}" method="POST">@csrf<button type="submit" class="px-3.5 py-1.5 rounded-full bg-rose-50 text-rose-800 text-xs font-bold">Tolak</button></form>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
                 <div class="nyakola-surface-mint rounded-[2rem] p-7 space-y-4">
                     <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Tambah Pengguna Baru</h2>
                     <form action="{{ route('admin.users.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
                         @csrf
-                        <input type="text" name="name" required placeholder="Nama Lengkap" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="email" name="email" required placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="text" name="institution" required value="Polman Bandung" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                        <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama Lengkap" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                        <input type="email" name="email" value="{{ old('email') }}" required placeholder="Email" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                        <input type="text" name="institution" value="{{ old('institution', 'Polman Bandung') }}" required class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                         <select name="role" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
-                            <option value="student">Pelajar</option>
-                            <option value="mentor">Mentor</option>
-                            <option value="admin">Admin</option>
+                            <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Pelajar</option>
+                            <option value="mentor" {{ old('role') === 'mentor' ? 'selected' : '' }}>Mentor</option>
+                            <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                         </select>
                         <div class="flex gap-2">
-                            <input type="password" name="password" required placeholder="Sandi (6+)" class="w-full px-3 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                            <input type="password" name="password" minlength="6" required placeholder="Sandi (6+)" class="w-full px-3 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                             <button type="submit" class="px-4 py-2.5 rounded-xl nyakola-btn-primary shrink-0">Tambah</button>
                         </div>
                     </form>
@@ -173,20 +232,27 @@
                         @foreach($users as $u)
                             <div class="p-4 rounded-2xl bg-nyakola-cream/75 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
                                 <div>
-                                    <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $u->name }}</span>
+                                    <span class="font-bold text-sm text-nyakola-forest block hc-ink">
+                                        {{ $u->name }}
+                                        @if($u->id === auth()->id())
+                                            <span class="ml-1 px-2 py-0.5 rounded-full bg-nyakola-mint text-[10px] text-nyakola-forest">Akun Aktif</span>
+                                        @endif
+                                    </span>
                                     <span class="text-xs text-nyakola-forest/65 hc-muted">{{ $u->email }} • {{ $u->institution }}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
-                                    <form action="{{ route('admin.users.role', $u->id) }}" method="POST" class="flex items-center gap-1.5 text-xs">
-                                        @csrf
-                                        <select name="role" class="px-3 py-1.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
-                                            <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Pelajar</option>
-                                            <option value="mentor" {{ $u->role === 'mentor' ? 'selected' : '' }}>Mentor</option>
-                                            <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin</option>
-                                        </select>
-                                        <button type="submit" class="px-3.5 py-1.5 rounded-xl nyakola-btn-secondary text-xs">Ubah</button>
-                                    </form>
-                                    @if($u->id !== auth()->id())
+                                    @if($u->id === auth()->id())
+                                        <span class="px-3 py-1.5 rounded-xl bg-nyakola-forest text-nyakola-yellow text-xs font-bold">Administrator</span>
+                                    @else
+                                        <form action="{{ route('admin.users.role', $u->id) }}" method="POST" class="flex items-center gap-1.5 text-xs">
+                                            @csrf
+                                            <select name="role" class="px-3 py-1.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
+                                                <option value="student" {{ $u->role === 'student' ? 'selected' : '' }}>Pelajar</option>
+                                                <option value="mentor" {{ $u->role === 'mentor' ? 'selected' : '' }}>Mentor</option>
+                                                <option value="admin" {{ $u->role === 'admin' ? 'selected' : '' }}>Admin</option>
+                                            </select>
+                                            <button type="submit" class="px-3.5 py-1.5 rounded-xl nyakola-btn-secondary text-xs">Ubah</button>
+                                        </form>
                                         <form action="{{ route('admin.users.delete', $u->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Akun {{ $u->name }}?', 'Akun dan seluruh progres belajarnya akan dihapus dari sistem.')">
                                             @csrf
                                             @method('DELETE')
@@ -242,6 +308,27 @@
                                 </div>
                             </div>
                         @endforeach
+                    </div>
+                </div>
+
+                <div class="nyakola-surface rounded-[2rem] p-7 space-y-4">
+                    <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Moderasi Diskusi Ruang Karsa Modul ({{ $discussions->count() }})</h2>
+                    <div class="space-y-3">
+                        @forelse($discussions as $disc)
+                            <div class="p-4 rounded-2xl bg-nyakola-cream/75 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-start justify-between gap-3 hc-panel">
+                                <div class="space-y-1">
+                                    <span class="text-[11px] font-bold text-nyakola-fresh">{{ $disc->module->code ?? 'Modul' }} • {{ $disc->user->name ?? 'Pengguna' }} • {{ $disc->created_at->diffForHumans() }}</span>
+                                    <p class="text-xs text-nyakola-forest/85 leading-relaxed hc-ink">{{ $disc->body }}</p>
+                                </div>
+                                <form action="{{ route('admin.discussions.delete', $disc->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Komentar Ruang Karsa?', 'Komentar diskusi modul ini akan dihapus permanen.')" class="shrink-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-xs font-bold transition">Hapus</button>
+                                </form>
+                            </div>
+                        @empty
+                            <p class="text-xs text-nyakola-forest/70 hc-muted">Belum ada komentar Ruang Karsa yang tercatat.</p>
+                        @endforelse
                     </div>
                 </div>
             @endif

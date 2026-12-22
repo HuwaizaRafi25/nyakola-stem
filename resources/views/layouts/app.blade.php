@@ -21,15 +21,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://unpkg.com">
     @if(request()->routeIs('home'))
         <link rel="preload" as="image" href="{{ asset('images/nyakola/footer-eco-nusantara.webp') }}" type="image/webp">
     @endif
 
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    @if(!request()->routeIs('learn.simulation'))
-        <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
-    @endif
 
     @if(file_exists(public_path('build/manifest.json')))
         @vite(['resources/css/app.css'])
@@ -59,30 +55,12 @@
         </script>
     @endif
 
-    <script type="speculationrules">
-    {
-        "prerender": [
-            {
-                "where": {
-                    "and": [
-                        { "href_matches": "/*" },
-                        { "not": { "href_matches": "/logout" } },
-                        { "not": { "href_matches": "/auth/*" } }
-                    ]
-                },
-                "eagerness": "moderate"
-            }
-        ]
-    }
-    </script>
-
     <link rel="stylesheet" href="{{ asset('css/nyakola.css') }}?v={{ filemtime(public_path('css/nyakola.css')) }}">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     @stack('styles')
 </head>
 <body
     x-data="nyakolaShell()"
-    x-init="init()"
     :class="{
         'high-contrast': prefs.highContrast,
         'dyslexia-mode': prefs.dyslexia,
@@ -94,6 +72,7 @@
         $isStudioRoute = request()->routeIs('learn.simulation');
         $isLanding = request()->routeIs('home');
         $authUser = auth()->user();
+        $demoLoginEnabled = config('nyakola.demo_login_enabled', true);
         $workspaceUrl = $authUser
             ? ($authUser->isAdmin() ? route('admin.dashboard') : ($authUser->isMentor() ? route('mentor.dashboard') : route('dashboard')))
             : route('login');
@@ -112,18 +91,27 @@
                 x-transition:leave="transition ease-in duration-200"
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
-                class="pointer-events-auto rounded-2xl bg-nyakola-forest text-nyakola-cream px-5 py-4 shadow-2xl border border-nyakola-yellow/40 flex items-start gap-3.5"
+                :class="toast.type === 'error'
+                    ? 'bg-rose-950 text-rose-50 border-rose-400/50'
+                    : 'bg-nyakola-forest text-nyakola-cream border-nyakola-yellow/40'"
+                class="pointer-events-auto rounded-2xl px-5 py-4 shadow-2xl border flex items-start gap-3.5"
             >
-                <div class="w-8 h-8 rounded-full bg-nyakola-yellow/15 text-nyakola-yellow flex items-center justify-center shrink-0 mt-0.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div
+                    :class="toast.type === 'error' ? 'bg-rose-500/20 text-rose-300' : 'bg-nyakola-yellow/15 text-nyakola-yellow'"
+                    class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
+                >
+                    <svg x-show="toast.type !== 'error'" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <svg x-show="toast.type === 'error'" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86l-7.5 13A2 2 0 004.5 20h15a2 2 0 001.71-3.14l-7.5-13a2 2 0 00-3.42 0z"/>
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p class="font-display font-bold text-sm text-nyakola-yellow" x-text="toast.title"></p>
-                    <p class="text-xs text-nyakola-mint/90 mt-0.5 leading-relaxed" x-text="toast.message"></p>
+                    <p class="font-display font-bold text-sm" :class="toast.type === 'error' ? 'text-rose-200' : 'text-nyakola-yellow'" x-text="toast.title"></p>
+                    <p class="text-xs opacity-90 mt-0.5 leading-relaxed" x-text="toast.message"></p>
                 </div>
-                <button type="button" @click="dismissToast(toast.id)" class="text-nyakola-mint/60 hover:text-white p-1" aria-label="Tutup notifikasi">
+                <button type="button" @click="dismissToast(toast.id)" class="opacity-65 hover:opacity-100 p-1" aria-label="Tutup notifikasi">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -133,12 +121,12 @@
     </div>
 
     @if(!$isStudioRoute)
-        <header class="sticky top-0 z-40 bg-nyakola-paper/90 backdrop-blur-md border-b border-nyakola-forest/10 hc-panel">
+        <header class="sticky top-0 z-40 bg-nyakola-paper/95 border-b border-nyakola-forest/10 shadow-sm hc-panel">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
                 <a href="{{ $authUser ? $workspaceUrl : url('/') }}" class="flex items-center gap-2.5 group focus:outline-none">
-                    <div class="px-2.5 py-1.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/10 shadow-sm group-hover:scale-[1.03] transition-transform hc-panel flex items-center">
+                    <div class="nyakola-logo-pill px-2.5 py-1.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/10 shadow-sm group-hover:scale-[1.03] transition-transform flex items-center">
                         @if(file_exists(public_path('images/nyakola/logo_nyakola_full.webp')))
-                            <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}" alt="NYAKOLA" class="h-7 sm:h-8 w-auto object-contain select-none">
+                            <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}?v={{ filemtime(public_path('images/nyakola/logo_nyakola_full.webp')) }}" alt="NYAKOLA" class="h-7 sm:h-8 w-auto object-contain select-none">
                         @else
                             <span class="font-display font-extrabold text-xl tracking-tight text-nyakola-forest leading-none hc-ink">NYAKOLA</span>
                         @endif
@@ -153,19 +141,23 @@
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
                     @auth
                         @if($authUser->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('admin') && !request('tab') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
-                                Ringkasan & Kurasi
+                            @php $adminTab = request('tab', 'ringkasan'); @endphp
+                            <a href="{{ route('admin.dashboard') }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('admin') && $adminTab === 'ringkasan' ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                                Ringkasan &amp; Kurasi
                             </a>
-                            <a href="{{ route('admin.dashboard', ['tab' => 'modul']) }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request('tab') === 'modul' ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                            <a href="{{ route('admin.dashboard', ['tab' => 'modul']) }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('admin') && $adminTab === 'modul' ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
                                 Manajemen Modul
                             </a>
-                            <a href="{{ route('mentor.dashboard') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('mentor*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                            <a href="{{ route('mentor.dashboard') }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('mentor*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
                                 Studio Mentor
                             </a>
-                            <a href="{{ route('forum.index') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('balai-karsa*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                            <a href="{{ route('modules.index') }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('modul*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                                Katalog
+                            </a>
+                            <a href="{{ route('forum.index') }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('balai-karsa*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
                                 Balai Karsa
                             </a>
-                            <a href="{{ route('emails.index') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('kotak-surat*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
+                            <a href="{{ route('emails.index') }}" class="px-3.5 py-2 rounded-full text-sm font-semibold transition {{ request()->is('kotak-surat*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
                                 Kotak Surat
                             </a>
                         @elseif($authUser->isMentor())
@@ -173,7 +165,7 @@
                                 Studio Mentor
                             </a>
                             <a href="{{ route('modules.index') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('modul*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
-                                Katalog & Pratinjau
+                                Katalog &amp; Pratinjau
                             </a>
                             <a href="{{ route('forum.index') }}" class="px-4 py-2 rounded-full text-sm font-semibold transition {{ request()->is('balai-karsa*') ? 'bg-nyakola-mint text-nyakola-forest' : 'text-nyakola-forest/75 hover:text-nyakola-forest hover:bg-nyakola-mint/50 hc-ink' }}">
                                 Balai Karsa
@@ -230,10 +222,10 @@
 
                             <div
                                 x-show="openProfile"
+                                x-cloak
                                 @click.outside="openProfile = false"
                                 x-transition
                                 class="absolute right-0 mt-3 w-60 rounded-2xl nyakola-surface p-2 z-50 space-y-1"
-                                style="display: none;"
                             >
                                 <div class="px-3.5 py-2.5 border-b border-nyakola-forest/10">
                                     <p class="text-xs font-bold text-nyakola-forest truncate hc-ink">{{ $authUser->name }}</p>
@@ -278,14 +270,24 @@
                 </div>
             </div>
 
-            <div x-show="mobileMenuOpen" x-transition class="md:hidden border-t border-nyakola-forest/10 bg-nyakola-paper px-5 py-4 space-y-2 hc-panel" style="display: none;">
+            <div x-show="mobileMenuOpen" x-cloak x-transition class="md:hidden border-t border-nyakola-forest/10 bg-nyakola-paper px-5 py-4 space-y-2 hc-panel">
                 @auth
                     <div class="px-4 py-2 rounded-xl bg-nyakola-mint/50 mb-2">
                         <p class="text-xs font-bold text-nyakola-forest hc-ink">{{ $authUser->name }}</p>
                         <p class="text-[11px] text-nyakola-fresh uppercase font-semibold">{{ $authUser->role }}</p>
                     </div>
-                    <a href="{{ $workspaceUrl }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Ruang Kerja Saya</a>
-                    <a href="{{ route('modules.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Katalog STEM</a>
+                    @if($authUser->isAdmin())
+                        <a href="{{ route('admin.dashboard') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Ringkasan &amp; Kurasi</a>
+                        <a href="{{ route('admin.dashboard', ['tab' => 'modul']) }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Manajemen Modul</a>
+                        <a href="{{ route('mentor.dashboard') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Studio Mentor</a>
+                        <a href="{{ route('modules.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Katalog &amp; Pratinjau</a>
+                    @elseif($authUser->isMentor())
+                        <a href="{{ route('mentor.dashboard') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Studio Mentor</a>
+                        <a href="{{ route('modules.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Katalog &amp; Pratinjau</a>
+                    @else
+                        <a href="{{ route('dashboard') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Dasbor Saya</a>
+                        <a href="{{ route('modules.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Modul STEM</a>
+                    @endif
                     <a href="{{ route('forum.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Balai Karsa</a>
                     <a href="{{ route('emails.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Kotak Surat</a>
                     <div class="pt-2 border-t border-nyakola-forest/10">
@@ -320,58 +322,58 @@
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-6 border-b border-nyakola-forest/10">
                     <div class="md:col-span-5 space-y-3">
                         <div class="flex flex-wrap items-center gap-3">
-                            <div class="px-3 py-1.5 rounded-xl bg-white/95 border border-nyakola-forest/10 shadow-sm inline-flex items-center hc-panel">
+                            <div class="nyakola-logo-pill px-3 py-1.5 rounded-xl bg-white border border-nyakola-forest/10 shadow-sm inline-flex items-center">
                                 @if(file_exists(public_path('images/nyakola/logo_nyakola_full.webp')))
-                                    <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}" alt="NYAKOLA" loading="lazy" class="h-8 w-auto object-contain select-none">
+                                    <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}?v={{ filemtime(public_path('images/nyakola/logo_nyakola_full.webp')) }}" alt="NYAKOLA" loading="lazy" class="h-8 w-auto object-contain select-none">
                                 @else
-                                    <span class="font-display font-extrabold text-xl tracking-tight text-nyakola-forest leading-none hc-ink">NYAKOLA</span>
+                                    <span class="font-display font-extrabold text-xl tracking-tight text-nyakola-forest leading-none">NYAKOLA</span>
                                 @endif
                             </div>
-                            <span class="text-xs text-nyakola-fresh font-bold">Platform Pembelajaran STEM Inklusif</span>
+                            <span class="text-xs text-nyakola-fresh font-bold hc-ink">Platform Pembelajaran STEM Inklusif</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-nyakola-forest/75 leading-relaxed max-w-md">
+                        <p class="text-xs sm:text-sm text-nyakola-forest/75 leading-relaxed max-w-md hc-muted">
                             Platform belajar STEM gratis berbasis sains pedagogis modern dan laboratorium virtual interaktif, dengan salah satu jalur modul unggulan Energi Terbarukan hasil semangat vokasi Polman Bandung – RESD.
                         </p>
                     </div>
 
                     <div class="md:col-span-2 space-y-2.5">
-                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Navigasi</h4>
-                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75">
-                            <li><a href="{{ url('/') }}" class="hover:text-nyakola-fresh font-medium transition">Beranda</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Katalog STEM</a></li>
-                            <li><a href="{{ url('/balai-karsa') }}" class="hover:text-nyakola-fresh font-medium transition">Balai Karsa</a></li>
-                            <li><a href="{{ url('/tentang') }}" class="hover:text-nyakola-fresh font-medium transition">Landasan Riset</a></li>
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest hc-ink">Navigasi</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75 hc-muted">
+                            <li><a href="{{ url('/') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Beranda</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Katalog STEM</a></li>
+                            <li><a href="{{ url('/balai-karsa') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Balai Karsa</a></li>
+                            <li><a href="{{ url('/tentang') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Landasan Riset</a></li>
                         </ul>
                     </div>
 
                     <div class="md:col-span-2 space-y-2.5">
-                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Rumpun STEM</h4>
-                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75">
-                            <li><a href="{{ url('/modul/solar-cell-photovoltaic') }}" class="hover:text-nyakola-fresh font-medium transition">Fotovoltaik 3D</a></li>
-                            <li><a href="{{ url('/modul/battery-energy-storage') }}" class="hover:text-nyakola-fresh font-medium transition">Penyimpanan Baterai</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Matematika Terapan</a></li>
-                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition">Mekatronika &amp; Fluida</a></li>
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest hc-ink">Rumpun STEM</h4>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-nyakola-forest/75 hc-muted">
+                            <li><a href="{{ url('/modul/solar-cell-photovoltaic') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Fotovoltaik 3D</a></li>
+                            <li><a href="{{ url('/modul/battery-energy-storage') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Penyimpanan Baterai</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Matematika Terapan</a></li>
+                            <li><a href="{{ url('/modul') }}" class="hover:text-nyakola-fresh font-medium transition hc-muted">Mekatronika &amp; Fluida</a></li>
                         </ul>
                     </div>
 
                     <div class="md:col-span-3 space-y-2.5">
-                        <h4 class="font-display font-bold text-sm text-nyakola-forest">Falsafah &amp; SDG 4</h4>
-                        <p class="text-xs text-nyakola-forest/75 leading-relaxed">
+                        <h4 class="font-display font-bold text-sm text-nyakola-forest hc-ink">Falsafah &amp; SDG 4</h4>
+                        <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">
                             <em>Ing Ngarsa Sung Tuladha</em> — Raka, <em>Ing Madya Mangun Karsa</em> — Aru, <em>Tut Wuri Handayani</em> — Bara. Pendidikan berkualitas yang adil untuk seluruh pelajar Indonesia.
                         </p>
                     </div>
                 </div>
 
-                <div class="pt-3.5 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nyakola-forest/65 font-medium">
+                <div class="pt-3.5 pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nyakola-forest/65 font-medium hc-muted">
                     <span>NYAKOLA — HORIZON 2026 Web Development (SDG 4 • STEM Inklusif)</span>
                     <span>Cikaracak ninggang batu, laun-laun jadi legok.</span>
                 </div>
 
                 @if($isLanding)
-                    <div id="nyakola-landing-vista-entry" class="scroll-mt-[84px] mt-1 mb-1 rounded-2xl bg-white/90 backdrop-blur-md border border-nyakola-forest/15 shadow-md px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hc-panel">
+                    <div id="nyakola-landing-vista-entry" class="scroll-mt-[84px] mt-1 mb-1 rounded-2xl bg-white/95 border border-nyakola-forest/15 shadow-md px-5 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3 hc-panel">
                         <div class="flex flex-wrap items-center gap-3 min-w-0">
                             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-nyakola-mint text-nyakola-forest text-[10px] font-extrabold uppercase tracking-wider shrink-0">
-                                <span class="w-1.5 h-1.5 rounded-full bg-nyakola-coral animate-pulse"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-nyakola-coral"></span>
                                 SDG 4 • STEM Inklusif
                             </span>
                             <p class="text-xs sm:text-sm font-bold text-nyakola-forest truncate hc-ink">
@@ -390,12 +392,20 @@
                 @endif
             </div>
 
-            {{-- Seamless Ponte/Wren-Inspired Painted Eco-Nusantara Panorama with Interactive Kinetic Overlays --}}
-            <div class="relative w-full -mt-3 pb-14 sm:pb-0 overflow-hidden select-none">
-                {{-- Soft Cream Top Feather Blending Seamless from Editorial Area into Morning Sky --}}
-                <div class="pointer-events-none absolute top-0 inset-x-0 h-14 sm:h-20 bg-gradient-to-b from-[#FCF7EA] via-[#FCF7EA]/50 to-transparent z-10"></div>
+            {{-- 60fps Layered Eco-Nusantara Panorama: Static Raster Base + Lightweight Kinetic SVG Overlay --}}
+            <div class="nyakola-vista-stage relative w-full aspect-[1600/660] max-h-[730px] -mt-3 overflow-hidden select-none">
+                <div class="nyakola-footer-feather pointer-events-none absolute top-0 inset-x-0 h-14 sm:h-20 bg-gradient-to-b from-[#FCF7EA] via-[#FCF7EA]/50 to-transparent z-20"></div>
 
-                <svg viewBox="0 130 1600 660" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full aspect-[1600/660] max-h-[730px] block" preserveAspectRatio="xMidYMax slice">
+                {{-- Static Raster Layer (Exact 1:1 coordinate lock with kinetic SVG, isolated GPU layer) --}}
+                <svg viewBox="0 130 1600 660" fill="none" xmlns="http://www.w3.org/2000/svg"
+                     class="absolute inset-0 w-full h-full block pointer-events-none"
+                     style="transform: translateZ(0);"
+                     preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                    <image href="{{ asset('images/nyakola/footer-eco-nusantara.webp') }}" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+                </svg>
+
+                {{-- Lightweight Kinetic Overlay (auto-paused off-screen via IntersectionObserver) --}}
+                <svg viewBox="0 130 1600 660" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative z-10 w-full h-full block" preserveAspectRatio="xMidYMax slice">
                     <defs>
                         <radialGradient id="nyakolaSunGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1108 240) scale(165)">
                             <stop offset="0%" stop-color="#FED13A" stop-opacity="0.55"/>
@@ -409,29 +419,18 @@
                         </linearGradient>
                         <linearGradient id="nyakolaGlintGrad" x1="0" y1="0" x2="1" y2="0">
                             <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-                            <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.68"/>
+                            <stop offset="50%" stop-color="#FEF08A" stop-opacity="0.62"/>
                             <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
                         </linearGradient>
-                        <clipPath id="nyakolaPvClip1">
-                            <polygon points="1165,626 1270,616 1245,676 1135,688"/>
-                        </clipPath>
-                        <clipPath id="nyakolaPvClip2">
-                            <polygon points="1290,614 1396,604 1372,664 1262,676"/>
-                        </clipPath>
                     </defs>
 
-                    {{-- Bespoke Painterly Nusantara Countryside Illustration --}}
-                    <image href="{{ asset('images/nyakola/footer-eco-nusantara.webp') }}" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
-
-                    {{-- Subtle Warm Morning Sun Halo & Light Shafts onto Village/PLTS --}}
                     <circle cx="1108" cy="240" r="165" fill="url(#nyakolaSunGlow)"/>
-                    <g opacity="0.24">
+                    <g opacity="0.28">
                         <line x1="1108" y1="240" x2="1220" y2="645" stroke="#FED13A" stroke-width="3" class="nyakola-flow-dash"/>
                         <line x1="1108" y1="240" x2="1340" y2="635" stroke="#FED13A" stroke-width="2.5" class="nyakola-flow-dash"/>
                     </g>
 
-                    {{-- PLTB: 3 Kinetic Wind Turbines Perched Cleanly on Smooth Emerald Ridge --}}
-                    {{-- Turbine 3 (Far Small Crest) --}}
+                    {{-- PLTB: 3 Kinetic Wind Turbines --}}
                     <g transform="translate(268, 342)">
                         <ellipse cx="0" cy="64" rx="14" ry="4" fill="#123F30" fill-opacity="0.22"/>
                         <path d="M-2.8 64 L-1.4 0 L1.4 0 L2.8 64 Z" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.45" stroke-width="0.8"/>
@@ -444,7 +443,6 @@
                         </g>
                     </g>
 
-                    {{-- Turbine 1 (Main Hilltop Focal PLTB) --}}
                     <g transform="translate(348, 276)">
                         <ellipse cx="0" cy="112" rx="20" ry="5.5" fill="#123F30" fill-opacity="0.25"/>
                         <path d="M-4.2 112 L-1.8 0 L1.8 0 L4.2 112 Z" fill="#FFFDF8" stroke="#475569" stroke-opacity="0.45" stroke-width="0.9"/>
@@ -457,7 +455,6 @@
                         </g>
                     </g>
 
-                    {{-- Turbine 2 (Mid Ridge PLTB) --}}
                     <g transform="translate(456, 322)">
                         <ellipse cx="0" cy="90" rx="17" ry="4.8" fill="#123F30" fill-opacity="0.24"/>
                         <path d="M-3.6 90 L-1.6 0 L1.6 0 L3.6 90 Z" fill="#F8FAFC" stroke="#475569" stroke-opacity="0.45" stroke-width="0.8"/>
@@ -470,7 +467,7 @@
                         </g>
                     </g>
 
-                    {{-- PLTA: Rotating Wooden Micro-Hydro Waterwheel + Axle Timber to Riverside Station --}}
+                    {{-- PLTA: Rotating Wooden Micro-Hydro Waterwheel --}}
                     <g transform="translate(746, 616)">
                         <line x1="0" y1="0" x2="26" y2="-6" stroke="#5C3A21" stroke-width="6" stroke-linecap="round"/>
                         <ellipse cx="0" cy="24" rx="28" ry="7" fill="#E0F2FE" fill-opacity="0.62"/>
@@ -485,42 +482,34 @@
                             <circle cx="0" cy="0" r="4.8" fill="#FED13A" stroke="#5C3A21" stroke-width="1.3"/>
                         </g>
                     </g>
-                    
-                    {{-- PLTS: Dual Ground-Mounted Solar PV Arrays on Open Sunlit Grassy Slope --}}
+
+                    {{-- PLTS: Dual Solar PV Arrays --}}
                     <g>
-                        {{-- Cast Grass Shadows --}}
                         <polygon points="1138,692 1248,680 1258,702 1144,712" fill="#123F30" fill-opacity="0.22"/>
                         <polygon points="1264,680 1375,668 1385,690 1270,700" fill="#123F30" fill-opacity="0.22"/>
-                        {{-- Mounting Posts --}}
                         <line x1="1165" y1="680" x2="1165" y2="706" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
                         <line x1="1225" y1="674" x2="1225" y2="700" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
                         <line x1="1290" y1="668" x2="1290" y2="694" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
                         <line x1="1352" y1="662" x2="1352" y2="688" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
 
-                        {{-- Solar Array 1 --}}
                         <polygon points="1165,626 1270,616 1245,676 1135,688" fill="url(#nyakolaPvGlass)" stroke="#FFFDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="1165,626 1270,616 1245,676 1135,688" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
                         <line x1="1200" y1="622" x2="1172" y2="684" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1235" y1="619" x2="1208" y2="680" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1150" y1="656" x2="1257" y2="646" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
-                        <g clip-path="url(#nyakolaPvClip1)">
-                            <rect x="1160" y="609" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
-                        </g>
 
-                        {{-- Solar Array 2 --}}
                         <polygon points="1290,614 1396,604 1372,664 1262,676" fill="url(#nyakolaPvGlass)" stroke="#FFFDF8" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="1290,614 1396,604 1372,664 1262,676" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
                         <line x1="1325" y1="610" x2="1298" y2="672" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1361" y1="607" x2="1335" y2="668" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
                         <line x1="1276" y1="644" x2="1384" y2="634" stroke="#E2E8F0" stroke-opacity="0.45" stroke-width="1.3"/>
-                        <g clip-path="url(#nyakolaPvClip2)">
-                            <rect x="1285" y="596" width="42" height="90" fill="url(#nyakolaGlintGrad)" class="nyakola-solar-glint"/>
-                        </g>
 
                         {{-- Energy Flow Pulses from PLTS & PLTA toward Village School --}}
                         <path d="M1230 622 C1238 600 1246 584 1255 568" stroke="#FED13A" stroke-width="2.8" fill="none" class="nyakola-flow-dash"/>
                         <path d="M755 607 C815 597 870 591 925 587" stroke="#FED13A" stroke-width="2.5" fill="none" class="nyakola-flow-dash"/>
                     </g>
 
-                    {{-- Tiga Sahabat Full-Body Companions Naturally Grounded in Sunlit Grassy Meadow --}}
+                    {{-- Tiga Sahabat Companions --}}
                     <g>
                         <ellipse cx="972" cy="726" rx="38" ry="9.5" fill="#123F30" fill-opacity="0.28"/>
                         <image href="{{ asset('images/nyakola/raka_ready.webp') }}" x="920" y="630" width="106" height="106"/>
@@ -537,19 +526,18 @@
             </div>
         </footer>
 
-        {{-- Unified Relocated Left-Edge Utility Dock: Accessibility + Judge Mode (outside navbar!) --}}
+        {{-- Unified Left-Edge Utility Dock: Accessibility + Optional Judge Mode (no backdrop-blur over animated footer) --}}
         <div class="fixed bottom-3 left-3 z-40 flex items-center gap-1.5 opacity-95 hover:opacity-100 transition" x-data="{ openA11y: false, openJudge: false }">
-            {{-- Accessibility Popover --}}
             <div class="relative">
                 <div
                     x-show="openA11y"
+                    x-cloak
                     @click.outside="openA11y = false"
                     x-transition
                     class="absolute bottom-14 left-0 w-72 rounded-3xl nyakola-surface p-5 z-50 space-y-4 shadow-2xl"
-                    style="display: none;"
                 >
                     <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-3">
-                        <span class="font-display font-bold text-sm text-nyakola-forest hc-ink">Aksesibilitas & Suara</span>
+                        <span class="font-display font-bold text-sm text-nyakola-forest hc-ink">Aksesibilitas &amp; Suara</span>
                         <button type="button" @click="resetA11y()" class="text-xs font-semibold text-nyakola-fresh hover:underline">Setel Ulang</button>
                     </div>
 
@@ -594,7 +582,7 @@
                 <button
                     type="button"
                     @click="openA11y = !openA11y; openJudge = false"
-                    class="h-10 px-3.5 rounded-full bg-nyakola-paper/95 backdrop-blur-md text-nyakola-forest border border-nyakola-forest/20 shadow-lg hover:bg-nyakola-mint flex items-center gap-2 text-xs font-bold transition hc-panel"
+                    class="h-10 px-3.5 rounded-full bg-nyakola-paper text-nyakola-forest border border-nyakola-forest/20 shadow-lg hover:bg-nyakola-mint flex items-center gap-2 text-xs font-bold transition hc-panel"
                     aria-label="Pengaturan Aksesibilitas"
                     title="Aksesibilitas & Narasi Suara"
                 >
@@ -606,49 +594,52 @@
                 </button>
             </div>
 
-            {{-- Judge / Demo Switcher --}}
-            <div class="relative">
-                <div
-                    x-show="openJudge"
-                    @click.outside="openJudge = false"
-                    x-transition
-                    class="absolute bottom-14 left-0 w-64 rounded-2xl bg-nyakola-forest text-nyakola-cream p-4 shadow-2xl border border-nyakola-yellow/40 space-y-2.5"
-                    style="display: none;"
-                >
-                    <div class="flex items-center justify-between border-b border-nyakola-mint/15 pb-2">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Pintasan Peran Demo</span>
-                        <button type="button" @click="openJudge = false" class="text-xs text-nyakola-mint/70 hover:text-white">Tutup</button>
+            @if($demoLoginEnabled)
+                <div class="relative">
+                    <div
+                        x-show="openJudge"
+                        x-cloak
+                        @click.outside="openJudge = false"
+                        x-transition
+                        class="absolute bottom-14 left-0 w-64 rounded-2xl bg-nyakola-forest text-nyakola-cream p-4 shadow-2xl border border-nyakola-yellow/40 space-y-2.5"
+                    >
+                        <div class="flex items-center justify-between border-b border-nyakola-mint/15 pb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Pintasan Peran Demo</span>
+                            <button type="button" @click="openJudge = false" class="text-xs text-nyakola-mint/70 hover:text-white">Tutup</button>
+                        </div>
+                        <div class="space-y-1.5 text-xs">
+                            <form action="{{ route('auth.demo', 'siswa_baru') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Pelajar Pemula (Galih)</button></form>
+                            <form action="{{ route('auth.demo', 'siswa_aktif') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Pelajar Aktif (Nadia)</button></form>
+                            <form action="{{ route('auth.demo', 'mentor') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Mentor Pendidik (Hendra)</button></form>
+                            <form action="{{ route('auth.demo', 'admin') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Administrator Sistem</button></form>
+                            @auth
+                                <a href="{{ route('emails.index') }}" class="block px-3 py-2 rounded-xl bg-nyakola-fresh/30 hover:bg-nyakola-fresh text-white font-semibold transition">Kotak Surat Saya</a>
+                            @endauth
+                        </div>
                     </div>
-                    <div class="space-y-1.5 text-xs">
-                        <form action="{{ route('auth.demo', 'siswa_baru') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Pelajar Pemula (Galih)</button></form>
-                        <form action="{{ route('auth.demo', 'siswa_aktif') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Pelajar Aktif (Nadia)</button></form>
-                        <form action="{{ route('auth.demo', 'mentor') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Mentor Pendidik (Hendra)</button></form>
-                        <form action="{{ route('auth.demo', 'admin') }}" method="POST">@csrf<button type="submit" class="w-full text-left px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-nyakola-yellow hover:text-nyakola-forest font-semibold transition">Administrator Sistem</button></form>
-                        <a href="{{ route('emails.index') }}" class="block px-3 py-2 rounded-xl bg-nyakola-fresh/30 hover:bg-nyakola-fresh text-white font-semibold transition">Pratinjau Kotak Surat Email</a>
-                    </div>
-                </div>
 
-                <button
-                    type="button"
-                    @click="openJudge = !openJudge; openA11y = false"
-                    class="h-10 px-3.5 rounded-full bg-nyakola-forest/95 text-nyakola-cream text-xs font-bold shadow-lg border border-nyakola-yellow/40 hover:scale-105 transition inline-flex items-center gap-2"
-                >
-                    <span class="w-2 h-2 rounded-full bg-nyakola-yellow"></span>
-                    <span>Mode Penguji</span>
-                </button>
-            </div>
+                    <button
+                        type="button"
+                        @click="openJudge = !openJudge; openA11y = false"
+                        class="h-10 px-3.5 rounded-full bg-nyakola-forest text-nyakola-cream text-xs font-bold shadow-lg border border-nyakola-yellow/40 hover:scale-105 transition inline-flex items-center gap-2"
+                    >
+                        <span class="w-2 h-2 rounded-full bg-nyakola-yellow"></span>
+                        <span>Mode Penguji</span>
+                    </button>
+                </div>
+            @endif
         </div>
     @endif
 
-    {{-- Global Accessible Confirmation Modal (Replaces native browser confirm()) --}}
+    {{-- Global Accessible Confirmation Modal --}}
     <div
         x-show="confirmDialog.open"
+        x-cloak
         x-transition
         @keydown.window.escape="confirmDialog.open = false"
         role="dialog"
         aria-modal="true"
-        class="fixed inset-0 z-[75] bg-nyakola-forest/65 backdrop-blur-sm flex items-center justify-center p-5"
-        style="display: none;"
+        class="fixed inset-0 z-[75] bg-nyakola-forest/65 flex items-center justify-center p-5"
     >
         <div @click.outside="confirmDialog.open = false" class="max-w-md w-full rounded-[2rem] nyakola-surface p-6 sm:p-8 space-y-5 shadow-2xl border border-nyakola-forest/15">
             <div class="space-y-1.5">
@@ -694,16 +685,26 @@
                         } catch (e) {}
                     }
 
-                    window.nyakolaToast = (title, message) => {
+                    window.nyakolaToast = (title, message, type = 'info') => {
                         const id = Date.now() + Math.random();
-                        this.toasts.push({ id, title, message });
-                        setTimeout(() => this.dismissToast(id), 4200);
+                        this.toasts.push({ id, title, message, type });
+                        setTimeout(() => this.dismissToast(id), type === 'error' ? 5600 : 4200);
                     };
+
+                    window.addEventListener('nyakola-stop-speech', () => {
+                        this.isSpeaking = false;
+                    });
 
                     @if(session('status'))
                         setTimeout(() => {
-                            window.nyakolaToast('Informasi', @js(session('status')));
-                        }, 250);
+                            window.nyakolaToast('Informasi', @js(session('status')), 'info');
+                        }, 180);
+                    @endif
+
+                    @if($errors->any())
+                        setTimeout(() => {
+                            window.nyakolaToast('Periksa Masukan', @js($errors->first()), 'error');
+                        }, 220);
                     @endif
                 },
                 openConfirm(event, title, message) {
@@ -774,13 +775,8 @@
         }
     </script>
     @if(!$isStudioRoute)
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script>
         (function () {
-            let lenisInstance = null;
-            let lenisRafId = null;
-
             function isMotionDisabled(forceFlag) {
                 if (typeof forceFlag === 'boolean') return forceFlag || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                 try {
@@ -791,62 +787,45 @@
                 }
             }
 
-            function startLenis() {
-                if (lenisInstance || typeof Lenis === 'undefined' || isMotionDisabled()) return;
-                lenisInstance = new Lenis({
-                    lerp: 0.08,
-                    smoothWheel: true,
-                    wheelMultiplier: 0.95,
-                });
-                window._lenis = lenisInstance;
-
-                const raf = (time) => {
-                    if (!lenisInstance) return;
-                    lenisInstance.raf(time);
-                    lenisRafId = requestAnimationFrame(raf);
-                };
-                lenisRafId = requestAnimationFrame(raf);
+            function initLightweightReveals() {
+                const nodes = document.querySelectorAll('[data-aos]');
+                if (!nodes.length) return;
+                if (isMotionDisabled() || !('IntersectionObserver' in window)) {
+                    nodes.forEach((el) => el.classList.add('nyakola-in-view'));
+                    return;
+                }
+                document.documentElement.classList.add('nyakola-aos-ready');
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('nyakola-in-view');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -30px 0px', threshold: 0.05 });
+                nodes.forEach((el) => io.observe(el));
             }
 
-            function stopLenis() {
-                if (lenisRafId) {
-                    cancelAnimationFrame(lenisRafId);
-                    lenisRafId = null;
-                }
-                if (lenisInstance) {
-                    lenisInstance.destroy();
-                    lenisInstance = null;
-                    window._lenis = null;
-                }
-            }
-
-            function initOrRefreshAos() {
-                if (typeof AOS === 'undefined') return;
-                AOS.init({
-                    duration: 680,
-                    easing: 'ease-out-cubic',
-                    once: true,
-                    offset: 45,
-                    delay: 0,
-                    disable: () => isMotionDisabled(),
-                });
-                setTimeout(() => AOS.refreshHard(), 140);
+            function initFooterVisibilityPause() {
+                const footer = document.getElementById('nyakola-footer-vista');
+                if (!footer || !('IntersectionObserver' in window)) return;
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        footer.classList.toggle('vista-paused', !entry.isIntersecting);
+                    });
+                }, { rootMargin: '120px 0px' });
+                io.observe(footer);
             }
 
             window.nyakolaSyncMotion = (reduced) => {
                 if (isMotionDisabled(reduced)) {
-                    stopLenis();
-                } else {
-                    startLenis();
+                    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('nyakola-in-view'));
                 }
-                initOrRefreshAos();
             };
 
             document.addEventListener('DOMContentLoaded', () => {
-                if (!isMotionDisabled()) {
-                    startLenis();
-                }
-                initOrRefreshAos();
+                initLightweightReveals();
+                initFooterVisibilityPause();
 
                 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
                     anchor.addEventListener('click', (e) => {
@@ -855,18 +834,10 @@
                         const target = document.querySelector(href);
                         if (target) {
                             e.preventDefault();
-                            if (lenisInstance) {
-                                lenisInstance.scrollTo(target, { offset: -84, duration: 1.35 });
-                            } else {
-                                target.scrollIntoView({ behavior: isMotionDisabled() ? 'auto' : 'smooth', block: 'start' });
-                            }
+                            target.scrollIntoView({ behavior: isMotionDisabled() ? 'auto' : 'smooth', block: 'start' });
                         }
                     });
                 });
-            });
-
-            window.addEventListener('load', () => {
-                if (typeof AOS !== 'undefined') AOS.refresh();
             });
         })();
     </script>

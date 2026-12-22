@@ -1,19 +1,75 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-16" x-data="{ step: 1, role: @js(old('role', 'student')) }">
+<div
+    class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-5"
+    x-data="{
+        step: 1,
+        role: @js(old('role', 'student')),
+        form: {
+            name: @js(old('name', '')),
+            email: @js(old('email', '')),
+            institution: @js(old('institution', '')),
+            password: '',
+            password_confirmation: ''
+        },
+        stepErrors: {},
+        validateStep1() {
+            const errs = {};
+            if (!this.form.name.trim()) errs.name = 'Nama lengkap wajib diisi.';
+            if (!this.form.email.trim()) {
+                errs.email = 'Alamat email wajib diisi.';
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.form.email.trim())) {
+                errs.email = 'Format alamat email belum valid.';
+            }
+            if (!this.form.institution.trim()) errs.institution = 'Sekolah, kampus, atau komunitas wajib diisi.';
+            if (!this.form.password || this.form.password.length < 6) errs.password = 'Kata sandi minimal 6 karakter.';
+            if (!this.form.password_confirmation) {
+                errs.password_confirmation = 'Konfirmasi kata sandi wajib diisi.';
+            } else if (this.form.password !== this.form.password_confirmation) {
+                errs.password_confirmation = 'Konfirmasi kata sandi tidak sama dengan kata sandi.';
+            }
+            this.stepErrors = errs;
+            return Object.keys(errs).length === 0;
+        },
+        goStep2() {
+            if (this.validateStep1()) {
+                this.step = 2;
+            } else if (typeof window.nyakolaToast === 'function') {
+                window.nyakolaToast('Data Belum Lengkap', Object.values(this.stepErrors)[0], 'error');
+            }
+        },
+        handleSubmit(event) {
+            if (!this.validateStep1()) {
+                event.preventDefault();
+                this.step = 1;
+                if (typeof window.nyakolaToast === 'function') {
+                    window.nyakolaToast('Data Belum Lengkap', Object.values(this.stepErrors)[0], 'error');
+                }
+            }
+        }
+    }"
+>
+    <div>
+        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← Kembali ke Beranda</span>
+        </a>
+    </div>
+
     <div class="nyakola-book-spread rounded-[2rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12 relative">
-        {{-- Center Book Spine Shadow on Desktop --}}
-        <div class="hidden lg:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-10 nyakola-book-spine z-10"></div>
+        {{-- Center Book Spine Shadow aligned precisely at the 5/12 (41.6667%) seam between Left & Right pages --}}
+        <div class="hidden lg:block pointer-events-none absolute inset-y-0 lg:left-[41.6667%] -translate-x-1/2 w-10 nyakola-book-spine z-10"></div>
 
         {{-- LEFT PAGE: Story & Adaptive Philosophy Companion --}}
         <div class="lg:col-span-5 p-8 sm:p-11 bg-nyakola-forest text-nyakola-cream flex flex-col justify-between space-y-8">
             <div class="space-y-5">
-                <div class="flex items-center justify-between">
+                <div class="flex items-center justify-between gap-2">
                     <span class="px-3 py-1 rounded-full bg-white/10 text-nyakola-yellow text-[11px] font-bold uppercase tracking-wider">
                         <span x-text="step === 1 ? 'Lembar 01 • Identitas' : 'Lembar 02 • Kalibrasi Belajar'"></span>
                     </span>
-                    <span class="text-xs font-mono text-nyakola-mint/70">SDG 4 • Gratis</span>
+                    <div class="nyakola-logo-pill px-2 py-1 rounded-lg bg-nyakola-cream inline-flex items-center">
+                        <x-nyakola-art name="logo-mark" alt="Ikon NYAKOLA" class="w-5 h-5" />
+                    </div>
                 </div>
 
                 <div class="w-28 h-28 rounded-3xl bg-nyakola-cream p-3 shadow-lg mx-auto lg:mx-0">
@@ -55,30 +111,73 @@
                 </div>
             @endif
 
-            <form action="{{ route('register.submit') }}" method="POST" class="space-y-6">
+            <div
+                x-show="Object.keys(stepErrors).length > 0"
+                x-cloak
+                class="p-4 rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 text-xs font-semibold space-y-1"
+            >
+                <p class="font-bold">Mohon lengkapi data berikut sebelum melanjutkan:</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                    <template x-for="(msg, field) in stepErrors" :key="field">
+                        <li x-text="msg"></li>
+                    </template>
+                </ul>
+            </div>
+
+            <form action="{{ route('register.submit') }}" method="POST" novalidate @submit="handleSubmit($event)" class="space-y-6">
                 @csrf
 
                 <div x-show="step === 1" class="space-y-5">
                     <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-3">
-                        <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Data Diri & Peran</h2>
+                        <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Data Diri &amp; Peran</h2>
                         <span x-show="role === 'student'" class="text-xs font-bold text-nyakola-fresh">Langkah 1 dari 2</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Nama Lengkap</label>
-                            <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama lengkapmu" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">
+                            <input
+                                type="text"
+                                name="name"
+                                x-model="form.name"
+                                @input="delete stepErrors.name"
+                                required
+                                placeholder="Nama lengkapmu"
+                                :class="stepErrors.name ? 'border-rose-500 ring-1 ring-rose-400' : 'border-nyakola-forest/15'"
+                                class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                            >
+                            <p x-show="stepErrors.name" x-cloak x-text="stepErrors.name" class="text-[11px] font-semibold text-rose-600"></p>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Alamat Email</label>
-                            <input type="email" name="email" value="{{ old('email') }}" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">
+                            <input
+                                type="email"
+                                name="email"
+                                x-model="form.email"
+                                @input="delete stepErrors.email"
+                                required
+                                placeholder="nama@email.com"
+                                :class="stepErrors.email ? 'border-rose-500 ring-1 ring-rose-400' : 'border-nyakola-forest/15'"
+                                class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                            >
+                            <p x-show="stepErrors.email" x-cloak x-text="stepErrors.email" class="text-[11px] font-semibold text-rose-600"></p>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Sekolah / Kampus / Komunitas</label>
-                            <input type="text" name="institution" value="{{ old('institution', 'SMKN 1 Majalengka') }}" required class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">
+                            <input
+                                type="text"
+                                name="institution"
+                                x-model="form.institution"
+                                @input="delete stepErrors.institution"
+                                required
+                                placeholder="Contoh: SMKN 1 Majalengka / Polman"
+                                :class="stepErrors.institution ? 'border-rose-500 ring-1 ring-rose-400' : 'border-nyakola-forest/15'"
+                                class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                            >
+                            <p x-show="stepErrors.institution" x-cloak x-text="stepErrors.institution" class="text-[11px] font-semibold text-rose-600"></p>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Bergabung Sebagai</label>
@@ -89,14 +188,40 @@
                         </div>
                     </div>
 
+                    <div x-show="role === 'mentor'" x-cloak class="p-3.5 rounded-2xl bg-nyakola-yellow/20 border border-nyakola-yellow/60 text-xs text-nyakola-forest leading-relaxed">
+                        <strong>Catatan Verifikasi Mentor:</strong> Demi menjaga keamanan data kelas, pendaftaran peran Guru / Dosen Mentor akan ditinjau dan disetujui terlebih dahulu oleh Administrator. Sambil menunggu, akunmu langsung aktif untuk menjelajahi katalog STEM.
+                    </div>
+
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Kata Sandi</label>
-                            <input type="password" name="password" required placeholder="Minimal 6 karakter" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">
+                            <input
+                                type="password"
+                                name="password"
+                                x-model="form.password"
+                                @input="delete stepErrors.password"
+                                minlength="6"
+                                required
+                                placeholder="Minimal 6 karakter"
+                                :class="stepErrors.password ? 'border-rose-500 ring-1 ring-rose-400' : 'border-nyakola-forest/15'"
+                                class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                            >
+                            <p x-show="stepErrors.password" x-cloak x-text="stepErrors.password" class="text-[11px] font-semibold text-rose-600"></p>
                         </div>
                         <div class="space-y-1.5">
                             <label class="block text-xs font-bold text-nyakola-forest hc-ink">Konfirmasi Kata Sandi</label>
-                            <input type="password" name="password_confirmation" required placeholder="Ulangi kata sandi" class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel">
+                            <input
+                                type="password"
+                                name="password_confirmation"
+                                x-model="form.password_confirmation"
+                                @input="delete stepErrors.password_confirmation"
+                                minlength="6"
+                                required
+                                placeholder="Ulangi kata sandi"
+                                :class="stepErrors.password_confirmation ? 'border-rose-500 ring-1 ring-rose-400' : 'border-nyakola-forest/15'"
+                                class="w-full px-4 py-3 rounded-2xl bg-nyakola-cream/65 border text-sm text-nyakola-forest focus:outline-none focus:border-nyakola-fresh hc-panel"
+                            >
+                            <p x-show="stepErrors.password_confirmation" x-cloak x-text="stepErrors.password_confirmation" class="text-[11px] font-semibold text-rose-600"></p>
                         </div>
                     </div>
 
@@ -104,7 +229,7 @@
                         <button
                             type="button"
                             x-show="role === 'student'"
-                            @click="step = 2"
+                            @click="goStep2()"
                             class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm"
                         >
                             Balik Halaman: Kalibrasi Belajar →
@@ -113,15 +238,15 @@
                         <button
                             type="submit"
                             x-show="role === 'mentor'"
+                            x-cloak
                             class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm"
-                            style="display: none;"
                         >
-                            Buat Akun Mentor
+                            Ajukan Akun Mentor
                         </button>
                     </div>
                 </div>
 
-                <div x-show="step === 2" class="space-y-5" style="display: none;">
+                <div x-show="step === 2" x-cloak class="space-y-5">
                     <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-3">
                         <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Kalibrasi Awal Pelajar</h2>
                         <span class="text-xs font-bold text-nyakola-fresh">Langkah 2 dari 2</span>
@@ -129,14 +254,14 @@
 
                     <div class="space-y-2">
                         <label class="block text-xs sm:text-sm font-bold text-nyakola-forest hc-ink">
-                            1. Sejauh mana pengalamanmu memahami konsep STEM & eksperimen fisik?
+                            1. Sejauh mana pengalamanmu memahami konsep STEM &amp; eksperimen fisik?
                         </label>
                         <div class="grid grid-cols-1 gap-2">
                             <label class="p-3.5 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 flex items-start gap-3 cursor-pointer hover:bg-nyakola-mint/50 transition hc-panel">
                                 <input type="radio" name="prior_exposure" value="pemula_murni" checked class="mt-1 accent-nyakola-forest">
                                 <div>
                                     <span class="block text-xs sm:text-sm font-bold text-nyakola-forest hc-ink">Baru memulai dari dasar</span>
-                                    <span class="block text-[11px] text-nyakola-forest/70 hc-muted">Aktifkan panduan langkah demi langkah & perbanyak analogi keseharian.</span>
+                                    <span class="block text-[11px] text-nyakola-forest/70 hc-muted">Aktifkan panduan langkah demi langkah &amp; perbanyak analogi keseharian.</span>
                                 </div>
                             </label>
                             <label class="p-3.5 rounded-2xl bg-nyakola-cream/65 border border-nyakola-forest/15 flex items-start gap-3 cursor-pointer hover:bg-nyakola-mint/50 transition hc-panel">
@@ -150,7 +275,7 @@
                                 <input type="radio" name="prior_exposure" value="praktisi_vokasi" class="mt-1 accent-nyakola-forest">
                                 <div>
                                     <span class="block text-xs sm:text-sm font-bold text-nyakola-forest hc-ink">Sudah terbiasa praktik teknik / vokasi</span>
-                                    <span class="block text-[11px] text-nyakola-forest/70 hc-muted">Langsung dalami analisis efisiensi, kurva karakteristik, & batas aman sistem.</span>
+                                    <span class="block text-[11px] text-nyakola-forest/70 hc-muted">Langsung dalami analisis efisiensi, kurva karakteristik, &amp; batas aman sistem.</span>
                                 </div>
                             </label>
                         </div>

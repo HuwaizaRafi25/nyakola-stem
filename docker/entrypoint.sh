@@ -34,9 +34,7 @@ if [ "${DB_CONNECTION}" = "mysql" ] && [ -n "${DB_HOST}" ]; then
 fi
 
 php artisan storage:link || true
-php artisan config:clear || true
-php artisan route:clear || true
-php artisan view:clear || true
+php artisan optimize:clear || true
 
 php artisan migrate --force
 
@@ -46,8 +44,7 @@ if [ "$MODULE_COUNT" = "0" ]; then
     php artisan db:seed --force
 fi
 
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
+php artisan optimize
 
-exec php artisan serve --host=0.0.0.0 --port=${PORT:-8080}
+export PORT="${PORT:-8080}"
+exec frankenphp run --config /etc/caddy/Caddyfile --adapter caddyfile

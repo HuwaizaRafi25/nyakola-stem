@@ -75,13 +75,91 @@ class NyakolaSystemService
 
     public static function hasGeminiKey(): bool
     {
-        $apiKey = (string) config('services.gemini.key', '');
+        $apiKey = trim((string) config('services.gemini.key', ''));
 
         return $apiKey !== '' && $apiKey !== 'isi_api_key_gemini_kamu_di_sini';
     }
 
+    public static function isVertexExpressKey(string $apiKey): bool
+    {
+        return str_starts_with(trim($apiKey), 'AQ.');
+    }
+
+    public static function isGeminiStatusHealthy(?string $status): bool
+    {
+        if (! self::hasGeminiKey()) {
+            return false;
+        }
+
+        $s = (string) ($status ?? '');
+
+        return $s === 'configured' || str_starts_with($s, 'ok:');
+    }
+
     /**
-     * Call Gemini generateContent API with resilient model fallback and observability.
+     * Normalize chat contents so turns always start with 'user' and strictly alternate roles.
+     *
+     * @param  array<int, array{role: string, parts: array<int, array{text: string}>}>  $contents
+     * @return array<int, array{role: string, parts: array<int, array{text: string}>}>
+     */
+    protected static function normalizeContents(array $contents): array
+    {
+        $normalized = [];
+
+        foreach ($contents as $turn) {
+            $role = ($turn['role'] ?? 'user') === 'model' ? 'model' : 'user';
+            $text = trim((string) ($turn['parts'][0]['text'] ?? ''));
+            if ($text === '') {
+                continue;
+            }
+
+            if (empty($normalized) && $role === 'model') {
+                continue;
+            }
+
+            $lastIdx = count($normalized) - 1;
+            if ($lastIdx >= 0 && $normalized[$lastIdx]['role'] === $role) {
+                $normalized[$lastIdx]['parts'][0]['text'] .= "\n\n" . $text;
+            } else {
+                $normalized[] = [
+                    'role' => $role,
+                    'parts' => [['text' => $text]],
+                ];
+            }
+        }
+
+        return $normalized;
+    }
+
+    /**
+     * Extract visible text from Gemini response parts (ignoring internal thought parts).
+     */
+    protected static function extractResponseText(array $json): ?string
+    {
+        $parts = $json['candidates'][0]['content']['parts'] ?? null;
+        if (! is_array($parts)) {
+            return null;
+        }
+
+        $chunks = [];
+        foreach ($parts as $part) {
+            if (! is_array($part) || ! empty($part['thought'])) {
+                continue;
+            }
+            if (isset($part['text']) && is_string($part['text']) && trim($part['text']) !== '') {
+                $chunks[] = trim($part['text']);
+            }
+        }
+
+        if (empty($chunks)) {
+            return null;
+        }
+
+        return trim(implode("\n", $chunks));
+    }
+
+    /**
+     * Call Gemini generateContent API (auto-supports Google AI Studio & Vertex AI Express keys).
      *
      * @param  array<int, array{role: string, parts: array<int, array{text: string}>}>  $contents
      */
@@ -90,7 +168,7 @@ class NyakolaSystemService
         ?string $systemInstruction = null,
         bool $jsonMode = false,
         float $temperature = 0.5,
-        int $maxOutputTokens = 360
+        int $maxOutputTokens = 512
     ): ?string {
         if (! self::hasGeminiKey()) {
             Cache::put('nyakola_gemini_last_status', 'unconfigured', now()->addMinutes(15));
@@ -98,61 +176,94 @@ class NyakolaSystemService
             return null;
         }
 
-        $apiKey = (string) config('services.gemini.key');
-        $primaryModel = (string) config('services.gemini.model', 'gemini-flash-latest');
-        $candidateModels = array_values(array_unique([
-            $primaryModel,
-            'gemini-flash-latest',
-            'gemini-2.5-flash',
-            'gemini-2.0-flash',
-        ]));
-
-        $payload = [
-            'contents' => $contents,
-            'generationConfig' => [
-                'temperature' => $temperature,
-                'maxOutputTokens' => $maxOutputTokens,
-            ],
-        ];
-
-        if ($systemInstruction !== null && $systemInstruction !== '') {
-            $payload['systemInstruction'] = [
-                'parts' => [['text' => $systemInstruction]],
-            ];
+        $cleanContents = self::normalizeContents($contents);
+        if (empty($cleanContents)) {
+            return null;
         }
 
-        if ($jsonMode) {
-            $payload['generationConfig']['responseMimeType'] = 'application/json';
+        $apiKey = trim((string) config('services.gemini.key'));
+        $isVertexExpress = self::isVertexExpressKey($apiKey);
+        $primaryModel = trim((string) config('services.gemini.model', 'gemini-2.5-flash'));
+
+        if ($isVertexExpress) {
+            $mappedPrimary = ($primaryModel === '' || $primaryModel === 'gemini-flash-latest')
+                ? 'gemini-2.5-flash'
+                : $primaryModel;
+            $candidateModels = array_values(array_unique([
+                $mappedPrimary,
+                'gemini-2.5-flash',
+                'gemini-2.5-flash-lite',
+                'gemini-2.0-flash',
+            ]));
+        } else {
+            $candidateModels = array_values(array_unique([
+                $primaryModel !== '' ? $primaryModel : 'gemini-2.5-flash',
+                'gemini-2.5-flash',
+                'gemini-flash-latest',
+                'gemini-2.0-flash',
+            ]));
         }
 
         foreach ($candidateModels as $model) {
+            $payload = [
+                'contents' => $cleanContents,
+                'generationConfig' => [
+                    'temperature' => $temperature,
+                    'maxOutputTokens' => max(320, $maxOutputTokens),
+                ],
+            ];
+
+            if (str_contains($model, '2.5')) {
+                $payload['generationConfig']['thinkingConfig'] = [
+                    'thinkingBudget' => 0,
+                ];
+            }
+
+            if ($systemInstruction !== null && trim($systemInstruction) !== '') {
+                $payload['systemInstruction'] = [
+                    'parts' => [['text' => trim($systemInstruction)]],
+                ];
+            }
+
+            if ($jsonMode) {
+                $payload['generationConfig']['responseMimeType'] = 'application/json';
+            }
+
+            $endpoint = $isVertexExpress
+                ? "https://aiplatform.googleapis.com/v1/publishers/google/models/{$model}:generateContent"
+                : "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
+
             try {
-                $response = Http::timeout(12)->post(
-                    "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}",
-                    $payload
-                );
+                $response = Http::timeout(14)
+                    ->withHeaders([
+                        'x-goog-api-key' => $apiKey,
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->post($endpoint, $payload);
 
                 if ($response->successful()) {
-                    $text = $response->json('candidates.0.content.parts.0.text');
-                    if (is_string($text) && trim($text) !== '') {
+                    $text = self::extractResponseText($response->json() ?? []);
+                    if ($text !== null && $text !== '') {
                         Cache::put('nyakola_gemini_last_status', 'ok:' . $model, now()->addMinutes(15));
 
-                        return trim($text);
+                        return $text;
                     }
                 }
 
                 $statusCode = $response->status();
                 Log::warning('Gemini API non-successful response.', [
+                    'provider' => $isVertexExpress ? 'vertex_express' : 'ai_studio',
                     'model' => $model,
                     'status' => $statusCode,
                 ]);
                 Cache::put('nyakola_gemini_last_status', 'http_' . $statusCode, now()->addMinutes(10));
 
-                if (! in_array($statusCode, [404, 429, 503], true)) {
+                if (! in_array($statusCode, [404, 429, 500, 503], true)) {
                     break;
                 }
             } catch (\Throwable $e) {
                 Log::warning('Gemini API request exception.', [
+                    'provider' => $isVertexExpress ? 'vertex_express' : 'ai_studio',
                     'model' => $model,
                     'error' => $e->getMessage(),
                 ]);

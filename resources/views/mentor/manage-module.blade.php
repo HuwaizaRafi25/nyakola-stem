@@ -1,7 +1,17 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-10">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8">
+    @php
+        $backRoute = auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard');
+        $backText = auth()->user()->isAdmin() ? 'Kembali ke Manajemen Modul' : 'Kembali ke Studio Mentor';
+    @endphp
+    <div>
+        <a href="{{ $backRoute }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← {{ $backText }}</span>
+        </a>
+    </div>
+
     <header class="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-nyakola-forest/10 pb-8">
         <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
@@ -137,7 +147,7 @@
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" @click="editQ = !editQ"
                                             class="px-2.5 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-forest hover:text-white text-[11px] font-bold transition">
-                                        Edit
+                                        <span x-text="editQ ? 'Batal' : 'Ubah'"></span>
                                     </button>
                                     <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Soal Diagnostik?', 'Soal CBM beserta riwayat opsi miskonsepsinya akan dihapus.')">
                                         @csrf
@@ -149,24 +159,33 @@
                                 </div>
                             </div>
 
-                            <form x-show="editQ" x-cloak action="{{ route('mentor.questions.update', $q->id) }}" method="POST" class="pt-3 border-t border-nyakola-forest/10 space-y-2 text-xs">
+                            <form x-show="editQ" x-cloak action="{{ route('mentor.questions.update', $q->id) }}" method="POST" class="pt-3 border-t border-nyakola-forest/10 space-y-2.5 text-xs">
                                 @csrf
                                 @method('PATCH')
                                 <textarea name="question_text" rows="2" required class="w-full px-3 py-2 rounded-xl bg-white border border-nyakola-forest/15 hc-panel">{{ $q->question_text }}</textarea>
-                                <div class="grid grid-cols-2 gap-2">
-                                    <input type="text" name="option_a" value="{{ $qOptions['A']['text'] ?? '' }}" required placeholder="Pilihan A" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
-                                    <input type="text" name="option_b" value="{{ $qOptions['B']['text'] ?? '' }}" required placeholder="Pilihan B" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
-                                    <input type="text" name="option_c" value="{{ $qOptions['C']['text'] ?? '' }}" required placeholder="Pilihan C" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
-                                    <input type="text" name="option_d" value="{{ $qOptions['D']['text'] ?? '' }}" required placeholder="Pilihan D" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
+                                <div class="space-y-2">
+                                    @foreach(['A', 'B', 'C', 'D'] as $optKey)
+                                        @php
+                                            $optItem = $qOptions[$optKey] ?? [];
+                                            $lowerKey = strtolower($optKey);
+                                        @endphp
+                                        <div class="p-2.5 rounded-xl bg-white/80 border border-nyakola-forest/10 space-y-1.5 hc-panel">
+                                            <input type="text" name="option_{{ $lowerKey }}" value="{{ $optItem['text'] ?? '' }}" required placeholder="Pilihan {{ $optKey }}" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                                <input type="text" name="option_tags[{{ $optKey }}]" value="{{ $optItem['misconception_tag'] ?? '' }}" placeholder="Tag miskonsepsi opsi {{ $optKey }} (kosong jika kunci)" class="px-2.5 py-1 rounded-lg bg-nyakola-cream/50 border border-nyakola-forest/10 font-mono text-[11px] hc-panel">
+                                                <input type="text" name="option_titles[{{ $optKey }}]" value="{{ $optItem['misconception_title'] ?? '' }}" placeholder="Label miskonsepsi opsi {{ $optKey }}" class="px-2.5 py-1 rounded-lg bg-nyakola-cream/50 border border-nyakola-forest/10 text-[11px] hc-panel">
+                                            </div>
+                                        </div>
+                                    @endforeach
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                    <select name="correct_option" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
+                                    <select name="correct_option" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 font-bold hc-panel">
                                         @foreach(['A', 'B', 'C', 'D'] as $opt)
                                             <option value="{{ $opt }}" {{ $q->correct_option === $opt ? 'selected' : '' }}>Kunci: {{ $opt }}</option>
                                         @endforeach
                                     </select>
-                                    <input type="text" name="misconception_tag" value="{{ $qTag }}" required placeholder="KODE_TAG" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 font-mono hc-panel">
-                                    <input type="text" name="misconception_title" value="{{ $qMisTitle }}" required placeholder="Label Miskonsepsi" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
+                                    <input type="text" name="misconception_tag" value="{{ $qTag }}" placeholder="Tag default" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 font-mono hc-panel">
+                                    <input type="text" name="misconception_title" value="{{ $qMisTitle }}" placeholder="Label default" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
                                 </div>
                                 <textarea name="scientific_explanation" rows="2" required placeholder="Pembahasan ilmiah" class="w-full px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">{{ $q->scientific_explanation }}</textarea>
                                 <div class="flex gap-2 justify-end">

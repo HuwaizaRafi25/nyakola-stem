@@ -11,27 +11,41 @@ use App\Models\UserQuestionAttempt;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class MentorController extends Controller
 {
     public function dashboard()
     {
+        /** @var User $user */
         $user = Auth::user();
 
-        $myModules = Module::withCount(['chapters', 'diagnosticQuestions', 'allDiscussions'])
+        // Separate mentor's active/pending authored modules on top, published catalog references, and coming_soon roadmap
+        $allVisibleModules = Module::withCount(['chapters', 'diagnosticQuestions', 'allDiscussions'])
             ->where(function ($q) use ($user) {
                 $q->where('author_id', $user->id)
-                    ->orWhereIn('status', ['published', 'pending_review']);
+                    ->orWhere('status', 'published');
+                if ($user->isAdmin()) {
+                    $q->orWhere('status', 'pending_review');
+                }
             })
-            ->orderBy('order_index')
+            ->orderByRaw("CASE WHEN status = 'pending_review' THEN 0 WHEN status = 'draft' THEN 1 WHEN status = 'published' THEN 2 ELSE 3 END")
+            ->orderByDesc('created_at')
             ->get();
+
+        $myModules = $allVisibleModules->where('status', '!=', 'coming_soon')->values();
+        $roadmapModules = $allVisibleModules->where('status', 'coming_soon')->values();
 
         $students = User::where('role', 'student')
             ->with(['moduleProgress.module'])
             ->get();
 
-        $attempts = UserQuestionAttempt::with(['module', 'user'])->get();
+        // Strictly filter CBM analytics to students so mentor/admin previews never pollute class data
+        $attempts = UserQuestionAttempt::with(['module', 'user'])
+            ->whereHas('user', fn ($q) => $q->where('role', 'student'))
+            ->get();
 
         $quadrants = [
             'mastery' => $attempts->where('cbm_quadrant', 'mastery')->count(),
@@ -45,6 +59,7 @@ class MentorController extends Controller
             ->groupBy('misconception_tag')
             ->map(function ($group) {
                 $first = $group->first();
+
                 return [
                     'tag' => $first->misconception_tag,
                     'title' => $first->misconception_title,
@@ -57,14 +72,17 @@ class MentorController extends Controller
             ->sortByDesc('total')
             ->values();
 
-        $discussions = Discussion::with(['user', 'module'])
-            ->latest()
-            ->take(8)
-            ->get();
+        $discussionQuery = Discussion::with(['user', 'module'])->latest();
+        if (! $user->isAdmin()) {
+            $ownedIds = Module::where('author_id', $user->id)->pluck('id');
+            $discussionQuery->whereIn('module_id', $ownedIds);
+        }
+        $discussions = $discussionQuery->take(8)->get();
 
         return view('mentor.dashboard', compact(
             'user',
             'myModules',
+            'roadmapModules',
             'students',
             'quadrants',
             'misconceptionHeatmap',
@@ -74,6 +92,7 @@ class MentorController extends Controller
 
     public function storeModule(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $data = $request->validate([
@@ -84,10 +103,10 @@ class MentorController extends Controller
             'engine_type' => ['required', 'in:interactive_diagram,solar_pv_3d,battery_ess_3d'],
             'mystery_hook' => ['required', 'string', 'min:12'],
             'summary' => ['required', 'string', 'min:15'],
-            'var1_key' => ['nullable', 'alpha_num', 'max:12'],
+            'var1_key' => ['nullable', 'alpha_dash', 'max:16'],
             'var1_label' => ['nullable', 'string', 'max:80'],
             'var1_unit' => ['nullable', 'string', 'max:20'],
-            'var2_key' => ['nullable', 'alpha_num', 'max:12'],
+            'var2_key' => ['nullable', 'alpha_dash', 'max:16'],
             'var2_label' => ['nullable', 'string', 'max:80'],
             'var2_unit' => ['nullable', 'string', 'max:20'],
             'output_label' => ['nullable', 'string', 'max:80'],
@@ -109,56 +128,98 @@ class MentorController extends Controller
             ]);
         }
 
-        $simConfig = [
-            'inputs' => [
-                ['key' => $v1, 'label' => $data['var1_label'] ?: 'Variabel Input 1', 'unit' => $data['var1_unit'] ?: 'unit', 'min' => 5, 'max' => 200, 'step' => 5, 'default' => 60],
-                ['key' => $v2, 'label' => $data['var2_label'] ?: 'Variabel Input 2', 'unit' => $data['var2_unit'] ?: 'unit', 'min' => 2, 'max' => 50, 'step' => 1, 'default' => 15],
-            ],
-            'outputs' => [
-                ['key' => 'OUT', 'label' => $data['output_label'] ?: 'Keluaran Sistem', 'unit' => $data['output_unit'] ?: 'Watt', 'formula' => $formula],
-            ],
-            'hotspots' => [
-                ['x' => 22, 'y' => 32, 'title' => 'Tahap Masukan Energi', 'desc' => 'Sumber energi awal masuk ke dalam sistem konversi.'],
-                ['x' => 52, 'y' => 54, 'title' => 'Unit Konversi Utama', 'desc' => 'Mengubah besaran fisik masukan sesuai persamaan rekayasa modul.'],
-                ['x' => 78, 'y' => 70, 'title' => 'Keluaran ke Beban Desa', 'desc' => 'Menyalurkan energi bersih siap pakai menuju kebutuhan masyarakat.'],
-            ],
-            'mission' => [
-                'title' => $data['mission_title'] ?: 'Misi Eksperimen Lapangan',
-                'description' => 'Sesuaikan kombinasi variabel pada meja kendali hingga mencapai target keluaran minimal.',
-                'target_output' => 'OUT',
-                'target_value' => (float) ($data['mission_target'] ?: 5000),
-            ],
-            'prompt_chips' => [
-                'Jelaskan konsep utama modul ini dengan analogi keseharian di Indonesia.',
-                'Variabel mana pada simulasiku saat ini yang paling kuat meningkatkan hasil keluaran?'
-            ],
-        ];
+        if ($data['engine_type'] === 'solar_pv_3d') {
+            $targetVal = (float) ($data['mission_target'] ?: 265);
+            $simConfig = [
+                'nominal_wp' => 320,
+                'temp_coeff' => 0.0042,
+                'mission' => [
+                    'title' => $data['mission_title'] ?: 'Misi Optimasi Panel Surya',
+                    'description' => "Atur kemiringan panel, waktu matahari, dan suhu sel agar daya mencapai minimal {$targetVal} Watt.",
+                    'target_label' => "Daya Output minimal {$targetVal} Watt",
+                    'target_value' => $targetVal,
+                ],
+                'formula' => 'P_out = V_mp * I_mp = P_stc * (G / 1000) * cos(dTheta) * [1 - 0.0042 * (T_cell - 25)]',
+                'prompt_chips' => [
+                    'Jelaskan konsep utama modul ini dengan analogi keseharian di Indonesia.',
+                    'Variabel mana pada simulasiku saat ini yang paling kuat meningkatkan daya keluaran?',
+                ],
+            ];
+        } elseif ($data['engine_type'] === 'battery_ess_3d') {
+            $targetVal = min(95, max(20, (float) ($data['mission_target'] ?: 75)));
+            $simConfig = [
+                'battery_ah' => 100,
+                'system_voltage' => 12.8,
+                'mission' => [
+                    'title' => $data['mission_title'] ?: 'Misi Ketahanan Sistem Baterai',
+                    'description' => "Gunakan kontroler MPPT dan jaga kapasitas baterai minimal {$targetVal}% tanpa risiko blackout.",
+                    'target_label' => "Mode MPPT dengan SoC minimal {$targetVal}%",
+                    'target_value' => $targetVal,
+                ],
+                'formula' => 'SoC(t) = SoC(0) + [((I_charge - I_load) * dt) / C_nominal] * 100%',
+                'prompt_chips' => [
+                    'Mengapa MPPT lebih efisien dibanding PWM pada tegangan panel tinggi?',
+                    'Bagaimana menjaga umur siklus baterai pada sistem mikrogrid desa?',
+                ],
+            ];
+        } else {
+            $simConfig = [
+                'inputs' => [
+                    ['key' => $v1, 'label' => $data['var1_label'] ?: 'Variabel Input 1', 'unit' => $data['var1_unit'] ?: 'unit', 'min' => 5, 'max' => 200, 'step' => 5, 'default' => 60],
+                    ['key' => $v2, 'label' => $data['var2_label'] ?: 'Variabel Input 2', 'unit' => $data['var2_unit'] ?: 'unit', 'min' => 2, 'max' => 50, 'step' => 1, 'default' => 15],
+                ],
+                'outputs' => [
+                    ['key' => 'OUT', 'label' => $data['output_label'] ?: 'Keluaran Sistem', 'unit' => $data['output_unit'] ?: 'Watt', 'formula' => $formula],
+                ],
+                'hotspots' => [
+                    ['x' => 22, 'y' => 32, 'title' => 'Tahap Masukan Energi', 'desc' => 'Sumber energi awal masuk ke dalam sistem konversi.'],
+                    ['x' => 52, 'y' => 54, 'title' => 'Unit Konversi Utama', 'desc' => 'Mengubah besaran fisik masukan sesuai persamaan rekayasa modul.'],
+                    ['x' => 78, 'y' => 70, 'title' => 'Keluaran ke Beban Desa', 'desc' => 'Menyalurkan energi bersih siap pakai menuju kebutuhan masyarakat.'],
+                ],
+                'mission' => [
+                    'title' => $data['mission_title'] ?: 'Misi Eksperimen Lapangan',
+                    'description' => 'Sesuaikan kombinasi variabel pada meja kendali hingga mencapai target keluaran minimal.',
+                    'target_output' => 'OUT',
+                    'target_value' => (float) ($data['mission_target'] ?: 5000),
+                ],
+                'prompt_chips' => [
+                    'Jelaskan konsep utama modul ini dengan analogi keseharian di Indonesia.',
+                    'Variabel mana pada simulasiku saat ini yang paling kuat meningkatkan hasil keluaran?',
+                ],
+            ];
+        }
 
-        $module = Module::create([
-            'author_id' => $user->id,
-            'slug' => $slug,
-            'code' => strtoupper($data['code']),
-            'title' => $data['title'],
-            'subtitle' => $data['subtitle'],
-            'category' => $data['category'],
-            'order_index' => (int) Module::max('order_index') + 1,
-            'status' => $user->isAdmin() ? 'published' : 'pending_review',
-            'engine_type' => $data['engine_type'],
-            'mystery_hook' => $data['mystery_hook'],
-            'summary' => $data['summary'],
-            'video_mentor_name' => $user->name . ' — Pengantar Modul',
-            'simulation_config_json' => $simConfig,
-        ]);
+        $module = DB::transaction(function () use ($user, $data, $slug, $simConfig) {
+            $module = Module::create([
+                'author_id' => $user->id,
+                'slug' => $slug,
+                'code' => strtoupper($data['code']),
+                'title' => $data['title'],
+                'subtitle' => $data['subtitle'],
+                'category' => $data['category'],
+                'order_index' => (int) Module::max('order_index') + 1,
+                'status' => $user->isAdmin() ? 'published' : 'pending_review',
+                'engine_type' => $data['engine_type'],
+                'mystery_hook' => $data['mystery_hook'],
+                'summary' => $data['summary'],
+                'video_mentor_name' => $user->name . ' — Pengantar Modul',
+                'simulation_config_json' => $simConfig,
+            ]);
 
-        Chapter::create([
-            'module_id' => $module->id,
-            'order_index' => 1,
-            'badge_label' => 'Bab 01 • Pengantar Kasus',
-            'title' => 'Memahami Fenomena Dasar ' . $module->title,
-            'reading_minutes' => 4,
-            'body_narrative' => $module->summary . "\n\nKasus lapangan yang akan kita bedah bersama: " . $module->mystery_hook,
-            'key_takeaway' => 'Lengkapi bab dan contoh hitungan tambahan melalui Studio Kelola Modul.',
-        ]);
+            Chapter::create([
+                'module_id' => $module->id,
+                'order_index' => 1,
+                'badge_label' => 'Bab 01 • Pengantar Kasus',
+                'title' => 'Memahami Fenomena Dasar ' . $module->title,
+                'reading_minutes' => 4,
+                'body_narrative' => $module->summary . "\n\nKasus lapangan yang akan kita bedah bersama: " . $module->mystery_hook,
+                'key_takeaway' => 'Lengkapi bab dan contoh hitungan tambahan melalui Studio Kelola Modul.',
+            ]);
+
+            return $module;
+        });
+
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             $user,
@@ -182,40 +243,52 @@ class MentorController extends Controller
 
     protected function authorizeModuleOwnership(Module $module): void
     {
+        /** @var User|null $user */
         $user = Auth::user();
         if (! $user || (! $user->isAdmin() && $module->author_id !== $user->id)) {
             abort(403, 'Anda hanya dapat mengelola modul yang Anda susun sendiri.');
         }
     }
 
+    protected function sanitizeCsvCell(?string $value): string
+    {
+        $str = (string) ($value ?? '-');
+        if ($str !== '' && in_array($str[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $str;
+        }
+
+        return $str;
+    }
+
     public function exportCbmCsv()
     {
-        $attempts = UserQuestionAttempt::with(['user', 'module', 'question'])
-            ->latest()
-            ->get();
-
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="nyakola-rekap-cbm-' . now()->format('Ymd') . '.csv"',
         ];
 
-        $callback = function () use ($attempts): void {
+        $callback = function (): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
             fputcsv($out, ['Tanggal', 'Pelajar', 'Institusi', 'Modul', 'Fase', 'Benar', 'Keyakinan', 'Kuadran CBM', 'Tag Miskonsepsi', 'Catatan']);
 
-            foreach ($attempts as $a) {
+            $cursor = UserQuestionAttempt::with(['user', 'module'])
+                ->whereHas('user', fn ($q) => $q->where('role', 'student'))
+                ->latest()
+                ->cursor();
+
+            foreach ($cursor as $a) {
                 fputcsv($out, [
-                    $a->created_at?->format('Y-m-d H:i'),
-                    $a->user->name ?? '-',
-                    $a->user->institution ?? '-',
-                    $a->module->code ?? '-',
+                    $a->created_at?->format('Y-m-d H:i') ?? '-',
+                    $this->sanitizeCsvCell($a->user->name ?? '-'),
+                    $this->sanitizeCsvCell($a->user->institution ?? '-'),
+                    $this->sanitizeCsvCell($a->module->code ?? '-'),
                     $a->phase,
                     $a->is_correct ? 'Ya' : 'Tidak',
                     $a->confidence_level,
                     $a->cbm_quadrant,
-                    $a->misconception_tag ?? '-',
-                    $a->misconception_title ?? '-',
+                    $this->sanitizeCsvCell($a->misconception_tag ?? '-'),
+                    $this->sanitizeCsvCell($a->misconception_title ?? '-'),
                 ]);
             }
             fclose($out);
@@ -227,7 +300,10 @@ class MentorController extends Controller
     public function manageModule(Module $module)
     {
         $this->authorizeModuleOwnership($module);
-        $module->load(['chapters', 'diagnosticQuestions']);
+        $module->load([
+            'chapters' => fn ($q) => $q->orderBy('order_index'),
+            'diagnosticQuestions' => fn ($q) => $q->orderBy('order_index'),
+        ]);
 
         return view('mentor.manage-module', compact('module'));
     }
@@ -251,6 +327,7 @@ class MentorController extends Controller
             'module_id' => $module->id,
             'order_index' => $nextOrder,
         ]));
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
@@ -295,15 +372,28 @@ class MentorController extends Controller
         $chapter->load('module');
         $this->authorizeModuleOwnership($chapter->module);
 
+        $moduleId = $chapter->module_id;
         $title = $chapter->title;
-        $chapter->delete();
+        $chapterId = $chapter->id;
+
+        DB::transaction(function () use ($chapter, $moduleId): void {
+            $chapter->delete();
+            $remaining = Chapter::where('module_id', $moduleId)->orderBy('order_index')->get();
+            foreach ($remaining as $idx => $ch) {
+                $desired = $idx + 1;
+                if ($ch->order_index !== $desired) {
+                    $ch->update(['order_index' => $desired]);
+                }
+            }
+        });
+        Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
             'chapter.deleted',
             "Menghapus bab materi \"{$title}\".",
             'Chapter',
-            $chapter->id
+            $chapterId
         );
 
         return back()->with('status', 'Bab materi berhasil dihapus.');
@@ -368,19 +458,41 @@ class MentorController extends Controller
             'option_c' => ['required', 'string'],
             'option_d' => ['required', 'string'],
             'correct_option' => ['required', 'in:A,B,C,D'],
-            'misconception_tag' => ['required', 'string', 'max:60'],
-            'misconception_title' => ['required', 'string', 'max:180'],
+            'misconception_tag' => ['nullable', 'string', 'max:60'],
+            'misconception_title' => ['nullable', 'string', 'max:180'],
+            'option_tags' => ['nullable', 'array'],
+            'option_tags.*' => ['nullable', 'string', 'max:60'],
+            'option_titles' => ['nullable', 'array'],
+            'option_titles.*' => ['nullable', 'string', 'max:180'],
             'scientific_explanation' => ['required', 'string'],
         ]);
+
+        $existingByKey = collect($question->options_json ?? [])->keyBy('key');
+        $fallbackTag = trim((string) ($data['misconception_tag'] ?? 'CONCEPT_REVIEW'));
+        $fallbackTitle = trim((string) ($data['misconception_title'] ?? 'Perlu ditinjau ulang di simulasi'));
 
         $options = [];
         foreach (['A' => $data['option_a'], 'B' => $data['option_b'], 'C' => $data['option_c'], 'D' => $data['option_d']] as $key => $text) {
             $isCorrect = $key === $data['correct_option'];
+            $prev = $existingByKey->get($key, []);
+            $rawTag = trim((string) ($data['option_tags'][$key] ?? ''));
+            $rawTitle = trim((string) ($data['option_titles'][$key] ?? ''));
+
+            if ($isCorrect) {
+                $optTag = null;
+                $optTitle = null;
+            } else {
+                $chosenTag = $rawTag !== '' ? $rawTag : ($prev['misconception_tag'] ?? $fallbackTag);
+                $chosenTitle = $rawTitle !== '' ? $rawTitle : ($prev['misconception_title'] ?? $fallbackTitle);
+                $optTag = strtoupper(Str::slug($chosenTag ?: 'CONCEPT_REVIEW', '_'));
+                $optTitle = $chosenTitle ?: 'Perlu ditinjau ulang di simulasi';
+            }
+
             $options[] = [
                 'key' => $key,
                 'text' => $text,
-                'misconception_tag' => $isCorrect ? null : strtoupper(Str::slug($data['misconception_tag'], '_')),
-                'misconception_title' => $isCorrect ? null : $data['misconception_title'],
+                'misconception_tag' => $optTag,
+                'misconception_title' => $optTitle,
             ];
         }
 
@@ -391,6 +503,14 @@ class MentorController extends Controller
             'scientific_explanation' => $data['scientific_explanation'],
         ]);
 
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'question.updated',
+            "Memperbarui soal diagnostik CBM #{$question->id} pada modul {$question->module->code}.",
+            'DiagnosticQuestion',
+            $question->id
+        );
+
         return back()->with('status', 'Soal diagnostik CBM berhasil diperbarui.');
     }
 
@@ -398,15 +518,32 @@ class MentorController extends Controller
     {
         $question->load('module');
         $this->authorizeModuleOwnership($question->module);
+        $qid = $question->id;
+        $code = $question->module->code;
         $question->delete();
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'question.deleted',
+            "Menghapus soal diagnostik CBM #{$qid} dari modul {$code}.",
+            'DiagnosticQuestion',
+            $qid
+        );
 
         return back()->with('status', 'Soal diagnostik berhasil dihapus.');
     }
 
     public function verifyDiscussion(Discussion $discussion)
     {
+        $discussion->load(['module', 'user']);
+        if (! $discussion->module) {
+            abort(404);
+        }
+        $this->authorizeModuleOwnership($discussion->module);
+
+        /** @var User $user */
         $user = Auth::user();
-        $newState = !$discussion->is_mentor_verified;
+        $newState = ! $discussion->is_mentor_verified;
         $discussion->update(['is_mentor_verified' => $newState]);
 
         NyakolaSystemService::logActivity(

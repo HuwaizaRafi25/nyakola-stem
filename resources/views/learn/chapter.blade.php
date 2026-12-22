@@ -2,11 +2,14 @@
 
 @section('content')
 @php
+    $isPreview = $isPreviewMode ?? false;
+    $canManage = $canManageModule ?? false;
     $totalChapters = max(1, $chapters->count());
     $currentPos = $chapters->search(fn($c) => $c->id === $chapter->id) + 1;
     $progressPercent = (int) round(($currentPos / $totalChapters) * 100);
     $paragraphs = array_filter(array_map('trim', preg_split("/\r\n\r\n|\n\n/", $chapter->body_narrative)));
     $workedSteps = $chapter->worked_example_json['steps'] ?? [];
+    $showMicrohydroDiagram = $currentPos === 1 && ((($module->simulation_config_json['diagram_style'] ?? '') === 'microhydro_schematic') || str_contains(strtolower($module->slug), 'mikrohidro'));
 @endphp
 
 <div
@@ -14,8 +17,16 @@
     x-init="initReader()"
     @keydown.window.arrow-left="goPrev()"
     @keydown.window.arrow-right="goNext()"
-    class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-10"
+    class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8"
 >
+    @if($isPreview)
+        <div class="p-4 rounded-2xl bg-nyakola-yellow/25 border border-nyakola-yellow/70 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span class="font-bold text-nyakola-forest">Mode Pratinjau {{ $user->isAdmin() ? 'Admin' : 'Mentor' }} — Waktu baca &amp; progres tidak dicatat.</span>
+            @if($canManage)
+                <a href="{{ route('mentor.modules.manage', $module->id) }}" class="px-3.5 py-1.5 rounded-full nyakola-btn-primary text-[11px]">Edit Bab di Studio Mentor</a>
+            @endif
+        </div>
+    @endif
     <div class="flex flex-wrap items-center justify-between gap-4">
         <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -99,6 +110,13 @@
                 <p>{{ $p }}</p>
             @endforeach
         </div>
+
+        @if($showMicrohydroDiagram)
+            <figure class="rounded-3xl overflow-hidden border border-nyakola-forest/10 bg-[#FDF4E3] p-4 space-y-2">
+                <x-nyakola-art name="microhydro-diagram" alt="Skema Pembangkit Listrik Tenaga Mikrohidro (PLTMH)" class="w-full h-auto rounded-2xl" />
+                <figcaption class="text-xs text-nyakola-forest/70 text-center">Skema sistem Pembangkit Listrik Tenaga Mikrohidro (PLTMH) dari sumber air hingga rumah warga.</figcaption>
+            </figure>
+        @endif
 
         @if(isset($progress) && $progress && !empty($progress->detected_misconceptions_json))
             <aside class="rounded-3xl bg-nyakola-yellow/25 border border-nyakola-forest/15 p-5 sm:p-6 flex items-start gap-4 hc-panel">
@@ -226,6 +244,10 @@
                 </svg>
                 <span>Bab Sebelumnya</span>
             </a>
+        @elseif($isPreview)
+            <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
+                ← Kembali ke Pratinjau Modul
+            </a>
         @else
             <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
                 Ulangi Cek Awal
@@ -241,7 +263,7 @@
             </a>
         @else
             <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
-                <span>Buktikan di Studio Simulasi</span>
+                <span>{{ $isPreview ? 'Pratinjau Studio Simulasi' : 'Buktikan di Studio Simulasi' }}</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                 </svg>
@@ -266,18 +288,20 @@
             prevUrl: @js($prevChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) : null),
             nextUrl: @js($nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : url('/modul/' . $module->slug . '/simulasi')),
             initReader() {
+                @if(auth()->check() && !($isPreviewMode ?? false))
                 setInterval(() => {
                     if (document.visibilityState === 'visible') {
                         fetch(@js(route('learn.track-time', $module->slug)), {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
-                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || ''
                             },
                             body: JSON.stringify({ seconds: 30 })
                         }).catch(() => {});
                     }
                 }, 30000);
+                @endif
             },
             goPrev() {
                 if (this.prevUrl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
@@ -293,20 +317,37 @@
                 if (!('speechSynthesis' in window)) return;
                 if (this.readingAloud) {
                     window.speechSynthesis.cancel();
+                    window.dispatchEvent(new CustomEvent('nyakola-stop-speech'));
                     this.readingAloud = false;
                     return;
                 }
                 const el = document.getElementById('chapter-reading-body');
-                const utter = new SpeechSynthesisUtterance(el ? el.innerText : '');
-                utter.lang = 'id-ID';
-                utter.rate = 0.96;
-                utter.onend = () => { this.readingAloud = false; };
+                const rawText = (el ? el.innerText : '').replace(/\s+/g, ' ').trim();
+                if (!rawText) return;
+                const chunks = rawText.match(/[^.!?]{1,210}(?:[.!?]+|$)/g) || [rawText];
+                window.speechSynthesis.cancel();
+                window.dispatchEvent(new CustomEvent('nyakola-stop-speech'));
                 this.readingAloud = true;
-                window.speechSynthesis.speak(utter);
+                let idx = 0;
+
+                const speakNext = () => {
+                    if (!this.readingAloud || idx >= chunks.length) {
+                        this.readingAloud = false;
+                        return;
+                    }
+                    const utter = new SpeechSynthesisUtterance(chunks[idx++]);
+                    utter.lang = 'id-ID';
+                    utter.rate = 0.96;
+                    utter.onend = speakNext;
+                    utter.onerror = () => { this.readingAloud = false; };
+                    window.speechSynthesis.speak(utter);
+                };
+                speakNext();
             }
         }
     }
 
+    @if(!($isPreviewMode ?? false))
     (function () {
         const tourKey = 'nyakola_tour_chapter_v1_' + @json((string) (auth()->id() ?? 'guest'));
         document.addEventListener('DOMContentLoaded', () => {
@@ -350,5 +391,6 @@
             }, 700);
         });
     })();
+    @endif
 </script>
 @endpush

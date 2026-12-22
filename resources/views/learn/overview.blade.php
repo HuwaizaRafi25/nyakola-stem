@@ -1,12 +1,49 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12">
-    <nav class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted" aria-label="Breadcrumb">
-        <a href="{{ route('modules.index') }}" class="hover:text-nyakola-forest transition">Katalog Modul</a>
-        <span>/</span>
-        <span class="text-nyakola-fresh font-bold">{{ $module->code }}</span>
-    </nav>
+@php
+    $isPreview = $isPreviewMode ?? false;
+    $canManage = $canManageModule ?? false;
+    $firstChap = $firstChapterOrder ?? 1;
+    $backHref = $isPreview
+        ? ($user && $user->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard'))
+        : route('modules.index');
+    $backText = $isPreview
+        ? ($user && $user->isAdmin() ? 'Kembali ke Panel Admin' : 'Kembali ke Studio Mentor')
+        : 'Kembali ke Katalog Modul';
+    $isMicrohydro = (($module->simulation_config_json['diagram_style'] ?? '') === 'microhydro_schematic')
+        || str_contains(strtolower($module->slug), 'mikrohidro');
+@endphp
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-10">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <a href="{{ $backHref }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
+            <span>← {{ $backText }}</span>
+        </a>
+        <nav class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted" aria-label="Breadcrumb">
+            <a href="{{ route('modules.index') }}" class="hover:text-nyakola-forest transition">Katalog Modul</a>
+            <span>/</span>
+            <span class="text-nyakola-fresh font-bold">{{ $module->code }}</span>
+        </nav>
+    </div>
+
+    @if($isPreview)
+        <div class="p-4 sm:p-5 rounded-3xl bg-nyakola-yellow/25 border-2 border-nyakola-yellow/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-0.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-forest">Mode Pratinjau {{ $user->isAdmin() ? 'Administrator' : 'Mentor' }}</span>
+                <p class="text-xs sm:text-sm text-nyakola-forest/85">Anda sedang meninjau modul ini sebagai pendidik. Kunjungan Anda tidak mencatat progres pelajar dan tidak mengubah analitik CBM kelas.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                @if($canManage)
+                    <a href="{{ route('mentor.modules.manage', $module->id) }}" class="px-4 py-2 rounded-full nyakola-btn-primary text-xs">
+                        Kelola Bab &amp; Soal
+                    </a>
+                @endif
+                <a href="{{ route('learn.simulation', $module->slug) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">
+                    Pratinjau Studio Lab
+                </a>
+            </div>
+        </div>
+    @endif
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-8 space-y-10">
@@ -20,17 +57,19 @@
                         <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-yellow">
                             {{ $module->code }} • {{ $module->category }}
                         </span>
-                        <button
-                            type="button"
-                            onclick="startModuleOverviewTour()"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-nyakola-cream text-xs font-semibold transition"
-                        >
-                            <svg class="w-3.5 h-3.5 text-nyakola-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/>
-                            </svg>
-                            <span>Panduan Alur Modul</span>
-                        </button>
+                        @if(!$isPreview)
+                            <button
+                                type="button"
+                                onclick="startModuleOverviewTour()"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-nyakola-cream text-xs font-semibold transition"
+                            >
+                                <svg class="w-3.5 h-3.5 text-nyakola-yellow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path stroke-linecap="round" d="M12 8h.01M11 12h1v4h1"/>
+                                </svg>
+                                <span>Panduan Alur Modul</span>
+                            </button>
+                        @endif
                     </div>
 
                     <div class="space-y-3">
@@ -57,25 +96,40 @@
                     @endif
 
                     <div class="flex flex-wrap items-center gap-4 pt-2">
-                        @if(!$progress || $progress->pre_score === null)
-                            <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                                <span>Mulai Langkah 1: Cek Pemahaman Awal</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                                </svg>
+                        @if($isPreview)
+                            @if($canManage)
+                                <a href="{{ route('mentor.modules.manage', $module->id) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                                    <span>Kelola Bab &amp; Soal Modul</span>
+                                    <span>→</span>
+                                </a>
+                            @endif
+                            <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm font-semibold transition">
+                                Pratinjau Studio Simulasi
+                            </a>
+                            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="inline-flex items-center px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold transition">
+                                Pratinjau Bab Materi
                             </a>
                         @else
-                            <a href="{{ url('/modul/' . $module->slug . '/bab/' . max(1, $progress->last_chapter_order)) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                                <span>Lanjutkan Membaca Bab {{ str_pad(max(1, $progress->last_chapter_order), 2, '0', STR_PAD_LEFT) }}</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                                </svg>
+                            @if(!$progress || $progress->pre_score === null)
+                                <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                                    <span>Mulai Langkah 1: Cek Pemahaman Awal</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    </svg>
+                                </a>
+                            @else
+                                <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => max($firstChap, (int) $progress->last_chapter_order)]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                                    <span>Lanjutkan Membaca Bab {{ str_pad(max($firstChap, (int) $progress->last_chapter_order), 2, '0', STR_PAD_LEFT) }}</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    </svg>
+                                </a>
+                            @endif
+
+                            <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+                                Langsung ke Studio Simulasi
                             </a>
                         @endif
-
-                        <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
-                            Langsung ke Studio Simulasi
-                        </a>
                     </div>
                 </div>
             </section>
@@ -106,9 +160,24 @@
                         </div>
                     </div>
                     <a href="{{ route('learn.diagnostic', $module->slug) }}" class="px-5 py-2.5 rounded-full bg-nyakola-mint hover:bg-nyakola-yellow text-nyakola-forest text-xs font-bold transition shrink-0 text-center">
-                        {{ $progress && $progress->pre_score !== null ? 'Ulangi Cek Awal' : 'Mulai Cek Awal' }}
+                        {{ $isPreview ? 'Pratinjau Soal CBM' : ($progress && $progress->pre_score !== null ? 'Ulangi Cek Awal' : 'Mulai Cek Awal') }}
                     </a>
                 </div>
+
+                @if($isMicrohydro)
+                    <div class="nyakola-surface rounded-3xl p-6 sm:p-7 space-y-4">
+                        <div class="space-y-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ilustrasi Skema Sistem PLTMH</span>
+                            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Alur Konversi Energi Air Menjadi Listrik Desa</h3>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden border border-nyakola-forest/10 bg-[#FDF4E3]">
+                            <x-nyakola-art name="microhydro-diagram" alt="Diagram Pembangkit Listrik Tenaga Mikrohidro" class="w-full h-auto" />
+                        </div>
+                        <p class="text-xs text-nyakola-forest/75 hc-muted">
+                            Perhatikan alur air dari intake, bak penenang, pipa pesat (penstock), turbin, hingga generator yang menyalurkan listrik ke rumah warga sebelum kamu mengujinya di Diagram Lab Interaktif.
+                        </p>
+                    </div>
+                @endif
 
                 <div id="tour-step-chapters" class="nyakola-surface rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex items-start gap-4">
@@ -139,7 +208,7 @@
                                     </h4>
                                 </div>
                                 <span class="text-xs font-bold shrink-0 {{ $visited ? 'text-nyakola-fresh' : 'text-nyakola-forest/65 hc-muted' }}">
-                                    {{ $visited ? 'Sudah Dibaca' : 'Baca Bab' }} →
+                                    {{ $isPreview ? 'Pratinjau Bab' : ($visited ? 'Sudah Dibaca' : 'Baca Bab') }} →
                                 </span>
                             </a>
                         @endforeach
@@ -164,7 +233,7 @@
                         </div>
                     </div>
                     <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="px-6 py-3 rounded-full nyakola-btn-primary text-xs shrink-0 text-center">
-                        Buka Studio Simulasi
+                        {{ $isPreview ? 'Pratinjau Studio Simulasi' : 'Buka Studio Simulasi' }}
                     </a>
                 </div>
 
@@ -189,11 +258,13 @@
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <a href="{{ url('/modul/' . $module->slug . '/diskusi') }}" class="px-4 py-2.5 rounded-full bg-nyakola-mint hover:bg-nyakola-leaf/30 text-nyakola-forest text-xs font-bold transition">
-                            Ruang Karsa
+                            {{ $isPreview ? 'Moderasi Ruang Karsa' : 'Ruang Karsa' }}
                         </a>
-                        <a href="{{ route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']) }}" class="px-4 py-2.5 rounded-full nyakola-btn-secondary text-xs">
-                            Evaluasi Akhir
-                        </a>
+                        @if(!$isPreview)
+                            <a href="{{ route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']) }}" class="px-4 py-2.5 rounded-full nyakola-btn-secondary text-xs">
+                                Evaluasi Akhir
+                            </a>
+                        @endif
                     </div>
                 </div>
             </section>
@@ -226,7 +297,7 @@
 
             @if($relatedModules->count() > 0)
                 <div class="nyakola-surface-mint rounded-[2rem] p-7 space-y-4">
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Kesatuan Sistem EBT</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ekosistem STEM Terhubung</span>
                     <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Modul Terhubung Lainnya</h3>
                     <div class="space-y-3">
                         @foreach($relatedModules as $rel)
@@ -289,7 +360,7 @@
                     element: '#tour-step-simulasi',
                     popover: {
                         title: 'Tahap 3: Studio Simulasi & Video Mentor',
-                        description: 'Lihat penjelasan video Anida yang menggerakkan simulasi 3D otomatis, lalu ambil alih kendali untuk menuntaskan misi.'
+                        description: 'Lihat penjelasan video mentor yang menggerakkan simulasi otomatis, lalu ambil alih kendali untuk menuntaskan misi.'
                     }
                 }
             ].filter((s) => document.querySelector(s.element))
@@ -297,8 +368,10 @@
         tour.drive();
     }
 
+    @if(!($isPreviewMode ?? false))
     document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => startModuleOverviewTour(false), 650);
     });
+    @endif
 </script>
 @endpush

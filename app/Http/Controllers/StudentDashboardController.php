@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\EmailLog;
 use App\Models\ForumThread;
 use App\Models\Module;
+use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
 use App\Services\NyakolaSystemService;
@@ -15,6 +16,7 @@ class StudentDashboardController extends Controller
 {
     public function index()
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $modules = Module::with(['chapters'])
@@ -22,7 +24,10 @@ class StudentDashboardController extends Controller
             ->orderBy('order_index')
             ->get();
 
+        $publishedIds = $modules->pluck('id')->all();
+
         $progressMap = UserModuleProgress::where('user_id', $user->id)
+            ->whereIn('module_id', $publishedIds)
             ->get()
             ->keyBy('module_id');
 
@@ -36,18 +41,26 @@ class StudentDashboardController extends Controller
 
         $attempts = UserQuestionAttempt::with(['module'])
             ->where('user_id', $user->id)
+            ->whereIn('module_id', $publishedIds)
             ->latest()
             ->get();
 
-        $reviewItems = $attempts
-            ->whereNotNull('misconception_title')
+        $activeTags = $progressMap
+            ->flatMap(fn ($p) => is_array($p->detected_misconceptions_json) ? $p->detected_misconceptions_json : [])
+            ->unique()
+            ->values();
+
+        $latestPerQuestion = $attempts->unique('diagnostic_question_id');
+
+        $reviewItems = $latestPerQuestion
+            ->filter(fn ($a) => ! $a->is_correct && $a->misconception_title && ($activeTags->isEmpty() || $activeTags->contains($a->misconception_tag)))
             ->unique('misconception_tag')
             ->take(3)
             ->values();
 
         $totalMinutes = (int) round($progressMap->sum('time_spent_seconds') / 60);
         $completedModules = $progressMap->where('mastery_level', 'nyakola_tuntas')->count();
-        $masteredAnswers = $attempts->where('cbm_quadrant', 'mastery')->count();
+        $masteredAnswers = $latestPerQuestion->where('cbm_quadrant', 'mastery')->count();
         $unreadEmails = EmailLog::where('user_id', $user->id)->count();
 
         $recentThreads = ForumThread::with(['category', 'user'])
@@ -82,6 +95,7 @@ class StudentDashboardController extends Controller
 
     public function updateCognitiveProfile(Request $request)
     {
+        /** @var User $user */
         $user = Auth::user();
 
         $data = $request->validate([

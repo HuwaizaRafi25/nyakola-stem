@@ -15,6 +15,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'mentor_request_status',
         'institution',
         'avatar_code',
         'is_demo',
@@ -46,6 +47,21 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function isStudent(): bool
+    {
+        return $this->role === 'student';
+    }
+
+    public function isStaff(): bool
+    {
+        return $this->isMentor() || $this->isAdmin();
+    }
+
+    public function hasPendingMentorRequest(): bool
+    {
+        return $this->mentor_request_status === 'pending' && $this->role === 'student';
     }
 
     public function circadianAdvisory(): array

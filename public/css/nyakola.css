@@ -9,6 +9,10 @@
     --font-scale: 1;
 }
 
+[x-cloak] {
+    display: none !important;
+}
+
 @view-transition {
     navigation: auto;
 }
@@ -31,19 +35,26 @@ body {
     letter-spacing: -0.025em;
 }
 
-/* Smooth Apple/Expo easing curve for AOS synced cleanly with Lenis */
-[data-aos] {
-    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
+/* Lightweight native reveal animation (replaces heavy AOS + Lenis) */
+.nyakola-aos-ready [data-aos] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Warm kraft / kertas buram editorial paper surface (no batik watermark) */
+.nyakola-aos-ready [data-aos].nyakola-in-view,
+body.reduced-motion [data-aos] {
+    opacity: 1;
+    transform: none;
+}
+
+/* Warm kraft editorial paper surface (GPU-friendly gradients without heavy SVG feTurbulence) */
 .nyakola-paper-canvas {
     background-color: #F7EFE0;
     background-image:
-        radial-gradient(at 14% 12%, rgba(255, 253, 248, 0.78) 0px, transparent 52%),
+        radial-gradient(at 14% 12%, rgba(255, 253, 248, 0.82) 0px, transparent 52%),
         radial-gradient(at 88% 24%, rgba(233, 242, 223, 0.55) 0px, transparent 48%),
-        radial-gradient(at 50% 82%, rgba(254, 209, 58, 0.08) 0px, transparent 55%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+        radial-gradient(at 50% 82%, rgba(254, 209, 58, 0.08) 0px, transparent 55%);
 }
 
 .nyakola-surface {
@@ -53,13 +64,12 @@ body {
 }
 
 .nyakola-surface-mint {
-    background-color: rgba(233, 242, 223, 0.78);
+    background-color: rgba(233, 242, 223, 0.82);
     border: 1px solid rgba(57, 139, 96, 0.16);
 }
 
 .nyakola-card-lift {
-    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease;
-    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
 }
 
 .nyakola-card-lift:hover {
@@ -112,66 +122,67 @@ body {
     background: linear-gradient(90deg, rgba(18, 63, 48, 0) 0%, rgba(18, 63, 48, 0.08) 48%, rgba(18, 63, 48, 0.14) 50%, rgba(18, 63, 48, 0.06) 52%, rgba(18, 63, 48, 0) 100%);
 }
 
-/* Panoramic Footer Animations */
+/* GPU-Composited Panoramic Footer Animations (60fps, auto-paused off-screen) */
+.nyakola-vista-stage {
+    contain: layout paint style;
+}
+
 @keyframes nyakolaSpinBlade {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
 
-@keyframes nyakolaSolarGlint {
-    0%, 100% { opacity: 0.15; transform: translateX(-35px); }
-    50% { opacity: 0.78; transform: translateX(115px); }
+@keyframes nyakolaSolarPulse {
+    0%, 100% { opacity: 0.18; }
+    50% { opacity: 0.68; }
 }
 
-@keyframes nyakolaCloudDrift {
-    0%, 100% { transform: translateX(0px); }
-    50% { transform: translateX(26px); }
-}
-
-@keyframes nyakolaPulseFlow {
-    0% { stroke-dashoffset: 48; }
-    100% { stroke-dashoffset: 0; }
+@keyframes nyakolaDashFlow {
+    from { stroke-dashoffset: 32; }
+    to { stroke-dashoffset: 0; }
 }
 
 @keyframes nyakolaFloatSoft {
     0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-7px); }
+    50% { transform: translateY(-6px); }
 }
 
 .nyakola-spin-blade {
     transform-box: fill-box;
     transform-origin: center;
-    will-change: transform;
     animation: nyakolaSpinBlade 6.5s linear infinite;
 }
 
 .nyakola-spin-wheel {
     transform-box: fill-box;
     transform-origin: center;
-    will-change: transform;
     animation: nyakolaSpinBlade 5.2s linear infinite reverse;
 }
 
 .nyakola-solar-glint {
-    transform-box: fill-box;
-    transform-origin: center;
-    will-change: transform, opacity;
-    animation: nyakolaSolarGlint 3.6s ease-in-out infinite;
-}
-
-.nyakola-cloud-drift {
-    will-change: transform;
-    animation: nyakolaCloudDrift 11s ease-in-out infinite;
-}
-
-.nyakola-float-soft {
-    will-change: transform;
-    animation: nyakolaFloatSoft 4.2s ease-in-out infinite;
+    animation: nyakolaSolarPulse 3.6s ease-in-out infinite;
 }
 
 .nyakola-flow-dash {
     stroke-dasharray: 8 8;
-    animation: nyakolaPulseFlow 1.6s linear infinite;
+    animation: nyakolaDashFlow 1.6s linear infinite;
+}
+
+.nyakola-flow-beam {
+    stroke-dasharray: 8 8;
+    animation: nyakolaDashFlow 1.6s linear infinite;
+}
+
+.nyakola-float-soft {
+    animation: nyakolaFloatSoft 4.2s ease-in-out infinite;
+}
+
+#nyakola-footer-vista.vista-paused .nyakola-spin-blade,
+#nyakola-footer-vista.vista-paused .nyakola-spin-wheel,
+#nyakola-footer-vista.vista-paused .nyakola-solar-glint,
+#nyakola-footer-vista.vista-paused .nyakola-flow-dash,
+#nyakola-footer-vista.vista-paused .nyakola-flow-beam {
+    animation-play-state: paused !important;
 }
 
 /* High Contrast & Accessibility Modes */
@@ -185,6 +196,10 @@ body.high-contrast #nyakola-footer-vista,
 body.high-contrast #nyakola-studio-root {
     background-color: #081C15 !important;
     color: #FDF4E3 !important;
+}
+
+body.high-contrast .nyakola-footer-feather {
+    background: linear-gradient(to bottom, #081C15 0%, rgba(8, 28, 21, 0.55) 55%, transparent 100%) !important;
 }
 
 body.high-contrast .nyakola-surface,
@@ -202,6 +217,11 @@ body.high-contrast .hc-ink {
 
 body.high-contrast .hc-muted {
     color: #CFE3D5 !important;
+}
+
+body.high-contrast .nyakola-logo-pill {
+    background-color: #FFFDF8 !important;
+    border-color: rgba(254, 209, 58, 0.7) !important;
 }
 
 body.high-contrast input,
@@ -253,6 +273,19 @@ body.reduced-motion .nyakola-card-lift:hover {
     font-size: 0.85rem;
     line-height: 1.6;
     margin-top: 0.45rem;
+}
+
+.driver-popover.nyakola-tour-theme .driver-popover-progress-text {
+    color: #CFE3D5 !important;
+    font-weight: 600;
+}
+
+.driver-popover.nyakola-tour-theme .driver-popover-close-btn {
+    color: #FDF4E3 !important;
+}
+
+.driver-popover.nyakola-tour-theme .driver-popover-close-btn:hover {
+    color: #FED13A !important;
 }
 
 .driver-popover.nyakola-tour-theme button.driver-popover-next-btn {

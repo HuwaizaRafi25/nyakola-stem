@@ -9,6 +9,7 @@ use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class ForumController extends Controller
@@ -145,13 +146,19 @@ class ForumController extends Controller
         $user = Auth::user();
         $thread = $reply->thread;
 
-        if (!$user || ($user->id !== $thread->user_id && !$user->isMentor() && !$user->isAdmin())) {
+        if (! $user || ($user->id !== $thread->user_id && ! $user->isMentor() && ! $user->isAdmin())) {
             abort(403, 'Hanya pembuat topik, Mentor, atau Admin yang dapat menetapkan jawaban terbaik.');
         }
 
-        ForumReply::where('forum_thread_id', $thread->id)->update(['is_best_answer' => false]);
-        $reply->update(['is_best_answer' => true, 'is_mentor_verified' => $user->isMentor() || $reply->is_mentor_verified]);
-        $thread->update(['is_solved' => true]);
+        if ($thread->is_locked && ! $user->isAdmin()) {
+            return back()->with('status', 'Topik telah dikunci oleh Administrator.');
+        }
+
+        DB::transaction(function () use ($thread, $reply, $user): void {
+            ForumReply::where('forum_thread_id', $thread->id)->update(['is_best_answer' => false]);
+            $reply->update(['is_best_answer' => true, 'is_mentor_verified' => $user->isMentor() || $reply->is_mentor_verified]);
+            $thread->update(['is_solved' => true]);
+        });
 
         NyakolaSystemService::logActivity(
             $user,
