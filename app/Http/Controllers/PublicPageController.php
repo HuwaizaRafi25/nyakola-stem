@@ -30,7 +30,13 @@ class PublicPageController extends Controller
             ];
         });
 
-        return view('welcome', compact('featuredModules', 'stats'));
+        $latestThreads = ForumThread::select('id', 'slug', 'title')
+            ->where('is_locked', false)
+            ->latest()
+            ->limit(3)
+            ->get();
+
+        return view('welcome', compact('featuredModules', 'stats', 'latestThreads'));
     }
 
     public function modules()
