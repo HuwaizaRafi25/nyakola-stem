@@ -1,146 +1,245 @@
 @extends('layouts.app')
 
+@push('styles')
+    <style>
+        .companions-pending > li { opacity: 0; }
+        .companions-run > li { animation: companion-enter 800ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+        .companions-run > li:nth-child(2) { animation-delay: 180ms; }
+        .companions-run > li:nth-child(3) { animation-delay: 360ms; }
+
+        @keyframes companion-enter {
+            from { opacity: 0; transform: translateY(14px); }
+        }
+
+        .companion-card { transition: translate 300ms ease-out, box-shadow 300ms ease-out, border-color 300ms ease-out; }
+        .companion-art { transition: scale 300ms ease-out, rotate 300ms ease-out; }
+
+        @media (hover: hover) {
+            .companion-card:hover {
+                translate: 0 -0.25rem;
+                border-color: rgba(57, 139, 96, 0.4);
+                box-shadow: 0 18px 45px -24px rgba(18, 63, 48, 0.24);
+            }
+
+            .companion-card:hover .companion-art { scale: 1.05; rotate: -3deg; }
+        }
+
+        body.reduced-motion .companions-pending > li { opacity: 1; }
+        body.reduced-motion .companions-run > li { animation: none; }
+        body.reduced-motion .companion-card,
+        body.reduced-motion .companion-card:hover,
+        body.reduced-motion .companion-card .companion-art { translate: none; scale: none; rotate: none; transition: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .companions-pending > li { opacity: 1; }
+            .companions-run > li { animation: none; }
+            .companion-card,
+            .companion-card:hover,
+            .companion-card .companion-art { translate: none; scale: none; rotate: none; transition: none; }
+        }
+
+        @media print {
+            .companions-pending > li { opacity: 1; }
+        }
+    </style>
+@endpush
+
 @section('content')
-<article class="max-w-4xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-14">
-    <div>
-        <a href="{{ url('/') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
-            <span>← Kembali ke Beranda</span>
-        </a>
-    </div>
-    <header class="space-y-6 border-b border-nyakola-forest/10 pb-12">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh block">SDG 4 • Falsafah Nusantara & Sains Pedagogi</span>
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-nyakola-forest leading-tight hc-ink">
-            Mengapa Kami Membangun NYAKOLA?
-        </h1>
-        <p class="text-base sm:text-lg text-nyakola-forest/80 leading-relaxed hc-muted">
-            Dalam tradisi masyarakat adat Kampung Naga di Jawa Barat, <strong>nyakola</strong> tidak dimaknai sekadar hadir di ruang kelas atau mengejar nilai angka, melainkan membentuk pribadi yang berilmu, peka terhadap alam, dan bijak membumikan pengetahuannya di masyarakat. NYAKOLA hadir menjawab kesenjangan literasi STEM di Indonesia agar setiap pelajar mendapatkan akses laboratorium visual berkualitas secara merata dan gratis.
-        </p>
-        <div class="flex flex-wrap items-center gap-4 pt-2">
-            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl nyakola-surface-mint">
-                <x-nyakola-art name="raka-main" alt="Raka si Komodo" class="w-10 h-10" />
-                <div class="text-xs">
-                    <span class="font-bold text-nyakola-forest block hc-ink">Raka si Komodo</span>
-                    <span class="text-nyakola-fresh">Ing Ngarsa Sung Tuladha</span>
+@php
+    $companions = [
+        [
+            'art' => 'raka-main',
+            'fit' => '',
+            'name' => 'Raka si Komodo',
+            'motto' => 'Ing Ngarsa Sung Tuladha',
+            'role' => 'Di depan memberi contoh: menjelaskan konsep lewat analogi sehari-hari.',
+        ],
+        [
+            'art' => 'aru-main',
+            // Gambar Aru punya ruang kosong lebih lebar, jadi diperbesar agar setara Raka dan Bara.
+            'fit' => 'scale-[1.35]',
+            'name' => 'Aru si Cendrawasih',
+            'motto' => 'Ing Madya Mangun Karsa',
+            'role' => 'Di tengah membangun semangat: menemanimu di misi nyata dan Balai Karsa.',
+        ],
+        [
+            'art' => 'bara-main',
+            'fit' => '',
+            'name' => 'Bara si Badak Jawa',
+            'motto' => 'Tut Wuri Handayani',
+            'role' => 'Di belakang memberi dorongan: mendampingimu bereksperimen di Lab 3D.',
+        ],
+    ];
+
+    $principles = [
+        [
+            'title' => 'Deteksi Salah Paham Sejak Awal (CBM)',
+            'body' => 'Menjawab soal saja tidak cukup, jadi kamu juga menandai seberapa yakin dengan jawabanmu. Dari situ terlihat jelas mana yang benar-benar paham, mana yang kebetulan menebak, dan mana yang salah tapi dikira benar—supaya bisa diluruskan sejak awal.',
+            'reference' => 'Gardner-Medwin, 2006',
+        ],
+        [
+            'title' => 'Materi Pas dengan Kesiapanmu',
+            'body' => 'Pemetaan awal memastikan materi mulai dari titik yang tepat: tidak terlalu mudah sampai membosankan, dan tidak langsung melompat ke rumus sulit sampai bikin menyerah.',
+            'reference' => 'Vygotsky, 1978',
+        ],
+        [
+            'title' => 'Bertahap Tanpa Beban Berlebih',
+            'body' => 'Setiap topik dipecah menjadi potongan pendek yang tenang, dimulai dari analogi sehari-hari dan contoh langkah demi langkah sebelum masuk ke tantangan kasus.',
+            'reference' => 'Sweller, 1988',
+        ],
+        [
+            'title' => 'Pengingat Sebelum Lupa',
+            'body' => 'Rapor berkala membantu mengulas ulang konsep penting di waktu yang tepat agar pemahaman bertahan lama, bukan hilang seusai ujian.',
+            'reference' => 'Ebbinghaus & Zimmerman',
+        ],
+    ];
+
+    $strengths = [
+        [
+            'title' => 'Konsep Terhubung ke Persoalan Nyata',
+            'body' => 'Tidak memisahkan rumus dari konteksnya—mulai dari konsep dasar Kelas 10 hingga penerapan teknologi nyata di Kelas 12 seperti energi surya, penyimpanan baterai, dan topik STEM lainnya.',
+        ],
+        [
+            'title' => 'Simulasi Terpandu, Bukan Dilepas Sendirian',
+            'body' => 'Dilengkapi panduan langsung di dalam simulasi (baik penjelasan mentor maupun pendampingan maskot) sebelum pelajar mengambil alih kendali penuh untuk bereksperimen.',
+        ],
+        [
+            'title' => 'Ruang Kreator untuk Guru & Dosen',
+            'body' => 'Pendidik dapat menyusun bab materi, soal deteksi miskonsepsi, dan skema interaktif langsung di platform tanpa harus menulis kode ulang.',
+        ],
+    ];
+@endphp
+
+<article>
+    {{-- Pembuka --}}
+    <header class="pt-10 pb-16 lg:pt-14 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-5 items-start">
+                <div class="flex flex-col gap-4 lg:pr-12">
+                    <p class="text-sm font-semibold text-nyakola-forest/75 hc-muted">Tentang NYAKOLA</p>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.4rem] text-nyakola-forest leading-[1.08] text-balance hc-ink">
+                        Mengapa Kami Membangun NYAKOLA?
+                    </h1>
+                </div>
+                <div class="flex flex-col gap-5 max-w-prose lg:pt-9">
+                    <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
+                        Bagi masyarakat adat Kampung Naga di Jawa Barat, <strong>nyakola</strong> bukan sekadar mengejar angka di rapor. Orang yang nyakola itu berilmu, peka terhadap alam, dan bijak membumikan ilmunya dalam kehidupan sehari-hari.
+                    </p>
+                    <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
+                        Semangat itu yang kami bawa ke bidang STEM. Literasi sains dan matematika pelajar Indonesia masih tertinggal, seperti terlihat dari skor PISA. Bukan karena pelajarnya tidak mampu, melainkan karena konsep sains sering berhenti di hafalan rumus, tanpa ruang praktik yang mudah diakses. NYAKOLA hadir untuk membuka ruang itu—dipandu semangat trilogi pendidikan Ki Hadjar Dewantara yang kami hidupkan lewat tiga teman belajar.
+                    </p>
                 </div>
             </div>
-            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl nyakola-surface-mint">
-                <x-nyakola-art name="aru-main" alt="Aru si Cendrawasih" class="w-10 h-10" />
-                <div class="text-xs">
-                    <span class="font-bold text-nyakola-forest block hc-ink">Aru si Cendrawasih</span>
-                    <span class="text-nyakola-fresh">Ing Madya Mangun Karsa</span>
-                </div>
-            </div>
-            <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl nyakola-surface-mint">
-                <x-nyakola-art name="bara-main" alt="Bara si Badak Jawa" class="w-10 h-10" />
-                <div class="text-xs">
-                    <span class="font-bold text-nyakola-forest block hc-ink">Bara si Badak Jawa</span>
-                    <span class="text-nyakola-fresh">Tut Wuri Handayani</span>
-                </div>
-            </div>
+
+            <ul data-reveal-companions class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                @foreach($companions as $companion)
+                    <li class="companion-card nyakola-surface-mint rounded-3xl p-6 flex items-start md:flex-col xl:flex-row gap-4">
+                        <div class="companion-art shrink-0">
+                            <x-nyakola-art :name="$companion['art']" alt="" class="w-16 h-16 sm:w-20 sm:h-20 {{ $companion['fit'] }}" />
+                        </div>
+                        <div class="flex flex-col gap-1">
+                            <p class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $companion['name'] }}</p>
+                            <p lang="jv" class="text-sm italic text-nyakola-forest/75 hc-muted">{{ $companion['motto'] }}</p>
+                            <p class="pt-1 text-base text-nyakola-forest/85 leading-relaxed hc-muted">{{ $companion['role'] }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ul>
         </div>
     </header>
 
-    <section class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-nyakola-forest hc-ink">
-                1. Personalisasi Berbasis Bukti Ilmiah, Bukan Mitos VAK
-            </h2>
-            <div class="w-20 h-20 rounded-2xl bg-nyakola-mint/70 p-2 border border-nyakola-fresh/15 shrink-0">
-                <x-nyakola-art name="bara-teaching" alt="Bara memaparkan riset pedagogi" class="w-full h-full" />
-            </div>
-        </div>
-        <p class="text-sm sm:text-base text-nyakola-forest/80 leading-relaxed hc-muted">
-            Banyak platform pendidikan masih mengklasifikasikan siswa berdasarkan gaya belajar Visual–Auditori–Kinestetik (VAK), padahal tinjauan ilmiah oleh <strong>Pashler dkk. (2008)</strong> dan <strong>Rohrer &amp; Pashler (2012)</strong> membuktikan tidak ada dasar empiris bahwa pengotakan tersebut meningkatkan hasil belajar. Metode penyajian seharusnya disesuaikan dengan <em>karakteristik materinya</em>, bukan label semu pada siswanya.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-            <div data-aos="fade-up" data-aos-delay="0" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Vygotsky (1978)</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Zone of Proximal Development</h3>
-                <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
-                    Pemetaan pemahaman awal dan kalibrasi kedekatan materi memastikan pelajar tidak bosan dengan hal yang terlalu mudah dan tidak frustrasi oleh lompatan rumus.
+    {{-- Pendekatan belajar --}}
+    <section class="pt-6 pb-16 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4 items-start">
+                <h2 class="md:pr-6 lg:pr-12 font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
+                    Belajar dari Pemahaman, Bukan Sekadar Tebakan
+                </h2>
+                <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose md:pt-1.5 hc-muted">
+                    Banyak metode belajar masih mengelompokkan siswa ke tipe visual, auditori, atau kinestetik (VAK), padahal riset menunjukkan tidak ada bukti kuat bahwa pengelompokan itu meningkatkan hasil belajar (Pashler dkk., 2008). Karena itu, NYAKOLA menyesuaikan cara penyajian dengan karakter materinya—bukan memberi label kaku pada siswanya.
                 </p>
             </div>
 
-            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Sweller (1988, 2011)</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Cognitive Load &amp; Worked Examples</h3>
-                <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
-                    Setiap modul dipecah menjadi bab-bab tenang tanpa distraksi, menyajikan analogi lokal dan contoh perhitungan bertahap sebelum tantangan pemecahan kasus.
-                </p>
-            </div>
-
-            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Gardner-Medwin (2006)</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Confidence-Based Marking (CBM)</h3>
-                <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
-                    Menggabungkan kebenaran jawaban dengan tingkat keyakinan siswa agar sistem mampu membedakan pemahaman sejati, tebakan beruntung, dan miskonsepsi kritis.
-                </p>
-            </div>
-
-            <div data-aos="fade-up" class="nyakola-surface nyakola-card-lift rounded-3xl p-7 space-y-2.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ebbinghaus &amp; Zimmerman</span>
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Spaced Repetition &amp; Regulasi Diri</h3>
-                <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
-                    Rapor email berkala dan ritme belajar berbasis waktu setempat membantu pelajar meninjau kembali konsep kunci sebelum tergerus kurva lupa.
-                </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                @foreach($principles as $principle)
+                    <div class="nyakola-surface rounded-3xl p-6 sm:p-7 flex flex-col gap-3">
+                        <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug text-balance hc-ink">{{ $principle['title'] }}</h3>
+                        <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">{{ $principle['body'] }}</p>
+                        <p class="mt-auto pt-3 text-sm text-nyakola-forest/75 hc-muted">{{ $principle['reference'] }}</p>
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>
 
-    <section class="space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-nyakola-forest hc-ink">
-                2. Posisi NYAKOLA: Ekosistem STEM Inklusif & Kolaborasi Energi Bersih
+    {{-- Posisi dan keunggulan --}}
+    <section class="pt-6 pb-16 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-10">
+            <h2 class="max-w-2xl font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
+                Dirancang Khusus untuk Konteks STEM Indonesia
             </h2>
-            <div class="w-20 h-20 rounded-2xl bg-nyakola-cream p-2 border border-nyakola-forest/10 shrink-0">
-                <x-nyakola-art name="raka-observing" alt="Raka mengamati sistem energi" class="w-full h-full" />
+
+            <div class="nyakola-surface-mint rounded-[2rem] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-16 items-start">
+                <p class="lg:col-span-2 text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">
+                    PhET Colorado menginspirasi kami lewat simulasi sainsnya yang terbuka untuk siapa saja. NYAKOLA melanjutkan semangat itu dan dibangun khusus untuk pelajar SMA Kelas 10–12 di Indonesia, mencakup sains, teknologi, teknik, dan matematika.
+                </p>
+                <ul class="lg:col-span-3 divide-y divide-nyakola-forest/20">
+                    @foreach($strengths as $strength)
+                        <li class="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
+                            <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $strength['title'] }}</h3>
+                            <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">{{ $strength['body'] }}</p>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
-        </div>
-        <div class="nyakola-surface-mint rounded-[2rem] p-8 sm:p-10 space-y-5">
-            <p class="text-sm sm:text-base text-nyakola-forest/85 leading-relaxed hc-ink">
-                PhET Colorado adalah referensi simulasi sains yang menginspirasi NYAKOLA. Bedanya, NYAKOLA dibangun khusus untuk menuntaskan masalah literasi STEM Indonesia (dari matematika terapan, fisika fluida, mekatronika, hingga sistem energi bersih seperti kolaborasi vokasi <strong>Polman Bandung – RESD Indonesia–Swiss</strong>):
-            </p>
-            <ul class="space-y-3 text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
-                <li class="flex items-start gap-3">
-                    <span class="w-2 h-2 rounded-full bg-nyakola-fresh mt-2 shrink-0"></span>
-                    <span><strong>Satu Kesatuan Sistem Hulu ke Hilir:</strong> Tidak mengajarkan hukum fisika terpisah, melainkan merangkai konversi fotovoltaik panel surya (Modul 01) langsung ke penyimpanan energi dan proteksi baterai (Modul 02).</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <span class="w-2 h-2 rounded-full bg-nyakola-fresh mt-2 shrink-0"></span>
-                    <span><strong>Sentuhan Manusia & Koreografi Video:</strong> Dilengkapi penjelasan video mentor yang menggerakkan simulasi secara otomatis sebelum siswa mengambil alih kendali penuh.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                    <span class="w-2 h-2 rounded-full bg-nyakola-fresh mt-2 shrink-0"></span>
-                    <span><strong>Ekosistem Kreator Pendidik:</strong> Memungkinkan dosen dan guru menyusun bab materi, soal ber-tag miskonsepsi, dan skema rumus interaktif tanpa harus menulis kode ulang.</span>
-                </li>
-            </ul>
         </div>
     </section>
 
-    <section class="space-y-5">
-        <div class="w-56 opacity-80">
-            <x-nyakola-art name="sulur-flora" alt="Sulur Flora Nusantara" class="w-full h-auto" />
-        </div>
-        <h2 class="font-display font-bold text-2xl sm:text-3xl text-nyakola-forest hc-ink">
-            3. Model Keberlanjutan: Pendidikan Milik Semuanya
-        </h2>
-        <p class="text-sm sm:text-base text-nyakola-forest/80 leading-relaxed hc-muted">
-            Di tengah tekanan ekonomi rumah tangga, akses terhadap laboratorium belajar bermutu tidak boleh dibatasi biaya langganan mahal. NYAKOLA dirancang gratis tanpa iklan bagi pelajar melalui efisiensi arsitektur teknis (perhitungan fisika dan sintesis audio berjalan langsung di browser klien serta rangkuman AI disimpan dalam cache database) dan skema pendanaan gotong royong melalui dana abadi CSR industri energi terbarukan serta hibah filantropi pendidikan.
-        </p>
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center gap-4 sm:gap-6" aria-hidden="true">
+        <span class="h-px flex-1 bg-linear-to-r from-transparent to-nyakola-forest/20"></span>
+        <x-nyakola-art name="sulur-flora" alt="" width="960" height="320" class="h-11 w-auto shrink-0 opacity-85" />
+        <span class="h-px flex-1 bg-linear-to-l from-transparent to-nyakola-forest/20"></span>
+    </div>
 
-        <div class="pt-4 flex flex-wrap items-center justify-between gap-4">
-            <a href="{{ route('modules.index') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                <span>Mulai Jelajahi Modul</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                </svg>
-            </a>
-            <div class="inline-flex items-center gap-3 text-xs text-nyakola-forest/75 hc-muted">
-                <x-nyakola-art name="aru-proud" alt="Aru bangga" class="w-11 h-11" />
-                <span>Gratis & terbuka untuk pelajar Indonesia</span>
+    {{-- Komitmen akses gratis. Footer sudah menambah jarak 4rem di bawahnya. --}}
+    <section class="pt-16 pb-4 lg:pt-20 lg:pb-8">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+            <h2 class="lg:pr-12 font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
+                Gratis, Ringan, dan Terbuka untuk Semua
+            </h2>
+            <div class="flex flex-col gap-6 lg:pt-1.5">
+                <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">
+                    Akses ke laboratorium belajar yang baik tidak seharusnya terhalang biaya langganan mahal. NYAKOLA dirancang gratis tanpa iklan: simulasinya dibuat ringan agar berjalan langsung di browser perangkat standar tanpa membebani server, sehingga biaya operasional tetap rendah dan keberlanjutannya bisa dijaga lewat semangat kolaborasi pendidikan terbuka.
+                </p>
+                <a href="{{ route('modules.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Mulai Belajar →</a>
             </div>
         </div>
     </section>
 </article>
+
+{{-- Kartu maskot muncul berurutan. Skrip ini yang menyembunyikannya, jadi tanpa JS kartu tetap terlihat. --}}
+<script>
+    (() => {
+        const companions = document.querySelector('[data-reveal-companions]');
+
+        if (!companions || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        const observer = new IntersectionObserver(([entry]) => {
+            const alreadyPassed = entry.boundingClientRect.bottom < 0;
+
+            if (!entry.isIntersecting && !alreadyPassed) {
+                return;
+            }
+
+            observer.disconnect();
+            companions.classList.add('companions-run');
+            companions.classList.remove('companions-pending');
+        }, { rootMargin: '0px 0px -60px 0px' });
+
+        companions.classList.add('companions-pending');
+        observer.observe(companions);
+    })();
+</script>
 @endsection
