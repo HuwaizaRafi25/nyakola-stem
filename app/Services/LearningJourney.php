@@ -84,6 +84,8 @@ class LearningJourney
     /**
      * Ketepatan keyakinan: seberapa sering rasa yakin siswa sesuai dengan kenyataan.
      * Yakin dan benar, atau ragu dan memang salah, sama-sama tanda mengenal diri dengan jujur.
+     * "Cukup yakin" ada di tengah, jadi bernilai setengah baik saat benar maupun salah.
+     * Soal yang tidak dijawab tidak dihitung.
      */
     public function calibration(User $user): ?array
     {
@@ -92,7 +94,7 @@ class LearningJourney
         AssessmentAttempt::where('user_id', $user->id)->where('status', 'submitted')->latest('submitted_at')->take(20)->get()
             ->each(function ($a) use (&$rows) {
                 foreach (($a->result_json['items'] ?? []) as $item) {
-                    if (isset($item['correct'], $item['confidence']) && $item['correct'] !== null) {
+                    if (isset($item['correct'], $item['confidence']) && ($item['answered'] ?? true)) {
                         $rows->push([(bool) $item['correct'], $item['confidence']]);
                     }
                 }
@@ -102,7 +104,7 @@ class LearningJourney
             return null;
         }
 
-        $matched = $rows->filter(fn ($r) => ($r[0] && $r[1] === 'high') || (! $r[0] && $r[1] === 'low'))->count();
+        $matched = $rows->sum(fn ($r) => $r[1] === 'medium' ? 0.5 : (($r[1] === 'high') === $r[0] ? 1 : 0));
         $overconfident = $rows->filter(fn ($r) => ! $r[0] && $r[1] === 'high')->count();
 
         return [
