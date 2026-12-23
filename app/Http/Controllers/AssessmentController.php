@@ -24,6 +24,7 @@ class AssessmentController extends Controller
         abort_unless(in_array($kind, ['drill', 'mastery'], true), 404);
         $module = $this->visibleModule($slug, $request->user());
 
+        $module->loadMissing('chapters'); // judul topik modul bab berasal dari babnya
         $topic = $request->filled('topik') ? max(0, (int) $request->query('topik') - 1) : null;
         if ($topic !== null && $topic >= max(1, count($module->topicTitles()))) {
             $topic = null;
@@ -47,7 +48,7 @@ class AssessmentController extends Controller
             return redirect()->route('assess.result', $attempt);
         }
 
-        $module = $attempt->module;
+        $module = $attempt->module->loadMissing('chapters');
         $user = $request->user();
         $items = $this->service->clientItems($attempt);
         $formats = $attempt->kind === 'drill' && $user->isStudent() ? $this->service->preferredFormats($user) : null;
@@ -63,6 +64,7 @@ class AssessmentController extends Controller
             'needsMore' => $attempt->kind === 'drill' && count($items) < AssessmentService::DRILL_SIZE,
             'formats' => $formats,
             'progress' => $progress,
+            'focusTopics' => $this->service->drillFocus($attempt),
             'topicTitle' => $attempt->topic_index !== null ? ($module->topicTitles()[$attempt->topic_index] ?? null) : null,
             'title' => ($attempt->kind === 'drill' ? 'Latihan Asah ' : 'Ujian Ketuntasan ').$module->code.' — NYAKOLA',
         ]);

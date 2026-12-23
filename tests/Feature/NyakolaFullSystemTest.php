@@ -125,6 +125,7 @@ class NyakolaFullSystemTest extends TestCase
         $this->post('/auth/demo/siswa_baru');
         $siswaBaru = User::where('email', 'siswa.baru@nyakola.id')->firstOrFail();
         $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        UserModuleProgress::updateOrCreate(['user_id' => $siswaBaru->id, 'module_id' => $solar->id], ['pre_score' => 50]);
         $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])
             ->assertStatus(200)
             ->assertJson(['ok' => true, 'status' => 'ok'])

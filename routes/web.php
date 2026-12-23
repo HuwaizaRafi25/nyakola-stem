@@ -86,6 +86,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/modul/{slug}/cek', [LearningController::class, 'diagnostic'])->name('learn.diagnostic');
 Route::post('/modul/{slug}/cek', [LearningController::class, 'submitDiagnostic'])->middleware('throttle:20,1')->name('learn.diagnostic.submit');
 
+Route::post('/panduan-belajar', [LearningController::class, 'guideSeen'])->middleware(['auth', 'throttle:20,1,panduan'])->name('learn.guide-seen');
+
 Route::get('/modul/{slug}/bab/{order}', [LearningController::class, 'chapter'])->name('learn.chapter');
 Route::post('/modul/{slug}/waktu', [LearningController::class, 'trackTime'])->middleware(['auth', 'throttle:30,1'])->name('learn.track-time');
 
@@ -104,6 +106,8 @@ Route::get('/balai-karsa/{slug}', [ForumController::class, 'show'])->name('forum
 Route::post('/balai-karsa/{slug}/balas', [ForumController::class, 'storeReply'])->middleware(['auth', 'throttle:15,1'])->name('forum.reply');
 Route::post('/balai-karsa/balasan/{reply}/terbaik', [ForumController::class, 'markBestReply'])->middleware('auth')->name('forum.best-reply');
 Route::post('/balai-karsa/topik/{thread}/upvote', [ForumController::class, 'upvoteThread'])->middleware(['auth', 'throttle:20,1'])->name('forum.upvote');
+Route::post('/balai-karsa/balasan/{reply}/verifikasi', [ForumController::class, 'verifyReply'])->middleware(['auth', 'role:mentor'])->name('forum.verify-reply');
+Route::post('/balai-karsa/topik/{thread}/sematkan', [ForumController::class, 'pinThread'])->middleware(['auth', 'role:mentor'])->name('forum.pin');
 Route::post('/balai-karsa/{slug}/ringkas', [ForumController::class, 'summarizeThread'])->middleware(['auth', 'throttle:10,1'])->name('forum.summarize');
 
 Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor.')->group(function () {

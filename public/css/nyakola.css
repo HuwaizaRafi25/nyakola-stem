@@ -381,6 +381,15 @@ body.reduced-motion .nyakola-card-lift:hover {
 }
 body.reduced-motion .nyakola-bob, body.reduced-motion .na-art * { animation: none !important; }
 
+/* Cuplikan Studio 3D di beranda (components/hero-studio). */
+.hs-stage { touch-action: pan-y; }
+.hs-stage.is-live { cursor: grab; }
+.hs-stage.is-live:active { cursor: grabbing; }
+.hs-canvas { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.is-live .hs-canvas { opacity: 1; }
+.hs-range:focus-visible { outline: 3px solid var(--nyakola-fresh); outline-offset: 2px; }
+body.high-contrast .hs-range { accent-color: #FED13A; }
+
 /* Cincin target harian */
 .nyakola-ring { transform: rotate(-90deg); }
 .nyakola-ring circle { transition: stroke-dashoffset .8s ease; }

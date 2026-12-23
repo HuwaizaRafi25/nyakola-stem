@@ -568,6 +568,7 @@ class DatabaseSeeder extends Seeder
         $solarQuestions = [
             [
                 'order_index' => 1,
+                'topic_index' => 2,
                 'question_text' => 'Pada siang hari yang terik di Bandung, suhu permukaan panel surya meningkat dari 25°C menjadi 60°C sementara intensitas cahaya matahari (Irradiance) tetap 1000 W/m2. Apa yang terjadi pada tegangan (Voc) dan daya keluaran panel surya?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Tegangan dan daya keluaran meningkat pesat karena panel menerima tambahan energi panas.', 'misconception_tag' => 'TEMP_PARADOX', 'misconception_title' => 'Paradoks Panas: Mengira suhu panas menaikkan tegangan sel fotovoltaik'],
@@ -580,6 +581,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 2,
+                'topic_index' => 2,
                 'question_text' => 'Ketika awan tebal melintas sehingga Irradiance turun dari 1000 W/m2 menjadi 400 W/m2 pada suhu konstan, besaran manakah pada kurva I-V yang turun secara paling proporsional?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Arus listrik (Isc dan Imp) turun secara proporsional mengikuti berkurangnya jumlah foton yang menumbuk sel.', 'misconception_tag' => null, 'misconception_title' => null],
@@ -592,6 +594,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 3,
+                'topic_index' => 2,
                 'question_text' => 'Apa tujuan utama pencarian Titik Daya Maksimum (Maximum Power Point / MPP) pada kurva karakteristik I-V panel surya?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Menahan panel agar selalu bekerja pada tegangan tertinggi (Voc) walaupun arusnya nol.', 'misconception_tag' => 'MPP_IS_VOC', 'misconception_title' => 'Mengira daya maksimum terjadi pada tegangan rangkaian terbuka (Voc)'],
@@ -604,6 +607,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 4,
+                'topic_index' => 4,
                 'question_text' => 'Mengapa satu daun kering yang menutupi hanya 1 sel dari 60 sel surya tersusun seri dapat menurunkan daya modul secara drastis, dan komponen apa yang melindunginya?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Tidak berpengaruh, 59 sel lain tetap menyalurkan 98% daya tanpa gangguan.', 'misconception_tag' => 'SHADING_LINEAR_MYTH', 'misconception_title' => 'Mengira bayangan pada 1 sel hanya mengurangi daya sebesar 1/60 secara linear'],
@@ -623,6 +627,7 @@ class DatabaseSeeder extends Seeder
         $batteryQuestions = [
             [
                 'order_index' => 1,
+                'topic_index' => 1,
                 'question_text' => 'Mengapa menghubungkan panel surya (Vmp 18V–36V) langsung ke baterai 12V tanpa Solar Charge Controller sangat berbahaya?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Tanpa regulasi CC-CV dan pemutus tegangan, baterai mengalami overcharging, panas berlebih, hingga kerusakan sel permanen ketika SoC mencapai 100%.', 'misconception_tag' => null, 'misconception_title' => null],
@@ -635,6 +640,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 2,
+                'topic_index' => 2,
                 'question_text' => 'Pada metode pengisian CC-CV, apa yang dilakukan pengendali pengisian saat State of Charge (SoC) baterai sudah melewati 80% (tahap Absorption / CV)?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Melipatgandakan arus sebesar-besarnya agar sisa 20% kapasitas penuh seketika.', 'misconception_tag' => 'CV_HIGH_CURRENT', 'misconception_title' => 'Fase Akhir Pengisian: Mengira arus diperbesar saat baterai hampir penuh'],
@@ -647,6 +653,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 3,
+                'topic_index' => 2,
                 'question_text' => 'Jika baterai PLTS Posyandu 100 Ah dikuras rutin hingga tersisa SoC 10% (DoD = 90%) setiap malam dibanding dijaga pada SoC minimal 30% (DoD = 70%), apa dampak jangka panjangnya?',
                 'options_json' => [
                     ['key' => 'A', 'text' => 'Baterai makin awet karena seluruh muatannya dikosongkan tuntas setiap hari.', 'misconception_tag' => 'DOD_100_MYTH', 'misconception_title' => 'Mitos Pengosongan Penuh: Mengira baterai PLTS awet bila dikuras hingga DoD > 90%'],
@@ -659,6 +666,7 @@ class DatabaseSeeder extends Seeder
             ],
             [
                 'order_index' => 4,
+                'topic_index' => 4,
                 'question_text' => 'Sebuah baterai LiFePO4 12.8V 100 Ah memiliki batas rekomendasi pengisian aman 0.2C. Berapakah arus pengisian maksimum dari MPPT yang disarankan?',
                 'options_json' => [
                     ['key' => 'A', 'text' => '2 Ampere agar baterai tetap dingin.', 'misconception_tag' => 'CRATE_FACTOR_10X_LOW', 'misconception_title' => 'Salah menggeser koma desimal saat mengalikan C-Rate dengan kapasitas Ah'],
