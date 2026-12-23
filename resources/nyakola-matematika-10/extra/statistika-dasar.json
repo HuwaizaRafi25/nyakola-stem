@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Jenis data",
+          "p": [
+            "Data numerik dapat diskret berupa hitungan atau kontinu berupa ukuran. Data kategori menunjukkan label."
+          ]
+        },
+        {
+          "h": "Frekuensi dan total",
+          "p": [
+            "Frekuensi mencatat banyak kemunculan setiap kategori; total frekuensi adalah jumlah pengamatan, bukan jumlah nilai."
+          ]
+        },
+        {
+          "h": "Proporsi",
+          "p": [
+            "Frekuensi relatif f/N membantu membandingkan kelompok berbeda ukuran. Persentase seluruh kategori yang saling lepas dan lengkap berjumlah 100%."
+          ]
+        },
+        {
+          "h": "Pemilihan diagram",
+          "p": [
+            "Gunakan batang untuk kategori, histogram untuk interval numerik, dan garis untuk urutan waktu. Histogram kelas sama lebar memakai tinggi sebanding frekuensi."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tabel hobi musik 10, olahraga 14, membaca 16. Persentase membaca?",
+          "steps": [
+            "Total 40.",
+            "16/40×100%."
+          ],
+          "ans": "40%."
+        },
+        {
+          "q": "Jumlah pensil 2,3,5; frekuensi 6,4,2. Jumlah siswa dan pensil?",
+          "steps": [
+            "Siswa 6+4+2=12.",
+            "Pensil 2×6+3×4+5×2=34."
+          ],
+          "ans": "12 siswa dan 34 pensil."
+        }
+      ],
+      "life": "Kelas dapat mengelola survei transportasi sekolah dengan tabel, proporsi, dan diagram yang mudah dibandingkan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mean berbobot",
+          "p": [
+            "Jika angka berulang, kalikan tiap nilai dengan frekuensinya dan bagi jumlah frekuensi."
+          ]
+        },
+        {
+          "h": "Median urutan",
+          "p": [
+            "Untuk n ganjil, median posisi (n+1)/2; untuk n genap, mean dua posisi tengah."
+          ]
+        },
+        {
+          "h": "Modus kategori",
+          "p": [
+            "Modus tidak membutuhkan perhitungan nilai numerik, sehingga sesuai untuk data kategori. Bisa terdapat beberapa modus."
+          ]
+        },
+        {
+          "h": "Nilai ekstrem",
+          "p": [
+            "Mean memakai semua data, sehingga peka pada pencilan. Median relatif tahan. Periksa pencilan dan jangan otomatis menghapus."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Nilai 40 muncul empat kali dan 60 sekali. Cari mean.",
+          "steps": [
+            "Total 160+60=220.",
+            "Jumlah 5."
+          ],
+          "ans": "44."
+        },
+        {
+          "q": "Data 10,12,13,18,27,30. Cari median.",
+          "steps": [
+            "Sudah terurut; dua tengah 13 dan 18.",
+            "(13+18)/2."
+          ],
+          "ans": "15,5."
+        }
+      ],
+      "life": "Data waktu datang ke sekolah dapat dilaporkan dengan median dan mean agar hari hujan atau macet tidak menyesatkan gambaran."
+    },
+    {
+      "sections": [
+        {
+          "h": "Ukuran ekstrem",
+          "p": [
+            "Jangkauan mudah dihitung tetapi peka pada nilai ekstrem. Gunakan bersama ukuran sebaran lain."
+          ]
+        },
+        {
+          "h": "Kuartil",
+          "p": [
+            "Metode median separuh mengurutkan data, menentukan median, dan mengambil median kelompok bawah serta atas. Jika ganjil, median utama dikeluarkan."
+          ]
+        },
+        {
+          "h": "Varians",
+          "p": [
+            "Kuadrat deviasi menghindari pembatalan tanda. Untuk seluruh populasi pembagi N, sedangkan estimasi varians sampel menggunakan n−1."
+          ]
+        },
+        {
+          "h": "Simpangan baku",
+          "p": [
+            "Akar varians mengembalikan satuan asli. SD kecil menunjukkan konsistensi, tidak otomatis akurasi terhadap acuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Data 2,4,4,6; cari varians populasi.",
+          "steps": [
+            "Mean 4.",
+            "Deviasi kuadrat 4,0,0,4; bagi 4."
+          ],
+          "ans": "2."
+        },
+        {
+          "q": "Data 1,3,4,6,8,10. Cari IQR.",
+          "steps": [
+            "Q1=3 dan Q3=8.",
+            "IQR=8−3."
+          ],
+          "ans": "5."
+        }
+      ],
+      "life": "Kelompok praktikum sekolah dapat membandingkan SD hasil ukur berulang sambil memeriksa alat terhadap nilai acuan."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Pangkat sebagai faktor berulang",
+          "p": [
+            "Eksponen positif n menyatakan n faktor basis yang sama. Jumlah faktor dapat dihitung secara efisien dengan menyamakan basis."
+          ]
+        },
+        {
+          "h": "Pangkat nol dan negatif",
+          "p": [
+            "a⁰=1 jika a bukan nol karena aⁿ/aⁿ=1. a⁻ⁿ=1/aⁿ sehingga angka kecil bukan otomatis negatif."
+          ]
+        },
+        {
+          "h": "Kurung dan tanda",
+          "p": [
+            "Pangkat didahulukan daripada tanda negatif di luar kurung. Pada basis negatif dalam kurung, paritas eksponen menentukan tanda hasil."
+          ]
+        },
+        {
+          "h": "Pangkat pecahan",
+          "p": [
+            "Untuk basis positif, a^(m/n)=(akar pangkat n dari a)^m. Penyebut menunjuk akar dan pembilang menunjuk pangkat."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Ubah 8³×4² ke basis 2.",
+          "steps": [
+            "8=2³, 4=2².",
+            "(2³)³×(2²)²=2⁹×2⁴."
+          ],
+          "ans": "2¹³=8192."
+        },
+        {
+          "q": "Hitung 32^(−2/5).",
+          "steps": [
+            "Akar pangkat lima 32=2.",
+            "Pangkat −2 berarti 1/2²."
+          ],
+          "ans": "1/4."
+        }
+      ],
+      "life": "Dalam praktikum Indonesia, konversi panjang mikrometer ke meter menggunakan pangkat sepuluh negatif untuk menghindari deretan nol."
+    },
+    {
+      "sections": [
+        {
+          "h": "Model rasio tetap",
+          "p": [
+            "Pertumbuhan eksponensial mempertahankan rasio antarperiode, bukan selisih. Faktor lebih besar dari 1 menunjukkan pertumbuhan."
+          ]
+        },
+        {
+          "h": "Model faktor kurang dari satu",
+          "p": [
+            "Faktor antara 0 dan 1 menghasilkan peluruhan. Besaran tetap positif pada langkah berhingga apabila nilai awal positif."
+          ]
+        },
+        {
+          "h": "Persen sebagai faktor",
+          "p": [
+            "Naik p% berarti faktor 1+p/100. Turun p% berarti 1−p/100. Faktor dikalikan berurutan."
+          ]
+        },
+        {
+          "h": "Validasi asumsi",
+          "p": [
+            "Ekstrapolasi hanya masuk akal selama kondisi yang menjaga rasio tetap bertahan. Bandingkan dengan data baru sebelum keputusan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Model stok 160 menyusut 25% tiga tahap. Berapa sisa?",
+          "steps": [
+            "Faktor sisa 0,75.",
+            "160×0,75³=67,5."
+          ],
+          "ans": "67,5 unit pada model."
+        },
+        {
+          "q": "Awal 27 menjadi 216 dengan faktor 2. Berapa tahap?",
+          "steps": [
+            "216/27=8.",
+            "8=2³."
+          ],
+          "ans": "3 tahap."
+        }
+      ],
+      "life": "Di sekolah, model jumlah peserta yang menyebarkan informasi dapat berguna untuk awal penyebaran, tetapi batas jumlah siswa harus diperhatikan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mengapa log diperlukan",
+          "p": [
+            "Untuk persamaan a^x=b, logaritma mengembalikan nilai x. Ia mengubah pertanyaan tentang pangkat menjadi nilai yang dapat dicari."
+          ]
+        },
+        {
+          "h": "Syarat real",
+          "p": [
+            "Basis a positif dan bukan 1 menghasilkan fungsi eksponen satu-ke-satu. Numerus b harus positif karena keluaran eksponen selalu positif."
+          ]
+        },
+        {
+          "h": "Sifat log",
+          "p": [
+            "Perkalian numerus menjadi penjumlahan log karena pangkat untuk basis sama dijumlah. Pembagian menjadi pengurangan, pangkat menjadi faktor."
+          ]
+        },
+        {
+          "h": "Perbandingan",
+          "p": [
+            "Untuk basis lebih besar dari satu, log meningkat ketika numerus meningkat. Untuk basis antara nol dan satu justru menurun."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Hitung log basis 6 dari 216/6.",
+          "steps": [
+            "216/6=36.",
+            "6²=36."
+          ],
+          "ans": "2."
+        },
+        {
+          "q": "Jika 7×2^t=224, temukan t.",
+          "steps": [
+            "224/7=32.",
+            "t=log₂32 dan 2⁵=32."
+          ],
+          "ans": "5 tahap."
+        }
+      ],
+      "life": "Skala besaran dalam ilmu sering menggunakan logaritma agar perbandingan nilai yang sangat lebar dapat ditulis lebih mudah."
+    }
+  ]
+}

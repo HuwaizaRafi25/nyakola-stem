@@ -70,6 +70,78 @@ class CurriculumSeeder extends Seeder
                 'Memilih kombinasi energi berdasarkan kebutuhan, anggaran, dan dampak.',
             ],
         ],
+                'M10-01' => [
+            'slug' => 'm10-01-eksponen-dan-logaritma',
+            'file' => 'resources/nyakola-matematika-10/eksponen-dan-logaritma.html',
+            'subtitle' => 'Pahami perpangkatan, pertumbuhan eksponensial, dan logaritma.',
+            'hook' => 'Bagaimana sebuah populasi dapat bertambah berkali-kali lipat dalam waktu singkat?',
+            'summary' => 'Eksplorasi sifat eksponen, model pertumbuhan dan peluruhan, serta hubungan eksponen dengan logaritma.',
+            'goals' => [
+                'Menerapkan sifat-sifat eksponen.',
+                'Menganalisis pertumbuhan dan peluruhan eksponensial.',
+                'Menggunakan logaritma untuk menyelesaikan permasalahan.',
+            ],
+        ],
+        'M10-02' => [
+            'slug' => 'm10-02-persamaan-dan-pertidaksamaan',
+            'file' => 'resources/nyakola-matematika-10/persamaan-dan-pertidaksamaan.html',
+            'subtitle' => 'Temukan solusi dan batasan melalui model matematika.',
+            'hook' => 'Bagaimana matematika membantu menentukan pilihan ketika anggaran terbatas?',
+            'summary' => 'Eksplorasi persamaan linear, sistem persamaan linear dua variabel, dan pertidaksamaan.',
+            'goals' => [
+                'Menyelesaikan persamaan linear satu variabel.',
+                'Menganalisis sistem persamaan linear dua variabel.',
+                'Menentukan himpunan solusi pertidaksamaan.',
+            ],
+        ],
+        'M10-03' => [
+            'slug' => 'm10-03-fungsi-dan-grafik',
+            'file' => 'resources/nyakola-matematika-10/fungsi-dan-grafik.html',
+            'subtitle' => 'Pahami hubungan antarvariabel melalui fungsi dan grafik.',
+            'hook' => 'Bagaimana sebuah grafik dapat membantu kita memprediksi suatu perubahan?',
+            'summary' => 'Eksplorasi konsep fungsi, fungsi linear, dan fungsi kuadrat melalui grafik interaktif.',
+            'goals' => [
+                'Membedakan relasi dan fungsi serta menentukan domain dan range.',
+                'Menganalisis gradien dan grafik fungsi linear.',
+                'Menganalisis karakteristik grafik fungsi kuadrat.',
+            ],
+        ],
+        'M10-04' => [
+            'slug' => 'm10-04-trigonometri-dasar',
+            'file' => 'resources/nyakola-matematika-10/trigonometri-dasar.html',
+            'subtitle' => 'Temukan hubungan sudut, panjang sisi, dan jarak.',
+            'hook' => 'Bagaimana mengukur tinggi sebuah bangunan tanpa harus memanjatnya?',
+            'summary' => 'Eksplorasi perbandingan trigonometri, lingkaran satuan, serta penerapan sudut elevasi dan depresi.',
+            'goals' => [
+                'Menentukan nilai sinus, cosinus, dan tangen.',
+                'Menganalisis sudut dan nilai trigonometri pada lingkaran satuan.',
+                'Menerapkan trigonometri dalam pengukuran jarak dan tinggi.',
+            ],
+        ],
+        'M10-05' => [
+            'slug' => 'm10-05-statistika-dasar',
+            'file' => 'resources/nyakola-matematika-10/statistika-dasar.html',
+            'subtitle' => 'Ubah data menjadi informasi yang bermakna.',
+            'hook' => 'Apakah nilai rata-rata selalu mampu menggambarkan kondisi sebenarnya?',
+            'summary' => 'Eksplorasi penyajian data, ukuran pemusatan, dan ukuran penyebaran data.',
+            'goals' => [
+                'Menginterpretasikan tabel dan diagram data.',
+                'Menentukan dan membandingkan mean, median, dan modus.',
+                'Menganalisis ukuran penyebaran data.',
+            ],
+        ],
+        'M10-06' => [
+            'slug' => 'm10-06-probabilitas-dasar',
+            'file' => 'resources/nyakola-matematika-10/probabilitas-dasar.html',
+            'subtitle' => 'Pahami peluang dan ketidakpastian melalui eksperimen.',
+            'hook' => 'Bisakah matematika membantu kita memahami kejadian yang tidak pasti?',
+            'summary' => 'Eksplorasi ruang sampel, peluang empiris dan teoretis, serta peluang kejadian majemuk.',
+            'goals' => [
+                'Menentukan ruang sampel dan peluang kejadian.',
+                'Membandingkan peluang empiris dengan peluang teoretis.',
+                'Menganalisis peluang kejadian majemuk dan bersyarat.',
+            ],
+        ],
         'T10-01' => [
             'slug' => 't10-01-computational-thinking',
             'file' => 'resources/nyakola-teknologi-10/computational-thinking.html',
@@ -185,6 +257,8 @@ class CurriculumSeeder extends Seeder
         // Periksa slot teknologi sebelum menyentuh modul atau bank soal milik mentor.
         foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04',
                 'E10-01', 'E10-02', 'E10-03', 'E10-04',
+                'M10-01', 'M10-02', 'M10-03',
+    'M10-04', 'M10-05', 'M10-06',
                 ] as $code) {
             $meta = self::PACKAGES[$code];
             $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->get();
