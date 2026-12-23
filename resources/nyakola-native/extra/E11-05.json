@@ -1,0 +1,117 @@
+{
+  "chapters": [
+    {
+      "sections": [
+        { "h": "Cahaya datang dalam paket energi", "p": [
+          "Cahaya bisa dipandang sebagai aliran foton. Energi satu foton bergantung pada panjang gelombangnya: E = h·c/λ. Makin pendek panjang gelombang (biru, ungu), makin besar energinya. Cahaya merah dan inframerah membawa energi lebih kecil per foton.",
+          "Untuk menghitung cepat dalam elektronvolt: E (eV) ≈ 1240 / λ (nm). Foton hijau 500 nm membawa sekitar 2,5 eV."
+        ]},
+        { "h": "Ambang energi: celah pita silikon", "p": [
+          "Elektron di silikon baru bisa lepas dari ikatannya jika menerima energi minimal sekitar 1,12 eV. Angka ini disebut celah pita (band gap). Foton dengan energi di bawah ambang tidak menghasilkan listrik, berapa pun jumlahnya.",
+          "Foton dengan energi jauh di atas ambang memang melepas elektron, tetapi kelebihan energinya berubah menjadi panas. Dua hal ini adalah alasan utama efisiensi panel silikon komersial hanya sekitar 18–23%."
+        ]},
+        { "h": "Sel surya bukan pemanas air tenaga surya", "p": [
+          "Pemanas air tenaga surya memanen panas: makin panas, makin baik. Sel surya memanen foton: panas justru menurunkan tegangannya. Membedakan keduanya mencegah salah kaprah yang paling sering terjadi di lapangan, yaitu mengira hari paling panas adalah hari paling produktif."
+        ]}
+      ],
+      "examples": [
+        { "q": "Berapa energi foton cahaya biru 450 nm dalam eV? Apakah foton itu bisa melepaskan elektron di silikon?",
+          "steps": ["E ≈ 1240 / 450 = 2,76 eV.", "Ambang silikon 1,12 eV. Karena 2,76 eV > 1,12 eV, foton ini bisa melepaskan elektron.", "Kelebihan energinya (sekitar 1,64 eV) berubah menjadi panas di dalam sel."],
+          "ans": "Sekitar 2,76 eV, dan ya, foton itu bisa melepaskan elektron." },
+        { "q": "Foton inframerah 1500 nm mengenai sel silikon. Apa yang terjadi?",
+          "steps": ["E ≈ 1240 / 1500 = 0,83 eV.", "0,83 eV < 1,12 eV, jadi foton ini tidak cukup kuat melepaskan elektron."],
+          "ans": "Foton tidak menghasilkan listrik; energinya lolos atau menjadi panas." }
+      ],
+      "life": "Kalkulator bertenaga surya, lampu taman, dan lampu penerangan jalan umum tenaga surya (PJU-TS) di jalan desa semuanya bekerja dengan efek fotovoltaik yang sama, hanya ukurannya yang berbeda."
+    },
+    {
+      "sections": [
+        { "h": "Doping: sengaja menambah \"pengotor\"", "p": [
+          "Silikon murni adalah penghantar yang buruk. Dengan menambahkan sedikit sekali atom fosfor (5 elektron valensi), silikon mendapat elektron bebas dan disebut tipe N. Dengan atom boron (3 elektron valensi), muncul lubang (hole) dan disebut tipe P.",
+          "Takarannya sangat kecil, kira-kira satu atom pengotor untuk setiap jutaan atom silikon, tetapi cukup untuk mengubah sifat listriknya secara besar."
+        ]},
+        { "h": "Daerah deplesi dan medan listrik bawaan", "p": [
+          "Ketika lapisan P dan N disatukan, elektron dari sisi N mengisi lubang di sisi P dekat batasnya. Terbentuklah daerah deplesi yang hampir kosong dari pembawa muatan, dengan ion positif di sisi N dan ion negatif di sisi P.",
+          "Ion-ion itu menciptakan medan listrik bawaan. Saat foton melepaskan pasangan elektron-lubang di dekat daerah ini, medan mendorong elektron ke sisi N dan lubang ke sisi P. Pemisahan inilah yang menghasilkan tegangan."
+        ]},
+        { "h": "Arus sebanding cahaya, tegangan tidak", "p": [
+          "Setiap foton yang terserap menghasilkan paling banyak satu pasang muatan. Karena itu arus hubung singkat Isc sebanding dengan irradiance G: cahaya setengahnya, arus juga kira-kira setengahnya.",
+          "Tegangan rangkaian terbuka Voc hanya turun sedikit ketika cahaya meredup. Itu sebabnya panel masih menunjukkan tegangan cukup tinggi saat mendung, tetapi arus dan dayanya kecil."
+        ]}
+      ],
+      "examples": [
+        { "q": "Isc panel 8,5 A pada 1000 W/m². Berapa Isc pada pagi hari dengan irradiance 300 W/m²?",
+          "steps": ["Isc sebanding G: Isc = 8,5 × (300 / 1000).", "Isc = 2,55 A."],
+          "ans": "Sekitar 2,55 A." }
+      ],
+      "life": "Prinsip sambungan P-N yang sama dipakai pada LED. Bedanya, LED mengubah listrik menjadi cahaya, sedangkan sel surya mengubah cahaya menjadi listrik."
+    },
+    {
+      "sections": [
+        { "h": "Tiga titik penting pada kurva I-V", "p": [
+          "Isc: arus ketika kutub panel dihubung singkat (tegangan nol). Voc: tegangan ketika tidak ada beban (arus nol). MPP: titik di antara keduanya ketika V × I paling besar. Di kedua ujung kurva daya bernilai nol, jadi panel harus bekerja di dekat MPP.",
+          "Lembar data panel mencantumkan Vmp dan Imp. Hasil kalinya adalah daya puncak (Wp) pada kondisi uji standar (STC): 1000 W/m², suhu sel 25 °C."
+        ]},
+        { "h": "Fill factor: seberapa kotak kurvanya", "p": [
+          "Fill factor FF = (Vmp × Imp) / (Voc × Isc). Panel yang baik memiliki FF sekitar 0,75–0,82. FF yang turun bisa menandakan sambungan berkarat, sel retak, atau bayangan parsial."
+        ]},
+        { "h": "Koefisien suhu", "p": [
+          "Lembar data mencantumkan koefisien suhu Voc (sekitar −0,3 sampai −0,45%/°C) dan koefisien daya (sekitar −0,35 sampai −0,45%/°C). Di atap Indonesia suhu sel siang hari sering mencapai 55–65 °C, jauh di atas 25 °C.",
+          "Rumus koreksinya: P = P_STC × [1 − β × (T_sel − 25)]. Dengan β = 0,4%/°C dan T_sel = 60 °C, daya turun 14%."
+        ]}
+      ],
+      "examples": [
+        { "q": "Panel 400 Wp dengan β = 0,38%/°C bekerja pada 1000 W/m² dan suhu sel 58 °C. Berapa dayanya?",
+          "steps": ["ΔT = 58 − 25 = 33 °C.", "Penurunan = 33 × 0,38% = 12,54%.", "P = 400 × (1 − 0,1254) = 349,8 W."],
+          "ans": "Sekitar 350 W." },
+        { "q": "Voc = 49 V, Isc = 10,5 A, Vmp = 41 V, Imp = 9,8 A. Hitung FF.",
+          "steps": ["Pmp = 41 × 9,8 = 401,8 W.", "Voc × Isc = 49 × 10,5 = 514,5.", "FF = 401,8 / 514,5 ≈ 0,78."],
+          "ans": "FF ≈ 0,78, masih dalam rentang panel yang sehat." }
+      ],
+      "life": "Teknisi PLTS memakai alat penguji kurva I-V. Kurva yang tiba-tiba memiliki 'anak tangga' adalah tanda khas ada bagian panel yang terbayangi atau bypass diode yang bekerja."
+    },
+    {
+      "sections": [
+        { "h": "Rumus daya aktual satu panel", "p": [
+          "P_out = P_STC × (G / 1000) × faktor sudut × [1 − β × (T_sel − 25)]. Setiap suku menjawab satu pertanyaan: seberapa besar panelnya, seberapa terang cahayanya, seberapa tepat arahnya, dan seberapa panas selnya.",
+          "Hitung bertahap seperti contoh di bab ini supaya mudah melihat suku mana yang paling banyak mengurangi daya."
+        ]},
+        { "h": "Dari daya ke energi harian", "p": [
+          "Daya (W) adalah laju, sedangkan energi (Wh) adalah jumlah. Untuk energi harian dipakai jam matahari puncak (peak sun hours, PSH): jumlah jam setara cahaya 1000 W/m². Sebagian besar wilayah Indonesia memiliki sekitar 4–5 PSH per hari.",
+          "E_harian ≈ P_STC × PSH × PR. Rasio kinerja PR (sekitar 0,75–0,85) merangkum rugi suhu, kabel, debu, dan controller."
+        ]},
+        { "h": "Menentukan jumlah panel", "p": [
+          "Jumlah panel = kebutuhan energi harian / energi harian satu panel, lalu dibulatkan ke atas. Jangan dibulatkan ke bawah: kekurangan sedikit saja membuat beban mati di sore hari."
+        ]}
+      ],
+      "examples": [
+        { "q": "Pompa 250 W menyala 5 jam per hari. Lokasi memiliki 4,2 PSH dan PR 0,8. Berapa panel 330 Wp yang dibutuhkan?",
+          "steps": ["Kebutuhan = 250 × 5 = 1250 Wh.", "Satu panel = 330 × 4,2 × 0,8 = 1108,8 Wh.", "1250 / 1108,8 ≈ 1,13 → dibulatkan ke atas menjadi 2 panel."],
+          "ans": "2 panel." }
+      ],
+      "life": "Data PSH untuk lokasi mana pun di Indonesia bisa dilihat di Global Solar Atlas, peta gratis yang juga dipakai perencana PLTS sungguhan."
+    },
+    {
+      "sections": [
+        { "h": "Seri dan paralel", "p": [
+          "Rangkaian seri menjumlahkan tegangan dengan arus yang sama. Rangkaian paralel menjumlahkan arus dengan tegangan yang sama. Dayanya sama, tetapi pilihan susunan menentukan ukuran kabel dan jenis controller.",
+          "Pada rangkaian seri, arus dibatasi oleh panel atau sel paling lemah. Karena itu panel dalam satu rangkaian seri harus sejenis dan sama arah hadapnya."
+        ]},
+        { "h": "Hotspot dan bypass diode", "p": [
+          "Sel yang terbayangi tidak lagi menghasilkan arus. Jika dipaksa dilewati arus dari sel lain, sel itu menjadi beban dan memanas. Titik panas (hotspot) bisa mencapai lebih dari 100 °C dan merusak lapisan panel.",
+          "Panel 60 sel biasanya memiliki 3 bypass diode, masing-masing melindungi 20 sel. Bila satu kelompok terbayangi, arus melewati diode dan panel kehilangan sekitar sepertiga tegangan, bukan seluruh dayanya."
+        ]},
+        { "h": "Arah, kemiringan, dan kebersihan", "p": [
+          "Di selatan khatulistiwa (sebagian besar Jawa, Bali, Nusa Tenggara) panel sebaiknya menghadap utara. Di utara khatulistiwa (sebagian Sumatra dan Kalimantan) menghadap selatan. Di dekat khatulistiwa kemiringan kecil sudah cukup, tetapi minimal 10–15° agar hujan ikut membersihkan debu.",
+          "Debu dan kotoran burung bisa menurunkan produksi beberapa persen per bulan. Membersihkan dengan air dan kain lembut di pagi hari, saat panel masih dingin, adalah perawatan termurah."
+        ]}
+      ],
+      "examples": [
+        { "q": "Empat panel (Vmp 34 V, Imp 9 A) disusun 2 seri × 2 paralel. Berapa tegangan, arus, dan daya totalnya?",
+          "steps": ["Dua seri: 2 × 34 = 68 V, arus 9 A.", "Dua rangkaian seri diparalelkan: arus 2 × 9 = 18 A, tegangan tetap 68 V.", "Daya = 68 × 18 = 1224 W (sama dengan 4 × 34 × 9)."],
+          "ans": "68 V, 18 A, 1224 W." }
+      ],
+      "life": "Sebelum memasang panel di atap sekolah, amati bayangan pohon, tandon, dan tiang dari pukul 09.00 sampai 15.00. Lima menit pengamatan bisa mencegah kerugian bertahun-tahun."
+    }
+  ]
+}

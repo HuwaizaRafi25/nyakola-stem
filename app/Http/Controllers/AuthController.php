@@ -8,7 +8,9 @@ use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -54,36 +56,28 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'institution' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190', 'unique:users,email'],
             'role' => ['required', 'in:student,mentor'],
-            'prior_exposure' => ['nullable', 'in:pemula_murni,pernah_teori,praktisi_vokasi'],
-            'math_comfort' => ['nullable', 'in:worked_example,tantangan_rumus'],
-            'learning_goal' => ['nullable', 'in:konsep_dasar,proyek_vokasi'],
-            'password' => ['required', 'min:6', 'confirmed'],
+            'institution' => ['required_if:role,mentor', 'nullable', 'string', 'max:120'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'email.unique' => 'Email ini sudah terdaftar. Coba masuk, atau pakai "Lupa kata sandi".',
+            'institution.required_if' => 'Tulis sekolah atau lembaga tempatmu mengajar.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
+            'password.confirmed' => 'Kedua kata sandi belum sama.',
         ]);
-
-        $prior = $data['prior_exposure'] ?? 'pemula_murni';
-        $math = $data['math_comfort'] ?? 'worked_example';
-        $goal = $data['learning_goal'] ?? 'konsep_dasar';
 
         $requestedMentor = $data['role'] === 'mentor';
 
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'institution' => $data['institution'],
+            'name' => trim($data['name']),
+            'email' => strtolower(trim($data['email'])),
+            'institution' => $data['institution'] ?? null,
             'role' => 'student',
             'mentor_request_status' => $requestedMentor ? 'pending' : null,
             'password' => Hash::make($data['password']),
-            'avatar_code' => $requestedMentor ? 'aru-cendrawasih' : 'bara-badak',
+            'avatar_code' => $requestedMentor ? 'aru-teaching' : 'raka-ready',
             'is_demo' => false,
-            'cognitive_profile_json' => [
-                'prior_exposure' => $prior,
-                'math_comfort' => $math,
-                'learning_goal' => $goal,
-                'auto_tour' => $prior === 'pemula_murni',
-            ],
         ]);
 
         Auth::login($user, true);
@@ -93,51 +87,81 @@ class AuthController extends Controller
             $user,
             'auth.register',
             $requestedMentor
-                ? "Pendaftaran akun baru {$user->name} ({$user->institution}) dengan pengajuan peran Mentor (menunggu persetujuan Admin)."
-                : "Pendaftaran akun baru {$user->name} ({$user->institution}) dengan peran Pelajar.",
+                ? "Akun baru {$user->name} ({$user->institution}) mengajukan peran mentor."
+                : "Akun baru {$user->name} sebagai pelajar.",
             'User',
             $user->id
         );
 
-        $roleInfo = $requestedMentor
-            ? 'Pelajar (Pengajuan Mentor menunggu persetujuan Administrator)'
-            : 'Pelajar';
-
         $mentorNote = $requestedMentor
-            ? '<p style="background:#FFF8D6;padding:12px 14px;border-left:4px solid #FED13A;border-radius:10px;margin:0 0 16px;font-size:13px;">Pengajuan akun <strong>Mentor / Pendidik</strong> kamu telah tercatat dan sedang menunggu verifikasi Administrator. Sementara itu, kamu sudah dapat menjelajahi katalog dan laboratorium STEM NYAKOLA.</p>'
+            ? '<p style="background:#FFF8D6;padding:12px 14px;border-left:4px solid #FED13A;border-radius:10px;margin:0 0 16px;font-size:13px;">Pengajuanmu sebagai <strong>guru/mentor</strong> sedang ditinjau admin. Setelah disetujui, menu Studio Modul terbuka di akunmu. Sambil menunggu, kamu bisa mencoba modul seperti pelajar.</p>'
             : '';
 
         $welcomeHtml = '<div style="font-family:sans-serif;background:#FDF4E3;padding:28px;color:#123F30;border-radius:16px;">'
-            .'<p style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">NYAKOLA — PENDIDIKAN STEM NUSANTARA</p>'
-            .'<h2 style="margin:0 0 12px;font-size:22px;">Wilujeng Sumping, '.e($user->name).'</h2>'
-            .'<p style="line-height:1.7;margin:0 0 16px;">Terima kasih telah bergabung bersama ekosistem pembelajaran STEM terbuka NYAKOLA. Profil belajarmu telah disesuaikan agar perjalanan memahami sains & rekayasa berlangsung bertahap, tenang, dan bermakna.</p>'
+            .'<h2 style="margin:0 0 12px;font-size:22px;">Selamat datang, '.e($user->name).'</h2>'
+            .'<p style="line-height:1.7;margin:0 0 16px;">Akunmu sudah siap. Langkah pertama: jawab beberapa pertanyaan singkat supaya kami bisa menyiapkan modul yang pas untukmu. Setelah itu, dasbor selalu menunjukkan satu langkah berikutnya.</p>'
             .$mentorNote
-            .'<div style="background:#E9F2DF;padding:16px;border-radius:12px;margin-bottom:16px;">'
-            .'<strong>Ringkasan Profil Akun:</strong><br>'
-            .'Institusi: '.e($user->institution).'<br>'
-            .'Peran: '.e($roleInfo)
-            .'</div>'
-            .'<p style="font-size:13px;color:#398B60;margin:0;">Cikaracak ninggang batu, laun-laun jadi legok.</p>'
+            .'<p style="line-height:1.7;margin:0;">Sedikit setiap hari lebih baik daripada banyak sekali lalu berhenti. Sampai jumpa di modul pertamamu.</p>'
             .'</div>';
 
-        NyakolaSystemService::sendAndLogEmail(
-            $user,
-            'welcome',
-            '[NYAKOLA] Selamat Datang & Ringkasan Profil Belajarmu',
-            $welcomeHtml
+        NyakolaSystemService::sendAndLogEmail($user, 'welcome', 'Selamat datang di NYAKOLA', $welcomeHtml);
+
+        return $this->redirectByRole($user)->with('status', $requestedMentor
+            ? 'Akun dibuat. Pengajuan mentor sedang ditinjau admin.'
+            : 'Akun dibuat. Yuk kenalan sebentar.');
+    }
+
+    public function showForgotPassword()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => ['required', 'email']]);
+
+        // Jawaban selalu sama agar tidak membocorkan email mana yang terdaftar.
+        Password::sendResetLink($request->only('email'));
+
+        return back()->with('status', 'Jika email itu terdaftar, tautan atur ulang sudah dikirim. Periksa kotak masuk dan folder spam.');
+    }
+
+    public function showResetPassword(Request $request, string $token)
+    {
+        return view('auth.reset-password', ['token' => $token, 'email' => (string) $request->query('email', '')]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], ['password.min' => 'Kata sandi minimal 8 karakter.', 'password.confirmed' => 'Kedua kata sandi belum sama.']);
+
+        $status = Password::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password): void {
+                $user->forceFill(['password' => Hash::make($password), 'remember_token' => Str::random(60)])->save();
+                Auth::login($user, true);
+            }
         );
 
-        $flash = $requestedMentor
-            ? 'Akun berhasil dibuat! Pengajuan peran Mentor sedang menunggu verifikasi Administrator.'
-            : 'Akun berhasil dibuat dan email sambutan telah dikirim ke Kotak Surat.';
+        if ($status !== Password::PASSWORD_RESET) {
+            return back()->withInput($request->only('email'))->withErrors([
+                'email' => 'Tautan ini sudah tidak berlaku atau emailnya tidak cocok. Minta tautan baru.',
+            ]);
+        }
 
-        return $this->redirectByRole($user)->with('status', $flash);
+        $request->session()->regenerate();
+
+        return $this->redirectByRole(Auth::user())->with('status', 'Kata sandi baru tersimpan.');
     }
 
     public function demoLogin(Request $request, string $persona)
     {
-        if (! config('nyakola.demo_login_enabled', true)) {
-            abort(403, 'Mode akun demo dinonaktifkan pada lingkungan ini.');
+        if (! config('nyakola.demo_login_enabled', false)) {
+            abort(404);
         }
 
         $emailMap = [
@@ -199,13 +223,16 @@ class AuthController extends Controller
         $user = Auth::user();
         $scope = ($user->isAdmin() && $request->query('cakupan') === 'sistem') ? 'sistem' : 'pribadi';
 
+        $unreadIds = [];
         if ($user->isAdmin() && $scope === 'sistem') {
             $emails = EmailLog::latest('sent_at')->take(40)->get();
         } else {
-            $emails = EmailLog::where('user_id', $user->id)->latest('sent_at')->take(25)->get();
+            $emails = EmailLog::where('user_id', $user->id)->latest('sent_at')->take(30)->get();
+            $unreadIds = $emails->whereNull('read_at')->pluck('id')->all();
+            EmailLog::where('user_id', $user->id)->whereNull('read_at')->update(['read_at' => now()]);
         }
 
-        return view('emails.inbox', compact('emails', 'user', 'scope'));
+        return view('emails.inbox', compact('emails', 'user', 'scope', 'unreadIds'));
     }
 
     protected function redirectByRole(User $user)

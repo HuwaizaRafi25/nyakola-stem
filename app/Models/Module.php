@@ -13,6 +13,15 @@ class Module extends Model
         'title',
         'subtitle',
         'category',
+        'grade',
+        'strand',
+        'illustration',
+        'delivery',
+        'package_path',
+        'package_store_key',
+        'topics_json',
+        'learning_goals_json',
+        'estimated_minutes',
         'order_index',
         'status',
         'engine_type',
@@ -31,7 +40,47 @@ class Module extends Model
         'video_choreography_json' => 'array',
         'simulation_config_json' => 'array',
         'ai_discussion_summary_json' => 'array',
+        'topics_json' => 'array',
+        'learning_goals_json' => 'array',
+        'grade' => 'integer',
+        'estimated_minutes' => 'integer',
     ];
+
+    public function isPackage(): bool
+    {
+        return $this->delivery === 'package';
+    }
+
+    /** Label rumpun dalam bahasa Indonesia, mis. "Sains". */
+    public function strandLabel(): string
+    {
+        return \App\Support\Curriculum::strandLabel($this->strand);
+    }
+
+    /** "Kelas 10 · Sains" atau kategori lama bila modul belum dipetakan. */
+    public function placementLabel(): string
+    {
+        if ($this->grade && $this->strand) {
+            return 'Kelas '.$this->grade.' · '.$this->strandLabel();
+        }
+
+        return (string) $this->category;
+    }
+
+    /** Judul topik modul: dari paket (topics_json) atau dari judul bab untuk modul lama. */
+    public function topicTitles(): array
+    {
+        if (! empty($this->topics_json)) {
+            return array_values(array_map(fn ($t) => is_array($t) ? ($t['title'] ?? '') : (string) $t, $this->topics_json));
+        }
+
+        return $this->relationLoaded('chapters') ? $this->chapters->pluck('title')->all() : [];
+    }
+
+    public function questionItems()
+    {
+        return $this->hasMany(QuestionItem::class);
+    }
 
     public function isPublished(): bool
     {

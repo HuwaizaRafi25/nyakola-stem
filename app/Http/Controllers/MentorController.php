@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AssessmentAttempt;
 use App\Models\Chapter;
 use App\Models\DiagnosticQuestion;
 use App\Models\Discussion;
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserQuestionAttempt;
 use App\Services\NyakolaSystemService;
@@ -72,6 +74,11 @@ class MentorController extends Controller
             ->sortByDesc('total')
             ->values();
 
+        [$examByModule, $trickyItems, $assessQuadrants] = $this->assessmentInsights();
+        foreach ($assessQuadrants as $q => $n) {
+            $quadrants[$q] = ($quadrants[$q] ?? 0) + $n;
+        }
+
         $discussionQuery = Discussion::with(['user', 'module'])->latest();
         if (! $user->isAdmin()) {
             $ownedIds = Module::where('author_id', $user->id)->pluck('id');
@@ -86,8 +93,59 @@ class MentorController extends Controller
             'students',
             'quadrants',
             'misconceptionHeatmap',
+            'examByModule',
+            'trickyItems',
             'discussions'
         ));
+    }
+
+    /**
+     * Ringkasan Ujian Ketuntasan per modul dan soal yang paling sering membuat siswa yakin tapi keliru.
+     * Hanya data siswa; pratinjau staf tidak ikut.
+     *
+     * @return array{0: \Illuminate\Support\Collection, 1: \Illuminate\Support\Collection, 2: array<string,int>}
+     */
+    private function assessmentInsights(): array
+    {
+        $attempts = AssessmentAttempt::with('module:id,code,title,slug')
+            ->where('status', 'submitted')
+            ->whereHas('user', fn ($q) => $q->where('role', 'student'))
+            ->latest('submitted_at')
+            ->take(3000)
+            ->get(['id', 'user_id', 'module_id', 'kind', 'score', 'result_json', 'submitted_at']);
+
+        $examByModule = $attempts->where('kind', 'mastery')->groupBy('module_id')->map(fn ($g) => [
+            'module' => $g->first()->module,
+            'attempts' => $g->count(),
+            'students' => $g->pluck('user_id')->unique()->count(),
+            'passed' => $g->filter(fn ($a) => (bool) ($a->result_json['passed'] ?? false))->pluck('user_id')->unique()->count(),
+            'avg' => (int) round((float) $g->avg('score')),
+        ])->sortByDesc('attempts')->values();
+
+        $stats = [];
+        $quadrants = ['mastery' => 0, 'lucky_guess' => 0, 'knowledge_gap' => 0, 'critical_misconception' => 0];
+        foreach ($attempts as $a) {
+            foreach (($a->result_json['items'] ?? []) as $row) {
+                if (! isset($row['id']) || ($row['correct'] ?? null) === null) {
+                    continue;
+                }
+                $id = (int) $row['id'];
+                $stats[$id] ??= ['n' => 0, 'wrong' => 0, 'critical' => 0];
+                $stats[$id]['n']++;
+                $stats[$id]['wrong'] += $row['correct'] ? 0 : 1;
+                $stats[$id]['critical'] += ($row['quadrant'] ?? null) === 'critical_misconception' ? 1 : 0;
+                if (isset($quadrants[$row['quadrant'] ?? ''])) {
+                    $quadrants[$row['quadrant']]++;
+                }
+            }
+        }
+        $top = collect($stats)->filter(fn ($s) => $s['wrong'] > 0)
+            ->sortByDesc(fn ($s) => [$s['critical'], $s['wrong'] / $s['n']])
+            ->take(8);
+        $items = QuestionItem::with('module:id,code')->whereIn('id', $top->keys())->get()->keyBy('id');
+        $trickyItems = $top->map(fn ($s, $id) => isset($items[$id]) ? $s + ['item' => $items[$id]] : null)->filter()->values();
+
+        return [$examByModule, $trickyItems, $quadrants];
     }
 
     public function storeModule(Request $request)

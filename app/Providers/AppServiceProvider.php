@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use Carbon\Carbon;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -13,6 +16,37 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Carbon::setLocale(config('app.locale', 'id'));
+
+        // Bilah dunia NYAKOLA di header: runtut, tetes hari ini, target, surat belum dibaca.
+        View::composer('layouts.app', function ($view): void {
+            $user = auth()->user();
+            if (! $user) {
+                return;
+            }
+            $unread = \App\Models\EmailLog::where('user_id', $user->id)->whereNull('read_at')->count();
+            $world = ['unread' => $unread];
+            if ($user->isStudent() && ! $user->needsOnboarding()) {
+                $rewards = app(\App\Services\Gamification::class);
+                $world += [
+                    'streak' => $rewards->streak($user),
+                    'today' => $rewards->tetesOn($user, $rewards->today()),
+                    'goal' => max(1, (int) $user->daily_goal),
+                ];
+            }
+            $view->with('world', $world);
+        });
+
+        ResetPassword::toMailUsing(function ($notifiable, string $token) {
+            $url = route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]);
+
+            return (new MailMessage)
+                ->subject('Atur ulang kata sandi NYAKOLA')
+                ->greeting('Halo, '.$notifiable->name)
+                ->line('Kami menerima permintaan untuk membuat kata sandi baru bagi akunmu.')
+                ->action('Buat kata sandi baru', $url)
+                ->line('Tautan ini berlaku 60 menit. Kalau kamu tidak memintanya, abaikan email ini; kata sandimu tetap sama.')
+                ->salutation('Salam, NYAKOLA');
+        });
 
         if (
             $this->app->environment('production')
