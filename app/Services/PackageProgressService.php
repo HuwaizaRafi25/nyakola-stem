@@ -6,6 +6,7 @@ use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
+use App\Support\Confidence;
 
 /**
  * Menyimpan keadaan paket modul ke akun siswa dan menghitung ulang hasilnya di server.
@@ -14,9 +15,11 @@ use App\Models\UserModuleProgress;
  */
 class PackageProgressService
 {
-    private const CBM_POINTS = ['mastery' => 100, 'lucky_guess' => 65, 'knowledge_gap' => 25, 'critical_misconception' => 0];
-
-    public function __construct(private LearningJourney $journey, private Gamification $rewards) {}
+    public function __construct(
+        private LearningJourney $journey,
+        private Gamification $rewards,
+        private AdaptiveMasteryService $mastery,
+    ) {}
 
     public function sync(Module $module, User $user, array $state): UserModuleProgress
     {
@@ -93,6 +96,8 @@ class PackageProgressService
             'last_chapter_order' => max(1, min(255, $topicsDone + 1)),
             'last_activity_at' => now(),
         ])->save();
+
+        $this->mastery->record($user, $module, $this->observations($items, $state, $isOpen));
 
         // Tetes (dan hari belajar) hanya lahir dari langkah belajar nyata, bukan sekadar membuka atau berpindah layar.
         if ($this->effort($state) > $previousEffort) {
@@ -193,6 +198,48 @@ class PackageProgressService
         return $n;
     }
 
+    /**
+     * Jawaban final di dalam state paket. State dikirim utuh setiap kali berubah, jadi setiap jawaban diberi
+     * sumber yang tetap. Cek awal dihitung sekali; latihan dan evaluasi yang diulang dihitung bila jawabannya berbeda.
+     */
+    private function observations($items, array $state, bool $isOpen): array
+    {
+        $out = [];
+        $collect = function ($items, mixed $answers, mixed $confidences, string $phase) use (&$out): void {
+            foreach ($items as $id => $item) {
+                $answer = $this->indexToKey($answers[$id] ?? null);
+                if ($answer === null) {
+                    continue;
+                }
+                $confidence = $confidences[$id] ?? null;
+                $confidence = in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low';
+                $out[] = [
+                    'topic' => $item->topic_index,
+                    'correct' => $answer === ($item->answer_json['key'] ?? null),
+                    'confidence' => $confidence,
+                    'source' => $phase === 'diagnostik' ? "cek:$id" : "$phase:$id:$answer:$confidence",
+                ];
+            }
+        };
+
+        if (! empty($state['diag']['done'])) {
+            $collect($items->where('origin_phase', 'diagnostik'), $state['diag']['answers'] ?? [], $state['diag']['conf'] ?? [], 'diagnostik');
+        }
+        if (! $isOpen) {
+            return $out;
+        }
+        foreach (is_array($state['topics'] ?? null) ? array_values($state['topics']) : [] as $k => $t) {
+            $checked = is_array($t['quizChecked'] ?? null) ? $t['quizChecked'] : [];
+            $quiz = $items->where('origin_phase', 'latihan')->where('topic_index', $k)->filter(fn ($q, $id) => ! empty($checked[$id]));
+            $collect($quiz, $t['quizAns'] ?? [], $t['quizConf'] ?? [], 'latihan');
+        }
+        if (! empty($state['post']['done'])) {
+            $collect($items->where('origin_phase', 'evaluasi'), $state['post']['answers'] ?? [], $state['post']['conf'] ?? [], 'evaluasi');
+        }
+
+        return $out;
+    }
+
     private function scorePhase($items, array $bucket): array
     {
         $answers = is_array($bucket['answers'] ?? null) ? $bucket['answers'] : [];
@@ -211,11 +258,9 @@ class PackageProgressService
             $chosen = $answers[$id] ?? null;
             $isCorrect = $chosen !== null && $this->indexToKey($chosen) === ($item->answer_json['key'] ?? null);
             $confidence = $conf[$id] ?? 'low';
-            $quadrant = $isCorrect
-                ? ($confidence === 'high' ? 'mastery' : 'lucky_guess')
-                : ($confidence === 'high' ? 'critical_misconception' : 'knowledge_gap');
+            $quadrant = Confidence::quadrant($isCorrect, is_string($confidence) ? $confidence : 'low');
             $correct += $isCorrect ? 1 : 0;
-            $points += self::CBM_POINTS[$quadrant];
+            $points += Confidence::POINTS[$quadrant];
             if ($quadrant === 'critical_misconception') {
                 $critical[] = $item->concept_tag ?: (string) $id;
             }

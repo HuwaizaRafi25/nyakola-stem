@@ -8,7 +8,9 @@ use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
+use App\Support\Confidence;
 use App\Support\Curriculum;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -16,7 +18,8 @@ use Illuminate\Support\Facades\DB;
  * Latihan Asah (drill) dan Ujian Ketuntasan (mastery).
  * - Soal ditarik dari bank, diseimbangkan per topik, dan urutan opsinya diacak per sesi.
  * - Ujian hanya memakai soal terverifikasi dan sebisa mungkin menghindari soal ujian sebelumnya.
- * - Latihan mendahulukan soal yang pernah salah, lalu soal yang belum pernah dilihat.
+ * - Latihan mengikuti penguasaan per topik (AdaptiveMasteryService): sebagian besar soal dari topik terlemah,
+ *   mendahulukan soal yang pernah salah, lalu soal baru yang kesulitannya sesuai.
  */
 class AssessmentService
 {
@@ -33,12 +36,17 @@ class AssessmentService
         return QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')->count() >= self::MIN_MASTERY_BANK;
     }
 
-    private const CBM_POINTS = ['mastery' => 100, 'lucky_guess' => 65, 'knowledge_gap' => 25, 'critical_misconception' => 0];
+    /** Pembagian soal latihan seluruh modul: topik terlemah, topik menengah, topik yang dijaga. */
+    private const DRILL_MIX = ['weak' => 6, 'middle' => 2, 'review' => 2];
+
+    /** Batas soal yang pernah salah dalam satu latihan, selama masih ada soal lain. */
+    private const DRILL_WRONG_CAP = 4;
 
     public function __construct(
         private EssayGrader $essayGrader,
         private LearningJourney $journey,
         private Gamification $rewards,
+        private AdaptiveMasteryService $mastery,
     ) {}
 
     public function openAttempt(User $user, Module $module, string $kind, ?int $topic = null, array $extraItemIds = []): AssessmentAttempt
@@ -147,6 +155,7 @@ class AssessmentService
         $points = 0;
         $critical = [];
         $pendingEssays = 0;
+        $observations = [];
 
         // Konsep yang pernah salah dijawab siswa di modul ini (untuk mendeteksi pemulihan).
         $previouslyWrong = $this->answerHistory($user, $module)->filter(fn ($ok) => $ok === false)->keys();
@@ -166,8 +175,8 @@ class AssessmentService
             } else {
                 $graded++;
                 $correct += $result['correct'] ? 1 : 0;
-                $quadrant = $this->quadrant($result['correct'], $confidence);
-                $points += self::CBM_POINTS[$quadrant];
+                $quadrant = Confidence::quadrant($result['correct'], $confidence);
+                $points += Confidence::POINTS[$quadrant];
                 if ($quadrant === 'critical_misconception') {
                     $critical[] = $item->concept_tag ?: 'Soal '.(count($rows) + 1);
                 }
@@ -178,8 +187,12 @@ class AssessmentService
                 'confidence' => $confidence,
                 'flagged' => (bool) ($response['flagged'] ?? false),
                 'answered' => $this->hasAnswer($response),
-                'quadrant' => $result['correct'] === null ? null : $this->quadrant($result['correct'], $confidence),
+                'quadrant' => $result['correct'] === null ? null : Confidence::quadrant($result['correct'], $confidence),
             ]);
+
+            if ($this->hasAnswer($response)) {
+                $observations[] = ['topic' => $item->topic_index, 'correct' => $result['correct'], 'confidence' => $confidence];
+            }
 
             if ($user->isStudent()) {
                 $this->trackFormat($user, $item, $result['correct'], (int) ($response['time_ms'] ?? 0), $wrongConcepts);
@@ -195,7 +208,7 @@ class AssessmentService
         $critical = array_values(array_unique($critical));
         $passed = $attempt->kind === 'mastery' && $score >= Curriculum::PASS_SCORE && empty($critical) && $graded > 0;
 
-        DB::transaction(function () use ($attempt, $rows, $score, $cbm, $critical, $passed, $correct, $graded, $pendingEssays, $user, $module): void {
+        DB::transaction(function () use ($attempt, $rows, $score, $cbm, $critical, $passed, $correct, $graded, $pendingEssays, $user, $module, $observations): void {
             $attempt->update([
                 'status' => 'submitted',
                 'submitted_at' => now(),
@@ -210,6 +223,8 @@ class AssessmentService
                     'passed' => $passed,
                 ],
             ]);
+
+            $this->mastery->record($user, $module, $observations);
 
             if ($attempt->kind === 'mastery' && $user->isStudent()) {
                 $this->applyMastery($user, $module, $attempt, $score, $passed);
@@ -336,27 +351,103 @@ class AssessmentService
 
     private function pickDrill(User $user, Module $module, ?int $topic, array $extraItemIds): Collection
     {
-        $pool = QuestionItem::where('module_id', $module->id)
-            ->whereIn('review_status', ['verified', 'unreviewed'])
+        $pool = $this->drillBank($module)
             ->when($topic !== null, fn ($q) => $q->where(fn ($w) => $w->where('topic_index', $topic)->orWhereNull('topic_index')))
-            ->get();
+            ->get()->shuffle();
 
+        // Soal Cek awal sudah dilihat siswa sebelum belajar, jadi hanya dipakai bila soal lain tidak cukup.
+        [$intro, $main] = $pool->partition(fn (QuestionItem $q) => $q->origin_phase === 'diagnostik'
+            || preg_match('/^(DQ\d+|D[1-5])$/', (string) $q->external_id));
+
+        $profile = $this->mastery->profile($user, $module);
+        $gap = fn (QuestionItem $q) => $this->mastery->difficultyGap(
+            $q->difficulty,
+            $profile[$q->topic_index]->mastery_score ?? AdaptiveMasteryService::INITIAL
+        );
         $history = $this->answerHistory($user, $module);
-        $wrongIds = $history->filter(fn ($h) => $h === false)->keys();
-        $seenIds = $history->keys();
+        $wrong = $main->filter(fn ($q) => ($history[$q->id] ?? null) === false);
+        $unseen = $main->reject(fn ($q) => $history->has($q->id))->sortBy($gap);
+        $known = $main->filter(fn ($q) => ($history[$q->id] ?? null) === true)->sortBy($gap);
+        $others = $unseen->concat($known);
 
-        $extra = $pool->whereIn('id', $extraItemIds);
-        $wrong = $pool->whereIn('id', $wrongIds)->whereNotIn('id', $extraItemIds)->shuffle()->take(4);
-        $unseen = $pool->whereNotIn('id', $seenIds)->whereNotIn('id', $extraItemIds)->shuffle();
-        $seen = $pool->whereIn('id', $seenIds)->whereNotIn('id', $wrongIds)->whereNotIn('id', $extraItemIds)->shuffle();
+        $chosen = $pool->whereIn('id', $extraItemIds)->take(self::DRILL_SIZE)->keyBy('id');
+        $wrongLeft = self::DRILL_WRONG_CAP;
 
-        return $extra->merge($wrong)->merge($unseen)->merge($seen)
+        // Mengambil soal bergiliran dari beberapa topik: yang pernah salah, lalu soal baru, lalu yang sudah benar.
+        $take = function (array $topics, int $quota) use ($wrong, $others, $chosen, &$wrongLeft): void {
+            $quota = min($quota, self::DRILL_SIZE - $chosen->count());
+            while ($quota > 0 && $topics) {
+                foreach ($topics as $i => $t) {
+                    if ($quota < 1) {
+                        break;
+                    }
+                    $available = fn ($q) => $q->topic_index === $t && ! $chosen->has($q->id);
+                    $item = $wrongLeft > 0 ? $wrong->first($available) : null;
+                    $wrongLeft -= $item ? 1 : 0;
+                    $item ??= $others->first($available);
+                    if (! $item) {
+                        unset($topics[$i]);
+
+                        continue;
+                    }
+                    $chosen->put($item->id, $item);
+                    $quota--;
+                }
+            }
+        };
+
+        $topics = $main->pluck('topic_index')->reject(fn ($t) => $t === null)->unique()->values()->all();
+        $plan = $topic === null ? $this->mastery->plan($topics, $profile) : null;
+        if ($plan) {
+            foreach (self::DRILL_MIX as $group => $quota) {
+                $take($plan[$group], $quota);
+            }
+            $topics = array_values(array_unique(array_merge($plan['weak'], $plan['middle'], $plan['review'])));
+        }
+        $take($topics, self::DRILL_SIZE);
+
+        // Pengisi bila bank sempit: soal lintas topik, sisa soal yang pernah salah, dan terakhir soal Cek awal.
+        return $chosen->values()
+            ->concat($others->whereNull('topic_index'))
+            ->concat($wrong)
+            ->concat($intro)
             ->unique('id')
             ->take(self::DRILL_SIZE)
             ->values();
     }
 
-    /** id soal => benar/salah terakhir, dari semua sesi siswa di modul ini. */
+    private function drillBank(Module $module): Builder
+    {
+        return QuestionItem::where('module_id', $module->id)->whereIn('review_status', ['verified', 'unreviewed']);
+    }
+
+    /**
+     * Judul topik terlemah yang menjadi fokus latihan seluruh modul ini.
+     * Kosong bila belum ada data penguasaan atau sesi ini memang tidak didominasi topik tersebut.
+     *
+     * @return list<string>
+     */
+    public function drillFocus(AssessmentAttempt $attempt): array
+    {
+        if ($attempt->kind !== 'drill' || $attempt->topic_index !== null) {
+            return [];
+        }
+
+        $module = $attempt->module->loadMissing('chapters');
+        $topics = $this->drillBank($module)->whereNotNull('topic_index')->distinct()->pluck('topic_index')->all();
+        $weak = $this->mastery->plan($topics, $this->mastery->profile($attempt->user, $module))['weak'] ?? [];
+        $ids = collect($attempt->item_ids_json)->pluck('id');
+        $inFocus = QuestionItem::whereIn('id', $ids)->whereIn('topic_index', $weak)->count();
+        if (! $weak || $inFocus * 2 < $ids->count()) {
+            return [];
+        }
+
+        $titles = $module->topicTitles();
+
+        return array_values(array_filter(array_map(fn ($t) => $titles[$t] ?? null, $weak)));
+    }
+
+    /** id soal => benar/salah terakhir, dari semua sesi siswa di modul ini. Soal yang tidak dijawab dilewati. */
     private function answerHistory(User $user, Module $module): Collection
     {
         $map = collect();
@@ -364,7 +455,7 @@ class AssessmentService
             ->oldest('submitted_at')->get()
             ->each(function ($a) use ($map) {
                 foreach (($a->result_json['items'] ?? []) as $row) {
-                    if (isset($row['id']) && array_key_exists('correct', $row) && $row['correct'] !== null) {
+                    if (isset($row['id']) && array_key_exists('correct', $row) && $row['correct'] !== null && ($row['answered'] ?? true)) {
                         $map[$row['id']] = (bool) $row['correct'];
                     }
                 }
@@ -496,13 +587,6 @@ class AssessmentService
         $a = $response['answer'] ?? null;
 
         return is_array($a) ? count($a) > 0 : trim((string) $a) !== '';
-    }
-
-    private function quadrant(bool $correct, string $confidence): string
-    {
-        return $correct
-            ? ($confidence === 'high' ? 'mastery' : 'lucky_guess')
-            : ($confidence === 'high' ? 'critical_misconception' : 'knowledge_gap');
     }
 
     /* ----------------------------------------------------------------- Opsi diacak */

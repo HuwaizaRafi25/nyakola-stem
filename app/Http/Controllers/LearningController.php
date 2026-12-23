@@ -10,9 +10,11 @@ use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
+use App\Services\AdaptiveMasteryService;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
+use App\Support\Confidence;
 use App\Support\DiagnosticGate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -162,6 +164,7 @@ class LearningController extends Controller
         $misconceptionTitles = [];
         $feedbackItems = [];
         $attemptRows = [];
+        $observations = [];
 
         foreach ($questions as $q) {
             $selected = $data['answers'][$q->id] ?? null;
@@ -176,13 +179,15 @@ class LearningController extends Controller
                 $correctCount++;
             }
 
-            $quadrant = $this->determineCbmQuadrant($isCorrect, $confidence);
-            $cbmPoints += match ($quadrant) {
-                'mastery' => 100,
-                'lucky_guess' => 65,
-                'knowledge_gap' => 25,
-                'critical_misconception' => 0,
-            };
+            $quadrant = Confidence::quadrant($isCorrect, $confidence);
+            $cbmPoints += Confidence::POINTS[$quadrant];
+            $observations[] = [
+                'topic' => $q->topic_index,
+                'correct' => $isCorrect,
+                'confidence' => $confidence,
+                // Cek awal dihitung sekali. Evaluasi boleh diulang, tetapi jawaban yang sama tidak dihitung ganda.
+                'source' => $phase === 'pre' ? "cek:{$q->id}" : "evaluasi:{$q->id}:{$selected}:{$confidence}",
+            ];
 
             $misTag = null;
             $misTitle = null;
@@ -246,6 +251,7 @@ class LearningController extends Controller
                 $cbmIndex,
                 $uniqueTags,
                 $attemptRows,
+                $observations,
                 &$previousPreScore
             ): void {
                 foreach ($attemptRows as $row) {
@@ -288,6 +294,7 @@ class LearningController extends Controller
                 }
 
                 $progress->update($updateFields);
+                app(AdaptiveMasteryService::class)->record($user, $module, $observations);
             });
 
             NyakolaSystemService::logActivity(
@@ -983,15 +990,6 @@ class LearningController extends Controller
         }
 
         return "Menanggapi pertanyaanmu tentang \"{$userMessage}\" pada modul {$module->title}, coba uji hipotesismu langsung dengan menggeser satu variabel input di panel kendali sambil menahan variabel lain tetap stabil. Perhatikan perubahan angka keluaran dan grafiknya: apakah hubungannya naik sebanding lurus atau menunjukkan titik batas tertentu?";
-    }
-
-    protected function determineCbmQuadrant(bool $isCorrect, string $confidence): string
-    {
-        if ($isCorrect) {
-            return $confidence === 'low' ? 'lucky_guess' : 'mastery';
-        }
-
-        return $confidence === 'high' ? 'critical_misconception' : 'knowledge_gap';
     }
 
     protected function humanQuadrantLabel(string $quadrant): string
