@@ -1,0 +1,1335 @@
+{
+  "module": "T10-01",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "tahap",
+      "q": "Pentas sekolah gagal mencetak tiket karena nomor kursi belum ada. Tugas mana yang perlu selesai lebih dahulu?",
+      "y": "mcq",
+      "o": [
+        [
+          "Buka pintu",
+          "Pintu tidak menyediakan nomor."
+        ],
+        [
+          "Tetapkan nomor kursi",
+          ""
+        ],
+        [
+          "Hitung pengunjung setelah acara",
+          "Data itu baru tersedia setelah tiket diperlukan."
+        ]
+      ],
+      "a": "B",
+      "e": "Nomor adalah masukan pencetakan. Tanpanya tiket tidak lengkap."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "pasangan",
+      "q": "Panitia menerima 12 formulir dan 12 bukti bayar. Satu siswa mengirim bukti dua kali. Mengapa jumlah yang sama belum cukup?",
+      "y": "mcq",
+      "o": [
+        [
+          "Satu formulir mungkin belum punya pasangan",
+          ""
+        ],
+        [
+          "Jumlah harus selalu berbeda",
+          "Jumlah sama sah bila semua cocok."
+        ],
+        [
+          "Berarti semua sudah membayar",
+          "Satu orang menyumbang dua bukti."
+        ]
+      ],
+      "a": "A",
+      "e": "Cocokkan identitas unik. Duplikat dapat menutupi bukti yang hilang."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "hambatan",
+      "q": "Antrean hanya muncul sebelum meja pengemasan, sementara kurir sering menunggu. Bagian mana yang pertama diperiksa?",
+      "y": "mcq",
+      "o": [
+        [
+          "Jumlah poster",
+          "Poster tidak mengukur aliran paket."
+        ],
+        [
+          "Laju pengemasan",
+          ""
+        ],
+        [
+          "Kecepatan kurir",
+          "Kurir justru sering tanpa barang."
+        ]
+      ],
+      "a": "B",
+      "e": "Barang menunggu sebelum dikemas dan keluaran ke kurir kurang. Ukur kapasitas meja itu."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "prioritas",
+      "q": "Dua tugas independen berdurasi 6 dan 4 menit, masing-masing perlu satu orang. Ada dua orang. Pilih cara tercepat.",
+      "y": "mcq",
+      "o": [
+        [
+          "Dahulukan yang pendek lalu yang panjang",
+          "Urutan ini memakan sepuluh menit."
+        ],
+        [
+          "Mulai bersamaan",
+          ""
+        ],
+        [
+          "Selesaikan yang panjang baru mulai yang pendek",
+          "Pekerja kedua menganggur selama enam menit."
+        ]
+      ],
+      "a": "B",
+      "e": "Tanpa ketergantungan keduanya selesai dalam enam menit."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "pembagian",
+      "q": "Dua kelompok membuat daftar hadir sendiri, tetapi tidak ada yang menyiapkan kartu peserta. Apa kekeliruannya?",
+      "y": "mcq",
+      "o": [
+        [
+          "Terlalu sedikit daftar",
+          "Daftar sudah rangkap."
+        ],
+        [
+          "Tugas tumpang tindih dan ada hasil yang terlewat",
+          ""
+        ],
+        [
+          "Semua tugas sudah tercakup",
+          "Kartu belum dikerjakan."
+        ]
+      ],
+      "a": "B",
+      "e": "Daftar dibuat dua kali sementara kartu belum memiliki penanggung jawab."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "mutu",
+      "q": "Panitia mampu mengemas 20 kotak tetapi 5 salah isi. Tim lain mengemas 18 dan semuanya sesuai. Ukuran terbaik jika targetnya pesanan siap kirim?",
+      "y": "mcq",
+      "o": [
+        [
+          "Jumlah kotak yang sesuai",
+          ""
+        ],
+        [
+          "Jumlah anggota",
+          "Ukuran tim tidak menunjukkan kesesuaian."
+        ],
+        [
+          "Jumlah kotak tertutup",
+          "Kotak tertutup masih bisa salah isi."
+        ]
+      ],
+      "a": "A",
+      "e": "Tim kedua unggul 18 lawan 15 kotak layak kirim."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "masukan",
+      "q": "Apa masukan langsung untuk menghitung uang kembalian?",
+      "y": "mcq",
+      "o": [
+        [
+          "Nomor rak dan uang diterima",
+          "Tagihan belum tersedia."
+        ],
+        [
+          "Uang diterima dan total belanja",
+          ""
+        ],
+        [
+          "Nama kasir dan total",
+          "Uang masuk belum diketahui."
+        ]
+      ],
+      "a": "B",
+      "e": "Selisih keduanya menentukan kembalian."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "pemeriksaan",
+      "q": "Pencatat menulis jumlah dalam lusin, pengemas membacanya sebagai satuan. Apa yang perlu disepakati?",
+      "y": "mcq",
+      "o": [
+        [
+          "Satuan pada setiap serah terima",
+          ""
+        ],
+        [
+          "Urutan nama petugas",
+          "Urutan tidak mengubah satuan."
+        ],
+        [
+          "Warna seragam",
+          "Seragam tidak menjelaskan nilai."
+        ]
+      ],
+      "a": "A",
+      "e": "Tulis unit dan konversi satu lusin menjadi 12 buah agar maknanya sama."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "paralel",
+      "q": "Dua kegiatan apa yang dapat bersamaan jika dilakukan petugas berbeda dari salinan pesanan yang sama?",
+      "y": "mcq",
+      "o": [
+        [
+          "Mengantar dan menerima tanda tangan sebelum tiba",
+          "Tanda tangan penerima memerlukan kedatangan."
+        ],
+        [
+          "Menimbang paket dan mencatat hasil timbangan itu sebelum ditimbang",
+          "Pencatatan bergantung pada hasil timbang."
+        ],
+        [
+          "Mengambil barang dan menulis alamat",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Keduanya hanya memerlukan pesanan yang sudah tersedia."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "sumber daya",
+      "q": "Dua kelas masing-masing perlu proyektor yang sama selama jam pertama. Mengapa keduanya tidak bisa berjalan serentak dengan satu proyektor di ruang terpisah?",
+      "y": "mcq",
+      "o": [
+        [
+          "Jumlah siswa sama",
+          "Banyak siswa tidak menentukan ketersediaan alat."
+        ],
+        [
+          "Jamnya terlalu pagi",
+          "Menggeser keduanya bersama tetap menimbulkan benturan."
+        ],
+        [
+          "Ada alat tunggal yang diperebutkan",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Tugas terpisah tetap bersaing memperebutkan sumber daya."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "kapasitas",
+      "q": "Hitung jumlah maksimal paket dari 23 buku jika tiap paket perlu 4 buku.",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Lima paket memakai 20 buku. Tiga sisanya belum cukup untuk paket keenam."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "durasi",
+      "q": "Foto kartu perlu 2 menit, cetak sesudahnya 3 menit, lalu laminasi 4 menit. Berapa menit total satu kartu?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9,
+        "tolerance": 0
+      },
+      "e": "Tiga tahap berurutan memerlukan 2 + 3 + 4 menit."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "durasi",
+      "q": "Dua persiapan mulai bersamaan selama 8 dan 3 menit. Rapat 5 menit menunggu keduanya. Selesai pada menit berapa dari awal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "13"
+        ],
+        "numeric": 13,
+        "tolerance": 0
+      },
+      "e": "Tunggu tahap terlama delapan menit kemudian tambah lima."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "sisa",
+      "q": "Ada 35 kantong, 27 makanan dan 31 stiker. Satu set memakai satu dari tiap jenis. Berapa stiker tersisa setelah set lengkap sebanyak mungkin dibuat?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Makanan membatasi pada 27 set. Sisa stiker 31 − 27."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "antrean",
+      "q": "Awalnya kosong. Tiap menit masuk 7 formulir dan selesai 5 pada menit yang sama. Berapa yang menunggu setelah 6 menit?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Antrean bertambah dua setiap menit selama enam menit."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "laju",
+      "q": "Target 18 kartu dalam 3 menit. Setiap petugas menghasilkan 2 kartu per menit. Berapa petugas minimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Satu orang membuat enam kartu selama tiga menit. Diperlukan tiga orang."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "urutan",
+      "q": "Setiap hasil antara bisa menjadi masukan bagi tugas berikutnya bila formatnya sesuai kebutuhan tugas itu.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Misalnya daftar barang yang lengkap dapat dipakai pengemas."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "kapasitas",
+      "q": "Membagi pekerjaan menjadi lebih banyak tahap selalu mempercepat penyelesaian.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Tahap tambahan bisa menambah waktu serah terima tanpa meningkatkan kapasitas."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "antrean",
+      "q": "Loket A menerima 6 dan melayani 4 orang per menit. Loket B menerima 3 dan melayani 4. Tanpa pindah loket, antrean A akan bertambah.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Kelebihan dua orang per menit di A tidak otomatis ditangani B."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "pasangan",
+      "q": "Ada 4 tutup kecil dan 4 botol besar yang tidak cocok dengan tutup kecil. Empat set lengkap bisa dibuat.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Jumlah cukup tetapi ukuran tidak cocok. Tidak ada pasangan yang sah."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "pemisahan",
+      "q": "Pilih dua tugas yang langsung memakai hasil pengukuran panjang kain.",
+      "y": "multi",
+      "o": [
+        [
+          "Menentukan nama pemasok",
+          "Panjang tidak mengidentifikasi penjual."
+        ],
+        [
+          "Memilih motif favorit",
+          "Selera tidak dihitung dari panjang."
+        ],
+        [
+          "Menentukan banyak potongan seragam yang muat",
+          ""
+        ],
+        [
+          "Menghitung sisa setelah dipotong",
+          ""
+        ]
+      ],
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Panjang dipakai untuk pengurangan dan pembagian menjadi potongan."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "diagnosis",
+      "q": "Pilih dua tindakan untuk menguji dugaan bahwa pencetakan memperlambat pembagian rapor.",
+      "y": "multi",
+      "o": [
+        [
+          "Catat waktu tunggu sebelum cetak",
+          ""
+        ],
+        [
+          "Ubah printer dan jumlah siswa sekaligus",
+          "Dua perubahan mengaburkan penyebab."
+        ],
+        [
+          "Hanya hitung warna kertas",
+          "Warna tidak mengukur keterlambatan."
+        ],
+        [
+          "Bandingkan keluaran saat kapasitas cetak dinaikkan dengan kondisi lain tetap",
+          ""
+        ]
+      ],
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Ukur titik antrean lalu ubah satu faktor untuk menguji pengaruhnya."
+    },
+    {
+      "t": 0,
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Perpustakaan SMP di Bandung menerima buku sumbangan. Rancang tiga tugas agar buku sampai di rak yang tepat. Jelaskan hasil dan kaitan tugasnya.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Catat kode dan judul, kelompokkan berdasarkan isi, lalu tempatkan sesuai kode rak. Cocokkan kode di rak dengan daftar agar buku bisa ditemukan.",
+        "rubric": [
+          "Menyebut tiga tugas berbeda",
+          "Menentukan keluaran setiap tugas",
+          "Menjelaskan ketergantungan",
+          "Memberi cara memeriksa hasil"
+        ]
+      },
+      "e": "Catat kode dan judul, kelompokkan berdasarkan isi, lalu tempatkan sesuai kode rak. Cocokkan kode di rak dengan daftar agar buku bisa ditemukan."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "keputusan",
+      "q": "Bazar sekolah di Garut punya laju isi 7, bungkus 3, cek 4 kotak per menit. Satu bantuan bisa menaikkan satu tahap sebesar 2. Pilih dan pertahankan keputusanmu.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Bantu bungkus menjadi 5. Batas baru ialah cek sebanyak 4. Bantuan ke isi atau cek tetap menyisakan bungkus pada 3.",
+        "rubric": [
+          "Menemukan hambatan awal",
+          "Menghitung keluaran baru",
+          "Membandingkan alternatif"
+        ]
+      },
+      "e": "Bantu bungkus menjadi 5. Batas baru ialah cek sebanyak 4. Bantuan ke isi atau cek tetap menyisakan bungkus pada 3."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "selang",
+      "q": "Data waktu masuk kelas A = 2, 6, 10 dan B = 2, 5, 10. Mengapa hanya A sesuai selang tetap?",
+      "y": "mcq",
+      "o": [
+        [
+          "Keduanya berakhir di 10",
+          "Akhir sama dapat menyembunyikan variasi."
+        ],
+        [
+          "Awal keduanya sama",
+          "Awal tidak menentukan seluruh selang."
+        ],
+        [
+          "Selisih A sama, B berbeda",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "A memiliki dua selang 4. B memiliki 3 dan 5."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "perubahan",
+      "q": "Jumlah pengunjung 10, 12, 14, 20, 22. Peralihan mana yang perlu dijelaskan jika biasanya bertambah dua?",
+      "y": "mcq",
+      "o": [
+        [
+          "20 ke 22",
+          "Kenaikan sudah kembali dua."
+        ],
+        [
+          "14 ke 20",
+          ""
+        ],
+        [
+          "10 ke 12",
+          "Kenaikan ini dua."
+        ]
+      ],
+      "a": "B",
+      "e": "Kenaikan enam berbeda dari kenaikan lain yang bernilai dua."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "bukti",
+      "q": "Warung ramai setiap Jumat selama dua pekan. Bagaimana menguji apakah Jumat cenderung lebih ramai?",
+      "y": "mcq",
+      "o": [
+        [
+          "Hanya pilih hari ramai",
+          "Pemilihan itu mengabaikan bukti yang berlawanan."
+        ],
+        [
+          "Amati satu Jumat lagi saja",
+          "Tanpa hari lain belum bisa membandingkan."
+        ],
+        [
+          "Bandingkan catatan Jumat dan hari lain selama beberapa pekan setara",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Dibutuhkan pembanding dan pengamatan berulang agar kesimpulan lebih kuat."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "siklus",
+      "q": "Pola ABC diulang. Catatan ABCACB. Apa perubahan terkecil untuk memulihkan pola tanpa menambah huruf?",
+      "y": "mcq",
+      "o": [
+        [
+          "Tukar posisi 5 dan 6",
+          ""
+        ],
+        [
+          "Tukar posisi 3 dan 4",
+          "Batas dua blok berubah tanpa memperbaiki akhir."
+        ],
+        [
+          "Tukar posisi 1 dan 2",
+          "Blok pertama yang semula benar rusak."
+        ]
+      ],
+      "a": "A",
+      "e": "Blok kedua ACB kembali menjadi ABC."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "waktu",
+      "q": "Angkot A setiap 5 menit dan B setiap 10 menit. Keduanya berangkat pada menit 0. Apa yang terjadi pada menit 15?",
+      "y": "mcq",
+      "o": [
+        [
+          "Keduanya berangkat",
+          "B berangkat pada 10 dan 20."
+        ],
+        [
+          "Hanya B",
+          "Lima belas tidak ada di jadwal B."
+        ],
+        [
+          "Hanya A berangkat",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Lima belas kelipatan lima tetapi bukan kelipatan sepuluh."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "generalisasi",
+      "q": "Penjualan es naik saat cuaca panas. Teman menyimpulkan cuaca satu-satunya penyebab. Bagaimana menilai klaimnya?",
+      "y": "mcq",
+      "o": [
+        [
+          "Belum cukup, periksa juga kegiatan sekolah",
+          ""
+        ],
+        [
+          "Pasti benar sebab berulang",
+          "Pengulangan tidak mengisolasi penyebab."
+        ],
+        [
+          "Pasti tidak terkait",
+          "Keterkaitan masih mungkin ada."
+        ]
+      ],
+      "a": "A",
+      "e": "Dua hal yang berubah bersama belum menyingkirkan pengaruh lain."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "siklus",
+      "q": "Apa blok terpendek yang jika diulang menghasilkan XYXYXYXY?",
+      "y": "mcq",
+      "o": [
+        [
+          "XY",
+          ""
+        ],
+        [
+          "XYXY",
+          "Bisa diulang tetapi masih dapat dipendekkan."
+        ],
+        [
+          "X",
+          "Huruf Y hilang."
+        ]
+      ],
+      "a": "A",
+      "e": "Dua huruf sudah cukup dan satu huruf tidak bisa menghasilkan keduanya."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "selang",
+      "q": "Loket mencatat nomor 2, 4, 8, 16. Pilih aturan yang sesuai dengan semua perpindahan.",
+      "y": "mcq",
+      "o": [
+        [
+          "Kalikan dua",
+          ""
+        ],
+        [
+          "Tambah empat",
+          "Dua ditambah empat bukan empat."
+        ],
+        [
+          "Tambah dua",
+          "Empat ditambah dua bukan delapan."
+        ]
+      ],
+      "a": "A",
+      "e": "Setiap nilai dua kali sebelumnya, sementara selisih berubah."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "perbandingan",
+      "q": "Paket per jam A = 3, 5, 7 dan B = 4, 6, 8. Hubungan yang berlaku setiap jam?",
+      "y": "mcq",
+      "o": [
+        [
+          "A makin mendekati B",
+          "Selisih tetap satu."
+        ],
+        [
+          "B dua kali A",
+          "Pada jam pertama empat bukan enam."
+        ],
+        [
+          "B satu lebih banyak",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Kurangi A dari B pada ketiga jam. Semuanya satu."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "jadwal",
+      "q": "Pola jaga pagi, siang, sore, libur berulang dari hari pertama. Giliran hari ke-11?",
+      "y": "mcq",
+      "o": [
+        [
+          "Libur",
+          "Ini posisi keempat."
+        ],
+        [
+          "Siang",
+          "Ini posisi kedua."
+        ],
+        [
+          "Sore",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Delapan hari membentuk dua putaran. Hari ke-11 berada di posisi ketiga."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "selang",
+      "q": "Tiga pesanan berjarak sama dicatat pada menit 6, satu waktu hilang, lalu 22. Pada menit berapa pesanan kedua?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "14"
+        ],
+        "numeric": 14,
+        "tolerance": 0
+      },
+      "e": "Ada dua selang dalam 16 menit. Tambahkan delapan ke enam."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "siklus",
+      "q": "Batik memiliki motif AAB berulang. Berapa motif B dalam 21 posisi pertama?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7,
+        "tolerance": 0
+      },
+      "e": "Ada tujuh blok lengkap dan setiap blok berisi satu B."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "waktu",
+      "q": "Kiriman pertama pada menit 3 dan berikutnya tiap 6 menit. Berapa nomor menit kiriman keenam?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "33"
+        ],
+        "numeric": 33,
+        "tolerance": 0
+      },
+      "e": "Ada lima selang sejak kiriman pertama. Hitung 3 + 5 × 6."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "frekuensi",
+      "q": "Dari menit 0 sampai 24 termasuk kedua ujung, berapa kali alarm berbunyi jika mulai pada 0 dan berulang tiap 8 menit?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Bunyi terjadi pada 0, 8, 16, dan 24."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "pola",
+      "q": "Banyak bibit berlipat dua tiap putaran. Awalnya ada 3. Berapa setelah empat kali pelipatan?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "48"
+        ],
+        "numeric": 48,
+        "tolerance": 0
+      },
+      "e": "Urutannya 3, 6, 12, 24, 48."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "selang",
+      "q": "Jika tiap selang bertambah satu menit, pada menit berapa kedatangan sesudah 1, 3, 6, 10?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "15"
+        ],
+        "numeric": 15,
+        "tolerance": 0
+      },
+      "e": "Selisih 2, 3, 4 dilanjutkan 5. Tambahkan ke 10."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "bukti",
+      "q": "Dari 2, 4 saja, aturan tambah dua dan kali dua sama-sama mungkin.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Keduanya menghasilkan empat dari dua. Prediksi ketiganya berbeda."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "siklus",
+      "q": "Pada siklus warna tiga langkah yang terus berulang, posisi pertama dan keempat sama.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Posisi keempat memulai putaran berikut."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "data",
+      "q": "Jika suatu entri menyimpang, kita boleh langsung menggantinya dengan angka prediksi agar catatan teratur.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Catatan perlu diverifikasi. Penyimpangan bisa menunjukkan kejadian nyata."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "selang",
+      "q": "Pilih dua catatan yang cocok dengan pola setiap 6 menit tanpa kedatangan terlewat.",
+      "y": "multi",
+      "o": [
+        [
+          "6, 12, 24",
+          "Selang kedua dua belas."
+        ],
+        [
+          "5, 11, 17",
+          ""
+        ],
+        [
+          "0, 6, 12",
+          ""
+        ],
+        [
+          "2, 6, 10",
+          "Selangnya empat."
+        ]
+      ],
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Periksa kedua selisih pada setiap baris. Waktu mulai boleh berbeda."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "uji aturan",
+      "q": "Pilih dua langkah yang memperkuat pengujian dugaan kios ramai tiap akhir pekan.",
+      "y": "multi",
+      "o": [
+        [
+          "Hitung hanya satu transaksi terbesar",
+          "Nilai transaksi tidak mengukur jumlah pengunjung."
+        ],
+        [
+          "Tentukan batas ramai sebelum melihat hasil",
+          ""
+        ],
+        [
+          "Buang akhir pekan yang sepi",
+          "Ini menyaring bukti yang tidak cocok."
+        ],
+        [
+          "Bandingkan dengan hari biasa pada jam setara",
+          ""
+        ]
+      ],
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Gunakan ukuran tetap dan pembanding yang adil."
+    },
+    {
+      "t": 1,
+      "l": "C6",
+      "c": "pengujian",
+      "q": "Bus sekolah di Solo tercatat pada menit 0, 8, 16, 32. Rancang cara mengecek kemungkinan ada catatan hilang.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Selang 8, 8, 16 mengarah ke kemungkinan menit 24 terlewat. Cocokkan dengan log sopir. Jika tidak ada perjalanan pada 24, simpan sebagai jeda nyata.",
+        "rubric": [
+          "Menjelaskan selang",
+          "Menyebut hipotesis waktu",
+          "Menentukan sumber pembanding",
+          "Menjelaskan keputusan jika hipotesis salah"
+        ]
+      },
+      "e": "Selang 8, 8, 16 mengarah ke kemungkinan menit 24 terlewat. Cocokkan dengan log sopir. Jika tidak ada perjalanan pada 24, simpan sebagai jeda nyata."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "penilaian",
+      "q": "Kantin di Padang menjual 30, 40, 50 porsi dalam tiga hari. Nilai usulan memasak tepat 60 porsi besok dan jelaskan risiko.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Enam puluh mengikuti kenaikan sepuluh. Dua selang belum menjamin permintaan. Periksa agenda sekolah dan siapkan bahan cadangan untuk mengurangi sisa.",
+        "rubric": [
+          "Menghubungkan angka dengan pola",
+          "Menyatakan batas bukti",
+          "Mengusulkan langkah antisipasi"
+        ]
+      },
+      "e": "Enam puluh mengikuti kenaikan sepuluh. Dua selang belum menjamin permintaan. Periksa agenda sekolah dan siapkan bahan cadangan untuk mengurangi sisa."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "tujuan",
+      "q": "Dua buku punya judul sama tetapi edisi berbeda. Pengunjung meminta edisi terbaru. Data tambahan apa yang paling langsung membedakan?",
+      "y": "mcq",
+      "o": [
+        [
+          "Nama peminjam",
+          "Peminjam tidak menentukan edisi."
+        ],
+        [
+          "Tahun terbit tiap edisi",
+          ""
+        ],
+        [
+          "Warna sampul",
+          "Warna tidak menunjukkan urutan waktu."
+        ]
+      ],
+      "a": "B",
+      "e": "Bandingkan tahun untuk mencari yang lebih baru."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "minimalisasi",
+      "q": "Sekolah menampilkan jumlah pemilih per kelas pada layar umum. Apa yang sebaiknya ditampilkan?",
+      "y": "mcq",
+      "o": [
+        [
+          "Kelas dan jumlah pemilihnya",
+          ""
+        ],
+        [
+          "Total seluruh sekolah saja",
+          "Perbedaan kelas hilang."
+        ],
+        [
+          "Nama dan pilihan setiap siswa",
+          "Rincian pribadi melampaui kebutuhan."
+        ]
+      ],
+      "a": "A",
+      "e": "Ringkasan ini menjawab tujuan tanpa membuka pilihan individu."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "kelengkapan",
+      "q": "Dua rute panjangnya sama, tetapi waktu tempuh berbeda. Untuk memilih yang tercepat sekarang, data mana yang paling berguna?",
+      "y": "mcq",
+      "o": [
+        [
+          "Warna garis peta",
+          "Tanpa arti khusus warna tidak menunjukkan durasi."
+        ],
+        [
+          "Panjang rute saja",
+          "Keduanya sama panjang."
+        ],
+        [
+          "Perkiraan waktu tempuh terkini",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Waktu mencerminkan hambatan yang tidak tercakup oleh jarak."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "model",
+      "q": "Rekap menyebut 20 porsi untuk dua kelas. Mengapa kurir belum bisa membagi dengan tepat?",
+      "y": "mcq",
+      "o": [
+        [
+          "Pasti masing-masing 10",
+          "Pembagian merata belum disyaratkan."
+        ],
+        [
+          "Jumlah per kelas tidak diketahui",
+          ""
+        ],
+        [
+          "Harga tidak dicatat",
+          "Harga tidak menentukan alokasi."
+        ]
+      ],
+      "a": "B",
+      "e": "Total 20 dapat berarti 8 dan 12 atau 10 dan 10."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "keputusan",
+      "q": "Sekolah membatasi satu paket per siswa. Dua anak bernama sama ditolak sistem. Perbaikan terbaik?",
+      "y": "mcq",
+      "o": [
+        [
+          "Gunakan inisial saja",
+          "Inisial makin mudah sama."
+        ],
+        [
+          "Hapus semua nama yang berulang",
+          "Siswa berbeda ikut terhapus."
+        ],
+        [
+          "Gunakan kode siswa unik untuk memeriksa pengambilan",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Nama sama belum berarti orang sama. Kode membedakan catatan."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "ringkasan",
+      "q": "Peta jalur evakuasi menyederhanakan bentuk gedung. Apa yang paling perlu dipertahankan untuk mencari jalan keluar?",
+      "y": "mcq",
+      "o": [
+        [
+          "Jumlah kursi tiap ruang",
+          "Jumlah kursi tidak menunjukkan jalan."
+        ],
+        [
+          "Tekstur dinding",
+          "Tekstur tidak menentukan sambungan."
+        ],
+        [
+          "Sambungan lorong dan pintu keluar",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Rute perlu menunjukkan jalur yang terhubung sampai tujuan."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "satuan",
+      "q": "Tabel berat berisi 500 dan 1 tanpa satuan. Mengapa menjumlahkannya berisiko?",
+      "y": "mcq",
+      "o": [
+        [
+          "Nilai berbeda tidak boleh dijumlah",
+          "Nilai berbeda boleh dijumlah jika satuannya cocok."
+        ],
+        [
+          "Hanya bilangan genap bisa dijumlah",
+          "Ganjil atau genap tidak menjadi syarat."
+        ],
+        [
+          "Satuan kedua nilai mungkin berbeda",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Jika 500 gram dan 1 kilogram, samakan satuan sebelum menjumlah."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "informasi hilang",
+      "q": "Ringkasan hanya menyimpan rata-rata jumlah pembeli per hari. Pertanyaan mana yang tidak bisa dijawab dari angka itu saja?",
+      "y": "mcq",
+      "o": [
+        [
+          "Hari apa yang paling ramai?",
+          ""
+        ],
+        [
+          "Apakah rata-ratanya melebihi 20?",
+          "Cukup bandingkan angka dengan 20."
+        ],
+        [
+          "Berapa rata-rata pembeli harian?",
+          "Angka itu sudah tersedia."
+        ]
+      ],
+      "a": "A",
+      "e": "Rata-rata tidak menyimpan hubungan hari dengan jumlah pembeli."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "pengujian",
+      "q": "Petugas mengusulkan menghapus kolom ukuran seragam dari pesanan. Uji terbaik sebelum menerima usulan?",
+      "y": "mcq",
+      "o": [
+        [
+          "Bandingkan dua pesanan yang hanya berbeda ukuran",
+          ""
+        ],
+        [
+          "Hitung panjang nama kolom",
+          "Panjang nama tidak menunjukkan kegunaan."
+        ],
+        [
+          "Pilih satu ukuran saja sebagai contoh",
+          "Kasus itu menyembunyikan perbedaan."
+        ]
+      ],
+      "a": "A",
+      "e": "Jika pesanan terlihat sama tetapi barang harus berbeda, ukuran wajib dipertahankan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "stok",
+      "q": "Kapan buku perlu dipesan ulang jika aturan tertulis menyebut stok di bawah 5?",
+      "y": "mcq",
+      "o": [
+        [
+          "Saat tersisa 6",
+          "Enam masih di atas batas."
+        ],
+        [
+          "Saat tersisa 5",
+          "Sama dengan batas belum di bawahnya."
+        ],
+        [
+          "Saat tersisa 4",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Empat kurang dari lima sehingga memicu pemesanan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "penyaringan",
+      "q": "Data pensil merah 8, bolpoin merah 6, pensil hitam 4. Berapa jumlah semua pensil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Pilih jenis pensil lalu tambahkan 8 dan 4. Warna bebas."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "biaya",
+      "q": "Ada 3 map seharga Rp2.000 per buah dan satu penggaris Rp5.000. Berapa total dalam rupiah tanpa potongan? Tulis angka tanpa pemisah ribuan.",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "11000"
+        ],
+        "numeric": 11000,
+        "tolerance": 0
+      },
+      "e": "Harga map 6000 ditambah penggaris 5000 menghasilkan 11000 rupiah."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "agregasi",
+      "q": "Pesanan P1 ke ruang A, P2 ke B, P3 ke A, P4 ke C. Berapa ruang berbeda yang perlu dikunjungi?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Tujuan uniknya A, B dan C. Ruang A dihitung sekali."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "sisa",
+      "q": "Catatan menunjukkan stok awal 16, masuk 5, keluar 9, dan harga 3 ribu. Berapa stok akhir dalam buah?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Hitung 16 + 5 − 9. Harga tidak mengubah jumlah."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "syarat",
+      "q": "Berat paket adalah 1, 5, 3, 4 dan 2 kg. Berapa paket yang memenuhi batas paling berat 3 kg?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Paket 1, 3 dan 2 kg memenuhi batas. Tiga tepat di batas ikut dihitung."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "pengelompokan",
+      "q": "Kelas A memesan 3 kotak berisi 6 kapur tiap kotak. Kelas B memesan 10 batang. Berapa batang seluruhnya?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "28"
+        ],
+        "numeric": 28,
+        "tolerance": 0
+      },
+      "e": "Ubah dulu ke batang. Tiga kali enam ditambah sepuluh."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "relevansi",
+      "q": "Informasi yang diabaikan untuk satu tujuan mungkin dibutuhkan untuk tujuan lain.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Warna bisa diabaikan saat menghitung jumlah semua tas tetapi diperlukan ketika memilah tas merah."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "identitas",
+      "q": "Dua pesanan bernilai sama pasti berisi barang yang sama.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Dua buku seharga lima ribu per buah dan satu tas seharga sepuluh ribu memberi total yang sama."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "ketelitian",
+      "q": "Data waktu yang hanya menyimpan tanggal cukup untuk menentukan siapa yang datang lebih dulu dalam hari yang sama.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Catatan dua kedatangan dapat memiliki tanggal identik. Perlu waktu atau nomor urut."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "pemilihan",
+      "q": "Pilih dua data yang bersama-sama cukup untuk memeriksa apakah satu barang muat menurut batas berat saja.",
+      "y": "multi",
+      "o": [
+        [
+          "Batas berat wadah",
+          ""
+        ],
+        [
+          "Nama pemilik",
+          "Nama tidak menyatakan berat."
+        ],
+        [
+          "Berat barang",
+          ""
+        ],
+        [
+          "Warna wadah",
+          "Warna tidak memberi kapasitas."
+        ]
+      ],
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Bandingkan berat dengan batas dalam satuan yang sama."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "batas",
+      "q": "Model peminjaman menyimpan hanya kode buku dan status tersedia atau dipinjam. Pilih dua pertanyaan yang memerlukan tambahan data.",
+      "y": "multi",
+      "o": [
+        [
+          "Siapa yang meminjam?",
+          ""
+        ],
+        [
+          "Apakah buku berkode X sedang tersedia?",
+          "Status per kode sudah ada."
+        ],
+        [
+          "Berapa buku dipinjam sekarang?",
+          "Hitung kode berstatus dipinjam."
+        ],
+        [
+          "Kapan buku harus kembali?",
+          ""
+        ]
+      ],
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Tenggat dan identitas peminjam tidak tersimpan dalam model itu."
+    },
+    {
+      "t": 2,
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Posyandu di Cirebon ingin menampilkan antrean tanpa nama di layar umum. Rancang tampilan untuk mengarahkan pengunjung ke meja yang benar. Jelaskan satu informasi yang dihilangkan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Tampilkan nomor antrean unik yang sama dengan karcis dan meja tujuan. Nama tidak diperlukan karena nomor sudah dapat dicocokkan.",
+        "rubric": [
+          "Menentukan pengenal yang bisa dicocokkan",
+          "Menampilkan lokasi layanan",
+          "Menjelaskan alasan menghilangkan data pribadi"
+        ]
+      },
+      "e": "Tampilkan nomor antrean unik yang sama dengan karcis dan meja tujuan. Nama tidak diperlukan karena nomor sudah dapat dicocokkan."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "evaluasi",
+      "q": "Koperasi sekolah di Malang mencatat semua botol minum sebagai satu jenis. Siswa sekarang dapat memesan ukuran kecil atau besar. Nilai model lama dengan contoh dan perbaiki.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Dua pesanan satu botol tampak sama padahal satu kecil dan satu besar. Tambahkan ukuran pada tiap baris dan cocokkan jumlah per ukuran saat mengemas.",
+        "rubric": [
+          "Memberi dua kasus yang sebelumnya terlihat sama",
+          "Menunjukkan akibat pada pengemasan",
+          "Menambah data yang relevan",
+          "Menjelaskan cara menguji perbaikan"
+        ]
+      },
+      "e": "Dua pesanan satu botol tampak sama padahal satu kecil dan satu besar. Tambahkan ukuran pada tiap baris dan cocokkan jumlah per ukuran saat mengemas."
+    }
+  ]
+}
