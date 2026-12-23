@@ -21,6 +21,10 @@ class User extends Authenticatable
         'focus_strand',
         'weekly_target_days',
         'onboarded_at',
+        'daily_goal',
+        'learner_profile_json',
+        'leaderboard_visible',
+        'bio',
         'avatar_code',
         'is_demo',
         'cognitive_profile_json',
@@ -43,6 +47,13 @@ class User extends Authenticatable
             'onboarded_at' => 'datetime',
             'grade' => 'integer',
             'weekly_target_days' => 'integer',
+            'daily_goal' => 'integer',
+            'tetes_total' => 'integer',
+            'streak_current' => 'integer',
+            'streak_longest' => 'integer',
+            'streak_freezes' => 'integer',
+            'learner_profile_json' => 'array',
+            'leaderboard_visible' => 'boolean',
         ];
     }
 
@@ -69,28 +80,6 @@ class User extends Authenticatable
     public function hasPendingMentorRequest(): bool
     {
         return $this->mentor_request_status === 'pending' && $this->role === 'student';
-    }
-
-    public function circadianAdvisory(): array
-    {
-        $hour = (int) now()->format('H');
-        if ($hour >= 5 && $hour < 11) {
-            return [
-                'phase' => 'Ritme Pagi — Fokus Analitis',
-                'note' => 'Kondisi memori kerja sangat jernih untuk membedah konsep dasar dan contoh perhitungan.',
-            ];
-        }
-        if ($hour >= 11 && $hour < 18) {
-            return [
-                'phase' => 'Ritme Siang-Sore — Eksperimen Aktif',
-                'note' => 'Waktu ideal untuk bereksperimen di Studio Simulasi 3D dan bertukar gagasan di Balai Karsa.',
-            ];
-        }
-
-        return [
-            'phase' => 'Ritme Malam — Konsolidasi Memori',
-            'note' => 'Pelajari satu bab secara tenang tanpa terburu-buru; tidur cukup malam ini membantu otak mengunci pemahaman.',
-        ];
     }
 
     public function authoredModules()
@@ -128,6 +117,32 @@ class User extends Authenticatable
         return $this->hasMany(AssessmentAttempt::class);
     }
 
+    public function badges()
+    {
+        return $this->hasMany(UserBadge::class);
+    }
+
+    public function tetesEvents()
+    {
+        return $this->hasMany(TetesEvent::class);
+    }
+
+    public function hostedSessions()
+    {
+        return $this->hasMany(StudySession::class, 'host_id');
+    }
+
+    public function firstName(): string
+    {
+        return explode(' ', trim((string) $this->name))[0] ?: (string) $this->name;
+    }
+
+    /** Jawaban onboarding untuk personalisasi (lihat OnboardingController). */
+    public function profile(string $key, mixed $default = null): mixed
+    {
+        return ($this->learner_profile_json ?? [])[$key] ?? $default;
+    }
+
     public function needsOnboarding(): bool
     {
         return $this->isStudent() && $this->onboarded_at === null;
@@ -136,5 +151,24 @@ class User extends Authenticatable
     public function emailLogs()
     {
         return $this->hasMany(EmailLog::class)->latest('sent_at');
+    }
+
+    /**
+     * URL gambar avatar dari kode avatar (mis. "raka-happy"). Kode lama berbasis nama hewan
+     * ("raka-komodo", "bara-badak", "aru-cendrawasih", "tara-*") dipetakan ke gambar yang ada.
+     */
+    public static function avatarAsset(?string $code): string
+    {
+        $code = $code ?: 'raka-ready';
+        $code = preg_replace('/^tara-/', 'aru-', $code);
+        $code = ['raka-komodo' => 'raka-main', 'bara-badak' => 'bara-main', 'aru-cendrawasih' => 'aru-main', 'raka-celebrate' => 'raka-proud'][$code] ?? $code;
+        $file = 'images/nyakola/'.str_replace('-', '_', $code).'.webp';
+
+        return asset(is_file(public_path($file)) ? $file : 'images/nyakola/raka_ready.webp');
+    }
+
+    public function avatarUrl(): string
+    {
+        return self::avatarAsset($this->avatar_code);
     }
 }

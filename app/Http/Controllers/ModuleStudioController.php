@@ -48,14 +48,14 @@ class ModuleStudioController extends Controller
     public function kit(string $file)
     {
         $kit = [
-            'master-prompt' => ['MASTER_PROMPT_NYAKOLA.txt', 'text/plain; charset=UTF-8'],
-            'contoh-brief' => ['BRIEF_TECHNOLOGY_10.txt', 'text/plain; charset=UTF-8'],
-            'referensi-hukum-newton' => ['hukum-newton.html', 'text/html; charset=UTF-8'],
-        ][$file];
-        $path = base_path('docs/Patokan Modul/NYAKOLA_Master_Prompt_v9.3/'.$kit[0]);
+            'master-prompt' => ['module-kit/MASTER_PROMPT_NYAKOLA.txt', 'text/plain; charset=UTF-8'],
+            'contoh-brief' => ['module-kit/BRIEF_TECHNOLOGY_10.txt', 'text/plain; charset=UTF-8'],
+            'referensi-hukum-newton' => ['nyakola-sains-10/hukum-newton.html', 'text/html; charset=UTF-8'],
+        ][$file] ?? abort(404);
+        $path = resource_path($kit[0]);
         abort_unless(is_file($path), 404);
 
-        $name = $file === 'referensi-hukum-newton' ? 'NYAKOLA_Referensi_Hukum_Newton_v9.3.html' : $kit[0];
+        $name = $file === 'referensi-hukum-newton' ? 'NYAKOLA_Referensi_Hukum_Newton.html' : basename($kit[0]);
 
         return response()->download($path, $name, ['Content-Type' => $kit[1]]);
     }
@@ -142,6 +142,7 @@ class ModuleStudioController extends Controller
             'goals' => ['array', 'max:5'],
             'goals.*' => ['nullable', 'string', 'max:220'],
             'estimated_minutes' => ['nullable', 'integer', 'between:20,600'],
+            'illustration' => ['nullable', 'string', \Illuminate\Validation\Rule::in(array_keys(\App\Support\ModuleArt::SCENES))],
         ]);
 
         $module->update([
@@ -151,6 +152,7 @@ class ModuleStudioController extends Controller
             'summary' => (string) ($data['summary'] ?? ''),
             'learning_goals_json' => array_values(array_filter(array_map('trim', $data['goals'] ?? []))),
             'estimated_minutes' => $data['estimated_minutes'] ?? null,
+            'illustration' => $data['illustration'] ?? null,
         ]);
 
         return redirect()->to(route('mentor.studio.show', $module).'#langkah-1')->with('status', 'Identitas modul tersimpan.');

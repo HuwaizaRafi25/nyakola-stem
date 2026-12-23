@@ -1,0 +1,89 @@
+{
+  "topics": [
+    {
+      "sections": [
+        { "h": "Skalar atau vektor? Tanyakan \"ke mana?\"", "p": [
+          "Besaran skalar cukup dinyatakan dengan angka dan satuan: massa, waktu, suhu, jarak, kelajuan, energi. Besaran vektor baru bermakna jika arahnya disebut: perpindahan, kecepatan, percepatan, gaya.",
+          "Cara cepat membedakannya: tanyakan \"ke mana?\". Kalimat \"suhunya 30 °C ke utara\" tidak bermakna, jadi suhu adalah skalar. Kalimat \"gaya 20 N\" belum lengkap sebelum arahnya disebut, jadi gaya adalah vektor."
+        ]},
+        { "h": "Menggambar dan menulis vektor", "p": [
+          "Vektor digambar sebagai anak panah. Panjang panah sebanding dengan besarnya, dan ujung panah menunjukkan arahnya. Vektor ditulis dengan huruf tebal (<b>A</b>) atau huruf dengan tanda panah di atasnya. Besarnya saja ditulis |A| atau A."
+        ]},
+        { "h": "Tanda + dan − pada satu garis", "p": [
+          "Pada gerak satu garis, pilih satu arah sebagai positif, biasanya kanan, timur atau atas. Arah sebaliknya bertanda negatif. Tanda bukan berarti \"lebih kecil\". Tanda hanya menyatakan arah.",
+          "Perpindahan dihitung dari posisi: Δx = x_akhir − x_awal. Jika hasilnya negatif, benda berakhir di sisi negatif dari titik awalnya."
+        ]},
+        { "h": "Jarak tidak pernah negatif, perpindahan bisa", "p": [
+          "Jarak adalah panjang seluruh lintasan yang dilalui. Jarak selalu positif dan terus bertambah selama benda bergerak. Perpindahan hanya peduli pada titik awal dan titik akhir.",
+          "Besar perpindahan selalu lebih kecil dari jarak atau sama dengannya. Keduanya sama hanya jika benda bergerak lurus tanpa pernah berbalik arah."
+        ]}
+      ],
+      "examples": [
+        { "q": "Sebuah kucing berpindah dari posisi x = +12 m ke posisi x = −8 m (timur positif). Berapa perpindahannya?",
+          "steps": ["Rumus: Δx = x_akhir − x_awal.", "Δx = (−8) − (+12) = −20 m.", "Tanda negatif berarti ke barat."],
+          "ans": "20 m ke barat (Δx = −20 m)" },
+        { "q": "Ojek berjalan 3 km ke utara, lalu 5 km ke selatan, lalu 1 km ke utara. Berapa jarak dan perpindahannya? (utara positif)",
+          "steps": ["Jarak: 3 + 5 + 1 = 9 km.", "Perpindahan: (+3) + (−5) + (+1) = −1 km.", "Tanda negatif berarti ke selatan."],
+          "ans": "Jarak 9 km. Perpindahan 1 km ke selatan." }
+      ],
+      "life": "Aplikasi peta menulis \"7 km\" untuk panjang jalan yang dilalui (jarak), padahal jarak garis lurus ke tujuanmu mungkin hanya 4 km (besar perpindahan). Nelayan dan pilot selalu menyebut arah karena angin dan arus laut juga punya arah."
+    },
+    {
+      "sections": [
+        { "h": "Resultan: satu vektor pengganti", "p": [
+          "Resultan adalah satu vektor yang efeknya sama dengan gabungan semua vektor. Jika dua orang menarik sebuah gerobak, gerobak bergerak seolah-olah ditarik satu gaya, yaitu resultannya."
+        ]},
+        { "h": "Cara grafis: ujung ke pangkal dan jajar genjang", "p": [
+          "<b>Metode segitiga (ujung ke pangkal)</b>: gambar vektor pertama, lalu letakkan pangkal vektor kedua di ujung vektor pertama. Resultan adalah panah dari pangkal vektor pertama ke ujung vektor terakhir. Cara ini bisa dipakai untuk banyak vektor sekaligus.",
+          "<b>Metode jajar genjang</b>: gambar dua vektor dari titik pangkal yang sama, lalu lengkapi jajar genjangnya. Diagonal yang berpangkal di titik itu adalah resultannya."
+        ]},
+        { "h": "Rumus umum untuk sudut apa pun", "p": [
+          "Untuk dua vektor yang membentuk sudut α: R = √(F₁² + F₂² + 2·F₁·F₂·cos α). Jika α = 0°, cos α = 1 sehingga R = F₁ + F₂. Jika α = 180°, cos α = −1 sehingga R = |F₁ − F₂|. Jika α = 90°, cos α = 0 sehingga R = √(F₁² + F₂²), yaitu rumus Pythagoras.",
+          "Karena itu resultan dua vektor selalu berada di antara |F₁ − F₂| dan F₁ + F₂. Jika soal menawarkan jawaban di luar rentang itu, jawaban tersebut pasti salah."
+        ]},
+        { "h": "Arah resultan", "p": [
+          "Untuk dua vektor yang saling tegak lurus, arah resultan dihitung dengan tan θ = F₂ ÷ F₁, dengan θ diukur dari arah F₁. Pada contoh 30 N ke timur dan 40 N ke utara, tan θ = 40 ÷ 30 sehingga θ ≈ 53,1° dari timur ke arah utara."
+        ]}
+      ],
+      "examples": [
+        { "q": "Dua gaya 5 N dan 12 N saling tegak lurus. Berapa besar dan arah resultannya?",
+          "steps": ["R = √(5² + 12²) = √(25 + 144) = √169 = 13 N.", "tan θ = 12 ÷ 5 = 2,4.", "θ ≈ 67,4° diukur dari arah gaya 5 N."],
+          "ans": "13 N, membentuk sudut sekitar 67,4° terhadap gaya 5 N." },
+        { "q": "Dua gaya masing-masing 10 N membentuk sudut 60°. Berapa resultannya?",
+          "steps": ["R = √(10² + 10² + 2·10·10·cos 60°).", "cos 60° = 0,5, jadi R = √(100 + 100 + 100) = √300.", "R ≈ 17,3 N, lebih kecil dari 20 N dan lebih besar dari 0 N, sesuai batas."],
+          "ans": "≈ 17,3 N" },
+        { "q": "Pesawat terbang 200 km/jam ke timur, sementara angin bertiup 50 km/jam ke barat. Berapa kecepatan pesawat terhadap tanah?",
+          "steps": ["Kedua vektor berlawanan arah (α = 180°).", "R = |200 − 50| = 150 km/jam.", "Arahnya mengikuti vektor yang lebih besar, yaitu timur."],
+          "ans": "150 km/jam ke timur" }
+      ],
+      "life": "Saat menyeberang sungai berarus, perahu harus diarahkan sedikit ke hulu supaya resultan geraknya lurus ke seberang. Dalam tarik tambang, regu dengan resultan gaya lebih besar yang menang, bukan regu dengan anggota terbanyak."
+    },
+    {
+      "sections": [
+        { "h": "Mengapa vektor diuraikan", "p": [
+          "Menjumlahkan vektor-vektor miring secara langsung itu sulit. Lebih mudah jika setiap vektor dipecah menjadi bagian mendatar (sumbu x) dan bagian tegak (sumbu y). Setelah itu, semua bagian x dijumlahkan, lalu semua bagian y dijumlahkan, seperti menjumlahkan angka biasa."
+        ]},
+        { "h": "Komponen dan tandanya", "p": [
+          "Jika θ diukur dari sumbu x positif, berlaku Fx = F cos θ dan Fy = F sin θ. Komponen bisa negatif. Vektor yang mengarah ke kiri bawah punya Fx negatif dan Fy negatif.",
+          "Komponen selalu lebih kecil dari vektor aslinya, atau sama jika vektornya tepat searah sumbu. Periksa jawabanmu dengan √(Fx² + Fy²) = F."
+        ]},
+        { "h": "Menjumlahkan banyak vektor", "p": [
+          "1) Uraikan setiap vektor menjadi Fx dan Fy. 2) Jumlahkan: Rx = ΣFx dan Ry = ΣFy. 3) Besar resultan R = √(Rx² + Ry²). 4) Arahnya tan θ = Ry ÷ Rx. Perhatikan tanda Rx dan Ry untuk menentukan kuadran."
+        ]},
+        { "h": "Tabel sudut istimewa", "p": [
+          "sin 0° = 0, sin 30° = 0,5, sin 37° ≈ 0,6, sin 45° ≈ 0,707, sin 53° ≈ 0,8, sin 60° ≈ 0,866, sin 90° = 1.",
+          "Nilai cos adalah kebalikannya: cos 0° = 1, cos 30° ≈ 0,866, cos 37° ≈ 0,8, cos 45° ≈ 0,707, cos 53° ≈ 0,6, cos 60° = 0,5, cos 90° = 0. Perhatikan bahwa sin θ = cos (90° − θ)."
+        ]}
+      ],
+      "examples": [
+        { "q": "Gaya F₁ = 20 N mengarah ke 0° dan F₂ = 10 N mengarah ke 120°. Berapa resultannya?",
+          "steps": ["F₁: Fx = 20 N, Fy = 0. F₂: Fx = 10 cos 120° = −5 N, Fy = 10 sin 120° ≈ 8,66 N.", "Rx = 20 + (−5) = 15 N, dan Ry = 0 + 8,66 = 8,66 N.", "R = √(15² + 8,66²) = √(225 + 75) = √300 ≈ 17,3 N, dengan tan θ = 8,66 ÷ 15 ≈ 0,577 sehingga θ = 30°."],
+          "ans": "≈ 17,3 N, membentuk sudut 30° terhadap sumbu x." },
+        { "q": "Koper berberat 100 N ditarik dengan tali 50 N yang membentuk sudut 37° terhadap lantai. Berapa gaya majunya, dan berapa besar lantai menahan koper?",
+          "steps": ["Gaya maju: Fx = 50 × cos 37° ≈ 50 × 0,8 = 40 N.", "Gaya angkat: Fy = 50 × sin 37° ≈ 50 × 0,6 = 30 N.", "Lantai hanya perlu menahan 100 − 30 = 70 N."],
+          "ans": "Gaya maju 40 N. Lantai menahan 70 N, bukan 100 N, sehingga gesekan juga berkurang." }
+      ],
+      "life": "Menarik koper dengan tali miring terasa lebih ringan karena sebagian gaya mengangkat koper, sehingga tekanan ke lantai dan gesekan berkurang. Insinyur jembatan gantung menguraikan gaya tiap kabel menjadi komponen untuk menghitung beban yang harus ditahan tiang."
+    }
+  ]
+}

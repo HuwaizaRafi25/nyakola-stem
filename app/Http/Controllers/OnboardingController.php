@@ -4,14 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Models\Module;
 use App\Models\User;
+use App\Services\Gamification;
 use App\Services\NyakolaSystemService;
 use App\Support\Curriculum;
+use App\Support\LearnerProfile;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 /**
- * Tiga pertanyaan pertama: kelas berapa, rumpun mana yang ingin dikuatkan, berapa hari seminggu.
- * Jawabannya dipakai untuk menyarankan modul pertama dan target pekanan, dan bisa diubah kapan saja.
+ * Perkenalan lima langkah. Setiap jawaban punya pemakaian nyata (lihat LearnerProfile):
+ * jenjang & rumpun → modul pertama; tujuan → urutan modul; rasa percaya diri → mode pelan;
+ * penghambat → bantuan yang ditampilkan di dasbor & modul; waktu harian → target tetes.
  */
 class OnboardingController extends Controller
 {
@@ -33,7 +36,11 @@ class OnboardingController extends Controller
             'available' => $available,
             'strands' => Curriculum::STRANDS,
             'grades' => Curriculum::GRADES,
-            'title' => 'Titik Mulai · NYAKOLA',
+            'goals' => LearnerProfile::GOALS,
+            'obstacles' => LearnerProfile::OBSTACLES,
+            'schools' => LearnerProfile::SCHOOLS,
+            'paces' => LearnerProfile::DAILY,
+            'title' => 'Kenalan dulu · NYAKOLA',
         ]);
     }
 
@@ -44,20 +51,39 @@ class OnboardingController extends Controller
 
         $data = $request->validate([
             'grade' => ['required', Rule::in(array_keys(Curriculum::GRADES))],
+            'school' => ['required', Rule::in(array_keys(LearnerProfile::SCHOOLS))],
+            'goal' => ['required', Rule::in(array_keys(LearnerProfile::GOALS))],
+            'confidence' => ['required', 'array'],
+            'confidence.*' => ['required', Rule::in(['bingung', 'lumayan', 'yakin'])],
             'focus_strand' => ['required', Rule::in(array_keys(Curriculum::STRANDS))],
-            'weekly_target_days' => ['required', 'integer', 'between:2,6'],
+            'obstacles' => ['nullable', 'array', 'max:2'],
+            'obstacles.*' => [Rule::in(array_keys(LearnerProfile::OBSTACLES))],
+            'daily_goal' => ['required', Rule::in(array_keys(Gamification::DAILY_GOALS))],
         ], [
             'grade.required' => 'Pilih kelasmu dulu.',
-            'focus_strand.required' => 'Pilih satu rumpun yang ingin kamu kuatkan.',
-            'weekly_target_days.required' => 'Pilih berapa hari dalam sepekan kamu ingin belajar.',
+            'goal.required' => 'Pilih satu tujuan.',
+            'focus_strand.required' => 'Pilih satu rumpun yang ingin kamu kuatkan duluan.',
+            'obstacles.max' => 'Pilih paling banyak dua.',
+            'daily_goal.required' => 'Pilih berapa lama kamu bisa belajar sehari.',
         ]);
 
         $first = $user->onboarded_at === null;
+        $obstacles = array_values($data['obstacles'] ?? []);
+        $confidence = array_intersect_key($data['confidence'], Curriculum::STRANDS);
 
         $user->update([
             'grade' => (int) $data['grade'],
             'focus_strand' => $data['focus_strand'],
-            'weekly_target_days' => (int) $data['weekly_target_days'],
+            'daily_goal' => (int) $data['daily_goal'],
+            'learner_profile_json' => [
+                'school' => $data['school'],
+                'goal' => $data['goal'],
+                'confidence' => $confidence,
+                'obstacles' => $obstacles,
+                'updated' => now()->toDateString(),
+            ],
+            // Yang takut dinilai tidak langsung ditampilkan di Papan Pekan; bisa diubah di profil.
+            'leaderboard_visible' => $first ? ! in_array('takut_salah', $obstacles, true) : $user->leaderboard_visible,
             'onboarded_at' => $user->onboarded_at ?? now(),
         ]);
 
@@ -70,7 +96,7 @@ class OnboardingController extends Controller
         );
 
         return redirect()->route('dashboard')->with('status', $first
-            ? 'Titik mulaimu sudah tersimpan. Langkah pertamamu ada di kartu hijau di bawah.'
-            : 'Titik mulaimu sudah diperbarui.');
+            ? 'Rencana belajarmu siap. Langkah pertamamu ada di kartu hijau.'
+            : 'Rencana belajarmu diperbarui.');
     }
 }

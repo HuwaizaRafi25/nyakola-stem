@@ -12,6 +12,8 @@ fi
 
 if [ ! -f .env ] && [ -z "$APP_KEY" ]; then
     cp .env.example .env
+    # Kontainer = server sungguhan: tanpa APP_ENV eksplisit, anggap production (tanpa akun contoh, tanpa debug).
+    sed -i 's/^APP_ENV=.*/APP_ENV=production/; s/^APP_DEBUG=.*/APP_DEBUG=false/' .env
     php artisan key:generate --force
 fi
 
@@ -41,7 +43,12 @@ php artisan migrate --force
 MODULE_COUNT=$(php -r "require 'vendor/autoload.php'; \$app = require 'bootstrap/app.php'; \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo App\Models\Module::count();" 2>/dev/null || echo "0")
 
 if [ "$MODULE_COUNT" = "0" ]; then
+    # Isi awal: modul resmi, tema Balai Karsa, peta kurikulum, dan admin dari NYAKOLA_ADMIN_*.
+    # Contoh komunitas tidak ikut di production (lihat NYAKOLA_SEED_SAMPLES).
     php artisan db:seed --force
+else
+    # Paket modul dan bank soal diperbarui setiap deploy. Aman dijalankan berulang.
+    php artisan db:seed --class=CurriculumSeeder --force
 fi
 
 php artisan optimize

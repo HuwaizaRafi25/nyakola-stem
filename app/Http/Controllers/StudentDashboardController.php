@@ -3,19 +3,23 @@
 namespace App\Http\Controllers;
 
 use App\Models\AssessmentAttempt;
-use App\Models\EmailLog;
 use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\QuestionItem;
+use App\Models\StudySession;
 use App\Models\User;
+use App\Models\UserModuleProgress;
+use App\Services\Gamification;
 use App\Services\LearningJourney;
-use App\Services\NyakolaSystemService;
-use Illuminate\Http\Request;
+use App\Support\LearnerProfile;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Dasbor siswa: satu langkah berikutnya, runtut & target harian, peta modul, dan teman belajar.
+ */
 class StudentDashboardController extends Controller
 {
-    public function index(LearningJourney $journey)
+    public function index(LearningJourney $journey, Gamification $rewards)
     {
         /** @var User $user */
         $user = Auth::user();
@@ -25,74 +29,59 @@ class StudentDashboardController extends Controller
         }
 
         $step = $journey->nextStep($user);
-        $week = $journey->week($user);
-        $calibration = $journey->calibration($user);
         $progressMap = $journey->progressMap($user);
 
-        // Peta kurikulum: semua modul yang sudah terpetakan ke kelas dan rumpun (terbit maupun sedang disusun).
-        $curriculum = Module::whereIn('status', ['published', 'coming_soon'])
-            ->whereNotNull('grade')
+        $modules = Module::where('status', 'published')->whereNotNull('grade')
             ->orderBy('grade')->orderBy('code')
-            ->get(['id', 'slug', 'code', 'title', 'grade', 'strand', 'status', 'delivery', 'topics_json']);
-
-        $grades = $curriculum->groupBy('grade')->map(fn ($mods) => $mods->groupBy('strand'));
+            ->get(['id', 'slug', 'code', 'title', 'subtitle', 'grade', 'strand', 'illustration', 'delivery', 'topics_json', 'mystery_hook']);
+        $byGrade = $modules->groupBy('grade');
 
         $stepModule = $step['module'] ?? null;
         $stepProgress = $stepModule ? ($progressMap[$stepModule->id] ?? null) : null;
 
-        // Konsep yang dijawab salah dengan sangat yakin pada percobaan terakhir tiap modul.
-        $latestAttempts = AssessmentAttempt::with('module:id,slug,code,title')
-            ->where('user_id', $user->id)->where('status', 'submitted')
-            ->latest('submitted_at')->take(12)->get()
-            ->unique('module_id');
-
+        // Soal yang dijawab salah dengan sangat yakin pada percobaan terakhir tiap modul.
+        $latestAttempts = AssessmentAttempt::where('user_id', $user->id)->where('status', 'submitted')
+            ->latest('submitted_at')->take(12)->get()->unique('module_id');
         $criticalIds = $latestAttempts->flatMap(fn ($a) => collect($a->result_json['items'] ?? [])
             ->where('quadrant', 'critical_misconception')->pluck('id'))->take(4);
         $reviewItems = QuestionItem::with('module:id,slug,code,title')->whereIn('id', $criticalIds)->get();
 
-        $stats = [
-            'mastered' => $progressMap->filter(fn ($p) => $p->mastered_at)->count(),
-            'durable' => $progressMap->filter(fn ($p) => $p->durable_at)->count(),
-            'active' => $progressMap->filter(fn ($p) => ! $p->mastered_at)->count(),
-        ];
+        // Teman seperjalanan: berapa pelajar lain yang belajar modul yang sama dalam 7 hari terakhir.
+        $companions = $stepModule
+            ? UserModuleProgress::where('module_id', $stepModule->id)->where('user_id', '!=', $user->id)
+                ->where('last_activity_at', '>=', now()->subDays(7))->count()
+            : 0;
 
-        $recentThreads = ForumThread::with(['category', 'user'])->latest()->take(3)->get();
-        $unreadEmails = EmailLog::where('user_id', $user->id)->count();
+        $sessions = StudySession::with(['host', 'module'])->withCount('participants')
+            ->where('status', 'scheduled')->where('starts_at', '>=', now()->subHours(2))
+            ->orderByRaw('CASE WHEN module_id IN ('.($progressMap->keys()->implode(',') ?: '0').') THEN 0 ELSE 1 END')
+            ->orderBy('starts_at')->take(6)->get()
+            ->reject(fn ($s) => $s->isOver())->take(2)->values();
 
-        return view('dashboard.student', compact(
-            'user', 'step', 'stepModule', 'stepProgress', 'week', 'calibration',
-            'progressMap', 'grades', 'reviewItems', 'stats', 'recentThreads', 'unreadEmails'
-        ));
-    }
+        $threads = ForumThread::with(['user', 'module'])->withCount('replies')
+            ->when($progressMap->isNotEmpty(), fn ($q) => $q->orderByRaw('CASE WHEN module_id IN ('.$progressMap->keys()->implode(',').') THEN 0 ELSE 1 END'))
+            ->latest()->take(3)->get();
 
-    public function updateCognitiveProfile(Request $request)
-    {
-        /** @var User $user */
-        $user = Auth::user();
-
-        $data = $request->validate([
-            'prior_exposure' => ['required', 'in:pemula_murni,pernah_teori,praktisi_vokasi'],
-            'math_comfort' => ['required', 'in:worked_example,tantangan_rumus'],
-            'learning_goal' => ['required', 'in:konsep_dasar,proyek_vokasi'],
+        return view('dashboard.student', [
+            'user' => $user,
+            'step' => $step,
+            'stepModule' => $stepModule,
+            'stepProgress' => $stepProgress,
+            'progressMap' => $progressMap,
+            'byGrade' => $byGrade,
+            'reviewItems' => $reviewItems,
+            'streak' => $rewards->streak($user),
+            'today' => $rewards->tetesOn($user, $rewards->today()),
+            'weekTetes' => $rewards->weekTetes($user),
+            'week' => $journey->week($user),
+            'calibration' => $journey->calibration($user),
+            'newBadges' => $rewards->takeUnseen($user),
+            'help' => LearnerProfile::help($user),
+            'slowPace' => LearnerProfile::slowPace($user),
+            'companions' => $companions,
+            'sessions' => $sessions,
+            'threads' => $threads,
+            'title' => 'Dasbor · NYAKOLA',
         ]);
-
-        $user->update([
-            'cognitive_profile_json' => [
-                'prior_exposure' => $data['prior_exposure'],
-                'math_comfort' => $data['math_comfort'],
-                'learning_goal' => $data['learning_goal'],
-                'auto_tour' => $data['prior_exposure'] === 'pemula_murni',
-            ],
-        ]);
-
-        NyakolaSystemService::logActivity(
-            $user,
-            'student.profile_calibrated',
-            "{$user->name} memperbarui preferensi cara belajarnya.",
-            'User',
-            $user->id
-        );
-
-        return back()->with('status', 'Preferensi belajarmu berhasil diperbarui.');
     }
 }

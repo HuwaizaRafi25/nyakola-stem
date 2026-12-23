@@ -10,6 +10,7 @@ use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
+use App\Services\Gamification;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
@@ -44,10 +45,19 @@ class LearningController extends Controller
 
         $relatedModules = Module::where('status', 'published')
             ->where('id', '!=', $module->id)
-            ->orderBy('order_index')
+            ->where('grade', $module->grade)
+            ->orderBy('code')
+            ->take(4)
             ->get();
 
         $firstChapterOrder = $module->chapters->first()?->order_index ?? 1;
+        $step = $user && $user->isStudent() ? app(LearningJourney::class)->moduleStep($module, $progress) : null;
+        $bank = QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')->count();
+        $attempts = $user && ! $isPreviewMode
+            ? AssessmentAttempt::where('user_id', $user->id)->where('module_id', $module->id)->where('status', 'submitted')
+                ->latest('submitted_at')->take(5)->get()
+            : collect();
+        $title = $module->code.' · '.$module->title.' · NYAKOLA';
 
         return view('learn.overview', compact(
             'module',
@@ -56,7 +66,11 @@ class LearningController extends Controller
             'relatedModules',
             'isPreviewMode',
             'canManageModule',
-            'firstChapterOrder'
+            'firstChapterOrder',
+            'step',
+            'bank',
+            'attempts',
+            'title'
         ));
     }
 
@@ -271,6 +285,14 @@ class LearningController extends Controller
 
             $this->dispatchSpacedRepetitionEmail($user, $module, $phase, $rawScore, $previousPreScore, $uniqueTitles);
             $emailDispatched = true;
+
+            $rewards = app(Gamification::class);
+            $rewards->award($user, "lama:{$module->id}:cek:$phase", $phase === 'post' ? 20 : 10, $phase === 'post' ? 'evaluasi' : 'cek',
+                ($phase === 'post' ? 'Evaluasi akhir ' : 'Cek titik mulai ').$module->code);
+            if (UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->value('mastery_level') === 'nyakola_tuntas') {
+                $rewards->award($user, "lama:{$module->id}:paham", 40, 'paham', "Paham: lulus evaluasi {$module->code}");
+                $rewards->grant($user, 'paham-pertama');
+            }
         }
 
         return response()->json([
@@ -319,6 +341,10 @@ class LearningController extends Controller
 
             if ($chapter->order_index > $progress->last_chapter_order) {
                 $progress->update(['last_chapter_order' => $chapter->order_index]);
+            }
+            // Bab dihitung dibaca ketika siswa melangkah ke bab berikutnya secara berurutan.
+            if ($prev = $chapters->where('order_index', '<', $chapter->order_index)->last()) {
+                app(Gamification::class)->award($user, "lama:{$module->id}:bab:{$prev->order_index}", 8, 'materi', "Membaca bab {$prev->order_index} {$module->code}");
             }
         }
 
@@ -456,6 +482,8 @@ class LearningController extends Controller
                 'cbm_mastery_index' => $nextIndex,
                 'mastery_level' => $nextMasteryLevel,
             ]);
+
+            app(Gamification::class)->award($user, "lama:{$module->id}:misi", 25, 'misi', "Misi studio {$module->code} berhasil");
 
             if (! $wasCompleted) {
                 NyakolaSystemService::logActivity(

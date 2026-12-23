@@ -16,7 +16,7 @@ class PackageProgressService
 {
     private const CBM_POINTS = ['mastery' => 100, 'lucky_guess' => 65, 'knowledge_gap' => 25, 'critical_misconception' => 0];
 
-    public function __construct(private LearningJourney $journey) {}
+    public function __construct(private LearningJourney $journey, private Gamification $rewards) {}
 
     public function sync(Module $module, User $user, array $state): UserModuleProgress
     {
@@ -86,9 +86,9 @@ class PackageProgressService
             'last_activity_at' => now(),
         ])->save();
 
-        // Hari belajar hanya tercatat bila ada langkah belajar nyata, bukan sekadar membuka atau berpindah layar.
+        // Tetes (dan hari belajar) hanya lahir dari langkah belajar nyata, bukan sekadar membuka atau berpindah layar.
         if ($this->effort($state) > $previousEffort) {
-            $this->journey->recordDay($user);
+            $this->reward($user, $module, $state, $diag, $post, $passed);
         }
 
         if ($passed && $progress->wasChanged('module_passed')) {
@@ -114,6 +114,57 @@ class PackageProgressService
             'passed' => (bool) $progress->module_passed,
             'stage' => $progress->stage(),
         ];
+    }
+
+    /** Setiap langkah paket bernilai tetes sekali saja; kuncinya memakai id modul dan topik. */
+    private function reward(User $user, Module $module, array $state, array $diag, array $post, bool $passed): void
+    {
+        $m = 'paket:'.$module->id;
+        $code = $module->code;
+        $roman = ['I', 'II', 'III', 'IV', 'V'];
+        $titles = $module->topicTitles();
+
+        // Setiap jawaban cek awal langsung dihitung: langkah pertama di sesi pertama sudah menjaga runtut.
+        foreach (array_keys((array) ($state['diag']['answers'] ?? [])) as $qid) {
+            $this->rewards->award($user, "$m:cek:$qid", 1, 'cek', "Menjawab cek awal $code");
+        }
+        if ($diag['done']) {
+            $this->rewards->award($user, "$m:cek", 10, 'cek', "Cek titik mulai $code selesai");
+        }
+        foreach ((array) ($state['topics'] ?? []) as $k => $t) {
+            if (! is_array($t)) {
+                continue;
+            }
+            $topic = 'Topik '.($roman[$k] ?? $k + 1).($titles[$k] ?? '' ? ' · '.$titles[$k] : '');
+            $steps = [
+                'learnDone' => [10, 'materi', "Membaca materi $topic"],
+                'trialA' => [3, 'lab', "Uji A di studio, $topic"],
+                'trialB' => [3, 'lab', "Uji B di studio, $topic"],
+                'cmpChecked' => [3, 'lab', "Menganalisis hasil uji, $topic"],
+                'missionPassed' => [15, 'misi', "Misi mandiri berhasil, $topic"],
+                'refChecked' => [3, 'misi', "Refleksi misi, $topic"],
+            ];
+            foreach ($steps as $flag => [$amount, $reason, $label]) {
+                if (! empty($t[$flag])) {
+                    $this->rewards->award($user, "$m:t$k:$flag", $amount, $reason, $label);
+                }
+            }
+            foreach (array_keys(array_filter((array) ($t['quizChecked'] ?? []))) as $qid) {
+                $this->rewards->award($user, "$m:soal:$qid", 2, 'soal', "Soal latihan $topic");
+            }
+        }
+        if ($post['done']) {
+            $this->rewards->award($user, "$m:evaluasi", 20, 'evaluasi', "Evaluasi akhir $code");
+        }
+        if ($passed) {
+            $this->rewards->award($user, "$m:paham", 40, 'paham', "Paham: lulus evaluasi $code");
+            $this->rewards->grant($user, 'paham-pertama');
+        }
+
+        $missions = UserModuleProgress::where('user_id', $user->id)->sum('missions_passed');
+        if ($missions >= 10) {
+            $this->rewards->grant($user, 'penjelajah-lab');
+        }
     }
 
     /** Banyaknya langkah belajar yang sudah dikerjakan di dalam state paket. */

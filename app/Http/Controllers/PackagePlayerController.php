@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Services\PackageImporter;
 use App\Services\PackageProgressService;
+use App\Support\LearnerProfile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -51,10 +52,13 @@ class PackagePlayerController extends Controller
         $path = $this->importer->absolutePath((string) $module->package_path);
         abort_unless(is_file($path), 404);
 
+        /** @var User|null $viewer */
+        $viewer = Auth::user();
         $config = [
             'storeKey' => $module->package_store_key,
             'label' => $module->code.' · '.$module->title,
-            'signedIn' => Auth::check() && Auth::user()->isStudent(),
+            'signedIn' => $viewer !== null && $viewer->isStudent(),
+            'slow' => $viewer !== null && $viewer->isStudent() && LearnerProfile::slowPace($viewer),
         ];
 
         $bridge = str_replace(
@@ -63,12 +67,35 @@ class PackagePlayerController extends Controller
             (string) file_get_contents(resource_path('js/package-bridge.js'))
         );
 
-        $inject = '<script>'.$bridge.'</script>'
+        // Tema dan bacaan tambahan NYAKOLA. Bacaan tambahan ada di folder extra/ di samping paket,
+        // bernama sama dengan paketnya (mis. extra/hukum-newton.json). Paket tanpa file itu berjalan apa adanya.
+        $theme = (string) file_get_contents(resource_path('css/package-theme.css'));
+        $extra = '';
+        $extraPath = dirname($path).'/extra/'.basename($path, '.html').'.json';
+        if (is_file($extraPath)) {
+            $data = json_decode((string) file_get_contents($extraPath), true);
+            if (is_array($data)) {
+                $extra = 'window.NYAKOLA_EXTRA='.json_encode($data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG).';'
+                    .(string) file_get_contents(resource_path('js/package-extra.js'));
+            }
+        }
+
+        $inject = '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+            .'<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">'
+            .'<script>'.$bridge.'</script>'
             .'<style>#hdrAruBtn,#aruFilePick{display:none!important}</style>';
 
+        // Disisipkan dengan posisi string (bukan preg_replace) karena isi skrip memuat $ dan \.
         $html = (string) file_get_contents($path);
-        $html = preg_match('/<head[^>]*>/i', $html)
-            ? preg_replace('/<head[^>]*>/i', '$0'.$inject, $html, 1)
+        if ($extra !== '' && ($pos = strripos($html, '</body>')) !== false) {
+            $html = substr_replace($html, '<script>'.$extra.'</script>', $pos, 0);
+        }
+        // Tema diletakkan tepat sebelum </head> supaya menang atas gaya bawaan paket.
+        if (($pos = stripos($html, '</head>')) !== false) {
+            $html = substr_replace($html, '<style>'.$theme.'</style>', $pos, 0);
+        }
+        $html = preg_match('/<head[^>]*>/i', $html, $m, PREG_OFFSET_CAPTURE)
+            ? substr_replace($html, $inject, $m[0][1] + strlen($m[0][0]), 0)
             : $inject.$html;
 
         return response($html, 200, [

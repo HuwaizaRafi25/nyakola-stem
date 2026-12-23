@@ -15,6 +15,7 @@ class Module extends Model
         'category',
         'grade',
         'strand',
+        'illustration',
         'delivery',
         'package_path',
         'package_store_key',

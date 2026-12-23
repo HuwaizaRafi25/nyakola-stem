@@ -62,6 +62,24 @@
                             <input name="goals[]" value="{{ old('goals.'.$i, $g) }}" maxlength="220" class="w-full px-4 py-2.5 rounded-2xl border border-nyakola-forest/15" placeholder="Tujuan {{ $i + 1 }}">
                         @endforeach
                     </fieldset>
+                    <fieldset class="space-y-2"><legend class="text-sm font-bold">Ilustrasi kartu modul</legend>
+                        <p class="text-xs text-nyakola-forest/60">Tampil di katalog dan dasbor siswa. Pilih yang paling dekat dengan isi modul; "Otomatis" memilih dari judul dan rumpun.</p>
+                        @php $currentArt = old('illustration', $module->illustration); @endphp
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <label class="cursor-pointer rounded-2xl border-2 p-2 space-y-1.5 text-xs font-bold text-center has-[:checked]:border-nyakola-fresh has-[:checked]:bg-nyakola-mint/50 border-nyakola-forest/10">
+                                <input type="radio" name="illustration" value="" class="sr-only" @checked(blank($currentArt))>
+                                <x-module-art :module="$module->replicate()->fill(['illustration' => null])" class="w-full aspect-[16/9] rounded-xl overflow-hidden" />
+                                <span class="block">Otomatis</span>
+                            </label>
+                            @foreach(\App\Support\ModuleArt::SCENES as $sceneKey => $sceneLabel)
+                                <label class="cursor-pointer rounded-2xl border-2 p-2 space-y-1.5 text-xs font-bold text-center has-[:checked]:border-nyakola-fresh has-[:checked]:bg-nyakola-mint/50 border-nyakola-forest/10">
+                                    <input type="radio" name="illustration" value="{{ $sceneKey }}" class="sr-only" @checked($currentArt === $sceneKey)>
+                                    <x-module-art :scene="$sceneKey" class="w-full aspect-[16/9] rounded-xl overflow-hidden" />
+                                    <span class="block">{{ $sceneLabel }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                    </fieldset>
                     <label class="block space-y-1.5 max-w-xs"><span class="text-sm font-bold">Perkiraan durasi (menit)</span>
                         <input type="number" name="estimated_minutes" min="20" max="600" value="{{ old('estimated_minutes', $module->estimated_minutes ?: 90) }}" class="w-full px-4 py-3 rounded-2xl border border-nyakola-forest/15"></label>
                     <button class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Simpan identitas</button>
@@ -205,7 +223,7 @@
                                     <span class="px-2 py-0.5 rounded-full bg-nyakola-mint">{{ $item->typeLabel() }}</span>
                                     <span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ $item->topic_index !== null ? 'Topik '.($roman[$item->topic_index] ?? $item->topic_index + 1) : 'Lintas topik' }}</span>
                                     @if($item->cognitive_level)<span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ $item->cognitive_level }}{{ $item->is_hots ? ' · HOTS' : '' }}</span>@endif
-                                    <span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ ['package' => 'Paket', 'mentor' => 'Mentor', 'ai' => 'AI', 'legacy' => 'Lama'][$item->source] ?? $item->source }}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ ['package' => 'Paket', 'nyakola' => 'Bank NYAKOLA', 'mentor' => 'Mentor', 'ai' => 'AI', 'legacy' => 'Lama'][$item->source] ?? $item->source }}</span>
                                     @if($item->review_status === 'unreviewed')<span class="px-2 py-0.5 rounded-full bg-nyakola-yellow/50">Perlu ditinjau</span>@endif
                                     @if($item->review_status === 'rejected')<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">Ditolak</span>@endif
                                     @if($item->times_served)<span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ (int) round($item->times_correct / $item->times_served * 100) }}% benar dari {{ $item->times_served }}×</span>@endif

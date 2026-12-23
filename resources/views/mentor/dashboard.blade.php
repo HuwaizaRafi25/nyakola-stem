@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@php $title ??= 'Studio Mentor · NYAKOLA'; @endphp
 
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12" x-data="{ newModOpen: @json($errors->any()) }">
@@ -10,17 +11,17 @@
             <div class="space-y-1.5">
                 <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ruang Pendidik & Kreator Kurikulum</span>
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
-                    Studio Mentor — {{ $user->name }}
+                    Studio Mentor · {{ $user->name }}
                 </h1>
                 <p class="text-xs sm:text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
-                    {{ $user->institution }} • Susun modul interaktif tanpa koding, pantau miskonsepsi kelas berbasis CBM, dan verifikasi penalaran ilmiah pelajar.
+                    {{ $user->institution }} • Susun modul, lihat bagian mana yang paling sering membuat siswa keliru, dan bantu mereka di Balai Karsa.
                 </p>
             </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="{{ route('mentor.export-cbm') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
-                Unduh Rekap CBM (.csv)
+                Unduh rekap jawaban (.csv)
             </a>
             <a href="{{ route('forum.index') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
                 Jawab di Balai Karsa
@@ -33,24 +34,24 @@
 
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-5">
         <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Mastery Sejati</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Benar dan yakin</span>
             <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['mastery'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Benar dengan keyakinan tinggi</span>
+            <span class="text-xs text-nyakola-forest/65 hc-muted">Jawaban benar dengan "Sangat yakin"</span>
         </div>
         <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Paham Rentan</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Benar tapi ragu</span>
             <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['lucky_guess'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Benar namun masih ragu-ragu</span>
+            <span class="text-xs text-nyakola-forest/65 hc-muted">Perlu latihan agar yakin</span>
         </div>
         <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Celah Pengetahuan</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Salah dan ragu</span>
             <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['knowledge_gap'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Salah dan sadar belum tahu</span>
+            <span class="text-xs text-nyakola-forest/65 hc-muted">Sadar belum tahu, wajar dipelajari</span>
         </div>
         <div class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-6 space-y-1 shadow-md">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Miskonsepsi Kritis</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Yakin tapi keliru</span>
             <p class="font-display font-extrabold text-3xl text-white">{{ $quadrants['critical_misconception'] }}</p>
-            <span class="text-xs text-nyakola-mint/80">Salah tetapi sangat yakin</span>
+            <span class="text-xs text-nyakola-mint/80">Prioritas dibahas: salah dengan "Sangat yakin"</span>
         </div>
     </section>
 
@@ -125,8 +126,8 @@
                 <div class="flex items-start justify-between gap-4">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas Pembahasan Kelas</span>
-                        <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta Panas Miskonsepsi (Heatmap)</h2>
-                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Diurutkan otomatis dari hasil diagnostik CBM seluruh pelajar.</p>
+                        <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Miskonsepsi yang paling sering muncul</h2>
+                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Dari cek awal dan evaluasi modul Solar Cell dan BESS, diurutkan dari yang paling sering.</p>
                     </div>
                     <x-nyakola-art name="aru-surprised" alt="Temuan miskonsepsi kelas" class="w-11 h-11 shrink-0" />
                 </div>
@@ -150,6 +151,55 @@
                         <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada catatan miskonsepsi di kelas.</p>
                     @endforelse
                 </div>
+            </section>
+
+            <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Dari Ujian Ketuntasan dan Latihan Asah</span>
+                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Hasil ujian dan soal yang paling menjebak</h2>
+                    <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Soal yang sering dijawab salah dengan sangat yakin adalah bahan terbaik untuk dibahas di kelas atau di Ruang Bersama.</p>
+                </div>
+
+                @if($examByModule->isEmpty())
+                    <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada siswa yang mengerjakan Ujian Ketuntasan. Data muncul di sini setelah ujian pertama dikirim.</p>
+                @else
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="text-left text-[11px] font-bold text-nyakola-forest/60">
+                                    <th class="py-2 pr-3">Modul</th><th class="py-2 pr-3">Siswa</th><th class="py-2 pr-3">Tuntas</th><th class="py-2 pr-3">Percobaan</th><th class="py-2">Rata-rata skor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($examByModule as $row)
+                                    <tr class="border-t border-nyakola-forest/10">
+                                        <td class="py-2.5 pr-3 font-bold text-nyakola-forest">{{ $row['module']?->code }} <span class="font-normal text-nyakola-forest/70">{{ $row['module']?->title }}</span></td>
+                                        <td class="py-2.5 pr-3">{{ $row['students'] }}</td>
+                                        <td class="py-2.5 pr-3">{{ $row['passed'] }}</td>
+                                        <td class="py-2.5 pr-3">{{ $row['attempts'] }}</td>
+                                        <td class="py-2.5">{{ $row['avg'] }}%</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endif
+
+                @if($trickyItems->isNotEmpty())
+                    <ol class="space-y-3">
+                        @foreach($trickyItems as $t)
+                            <li class="p-4 rounded-2xl bg-nyakola-cream/80 border-l-4 border-nyakola-coral space-y-1.5 hc-panel">
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                                    <span class="text-nyakola-fresh">{{ $t['item']->module?->code }}</span>
+                                    <span class="px-2 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest">{{ $t['item']->typeLabel() }}</span>
+                                    @if($t['item']->concept_tag)<span class="text-nyakola-forest/60">{{ $t['item']->concept_tag }}</span>@endif
+                                </div>
+                                <p class="text-sm text-nyakola-forest leading-relaxed line-clamp-3 hc-ink">{{ $t['item']->stem }}</p>
+                                <p class="text-[11px] text-nyakola-forest/70 hc-muted">Salah {{ $t['wrong'] }} dari {{ $t['n'] }} jawaban · {{ $t['critical'] }} di antaranya sangat yakin</p>
+                            </li>
+                        @endforeach
+                    </ol>
+                @endif
             </section>
         </div>
 
@@ -184,20 +234,34 @@
 
             <section class="nyakola-surface rounded-[2rem] p-7 space-y-4">
                 <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Kemajuan Pelajar Terkini</h2>
+                @php
+                    $recentProgress = $students->flatMap(fn ($stu) => $stu->moduleProgress->map(fn ($mp) => ['stu' => $stu, 'mp' => $mp]))
+                        ->filter(fn ($r) => $r['mp']->module)
+                        ->sortByDesc(fn ($r) => $r['mp']->updated_at)
+                        ->take(12)->values();
+                @endphp
                 <div class="space-y-2.5 text-xs">
-                    @foreach($students as $stu)
-                        @foreach($stu->moduleProgress as $mp)
-                            <div class="p-3.5 rounded-2xl bg-nyakola-cream/70 flex items-center justify-between gap-3 hc-panel">
-                                <div>
-                                    <span class="font-bold text-nyakola-forest block hc-ink">{{ $stu->name }}</span>
-                                    <span class="text-[11px] text-nyakola-forest/65 hc-muted">{{ $mp->module->code ?? '' }} • Indeks CBM {{ $mp->cbm_mastery_index }}%</span>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ $mp->mission_completed ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-amber-100 text-amber-900' }}">
-                                    {{ $mp->mission_completed ? 'Misi Tuntas' : 'Berjalan' }}
-                                </span>
+                    @forelse($recentProgress as $r)
+                        @php
+                            $mp = $r['mp'];
+                            $stageKey = $mp->stage();
+                            $meta = \App\Support\Curriculum::stageMeta($stageKey);
+                            $bits = array_filter([
+                                $mp->pre_score !== null ? 'Cek awal '.(int) $mp->pre_score.'%' : null,
+                                $mp->post_score !== null ? 'Evaluasi '.(int) $mp->post_score.'%' : null,
+                                $mp->post_score !== null && $mp->cbm_mastery_index !== null ? 'skor keyakinan '.(int) round($mp->cbm_mastery_index) : null,
+                            ]);
+                        @endphp
+                        <div class="p-3.5 rounded-2xl bg-nyakola-cream/70 flex items-center justify-between gap-3 hc-panel">
+                            <div>
+                                <span class="font-bold text-nyakola-forest block hc-ink">{{ $r['stu']->name }}</span>
+                                <span class="text-[11px] text-nyakola-forest/65 hc-muted">{{ $mp->module->code }} · {{ $bits ? implode(' · ', $bits) : 'baru mulai' }}</span>
                             </div>
-                        @endforeach
-                    @endforeach
+                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ in_array($stageKey, ['tuntas', 'kokoh']) ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }}">{{ $meta['label'] }}</span>
+                        </div>
+                    @empty
+                        <p class="text-nyakola-forest/70 hc-muted">Belum ada siswa yang mulai belajar.</p>
+                    @endforelse
                 </div>
             </section>
         </aside>

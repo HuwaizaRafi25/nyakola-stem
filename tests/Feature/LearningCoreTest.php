@@ -25,7 +25,7 @@ class LearningCoreTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const REFERENCE_PACKAGE = 'docs/Patokan Modul/NYAKOLA_Master_Prompt_v9.3/hukum-newton.html';
+    private const REFERENCE_PACKAGE = 'resources/nyakola-sains-10/hukum-newton.html';
 
     protected function setUp(): void
     {
@@ -55,8 +55,17 @@ class LearningCoreTest extends TestCase
             $this->assertSame(10, $m->grade);
             $this->assertSame('science', $m->strand);
             $this->assertCount(3, $m->topicTitles());
-            $this->assertSame(30, QuestionItem::where('module_id', $m->id)->where('review_status', 'verified')->count());
+            $bank = QuestionItem::where('module_id', $m->id)->where('review_status', 'verified');
+            $total = (clone $bank)->count();
+            $this->assertGreaterThanOrEqual(100, $total, $m->code.' butuh minimal 100 soal');
+            $this->assertGreaterThanOrEqual(30, (int) round((clone $bank)->where('is_hots', true)->count() / $total * 100), $m->code.' butuh minimal 30% HOTS');
+            $this->assertGreaterThanOrEqual(5, (clone $bank)->where('type', 'essay')->count(), $m->code.' butuh minimal 5 uraian');
         }
+
+        // Seeder dijalankan di setiap deploy: impor ulang tidak boleh menggandakan soal.
+        $before = QuestionItem::count();
+        $this->seed(\Database\Seeders\CurriculumSeeder::class);
+        $this->assertSame($before, QuestionItem::count());
 
         $this->assertSame('E11-05', Module::where('slug', 'solar-cell-photovoltaic')->value('code'));
         $this->assertGreaterThan(60, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
@@ -193,18 +202,29 @@ class LearningCoreTest extends TestCase
         $galih = User::where('role', 'student')->whereNull('onboarded_at')->firstOrFail();
 
         $this->actingAs($galih)->get('/dashboard')->assertRedirect(route('onboarding.show'));
-        $this->actingAs($galih)->get(route('onboarding.show'))->assertOk()->assertSee('Kamu sekarang kelas berapa?');
+        $this->actingAs($galih)->get(route('onboarding.show'))->assertOk()
+            ->assertSee('Kamu sekarang di jenjang mana?')
+            ->assertSee('Apa yang paling sering membuatmu berhenti belajar?');
 
-        $this->actingAs($galih)->post(route('onboarding.store'), ['grade' => 10, 'focus_strand' => 'science', 'weekly_target_days' => 3])
-            ->assertRedirect(route('dashboard'));
+        $this->actingAs($galih)->post(route('onboarding.store'), [
+            'grade' => 10, 'school' => 'smk', 'goal' => 'kejar', 'focus_strand' => 'science',
+            'confidence' => ['science' => 'bingung', 'technology' => 'lumayan', 'engineering' => 'lumayan', 'mathematics' => 'yakin'],
+            'obstacles' => ['sendirian', 'takut_salah'], 'daily_goal' => 20,
+        ])->assertRedirect(route('dashboard'));
 
         $galih->refresh();
         $this->assertSame(10, $galih->grade);
+        $this->assertSame(20, (int) $galih->daily_goal);
+        $this->assertSame('kejar', $galih->profile('goal'));
+        $this->assertFalse((bool) $galih->leaderboard_visible, 'Yang takut dinilai tidak langsung tampil di Papan Pekan.');
+        $this->assertTrue(\App\Support\LearnerProfile::slowPace($galih), 'Bingung di rumpun fokus menyalakan mode pelan.');
         $this->assertNotNull($galih->onboarded_at);
 
         $this->actingAs($galih)->get('/dashboard')->assertOk()
             ->assertSee('Langkah pertamamu')
-            ->assertSee('S10-01');
+            ->assertSee('S10-01')
+            ->assertSee('Belajar bareng')
+            ->assertDontSee('Sedang disusun');
     }
 
     public function test_next_step_asks_for_a_recall_exam_after_the_spacing_gap(): void
@@ -223,6 +243,9 @@ class LearningCoreTest extends TestCase
 
     public function test_mastery_exam_is_not_offered_when_the_bank_is_too_small(): void
     {
+        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        QuestionItem::where('module_id', $solar->id)->orderBy('id')->skip(5)->take(1000)->get()->each->delete();
+
         $this->actingAs($this->student())
             ->get(route('assess.start', ['solar-cell-photovoltaic', 'mastery']))
             ->assertRedirect(route('learn.overview', 'solar-cell-photovoltaic'));
@@ -235,6 +258,31 @@ class LearningCoreTest extends TestCase
         $this->actingAs($student)->get(route('assess.start', ['hukum-newton', 'mastery']))->assertRedirect();
 
         return AssessmentAttempt::where('user_id', $student->id)->latest('id')->firstOrFail();
+    }
+
+    /** Jawaban benar untuk tipe soal apa pun (uraian: jawaban model, yang dinilai "menunggu" tanpa Gemini). */
+    private function correctAnswer(QuestionItem $item): mixed
+    {
+        $key = $item->answer_json;
+
+        return match ($item->type) {
+            'multi' => $key['keys'],
+            'short' => $key['accepted'][0] ?? (string) $key['numeric'],
+            'essay' => $key['model_answer'],
+            default => $key['key'],
+        };
+    }
+
+    private function wrongAnswer(QuestionItem $item): mixed
+    {
+        $keys = array_column($item->options_json ?? [], 'key');
+
+        return match ($item->type) {
+            'multi' => [collect($keys)->first(fn ($k) => ! in_array($k, $item->answer_json['keys'], true))],
+            'short' => '987654',
+            'essay' => 'tidak tahu',
+            default => collect($keys)->first(fn ($k) => $k !== $item->answer_json['key']),
+        };
     }
 
     private function answerAll(AssessmentAttempt $attempt, callable $choose, string $confidence): void
@@ -267,7 +315,7 @@ class LearningCoreTest extends TestCase
     {
         $student = $this->student();
         $attempt = $this->startMastery($student);
-        $this->answerAll($attempt, fn ($item) => $item->answer_json['key'], 'high');
+        $this->answerAll($attempt, fn ($item) => $this->correctAnswer($item), 'high');
 
         $this->postJson(route('assess.submit', $attempt))->assertOk()->assertJsonPath('redirect', route('assess.result', $attempt));
 
@@ -284,18 +332,13 @@ class LearningCoreTest extends TestCase
         $attempt = $this->startMastery($student);
         $first = $attempt->item_ids_json[0]['id'];
         $this->answerAll($attempt, function ($item) use ($first) {
-            if ($item->id !== $first) {
-                return $item->answer_json['key'];
-            }
-            $keys = array_column($item->options_json, 'key');
-
-            return collect($keys)->first(fn ($k) => $k !== $item->answer_json['key']);
+            return $item->id === $first ? $this->wrongAnswer($item) : $this->correctAnswer($item);
         }, 'high');
 
         $this->postJson(route('assess.submit', $attempt))->assertOk();
 
         $attempt->refresh();
-        $this->assertSame(95, (int) $attempt->score);
+        $this->assertGreaterThanOrEqual(90, (int) $attempt->score);
         $this->assertFalse($attempt->result_json['passed']);
         $this->assertNotEmpty($attempt->result_json['critical']);
     }
@@ -307,8 +350,8 @@ class LearningCoreTest extends TestCase
         $drill = AssessmentAttempt::where('user_id', $student->id)->where('kind', 'drill')->firstOrFail();
         $this->assertSame(1, $drill->topic_index);
 
-        $item = QuestionItem::find($drill->item_ids_json[0]['id']);
-        $this->postJson(route('assess.respond', $drill), ['item_id' => $item->id, 'answer' => $item->answer_json['key'], 'confidence' => 'medium'])->assertOk();
+        $item = QuestionItem::whereIn('id', collect($drill->item_ids_json)->pluck('id'))->where('type', '!=', 'essay')->firstOrFail();
+        $this->postJson(route('assess.respond', $drill), ['item_id' => $item->id, 'answer' => $this->correctAnswer($item), 'confidence' => 'medium'])->assertOk();
         $this->postJson(route('assess.check', [$drill, $item]))->assertOk()->assertJsonPath('feedback.correct', true);
 
         $mastery = $this->startMastery($student);

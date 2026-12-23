@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Module;
 use App\Models\QuestionItem;
+use App\Services\BankImporter;
 use App\Services\PackageImporter;
 use App\Support\Curriculum;
 use Illuminate\Database\Seeder;
@@ -14,7 +15,7 @@ use Illuminate\Support\Str;
  * Menyusun katalog NYAKOLA mengikuti peta kurikulum Kelas → Rumpun → Modul:
  * - empat modul Sains Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
  * - modul energi lama dipetakan ke kode kurikulum resmi;
- * - judul lain dari peta kurikulum tercatat sebagai "sedang disusun".
+ * - judul lain dari peta kurikulum menjadi slot kosong (coming_soon) yang bisa diklaim mentor di Studio Modul.
  * Aman dijalankan berulang.
  */
 class CurriculumSeeder extends Seeder
@@ -115,24 +116,36 @@ class CurriculumSeeder extends Seeder
                 continue;
             }
 
-            Module::updateOrCreate(
-                ['slug' => Str::slug($row['kode'].' '.$row['judul'])],
-                [
-                    'code' => $row['kode'],
-                    'title' => $row['judul'],
-                    'subtitle' => 'Sedang disusun dengan standar modul NYAKOLA.',
-                    'category' => Curriculum::strandLabel($strand),
-                    'grade' => $grade,
-                    'strand' => $strand,
-                    'order_index' => min(255, $order),
-                    'status' => 'coming_soon',
-                    'engine_type' => 'coming_soon',
-                    'summary' => 'Modul '.$row['judul'].' untuk kelas '.$grade.' sedang disusun: materi, studio interaktif, tiga misi, dan bank soal berpembahasan.',
-                ]
-            );
+            // Slot kurikulum yang belum ditulis. Slot yang sudah diklaim mentor (atau modul lain dengan kode sama)
+            // tidak disentuh, karena seeder ini dijalankan di setiap deploy.
+            if (Module::where('code', $row['kode'])->where(fn ($q) => $q->whereNotNull('author_id')->orWhere('status', '!=', 'coming_soon'))->exists()) {
+                continue;
+            }
+            $slot = Module::firstOrNew(['slug' => Str::slug($row['kode'].' '.$row['judul'])]);
+            $slot->fill([
+                'code' => $row['kode'],
+                'title' => $row['judul'],
+                'category' => Curriculum::strandLabel($strand),
+                'grade' => $grade,
+                'strand' => $strand,
+                'order_index' => min(255, $order),
+                'status' => 'coming_soon',
+                'engine_type' => 'coming_soon',
+            ]);
+            if (! $slot->exists) {
+                $slot->subtitle = '';
+                $slot->summary = '';
+            }
+            $slot->save();
         }
 
         $this->importLegacyDiagnostics();
+
+        foreach (app(BankImporter::class)->importAll() as $code => $r) {
+            if ($r['errors'] && $this->command) {
+                $this->command->warn("Bank soal {$code}: ".implode('; ', array_slice($r['errors'], 0, 5)));
+            }
+        }
 
         Cache::forget('nyakola_landing_stats');
     }

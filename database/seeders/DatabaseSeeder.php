@@ -13,99 +13,85 @@ use App\Models\ForumReply;
 use App\Models\ForumThread;
 use App\Models\LearningDay;
 use App\Models\Module;
+use App\Models\TetesEvent;
 use App\Models\User;
+use App\Models\UserBadge;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Isi awal NYAKOLA.
+     * - Selalu: akun penulis resmi "Tim NYAKOLA", modul resmi beserta soal, tema Balai Karsa, dan peta kurikulum.
+     * - Admin: dari NYAKOLA_ADMIN_EMAIL + NYAKOLA_ADMIN_PASSWORD; di luar produksi ada admin bawaan untuk pengembangan.
+     * - Contoh komunitas (akun siswa/mentor contoh, diskusi, progres): hanya bila nyakola.seed_samples aktif
+     *   (bawaan: aktif di luar produksi, mati di produksi). Akun contoh memakai sandi yang diketahui, jadi jangan
+     *   pernah diaktifkan di server publik.
+     */
     public function run(): void
     {
-        $password = Hash::make('nyakola2026');
+        $tim = $this->systemAuthor();
+        $admin = $this->seedAdmin();
+        [$modulSolar, $modulBattery] = $this->seedOfficialContent($tim);
+        $cats = $this->seedForumCategories();
 
-        $siswaBaru = User::create([
-            'name' => 'Galih Pratama',
-            'email' => 'siswa.baru@nyakola.id',
-            'password' => $password,
-            'role' => 'student',
-            'institution' => 'SMKN 1 Majalengka',
-            'avatar_code' => 'raka-komodo',
-            'is_demo' => true,
-            'cognitive_profile_json' => [
-                'prior_exposure' => 'pemula_murni',
-                'math_comfort' => 'worked_example',
-                'learning_goal' => 'konsep_dasar',
-                'auto_tour' => true,
-            ],
-        ]);
+        $samples = (bool) config('nyakola.seed_samples', false);
+        if ($samples) {
+            $this->seedSamples($modulSolar, $modulBattery, $cats, $tim);
+        }
 
-        $siswaAktif = User::create([
-            'name' => 'Nadia Suryani',
-            'email' => 'siswa.aktif@nyakola.id',
-            'password' => $password,
-            'role' => 'student',
-            'institution' => 'SMAN 1 Sumedang',
-            'grade' => 11,
-            'focus_strand' => 'engineering',
-            'onboarded_at' => now()->subDays(12),
-            'avatar_code' => 'bara-badak',
-            'is_demo' => true,
-            'cognitive_profile_json' => [
-                'prior_exposure' => 'pernah_teori',
-                'math_comfort' => 'tantangan_rumus',
-                'learning_goal' => 'proyek_vokasi',
-                'auto_tour' => false,
-            ],
-        ]);
+        $this->call(CurriculumSeeder::class);
 
-        $mentor = User::create([
-            'name' => 'Ir. Hendra Wijaya, M.T.',
-            'email' => 'mentor.ebt@nyakola.id',
-            'password' => $password,
+        if ($samples) {
+            $this->linkSampleThreads();
+        }
+    }
+
+    private function systemAuthor(): User
+    {
+        return User::firstOrCreate(['email' => 'tim@nyakola.id'], [
+            'name' => 'Tim NYAKOLA',
+            'password' => Hash::make(Str::random(48)),
             'role' => 'mentor',
-            'institution' => 'Polman Bandung — Pusat EBT RESD',
-            'avatar_code' => 'aru-cendrawasih',
-            'is_demo' => true,
+            'institution' => 'NYAKOLA',
+            'avatar_code' => 'aru-happy',
+            'is_demo' => false,
         ]);
+    }
 
-        $admin = User::create([
-            'name' => 'Administrator Nyakola',
-            'email' => 'admin@nyakola.id',
-            'password' => $password,
+    private function seedAdmin(): ?User
+    {
+        $email = (string) config('nyakola.admin.email');
+        $password = (string) config('nyakola.admin.password');
+
+        if ($email === '' || $password === '') {
+            if (app()->isProduction()) {
+                $this->command?->warn('NYAKOLA_ADMIN_EMAIL/NYAKOLA_ADMIN_PASSWORD belum diisi: akun admin tidak dibuat.');
+
+                return null;
+            }
+            [$email, $password] = ['admin@nyakola.id', 'nyakola2026'];
+        }
+
+        return User::firstOrCreate(['email' => $email], [
+            'name' => (string) config('nyakola.admin.name', 'Admin NYAKOLA'),
+            'password' => Hash::make($password),
             'role' => 'admin',
-            'institution' => 'Tim Kurikulum NYAKOLA',
-            'avatar_code' => 'bara-badak',
-            'is_demo' => true,
-        ]);
-
-        $peer1 = User::create([
-            'name' => 'Rizky Ramadhan',
-            'email' => 'rizky@nyakola.id',
-            'password' => $password,
-            'role' => 'student',
-            'institution' => 'SMAN 3 Bandung',
-            'grade' => 10,
-            'onboarded_at' => now()->subDays(20),
-            'avatar_code' => 'raka-komodo',
+            'institution' => 'NYAKOLA',
+            'avatar_code' => 'bara-ready',
             'is_demo' => false,
         ]);
+    }
 
-        $peer2 = User::create([
-            'name' => 'Siti Nurbaya Putri',
-            'email' => 'siti@nyakola.id',
-            'password' => $password,
-            'role' => 'student',
-            'institution' => 'SMKN 2 Bandung',
-            'grade' => 12,
-            'onboarded_at' => now()->subDays(30),
-            'avatar_code' => 'aru-cendrawasih',
-            'is_demo' => false,
-        ]);
-
+    /** Modul resmi yang sudah ada sebelum format paket: Sel Surya (E11-05) dan Baterai (E12-01). */
+    private function seedOfficialContent(User $tim): array
+    {
         $modulSolar = Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'solar-cell-photovoltaic',
             'code' => 'EBT-01',
             'title' => 'Solar Cell — Konversi Energi Fotovoltaik',
@@ -117,14 +103,14 @@ class DatabaseSeeder extends Seeder
             'mystery_hook' => 'Mengapa instalasi PLTS di atap seng bengkel sekolah justru mengalami penurunan daya listrik pada pukul 13.00 WIB saat cuaca sedang terik-teriknya?',
             'summary' => 'Membedah secara runtut bagaimana cahaya matahari diubah langsung menjadi listrik DC oleh semikonduktor silikon, pengaruh sudut kemiringan dan bayangan awan terhadap arus, serta fenomena penurunan tegangan akibat panas tropis.',
             'roadmap_votes' => 248,
-            'video_url' => '/videos/ebt-01/00-opening.mp4',
+            'video_url' => '/videos/e11-05/00-opening.mp4',
             'video_mentor_name' => 'Anida — Video Pengiring Sel Surya',
             'video_choreography_json' => [
                 [
                     'key' => 'opening',
                     'babak' => 0,
                     'role' => 'opening',
-                    'video' => '/videos/ebt-01/00-opening.mp4',
+                    'video' => '/videos/e11-05/00-opening.mp4',
                     'duration' => 25,
                     'title' => 'Opening: Konteks Desa & Pompa Irigasi',
                     'caption' => 'Bayangkan sebuah desa petani yang membutuhkan pompa irigasi namun pasokan listriknya terbatas, padahal sinar matahari melimpah. Yuk, temukan solusinya lewat simulasi sel surya!',
@@ -136,7 +122,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-1',
                     'babak' => 1,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-01/01-babak-1.mp4',
+                    'video' => '/videos/e11-05/01-babak-1.mp4',
                     'duration' => 15,
                     'title' => 'Babak 1: Orientasi & Panen Foton',
                     'caption' => 'Perhatikan butiran cahaya (foton) saat mengenai sel silikon. Pukul 12.00 siang dengan kemiringan panel 15° dan suhu 26°C menghasilkan daya sekitar 267 Watt.',
@@ -150,7 +136,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-2',
                     'babak' => 2,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-01/02-babak-2.mp4',
+                    'video' => '/videos/e11-05/02-babak-2.mp4',
                     'duration' => 15,
                     'title' => 'Babak 2: Efek Iradiasi vs Arus Isc',
                     'caption' => 'Matahari bergeser ke pukul 16.00 sore dan kemiringan panel menjadi 38°. Cahaya berkurang sehingga arus listrik menurun dan daya turun menjadi sekitar 98 Watt.',
@@ -164,7 +150,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-3',
                     'babak' => 3,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-01/03-babak-3.mp4',
+                    'video' => '/videos/e11-05/03-babak-3.mp4',
                     'duration' => 20,
                     'title' => 'Babak 3: Thermal Derating (Suhu 60°C)',
                     'caption' => 'Ketika suhu sel mencapai 60°C, tegangan menurun meski cahaya matahari masih kuat (thermal derating). Daya kini hanya sekitar 200 Watt — ventilasi bawah panel sangat penting.',
@@ -178,7 +164,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-4',
                     'babak' => 4,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-01/04-babak-4.mp4',
+                    'video' => '/videos/e11-05/04-babak-4.mp4',
                     'duration' => 15,
                     'title' => 'Babak 4: Titik MPPT Optimal Misi',
                     'caption' => 'Dengan kemiringan 12°, suhu 25°C, dan pelacakan titik daya maksimum (MPPT), daya kembali mencapai sekitar 269 Watt. Pompa irigasi pun kembali berputar kencang!',
@@ -297,7 +283,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $modulBattery = Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'battery-energy-storage',
             'code' => 'EBT-02',
             'title' => 'Battery & Battery Charger — Sistem Penyimpanan Energi',
@@ -309,14 +295,14 @@ class DatabaseSeeder extends Seeder
             'mystery_hook' => 'Mengapa banyak proyek PLTS terpusat dan lampu jalan tenaga surya di desa mati total dalam waktu kurang dari satu tahun, padahal panel suryanya masih berfungsi normal 100%?',
             'summary' => 'Kelanjutan langsung dari Modul Sel Surya: mengupas mengapa listrik panel surya wajib melewati Solar Charge Controller, keunggulan konversi daya MPPT dibanding PWM, tahapan pengisian CC-CV, serta batas aman Depth of Discharge (DoD).',
             'roadmap_votes' => 219,
-            'video_url' => '/videos/ebt-02/00-opening.mp4',
+            'video_url' => '/videos/e12-01/00-opening.mp4',
             'video_mentor_name' => 'Anida — Video Pengiring Sistem Baterai & ESS',
             'video_choreography_json' => [
                 [
                     'key' => 'opening',
                     'babak' => 0,
                     'role' => 'opening',
-                    'video' => '/videos/ebt-02/00-opening.mp4',
+                    'video' => '/videos/e12-01/00-opening.mp4',
                     'duration' => 25,
                     'title' => 'Opening: Posyandu & Kulkas Vaksin',
                     'caption' => 'Posyandu desa butuh listrik untuk lampu dan kulkas vaksin, termasuk saat malam hari ketika matahari tak lagi bersinar. Yuk, pelajari peran sistem penyimpanan energi!',
@@ -328,7 +314,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-1',
                     'babak' => 1,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-02/01-babak-1.mp4',
+                    'video' => '/videos/e12-01/01-babak-1.mp4',
                     'duration' => 15,
                     'title' => 'Babak 1: Panen Siang & Arsitektur ESS',
                     'caption' => 'Saat siang hari, panel surya menyuplai listrik ke Posyandu melalui sistem pengendali daya. Kelebihan energi disimpan ke baterai untuk dimanfaatkan saat malam.',
@@ -342,7 +328,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-2',
                     'babak' => 2,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-02/02-babak-2.mp4',
+                    'video' => '/videos/e12-01/02-babak-2.mp4',
                     'duration' => 15,
                     'title' => 'Babak 2: Duel MPPT vs PWM',
                     'caption' => 'Beralih dari kontroler MPPT ke PWM dengan beban sekitar 180 Watt membuat arus pengisian hanya 1,5 Ampere. MPPT memanfaatkan energi panel lebih optimal.',
@@ -356,7 +342,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-3',
                     'babak' => 3,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-02/03-babak-3.mp4',
+                    'video' => '/videos/e12-01/03-babak-3.mp4',
                     'duration' => 20,
                     'title' => 'Babak 3: Otonomi Malam & Risiko Blackout',
                     'caption' => 'Saat malam tiba dengan kapasitas tersisa 12% dan beban 320 Watt, baterai cepat terkuras sehingga lampu dan kulkas vaksin Posyandu terancam padam total.',
@@ -370,7 +356,7 @@ class DatabaseSeeder extends Seeder
                     'key' => 'babak-4',
                     'babak' => 4,
                     'role' => 'babak',
-                    'video' => '/videos/ebt-02/04-babak-4.mp4',
+                    'video' => '/videos/e12-01/04-babak-4.mp4',
                     'duration' => 15,
                     'title' => 'Babak 4: Keseimbangan Mikrogrid Aman',
                     'caption' => 'Gunakan pengontrol MPPT, atur beban menjadi 140 Watt, dan jaga kapasitas baterai di 78% agar misi berhasil. Sekarang ambil alih kendali dan coba atur sendiri!',
@@ -487,62 +473,8 @@ class DatabaseSeeder extends Seeder
             'key_takeaway' => 'Merancang penyimpanan energi desa wajib memperhitungkan cadangan hari mendung (DoA), laju aman C-Rate, dan keekonomian siklus jangka panjang.',
         ]);
 
-        $modulMikrohidro = Module::create([
-            'author_id' => $mentor->id,
-            'slug' => 'mikrohidro-pltmh-desa',
-            'code' => 'EBT-03',
-            'title' => 'Mikrohidro (PLTMH) — Konversi Energi Fluida Sungai Desa',
-            'subtitle' => 'Contoh Modul Buatan Mentor dengan Interactive Diagram Hotspot & Kalkulator Fisika Dinamis Tanpa Koding',
-            'category' => 'Energi Terbarukan',
-            'order_index' => 3,
-            'status' => 'pending_review',
-            'engine_type' => 'interactive_diagram',
-            'mystery_hook' => 'Mengapa aliran sungai kecil di pegunungan Jawa Barat yang curam justru bisa menghasilkan listrik lebih besar dibanding sungai besar di dataran rendah?',
-            'summary' => 'Modul yang disusun langsung oleh Mentor EBT melalui Studio Pembuat Modul Nyakola untuk memodelkan daya pembangkit listrik tenaga mikrohidro dari debit air (Q) dan tinggi jatuhan (Head).',
-            'roadmap_votes' => 164,
-            'video_mentor_name' => 'Ir. Hendra Wijaya — Pengantar PLTMH',
-            'simulation_config_json' => [
-                'diagram_style' => 'microhydro_schematic',
-                'inputs' => [
-                    ['key' => 'Q', 'label' => 'Debit Aliran Sungai (Q)', 'unit' => 'L/detik', 'min' => 10, 'max' => 250, 'step' => 5, 'default' => 85],
-                    ['key' => 'H', 'label' => 'Tinggi Jatuhan Efektif (Head)', 'unit' => 'meter', 'min' => 2, 'max' => 45, 'step' => 1, 'default' => 14],
-                    ['key' => 'eff', 'label' => 'Efisiensi Turbin Crossflow', 'unit' => '%', 'min' => 45, 'max' => 85, 'step' => 1, 'default' => 74],
-                ],
-                'outputs' => [
-                    ['key' => 'P', 'label' => 'Daya Listrik Generator', 'unit' => 'Watt', 'formula' => '9.81 * Q * H * (eff / 100)'],
-                    ['key' => 'E', 'label' => 'Produksi Energi Harian', 'unit' => 'kWh/hari', 'formula' => '(9.81 * Q * H * (eff / 100) * 24) / 1000'],
-                ],
-                'hotspots' => [
-                    ['x' => 18, 'y' => 28, 'title' => 'Bak Penenang (Forebay)', 'desc' => 'Mengendapkan pasir dan mengatur kestabilan tekanan sebelum air masuk ke pipa pesat.'],
-                    ['x' => 48, 'y' => 54, 'title' => 'Pipa Pesat (Penstock)', 'desc' => 'Menyalurkan air dari ketinggian Head (H) sehingga energi potensial berubah menjadi tekanan kinetik tinggi.'],
-                    ['x' => 76, 'y' => 72, 'title' => 'Turbin Crossflow & Generator', 'desc' => 'Mengubah tumbukan jet air menjadi torsi mekanis untuk memutar generator listrik 50 Hz.'],
-                ],
-                'mission' => [
-                    'title' => 'Misi Elektrifikasi 15 Rumah Dusun Pegunungan',
-                    'description' => 'Atur kombinasi Debit Sungai (Q), Tinggi Jatuhan (H), dan Efisiensi Turbin hingga generator menghasilkan daya minimal 12.000 Watt (12 kW).',
-                    'target_output' => 'P',
-                    'target_value' => 12000,
-                ],
-                'prompt_chips' => [
-                    'Mengapa menambah tinggi jatuhan (Head) sering kali lebih hemat biaya dibanding memperbesar saluran debit?',
-                    'Apa peran Electronic Load Controller (ELC) pada PLTMH ketika warga mematikan lampu di siang hari?',
-                ],
-            ],
-        ]);
-
-        Chapter::create([
-            'module_id' => $modulMikrohidro->id,
-            'order_index' => 1,
-            'badge_label' => 'Bab 01 • Hidrologi Pegunungan Nusantara',
-            'title' => 'Prinsip Run-of-River: Listrik Mandiri Tanpa Bendungan Raksasa',
-            'reading_minutes' => 4,
-            'body_narrative' => 'Berbeda dari PLTA raksasa yang menenggelamkan lembah, Pembangkit Listrik Tenaga Mikrohidro (PLTMH) menggunakan skema aliran langsung (run-of-river). Sebagian kecil aliran sungai dialihkan melalui saluran pembawa menuju bak penenang, lalu dijatuhkan melalui pipa pesat (penstock) menuju turbin sebelum airnya dikembalikan sepenuhnya ke sungai.',
-            'local_analogy' => 'Layaknya kincir bambu tradisional di parit pesawahan yang berputar terus-menerus 24 jam tanpa bahan bakar, PLTMH mengoptimalkan beda ketinggian bukit agar pancuran air memiliki tekanan kuat.',
-            'key_takeaway' => 'Daya mikrohidro bergantung pada hasil kali Debit (Q) dan Tinggi Jatuhan (H) dengan persamaan P = 9.81 × Q × H × η.',
-        ]);
-
         Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'coastal-wind-turbine',
             'code' => 'EBT-04',
             'title' => 'Aerodinamika Turbin Angin Pesisir Nusantara',
@@ -565,7 +497,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'smart-microgrid-scada',
             'code' => 'EBT-05',
             'title' => 'Smart Microgrid & Pemantauan SCADA Industri',
@@ -588,7 +520,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'electric-mobility-drivetrain',
             'code' => 'STEM-06',
             'title' => 'E-Mobility & Konversi Motor BLDC Kendaraan Listrik',
@@ -611,7 +543,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Module::create([
-            'author_id' => $mentor->id,
+            'author_id' => $tim->id,
             'slug' => 'applied-math-financial-rates',
             'code' => 'MTK-01',
             'title' => 'Logika Laju Perubahan & Bunga Majemuk Kontekstual',
@@ -743,6 +675,158 @@ class DatabaseSeeder extends Seeder
             DiagnosticQuestion::create(array_merge($q, ['module_id' => $modulBattery->id]));
         }
 
+        return [$modulSolar, $modulBattery];
+    }
+
+    /** Tema Balai Karsa berlaku untuk semua rumpun STEM. */
+    private function seedForumCategories(): array
+    {
+        $rows = [
+            'konsep' => ['tanya-konsep', 'Tanya konsep', 'Bagian materi yang belum jelas, dari modul mana pun.', '#123F30'],
+            'soal' => ['latihan-soal', 'Latihan dan soal', 'Membahas soal latihan, ujian, atau PR. Tulis langkah yang sudah kamu coba.', '#3B8EC9'],
+            'proyek' => ['proyek-percobaan', 'Proyek dan percobaan', 'Berbagi percobaan, rangkaian, kode, atau proyek STEM yang sedang dikerjakan.', '#398B60'],
+            'belajar' => ['cara-belajar', 'Cara belajar', 'Mengatur waktu, mengatasi buntu, dan menjaga semangat belajar.', '#B88900'],
+        ];
+
+        $cats = [];
+        $i = 0;
+        foreach ($rows as $key => [$slug, $name, $desc, $hex]) {
+            $cats[$key] = ForumCategory::firstOrCreate(['slug' => $slug], [
+                'name' => $name, 'description' => $desc, 'accent_hex' => $hex, 'order_index' => ++$i,
+            ]);
+        }
+
+        return $cats;
+    }
+
+    /** Contoh komunitas untuk pengembangan dan demo lokal. Lihat catatan di run(). */
+    private function seedSamples(Module $modulSolar, Module $modulBattery, array $cats, User $tim): void
+    {
+        $password = Hash::make('nyakola2026');
+
+        $siswaBaru = User::create([
+            'name' => 'Galih Pratama',
+            'email' => 'siswa.baru@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMKN 1 Majalengka',
+            'avatar_code' => 'raka-komodo',
+            'is_demo' => true,
+            'cognitive_profile_json' => [
+                'prior_exposure' => 'pemula_murni',
+                'math_comfort' => 'worked_example',
+                'learning_goal' => 'konsep_dasar',
+                'auto_tour' => true,
+            ],
+        ]);
+
+        $siswaAktif = User::create([
+            'name' => 'Nadia Suryani',
+            'email' => 'siswa.aktif@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Sumedang',
+            'grade' => 11,
+            'focus_strand' => 'engineering',
+            'onboarded_at' => now()->subDays(12),
+            'avatar_code' => 'bara-badak',
+            'is_demo' => true,
+            'cognitive_profile_json' => [
+                'prior_exposure' => 'pernah_teori',
+                'math_comfort' => 'tantangan_rumus',
+                'learning_goal' => 'proyek_vokasi',
+                'auto_tour' => false,
+            ],
+        ]);
+
+        $mentor = User::create([
+            'name' => 'Ir. Hendra Wijaya, M.T.',
+            'email' => 'mentor.ebt@nyakola.id',
+            'password' => $password,
+            'role' => 'mentor',
+            'institution' => 'Polman Bandung — Pusat EBT RESD',
+            'avatar_code' => 'aru-cendrawasih',
+            'is_demo' => true,
+        ]);
+
+        $peer1 = User::create([
+            'name' => 'Rizky Ramadhan',
+            'email' => 'rizky@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 3 Bandung',
+            'grade' => 10,
+            'onboarded_at' => now()->subDays(20),
+            'avatar_code' => 'raka-komodo',
+            'is_demo' => false,
+        ]);
+
+        $peer2 = User::create([
+            'name' => 'Siti Nurbaya Putri',
+            'email' => 'siti@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMKN 2 Bandung',
+            'grade' => 12,
+            'onboarded_at' => now()->subDays(30),
+            'avatar_code' => 'aru-cendrawasih',
+            'is_demo' => false,
+        ]);
+
+        $modulMikrohidro = Module::create([
+            'author_id' => $mentor->id,
+            'slug' => 'mikrohidro-pltmh-desa',
+            'code' => 'EBT-03',
+            'title' => 'Mikrohidro (PLTMH) — Konversi Energi Fluida Sungai Desa',
+            'subtitle' => 'Contoh Modul Buatan Mentor dengan Interactive Diagram Hotspot & Kalkulator Fisika Dinamis Tanpa Koding',
+            'category' => 'Energi Terbarukan',
+            'order_index' => 3,
+            'status' => 'pending_review',
+            'engine_type' => 'interactive_diagram',
+            'mystery_hook' => 'Mengapa aliran sungai kecil di pegunungan Jawa Barat yang curam justru bisa menghasilkan listrik lebih besar dibanding sungai besar di dataran rendah?',
+            'summary' => 'Modul yang disusun langsung oleh Mentor EBT melalui Studio Pembuat Modul Nyakola untuk memodelkan daya pembangkit listrik tenaga mikrohidro dari debit air (Q) dan tinggi jatuhan (Head).',
+            'roadmap_votes' => 164,
+            'video_mentor_name' => 'Ir. Hendra Wijaya — Pengantar PLTMH',
+            'simulation_config_json' => [
+                'diagram_style' => 'microhydro_schematic',
+                'inputs' => [
+                    ['key' => 'Q', 'label' => 'Debit Aliran Sungai (Q)', 'unit' => 'L/detik', 'min' => 10, 'max' => 250, 'step' => 5, 'default' => 85],
+                    ['key' => 'H', 'label' => 'Tinggi Jatuhan Efektif (Head)', 'unit' => 'meter', 'min' => 2, 'max' => 45, 'step' => 1, 'default' => 14],
+                    ['key' => 'eff', 'label' => 'Efisiensi Turbin Crossflow', 'unit' => '%', 'min' => 45, 'max' => 85, 'step' => 1, 'default' => 74],
+                ],
+                'outputs' => [
+                    ['key' => 'P', 'label' => 'Daya Listrik Generator', 'unit' => 'Watt', 'formula' => '9.81 * Q * H * (eff / 100)'],
+                    ['key' => 'E', 'label' => 'Produksi Energi Harian', 'unit' => 'kWh/hari', 'formula' => '(9.81 * Q * H * (eff / 100) * 24) / 1000'],
+                ],
+                'hotspots' => [
+                    ['x' => 18, 'y' => 28, 'title' => 'Bak Penenang (Forebay)', 'desc' => 'Mengendapkan pasir dan mengatur kestabilan tekanan sebelum air masuk ke pipa pesat.'],
+                    ['x' => 48, 'y' => 54, 'title' => 'Pipa Pesat (Penstock)', 'desc' => 'Menyalurkan air dari ketinggian Head (H) sehingga energi potensial berubah menjadi tekanan kinetik tinggi.'],
+                    ['x' => 76, 'y' => 72, 'title' => 'Turbin Crossflow & Generator', 'desc' => 'Mengubah tumbukan jet air menjadi torsi mekanis untuk memutar generator listrik 50 Hz.'],
+                ],
+                'mission' => [
+                    'title' => 'Misi Elektrifikasi 15 Rumah Dusun Pegunungan',
+                    'description' => 'Atur kombinasi Debit Sungai (Q), Tinggi Jatuhan (H), dan Efisiensi Turbin hingga generator menghasilkan daya minimal 12.000 Watt (12 kW).',
+                    'target_output' => 'P',
+                    'target_value' => 12000,
+                ],
+                'prompt_chips' => [
+                    'Mengapa menambah tinggi jatuhan (Head) sering kali lebih hemat biaya dibanding memperbesar saluran debit?',
+                    'Apa peran Electronic Load Controller (ELC) pada PLTMH ketika warga mematikan lampu di siang hari?',
+                ],
+            ],
+        ]);
+
+        Chapter::create([
+            'module_id' => $modulMikrohidro->id,
+            'order_index' => 1,
+            'badge_label' => 'Bab 01 • Hidrologi Pegunungan Nusantara',
+            'title' => 'Prinsip Run-of-River: Listrik Mandiri Tanpa Bendungan Raksasa',
+            'reading_minutes' => 4,
+            'body_narrative' => 'Berbeda dari PLTA raksasa yang menenggelamkan lembah, Pembangkit Listrik Tenaga Mikrohidro (PLTMH) menggunakan skema aliran langsung (run-of-river). Sebagian kecil aliran sungai dialihkan melalui saluran pembawa menuju bak penenang, lalu dijatuhkan melalui pipa pesat (penstock) menuju turbin sebelum airnya dikembalikan sepenuhnya ke sungai.',
+            'local_analogy' => 'Layaknya kincir bambu tradisional di parit pesawahan yang berputar terus-menerus 24 jam tanpa bahan bakar, PLTMH mengoptimalkan beda ketinggian bukit agar pancuran air memiliki tekanan kuat.',
+            'key_takeaway' => 'Daya mikrohidro bergantung pada hasil kali Debit (Q) dan Tinggi Jatuhan (H) dengan persamaan P = 9.81 × Q × H × η.',
+        ]);
+
         UserModuleProgress::create([
             'user_id' => $siswaAktif->id,
             'module_id' => $modulSolar->id,
@@ -864,7 +948,7 @@ class DatabaseSeeder extends Seeder
             'module_id' => $modulSolar->id,
             'user_id' => $mentor->id,
             'parent_id' => $disc1->id,
-            'body' => 'Pengamatan lapangan yang sangat presisi, Nadia. Pada standar praktikum PLTS RESD di Polman Bandung, kita mewajibkan celah udara (air gap) minimal 10 sampai 15 cm di bawah modul agar konveksi angin menjaga suhu sel tetap stabil.',
+            'body' => 'Pengamatan lapangan yang sangat presisi, Nadia. Pada praktik pemasangan yang baik, panel diberi celah udara (air gap) minimal 10 sampai 15 cm di bawah modul agar konveksi angin menjaga suhu sel tetap stabil.',
             'is_mentor_verified' => true,
             'upvotes' => 19,
         ]);
@@ -894,40 +978,8 @@ class DatabaseSeeder extends Seeder
             'upvotes' => 9,
         ]);
 
-        $catProyek = ForumCategory::create([
-            'slug' => 'proyek-praktik-ebt',
-            'name' => 'Proyek & Praktik EBT',
-            'description' => 'Berbagi pengalaman merakit PLTS mini, pengujian baterai, dan tugas akhir vokasi.',
-            'accent_hex' => '#398B60',
-            'order_index' => 1,
-        ]);
-
-        $catKonsep = ForumCategory::create([
-            'slug' => 'tanya-konsep-stem',
-            'name' => 'Tanya Konsep STEM',
-            'description' => 'Ruang aman menanyakan konsep dasar fisika, matematika terapan, dan rangkaian listrik.',
-            'accent_hex' => '#123F30',
-            'order_index' => 2,
-        ]);
-
-        $catTransisi = ForumCategory::create([
-            'slug' => 'transisi-energi-lingkungan',
-            'name' => 'Transisi Energi & Lingkungan',
-            'description' => 'Diskusi kebijakan Net Zero Emission 2060, keberlanjutan desa, dan ekologi Nusantara.',
-            'accent_hex' => '#68AC7B',
-            'order_index' => 3,
-        ]);
-
-        $catUsulan = ForumCategory::create([
-            'slug' => 'usulan-modul-baru',
-            'name' => 'Usulan Modul & Fitur',
-            'description' => 'Sampaikan topik STEM yang ingin dibangun berikutnya oleh mentor dan tim Nyakola.',
-            'accent_hex' => '#B88900',
-            'order_index' => 4,
-        ]);
-
         $t1 = ForumThread::create([
-            'forum_category_id' => $catProyek->id,
+            'forum_category_id' => $cats['proyek']->id,
             'user_id' => $siswaAktif->id,
             'slug' => 'perbandingan-baterai-lifepo4-vs-vrla-untuk-plts-desa',
             'title' => 'Perbandingan Baterai LiFePO4 vs VRLA Gel untuk Proyek PLTS Posyandu Desa',
@@ -937,6 +989,8 @@ class DatabaseSeeder extends Seeder
             'views_count' => 84,
             'upvotes' => 16,
             'ai_summary_text' => 'Diskusi menyimpulkan bahwa meski biaya awal VRLA lebih rendah, LiFePO4 lebih ekonomis untuk penggunaan di atas 2 tahun karena ketahanan DoD 80% dan jumlah siklus yang 4 hingga 5 kali lebih panjang.',
+            'cover_path' => 'images/nyakola/footer-eco-nusantara.webp',
+            'module_id' => $modulBattery->id,
         ]);
 
         ForumReply::create([
@@ -949,9 +1003,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $t2 = ForumThread::create([
-            'forum_category_id' => $catKonsep->id,
+            'forum_category_id' => $cats['konsep']->id,
             'user_id' => $peer1->id,
             'slug' => 'cara-mudah-memahami-c-rate-pada-spesifikasi-baterai',
+            'module_id' => $modulBattery->id,
             'title' => 'Bagaimana Cara Mudah Memahami Istilah C-Rate (0.2C, 0.5C, 1C) pada Baterai?',
             'body' => 'Saat membaca datasheet baterai di Modul 02, aku sering melihat rekomendasi pengisian maksimal 0.2C atau 0.5C. Cara menghitungnya dalam satuan Ampere bagaimana ya supaya tidak salah memilih arus MPPT?',
             'is_solved' => true,
@@ -969,21 +1024,21 @@ class DatabaseSeeder extends Seeder
         ]);
 
         ForumThread::create([
-            'forum_category_id' => $catTransisi->id,
+            'forum_category_id' => $cats['belajar']->id,
             'user_id' => $peer2->id,
-            'slug' => 'peran-mahasiswa-vokasi-menuju-net-zero-emission-2060',
-            'title' => 'Bagaimana Kontribusi Konkret Pelajar dan Mahasiswa Vokasi Mendukung NZE 2060?',
-            'body' => 'Indonesia menargetkan Net Zero Emission 2060 dan Polman Bandung aktif di program RESD bersama Swiss. Menurut teman-teman, keterampilan teknis dan literasi masyarakat apa yang paling mendesak kita pelajari sekarang?',
+            'slug' => 'cara-membagi-waktu-belajar-dengan-pr-sekolah',
+            'title' => 'Bagaimana cara kalian membagi waktu belajar dengan PR sekolah?',
+            'body' => 'Pulang sekolah sering sudah capek, lalu masih ada PR. Aku ingin tetap belajar sedikit setiap hari di sini, tapi sering lupa atau malas. Teman-teman biasanya belajar jam berapa dan berapa lama?',
             'views_count' => 41,
             'upvotes' => 11,
         ]);
 
         ForumThread::create([
-            'forum_category_id' => $catUsulan->id,
+            'forum_category_id' => $cats['konsep']->id,
             'user_id' => $siswaBaru->id,
-            'slug' => 'usulan-modul-simulasi-biogas-peternakan-desa',
-            'title' => 'Usulan Modul Baru: Simulasi Biodigester Biogas Kotoran Ternak Desa',
-            'body' => 'Di daerah tempat tinggalku banyak peternak sapi perah. Keren sekali kalau nanti ada modul di Nyakola yang menyimulasikan konversi limbah ternak menjadi gas metana untuk kompor dan genset desa.',
+            'slug' => 'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem',
+            'title' => 'Kenapa penumpang terdorong ke depan saat angkot mengerem mendadak?',
+            'body' => 'Di topik pertama Hukum Newton dijelaskan soal kelembaman. Tapi aku masih bingung: kan tidak ada yang mendorong penumpang ke depan, kenapa badan kita tetap maju? Apakah ada gaya ke depan yang muncul saat mengerem?',
             'views_count' => 29,
             'upvotes' => 13,
         ]);
@@ -1026,17 +1081,6 @@ class DatabaseSeeder extends Seeder
             'ip_address' => '127.0.0.1',
         ]);
 
-        ActivityLog::create([
-            'user_id' => $admin->id,
-            'actor_name' => $admin->name,
-            'actor_role' => 'admin',
-            'action' => 'forum.category_created',
-            'target_type' => 'ForumCategory',
-            'target_id' => $catProyek->id,
-            'description' => 'Menetapkan 4 kanal tema komunitas resmi pada forum terbuka Balai Karsa.',
-            'ip_address' => '127.0.0.1',
-        ]);
-
         EmailLog::create([
             'user_id' => $siswaAktif->id,
             'recipient_email' => $siswaAktif->email,
@@ -1059,11 +1103,82 @@ class DatabaseSeeder extends Seeder
             'sent_at' => now()->subHour(),
         ]);
 
-        // Jejak hari belajar Nadia (persona siswa aktif) sejak ia mulai 12 hari lalu.
-        foreach ([1, 2, 4, 6, 8, 9, 11] as $daysAgo) {
-            LearningDay::create(['user_id' => $siswaAktif->id, 'day' => now()->subDays($daysAgo)->toDateString(), 'actions' => 3]);
+
+        $this->seedSampleWorld($siswaAktif, [$peer1, $peer2]);
+    }
+
+    /** Runtut, tetes, dan lencana contoh supaya dasbor, profil, dan Papan Pekan bisa dicoba. */
+    private function seedSampleWorld(User $aktif, array $peers): void
+    {
+        // Nadia: belajar 1–4 dan 6–9 hari lalu; hari ke-5 ditutup hari jeda.
+        $plan = [1 => 42, 2 => 25, 3 => 48, 4 => 18, 6 => 40, 7 => 35, 8 => 22, 9 => 30, 11 => 15];
+        $total = 0;
+        foreach ($plan as $daysAgo => $tetes) {
+            $day = now()->subDays($daysAgo)->toDateString();
+            LearningDay::create(['user_id' => $aktif->id, 'day' => $day, 'actions' => 3, 'tetes' => $tetes]);
+            TetesEvent::create(['user_id' => $aktif->id, 'key' => 'contoh:'.$day, 'amount' => $tetes, 'reason' => 'belajar', 'label' => 'Belajar di modul E11-05 dan E12-01', 'day' => $day, 'created_at' => now()->subDays($daysAgo)]);
+            $total += $tetes;
+        }
+        $jeda = now()->subDays(5)->toDateString();
+        TetesEvent::create(['user_id' => $aktif->id, 'key' => 'jeda:'.$jeda, 'amount' => 0, 'reason' => 'jeda', 'label' => 'Hari jeda menjaga runtutmu', 'day' => $jeda, 'created_at' => now()->subDays(4)]);
+
+        $aktif->forceFill([
+            'daily_goal' => 40,
+            'tetes_total' => $total,
+            'streak_current' => 9,
+            'streak_longest' => 9,
+            'streak_last_day' => now()->subDay()->toDateString(),
+            'streak_freezes' => 0,
+            'leaderboard_visible' => true,
+            'bio' => 'Suka merakit. Sedang belajar menyimpan energi surya.',
+            'learner_profile_json' => [
+                'school' => 'sma', 'goal' => 'kejar',
+                'confidence' => ['science' => 'lumayan', 'technology' => 'lumayan', 'engineering' => 'yakin', 'mathematics' => 'bingung'],
+                'obstacles' => ['sendirian'],
+            ],
+        ])->save();
+        foreach (['langkah-pertama', 'runtut-3', 'runtut-7', 'paham-pertama'] as $i => $badge) {
+            UserBadge::create(['user_id' => $aktif->id, 'badge' => $badge, 'awarded_at' => now()->subDays(11 - $i * 3), 'seen' => true]);
         }
 
-        $this->call(CurriculumSeeder::class);
+        // Teman sekelas Nadia, supaya Papan Pekan kelas 11 tidak kosong.
+        $classmate = User::create([
+            'name' => 'Dimas Arya Nugraha',
+            'email' => 'dimas@nyakola.id',
+            'password' => $aktif->password,
+            'role' => 'student',
+            'institution' => $aktif->institution,
+            'grade' => 11,
+            'focus_strand' => 'science',
+            'onboarded_at' => now()->subDays(9),
+            'avatar_code' => 'raka-happy',
+            'daily_goal' => 20,
+            'is_demo' => false,
+        ]);
+        $others = array_merge($peers, [$classmate]);
+        foreach ($others as $n => $peer) {
+            $sum = 0;
+            foreach ([0, 1, 2, 3] as $k) {
+                $daysAgo = $k * ($n + 1);
+                if (now()->subDays($daysAgo)->lt(now()->startOfWeek())) {
+                    continue;
+                }
+                $day = now()->subDays($daysAgo)->toDateString();
+                $amount = 12 + 9 * (($n + $k) % 3);
+                LearningDay::firstOrCreate(['user_id' => $peer->id, 'day' => $day], ['actions' => 2, 'tetes' => $amount]);
+                TetesEvent::firstOrCreate(['user_id' => $peer->id, 'key' => 'contoh:'.$day], ['amount' => $amount, 'reason' => 'belajar', 'label' => 'Belajar di NYAKOLA', 'day' => $day, 'created_at' => now()->subDays($daysAgo)]);
+                $sum += $amount;
+            }
+            $peer->forceFill(['tetes_total' => $sum, 'streak_current' => 1, 'streak_longest' => 3, 'streak_last_day' => now()->toDateString(), 'leaderboard_visible' => true])->save();
+        }
+    }
+
+    /** Tautkan diskusi contoh ke modul paket (yang baru ada setelah CurriculumSeeder). */
+    private function linkSampleThreads(): void
+    {
+        $newton = Module::where('slug', 'hukum-newton')->value('id');
+        if ($newton) {
+            ForumThread::where('slug', 'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem')->update(['module_id' => $newton]);
+        }
     }
 }

@@ -60,7 +60,7 @@ return new class extends Migration
             $table->string('cognitive_level', 4)->nullable(); // C1..C6
             $table->boolean('is_hots')->default(false);
             $table->unsignedTinyInteger('difficulty')->default(2); // 1 mudah, 2 sedang, 3 menantang
-            $table->string('source', 16)->default('mentor'); // package | mentor | ai | legacy
+            $table->string('source', 16)->default('mentor'); // package | nyakola | mentor | ai | legacy
             $table->string('review_status', 16)->default('verified'); // verified | unreviewed | rejected
             $table->foreignId('created_by')->nullable()->constrained('users')->nullOnDelete();
             $table->unsignedInteger('times_served')->default(0);

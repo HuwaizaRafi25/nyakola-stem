@@ -46,25 +46,30 @@
                     <div><dt class="sr-only">Bank soal</dt><dd><strong class="text-nyakola-forest">{{ $bank['total'] }} soal</strong> di bank ujian</dd></div>
                 @endif
             </dl>
-                @if(count($goals))
-                    <section aria-labelledby="goals-title" class="space-y-4 pt-4">
-                        <h2 id="goals-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">Setelah modul ini, kamu bisa</h2>
-                        <ul class="space-y-3">
-                            @foreach($goals as $g)
-                                <li class="flex gap-3 text-nyakola-forest/85 leading-relaxed">
-                                    <svg class="w-5 h-5 mt-0.5 shrink-0 text-nyakola-fresh" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                                    <span>{{ $g }}</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                        @if($module->summary)
-                            <p class="text-sm text-nyakola-forest/65 leading-relaxed hc-muted">{{ $module->summary }}</p>
-                        @endif
-
+            @if(count($goals))
+                <section aria-labelledby="goals-title" class="space-y-4 pt-4">
+                    <h2 id="goals-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">Setelah modul ini, kamu bisa</h2>
+                    <ul class="space-y-3">
+                        @foreach($goals as $g)
+                            <li class="flex gap-3 text-nyakola-forest/85 leading-relaxed">
+                                <svg class="w-5 h-5 mt-0.5 shrink-0 text-nyakola-fresh" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>{{ $g }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                    @if($module->summary)
+                        <p class="text-sm text-nyakola-forest/65 leading-relaxed hc-muted">{{ $module->summary }}</p>
+                    @endif
+                </section>
+            @endif
         </div>
 
         {{-- Kartu aksi --}}
-        <aside class="lg:col-span-5 rounded-[2rem] bg-nyakola-forest text-nyakola-cream p-7 space-y-5 shadow-xl">
+        <aside class="lg:col-span-5 rounded-[2rem] bg-nyakola-forest text-nyakola-cream overflow-hidden shadow-xl">
+            <div class="relative aspect-[16/7] bg-nyakola-mint">
+                <x-module-art :module="$module" class="absolute inset-0 w-full h-full" />
+            </div>
+            <div class="p-7 space-y-5">
             @if($module->mystery_hook)
                 <p class="font-display text-xl leading-snug text-white">“{{ $module->mystery_hook }}”</p>
                 <p class="text-xs text-nyakola-mint/80">Pertanyaan ini akan terjawab sendiri selama kamu mengerjakan modul.</p>
@@ -91,27 +96,25 @@
                     </p>
                 </div>
             @endif
+            </div>
         </aside>
     </header>
 
     <div class="grid lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-7 space-y-10">
-                </section>
-            @endif
-
             <section aria-labelledby="flow-title" class="space-y-4">
                 <h2 id="flow-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Alur modul</h2>
                 <ol class="relative border-l-2 border-nyakola-forest/10 ml-3 space-y-5">
                     @php
                         $rows = [];
-                        $rows[] = ['label' => 'Cek titik mulai', 'note' => '5 soal singkat sebelum belajar. Tidak memengaruhi kelulusan, hanya memetakan yang sudah kamu tahu.', 'done' => $diagDone];
+                        $rows[] = ['label' => 'Cek awal', 'note' => '5 soal singkat sebelum belajar. Tidak dinilai, hanya memetakan yang sudah kamu tahu.', 'done' => $diagDone];
                         foreach ($topics as $k => $t) {
                             $ts = $topicState($k);
-                            $rows[] = ['label' => 'Topik '.($roman[$k] ?? $k + 1).' · '.$t, 'note' => 'Materi bersama Aru, coba sendiri di studio 3D, bandingkan dua percobaan, lalu selesaikan misi dengan angkamu sendiri.', 'done' => ! empty($ts['missionPassed']) && ! empty($ts['learnDone'])];
+                            $rows[] = ['label' => 'Topik '.($roman[$k] ?? $k + 1).' · '.$t, 'note' => 'Baca materi (ada bacaan lebih dalam dan contoh soal), tebak dulu, uji A dan B di studio, bandingkan, selesaikan misi, lalu 5 soal latihan.', 'done' => ! empty($ts['missionPassed']) && ! empty($ts['learnDone'])];
                         }
-                        $rows[] = ['label' => 'Evaluasi akhir modul', 'note' => '10 soal baru. Lulus jika skor minimal 70, keyakinanmu tepat, dan ketiga misi selesai.', 'done' => (bool) $progress?->module_passed, 'tried' => $postDone];
-                        $rows[] = ['label' => 'Ujian Ketuntasan', 'note' => \App\Services\AssessmentService::MASTERY_SIZE.' soal yang diacak dari bank soal, termasuk soal uraian. Lulus jika benar minimal '.Curriculum::PASS_SCORE.'% dan tidak ada jawaban keliru yang kamu yakini penuh. Setiap percobaan mendapat soal yang berbeda.', 'done' => (bool) $progress?->mastered_at];
-                        $rows[] = ['label' => 'Uji ingatan', 'note' => 'Minimal '.Curriculum::DURABLE_GAP_DAYS.' hari setelah tuntas, ujian lagi dengan soal lain. Lulus berarti pemahamanmu kokoh.', 'done' => (bool) $progress?->durable_at];
+                        $rows[] = ['label' => 'Evaluasi → Paham', 'note' => '10 soal baru dari ketiga topik. Status Paham jika skor minimal 70%, tidak ada jawaban yang yakin tapi keliru, dan ketiga misi berhasil.', 'done' => (bool) $progress?->module_passed, 'tried' => $postDone];
+                        $rows[] = ['label' => 'Ujian Ketuntasan → Tuntas', 'note' => \App\Services\AssessmentService::MASTERY_SIZE.' soal yang diacak dari bank soal, termasuk soal uraian. Lulus jika benar minimal '.Curriculum::PASS_SCORE.'% dan tidak ada jawaban keliru yang kamu yakini penuh. Setiap percobaan mendapat soal yang berbeda.', 'done' => (bool) $progress?->mastered_at];
+                        $rows[] = ['label' => 'Uji ingatan → Kokoh', 'note' => 'Minimal '.Curriculum::DURABLE_GAP_DAYS.' hari setelah tuntas, ujian lagi dengan soal lain. Lulus berarti pemahamanmu kokoh.', 'done' => (bool) $progress?->durable_at];
                         $currentIdx = collect($rows)->search(fn ($r) => ! $r['done']);
                     @endphp
                     @foreach($rows as $i => $r)

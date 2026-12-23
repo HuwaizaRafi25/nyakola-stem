@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@php $title ??= 'Modul STEM SMA · NYAKOLA'; @endphp
 
 @section('content')
 @use('App\Support\Curriculum')
@@ -12,7 +13,8 @@
         'strand' => (string) $m->strand,
     ];
     $roman = ['I', 'II', 'III', 'IV', 'V'];
-    $roadmapByGrade = $roadmapModules->groupBy(fn ($m) => (int) $m->grade);
+    $gradesAvail = $publishedModules->pluck('grade')->filter()->map(fn ($g) => (int) $g)->unique()->sort()->values();
+    $strandsAvail = $publishedModules->pluck('strand')->filter()->unique()->values();
 @endphp
 <div
     x-data="{
@@ -20,14 +22,12 @@
         strand: @js($initialStrand),
         q: '',
         published: @js($publishedModules->map($meta)->values()),
-        roadmap: @js($roadmapModules->map(fn ($m) => ['text' => mb_strtolower($m->code.' '.$m->title), 'grade' => (int) $m->grade, 'strand' => (string) $m->strand])->values()),
         ok(m) {
             const q = this.q.trim().toLowerCase();
             return (!this.grade || m.grade === this.grade) && (!this.strand || m.strand === this.strand) && (q === '' || m.text.includes(q));
         },
         get publishedCount() { return this.published.filter(m => this.ok(m)).length },
         get elsewhereCount() { return this.grade ? this.published.filter(m => m.grade !== this.grade && (!this.strand || m.strand === this.strand)).length : 0 },
-        get roadmapCount() { return this.roadmap.filter(m => this.ok(m)).length },
         reset() { this.grade = 0; this.strand = ''; this.q = ''; },
         sync() {
             const u = new URL(location.href);
@@ -53,13 +53,13 @@
     <div class="flex flex-col lg:flex-row lg:items-center gap-3 sticky top-[4.5rem] z-20 py-3 -mx-2 px-2 bg-[#F7F6EC]/95 backdrop-blur">
         <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5 overflow-x-auto" role="group" aria-label="Kelas">
             <button type="button" @click="grade = 0" :aria-pressed="grade === 0" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === 0 ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua kelas</button>
-            @foreach(Curriculum::GRADES as $g => $gm)
+            @foreach($gradesAvail as $g)
                 <button type="button" @click="grade = {{ $g }}" :aria-pressed="grade === {{ $g }}" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === {{ $g }} ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Kelas {{ $g }}</button>
             @endforeach
         </div>
         <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5 overflow-x-auto" role="group" aria-label="Rumpun">
             <button type="button" @click="strand = ''" :aria-pressed="strand === ''" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua rumpun</button>
-            @foreach(Curriculum::STRANDS as $key => $sm)
+            @foreach(collect(Curriculum::STRANDS)->only($strandsAvail) as $key => $sm)
                 <button type="button" @click="strand = '{{ $key }}'" :aria-pressed="strand === '{{ $key }}'" title="{{ $sm['hint'] }}" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '{{ $key }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">{{ $sm['label'] }}</button>
             @endforeach
         </div>
@@ -104,7 +104,7 @@
 
         <div x-show="publishedCount === 0" x-cloak class="rounded-3xl bg-white border border-nyakola-forest/10 p-8 text-center space-y-3">
             <p class="font-display font-bold text-lg text-nyakola-forest">Belum ada modul siap untuk pilihan ini.</p>
-            <p class="text-sm text-nyakola-forest/65" x-show="roadmapCount > 0">Modulnya sedang disusun, lihat daftarnya di bawah.</p>
+            <p class="text-sm text-nyakola-forest/65">Coba kata kunci lain, atau lihat modul di kelas dan rumpun lain.</p>
             <button type="button" @click="reset()" class="px-5 py-2.5 rounded-full nyakola-btn-primary text-xs">Tampilkan semua modul</button>
         </div>
 
@@ -115,7 +115,11 @@
                     $stage = $p?->stage();
                     $topics = $mod->topicTitles();
                 @endphp
-                <article x-show="ok(published[{{ $i }}])" class="rounded-[1.75rem] bg-white border border-nyakola-forest/10 hover:border-nyakola-forest/30 transition p-6 flex flex-col gap-4 hc-panel">
+                <article x-show="ok(published[{{ $i }}])" class="group rounded-[1.75rem] bg-white border border-nyakola-forest/10 hover:border-nyakola-forest/30 hover:-translate-y-0.5 hover:shadow-lg transition overflow-hidden flex flex-col hc-panel">
+                    <a href="{{ route('learn.overview', $mod->slug) }}" class="relative block aspect-[16/9] overflow-hidden" tabindex="-1" aria-hidden="true">
+                        <x-module-art :module="$mod" class="absolute inset-0 w-full h-full transition duration-500 group-hover:scale-[1.03]" />
+                    </a>
+                    <div class="p-6 pt-5 flex flex-col gap-4 flex-1">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
                         @if($stage)
@@ -143,6 +147,7 @@
                             {{ $isStaff ? 'Pratinjau' : ($stage ? 'Lanjutkan' : 'Lihat modul') }} <span aria-hidden="true">→</span>
                         </a>
                     </div>
+                    </div>
                 </article>
             @endforeach
         </div>
@@ -153,37 +158,5 @@
         <button type="button" @click="grade = 0" class="shrink-0 px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold">Tampilkan semua kelas</button>
     </div>
 
-    {{-- Sedang disusun --}}
-    <section class="space-y-5" aria-labelledby="roadmap-title" x-show="roadmapCount > 0">
-        <div class="space-y-1">
-            <h2 id="roadmap-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Sedang disusun</h2>
-            <p class="text-sm text-nyakola-forest/65 hc-muted">Peta lengkap modul NYAKOLA. {{ $isStaff ? 'Angka di samping judul adalah jumlah siswa yang meminta modul itu diprioritaskan.' : 'Tandai yang paling kamu butuhkan, tim kami menyusun yang paling banyak diminta lebih dulu.' }}</p>
-        </div>
-        @php $offset = 0; @endphp
-        @foreach($roadmapByGrade as $g => $mods)
-            <div class="space-y-2" x-show="!grade || grade === {{ (int) $g }}">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-nyakola-forest/60">{{ $g ? 'Kelas '.$g : 'Lainnya' }}</h3>
-                <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                    @foreach($mods as $rm)
-                        @php $idx = $offset++; @endphp
-                        <li x-show="ok(roadmap[{{ $idx }}])" class="rounded-2xl border border-dashed border-nyakola-forest/15 px-4 py-3 flex items-center justify-between gap-3">
-                            <span class="min-w-0">
-                                <span class="text-[11px] font-bold text-nyakola-forest/50">{{ $rm->code }} · {{ Curriculum::strandLabel($rm->strand) }}</span>
-                                <span class="block text-sm font-semibold text-nyakola-forest/80 truncate" title="{{ $rm->title }}">{{ $rm->title }}</span>
-                            </span>
-                            @if($isStaff)
-                                <span class="shrink-0 text-[11px] font-bold text-nyakola-forest/60" title="Permintaan siswa">{{ $rm->roadmap_votes }}</span>
-                            @elseif($authUser)
-                                <form action="{{ route('modules.vote', $rm->id) }}" method="POST" class="shrink-0">
-                                    @csrf
-                                    <button type="submit" class="text-[11px] font-bold px-3 py-1.5 rounded-full bg-nyakola-forest/5 hover:bg-nyakola-forest hover:text-nyakola-yellow text-nyakola-forest transition" title="Minta modul ini diprioritaskan">Butuh{{ $rm->roadmap_votes ? ' · '.$rm->roadmap_votes : '' }}</button>
-                                </form>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
-        @endforeach
-    </section>
 </div>
 @endsection

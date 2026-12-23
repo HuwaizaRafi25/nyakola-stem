@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@php $title ??= 'NYAKOLA · Belajar STEM SMA dari nol sampai paham'; @endphp
 
 @push('styles')
     <style>
@@ -54,29 +55,28 @@
     ];
 
     $readyModules = $featuredModules->take(6);
-    $roadmapCount = $stats['roadmap_modules'] ?? 0;
 
     $steps = [
         [
             'number' => '01',
-            'title' => 'Cek Awal & Tahu',
-            'body' => 'Sebelum mulai, jawab beberapa soal singkat dan tingkat keyakinanmu—tanpa memengaruhi nilai. Setelah itu, Raka menjelaskan konsep lewat analogi sehari-hari.',
+            'title' => 'Cek yang sudah kamu tahu',
+            'body' => 'Modul dibuka dengan beberapa soal singkat. Jawab sejujurnya, termasuk seberapa yakin kamu. Hasilnya tidak dinilai, hanya untuk menunjukkan bagian mana yang perlu perhatian lebih.',
             'art' => 'raka-teaching',
             'alt' => 'Raka si Komodo',
             'fit' => '',
         ],
         [
             'number' => '02',
-            'title' => 'Paham di Lab 3D',
-            'body' => 'Ubah konsep menjadi pengalaman langsung. Atur sendiri variabel di ruang simulasi interaktif hingga cara kerjanya benar-benar terbukti.',
+            'title' => 'Pahami, lalu buktikan sendiri',
+            'body' => 'Setiap topik punya bacaan, contoh soal yang dibahas langkah demi langkah, dan studio 3D. Kamu menebak dulu, mencoba di studio, lalu menyelesaikan misi dengan angkamu sendiri.',
             'art' => 'bara-digital',
             'alt' => 'Bara si Badak Jawa',
             'fit' => '',
         ],
         [
             'number' => '03',
-            'title' => 'Tuntas, lalu Kokoh',
-            'body' => 'Selesaikan misi dengan angkamu sendiri, lalu buktikan lewat ujian dengan soal acak. Beberapa hari kemudian kamu diuji lagi dengan soal lain, karena paham yang sebenarnya tidak luntur dalam sepekan.',
+            'title' => 'Uji, lalu uji lagi',
+            'body' => 'Ujian Ketuntasan memakai soal acak dari bank soal yang besar, jadi tidak bisa dihafal. Beberapa hari kemudian kamu diuji lagi dengan soal lain. Paham yang sebenarnya tidak luntur dalam sepekan.',
             'art' => 'aru-digital',
             'alt' => 'Aru si Cendrawasih',
             // Gambar Aru punya ruang kosong lebih lebar, jadi diperbesar agar setara Raka dan Bara.
@@ -205,7 +205,11 @@
                     <h3 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Sudah bisa kamu pelajari sekarang</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                         @foreach($readyModules as $module)
-                            <article class="nyakola-surface rounded-3xl p-6 sm:p-7 flex flex-col gap-4">
+                            <article class="group nyakola-surface rounded-3xl overflow-hidden flex flex-col">
+                                <a href="{{ route('learn.overview', $module->slug) }}" class="relative block aspect-[16/9] overflow-hidden" tabindex="-1" aria-hidden="true">
+                                    <x-module-art :module="$module" class="absolute inset-0 w-full h-full transition duration-500 group-hover:scale-[1.03]" />
+                                </a>
+                                <div class="p-6 sm:p-7 pt-5 flex flex-col gap-4 flex-1">
                                 <div>
                                     <p class="text-sm font-semibold text-nyakola-fresh">{{ $module->code }} · {{ $module->placementLabel() }}</p>
                                     <h4 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $module->title }}</h4>
@@ -214,6 +218,7 @@
                                     <p class="text-[0.95rem] text-nyakola-forest/85 leading-relaxed hc-muted">“{{ $module->mystery_hook }}”</p>
                                 @endif
                                 <a href="{{ route('learn.overview', $module->slug) }}" aria-label="Buka modul {{ $module->title }}" class="mt-auto self-start inline-flex items-center px-6 py-2.5 rounded-full nyakola-btn-secondary text-sm">Buka modul</a>
+                                </div>
                             </article>
                         @endforeach
                     </div>
@@ -221,9 +226,9 @@
 
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted">
-                        {{ $featuredModules->count() }} modul siap dipelajari{{ $roadmapCount ? ', '.$roadmapCount.' lainnya sedang disusun dengan standar yang sama' : '' }}. Modul baru terbit setelah lolos kurasi.
+                        {{ $featuredModules->count() }} modul bisa langsung kamu pelajari, gratis. Setiap modul baru diperiksa tim kurasi sebelum terbit.
                     </p>
-                    <a href="{{ route('modules.index') }}" class="shrink-0 self-start md:self-auto inline-flex items-center px-6 py-3 rounded-full border-2 border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat peta lengkap →</a>
+                    <a href="{{ route('modules.index') }}" class="shrink-0 self-start md:self-auto inline-flex items-center px-6 py-3 rounded-full border-2 border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat semua modul →</a>
                 </div>
             </div>
         </div>
@@ -240,10 +245,10 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
             <div class="max-w-2xl flex flex-col gap-4">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
-                    Tiga Langkah dari Tahu hingga Berdampak
+                    Apa yang terjadi di dalam satu modul
                 </h2>
                 <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">
-                    Bukan sekadar membaca teori lalu ujian—kamu diajak mengecek pemahaman, membuktikan sendiri, dan menerapkannya ke persoalan nyata.
+                    Setiap modul punya urutan yang sama, jadi kamu selalu tahu langkah berikutnya. Di setiap halaman ada satu tombol utama yang membawamu maju.
                 </p>
             </div>
 
@@ -264,6 +269,49 @@
         </div>
     </section>
 
+    {{-- Tidak belajar sendirian --}}
+    <section class="pb-20 lg:pb-28">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-10">
+            <div class="max-w-2xl flex flex-col gap-4">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Sedikit setiap hari, dan tidak sendirian</h2>
+                <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Pemahaman tumbuh dari langkah kecil yang diulang, seperti tetes air yang lama-lama melubangi batu. NYAKOLA membantu kamu menjaga langkah itu.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="rounded-3xl bg-white border border-nyakola-forest/10 p-7 flex flex-col gap-4 hc-panel">
+                    <div class="flex items-end gap-1.5 h-16" aria-hidden="true">
+                        @foreach([3, 5, 4, 7, 6, 8, 9] as $i => $h)
+                            <span class="w-5 rounded-t-md {{ $i === 6 ? 'bg-nyakola-sky' : 'bg-nyakola-fresh/70' }}" style="height: {{ $h * 7 }}px"></span>
+                        @endforeach
+                        <x-runtut-icon class="w-8 h-8 ml-2" />
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Runtut dan tetes</h3>
+                    <p class="text-[0.95rem] text-nyakola-forest/80 leading-relaxed hc-muted">Satu langkah belajar sehari menjaga runtutmu. Setiap tujuh hari kamu mendapat hari jeda, jadi absen sehari tidak langsung menghapus usahamu. Tetes mencatat usaha, bukan kecepatan.</p>
+                </article>
+                <article class="rounded-3xl bg-white border border-nyakola-forest/10 p-7 flex flex-col gap-4 hc-panel">
+                    <div class="flex items-center -space-x-3 h-16" aria-hidden="true">
+                        @foreach(['raka_happy', 'aru_curious', 'bara_happy'] as $face)
+                            <img src="{{ asset('images/nyakola/'.$face.'.webp') }}" alt="" loading="lazy" class="w-14 h-14 rounded-full bg-nyakola-mint border-4 border-white object-cover">
+                        @endforeach
+                        <span class="ml-5 text-xs font-bold px-3 py-1 rounded-full bg-nyakola-sky/15 text-nyakola-sky">Panggilan video</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Ruang Bersama</h3>
+                    <p class="text-[0.95rem] text-nyakola-forest/80 leading-relaxed hc-muted">Sesi belajar lewat panggilan video, dipandu mentor atau dibuat sendiri bersama teman. Setiap sesi punya agenda yang jelas, dan ringkasannya disimpan untuk yang berhalangan hadir.</p>
+                    <a href="{{ route('sessions.index') }}" class="mt-auto self-start text-sm font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">Lihat jadwal sesi</a>
+                </article>
+                <article id="pendamping" class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-7 flex flex-col gap-4">
+                    <div class="flex items-center gap-3 h-16" aria-hidden="true">
+                        <span class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-7 h-7 text-nyakola-yellow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.2 10.8a3 3 0 0 0-4.24 0l-3 3a3 3 0 0 0 4.24 4.24l.8-.8m-.2-4.04a3 3 0 0 0 4.24 0l3-3a3 3 0 0 0-4.24-4.24l-.8.8"/></svg>
+                        </span>
+                        <span class="text-xs font-semibold text-nyakola-mint/80">Tanpa akun, tanpa kata sandi</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-nyakola-yellow">Untuk orang tua dan kakak</h3>
+                    <p class="text-[0.95rem] text-nyakola-cream/90 leading-relaxed">Pelajar bisa membuat tautan pendamping dari profilnya. Lewat tautan itu, orang tua atau kakak melihat kemajuan dengan bahasa sehari-hari, topik yang masih keliru, dan cara mendampingi tanpa harus menguasai materinya.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
     {{-- Balai Karsa --}}
     <section class="mt-8 py-20 lg:py-28 bg-nyakola-mint hc-panel">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
@@ -274,7 +322,7 @@
                 <div class="flex items-start gap-4">
                     <x-nyakola-art name="aru-digital" alt="Aru si Cendrawasih" loading="lazy" class="w-16 h-16 shrink-0" />
                     <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
-                        Ruang tanya jawab antarpelajar untuk membahas materi dan proyek STEM—didampingi Aru dan divalidasi langsung oleh mentor agar pemahamanmu tetap tepat.
+                        Tanyakan bagian yang belum jelas, langsung dari modul yang sedang kamu pelajari. Teman dan mentor menjawab, dan jawaban yang diperiksa mentor diberi tanda supaya kamu tahu mana yang bisa dipegang.
                     </p>
                 </div>
                 <a href="{{ route('forum.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-secondary text-base">Buka Balai Karsa →</a>

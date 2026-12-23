@@ -7,7 +7,6 @@ use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
-use App\Services\NyakolaSystemService;
 use App\Support\Curriculum;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,7 +28,6 @@ class PublicPageController extends Controller
             return [
                 'published_modules' => $featuredModules->count(),
                 'total_chapters' => Chapter::whereIn('module_id', $publishedIds)->count(),
-                'roadmap_modules' => Module::whereIn('status', ['coming_soon', 'pending_review'])->count(),
                 'forum_threads' => ForumThread::count(),
             ];
         });
@@ -52,10 +50,6 @@ class PublicPageController extends Controller
             ->where('status', 'published')
             ->orderByRaw('grade is null')->orderBy('grade')->orderBy('code')
             ->get();
-
-        $roadmapModules = Module::where('status', 'coming_soon')
-            ->orderByRaw('grade is null')->orderBy('grade')->orderBy('code')
-            ->get(['id', 'code', 'title', 'grade', 'strand', 'category', 'roadmap_votes']);
 
         $pendingModules = collect();
         if ($user?->isAdmin()) {
@@ -80,46 +74,12 @@ class PublicPageController extends Controller
 
         return view('modules.index', [
             'publishedModules' => $publishedModules,
-            'roadmapModules' => $roadmapModules,
             'pendingModules' => $pendingModules,
             'progressMap' => $progressMap,
             'user' => $user,
             'initialGrade' => array_key_exists($grade, Curriculum::GRADES) ? $grade : 0,
             'initialStrand' => array_key_exists($strand, Curriculum::STRANDS) ? $strand : '',
         ]);
-    }
-
-    public function voteModule(Module $module)
-    {
-        /** @var User|null $user */
-        $user = Auth::user();
-
-        if ($user?->isStaff()) {
-            return back()->with('status', 'Fitur dukungan prioritas diperuntukkan bagi pelajar.');
-        }
-
-        if ($module->status !== 'coming_soon') {
-            return back()->with('status', 'Hanya modul pada peta jalan (Segera Hadir) yang dapat didukung.');
-        }
-
-        $voted = session('voted_modules', []);
-        if (in_array($module->id, $voted, true)) {
-            return back()->with('status', "Dukunganmu untuk modul {$module->code} sudah tercatat pada sesi ini.");
-        }
-
-        $module->increment('roadmap_votes');
-        $voted[] = $module->id;
-        session(['voted_modules' => $voted]);
-
-        NyakolaSystemService::logActivity(
-            $user,
-            'module.roadmap_voted',
-            "Pengguna memberikan dukungan prioritas pada modul {$module->code} ({$module->title}).",
-            'Module',
-            $module->id
-        );
-
-        return back()->with('status', "Dukunganmu untuk modul {$module->code} telah tercatat.");
     }
 
     public function about()

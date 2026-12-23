@@ -39,7 +39,7 @@ class LandingPageTest extends TestCase
             ->assertSee(route('learn.overview', 'hukum-newton'))
             ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
             ->assertSee(route('learn.overview', 'battery-energy-storage'))
-            ->assertSeeInOrder(['Beranda', 'Modul STEM', 'Balai Karsa', 'Tentang', 'Daftar', 'Masuk'])
+            ->assertSeeInOrder(['Beranda', 'Modul', 'Balai Karsa', 'Tentang', 'Masuk', 'Daftar gratis'])
             ->assertDontSee('Lanjut ke Dasbor');
     }
 
@@ -81,11 +81,12 @@ class LandingPageTest extends TestCase
             ->assertDontSee('nyakola-landing-vista-entry');
     }
 
-    public function test_login_page_keeps_its_own_demo_buttons(): void
+    public function test_login_page_has_no_test_shortcuts(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee(route('auth.demo', 'siswa_aktif'))
+            ->assertSee('Lupa kata sandi?')
+            ->assertDontSee('auth/demo')
             ->assertDontSee('Mode Penguji');
     }
 

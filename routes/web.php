@@ -9,13 +9,14 @@ use App\Http\Controllers\ForumController;
 use App\Http\Controllers\LearningController;
 use App\Http\Controllers\MentorController;
 use App\Http\Controllers\ModuleStudioController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
+use App\Http\Controllers\StudySessionController;
 use App\Http\Controllers\StudentDashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/modul', [PublicPageController::class, 'modules'])->name('modules.index');
-Route::post('/modul/{module}/vote', [PublicPageController::class, 'voteModule'])->middleware(['auth', 'throttle:20,1'])->name('modules.vote');
 Route::get('/tentang', [PublicPageController::class, 'about'])->name('tentang');
 
 Route::middleware('guest')->group(function () {
@@ -23,6 +24,10 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/daftar', [AuthController::class, 'register'])->middleware('throttle:6,1')->name('register.submit');
+    Route::get('/lupa-sandi', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/lupa-sandi', [AuthController::class, 'sendResetLink'])->middleware('throttle:5,1,lupa-sandi')->name('password.email');
+    Route::get('/atur-sandi/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/atur-sandi', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1,atur-sandi')->name('password.update');
 });
 
 Route::post('/auth/demo/{persona}', [AuthController::class, 'demoLogin'])->middleware('throttle:20,1')->name('auth.demo');
@@ -30,11 +35,34 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/kotak-surat', [AuthController::class, 'emailInbox'])->middleware('auth')->name('emails.index');
 
+// Profil, Papan Pekan, Pendamping.
+Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
+    Route::post('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profil/pendamping', [ProfileController::class, 'createGuardianLink'])->middleware('throttle:6,1,pendamping')->name('profile.guardian.create');
+    Route::delete('/profil/pendamping', [ProfileController::class, 'revokeGuardianLink'])->name('profile.guardian.revoke');
+    Route::get('/pelajar/{user}', [ProfileController::class, 'publicProfile'])->whereNumber('user')->name('profile.public');
+});
+Route::get('/papan', [ProfileController::class, 'board'])->middleware(['auth', 'role:student'])->name('board');
+Route::get('/pendamping/{token}', [ProfileController::class, 'guardian'])->where('token', '[A-Za-z0-9]{40}')->middleware('throttle:30,1,pendamping-lihat')->name('guardian.show');
+
+// Ruang Bersama: sesi video bersama mentor atau teman.
+Route::get('/ruang-bersama', [StudySessionController::class, 'index'])->name('sessions.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/ruang-bersama/buat', [StudySessionController::class, 'create'])->name('sessions.create');
+    Route::post('/ruang-bersama', [StudySessionController::class, 'store'])->middleware('throttle:6,1,sesi-buat')->name('sessions.store');
+    Route::post('/ruang-bersama/{session}/ikut', [StudySessionController::class, 'toggle'])->middleware('throttle:20,1,sesi-ikut')->name('sessions.toggle');
+    Route::get('/ruang-bersama/{session}/masuk', [StudySessionController::class, 'enter'])->name('sessions.enter');
+    Route::post('/ruang-bersama/{session}/ringkasan', [StudySessionController::class, 'summary'])->name('sessions.summary');
+    Route::post('/ruang-bersama/{session}/batal', [StudySessionController::class, 'cancel'])->name('sessions.cancel');
+    Route::post('/ruang-bersama/{session}/laporkan', [StudySessionController::class, 'report'])->middleware('throttle:5,10,sesi-lapor')->name('sessions.report');
+});
+Route::get('/ruang-bersama/{session}', [StudySessionController::class, 'show'])->whereNumber('session')->name('sessions.show');
+
 Route::middleware(['auth', 'role:student'])->group(function () {
     Route::get('/mulai', [OnboardingController::class, 'show'])->name('onboarding.show');
     Route::post('/mulai', [OnboardingController::class, 'store'])->name('onboarding.store');
     Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
-    Route::post('/dashboard/profil-belajar', [StudentDashboardController::class, 'updateCognitiveProfile'])->name('dashboard.profile.update');
 });
 
 Route::get('/modul/{slug}', [LearningController::class, 'overview'])->name('learn.overview');

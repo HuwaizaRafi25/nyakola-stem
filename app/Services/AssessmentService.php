@@ -38,6 +38,7 @@ class AssessmentService
     public function __construct(
         private EssayGrader $essayGrader,
         private LearningJourney $journey,
+        private Gamification $rewards,
     ) {}
 
     public function openAttempt(User $user, Module $module, string $kind, ?int $topic = null, array $extraItemIds = []): AssessmentAttempt
@@ -216,7 +217,9 @@ class AssessmentService
         });
 
         if ($user->isStudent()) {
-            $this->journey->recordDay($user);
+            $earned = $this->reward($user, $module, $attempt->fresh(), $rows, $passed, $critical);
+            $result = $attempt->fresh()->result_json;
+            $attempt->update(['result_json' => array_merge($result, ['tetes' => $earned])]);
         }
 
         NyakolaSystemService::logActivity(
@@ -228,6 +231,52 @@ class AssessmentService
         );
 
         return $attempt->fresh();
+    }
+
+    /** Tetes & lencana dari satu asesmen. Mengembalikan jumlah tetes yang didapat. */
+    private function reward(User $user, Module $module, AssessmentAttempt $attempt, array $rows, bool $passed, array $critical): int
+    {
+        $earned = 0;
+        $day = $this->rewards->today();
+
+        if ($attempt->kind === 'drill') {
+            foreach ($rows as $row) {
+                if (! empty($row['answered'])) {
+                    $earned += $this->rewards->award($user, "asah:{$row['id']}:$day", 2, 'soal', "Latihan Asah {$module->code}");
+                }
+            }
+
+            return $earned;
+        }
+
+        $earned += $this->rewards->award($user, "ujian:{$attempt->id}", 15, 'ujian', "Mengerjakan Ujian Ketuntasan {$module->code}");
+
+        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
+        if ($passed && $progress?->mastered_at) {
+            $earned += $this->rewards->award($user, "tuntas:{$module->id}", 50, 'tuntas', "Tuntas: {$module->code} {$module->title}");
+            $this->rewards->grant($user, 'tuntas-pertama');
+
+            $hadCritical = AssessmentAttempt::where('user_id', $user->id)->where('module_id', $module->id)
+                ->where('kind', 'mastery')->where('status', 'submitted')->where('id', '<', $attempt->id)
+                ->get()->contains(fn ($a) => ! empty($a->result_json['critical'] ?? []));
+            if ($hadCritical) {
+                $this->rewards->grant($user, 'berani-meralat');
+            }
+        }
+        if ($progress?->durable_at) {
+            $earned += $this->rewards->award($user, "kokoh:{$module->id}", 80, 'kokoh', "Kokoh: {$module->code} tetap lulus saat diuji ulang");
+            $this->rewards->grant($user, 'kokoh-pertama');
+            if (UserModuleProgress::where('user_id', $user->id)->whereNotNull('durable_at')->count() >= 3) {
+                $this->rewards->grant($user, 'kokoh-3');
+            }
+        }
+
+        $calibration = $this->journey->calibration($user);
+        if ($calibration && $calibration['total'] >= 30 && $calibration['matched_pct'] >= 80) {
+            $this->rewards->grant($user, 'jujur-pada-diri');
+        }
+
+        return $earned;
     }
 
     private function applyMastery(User $user, Module $module, AssessmentAttempt $attempt, int $score, bool $passed): void
@@ -270,8 +319,10 @@ class AssessmentService
             ->unique();
 
         // Soal yang belum pernah keluar di ujian didahulukan; sisanya hanya pengisi.
-        $fresh = $pool->reject(fn ($q) => $seenBefore->contains($q->id))->shuffle();
-        $repeat = $pool->filter(fn ($q) => $seenBefore->contains($q->id))->shuffle();
+        // Soal latihan bawaan paket sudah pernah dilihat siswa di dalam modul, jadi diletakkan paling belakang.
+        $packageLast = fn (Collection $c) => $c->shuffle()->sortBy(fn ($q) => $q->source === 'package' ? 1 : 0)->values();
+        $fresh = $packageLast($pool->reject(fn ($q) => $seenBefore->contains($q->id)));
+        $repeat = $packageLast($pool->filter(fn ($q) => $seenBefore->contains($q->id)));
 
         $essays = $fresh->where('type', 'essay')->take(2)
             ->merge($repeat->where('type', 'essay'))->take(2);
@@ -435,6 +486,8 @@ class AssessmentService
             'note' => $graded['note'] ?? null,
             'explanation' => $item->explanation,
             'why_chosen' => $whyChosen ?: null,
+            'concept' => $item->concept_tag,
+            'stem' => \Illuminate\Support\Str::limit(strip_tags((string) $item->stem), 220),
         ];
     }
 

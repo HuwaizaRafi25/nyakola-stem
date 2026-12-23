@@ -140,7 +140,12 @@ class NyakolaFullSystemTest extends TestCase
             ->assertSee('Mode Pratinjau Mentor')
             ->assertSee('Debit Aliran Sungai');
 
-        // Mentor can update a diagnostic question cleanly
+        // Official modules belong to "Tim NYAKOLA": a mentor cannot edit them...
+        $qSolar = DiagnosticQuestion::where('module_id', $solar->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qSolar->id}", ['question_text' => 'Diubah tanpa hak'])->assertForbidden();
+
+        // ...but can edit questions of a module they own.
+        $solar->update(['author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
         $qSolar = DiagnosticQuestion::where('module_id', $solar->id)->firstOrFail();
         $this->patch("/mentor/soal/{$qSolar->id}", [
             'question_text' => $qSolar->question_text,
@@ -249,9 +254,9 @@ class NyakolaFullSystemTest extends TestCase
         $this->post("/admin/pengguna/{$admin->id}/peran", ['role' => 'student'])->assertRedirect();
         $this->assertEquals('admin', $admin->fresh()->role);
 
-        // 7. Disabling NYAKOLA_DEMO_LOGIN blocks one-click demo login with 403
+        // 7. Demo login is off by default; when off the route does not exist.
         config(['nyakola.demo_login_enabled' => false]);
         $this->post('/logout');
-        $this->post('/auth/demo/admin')->assertStatus(403);
+        $this->post('/auth/demo/admin')->assertNotFound();
     }
 }
