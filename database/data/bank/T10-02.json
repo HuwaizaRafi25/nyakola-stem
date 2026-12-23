@@ -1,0 +1,1140 @@
+{
+  "module": "T10-02",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Mengapa mencetak tiket bernomor sebelum mengambil nomor antrean bisa gagal?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Nomor selalu nol",
+          "Nilai kosong belum tentu nol."
+        ],
+        [
+          "Nomor belum tersedia",
+          ""
+        ],
+        [
+          "Mesin pasti rusak",
+          "Urutan saja sudah menjelaskan kegagalan."
+        ]
+      ],
+      "e": "Pencetak membutuhkan keluaran langkah pengambilan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Catatan waktu menunjukkan kirim 08.05, cek mutu 08.07. Apa masalahnya?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "Pemeriksaan terlambat",
+          ""
+        ],
+        [
+          "Dua menit terlalu cepat",
+          "Masalahnya urutan, bukan kecepatan."
+        ],
+        [
+          "Catatan pasti salah",
+          "Urutan kerja juga mungkin keliru."
+        ]
+      ],
+      "e": "Barang sudah dikirim sebelum dapat ditolak."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Saldo 20, kurangi 8 lalu bagi dua. Berapa hasilnya?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "6",
+          ""
+        ],
+        [
+          "12",
+          "Pembagian terlewat."
+        ],
+        [
+          "2",
+          "Pembagian dilakukan terlalu awal."
+        ]
+      ],
+      "e": "Dua belas dibagi dua."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "Urutan langkah",
+      "q": "Dua operator membaca daftar yang sama. Mana yang mencegah hasil pertama tertimpa?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "Simpan hasil dengan kode berbeda",
+          ""
+        ],
+        [
+          "Hapus hasil pertama",
+          "Informasinya hilang."
+        ],
+        [
+          "Simpan dua kali di tempat sama dengan penggantian",
+          "Tulisan kedua menimpa yang pertama."
+        ]
+      ],
+      "e": "Kode memisahkan dua hasil."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Pilih dua langkah yang memerlukan jumlah akhir belanja.",
+      "y": "multi",
+      "a": [
+        "B",
+        "C"
+      ],
+      "o": [
+        [
+          "Ambil nomor antrean",
+          "Nomor belum memerlukan transaksi."
+        ],
+        [
+          "Hitung kembalian",
+          ""
+        ],
+        [
+          "Cetak total pada nota",
+          ""
+        ],
+        [
+          "Baca kode barang pertama",
+          "Itu justru masukan sebelum total."
+        ]
+      ],
+      "e": "Kembalian dan nota akhir sama-sama menggunakan total."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Pilih dua tindakan untuk menelusuri kesalahan urutan.",
+      "y": "multi",
+      "a": [
+        "A",
+        "D"
+      ],
+      "o": [
+        [
+          "Catat keadaan setiap selesai satu langkah",
+          ""
+        ],
+        [
+          "Lihat warna tombol",
+          "Warna tidak menelusuri data."
+        ],
+        [
+          "Hapus catatan uji",
+          "Bukti lokasi kesalahan hilang."
+        ],
+        [
+          "Cari langkah pertama dengan prasyarat kosong",
+          ""
+        ]
+      ],
+      "e": "Jejak nilai menghubungkan kesalahan dengan instruksi tertentu."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "Urutan langkah",
+      "q": "Pseudokode harus menggunakan satu bahasa pemrograman tertentu.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Pseudokode mengutamakan kejelasan langkah tanpa sintaks bahasa tertentu."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Memindahkan cetak alamat sebelum pencatatan alamat aman bila alamat sebelumnya masih tersimpan, meski penerimanya berbeda.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Data lama dapat membuat cetakan tampak benar untuk penerima yang salah."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "Urutan langkah",
+      "q": "Urutan tindakan yang pasti berakhir masih dapat menghasilkan keluaran salah.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Berakhir dan benar merupakan dua syarat berbeda."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Membaca harga dan menghitung diskon dari harga itu dapat ditukar saat harga belum tersedia.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Perhitungan bergantung pada masukan yang belum dibaca."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Mengurangi 2 lalu mengurangi 3 setara dengan mengurangi 5 pada bilangan bulat.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Kedua perubahan mengurangi total lima."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Menyalin angka sebelum mengubah sumber mempertahankan nilai awal dalam salinan angka tersebut.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Salinan menerima angka yang ada pada saat penyalinan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Dari 18, bagi 3 lalu tambah 7. Berapa hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "13"
+        ],
+        "numeric": 13,
+        "tolerance": 0
+      },
+      "e": "Enam ditambah tujuh."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Stok 10. Ambil 4 lalu bagi sisa rata ke 3 kelas. Berapa tiap kelas?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2,
+        "tolerance": 0
+      },
+      "e": "Enam dibagi tiga."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "x awal 9. Simpan x ke y, lalu kurangi x sebesar 7. Berapa y?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9,
+        "tolerance": 0
+      },
+      "e": "Salinan dibuat sebelum pengurangan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Target akhir 19 setelah dikali dua lalu ditambah 3. Berapa masukan yang diperlukan?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Balik urutan dengan mengurangi tiga lalu membagi dua."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Hitung biaya 4 barang seharga 6 ribu satuan lalu potong 5 ribu. Jawab dalam ribu.",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "19"
+        ],
+        "numeric": 19,
+        "tolerance": 0
+      },
+      "e": "Empat kali enam dikurangi lima."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Dari 6, bandingkan tambah 4 lalu kali 3 dengan kali 3 lalu tambah 4. Berapa selisih mutlak?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Hasil pertama 30 dan kedua 22."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Peti berisi 24 buah. Sisihkan seperempat dari isi awal, lalu keluarkan 5 lagi. Sisa?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "13"
+        ],
+        "numeric": 13,
+        "tolerance": 0
+      },
+      "e": "Dua puluh empat dikurangi enam lalu lima."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Urutan langkah",
+      "q": "Baris 1 baca jumlah. Baris 2 cetak biaya. Baris 3 hitung biaya. Jika biaya belum tersedia, nomor baris gagal pertama?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2,
+        "tolerance": 0
+      },
+      "e": "Cetak membutuhkan hasil hitung yang baru ada di baris tiga."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Ada 2 kotak. Tambah 3 kotak lalu isi setiap kotak dengan 4 buku. Berapa buku?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20,
+        "tolerance": 0
+      },
+      "e": "Lima kotak kali empat buku."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Urutan langkah",
+      "q": "Nilai awal 11 disimpan, nilai aktif ditambah 4, lalu dikembalikan dari simpanan. Berapa nilai aktif?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11,
+        "tolerance": 0
+      },
+      "e": "Pemulihan menimpa lima belas dengan sebelas."
+    },
+    {
+      "t": 0,
+      "l": "C6",
+      "c": "Urutan langkah",
+      "q": "Susun alur peminjaman buku di perpustakaan SMA Bandung agar satu buku tidak diserahkan dua kali. Sertakan kasus gagal.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Baca kode buku dan cek status. Jika tersedia, catat peminjam dan ubah status sebelum menyerahkan. Tolak permintaan berikutnya selama status dipinjam.",
+        "rubric": [
+          "Memeriksa ketersediaan",
+          "Menempatkan pembaruan sebelum serah terima",
+          "Menjelaskan penolakan permintaan kedua"
+        ]
+      },
+      "e": "Baca kode buku dan cek status. Jika tersedia, catat peminjam dan ubah status sebelum menyerahkan. Tolak permintaan berikutnya selama status dipinjam."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "Urutan langkah",
+      "q": "Bank sampah di Bogor mencetak saldo sebelum menambahkan setoran. Tunjukkan dampak dan perbaikannya dengan angka.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Saldo 8 ditambah 3 semestinya 11. Cetak dahulu menampilkan 8. Hitung dan simpan 11 lalu cetak serta cocokkan dengan catatan.",
+        "rubric": [
+          "Menggunakan contoh konsisten",
+          "Menunjukkan selisih akibat urutan",
+          "Menjelaskan verifikasi"
+        ]
+      },
+      "e": "Saldo 8 ditambah 3 semestinya 11. Cetak dahulu menampilkan 8. Hitung dan simpan 11 lalu cetak serta cocokkan dengan catatan."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Jika nilai 75 harus diterima tetapi ditolak oleh aturan > 75, apa perubahan terkecil yang tetap menolak 74,9?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Pakai > 74",
+          "Nilai 74,9 ikut masuk."
+        ],
+        [
+          "Pakai ≥ 75",
+          ""
+        ],
+        [
+          "Pakai = 75 saja",
+          "Nilai di atas 75 terlewat."
+        ]
+      ],
+      "e": "Sama dengan batas masuk tanpa menerima pecahan di bawahnya."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Syarat X ≤ 3 dan Y ≥ 3 dipakai sebagai dua aturan terpisah pada nilai sama. Nilai mana menerima dua label?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "4",
+          "Hanya Y."
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "2",
+          "Hanya X."
+        ]
+      ],
+      "e": "Keduanya mencakup batas tiga."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Paket gratis ongkir jika biaya setidaknya 50 ribu. Biaya 49 ribu memperoleh apa?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Gratis",
+          "Batas belum tercapai."
+        ],
+        [
+          "Dua kategori",
+          "Aturan memiliki satu alternatif."
+        ],
+        [
+          "Ongkir biasa",
+          ""
+        ]
+      ],
+      "e": "Nilainya kurang satu ribu."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Suatu aturan menerima 0, 1, 2 dan menolak 3, 4. Mana yang cocok?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "x ≤ 3",
+          "Tiga justru ditolak."
+        ],
+        [
+          "x > 2",
+          "Keputusannya terbalik."
+        ],
+        [
+          "x < 3",
+          ""
+        ]
+      ],
+      "e": "Semua lima hasil cocok."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Pilih dua syarat setara dengan maksimal 9 untuk nilai bulat.",
+      "y": "multi",
+      "a": [
+        "B",
+        "C"
+      ],
+      "o": [
+        [
+          "x < 9",
+          "Sembilan hilang."
+        ],
+        [
+          "x ≤ 9",
+          ""
+        ],
+        [
+          "x < 10",
+          ""
+        ],
+        [
+          "x ≥ 9",
+          "Delapan hilang."
+        ]
+      ],
+      "e": "Tidak ada bilangan bulat di antara sembilan dan sepuluh."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Pilih dua data yang membedakan x > 2 dan x ≥ 4 pada domain pecahan.",
+      "y": "multi",
+      "a": [
+        "B",
+        "D"
+      ],
+      "o": [
+        [
+          "2",
+          "Keduanya salah."
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "4",
+          "Keduanya benar."
+        ],
+        [
+          "2,5",
+          ""
+        ]
+      ],
+      "e": "Nilai di atas dua tetapi kurang dari empat hanya lolos aturan pertama."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Kondisi ≤ 0 dan > 0 membagi semua bilangan tanpa celah.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Nol masuk kelompok pertama, setiap nilai positif masuk kedua."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Menguji 1 dan 9 cukup untuk membedakan batas < 5 dan < 6.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Keduanya menerima satu dan menolak sembilan. Uji lima."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "Percabangan",
+      "q": "Kata setidaknya berarti nilai yang lebih kecil dari batas diperbolehkan.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Setidaknya berarti batas bawah termasuk kesamaan."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Mengganti > dengan ≥ selalu mengubah keputusan setiap masukan.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Hanya nilai sama dengan batas yang berubah."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Dua syarat yang sama-sama menolak nol bisa memberi hasil berbeda pada satu.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Misalnya lebih dari nol dan lebih dari satu."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Alternatif dari berat kurang dari 2 adalah berat minimal 2 untuk data berat sah.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Kesamaan berada di alternatif."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Dari 1 sampai 10 bulat, berapa yang memenuhi > 6?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Tujuh hingga sepuluh."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Dari 3, 3, 5, 7, berapa data ditolak syarat minimal 4?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2,
+        "tolerance": 0
+      },
+      "e": "Kedua kemunculan tiga dihitung."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Pada data 0, 2, 2, 2, 4, berapa keputusan berubah bila < 2 menjadi ≤ 2?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Semua data yang sama dengan dua berubah."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Nilai bulat terbesar yang memenuhi x < 17?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "16"
+        ],
+        "numeric": 16,
+        "tolerance": 0
+      },
+      "e": "Satu di bawah tujuh belas."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Berapa bilangan bulat dari 4 sampai 9 termasuk kedua batas?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6,
+        "tolerance": 0
+      },
+      "e": "Selisih lima ditambah satu titik awal."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Aturan x ≥ b menerima 12 namun menolak 11. Berapa b jika bulat?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Batas lebih besar dari sebelas dan tidak melebihi dua belas."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Percabangan",
+      "q": "Jika berat > 3 dikenai 8 ribu dan lainnya 5 ribu, berapa biaya total untuk 3 dan 4 kg dalam ribu?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "13"
+        ],
+        "numeric": 13,
+        "tolerance": 0
+      },
+      "e": "Tiga membayar lima dan empat membayar delapan."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Dua pemeriksaan x < 6 dan x > 8 melewatkan berapa bilangan bulat?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Enam, tujuh dan delapan tidak diterima."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Percabangan",
+      "q": "Pada data 2, 5, 8, 10, nilai mana berpindah jika batas minimal turun dari 9 ke 7?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Delapan kini diterima, sepuluh tetap diterima."
+    },
+    {
+      "t": 1,
+      "l": "C6",
+      "c": "Percabangan",
+      "q": "Rancang uji penerimaan peserta lomba desa dengan batas maksimal 20 orang per tim. Beri tiga contoh dan alasan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Uji 19 dan 20 diterima, 21 ditolak. Aturan jumlah ≤ 20 menjaga agar tim pada batas tidak salah ditolak.",
+        "rubric": [
+          "Menyebut aturan",
+          "Menguji tiga posisi batas",
+          "Menjelaskan hasil tiap posisi"
+        ]
+      },
+      "e": "Uji 19 dan 20 diterima, 21 ditolak. Aturan jumlah ≤ 20 menjaga agar tim pada batas tidak salah ditolak."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "Percabangan",
+      "q": "Koperasi di Sleman memakai > 9 kg untuk tarif minimal 10 kg. Evaluasi bila timbangan menerima pecahan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Pada 9,5 kg tarif baru sudah aktif padahal belum 10. Gunakan ≥ 10 dan uji 9,5 serta 10.",
+        "rubric": [
+          "Memilih contoh pembeda",
+          "Menjelaskan tarif salah",
+          "Memperbaiki syarat"
+        ]
+      },
+      "e": "Pada 9,5 kg tarif baru sudah aktif padahal belum 10. Gunakan ≥ 10 dan uji 9,5 serta 10."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Mulai 5 dan kurangi 2 selama nilai positif. Mengapa hasil akhir tidak nol?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Mulai dari bilangan genap",
+          "Lima ganjil."
+        ],
+        [
+          "Langkah dua melewati nol",
+          ""
+        ],
+        [
+          "Berhenti pada satu",
+          "Satu masih positif."
+        ]
+      ],
+      "e": "Jejak 5, 3, 1, −1 berhenti saat negatif."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Keranjang 0 ditambah 3 sampai tepat 8. Apa risikonya?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Berhenti pada 6",
+          "Enam belum delapan."
+        ],
+        [
+          "Selalu berhenti pada 9",
+          "Aturan tidak menyebut melewati target."
+        ],
+        [
+          "Tidak pernah tepat 8",
+          ""
+        ]
+      ],
+      "e": "Kelipatan tiga melompati delapan."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "Perulangan",
+      "q": "Apa yang diperiksa sebelum blok selama dijalankan?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Warna peti",
+          "Tidak terkait dengan syarat hitungan."
+        ],
+        [
+          "Kebenaran kondisi",
+          ""
+        ],
+        [
+          "Nilai akhir pasti",
+          "Nilai itu belum tentu ada."
+        ]
+      ],
+      "e": "Blok dijalankan bila syarat masih benar."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Enam buah per putaran. Mana jejak jumlah dari nol yang sesuai?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "6, 12, 24",
+          "Penambahan kedua tidak tetap."
+        ],
+        [
+          "0, 1, 2",
+          "Ini penghitung putaran."
+        ],
+        [
+          "0, 6, 12",
+          ""
+        ]
+      ],
+      "e": "Tambah enam tiap langkah."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Pilih dua cara menjamin berhenti untuk penghitung dari nol tanpa gangguan lain.",
+      "y": "multi",
+      "a": [
+        "B",
+        "C"
+      ],
+      "o": [
+        [
+          "Turunkan satu selama kurang dari 8",
+          "Nilai menjauh dari delapan."
+        ],
+        [
+          "Batasi tepat delapan putaran",
+          ""
+        ],
+        [
+          "Naikkan satu selama kurang dari 8",
+          ""
+        ],
+        [
+          "Biarkan nol sampai sama dengan 8",
+          "Tidak ada kemajuan."
+        ]
+      ],
+      "e": "Batas tetap atau kemajuan menuju batas menjamin akhir."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Pilih dua rancangan yang menghasilkan 24 dari nol.",
+      "y": "multi",
+      "a": [
+        "C",
+        "D"
+      ],
+      "o": [
+        [
+          "Empat kali lima",
+          "Hanya dua puluh."
+        ],
+        [
+          "Dua kali sebelas",
+          "Hanya dua puluh dua."
+        ],
+        [
+          "Tiga kali delapan",
+          ""
+        ],
+        [
+          "Enam kali empat",
+          ""
+        ]
+      ],
+      "e": "Periksa jumlah kelompok dikali isi."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Dari nol dengan langkah dua, berhenti saat mencapai atau melewati 7 menghasilkan 8.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Enam masih kurang kemudian naik ke delapan."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "Perulangan",
+      "q": "Banyak putaran harus selalu positif.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Nol putaran sah dan mempertahankan nilai awal."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Dua putaran dengan isi berbeda pasti menghasilkan jumlah yang sama dengan dua kali isi pertama.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Isi 2 lalu 4 menghasilkan 6 bukan 4."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Jika jumlah awal 3 dan setiap putaran menambah 0, jumlah akhir tetap 3.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Penghitung bisa berubah tanpa tambahan muatan."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Penghitung yang naik dari nol selalu berhenti untuk kondisi selama penghitung ≥ 0.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Kondisi terus benar meski nilainya naik."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Nol putaran dan muatan nol memberi tambahan total sama.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Keduanya menambahkan nol, meski jumlah kegiatan dapat berbeda."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Mulai 6, tambahkan 5 per putaran sebanyak 4 kali. Hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "26"
+        ],
+        "numeric": 26,
+        "tolerance": 0
+      },
+      "e": "Enam ditambah dua puluh."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Target 35, awal 5, tambahan 6. Berapa putaran tepat?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Sisa tiga puluh dibagi enam."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Berapa kali penghitung 2 masuk blok selama kurang dari 8 jika naik 2?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Masuk pada 2, 4 dan 6."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Perlu 17 buah. Muat maksimal 4 per perjalanan, terakhir boleh kurang. Berapa perjalanan minimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Empat hanya membawa enam belas, perlu satu lagi."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Tujuh putaran menghasilkan 42 dari nol dengan muatan tetap. Isi per putaran?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6,
+        "tolerance": 0
+      },
+      "e": "Empat puluh dua dibagi tujuh."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Mulai 1. Selama kurang dari 13 tambahkan 5. Nilai akhir?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "16"
+        ],
+        "numeric": 16,
+        "tolerance": 0
+      },
+      "e": "Urutan 1, 6, 11, 16."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan",
+      "q": "Seratus paket dikurangi 8 setiap kali selama 9 putaran. Sisa?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "28"
+        ],
+        "numeric": 28,
+        "tolerance": 0
+      },
+      "e": "Seratus dikurangi tujuh puluh dua."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Penghitung mulai 5, turun satu selama ≥ 1. Berapa nilai setelah berhenti?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "0"
+        ],
+        "numeric": 0,
+        "tolerance": 0
+      },
+      "e": "Sesudah memproses satu, penghitung menjadi nol."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan",
+      "q": "Dari 0 tambah 2 sampai minimal 9. Berapa selisih hasil terhadap target?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1,
+        "tolerance": 0
+      },
+      "e": "Hasil sepuluh melampaui sembilan sebesar satu."
+    },
+    {
+      "t": 2,
+      "l": "C6",
+      "c": "Perulangan",
+      "q": "Gudang jeruk di Malang menyiapkan 23 jeruk dalam kantong maksimal 5. Rancang pengulangan tanpa kelebihan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Selama masih ada jeruk, ambil lima atau seluruh sisa jika kurang. Kurangi sisa setiap kali. Empat kantong penuh dan satu isi tiga menghabiskan 23.",
+        "rubric": [
+          "Menangani sisa",
+          "Menetapkan syarat berhenti",
+          "Memeriksa jumlah akhir"
+        ]
+      },
+      "e": "Selama masih ada jeruk, ambil lima atau seluruh sisa jika kurang. Kurangi sisa setiap kali. Empat kantong penuh dan satu isi tiga menghabiskan 23."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "Perulangan",
+      "q": "Panitia kelas ingin membagikan 19 paket dua per giliran sampai sisa tepat nol. Nilai aturan dan usulkan perbaikan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Sisa ganjil berakhir di satu lalu melewati nol. Bagikan dua selama sisa minimal dua, lalu satu jika tersisa.",
+        "rubric": [
+          "Menjelaskan kegagalan",
+          "Menangani giliran terakhir",
+          "Menunjukkan akhir yang benar"
+        ]
+      },
+      "e": "Sisa ganjil berakhir di satu lalu melewati nol. Bagikan dua selama sisa minimal dua, lalu satu jika tersisa."
+    }
+  ]
+}

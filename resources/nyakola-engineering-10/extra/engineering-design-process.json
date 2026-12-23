@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Kebutuhan berbeda dari solusi",
+          "p": [
+            "Jika pengguna meminta jalur yang mudah dilalui, kebutuhan mereka adalah akses, bukan bentuk jembatan tertentu. Menentukan bentuk sebelum memahami kebutuhan dapat membuat tim mengabaikan alternatif yang lebih sesuai.",
+            "Pengamatan, wawancara dan pengukuran membantu mengubah dugaan menjadi data. Catat siapa pengguna, kapan dan bagaimana jalur digunakan, serta kondisi lokasi. Satu pengguna belum tentu mewakili semuanya."
+          ]
+        },
+        {
+          "h": "Kriteria dan batasan bekerja bersama",
+          "p": [
+            "Kriteria keberhasilan menunjukkan apa yang harus dicapai, misalnya panjang model minimal 5 m. Batasan membatasi pilihan, misalnya bahan maksimal 6 m. Keduanya perlu angka, satuan, dan arah batas agar hasil dapat diuji.",
+            "Pisahkan syarat wajib dari preferensi. Rancangan yang paling menarik tidak lulus jika gagal memenuhi fungsi wajib. Jika dua syarat tidak mungkin dipenuhi bersamaan, laporkan konflik dan periksa data atau sumber daya."
+          ]
+        },
+        {
+          "h": "Mengapa ada dua tumpuan?",
+          "p": [
+            "Pada model virtual ini, panjang minimum P = C + 2 × T, karena selain menutup celah C, model harus memiliki bagian tumpuan T di masing-masing sisi. Jika panjang bahan B membatasi pilihan, nilai P harus berada di antara C + 2T dan B, termasuk kedua batas.",
+            "Rumus ini hanya spesifikasi panjang model virtual, bukan perhitungan kekuatan, stabilitas, atau keamanan jembatan sungguhan."
+          ]
+        },
+        {
+          "h": "Spesifikasi yang dapat diperiksa ulang",
+          "p": [
+            "Tuliskan kebutuhan, sumber data, kriteria, batasan, dan cara mengukur dalam catatan yang sama. Misalnya: pengguna memerlukan jalur lintasan model, ukuran celah ditetapkan dari pengukuran virtual, panjang diukur dengan skala Studio.",
+            "Bila dua hasil pengukuran berbeda, periksa titik ukur dan ulangi. Jangan memilih angka yang paling nyaman hanya agar rancangan tampak berhasil."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Model saluran air memiliki celah virtual 4,8 m dan tumpuan 0,6 m pada setiap sisi. Bahan maksimum 6,5 m. Apakah tersedia panjang yang memenuhi kedua batas?",
+          "steps": [
+            "P minimum = 4,8 + 2 × 0,6 = 6 m.",
+            "Bahan maksimum 6,5 m, jadi rentang layak 6–6,5 m.",
+            "Pilih salah satu nilai pada rentang; panjang saja belum menilai kekuatan."
+          ],
+          "ans": "Ya, panjang 6–6,5 m memenuhi spesifikasi panjang virtual."
+        },
+        {
+          "q": "Bahan model 5,4 m dan tumpuan 0,4 m setiap sisi. Hasil survei virtual menunjukkan celah 4,9 m. Apakah rencana layak secara panjang?",
+          "steps": [
+            "P minimum = 4,9 + 0,8 = 5,7 m.",
+            "Batas bahan 5,4 m, lebih kecil daripada 5,7 m.",
+            "Kekurangan = 5,7 − 5,4 = 0,3 m."
+          ],
+          "ans": "Tidak; perlu meninjau bahan atau alternatif setelah memverifikasi data."
+        }
+      ],
+      "life": "Saat OSIS merencanakan tempat penyimpanan tas, mereka perlu menanyakan jumlah tas, ukuran, dan ruang yang tersedia sebelum memilih bentuk. Ukuran rak model dan anggaran menjadi spesifikasi terukur, bukan sekadar keinginan 'rapi'."
+    },
+    {
+      "sections": [
+        {
+          "h": "Alternatif memperluas ruang pilihan",
+          "p": [
+            "Perancangan bukan mencari gagasan pertama yang muncul. Buat beberapa sketsa dengan fungsi sama, lalu bandingkan ukuran, penggunaan material, biaya dan hasil uji. Alasan pemilihan lebih kuat jika ada kandidat pembanding.",
+            "Sketsa membantu memeriksa gagasan sebelum merakit, sedangkan prototipe mengubah gagasan menjadi model yang bisa diamati dan diuji. Prototipe awal tidak harus terlihat seperti produk akhir."
+          ]
+        },
+        {
+          "h": "Mengapa kinerja dan biaya bisa bertentangan?",
+          "p": [
+            "Dalam Studio, biaya virtual B = 30 + 6n dan skor virtual S = 40 + 10n, dengan n bilangan bulat 0 sampai 5. Menambah penguat menaikkan skor, tetapi juga menggunakan sumber daya.",
+            "Target skor minimal 70 berarti n ≥ 3, sedangkan anggaran maksimal 54 berarti n ≤ 4. Maka n = 3 dan n = 4 sama-sama layak. Jika tujuan menghemat biaya, pilih n = 3; jika tujuan memaksimalkan skor dalam batas dana, pilih n = 4."
+          ]
+        },
+        {
+          "h": "Bandingkan berdasarkan tujuan",
+          "p": [
+            "Gunakan kriteria yang sama untuk semua alternatif. Jika alternatif berbiaya rendah gagal skor minimum, harga rendah tidak membuatnya layak. Jika dua pilihan sama-sama layak, gunakan tujuan tambahan seperti biaya minimal atau skor terbesar.",
+            "Skor dalam Studio adalah parameter pembelajaran, bukan satuan kekuatan fisik. Kenaikan 10 poin per penguat adalah aturan model, bukan hukum material nyata."
+          ]
+        },
+        {
+          "h": "Catatan prototipe membantu perbaikan",
+          "p": [
+            "Beri setiap rancangan identitas, sketsa, ukuran, jumlah penguat, perkiraan biaya dan tujuan uji. Catatan ini berguna ketika tim ingin mengulangi hasil atau menelusuri penyebab kegagalan.",
+            "Simpan alternatif yang gagal beserta alasannya. Kegagalan pada model awal menjadi informasi untuk memilih perubahan berikutnya."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Anggaran model 48 kredit, target skor minimal 65. Berapa jumlah penguat minimum yang memenuhi keduanya?",
+          "steps": [
+            "S = 40 + 10n ≥ 65, sehingga n ≥ 2,5.",
+            "Karena n bilangan bulat, pilih minimal n = 3.",
+            "Biaya = 30 + 6 × 3 = 48; skor = 70."
+          ],
+          "ans": "Tiga penguat; biaya 48 kredit dan skor 70."
+        },
+        {
+          "q": "Model diberi target skor minimal 80 dengan anggaran 60. Bandingkan n = 4 dan n = 5 bila dana cadangan diprioritaskan.",
+          "steps": [
+            "n = 4: biaya 54, skor 80, cadangan 6.",
+            "n = 5: biaya 60, skor 90, cadangan 0.",
+            "Keduanya memenuhi syarat, tetapi n = 4 menyisakan lebih banyak dana."
+          ],
+          "ans": "Pilih empat penguat jika dana cadangan adalah tujuan."
+        }
+      ],
+      "life": "Kelompok pelajar dapat membuat prototipe tempat pensil dari karton bekas dengan dua bentuk berbeda. Keduanya diuji untuk kapasitas dan penggunaan karton. Bentuk terbaik adalah yang memenuhi kebutuhan dalam batas bahan, bukan yang paling rumit."
+    },
+    {
+      "sections": [
+        {
+          "h": "Uji adil mengisolasi pengaruh satu faktor",
+          "p": [
+            "Variabel bebas adalah faktor yang diubah, seperti jumlah penguat. Variabel terikat adalah keluaran yang diukur, seperti indeks perubahan bentuk virtual. Variabel kontrol, seperti beban dan aturan pengukuran, dipertahankan sama.",
+            "Jika dua faktor berubah sekaligus, penyebab perbedaan tidak dapat dipastikan. Catat kondisi uji untuk setiap percobaan agar orang lain bisa mengikuti prosedur."
+          ]
+        },
+        {
+          "h": "Membaca indeks virtual",
+          "p": [
+            "Studio mendefinisikan I = 60/(2+n) untuk beban tetap 60 poin dan jumlah penguat n. Indeks makin rendah ketika n makin besar. Pada model ini indeks lebih kecil dianggap lebih baik.",
+            "Ambang I ≤ 15 menghasilkan n ≥ 2. Batas biaya 54 menghasilkan n ≤ 4. Oleh karena itu n = 2, 3, atau 4 memenuhi dua syarat uji Topik III ini. Ini berbeda dengan kriteria skor pada Topik II; bila kedua topik diberlakukan sekaligus, irisan pilihan adalah n = 3 atau 4."
+          ]
+        },
+        {
+          "h": "Evaluasi harus memeriksa semua kriteria",
+          "p": [
+            "Bandingkan keluaran dengan ambang yang sudah ditetapkan sebelum uji. Lolos satu kriteria belum berarti lulus semua. Catat nilai, satuan atau label virtual, dan alasan keputusan. Jangan menggeser target karena hasil yang tidak diharapkan.",
+            "Jika muncul hasil aneh, periksa cara pengukuran dan ulangi dengan kondisi sama. Jika uji virtual deterministik menghasilkan angka sama, itu menunjukkan konsistensi aturan model, bukan bukti keandalan dunia nyata."
+          ]
+        },
+        {
+          "h": "Iterasi berbasis bukti",
+          "p": [
+            "Gunakan pola: temukan kriteria yang gagal, ajukan dugaan penyebab, ubah rancangan secara terukur, uji ulang dalam kondisi yang sama, lalu bandingkan hasil. Simpan versi sebelumnya.",
+            "Kesimpulan harus sesuai cakupan uji. Model virtual ini tidak menguji kekuatan jembatan nyata. Struktur sungguhan membutuhkan penilaian profesional yang mencakup material, beban, fondasi dan lingkungan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Prototipe virtual memiliki n = 0, indeks maksimum yang diizinkan 12, biaya maksimum 48 kredit. Berapa penguat minimum setelah iterasi?",
+          "steps": [
+            "60/(2+n) ≤ 12, maka 2+n ≥ 5 dan n ≥ 3.",
+            "Untuk n = 3, indeks = 12 dan biaya = 48.",
+            "Keduanya tepat memenuhi batas."
+          ],
+          "ans": "Tambahkan tiga penguat; indeks 12, biaya 48 kredit."
+        },
+        {
+          "q": "Tim mencatat n = 2 dan indeks 15, tetapi menginginkan indeks maksimal 10. Berapa tambahan penguat dan biaya?",
+          "steps": [
+            "60/(2+n) ≤ 10 → n ≥ 4.",
+            "Tambahan penguat = 4 − 2 = 2.",
+            "Tambahan biaya = 2 × 6 = 12 kredit; total biaya 54."
+          ],
+          "ans": "Dua penguat tambahan, 12 kredit, indeks akhir 10."
+        }
+      ],
+      "life": "Dalam kegiatan sekolah, siswa dapat membandingkan model wadah alat tulis sebelum dan setelah menambah sekat. Isi, permukaan, dan prosedur uji tetap sama; hasil dilaporkan sebagai bukti model, bukan jaminan bahwa semua wadah di dunia nyata akan bekerja sama."
+    }
+  ]
+}

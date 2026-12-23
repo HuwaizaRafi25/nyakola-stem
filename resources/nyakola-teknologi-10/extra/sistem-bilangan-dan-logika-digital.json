@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Mengapa pangkat dua?",
+          "p": [
+            "Setiap posisi baru memiliki dua pilihan untuk tiap kombinasi lama. Dengan n bit ada 2 pangkat n kombinasi. Dari nol, nilai terbesarnya satu kurang dari jumlah kombinasi."
+          ]
+        },
+        {
+          "h": "Cara menyusun",
+          "p": [
+            "Untuk 10, ambil 8 sehingga sisa 2. Lewati 4, ambil 2 dan lewati 1. Hasilnya 1010. Pastikan setiap bobot hanya dipakai sekali."
+          ]
+        },
+        {
+          "h": "Nol dan satu",
+          "p": [
+            "Bit paling kanan menentukan ganjil atau genap karena semua bobot lain genap. Mengubah satu bit dari satu ke nol mengurangi nilai sebesar bobotnya."
+          ]
+        },
+        {
+          "h": "Batas lebar",
+          "p": [
+            "Menggeser ke kiri satu posisi sambil menambah nol di kanan menggandakan nilai jika tersedia cukup tempat. Jika empat bit tidak cukup, laporkan kelebihan kapasitas."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Baca 1001 sebagai bilangan desimal.",
+          "steps": [
+            "Ambil bobot 8 dan 1.",
+            "Abaikan dua posisi tengah."
+          ],
+          "ans": "9."
+        },
+        {
+          "q": "Berapa bit minimum untuk 20 pilihan?",
+          "steps": [
+            "Empat bit memberi 16 kemungkinan.",
+            "Lima bit memberi 32."
+          ],
+          "ans": "5 bit."
+        }
+      ],
+      "life": "Pada panel kebun sekolah, kode zona 0000 bisa berarti zona pertama bila penomoran dimulai dari nol."
+    },
+    {
+      "sections": [
+        {
+          "h": "Membagi dari kanan",
+          "p": [
+            "Jika jumlah bit bukan kelipatan empat, tambahkan nol di paling kiri. Contoh 10101 menjadi 0001 0101. Menambah nol di kanan justru mengubah nilai."
+          ]
+        },
+        {
+          "h": "Konversi balik",
+          "p": [
+            "Ganti setiap digit dengan empat bit, termasuk nol di awal tiap kelompok. 30 berarti 0011 0000 dalam biner, bukan 110."
+          ]
+        },
+        {
+          "h": "Dari desimal",
+          "p": [
+            "Bagi bilangan dengan 16. Untuk nilai 0 sampai 255, hasil bagi bulat memberi digit tinggi dan sisanya memberi digit rendah. Ubah angka 10 sampai 15 menjadi A sampai F."
+          ]
+        },
+        {
+          "h": "Peralihan",
+          "p": [
+            "Sesudah 0F, digit rendah kembali nol dan digit tinggi naik satu. Hasilnya 10. Dua digit paling besar FF atau 255."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Bagaimana menulis 47 dalam heksadesimal?",
+          "steps": [
+            "47 = 2 × 16 + 15.",
+            "Lima belas dilambangkan F."
+          ],
+          "ans": "2F."
+        },
+        {
+          "q": "Apa biner dari B3?",
+          "steps": [
+            "B bernilai 11 yaitu 1011.",
+            "Tiga ditulis 0011."
+          ],
+          "ans": "1011 0011."
+        }
+      ],
+      "life": "Pada tampilan warna digital, pasangan FF sering dipakai untuk menyatakan intensitas maksimum satu kanal delapan bit."
+    },
+    {
+      "sections": [
+        {
+          "h": "Empat baris lengkap",
+          "p": [
+            "Urutkan 00, 01, 10, 11. Untuk AND, keluaran berturut-turut 0, 0, 0, 1. Untuk OR, keluaran 0, 1, 1, 1. Masukan berbeda membantu membedakan aturan."
+          ]
+        },
+        {
+          "h": "NOT pada sensor",
+          "p": [
+            "NOT G bernilai satu saat terang. NOT O bernilai satu saat kosong. Tentukan dahulu sensor mana yang dibalik. Dua pembalikan pada sinyal yang sama mengembalikan nilai awal."
+          ]
+        },
+        {
+          "h": "Gabungan gerbang",
+          "p": [
+            "Kerjakan bagian dalam kurung dahulu. Pada G AND (NOT O), balik O lalu gabungkan dengan G. Hasilnya satu hanya saat gelap dan kosong."
+          ]
+        },
+        {
+          "h": "Mencari kesalahan",
+          "p": [
+            "Jika keluaran berbeda dari harapan, periksa arti satu dan nol, urutan sensor, lalu gerbang. Bandingkan tabel lengkap agar satu contoh kebetulan benar tidak menipu."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Apa hasil NOT (G OR O) pada 01?",
+          "steps": [
+            "OR menerima satu sinyal aktif sehingga hasil sementara 1.",
+            "Balik hasil itu."
+          ],
+          "ans": "0."
+        },
+        {
+          "q": "Kapan (NOT G) AND O aktif?",
+          "steps": [
+            "NOT G membutuhkan G = 0.",
+            "AND juga mensyaratkan O = 1."
+          ],
+          "ans": "Hanya pada 01."
+        }
+      ],
+      "life": "Pada maket taman sekolah, LED dapat menunjukkan aturan lampu tanpa perlu menyambungkan rangkaian ke listrik rumah."
+    }
+  ]
+}

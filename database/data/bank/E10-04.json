@@ -1,0 +1,1539 @@
+{
+  "module": "E10-04",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "sumber energi",
+      "q": "Apa perbedaan mendasar energi angin dan minyak bumi?",
+      "a": "A",
+      "e": "Terbarukan berkaitan dengan laju pemulihan sumber.",
+      "o": [
+        [
+          "Angin diperbarui secara alami pada skala waktu manusia, minyak bumi terbentuk sangat lama",
+          ""
+        ],
+        [
+          "Angin tidak mengandung energi",
+          "Gerak udara membawa energi kinetik."
+        ],
+        [
+          "Minyak selalu diperbarui dalam satu hari",
+          "Pembentukannya memerlukan waktu geologis."
+        ],
+        [
+          "Angin tidak pernah berubah",
+          "Kecepatan angin bervariasi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "daya dan energi",
+      "q": "Dua panel menghasilkan daya yang sama tetapi lama operasi berbeda. Apa yang dapat berbeda?",
+      "a": "D",
+      "e": "Energi adalah daya dikali durasi ekuivalen.",
+      "o": [
+        [
+          "Satuan daya menjadi jam",
+          "Daya tetap W."
+        ],
+        [
+          "Massa sumber energi pasti sama",
+          "Tidak dapat disimpulkan."
+        ],
+        [
+          "Daya adalah energi total",
+          "Keduanya berbeda."
+        ],
+        [
+          "Energi total yang dihasilkan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "profil energi",
+      "q": "Panel A 100 W selama 6 jam ekuivalen, B 200 W selama 3 jam. Bandingkan energi ideal hariannya.",
+      "a": "C",
+      "e": "100×6=200×3=600 Wh.",
+      "o": [
+        [
+          "A dua kali B",
+          "Dayanya setengah."
+        ],
+        [
+          "Tidak bisa dibandingkan",
+          "Daya dan durasi diketahui."
+        ],
+        [
+          "Sama, 0,6 kWh",
+          ""
+        ],
+        [
+          "B dua kali A",
+          "Durasinya setengah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "data lokasi",
+      "q": "Lokasi A 5 jam ekuivalen pada hari cerah dan 1 jam saat mendung. B 3 jam pada kedua hari. Panel sama. Apa kesimpulan dua hari itu?",
+      "a": "B",
+      "e": "Jumlah jam ekuivalen sama; variasinya berbeda.",
+      "o": [
+        [
+          "Keduanya punya profil identik",
+          "A bervariasi."
+        ],
+        [
+          "Total sama, tetapi A lebih berubah-ubah",
+          ""
+        ],
+        [
+          "A selalu unggul",
+          "A lebih rendah saat mendung."
+        ],
+        [
+          "B menghasilkan lebih banyak total",
+          "Keduanya 6 jam ekuivalen."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "evaluasi sumber",
+      "q": "Sekolah memiliki data angin hanya dari satu sore kencang. Teman menyimpulkan angin selalu lebih andal daripada surya. Apa respons tepat?",
+      "a": "A",
+      "e": "Potensi dan keandalan membutuhkan data representatif.",
+      "o": [
+        [
+          "Kumpulkan profil angin dan surya lebih lama dengan kondisi sebanding",
+          ""
+        ],
+        [
+          "Setujui karena satu sore cukup",
+          "Sampel tidak mewakili variasi harian."
+        ],
+        [
+          "Angin pasti tidak berguna",
+          "Belum cukup bukti."
+        ],
+        [
+          "Pilih sumber dengan nama paling modern",
+          "Tidak menilai potensi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "kebutuhan energi",
+      "q": "Lampu 40 W digunakan 5 jam, kipas 60 W digunakan 2 jam. Manakah memakai energi harian lebih besar?",
+      "a": "D",
+      "e": "Bandingkan energi, bukan daya saja.",
+      "o": [
+        [
+          "Kipas karena watt lebih besar",
+          "Durasi kipas lebih pendek."
+        ],
+        [
+          "Sama",
+          "Lampu 200 Wh, kipas 120 Wh."
+        ],
+        [
+          "Tidak dapat dihitung",
+          "Daya dan durasi tersedia."
+        ],
+        [
+          "Lampu",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "kelayakan potensi",
+      "q": "Panel A 150 W, 4 jam ekuivalen; B 250 W, 2 jam. Target 0,55 kWh per hari. Pilih berdasarkan data ideal.",
+      "a": "C",
+      "e": "Hitung P×t/1000 dan bandingkan kebutuhan.",
+      "o": [
+        [
+          "Keduanya",
+          "B gagal target."
+        ],
+        [
+          "Tidak ada",
+          "A menghasilkan 0,6 kWh."
+        ],
+        [
+          "A",
+          ""
+        ],
+        [
+          "B",
+          "0,5 kWh kurang dari target."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "biomassa",
+      "q": "Mengapa penggunaan biomassa tetap perlu pengelolaan sumber?",
+      "a": "B",
+      "e": "Terbarukan tidak otomatis berarti tanpa dampak atau tak terbatas.",
+      "o": [
+        [
+          "Biomassa sama dengan panas bumi",
+          "Sumbernya berbeda."
+        ],
+        [
+          "Pengambilan tidak boleh melampaui pemulihan jika ingin berkelanjutan",
+          ""
+        ],
+        [
+          "Biomassa tidak pernah tumbuh lagi",
+          "Sumber biologis dapat tumbuh."
+        ],
+        [
+          "Biomassa selalu tanpa emisi",
+          "Pengolahan dan pembakaran bisa berdampak."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit potensi surya",
+      "q": "Panel 400 W mendapat 2,5 jam ekuivalen tanpa rugi tambahan. Pilih kesimpulan.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "E=0,4×2,5=1 kWh.",
+      "o": [
+        [
+          "Daya 1 kW selama sehari",
+          "1 kWh adalah energi."
+        ],
+        [
+          "Listrik otomatis tersedia setiap jam",
+          "Profil keluaran berubah."
+        ],
+        [
+          "Energi harian ideal 1 kWh",
+          ""
+        ],
+        [
+          "Daya acuan 0,4 kW",
+          ""
+        ],
+        [
+          "Jika jam ekuivalen turun separuh, energi turun separuh",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "data sumber",
+      "q": "Untuk membandingkan potensi surya dan angin wilayah sekolah, pilih data relevan.",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Data lokasi, waktu, dan teknologi diperlukan.",
+      "o": [
+        [
+          "Harga satu panel saja",
+          "Tidak cukup membandingkan sumber."
+        ],
+        [
+          "Jam matahari ekuivalen pada periode setara",
+          ""
+        ],
+        [
+          "Profil angin pada waktu yang representatif",
+          ""
+        ],
+        [
+          "Karakteristik teknologi yang akan dibandingkan",
+          ""
+        ],
+        [
+          "Nama jalan sekolah saja",
+          "Tidak menunjukkan potensi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C5",
+      "c": "audit klaim",
+      "q": "Teman mengatakan energi terbarukan selalu menghasilkan listrik tanpa henti dan tanpa dampak. Pilih koreksi.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Sifat terbarukan berbeda dari ketersediaan dan dampak.",
+      "o": [
+        [
+          "Keluaran dapat berubah menurut kondisi sumber",
+          ""
+        ],
+        [
+          "Lokasi dan konstruksi dapat menimbulkan dampak",
+          ""
+        ],
+        [
+          "Ketersediaan perlu dibandingkan dengan waktu kebutuhan",
+          ""
+        ],
+        [
+          "Semua sumber terbarukan sama sepanjang hari",
+          "Profil berbeda."
+        ],
+        [
+          "Terbarukan berarti tidak perlu peralatan",
+          "Konversi membutuhkan teknologi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C2",
+      "c": "klasifikasi sumber",
+      "q": "Pilih sumber yang umumnya terbarukan pada skala waktu manusia.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Sumber ini diperbarui oleh proses alam, dengan kondisi setempat bervariasi.",
+      "o": [
+        [
+          "Angin",
+          ""
+        ],
+        [
+          "Aliran air yang dipulihkan siklus air",
+          ""
+        ],
+        [
+          "Batu bara",
+          "Pembentukan sangat lama."
+        ],
+        [
+          "Minyak bumi",
+          "Cadangan fosil terbentuk sangat lama."
+        ],
+        [
+          "Sinar matahari",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "satuan energi",
+      "q": "Watt menyatakan daya, sedangkan watt-jam menyatakan energi.",
+      "a": "B",
+      "e": "Watt-jam adalah hasil kali daya dan waktu."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "durasi ekuivalen",
+      "q": "Jika panel yang sama memperoleh dua kali jam ekuivalen tanpa rugi tambahan, energi harian ideal menjadi dua kali lipat.",
+      "a": "B",
+      "e": "Energi ideal sebanding jam ekuivalen."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "variasi sumber",
+      "q": "Dua tempat dengan total energi surya harian sama pasti memiliki keluaran listrik yang sama pada setiap jam.",
+      "a": "S",
+      "e": "Total tidak menyatakan profil waktu."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "dampak",
+      "q": "Sumber terbarukan dapat memiliki dampak lingkungan dari pembangunan dan operasi.",
+      "a": "B",
+      "e": "Terbarukan tidak sama dengan tanpa dampak."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "konversi energi",
+      "q": "Energi listrik 750 Wh setara berapa kWh?",
+      "a": {
+        "accepted": [
+          "0.75",
+          "0.75 kWh"
+        ],
+        "numeric": 0.75,
+        "tolerance": 0.001
+      },
+      "e": "750/1000=0,75."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "durasi ekuivalen",
+      "q": "Panel 250 W menghasilkan 1,25 kWh ideal sehari. Berapa jam ekuivalen?",
+      "a": {
+        "accepted": [
+          "5",
+          "5 jam"
+        ],
+        "numeric": 5,
+        "tolerance": 0.001
+      },
+      "e": "1250 Wh/250 W=5 jam."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "daya panel",
+      "q": "Target energi 1,2 kWh dalam 6 jam ekuivalen. Berapa daya panel ideal (W)?",
+      "a": {
+        "accepted": [
+          "200",
+          "200 W"
+        ],
+        "numeric": 200,
+        "tolerance": 0.001
+      },
+      "e": "1200/6=200 W."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih energi",
+      "q": "Panel ideal 0,3 kW, lokasi A 2,5 jam, B 4 jam. Berapa selisih energi harian (kWh)?",
+      "a": {
+        "accepted": [
+          "0.45",
+          "0.45 kWh"
+        ],
+        "numeric": 0.45,
+        "tolerance": 0.001
+      },
+      "e": "0,3×(4−2,5)=0,45."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "energi kebutuhan",
+      "q": "Dua lampu masing-masing 15 W menyala 4 jam. Berapa konsumsi total (Wh)?",
+      "a": {
+        "accepted": [
+          "120",
+          "120 Wh"
+        ],
+        "numeric": 120,
+        "tolerance": 0.001
+      },
+      "e": "2×15×4=120."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "defisit",
+      "q": "Kebutuhan model 1,5 kWh/hari. Panel 0,4 kW memperoleh 3 jam ekuivalen. Berapa kekurangan energi ideal (kWh)?",
+      "a": {
+        "accepted": [
+          "0.3",
+          "0.3 kWh"
+        ],
+        "numeric": 0.3,
+        "tolerance": 0.001
+      },
+      "e": "Produksi 0,4×3=1,2; kekurangan 1,5−1,2=0,3."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancang survei sumber",
+      "q": "OSIS SMA ingin membandingkan potensi surya untuk dua area sekolah di Jawa Barat. Rancang pengumpulan data dan perhitungan awal dengan panel acuan sama.",
+      "a": {
+        "model_answer": "Catat jam matahari ekuivalen pada kedua area selama periode representatif, termasuk kondisi cerah/mendung dan bayangan. Gunakan daya panel acuan sama dan hitung E=P(kW)×t untuk tiap hari. Bandingkan rata-rata dan variasi, catat rugi nyata belum dimodelkan.",
+        "rubric": [
+          "Menentukan data lokasi dan waktu",
+          "Menjaga spesifikasi panel sama",
+          "Menggunakan rumus energi",
+          "Mempertimbangkan variasi dan batas model"
+        ]
+      },
+      "e": "Survei membedakan potensi perkiraan dan produksi nyata."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "evaluasi pilihan",
+      "q": "Sekolah membandingkan panel A 0,2 kW dengan 5 jam ekuivalen dan B 0,4 kW dengan 2 jam. Kebutuhan harian model 0,9 kWh. Nilai pilihan dan keterbatasan data.",
+      "a": {
+        "model_answer": "A=1,0 kWh memenuhi, B=0,8 kWh tidak. Pilih A menurut data ideal. Daya acuan lebih tinggi tidak selalu menghasilkan energi harian lebih besar. Data jam ekuivalen, rugi, dan profil kebutuhan perlu diperiksa sebelum keputusan nyata.",
+        "rubric": [
+          "Menghitung A",
+          "Menghitung B",
+          "Memeriksa kebutuhan",
+          "Menjelaskan keterbatasan model"
+        ]
+      },
+      "e": "Pilihan awal berbasis energi harian, bukan hanya watt."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "konversi",
+      "q": "Pada mikrohidro, turbin berfungsi untuk?",
+      "a": "A",
+      "e": "Turbin meneruskan energi mekanik ke generator.",
+      "o": [
+        [
+          "Mengubah sebagian energi aliran air menjadi putaran mekanik",
+          ""
+        ],
+        [
+          "Menyimpan seluruh air",
+          "Fungsi utamanya mengambil energi aliran."
+        ],
+        [
+          "Mengubah listrik menjadi cahaya",
+          "Itu fungsi beban lampu."
+        ],
+        [
+          "Menciptakan air",
+          "Air merupakan sumber energi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "debit dan tinggi",
+      "q": "Dua model hidro: A Q=2 L/s, H=4 m; B Q=4 L/s, H=2 m. Efisiensi sama. Bandingkan daya listrik ideal.",
+      "a": "D",
+      "e": "Q×H sama untuk kedua model.",
+      "o": [
+        [
+          "A dua kali B",
+          "Debit A setengah."
+        ],
+        [
+          "B dua kali A",
+          "Tinggi B setengah."
+        ],
+        [
+          "Tidak bisa dibandingkan",
+          "ρ, g, η sama dan QH sama."
+        ],
+        [
+          "Sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "audit satuan",
+      "q": "Siswa memasukkan debit 2 L/s sebagai 2 m³/s ke rumus SI. Apa dampaknya?",
+      "a": "C",
+      "e": "2 L/s=0,002 m³/s.",
+      "o": [
+        [
+          "Tidak berubah",
+          "Satuan perlu dikonversi."
+        ],
+        [
+          "Daya jadi nol",
+          "Debit tidak nol."
+        ],
+        [
+          "Daya terhitung 1000 kali terlalu besar",
+          ""
+        ],
+        [
+          "Daya 1000 kali terlalu kecil",
+          "Angka input justru terlalu besar."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "batas aliran",
+      "q": "Model A memerlukan 2 L/s untuk 36 W, B 3 L/s untuk 54 W. Target 35 W dan batas pengambilan 2,5 L/s. Pilih.",
+      "a": "B",
+      "e": "Pemilihan memperhatikan kebutuhan daya dan kendala aliran.",
+      "o": [
+        [
+          "Tidak ada",
+          "A memenuhi kedua syarat."
+        ],
+        [
+          "A",
+          ""
+        ],
+        [
+          "B",
+          "Debit 3 melebihi batas."
+        ],
+        [
+          "Keduanya",
+          "B gagal batas air."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "rugi daya",
+      "q": "Daya air dua model 100 W. A menghasilkan 55 W, B 75 W. Apa perbedaan yang didukung data?",
+      "a": "A",
+      "e": "Rugi daya = Pmasuk − Pkeluar.",
+      "o": [
+        [
+          "Rugi daya A 45 W, B 25 W",
+          ""
+        ],
+        [
+          "A lebih efisien",
+          "A menghasilkan porsi lebih kecil."
+        ],
+        [
+          "B menghasilkan energi dari nol",
+          "Daya air 100 W tersedia."
+        ],
+        [
+          "Rugi keduanya sama",
+          "Keluaran berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "pemilahan konsep",
+      "q": "Pengamatan daya listrik 54 W selama 2 jam. Teman menulis hasil energi 54 Wh. Apa koreksi?",
+      "a": "D",
+      "e": "E=P×t=54×2.",
+      "o": [
+        [
+          "Energi 27 Wh",
+          "Durasi dikalikan, bukan dibagi."
+        ],
+        [
+          "Energi tetap 54 W",
+          "W adalah satuan daya."
+        ],
+        [
+          "Energi 0,54 kWh",
+          "108 Wh=0,108 kWh."
+        ],
+        [
+          "Energi 108 Wh",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "evaluasi klaim",
+      "q": "Model mikrohidro diklaim menghasilkan 120 W dari daya air 100 W tanpa sumber lain. Apa yang seharusnya dilakukan?",
+      "a": "C",
+      "e": "120/100=120%, tidak sesuai neraca energi model.",
+      "o": [
+        [
+          "Hapus catatan masukan",
+          "Tidak menyelesaikan ketidaksesuaian."
+        ],
+        [
+          "Nyatakan pasti benar karena terbarukan",
+          "Sifat sumber tidak mengubah kekekalan energi."
+        ],
+        [
+          "Periksa perhitungan, satuan dan pengukuran karena efisiensi melebihi 100%",
+          ""
+        ],
+        [
+          "Terima karena generator menambah energi",
+          "Generator tidak menciptakan energi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "fotovoltaik",
+      "q": "Panel fotovoltaik menghasilkan listrik dari energi apa?",
+      "a": "B",
+      "e": "Fotovoltaik mengonversi cahaya menjadi listrik.",
+      "o": [
+        [
+          "Energi suara",
+          "Bukan masukan utama panel."
+        ],
+        [
+          "Energi cahaya",
+          ""
+        ],
+        [
+          "Energi putaran turbin",
+          "Panel fotovoltaik tidak memerlukan turbin."
+        ],
+        [
+          "Energi kimia batu bara",
+          "Tidak memakai pembakaran batu bara langsung."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit hidro",
+      "q": "Model g=10, ρ=1000, H=2 m, Q=5 L/s, η=0,5. Pilih hasil konsisten.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "ρgQH=100 W, keluaran 0,5×100.",
+      "o": [
+        [
+          "Daya listrik 50 W",
+          ""
+        ],
+        [
+          "Daya air 100000 W",
+          "Konversi liter terlewat."
+        ],
+        [
+          "Rugi daya nol",
+          "η hanya 50%."
+        ],
+        [
+          "Q=0,005 m³/s",
+          ""
+        ],
+        [
+          "Daya air 100 W",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "kontrol hidro",
+      "q": "Untuk menguji pengaruh debit pada daya listrik model, pilih yang dibuat tetap.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Daya menjadi sebanding dengan Q bila faktor lain tetap.",
+      "o": [
+        [
+          "Debit",
+          "Variabel bebas."
+        ],
+        [
+          "Daya listrik",
+          "Variabel hasil."
+        ],
+        [
+          "Tinggi jatuh air",
+          ""
+        ],
+        [
+          "Efisiensi konversi",
+          ""
+        ],
+        [
+          "ρ dan g",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C5",
+      "c": "dampak dan data",
+      "q": "Sebelum menilai konsep mikrohidro di desa, pilih pemeriksaan yang berguna selain daya puncak.",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Kelayakan perlu potensi yang representatif dan batas pemanfaatan.",
+      "o": [
+        [
+          "Anggap semua air bebas diambil",
+          "Mengabaikan pengguna dan lingkungan."
+        ],
+        [
+          "Debit pada musim berbeda",
+          ""
+        ],
+        [
+          "Kebutuhan aliran bagi ekosistem dan pengguna lain",
+          ""
+        ],
+        [
+          "Tinggi jatuh air yang tersedia",
+          ""
+        ],
+        [
+          "Hanya debit pada satu hari hujan",
+          "Tidak mewakili variasi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C2",
+      "c": "rantai konversi",
+      "q": "Pilih pasangan teknologi dan perubahan energi yang tepat.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Setiap komponen mempunyai peran pada rantai konversi.",
+      "o": [
+        [
+          "Turbin angin: gerak udara menjadi putaran",
+          ""
+        ],
+        [
+          "Generator: mekanik menjadi listrik",
+          ""
+        ],
+        [
+          "Fotovoltaik: cahaya menjadi listrik",
+          ""
+        ],
+        [
+          "Generator: listrik menjadi debit sungai",
+          "Tidak menciptakan aliran air."
+        ],
+        [
+          "Turbin air: listrik menjadi sinar matahari",
+          "Bukan prosesnya."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "efisiensi",
+      "q": "Efisiensi 60% dalam rumus daya listrik digunakan sebagai 0,6.",
+      "a": "B",
+      "e": "Persen dibagi 100."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "debit",
+      "q": "Jika debit model turun separuh dan tinggi digandakan, efisiensi tetap, daya ideal tetap.",
+      "a": "B",
+      "e": "Produk QH tidak berubah."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "daya listrik",
+      "q": "Pada model dengan daya air sama, efisiensi lebih rendah menghasilkan daya listrik lebih besar.",
+      "a": "S",
+      "e": "P listrik=η×P air."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "satuan",
+      "q": "Debit mengukur volume fluida yang lewat per satuan waktu.",
+      "a": "B",
+      "e": "Misalnya L/s atau m³/s."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "debit",
+      "q": "Debit 1500 mL/s setara berapa L/s?",
+      "a": {
+        "accepted": [
+          "1.5",
+          "1.5 L/s"
+        ],
+        "numeric": 1.5,
+        "tolerance": 0.001
+      },
+      "e": "1500/1000=1,5."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "daya air",
+      "q": "ρ=1000 kg/m³, g=10 m/s², Q=3 L/s, H=4 m. Berapa daya air (W)?",
+      "a": {
+        "accepted": [
+          "120",
+          "120 W"
+        ],
+        "numeric": 120,
+        "tolerance": 0.001
+      },
+      "e": "1000×10×0,003×4=120."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "efisiensi",
+      "q": "Masukan mekanik generator 250 W, keluaran 200 W. Berapa efisiensi dalam persen?",
+      "a": {
+        "accepted": [
+          "80",
+          "80 %"
+        ],
+        "numeric": 80,
+        "tolerance": 0.001
+      },
+      "e": "200/250×100=80%."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "tinggi jatuh",
+      "q": "Model ρ=1000, g=10, debit 2 L/s, η=0,5 menghasilkan 40 W. Berapa tinggi jatuh (m)?",
+      "a": {
+        "accepted": [
+          "4",
+          "4 m"
+        ],
+        "numeric": 4,
+        "tolerance": 0.001
+      },
+      "e": "H=40/(1000×10×0,002×0,5)=4."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih daya",
+      "q": "Model daya air 160 W, efisiensi naik dari 50% menjadi 75% pada debit dan tinggi tetap. Berapa peningkatan daya listrik (W)?",
+      "a": {
+        "accepted": [
+          "40",
+          "40 W"
+        ],
+        "numeric": 40,
+        "tolerance": 0.001
+      },
+      "e": "160×(0,75−0,5)=40."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancang uji mikrohidro",
+      "q": "Kelompok sains sekolah merancang simulasi mikrohidro dengan tinggi 2 m, η=0,5, g=10, ρ=1000. Target 40 W, debit maksimum 5 L/s. Tentukan debit layak dan rencana uji.",
+      "a": {
+        "model_answer": "Setiap L/s memberi 10 W listrik. Minimum 4 L/s, sehingga 4–5 L/s layak. Uji 3, 4, 5 L/s sambil menjaga tinggi dan efisiensi; prediksi 30, 40, 50 W. Ini model, bukan izin pengambilan air nyata.",
+        "rubric": [
+          "Konversi L/s tepat",
+          "Menentukan rentang debit",
+          "Merancang variasi dan kontrol",
+          "Menyebut batas model"
+        ]
+      },
+      "e": "Debit memenuhi target tanpa melewati batas simulasi."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "evaluasi data lokasi",
+      "q": "Dalam studi virtual desa, lokasi A Q=4 L/s, H=2 m dan B Q=2 L/s, H=5 m; η=0,6, g=10, ρ=1000. B dinilai lebih unggul karena daya ideal. Tinjau klaim dan sebut data tambahan.",
+      "a": {
+        "model_answer": "A daya air 80 W, listrik 48 W. B daya air 100 W, listrik 60 W. B lebih besar pada kondisi tersebut, tetapi kesimpulan keseluruhan perlu data musiman, kebutuhan aliran, lokasi dan dampak. Tidak langsung berarti B terbaik nyata.",
+        "rubric": [
+          "Menghitung daya A",
+          "Menghitung daya B",
+          "Menilai klaim terbatas",
+          "Menjelaskan dua data tambahan"
+        ]
+      },
+      "e": "Daya sesaat hanya salah satu kriteria lokasi."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "kebutuhan listrik",
+      "q": "Mengapa kebutuhan kWh/hari saja belum cukup untuk menentukan pasokan listrik setiap saat?",
+      "a": "B",
+      "e": "Profil waktu membantu melihat kecocokan produksi dan kebutuhan.",
+      "o": [
+        [
+          "Konsumsi selalu nol malam hari",
+          "Beban dapat berjalan malam."
+        ],
+        [
+          "Waktu produksi dan konsumsi dapat berbeda",
+          ""
+        ],
+        [
+          "Energi harian tidak bisa dihitung",
+          "Dapat dihitung."
+        ],
+        [
+          "Semua sumber menghasilkan konstan",
+          "Keluaran dapat berubah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "miks energi",
+      "q": "Empat unit model: surya 0,6 kWh dan angin 0,3 kWh. Campuran X 1 surya, 3 angin; Y 2 surya, 2 angin. Berapa selisih energi Y terhadap X?",
+      "a": "A",
+      "e": "Y 1,8; X 1,5; selisih 0,3.",
+      "o": [
+        [
+          "0,3 kWh",
+          ""
+        ],
+        [
+          "0,6 kWh",
+          "Satu penggantian memberi 0,6−0,3."
+        ],
+        [
+          "0,9 kWh",
+          "Itu energi tiga angin."
+        ],
+        [
+          "1,8 kWh",
+          "Itu total Y, bukan selisih."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "biaya miks",
+      "q": "Model empat unit: surya 3 kredit, angin 2 kredit. Anggaran 9 kredit. Mengapa dua surya dan dua angin gagal?",
+      "a": "D",
+      "e": "6+4=10, kurang dana 1 kredit.",
+      "o": [
+        [
+          "Biaya 8 kredit",
+          "Dua surya biaya 6 dan angin 4."
+        ],
+        [
+          "Energi menjadi nol",
+          "Campuran tetap menghasilkan energi."
+        ],
+        [
+          "Jumlah unit 5",
+          "Jumlah sebenarnya 4."
+        ],
+        [
+          "Biaya 10 kredit melebihi anggaran",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "target ganda",
+      "q": "Model alternatif A 1,4 kWh, 7 kredit; B 1,8 kWh, 9 kredit; C 2 kWh, 11 kredit. Target ≥1,7 dan batas 10 kredit. Pilih.",
+      "a": "C",
+      "e": "B memenuhi energi dan anggaran.",
+      "o": [
+        [
+          "C",
+          "Biaya melebihi batas."
+        ],
+        [
+          "Semua",
+          "A dan C gagal syarat berbeda."
+        ],
+        [
+          "B",
+          ""
+        ],
+        [
+          "A",
+          "Energi kurang."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "profil waktu",
+      "q": "Model menghasilkan 2 kWh siang hari dan nol malam; beban malam memerlukan 0,5 kWh. Apa yang belum diselesaikan oleh total harian cukup?",
+      "a": "B",
+      "e": "Total harian tidak menjamin kecocokan setiap waktu.",
+      "o": [
+        [
+          "Anggaran pasti habis",
+          "Tidak ada data biaya."
+        ],
+        [
+          "Ketersediaan energi saat malam",
+          ""
+        ],
+        [
+          "Jumlah energi siang selalu nol",
+          "Produksi 2 kWh."
+        ],
+        [
+          "Daya panel pasti lebih rendah dari lampu",
+          "Tidak ada data daya."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "dampak lokasi",
+      "q": "Dua solusi memiliki energi dan biaya model sama. Salah satunya mengganggu penggunaan lahan bersama. Apa keputusan yang bertanggung jawab?",
+      "a": "A",
+      "e": "Evaluasi meliputi sosial dan lingkungan.",
+      "o": [
+        [
+          "Tinjau dampak dan kebutuhan masyarakat sebelum memilih",
+          ""
+        ],
+        [
+          "Pilih acak",
+          "Ada perbedaan dampak relevan."
+        ],
+        [
+          "Abaikan pengguna lahan",
+          "Kebutuhan setempat penting."
+        ],
+        [
+          "Semua terbarukan pasti tanpa dampak",
+          "Teknologi tetap berdampak."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "analisis pasokan",
+      "q": "Kebutuhan 1,8 kWh/hari. Produksi model hari cerah 2,1 dan hari mendung 1,5. Apa kesimpulan?",
+      "a": "D",
+      "e": "Hitung produksi dikurangi kebutuhan per hari.",
+      "o": [
+        [
+          "Keduanya surplus",
+          "Hari mendung kurang."
+        ],
+        [
+          "Keduanya defisit",
+          "Hari cerah lebih."
+        ],
+        [
+          "Keluaran sama",
+          "Nilainya berbeda."
+        ],
+        [
+          "Hari cerah surplus 0,3, hari mendung defisit 0,3 kWh",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "penyimpanan energi",
+      "q": "Apa fungsi penyimpanan dalam konsep sistem energi?",
+      "a": "C",
+      "e": "Penyimpanan dapat membantu mengatasi perbedaan waktu pasokan dan kebutuhan.",
+      "o": [
+        [
+          "Menjamin tidak ada rugi",
+          "Penyimpanan memiliki rugi dan batas kapasitas."
+        ],
+        [
+          "Membuat sumber selalu konstan",
+          "Sumber masih bervariasi."
+        ],
+        [
+          "Menyediakan kemungkinan menggunakan energi yang disimpan pada waktu berbeda",
+          ""
+        ],
+        [
+          "Menciptakan listrik tanpa masukan",
+          "Perlu energi sebelumnya."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit campuran",
+      "q": "Dalam model empat unit, 2 surya dan 2 angin. Surya 0,6 kWh/3 kredit, angin 0,3/2. Pilih hasil.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Jumlahkan energi dan biaya tiap jenis.",
+      "o": [
+        [
+          "Energi 1,8 kWh",
+          ""
+        ],
+        [
+          "Biaya 10 kredit",
+          ""
+        ],
+        [
+          "Ganti satu surya dengan angin menghemat 1 kredit",
+          ""
+        ],
+        [
+          "Energi 2,4 kWh",
+          "Itu empat surya."
+        ],
+        [
+          "Biaya 8 kredit",
+          "Itu empat angin."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "perbandingan kebutuhan",
+      "q": "Model A menghasilkan 2 kWh siang saja; B 1 kWh siang dan 1 kWh malam. Beban malam 0,8 kWh. Pilih kesimpulan.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Profil produksi penting selain total harian.",
+      "o": [
+        [
+          "B punya keluaran malam yang cukup berdasarkan total malam",
+          ""
+        ],
+        [
+          "A perlu solusi waktu pasokan untuk beban malam",
+          ""
+        ],
+        [
+          "A otomatis memenuhi beban malam",
+          "Tidak berproduksi malam."
+        ],
+        [
+          "B pasti memenuhi setiap menit",
+          "Data per waktu lebih rinci masih perlu."
+        ],
+        [
+          "Total harian A dan B sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C5",
+      "c": "pemilihan teknologi",
+      "q": "Pilih data yang perlu dipertimbangkan dalam pilihan solusi energi sekolah.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "Pilihan rekayasa menggunakan beberapa kriteria.",
+      "o": [
+        [
+          "Biaya, lahan dan dampak",
+          ""
+        ],
+        [
+          "Nama teknologi terkenal saja",
+          "Popularitas bukan kriteria kelayakan."
+        ],
+        [
+          "Daya puncak sebagai satu-satunya data",
+          "Belum mencakup energi, biaya dan waktu."
+        ],
+        [
+          "Kebutuhan dan pola pemakaian",
+          ""
+        ],
+        [
+          "Potensi sumber serta variasi waktu",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C2",
+      "c": "miks sumber",
+      "q": "Apa alasan menggunakan lebih dari satu jenis sumber energi?",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Diversifikasi dapat membantu, tetapi bukan jaminan pasokan.",
+      "o": [
+        [
+          "Menghilangkan semua biaya",
+          "Peralatan memerlukan sumber daya."
+        ],
+        [
+          "Menciptakan energi tanpa sumber",
+          "Tidak sesuai kekekalan energi."
+        ],
+        [
+          "Menyebarkan ketergantungan pada sumber berbeda",
+          ""
+        ],
+        [
+          "Memanfaatkan perbedaan potensi waktu atau lokasi",
+          ""
+        ],
+        [
+          "Menjamin selalu ada daya tanpa pengujian",
+          "Profil tetap perlu diuji."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "anggaran model",
+      "q": "Kredit di Studio adalah satuan biaya virtual, bukan harga rupiah peralatan nyata.",
+      "a": "B",
+      "e": "Model menggunakan angka skenario pembelajaran."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "target gabungan",
+      "q": "Jika campuran memenuhi target energi tetapi melebihi anggaran wajib, campuran tersebut belum lulus semua kriteria.",
+      "a": "B",
+      "e": "Kedua batas wajib terpenuhi."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "pasokan",
+      "q": "Jika produksi harian sama dengan kebutuhan harian, tidak mungkin terjadi kekurangan pada jam tertentu.",
+      "a": "S",
+      "e": "Waktu produksi bisa tidak sejalan dengan kebutuhan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "dampak",
+      "q": "Pemilihan energi terbarukan tetap perlu meninjau dampak sosial serta lingkungan.",
+      "a": "B",
+      "e": "Terbarukan bukan bebas dampak."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "biaya unit",
+      "q": "Model memakai 5 unit angin masing-masing 2 kredit. Berapa biaya total (kredit)?",
+      "a": {
+        "accepted": [
+          "10",
+          "10 kredit"
+        ],
+        "numeric": 10,
+        "tolerance": 0.001
+      },
+      "e": "5×2=10."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "energi sisa",
+      "q": "Produksi model 2,4 kWh, konsumsi 1,7 kWh. Berapa surplus harian (kWh)?",
+      "a": {
+        "accepted": [
+          "0.7",
+          "0.7 kWh"
+        ],
+        "numeric": 0.7,
+        "tolerance": 0.001
+      },
+      "e": "2,4−1,7=0,7."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C4",
+      "c": "batas anggaran",
+      "q": "Ada empat unit, surya 3 kredit dan angin 2 kredit. Anggaran 10 kredit. Berapa unit surya maksimum?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 unit"
+        ],
+        "numeric": 2,
+        "tolerance": 0.001
+      },
+      "e": "Biaya 8+s≤10 sehingga s≤2."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C4",
+      "c": "defisit campuran",
+      "q": "Campuran 1 surya (0,6 kWh) dan 3 angin (0,3 kWh/unit) harus mencapai 1,9 kWh. Berapa defisitnya (kWh)?",
+      "a": {
+        "accepted": [
+          "0.4",
+          "0.4 kWh"
+        ],
+        "numeric": 0.4,
+        "tolerance": 0.001
+      },
+      "e": "Produksi 0,6+0,9=1,5; target−produksi=0,4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "kebutuhan harian",
+      "q": "Sistem sekolah menggunakan 0,55 kWh pagi, 0,4 siang, dan 0,35 malam. Total energi harian (kWh)?",
+      "a": {
+        "accepted": [
+          "1.3",
+          "1.3 kWh"
+        ],
+        "numeric": 1.3,
+        "tolerance": 0.001
+      },
+      "e": "0,55+0,4+0,35=1,3."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancang miks energi",
+      "q": "Dalam simulasi koperasi sekolah disediakan 5 unit total. Surya menghasilkan 0,6 kWh dengan biaya 3 kredit, angin 0,3 kWh dengan biaya 2 kredit. Target 2,3 kWh, anggaran 13 kredit. Usulkan komposisi dan evaluasi.",
+      "a": {
+        "model_answer": "Jika s unit surya, energi=1,5+0,3s, biaya=10+s. Energi≥2,3 mensyaratkan s≥3 (bilangan bulat); biaya≤13 mensyaratkan s≤3. Pilih 3 surya dan 2 angin; energi 2,4 kWh, biaya 13. Periksa profil harian sebelum klaim keandalan.",
+        "rubric": [
+          "Menyusun persamaan energi",
+          "Menyusun persamaan biaya",
+          "Menentukan komposisi dan verifikasi",
+          "Menyatakan keterbatasan total harian"
+        ]
+      },
+      "e": "Satu komposisi memenuhi kedua batas virtual."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "menilai keputusan",
+      "q": "Desa pada skenario belajar membandingkan sistem A 2 kWh/hari, biaya 10 kredit, produksi dominan siang; B 1,9 kWh/hari, biaya 11 kredit, sebagian malam. Target total 1,8 kWh dan biaya maksimal 11. Apakah A pasti lebih baik? Jelaskan.",
+      "a": {
+        "model_answer": "A dan B lolos energi dan biaya model. A lebih hemat kredit dan total lebih besar, tetapi B mungkin lebih cocok jika beban malam besar. Perlu profil konsumsi/produksi, dampak dan opsi penyimpanan sebelum memilih. Data harian saja tidak membuktikan A pasti lebih baik.",
+        "rubric": [
+          "Memeriksa dua kriteria A dan B",
+          "Mengidentifikasi keunggulan A",
+          "Menjelaskan potensi manfaat B",
+          "Menentukan data tambahan"
+        ]
+      },
+      "e": "Alternatif layak dibandingkan menurut kebutuhan pengguna, bukan hanya total."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Sudut acuan",
+          "p": [
+            "Depan dan samping mengikuti posisi sudut yang dipilih; miring tetap di depan sudut siku-siku."
+          ]
+        },
+        {
+          "h": "Kesebangunan",
+          "p": [
+            "Segitiga dengan sudut sama sebangun, sehingga perbandingan panjang sisi selalu sama meski skala berbeda."
+          ]
+        },
+        {
+          "h": "Memilih rasio",
+          "p": [
+            "Sin menghubungkan depan dan miring, cos samping dan miring, tan depan dan samping. Pilih rasio yang memuat besaran diketahui dan dicari."
+          ]
+        },
+        {
+          "h": "Sudut istimewa",
+          "p": [
+            "Segitiga sama sisi yang dibagi dua menghasilkan rasio 30° dan 60°. Segitiga siku-siku sama kaki menghasilkan rasio 45°."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Segitiga miring 26 dan depan 10, cari samping dan cos.",
+          "steps": [
+            "Samping=√(676−100)=24.",
+            "Cos=24/26."
+          ],
+          "ans": "12/13."
+        },
+        {
+          "q": "Jika samping 9 cm dan A=45°, cari depan dan miring.",
+          "steps": [
+            "tan45°=1, depan=9.",
+            "miring=√(81+81)."
+          ],
+          "ans": "9 cm dan 9√2 cm."
+        }
+      ],
+      "life": "Siswa sekolah dapat memeriksa bentuk segitiga pada model rangka prakarya dengan rasio yang sama pada berbagai ukuran."
+    },
+    {
+      "sections": [
+        {
+          "h": "Koordinat lingkaran",
+          "p": [
+            "Pada radius 1, proyeksi horizontal = cos θ dan vertikal = sin θ. x²+y²=1 menghasilkan identitas."
+          ]
+        },
+        {
+          "h": "Ukuran radian",
+          "p": [
+            "Satu radian menyatakan panjang busur sama dengan radius. Satu putaran 2π radian atau 360°."
+          ]
+        },
+        {
+          "h": "Tanda kuadran",
+          "p": [
+            "Sin mengikuti tanda y, cos tanda x, tan rasio y/x. Titik di sumbu tidak masuk kuadran."
+          ]
+        },
+        {
+          "h": "Periodisitas",
+          "p": [
+            "Tambah atau kurangi kelipatan 360° untuk titik yang sama. Tangen tidak sah pada cos nol."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan cos dan sin 210°.",
+          "steps": [
+            "Acuan 30°, kuadran III.",
+            "Keduanya negatif."
+          ],
+          "ans": "cos=−√3/2; sin=−1/2."
+        },
+        {
+          "q": "Ubah 7π/6 ke derajat dan tentukan sin.",
+          "steps": [
+            "Kalikan 180/π: 210°.",
+            "Sin kuadran III, acuan 30°."
+          ],
+          "ans": "−1/2."
+        }
+      ],
+      "life": "Pada praktik elektronika dan gelombang, fase dapat dilukiskan sebagai rotasi lingkaran satuan untuk memahami tanda dan pengulangan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Acuan sudut",
+          "p": [
+            "Elevasi diukur dari garis mendatar mata. Jika alat mengukur dari vertikal, gunakan sudut komplemen untuk tangen."
+          ]
+        },
+        {
+          "h": "Jarak mendatar",
+          "p": [
+            "Sisi samping adalah jarak horizontal. Jarak sepanjang garis pandang adalah miring dan menggunakan sinus untuk beda tinggi."
+          ]
+        },
+        {
+          "h": "Tinggi mata",
+          "p": [
+            "Hasil d tan θ hanya beda tinggi terhadap mata. Untuk objek di atas mata pada tanah datar, tambahkan e."
+          ]
+        },
+        {
+          "h": "Pengulangan",
+          "p": [
+            "Periksa sudut, tinggi mata, dan jarak; hasil dari beberapa posisi membantu menilai konsistensi. Medan miring butuh koreksi."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Mata 1,6 m, jarak 9 m, elevasi 45°. Cari tinggi.",
+          "steps": [
+            "Beda tinggi 9×1=9 m.",
+            "Tambah 1,6 m."
+          ],
+          "ans": "10,6 m."
+        },
+        {
+          "q": "Puncak 8 m, mata 2 m, elevasi 30°. Cari jarak.",
+          "steps": [
+            "Beda tinggi 6 m.",
+            "d=6/tan30°."
+          ],
+          "ans": "6√3 m."
+        }
+      ],
+      "life": "Pengukuran sederhana dari lokasi aman di halaman sekolah membantu menaksir tinggi objek tanpa menyentuh atau memanjatnya."
+    }
+  ]
+}
