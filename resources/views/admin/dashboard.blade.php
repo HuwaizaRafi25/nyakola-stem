@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@php $title ??= 'Panel Admin · NYAKOLA'; @endphp
 
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-10">

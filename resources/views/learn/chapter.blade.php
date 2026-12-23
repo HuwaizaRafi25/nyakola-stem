@@ -217,6 +217,8 @@
             </section>
         @endif
 
+        @include('learn.partials.chapter-extra')
+
         @if($chapter->key_takeaway)
             <div class="p-6 rounded-3xl nyakola-surface-mint border-l-4 border-nyakola-fresh flex items-center gap-4">
                 <div class="w-12 h-12 rounded-2xl bg-nyakola-paper p-1.5 border border-nyakola-fresh/15 shrink-0">
@@ -273,12 +275,7 @@
 </div>
 @endsection
 
-@push('styles')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
-@endpush
-
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
     function chapterReader() {
         return {
@@ -347,50 +344,5 @@
         }
     }
 
-    @if(!($isPreviewMode ?? false))
-    (function () {
-        const tourKey = 'nyakola_tour_chapter_v1_' + @json((string) (auth()->id() ?? 'guest'));
-        document.addEventListener('DOMContentLoaded', () => {
-            if (typeof window.driver === 'undefined') return;
-            if (localStorage.getItem(tourKey)) return;
-            if (document.body.classList.contains('reduced-motion')) return;
-            localStorage.setItem(tourKey, '1');
-            const steps = [
-                {
-                    element: '#chapter-reading-body',
-                    popover: {
-                        title: 'Ruang Baca Fokus Bebas Distraksi',
-                        description: 'Materi dipecah bertahap dilengkapi contoh terungkap bertahap agar mudah dicerna tanpa menumpuk rumus.'
-                    }
-                },
-                {
-                    element: '#tour-chapter-audio',
-                    popover: {
-                        title: 'Dengarkan Narasi Bahasa Indonesia',
-                        description: 'Lebih nyaman menyimak sambil membaca? Klik tombol ini untuk mengaktifkan suara pembaca bab.'
-                    }
-                },
-                {
-                    element: '#tour-chapter-toc',
-                    popover: {
-                        title: 'Pindah Bab & Panah Keyboard',
-                        description: 'Buka daftar bab di sini atau tekan tombol panah kiri/kanan pada keyboard untuk berpindah bab cepat.'
-                    }
-                }
-            ].filter((s) => document.querySelector(s.element));
-            if (!steps.length) return;
-            setTimeout(() => {
-                window.driver.js.driver({
-                    showProgress: true,
-                    nextBtnText: 'Lanjut',
-                    prevBtnText: 'Kembali',
-                    doneBtnText: 'Selamat Membaca',
-                    popoverClass: 'nyakola-tour-theme',
-                    steps,
-                }).drive();
-            }, 700);
-        });
-    })();
-    @endif
 </script>
 @endpush

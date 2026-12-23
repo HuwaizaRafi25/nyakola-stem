@@ -1,0 +1,82 @@
+{
+  "topics": [
+    {
+      "sections": [
+        { "h": "Dari Aristoteles ke Galileo ke Newton", "p": [
+          "Selama hampir dua ribu tahun, orang mengikuti pendapat Aristoteles: benda hanya bergerak selama didorong, dan berhenti jika dorongannya hilang. Galileo menguji pendapat itu dengan bola di bidang miring. Makin licin permukaannya, makin jauh bola menggelinding. Ia menyimpulkan bahwa tanpa gesekan, bola akan terus bergerak.",
+          "Newton merumuskan temuan itu sebagai Hukum I dalam bukunya <i>Principia</i> (1687). Benda berhenti bukan karena \"kehabisan dorongan\", melainkan karena ada gaya yang menghentikannya, misalnya gesekan."
+        ]},
+        { "h": "Inersia sebanding dengan massa", "p": [
+          "Inersia adalah kecenderungan benda mempertahankan keadaan geraknya. Makin besar massa, makin besar inersia. Mendorong truk yang mogok jauh lebih berat daripada mendorong sepeda, dan menghentikan truk yang melaju juga jauh lebih sulit."
+        ]},
+        { "h": "Seimbang tidak selalu berarti diam", "p": [
+          "ΣF = 0 berlaku untuk dua keadaan. <b>Seimbang statis</b>: benda diam, seperti buku di meja yang beratnya diimbangi gaya normal meja. <b>Seimbang dinamis</b>: benda bergerak lurus dengan kecepatan tetap, seperti mobil di jalan tol yang gaya dorong mesinnya sama dengan gesekan ditambah hambatan udara.",
+          "Jadi, jika kamu melihat benda bergerak lurus dengan kecepatan tetap, kesimpulannya adalah gaya-gayanya seimbang. Bukan \"ada gaya total ke depan\"."
+        ]},
+        { "h": "Menghitung resultan gaya", "p": [
+          "Pilih arah positif, misalnya kanan dan atas. Tulis setiap gaya dengan tandanya, lalu jumlahkan. Tinjau setiap sumbu terpisah: gaya mendatar tidak bisa menyeimbangkan gaya tegak."
+        ]}
+      ],
+      "examples": [
+        { "q": "Lift bermassa total 500 kg naik dengan kecepatan tetap (g = 10 m/s²). Berapa tegangan kabelnya?",
+          "steps": ["Kecepatan tetap berarti a = 0, sehingga ΣF = 0.", "Gaya ke atas (tegangan T) = gaya ke bawah (berat w).", "T = w = m·g = 500 × 10 = 5.000 N."],
+          "ans": "5.000 N. Sama besar seperti saat lift diam." },
+        { "q": "Peti didorong 40 N ke kanan dan 25 N ke kiri, tetapi peti tetap diam. Berapa gaya gesek lantai pada peti?",
+          "steps": ["Peti diam berarti ΣF = 0.", "Tanpa gesekan, resultannya 40 − 25 = 15 N ke kanan.", "Gesekan harus 15 N ke kiri supaya ΣF = 0."],
+          "ans": "15 N ke kiri" }
+      ],
+      "life": "Sabuk pengaman dan sandaran kepala di mobil ada karena inersia: saat mobil berhenti mendadak, tubuhmu tetap melaju. Hal yang sama terjadi saat karpet ditepuk agar debunya lepas, atau gagang palu dihentakkan ke lantai agar kepala palu masuk lebih rapat."
+    },
+    {
+      "sections": [
+        { "h": "Arti a = ΣF ÷ m", "p": [
+          "Jika gaya-gaya tidak seimbang, benda mengalami percepatan searah resultan gayanya. Gaya dua kali lebih besar menghasilkan percepatan dua kali lebih besar. Massa dua kali lebih besar menghasilkan percepatan setengahnya."
+        ]},
+        { "h": "Satu newton itu seberapa?", "p": [
+          "1 N adalah gaya yang memberi percepatan 1 m/s² pada benda bermassa 1 kg. Kira-kira sama dengan gaya untuk mengangkat sebuah apel kecil (sekitar 100 g)."
+        ]},
+        { "h": "Massa dan berat", "p": [
+          "Massa (kg) adalah banyaknya zat dan nilainya sama di mana pun. Berat (N) adalah gaya gravitasi pada benda: w = m·g. Di Bumi g ≈ 10 m/s², sehingga benda 5 kg beratnya 50 N. Di Bulan g ≈ 1,6 m/s², sehingga benda yang sama beratnya hanya 8 N, padahal massanya tetap 5 kg."
+        ]},
+        { "h": "Langkah menyelesaikan soal Hukum II", "p": [
+          "1) Gambar bendanya dan semua gaya yang bekerja padanya (diagram gaya bebas). 2) Pilih arah positif, biasanya arah gerak. 3) Tulis ΣF = m·a untuk setiap sumbu. 4) Jika diminta kecepatan atau jarak, lanjutkan dengan persamaan GLBB dari modul Kinematika."
+        ]}
+      ],
+      "examples": [
+        { "q": "Nadia (60 kg) berdiri di atas timbangan di dalam lift yang dipercepat ke atas 2 m/s² (g = 10 m/s²). Berapa angka yang ditunjuk timbangan?",
+          "steps": ["Gaya pada Nadia: gaya normal timbangan N ke atas dan berat w = 600 N ke bawah.", "ΣF = m·a, sehingga N − 600 = 60 × 2. Jadi N = 720 N.", "Timbangan membaca gaya normal: 720 N, setara dengan angka 72 kg."],
+          "ans": "72 kg, padahal massa Nadia tetap 60 kg." },
+        { "q": "Balok A (2 kg) dan balok B (3 kg) dihubungkan tali di lantai licin. Balok B ditarik 20 N. Berapa percepatan sistem dan tegangan tali?",
+          "steps": ["Tinjau kedua balok sebagai satu sistem: a = 20 ÷ (2 + 3) = 4 m/s².", "Tinjau balok A saja. Satu-satunya gaya mendatar padanya adalah tegangan tali T.", "T = m_A·a = 2 × 4 = 8 N."],
+          "ans": "a = 4 m/s², T = 8 N" }
+      ],
+      "life": "Mobil yang penuh muatan lebih lambat bertambah cepat dan butuh jarak lebih panjang untuk berhenti, karena massanya lebih besar. Itulah alasan roket, sepeda balap dan helm dibuat seringan mungkin tanpa mengurangi kekuatannya."
+    },
+    {
+      "sections": [
+        { "h": "Lima ciri pasangan aksi–reaksi", "p": [
+          "1) Sama besar. 2) Berlawanan arah. 3) Bekerja pada dua benda yang berbeda. 4) Jenis gayanya sama: gaya kontak berpasangan dengan gaya kontak, gaya gravitasi dengan gaya gravitasi. 5) Muncul dan hilang bersamaan."
+        ]},
+        { "h": "Mengapa tidak saling menghapus", "p": [
+          "Dua gaya hanya bisa saling menghapus jika bekerja pada benda yang sama. Aksi dan reaksi bekerja pada dua benda berbeda, jadi masing-masing memengaruhi bendanya sendiri. Untuk mengetahui gerak sebuah benda, hitung hanya gaya-gaya yang bekerja pada benda itu."
+        ]},
+        { "h": "Pasangan aksi–reaksi atau pasangan seimbang?", "p": [
+          "Ambil contoh buku di atas meja. Bumi menarik buku ke bawah (berat). Pasangan reaksinya: buku menarik Bumi ke atas. Meja mendorong buku ke atas (gaya normal). Pasangan reaksinya: buku menekan meja ke bawah.",
+          "Berat dan gaya normal sama-sama bekerja pada buku dan saling meniadakan. Keduanya adalah pasangan seimbang (Hukum I), bukan aksi–reaksi."
+        ]},
+        { "h": "Gaya sama, percepatan berbeda", "p": [
+          "Saat truk dan sepeda bertabrakan, gaya yang dialami keduanya sama besar. Namun a = F ÷ m, sehingga sepeda yang massanya jauh lebih kecil mengalami percepatan jauh lebih besar. Karena itu sepeda yang terpental, bukan truk."
+        ]}
+      ],
+      "examples": [
+        { "q": "Andi (50 kg) dan Budi (40 kg) berdiri di atas sepatu roda lalu saling mendorong dengan gaya 100 N. Berapa percepatan masing-masing?",
+          "steps": ["Pasangan aksi–reaksi: gaya pada Andi 100 N dan gaya pada Budi 100 N, berlawanan arah.", "a_Andi = 100 ÷ 50 = 2 m/s².", "a_Budi = 100 ÷ 40 = 2,5 m/s², ke arah berlawanan."],
+          "ans": "Andi 2 m/s² dan Budi 2,5 m/s², saling menjauh." },
+        { "q": "Senapan 4 kg menembakkan peluru 0,02 kg. Bandingkan gaya dan percepatan keduanya saat penembakan.",
+          "steps": ["Gaya pada peluru dan gaya pada senapan adalah pasangan aksi–reaksi, jadi sama besar.", "Percepatan berbanding terbalik dengan massa: a_peluru ÷ a_senapan = 4 ÷ 0,02.", "Hasilnya 200."],
+          "ans": "Gayanya sama. Percepatan peluru 200 kali percepatan senapan, sehingga senapan hanya \"menendang\" bahu." }
+      ],
+      "life": "Roket menyemburkan gas ke bawah, dan gas mendorong roket ke atas. Ini tetap terjadi di ruang hampa, karena roket tidak perlu \"menolak udara\". Saat berjalan, kakimu mendorong tanah ke belakang dan tanah mendorongmu ke depan. Di lantai yang licin, dorongan itu kecil sehingga kamu sulit melangkah."
+    }
+  ]
+}

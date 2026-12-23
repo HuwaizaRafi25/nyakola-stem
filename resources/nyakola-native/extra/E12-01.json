@@ -1,0 +1,105 @@
+{
+  "chapters": [
+    {
+      "sections": [
+        { "h": "Muatan (Ah) dan energi (Wh) itu berbeda", "p": [
+          "Kapasitas baterai biasa ditulis dalam ampere-jam (Ah): berapa lama baterai bisa memberi arus tertentu. Energi yang tersimpan baru diketahui setelah dikalikan tegangannya: E (Wh) = V × Ah.",
+          "Baterai 12 V 100 Ah menyimpan sekitar 1200 Wh, sedangkan baterai 24 V 100 Ah menyimpan sekitar 2400 Wh. Bandingkan baterai dengan Wh, bukan dengan Ah saja."
+        ]},
+        { "h": "Mengapa baterai PLTS cepat rusak", "p": [
+          "Dua penyebab terbesar adalah pengisian berlebih (tegangan dibiarkan naik tanpa batas) dan pengosongan terlalu dalam (baterai dikuras sampai hampir habis setiap malam). Keduanya mempercepat reaksi kimia yang merusak elektroda.",
+          "Panas memperparah keduanya. Baterai yang diletakkan di bawah atap seng tanpa ventilasi menua jauh lebih cepat daripada baterai di ruang sejuk."
+        ]},
+        { "h": "Tidak semua energi kembali", "p": [
+          "Setiap kali diisi lalu dipakai, sebagian energi hilang sebagai panas. Efisiensi bolak-balik (round-trip) baterai LiFePO4 sekitar 92–96%, sedangkan aki timbal-asam sekitar 75–85%. Ini harus diperhitungkan saat menentukan ukuran panel."
+        ]}
+      ],
+      "examples": [
+        { "q": "Lampu 3 × 8 W dan kipas 25 W menyala 6 jam dari baterai 12,8 V. Berapa Wh dan Ah yang terpakai?",
+          "steps": ["Daya total = 24 + 25 = 49 W.", "Energi = 49 × 6 = 294 Wh.", "Muatan = 294 / 12,8 ≈ 23 Ah."],
+          "ans": "Sekitar 294 Wh atau 23 Ah." }
+      ],
+      "life": "Power bank juga baterai. Angka 10.000 mAh di power bank biasanya diukur pada 3,7 V, jadi energinya sekitar 37 Wh, bukan 10.000 mAh pada 5 V USB."
+    },
+    {
+      "sections": [
+        { "h": "Mengapa butuh charge controller", "p": [
+          "Panel menghasilkan tegangan yang berubah-ubah dan lebih tinggi daripada tegangan baterai. Controller menjaga agar baterai diisi dengan tegangan dan arus yang tepat, berhenti saat penuh, dan mencegah arus balik dari baterai ke panel di malam hari."
+        ]},
+        { "h": "PWM: sederhana, tetapi panel dipaksa turun tegangan", "p": [
+          "PWM pada dasarnya saklar elektronik yang menyambung-putus panel dengan baterai. Selama tersambung, tegangan panel ditarik ke tegangan baterai, sekitar 13–14,5 V untuk sistem 12 V. Panel dengan Vmp 32 V hanya bekerja di separuh tegangan terbaiknya.",
+          "PWM cocok untuk sistem kecil dengan panel yang Vmp-nya memang dekat dengan tegangan baterai (panel 36 sel, Vmp sekitar 18 V untuk baterai 12 V)."
+        ]},
+        { "h": "MPPT: mengubah kelebihan tegangan menjadi arus", "p": [
+          "MPPT berisi pengubah DC-DC. Algoritmanya terus mencari titik daya maksimum panel, biasanya dengan menggeser tegangan sedikit lalu melihat apakah daya naik atau turun (perturb and observe). Lalu tegangan diturunkan ke level baterai sambil arusnya dinaikkan.",
+          "Daya masuk hampir sama dengan daya keluar: V_panel × I_panel × η ≈ V_baterai × I_isi. Itu sebabnya arus pengisian MPPT bisa jauh lebih besar daripada arus panel."
+        ]}
+      ],
+      "examples": [
+        { "q": "Panel 400 W (Vmp 40 V, Imp 10 A) mengisi baterai 12 V pada 14 V. Bandingkan arus pengisian PWM dan MPPT (η = 97%).",
+          "steps": ["PWM: arus ≈ Imp = 10 A, daya masuk ≈ 10 × 14 = 140 W.", "MPPT: I = (400 × 0,97) / 14 ≈ 27,7 A, daya masuk ≈ 388 W.", "Selisihnya hampir tiga kali lipat karena Vmp jauh di atas tegangan baterai."],
+          "ans": "PWM sekitar 10 A (140 W); MPPT sekitar 27,7 A (388 W)." }
+      ],
+      "life": "Controller murah di toko daring sering ditulis 'MPPT' padahal isinya PWM. Ciri MPPT asli: tegangan masukan maksimum jauh di atas tegangan baterai (misalnya 100 V) dan bobotnya lebih berat karena ada induktor besar di dalamnya."
+    },
+    {
+      "sections": [
+        { "h": "Tiga tahap pengisian", "p": [
+          "Bulk (CC): arus besar dan tetap, tegangan naik pelan, sampai sekitar 80% terisi. Absorption (CV): tegangan ditahan tetap (sekitar 14,2–14,6 V untuk LiFePO4 12,8 V), arus turun dengan sendirinya. Float: untuk aki timbal-asam, tegangan diturunkan sedikit untuk menjaga baterai tetap penuh. Baterai litium umumnya tidak perlu float panjang."
+        ]},
+        { "h": "SoC dan DoD", "p": [
+          "State of Charge (SoC) adalah persentase muatan yang tersisa. Depth of Discharge (DoD) adalah persentase yang sudah dipakai. Dihitung dari keadaan penuh, SoC + DoD = 100%.",
+          "Mengukur SoC dari tegangan saja kurang akurat untuk LiFePO4 karena tegangannya sangat datar di rentang 20–90%. Controller dan BMS yang baik menghitung muatan masuk dan keluar (coulomb counting)."
+        ]},
+        { "h": "DoD menentukan umur", "p": [
+          "Makin dalam pengosongan rutin, makin sedikit jumlah siklus sampai baterai aus. Sebagai gambaran umum, aki timbal-asam bertahan sekitar 300–500 siklus pada DoD 80%, tetapi bisa lebih dari 1000 siklus pada DoD 30%. LiFePO4 bertahan ribuan siklus pada DoD 80%.",
+          "Karena itu sistem dirancang dengan batas bawah SoC (misalnya 20–30%), dan controller diatur memutus beban tidak penting saat batas itu tercapai."
+        ]}
+      ],
+      "examples": [
+        { "q": "Baterai 200 Ah penuh. Semalam terpakai 70 Ah. Berapa DoD dan SoC pagi harinya? Apakah aman bila batas bawahnya 30%?",
+          "steps": ["DoD = 70 / 200 = 35%.", "SoC = 100% − 35% = 65%.", "65% > 30%, jadi masih aman."],
+          "ans": "DoD 35%, SoC 65%, aman." }
+      ],
+      "life": "Pengisi daya ponsel juga memakai CC-CV. Itulah sebabnya pengisian 0–80% terasa cepat, sedangkan 80–100% terasa lambat."
+    },
+    {
+      "sections": [
+        { "h": "Langkah menghitung kecukupan semalam", "p": [
+          "1) Hitung muatan malam: arus beban × jam pemakaian (Ah). 2) Hitung DoD: muatan malam / kapasitas. 3) Tentukan SoC sore minimal: batas bawah + DoD malam. 4) Pastikan pengisian siang mampu mencapai SoC sore itu.",
+          "Bila beban diketahui dalam watt, ubah dulu: arus = daya / tegangan sistem."
+        ]},
+        { "h": "Memeriksa pengisian siang", "p": [
+          "Muatan masuk ≈ arus pengisian rata-rata × jam pengisian efektif. Ingat bahwa di atas sekitar 80% SoC pengisian melambat (tahap CV), jadi jangan mengandalkan arus penuh sampai baterai benar-benar penuh."
+        ]}
+      ],
+      "examples": [
+        { "q": "Kulkas vaksin dan lampu menarik rata-rata 6 A selama 12 jam malam dari baterai 150 Ah. Batas bawah 25%. MPPT mengisi rata-rata 20 A. Berapa SoC sore minimal dan berapa jam pengisian yang dibutuhkan dari SoC 25%?",
+          "steps": ["Muatan malam = 6 × 12 = 72 Ah.", "DoD malam = 72 / 150 = 48%.", "SoC sore minimal = 25% + 48% = 73%.", "Muatan yang harus diisi = 48% × 150 = 72 Ah → 72 / 20 = 3,6 jam pengisian efektif."],
+          "ans": "SoC sore minimal 73%, butuh sekitar 3,6 jam pengisian efektif." }
+      ],
+      "life": "Petugas Posyandu cukup melihat satu angka di layar controller setiap sore: SoC. Jika di bawah target, beban tidak penting dimatikan lebih awal malam itu."
+    },
+    {
+      "sections": [
+        { "h": "Hari otonomi", "p": [
+          "Hari otonomi (Days of Autonomy, DoA) adalah berapa hari sistem harus bertahan tanpa matahari. Untuk beban penting seperti kulkas vaksin biasanya dipakai 2–3 hari.",
+          "Kapasitas (Ah) = (energi harian × DoA) / (DoD maksimum × tegangan sistem). Jika beban AC lewat inverter, bagi juga dengan efisiensi inverter (sekitar 0,9)."
+        ]},
+        { "h": "C-rate", "p": [
+          "C-rate = arus / kapasitas nominal. Baterai 100 Ah pada 0,5C berarti arus 50 A. Arus pengisian dan pemakaian harus di bawah batas yang tertulis di lembar data. Arus yang terlalu besar membuat baterai panas dan cepat aus."
+        ]},
+        { "h": "Biaya per kWh yang benar-benar dipakai", "p": [
+          "Harga beli saja menyesatkan. Bandingkan biaya per kWh tersalurkan: harga / (kapasitas kWh × DoD × jumlah siklus). Baterai mahal yang tahan ribuan siklus sering kali jauh lebih murah dalam jangka panjang.",
+          "BMS (Battery Management System) pada baterai litium memantau tegangan tiap sel, suhu, dan arus, lalu memutus sambungan bila ada yang melewati batas. Jangan membeli baterai litium untuk PLTS tanpa BMS."
+        ]}
+      ],
+      "examples": [
+        { "q": "Beban AC 900 Wh per hari lewat inverter (η = 0,9). Rancang untuk 2 hari otonomi, DoD 80%, sistem 24 V. Berapa Ah baterai minimal?",
+          "steps": ["Energi dari baterai per hari = 900 / 0,9 = 1000 Wh.", "Untuk 2 hari = 2000 Wh.", "Kapasitas = 2000 / (0,8 × 24) = 2000 / 19,2 ≈ 104 Ah.", "Pilih ukuran di atasnya, misalnya 24 V 120 Ah."],
+          "ans": "Minimal sekitar 104 Ah; dipilih 24 V 120 Ah." }
+      ],
+      "life": "Banyak program PLTS desa gagal bukan karena teknologinya, tetapi karena tidak ada dana untuk mengganti baterai. Rencana kas perawatan sama pentingnya dengan rencana teknis."
+    }
+  ]
+}

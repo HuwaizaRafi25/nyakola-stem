@@ -168,7 +168,8 @@ class NyakolaSystemService
         ?string $systemInstruction = null,
         bool $jsonMode = false,
         float $temperature = 0.5,
-        int $maxOutputTokens = 512
+        int $maxOutputTokens = 512,
+        int $timeoutSeconds = 14
     ): ?string {
         if (! self::hasGeminiKey()) {
             Cache::put('nyakola_gemini_last_status', 'unconfigured', now()->addMinutes(15));
@@ -234,7 +235,7 @@ class NyakolaSystemService
                 : "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
 
             try {
-                $response = Http::timeout(14)
+                $response = Http::timeout($timeoutSeconds)
                     ->withHeaders([
                         'x-goog-api-key' => $apiKey,
                         'Content-Type' => 'application/json',

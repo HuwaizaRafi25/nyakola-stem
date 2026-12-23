@@ -1,0 +1,73 @@
+kode,kelas,rumpun,judul
+S10-01,10,Science,Besaran dan Pengukuran
+S10-02,10,Science,Vektor
+S10-03,10,Science,Kinematika Gerak
+S10-04,10,Science,Hukum Newton
+T10-01,10,Technology,Computational Thinking
+T10-02,10,Technology,Algoritma Dasar
+T10-03,10,Technology,Pemrograman Dasar
+T10-04,10,Technology,Sistem Bilangan dan Logika Digital
+S11-01,11,Science,Momentum dan Impuls
+S11-02,11,Science,Dinamika Rotasi
+S11-03,11,Science,Elastisitas
+S11-04,11,Science,Fluida Statis dan Dinamis
+S11-05,11,Science,Suhu dan Kalor
+S11-06,11,Science,Termodinamika
+S11-07,11,Science,Gelombang dan Bunyi
+S11-08,11,Science,Kesetimbangan Kimia
+S11-09,11,Science,Sistem Organ Manusia
+S12-01,12,Science,Listrik Statis
+S12-02,12,Science,Listrik Dinamis
+S12-03,12,Science,Medan Magnet
+S12-04,12,Science,Induksi Elektromagnetik
+S12-05,12,Science,Gelombang Elektromagnetik
+S12-06,12,Science,Fisika Modern
+S12-07,12,Science,Elektrokimia
+S12-08,12,Science,Bioteknologi
+T11-01,11,Technology,Pemrograman Lanjutan
+T11-02,11,Technology,Sensor dan Aktuator
+T11-03,11,Technology,Mikrokontroler
+T11-04,11,Technology,Internet of Things (IoT)
+T11-05,11,Technology,Pengolahan dan Visualisasi Data
+T12-01,12,Technology,Artificial Intelligence (AI)
+T12-02,12,Technology,Machine Learning Dasar
+T12-03,12,Technology,Internet of Things Lanjutan
+T12-04,12,Technology,Sistem Monitoring
+T12-05,12,Technology,Analisis Data
+T12-06,12,Technology,Sistem Tertanam (Embedded Systems)
+E10-01,10,Engineering,Engineering Design Process
+E10-02,10,Engineering,Pesawat Sederhana
+E10-03,10,Engineering,Mekanisme dan Mesin Dasar
+E10-04,10,Engineering,Pengenalan Energi Terbarukan
+E11-01,11,Engineering,Struktur dan Material
+E11-02,11,Engineering,Sistem Mekanik
+E11-03,11,Engineering,Robotika Dasar
+E11-04,11,Engineering,Sistem Otomasi Dasar
+E11-05,11,Engineering,Solar Cell
+E11-06,11,Engineering,Energi Angin
+E11-07,11,Engineering,Energi Air
+E12-01,12,Engineering,Battery Energy Storage System (BESS)
+E12-02,12,Engineering,Sistem Manajemen Energi
+E12-03,12,Engineering,Robotika Lanjutan
+E12-04,12,Engineering,Sistem Kontrol dan Otomasi
+E12-05,12,Engineering,Smart Farming
+E12-06,12,Engineering,Smart Home
+E12-07,12,Engineering,Sustainable Engineering
+M10-01,10,Mathematics,Eksponen dan Logaritma
+M10-02,10,Mathematics,Persamaan dan Pertidaksamaan
+M10-03,10,Mathematics,Fungsi dan Grafik
+M10-04,10,Mathematics,Trigonometri Dasar
+M10-05,10,Mathematics,Statistika Dasar
+M10-06,10,Mathematics,Probabilitas Dasar
+M11-01,11,Mathematics,Komposisi dan Invers Fungsi
+M11-02,11,Mathematics,Matriks
+M11-03,11,Mathematics,Geometri dan Transformasi
+M11-04,11,Mathematics,Trigonometri Lanjutan
+M11-05,11,Mathematics,Barisan dan Deret
+M11-06,11,Mathematics,Analisis Data dan Statistika
+M12-01,12,Mathematics,Limit Fungsi
+M12-02,12,Mathematics,Turunan
+M12-03,12,Mathematics,Integral
+M12-04,12,Mathematics,Optimasi
+M12-05,12,Mathematics,Probabilitas Lanjutan
+M12-06,12,Mathematics,Pemodelan Matematika

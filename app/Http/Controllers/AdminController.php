@@ -11,6 +11,7 @@ use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserQuestionAttempt;
+use App\Services\ModuleReadiness;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -67,9 +68,14 @@ class AdminController extends Controller
         ));
     }
 
-    public function approveModule(Module $module)
+    public function approveModule(Module $module, ModuleReadiness $readiness)
     {
         $admin = Auth::user();
+
+        // Modul paket hanya terbit bila daftar periksa wajib terpenuhi, supaya siswa tidak bertemu modul setengah jadi.
+        if ($module->isPackage() && ! $readiness->check($module)['ready']) {
+            return back()->with('status', "Modul {$module->code} belum memenuhi syarat wajib. Buka Studio Modul untuk melihat yang kurang.");
+        }
         $module->update(['status' => 'published']);
         Cache::forget('nyakola_landing_stats');
 
