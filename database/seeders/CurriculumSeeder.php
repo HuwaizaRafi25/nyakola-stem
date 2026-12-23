@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 
 /**
  * Menyusun katalog NYAKOLA mengikuti peta kurikulum Kelas → Rumpun → Modul:
- * - empat modul Sains Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
+ * - empat modul Sains dan empat modul Teknologi Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
  * - modul energi lama dipetakan ke kode kurikulum resmi;
  * - judul lain dari peta kurikulum menjadi slot kosong (coming_soon) yang bisa diklaim mentor di Studio Modul.
  * Aman dijalankan berulang.
@@ -22,6 +22,54 @@ class CurriculumSeeder extends Seeder
 {
     /** Modul paket yang sudah lulus produksi. */
     private const PACKAGES = [
+        'T10-01' => [
+            'slug' => 't10-01-computational-thinking',
+            'file' => 'resources/nyakola-teknologi-10/computational-thinking.html',
+            'subtitle' => 'Pecah masalah, temukan pola, dan pilih informasi yang relevan.',
+            'hook' => 'Semua petugas sibuk, mengapa masih ada paket yang menunggu label?',
+            'summary' => 'Bantu koperasi sekolah membagi tugas, memperkirakan kedatangan pesanan, dan memilih data untuk kasir dan kurir.',
+            'goals' => [
+                'Urai pekerjaan menjadi tugas kecil. Tentukan hasil tiap tugas dan cara menggabungkannya.',
+                'Cari keteraturan, buat prediksi, lalu periksa apakah data baru mendukungnya.',
+                'Pilih informasi yang cukup untuk mengambil keputusan. Periksa apa yang hilang.',
+            ],
+        ],
+        'T10-02' => [
+            'slug' => 't10-02-algoritma-dasar',
+            'file' => 'resources/nyakola-teknologi-10/algoritma-dasar.html',
+            'subtitle' => 'Susun urutan, pilih cabang, dan hentikan perulangan pada waktu yang tepat.',
+            'hook' => 'Apa yang terjadi bila label berat dicetak sebelum peti ditimbang?',
+            'summary' => 'Susun instruksi untuk mengirim peti dari gudang tani, memilah berat, dan menghitung jumlah buah.',
+            'goals' => [
+                'Susun proses penimbangan sampai peti siap dikirim.',
+                'Bedakan batas ketat dan batas yang mencakup nilai sama.',
+                'Tentukan jumlah putaran dan periksa kapan proses berhenti.',
+            ],
+        ],
+        'T10-03' => [
+            'slug' => 't10-03-pemrograman-dasar',
+            'file' => 'resources/nyakola-teknologi-10/pemrograman-dasar.html',
+            'subtitle' => 'Telusuri nilai variabel, kondisi dan perulangan dalam potongan Python.',
+            'hook' => 'Kiriman datang, mengapa jumlah bibit justru berkurang?',
+            'summary' => 'Perbaiki pencatatan stok, aturan pemesanan dan jumlah panen dengan simulasi Python terbatas di kebun sekolah.',
+            'goals' => [
+                'Telusuri perubahan nilai stok setelah transaksi.',
+                'Uji syarat pada stok di bawah, sama dengan, dan di atas batas.',
+                'Gunakan for untuk mengumpulkan hasil dari beberapa baris.',
+            ],
+        ],
+        'T10-04' => [
+            'slug' => 't10-04-sistem-bilangan-dan-logika-digital',
+            'file' => 'resources/nyakola-teknologi-10/sistem-bilangan-dan-logika-digital.html',
+            'subtitle' => 'Baca bilangan biner, heksadesimal dan keluaran gerbang logika.',
+            'hook' => 'Bagaimana lampu taman dapat menyala hanya ketika gelap dan ada orang?',
+            'summary' => 'Atur sakelar pada panel taman, terjemahkan kode dan uji aturan lampu dengan dua sensor.',
+            'goals' => [
+                'Baca dan susun kode biner empat bit.',
+                'Hubungkan delapan bit dengan dua digit heksadesimal.',
+                'Uji AND, OR, dan NOT dengan dua sensor.',
+            ],
+        ],
         'S10-01' => [
             'slug' => 'besaran-dan-pengukuran',
             'file' => 'resources/nyakola-sains-10/besaran-pengukuran.html',
@@ -86,6 +134,20 @@ class CurriculumSeeder extends Seeder
 
     public function run(): void
     {
+        // Periksa slot teknologi sebelum menyentuh modul atau bank soal milik mentor.
+        foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04'] as $code) {
+            $meta = self::PACKAGES[$code];
+            $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->get();
+            foreach ($slots as $slot) {
+                $emptySlot = $slot->status === 'coming_soon' && empty($slot->package_path);
+                $official = $slot->delivery === 'package' && $slot->package_path === $meta['file'];
+                if ($slots->count() > 1 || $slot->author_id !== null || $slot->code !== $code
+                    || $slot->slug !== $meta['slug'] || (! $emptySlot && ! $official)) {
+                    throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda. Periksa modul sebelum melanjutkan.");
+                }
+            }
+        }
+
         Module::whereIn('slug', self::RETIRED_STUBS)
             ->whereDoesntHave('userProgress')
             ->delete();
