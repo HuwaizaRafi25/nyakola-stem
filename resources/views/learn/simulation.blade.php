@@ -62,7 +62,7 @@
                     'role' => 'opening',
                     'title' => 'Opening — Konteks Modul Irigasi Surya',
                     'duration' => 25,
-                    'video' => '/videos/ebt-01/00-opening.mp4',
+                    'video' => '/videos/e11-05/00-opening.mp4',
                     'focusKey' => null,
                     'params' => ['tiltAngle' => 32, 'sunHour' => 10.0, 'temperature' => 36],
                     'caption' => 'Halo, Sahabat NYAKOLA! Bayangkan desa petani yang butuh pompa irigasi namun listrik terbatas, padahal sinar matahari melimpah. Yuk temukan solusinya lewat simulasi sel surya!',
@@ -72,7 +72,7 @@
                     'role' => 'babak',
                     'title' => 'Orientasi & Panen Foton',
                     'duration' => 15,
-                    'video' => '/videos/ebt-01/01-babak-1.mp4',
+                    'video' => '/videos/e11-05/01-babak-1.mp4',
                     'focusKey' => 'sun',
                     'cues' => [['atPct' => 0.48, 'focusKey' => 'pv_surface']],
                     'caption' => 'Perhatikan butiran cahaya (foton) menumbuk sel silikon. Pada pukul 12:00, kemiringan panel 15°, dan suhu 26°C, daya mencapai sekitar 267 W.',
@@ -83,7 +83,7 @@
                     'role' => 'babak',
                     'title' => 'Efek Iradiasi vs Arus Isc',
                     'duration' => 15,
-                    'video' => '/videos/ebt-01/02-babak-2.mp4',
+                    'video' => '/videos/e11-05/02-babak-2.mp4',
                     'focusKey' => 'sun',
                     'cues' => [['atPct' => 0.45, 'focusKey' => 'pv_surface']],
                     'caption' => 'Saat matahari bergeser ke pukul 16:00 dan kemiringan panel 38°, cahaya berkurang sehingga arus listrik menurun dan daya turun menjadi sekitar 98 W.',
@@ -94,7 +94,7 @@
                     'role' => 'babak',
                     'title' => 'Thermal Derating (60°C)',
                     'duration' => 20,
-                    'video' => '/videos/ebt-01/03-babak-3.mp4',
+                    'video' => '/videos/e11-05/03-babak-3.mp4',
                     'focusKey' => 'pv_surface',
                     'cues' => [['atPct' => 0.52, 'focusKey' => 'junction_box']],
                     'caption' => 'Saat suhu sel mencapai 60°C, tegangan menurun walau matahari kuat (Thermal Derating). Daya turun menjadi sekitar 200 W — ventilasi bawah panel sangat penting!',
@@ -105,7 +105,7 @@
                     'role' => 'babak',
                     'title' => 'Titik MPPT Optimal Misi',
                     'duration' => 15,
-                    'video' => '/videos/ebt-01/04-babak-4.mp4',
+                    'video' => '/videos/e11-05/04-babak-4.mp4',
                     'focusKey' => 'mppt_inverter',
                     'cues' => [['atPct' => 0.48, 'focusKey' => 'pump_house']],
                     'caption' => 'Dengan kemiringan 12°, suhu 25°C, dan kontroler MPPT, daya kembali mencapai ~269 W. Pompa irigasi kembali berputar kencang! Yuk ambil alih kendali!',
@@ -119,7 +119,7 @@
                     'role' => 'opening',
                     'title' => 'Opening — Konteks Posyandu & ESS',
                     'duration' => 25,
-                    'video' => '/videos/ebt-02/00-opening.mp4',
+                    'video' => '/videos/e12-01/00-opening.mp4',
                     'focusKey' => null,
                     'caption' => 'Halo, Sahabat NYAKOLA! Posyandu desa butuh listrik stabil untuk lampu dan kulkas vaksin, termasuk saat malam tiba. Yuk pelajari peran sistem penyimpanan energi!',
                     'params' => ['timeMode' => 'siang', 'chargerType' => 'pwm', 'soc' => 55, 'activeLoads' => 180],
@@ -129,7 +129,7 @@
                     'role' => 'babak',
                     'title' => 'Panen Siang & Arsitektur ESS',
                     'duration' => 15,
-                    'video' => '/videos/ebt-02/01-babak-1.mp4',
+                    'video' => '/videos/e12-01/01-babak-1.mp4',
                     'focusKey' => 'ess_sun_pv',
                     'cues' => [['atPct' => 0.5, 'focusKey' => 'battery_bank']],
                     'caption' => 'Saat siang hari, panel surya menyuplai listrik ke Posyandu sekaligus menyimpan kelebihan energi ke baterai untuk persiapan malam hari.',
@@ -140,7 +140,7 @@
                     'role' => 'babak',
                     'title' => 'Duel MPPT vs PWM',
                     'duration' => 15,
-                    'video' => '/videos/ebt-02/02-babak-2.mp4',
+                    'video' => '/videos/e12-01/02-babak-2.mp4',
                     'focusKey' => 'scc_controller',
                     'cues' => [['atPct' => 0.55, 'focusKey' => 'battery_bank']],
                     'caption' => 'Beralih dari MPPT ke PWM pada beban 180 W membuat arus pengisian turun menjadi hanya +1,5 A. MPPT jauh lebih optimal memanfaatkan energi panel.',
@@ -151,7 +151,7 @@
                     'role' => 'babak',
                     'title' => 'Otonomi Malam & Risiko Blackout',
                     'duration' => 20,
-                    'video' => '/videos/ebt-02/03-babak-3.mp4',
+                    'video' => '/videos/e12-01/03-babak-3.mp4',
                     'focusKey' => 'battery_bank',
                     'cues' => [['atPct' => 0.45, 'focusKey' => 'posyandu_load']],
                     'caption' => 'Saat malam (PV 0 W) dengan SoC tersisa 12% dan beban 320 W, baterai cepat terkuras sehingga lampu dan kulkas vaksin terancam padam total!',
@@ -162,7 +162,7 @@
                     'role' => 'babak',
                     'title' => 'Keseimbangan Mikrogrid Aman',
                     'duration' => 15,
-                    'video' => '/videos/ebt-02/04-babak-4.mp4',
+                    'video' => '/videos/e12-01/04-babak-4.mp4',
                     'focusKey' => 'scc_controller',
                     'cues' => [['atPct' => 0.48, 'focusKey' => 'battery_bank']],
                     'caption' => 'Gunakan MPPT, atur beban 140 W, dan jaga SoC 78% agar misi berhasil! Sekarang ambil alih kendali dan coba atur sistem energimu sendiri!',
@@ -1225,7 +1225,7 @@
                                         :disabled="savingMission || !missionMet"
                                         :class="missionMet ? 'bg-nyakola-forest hover:bg-nyakola-forest/90 text-nyakola-yellow shadow-md' : 'bg-gray-200 text-gray-500 cursor-not-allowed'"
                                         class="w-full py-3 rounded-xl font-display font-bold text-sm transition flex items-center justify-center gap-2">
-                                    <span x-show="!savingMission" x-text="missionMet ? 'Simpan Eksperimen & Buka Post-Test →' : 'Belum Memenuhi Syarat Target Misi'"></span>
+                                    <span x-show="!savingMission" x-text="missionMet ? 'Simpan misi & lanjut ke Evaluasi →' : 'Target misi belum tercapai'"></span>
                                     <span x-show="savingMission">Menyimpan telemetry...</span>
                                 </button>
 
@@ -2251,69 +2251,21 @@ function nyakolaSimulationPage() {
 }
 </script>
 
-@push('styles')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.css"/>
-@endpush
+<x-page-guide key="studio-v3" :auto="! $isPreviewMode"
+    title="Studio: buktikan sendiri yang kamu baca"
+    intro="Di sini kamu mengubah keadaan dan melihat akibatnya. Tujuannya satu: mencapai target misi, lalu lanjut ke Evaluasi."
+    :steps="[
+        ['title' => 'Tonton video pemandu (boleh dilewati)', 'body' => 'Tombol video memutar penjelasan per babak. Model 3D dan pengatur ikut bergerak sesuai video, jadi kamu bisa melihat apa yang dimaksud.'],
+        ['title' => 'Ubah satu pengatur setiap kali', 'body' => 'Di tab Kendali, geser satu pengatur lalu amati angka dan kurva. Mengubah satu hal saja membuatmu tahu persis apa penyebabnya.'],
+        ['title' => 'Klik komponen di model 3D', 'body' => 'Setiap komponen punya penjelasan singkat. Seret untuk memutar model, gulir untuk memperbesar.'],
+        ['title' => 'Capai target di tab Misi', 'body' => 'Tombol simpan baru aktif ketika target terpenuhi. Setelah disimpan, kamu diarahkan ke Evaluasi akhir.'],
+        ['title' => 'Bingung? Tanya Bara', 'body' => 'Bara membaca posisi pengaturmu dan membantu dengan pertanyaan balik, bukan langsung memberi jawaban.'],
+    ]" />
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/driver.js@1.3.1/dist/driver.js.iife.js"></script>
 <script>
-    (function () {
-        const isPreviewMode = @json((bool) ($isPreviewMode ?? false));
-        const tourKey = 'nyakola_tour_studio_v2_' + @json((string) (auth()->id() ?? 'guest'));
-        window.startNyakolaStudioTour = function (force = false) {
-            if (typeof window.driver === 'undefined') return;
-            if (!force && (isPreviewMode || localStorage.getItem(tourKey))) return;
-            if (!force && document.body.classList.contains('reduced-motion')) return;
-
-            localStorage.setItem(tourKey, '1');
-            const steps = [
-                {
-                    element: '#tour-studio-canvas',
-                    popover: {
-                        title: 'Area Eksperimen Interaktif',
-                        description: 'Putar model 3D dengan mouse/jari atau klik titik pin komponen untuk membaca fungsi fisikanya.'
-                    }
-                },
-                {
-                    element: '#tour-studio-panel',
-                    popover: {
-                        title: 'Panel Kendali, Kurva Live & Misi',
-                        description: 'Geser parameter dan amati kurva respons secara real-time di tab yang sama, lalu selesaikan target di tab Misi.'
-                    }
-                },
-                {
-                    element: '#tour-studio-video-btn',
-                    popover: {
-                        title: 'Video Pengiring Mentor',
-                        description: 'Putar penjelasan Anida per babak yang dapat digeser dan diubah ukurannya. Tekan Esc kapan saja untuk ambil alih kendali.'
-                    }
-                },
-                {
-                    element: '#tour-studio-bara-trigger',
-                    popover: {
-                        title: 'Bara AI — Pendamping Sokrates',
-                        description: 'Bingung kenapa grafik berubah? Klik tombol Tanya Bara AI di pojok area 3D — Bara membaca posisi slider simulasimu langsung.'
-                    }
-                }
-            ].filter((s) => document.querySelector(s.element));
-
-            if (!steps.length) return;
-            const d = window.driver.js.driver({
-                showProgress: true,
-                nextBtnText: 'Lanjut',
-                prevBtnText: 'Kembali',
-                doneBtnText: 'Mulai Praktik',
-                popoverClass: 'nyakola-tour-theme',
-                steps,
-            });
-            d.drive();
-        };
-
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => window.startNyakolaStudioTour(false), 750);
-        });
-    })();
+    // Tombol "?" dan tautan lama memanggil fungsi ini; panduannya kini komponen x-page-guide.
+    window.startNyakolaStudioTour = () => window.dispatchEvent(new CustomEvent('nyakola-guide'));
 </script>
 @endpush
 @endsection

@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@php $title ??= 'Tentang NYAKOLA'; @endphp
 
 @push('styles')
     <style>

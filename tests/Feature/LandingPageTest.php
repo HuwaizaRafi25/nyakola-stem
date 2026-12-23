@@ -34,11 +34,12 @@ class LandingPageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Mulai Belajar')
-            ->assertSee(route('learn.simulation', 'solar-cell-photovoltaic'))
+            ->assertSee('Mulai belajar, gratis')
+            ->assertSee(route('learn.player', 'hukum-newton'))
+            ->assertSee(route('learn.overview', 'hukum-newton'))
             ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
             ->assertSee(route('learn.overview', 'battery-energy-storage'))
-            ->assertSeeInOrder(['Beranda', 'Modul STEM', 'Balai Karsa', 'Tentang', 'Daftar', 'Masuk'])
+            ->assertSeeInOrder(['Beranda', 'Modul', 'Balai Karsa', 'Tentang', 'Masuk', 'Daftar gratis'])
             ->assertDontSee('Lanjut ke Dasbor');
     }
 
@@ -80,11 +81,12 @@ class LandingPageTest extends TestCase
             ->assertDontSee('nyakola-landing-vista-entry');
     }
 
-    public function test_login_page_keeps_its_own_demo_buttons(): void
+    public function test_login_page_has_no_test_shortcuts(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee(route('auth.demo', 'siswa_aktif'))
+            ->assertSee('Lupa kata sandi?')
+            ->assertDontSee('auth/demo')
             ->assertDontSee('Mode Penguji');
     }
 
@@ -94,8 +96,8 @@ class LandingPageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Mengapa panel surya di atap seng')
-            ->assertDontSee('Mengapa baterai lampu jalan');
+            ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
+            ->assertDontSee(route('learn.overview', 'battery-energy-storage'));
     }
 
     public function test_shows_the_three_latest_unlocked_forum_topics_with_escaped_titles(): void

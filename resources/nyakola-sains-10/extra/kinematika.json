@@ -1,0 +1,88 @@
+{
+  "topics": [
+    {
+      "sections": [
+        { "h": "Mengingat lagi: jarak dan perpindahan", "p": [
+          "Kinematika menjelaskan gerak tanpa mempersoalkan penyebabnya. Dari modul Vektor, kamu sudah tahu bahwa jarak adalah panjang lintasan (skalar) dan perpindahan adalah perubahan posisi (vektor). Kelajuan dibangun dari jarak, sedangkan kecepatan dibangun dari perpindahan."
+        ]},
+        { "h": "Rata-rata dan sesaat", "p": [
+          "Speedometer motor menunjukkan <b>kelajuan sesaat</b>, yaitu kelajuan pada detik itu juga. <b>Kelajuan rata-rata</b> adalah jarak total dibagi waktu total, termasuk waktu berhenti di lampu merah.",
+          "Kecepatan sesaat adalah kecepatan rata-rata dalam selang waktu yang sangat singkat. Karena itu, pada gerak lurus tanpa berbalik, besar kecepatan sesaat sama dengan kelajuan sesaat."
+        ]},
+        { "h": "Mengubah satuan kelajuan", "p": [
+          "1 km/jam = 1.000 m ÷ 3.600 s = 1/3,6 m/s. Jadi, dari km/jam ke m/s dibagi 3,6, dan dari m/s ke km/jam dikali 3,6. Contohnya, 36 km/jam = 10 m/s dan 25 m/s = 90 km/jam."
+        ]},
+        { "h": "Jebakan: rata-rata kelajuan tidak sama dengan kelajuan rata-rata", "p": [
+          "Jika kamu pergi dengan kelajuan 60 km/jam dan pulang dengan kelajuan 40 km/jam lewat jalan yang sama, kelajuan rata-ratamu bukan (60 + 40) ÷ 2 = 50 km/jam. Perjalanan pulang yang lebih lambat memakan waktu lebih lama, sehingga bobotnya lebih besar.",
+          "Selalu kembali ke definisi: jarak total dibagi waktu total."
+        ]}
+      ],
+      "examples": [
+        { "q": "Kamu pergi ke kota sejauh 120 km dengan kelajuan 60 km/jam, lalu pulang lewat jalan yang sama dengan kelajuan 40 km/jam. Berapa kelajuan rata-rata dan kecepatan rata-rata seluruh perjalanan?",
+          "steps": ["Waktu pergi: 120 ÷ 60 = 2 jam. Waktu pulang: 120 ÷ 40 = 3 jam. Waktu total 5 jam.", "Kelajuan rata-rata = jarak total ÷ waktu total = 240 km ÷ 5 jam = 48 km/jam.", "Kamu kembali ke titik awal, jadi perpindahan = 0 dan kecepatan rata-rata = 0."],
+          "ans": "Kelajuan rata-rata 48 km/jam. Kecepatan rata-rata 0." },
+        { "q": "Kereta melaju 90 km/jam. Berapa meter yang ditempuhnya dalam 1 menit?",
+          "steps": ["Ubah satuan: 90 ÷ 3,6 = 25 m/s.", "1 menit = 60 s.", "Jarak = 25 × 60 = 1.500 m."],
+          "ans": "1.500 m" }
+      ],
+      "life": "Perkiraan waktu tiba di aplikasi peta dihitung dari kelajuan rata-rata di setiap ruas jalan, bukan dari kelajuan tertinggi kendaraan. Di beberapa jalan tol di dunia, kamera mencatat waktu kendaraan melewati dua titik untuk menghitung kelajuan rata-ratanya. Ngebut sebentar lalu melambat tetap tercatat."
+    },
+    {
+      "sections": [
+        { "h": "Ciri gerak lurus beraturan", "p": [
+          "Pada GLB, lintasannya lurus dan kecepatannya tetap, baik besar maupun arahnya. Akibatnya, percepatannya nol. Dalam setiap selang waktu yang sama, benda berpindah sejauh sama: jika 4 m pada detik pertama, maka juga 4 m pada detik kedua, ketiga, dan seterusnya."
+        ]},
+        { "h": "Membaca grafik posisi–waktu (x–t)", "p": [
+          "Grafik x–t pada GLB berupa garis lurus. Kemiringannya (gradien) sama dengan kecepatan: v = Δx ÷ Δt. Makin curam garisnya, makin cepat benda bergerak.",
+          "Garis yang menurun berarti kecepatannya negatif, yaitu benda bergerak ke arah negatif. Garis datar berarti posisi tidak berubah, yaitu benda diam."
+        ]},
+        { "h": "Membaca grafik kecepatan–waktu (v–t)", "p": [
+          "Grafik v–t pada GLB berupa garis datar. Luas daerah di bawah garis, yaitu persegi panjang v × t, sama dengan perpindahan. Gagasan \"luas = perpindahan\" ini juga berlaku nanti pada GLBB."
+        ]},
+        { "h": "Soal bertemu dan menyusul", "p": [
+          "Tuliskan posisi setiap benda sebagai fungsi waktu: x_A = x₀A + v_A·t dan x_B = x₀B + v_B·t. Gunakan tanda negatif untuk benda yang bergerak ke arah negatif. Kedua benda bertemu saat posisinya sama, jadi samakan x_A = x_B lalu cari t."
+        ]}
+      ],
+      "examples": [
+        { "q": "Andi berangkat dari x = 0 m dengan kecepatan 10 m/s ke kanan. Pada saat yang sama, Budi berangkat dari x = 300 m dengan kecepatan 5 m/s ke kiri. Kapan dan di mana mereka berpapasan?",
+          "steps": ["x_Andi = 10t dan x_Budi = 300 − 5t.", "Samakan: 10t = 300 − 5t, jadi 15t = 300 dan t = 20 s.", "Posisi: x = 10 × 20 = 200 m."],
+          "ans": "Setelah 20 s, di posisi 200 m." },
+        { "q": "Motor A melaju 15 m/s dari sebuah gerbang. Sepuluh detik kemudian, motor B berangkat dari gerbang yang sama dengan kecepatan 20 m/s. Kapan B menyusul A?",
+          "steps": ["Hitung t sejak A berangkat. x_A = 15t, dan x_B = 20(t − 10) karena B terlambat 10 s.", "Samakan: 15t = 20t − 200, jadi t = 40 s.", "Posisi: x = 15 × 40 = 600 m."],
+          "ans": "40 s setelah A berangkat (30 s setelah B berangkat), di 600 m dari gerbang." }
+      ],
+      "life": "Ban berjalan di bandara dan pabrik bergerak hampir GLB, sehingga barang tiba di ujung pada waktu yang bisa diperkirakan. Petugas perjalanan kereta juga memakai cara bertemu-dan-menyusul untuk mengatur jadwal di jalur tunggal."
+    },
+    {
+      "sections": [
+        { "h": "Percepatan", "p": [
+          "Percepatan adalah perubahan kecepatan setiap detik: a = Δv ÷ Δt, dengan satuan m/s². Percepatan 2 m/s² berarti kecepatan bertambah 2 m/s setiap detik.",
+          "Jika arah percepatan sama dengan arah gerak, benda makin cepat. Jika berlawanan, benda makin lambat. Keadaan ini sering disebut perlambatan, tetapi tetap merupakan percepatan dengan tanda berlawanan."
+        ]},
+        { "h": "Tiga persamaan GLBB", "p": [
+          "1) v = v₀ + a·t. 2) x = v₀·t + ½·a·t². 3) v² = v₀² + 2·a·x.",
+          "Pilih persamaan yang tidak memuat besaran yang tidak diketahui dan tidak ditanyakan. Jika waktu tidak diketahui dan tidak ditanya, persamaan ketiga paling cepat."
+        ]},
+        { "h": "Grafik GLBB", "p": [
+          "Grafik v–t berupa garis lurus miring. Kemiringannya adalah percepatan, dan luas di bawahnya (trapesium) adalah perpindahan. Grafik x–t berupa lengkung parabola: makin lama makin curam jika benda dipercepat, makin landai jika diperlambat."
+        ]},
+        { "h": "Jatuh bebas: GLBB yang paling dekat dengan kita", "p": [
+          "Jika hambatan udara diabaikan, semua benda yang jatuh mengalami percepatan yang sama, yaitu g ≈ 9,8 m/s² (sering dibulatkan menjadi 10 m/s²), berapa pun massanya.",
+          "Benda yang dilempar ke atas melambat 10 m/s setiap detik. Di titik tertinggi kecepatannya nol sesaat, tetapi percepatannya tetap g ke bawah. Percepatan tidak pernah nol selama benda melayang."
+        ]}
+      ],
+      "examples": [
+        { "q": "Mobil melaju 20 m/s lalu direm dengan perlambatan tetap 5 m/s² sampai berhenti. Berapa jarak pengeremannya?",
+          "steps": ["Diketahui v₀ = 20 m/s, v = 0, dan a = −5 m/s². Waktu tidak ditanya, jadi pakai v² = v₀² + 2ax.", "0 = 20² + 2 × (−5) × x, sehingga 0 = 400 − 10x.", "x = 40 m. Waktunya t = (0 − 20) ÷ (−5) = 4 s."],
+          "ans": "40 m, berhenti dalam 4 s." },
+        { "q": "Batu dijatuhkan dari jembatan dan menyentuh air setelah 2 s (g = 10 m/s²). Berapa tinggi jembatan dan kecepatan batu saat menyentuh air?",
+          "steps": ["Dijatuhkan berarti v₀ = 0.", "v = g·t = 10 × 2 = 20 m/s.", "h = ½·g·t² = ½ × 10 × 2² = 20 m."],
+          "ans": "Tinggi 20 m. Kecepatan 20 m/s saat menyentuh air." },
+        { "q": "Grafik v–t naik lurus dari 4 m/s ke 12 m/s dalam 4 s. Berapa percepatan dan jarak tempuhnya?",
+          "steps": ["a = (12 − 4) ÷ 4 = 2 m/s².", "Luas trapesium: ½ × (4 + 12) × 4 = 32 m.", "Periksa dengan rumus: x = 4 × 4 + ½ × 2 × 4² = 16 + 16 = 32 m. Hasilnya cocok."],
+          "ans": "a = 2 m/s². Jarak 32 m." }
+      ],
+      "life": "Dari v² = v₀² + 2ax, jarak pengereman sebanding dengan kuadrat kecepatan. Mobil yang melaju dua kali lebih cepat butuh jarak pengereman empat kali lebih panjang. Itulah alasan batas kecepatan di depan sekolah dibuat rendah."
+    }
+  ]
+}

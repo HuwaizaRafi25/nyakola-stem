@@ -1,0 +1,100 @@
+{
+  "topics": [
+    {
+      "sections": [
+        { "h": "Tujuh besaran pokok", "p": [
+          "Besaran pokok adalah besaran yang satuannya ditetapkan lebih dulu dan tidak disusun dari besaran lain. Ada tujuh: <b>panjang</b> (meter, m), <b>massa</b> (kilogram, kg), <b>waktu</b> (sekon, s), <b>kuat arus listrik</b> (ampere, A), <b>suhu</b> (kelvin, K), <b>jumlah zat</b> (mol) dan <b>intensitas cahaya</b> (kandela, cd).",
+          "Satuan-satuan ini disepakati bersama di seluruh dunia dan disebut Sistem Internasional (SI). Karena satuannya sama, hasil ukur di Majalengka bisa langsung dibandingkan dengan hasil ukur di Tokyo."
+        ]},
+        { "h": "Mengenali besaran turunan dari satuannya", "p": [
+          "Besaran turunan disusun dari besaran pokok. Cara paling mudah mengenalinya: lihat satuannya. Luas = panjang × panjang, jadi satuannya m². Volume m³. Kecepatan = panjang ÷ waktu, jadi m/s. Percepatan m/s². Massa jenis = massa ÷ volume, jadi kg/m³.",
+          "Gaya = massa × percepatan, jadi satuannya kg·m/s². Satuan ini diberi nama khusus, <b>newton (N)</b>. Nama khusus tidak membuatnya menjadi besaran pokok: 1 N tetap sama dengan 1 kg·m/s²."
+        ]},
+        { "h": "Awalan satuan dan tangga konversi", "p": [
+          "Awalan menyatakan kelipatan sepuluh: kilo (k) = 10³, hekto (h) = 10², deka (da) = 10¹, desi (d) = 10⁻¹, senti (c) = 10⁻², mili (m) = 10⁻³, mikro (µ) = 10⁻⁶.",
+          "Pada tangga km–hm–dam–m–dm–cm–mm, setiap turun satu anak tangga nilainya dikali 10. Untuk satuan luas (m²), setiap anak tangga dikali 100. Untuk satuan volume (m³), setiap anak tangga dikali 1.000. Ingat juga: 1 liter = 1 dm³ = 0,001 m³, dan 1 mL = 1 cm³."
+        ]},
+        { "h": "Dimensi: cara memeriksa rumus", "p": [
+          "Setiap besaran pokok punya lambang dimensi: panjang [L], massa [M], waktu [T], arus [I], suhu [θ], jumlah zat [N], intensitas cahaya [J]. Dimensi kecepatan adalah [L][T]⁻¹, dan dimensi gaya adalah [M][L][T]⁻².",
+          "Kedua ruas sebuah rumus harus berdimensi sama. Jika tidak sama, rumusnya pasti salah. Ini cara cepat memeriksa rumus yang kamu ingat-ingat saat ujian."
+        ]}
+      ],
+      "examples": [
+        { "q": "Sebuah motor melaju 72 km/jam. Berapa kelajuannya dalam satuan SI (m/s)?",
+          "steps": ["Ubah jarak: 72 km = 72 × 1.000 m = 72.000 m.", "Ubah waktu: 1 jam = 60 × 60 s = 3.600 s.", "Bagi: 72.000 m ÷ 3.600 s = 20 m/s."],
+          "ans": "20 m/s. Jalan pintas: km/jam dibagi 3,6 menjadi m/s." },
+        { "q": "Balok kayu bermassa 1.200 g dan bervolume 1.500 cm³. Berapa massa jenisnya dalam kg/m³?",
+          "steps": ["Massa dalam SI: 1.200 g = 1,2 kg.", "Volume dalam SI: 1.500 cm³ = 1.500 × 10⁻⁶ m³ = 0,0015 m³.", "Massa jenis: ρ = m ÷ V = 1,2 ÷ 0,0015 = 800 kg/m³."],
+          "ans": "800 kg/m³. Karena lebih kecil dari massa jenis air (1.000 kg/m³), balok ini mengapung." },
+        { "q": "Temanmu menulis rumus jarak s = v × t². Benarkah rumus itu? Periksa dengan dimensi.",
+          "steps": ["Ruas kiri: s adalah panjang, dimensinya [L].", "Ruas kanan: v × t² = [L][T]⁻¹ × [T]² = [L][T].", "[L] tidak sama dengan [L][T], jadi rumus itu salah. Rumus yang benar untuk kecepatan tetap adalah s = v × t."],
+          "ans": "Salah. Dimensi kedua ruas tidak sama." }
+      ],
+      "life": "Kamu membeli bensin per liter (volume), menimbang beras dalam kilogram (massa), dan membaca \"250 mL\" pada kemasan susu. Satuan yang seragam bukan sekadar aturan: pada 1999, wahana Mars Climate Orbiter milik NASA hilang karena satu tim menghitung dengan satuan pound-force·detik, sementara tim lain mengira hasilnya dalam newton·detik."
+    },
+    {
+      "sections": [
+        { "h": "Nilai skala terkecil (nst)", "p": [
+          "Nst adalah jarak antara dua garis skala terdekat pada alat ukur. Nst mistar 1 mm (0,1 cm), jangka sorong 0,1 mm (0,01 cm), dan mikrometer sekrup 0,01 mm. Makin kecil nst, makin halus perbedaan yang bisa dibaca alat itu, sehingga makin teliti."
+        ]},
+        { "h": "Mengapa jangka sorong lebih teliti dari mistar", "p": [
+          "Skala nonius pada jangka sorong terdiri dari 10 garis yang panjang totalnya 9 mm, jadi setiap bagian nonius 0,9 mm. Setiap bagian nonius lebih pendek 0,1 mm daripada satu bagian skala utama.",
+          "Jika garis nonius ke-4 tepat sejajar dengan garis skala utama, rahang telah bergeser 4 × 0,1 mm = 0,4 mm melewati garis skala utama terakhir. Dengan cara ini, jangka sorong membaca sepersepuluh milimeter yang tidak terlihat oleh mata pada mistar biasa."
+        ]},
+        { "h": "Membaca mikrometer sekrup", "p": [
+          "Mikrometer punya dua skala. <b>Skala utama</b> ada pada selubung diam, garisnya tiap 0,5 mm. <b>Skala putar</b> ada pada selubung yang diputar, terdiri dari 50 bagian. Satu putaran penuh menggeser poros 0,5 mm, jadi setiap bagian skala putar bernilai 0,01 mm.",
+          "Hasil = skala utama + (garis skala putar yang segaris dengan garis tengah × 0,01 mm). Putar bagian ratchet (pemutar kecil di ujung) sampai berbunyi klik, supaya benda tidak terjepit terlalu keras."
+        ]},
+        { "h": "Memilih alat yang tepat", "p": [
+          "Panjang meja atau lebar pintu: mistar atau meteran. Diameter luar pipa, diameter dalam lubang dan kedalaman lubang: jangka sorong (punya rahang luar, rahang dalam dan batang pengukur kedalaman). Tebal kertas, diameter kawat dan tebal pelat tipis: mikrometer sekrup.",
+          "Alat yang paling teliti tidak selalu paling tepat. Mengukur panjang lapangan dengan mikrometer jelas tidak mungkin. Pilih alat yang ketelitiannya cukup untuk kebutuhanmu."
+        ]},
+        { "h": "Kesalahan yang sering terjadi", "p": [
+          "<b>Paralaks</b>: mata tidak tegak lurus terhadap skala sehingga garis terbaca bergeser. <b>Kesalahan titik nol</b>: saat rahang dirapatkan, alat tidak menunjuk nol, sehingga semua hasil harus dikoreksi. <b>Kesalahan kalibrasi</b>: skala alat sendiri tidak tepat.",
+          "Kesalahan acak, seperti tangan yang sedikit bergetar, dapat dikurangi dengan mengukur beberapa kali lalu merata-ratakan hasilnya."
+        ]}
+      ],
+      "examples": [
+        { "q": "Skala utama mikrometer menunjukkan 3,5 mm dan garis ke-38 skala putar segaris dengan garis tengah. Berapa hasilnya?",
+          "steps": ["Skala utama: 3,5 mm.", "Skala putar: 38 × 0,01 mm = 0,38 mm.", "Jumlahkan: 3,5 + 0,38 = 3,88 mm."],
+          "ans": "3,88 mm" },
+        { "q": "Saat rahang dirapatkan, jangka sorong sudah menunjuk 0,02 cm. Ketika dipakai mengukur sebuah baut, terbaca 2,47 cm. Berapa diameter baut sebenarnya?",
+          "steps": ["Alat menunjuk 0,02 cm padahal seharusnya 0. Ini kesalahan titik nol positif.", "Setiap hasil terbaca 0,02 cm terlalu besar.", "Koreksi: 2,47 − 0,02 = 2,45 cm."],
+          "ans": "2,45 cm" }
+      ],
+      "life": "Montir memakai jangka sorong untuk mengukur tebal kampas rem dan diameter piston. Penjahit memakai meteran pita. Industri suku cadang memakai mikrometer karena selisih 0,05 mm saja bisa membuat bantalan roda tidak pas dan cepat rusak."
+    },
+    {
+      "sections": [
+        { "h": "Setiap hasil ukur punya batas", "p": [
+          "Tidak ada alat ukur yang sempurna. Karena itu hasil ukur ditulis x = x₀ ± Δx. Penulisan ini berarti nilai sebenarnya diyakini berada di antara x₀ − Δx dan x₀ + Δx. Menulis ketidakpastian bukan tanda gagal mengukur. Itu cara jujur menyatakan batas kemampuan alat."
+        ]},
+        { "h": "Pengukuran tunggal", "p": [
+          "Jika hanya mengukur sekali dengan alat berskala (analog), ketidakpastiannya Δx = ½ × nst. Mistar dengan nst 0,1 cm memberi Δx = 0,05 cm, sehingga hasilnya ditulis misalnya (12,30 ± 0,05) cm.",
+          "Perhatikan: jumlah angka di belakang koma pada x₀ mengikuti Δx. Menulis (12,3 ± 0,05) cm tidak konsisten."
+        ]},
+        { "h": "Pengukuran berulang", "p": [
+          "Jika mengukur n kali, laporkan rata-ratanya: x̄ = (x₁ + x₂ + … + xₙ) ÷ n. Ketidakpastiannya dihitung dari sebaran data: Δx = (1/n) × √[(nΣx² − (Σx)²) ÷ (n − 1)]. Makin rapat datanya, makin kecil Δx.",
+          "Ketidakpastian relatif (Δx ÷ x̄ × 100%) menunjukkan mutu pengukuran. Sekitar 10% berarti hasil layak ditulis dengan 2 angka penting, sekitar 1% dengan 3 angka penting, dan sekitar 0,1% dengan 4 angka penting."
+        ]},
+        { "h": "Aturan angka penting", "p": [
+          "1) Semua angka bukan nol adalah angka penting. 2) Nol di antara angka bukan nol adalah angka penting: 2,05 punya 3 angka penting. 3) Nol di depan angka bukan nol tidak penting: 0,042 punya 2 angka penting. 4) Nol di belakang angka bukan nol pada bilangan desimal adalah angka penting: 2,30 punya 3 angka penting.",
+          "5) Nol di belakang bilangan bulat, seperti 1500, meragukan. Tulis dengan notasi ilmiah supaya jelas: 1,5 × 10³ (2 angka penting) atau 1,500 × 10³ (4 angka penting)."
+        ]},
+        { "h": "Berhitung dengan angka penting", "p": [
+          "<b>Perkalian dan pembagian</b>: hasilnya memakai angka penting sebanyak bilangan dengan angka penting paling sedikit. Contoh: 2,5 m × 3,14 m = 7,85 m², dibulatkan menjadi 7,9 m² (2 angka penting).",
+          "<b>Penjumlahan dan pengurangan</b>: hasilnya memakai angka desimal sebanyak bilangan dengan desimal paling sedikit. Contoh: 12,1 cm + 3,456 cm = 15,556 cm, dibulatkan menjadi 15,6 cm."
+        ]}
+      ],
+      "examples": [
+        { "q": "Pelat logam berukuran panjang 12,5 cm dan lebar 4,0 cm. Tuliskan luasnya dengan angka penting yang benar.",
+          "steps": ["12,5 punya 3 angka penting. 4,0 punya 2 angka penting.", "Hitung: 12,5 × 4,0 = 50 cm².", "Hasil harus punya 2 angka penting. 50 meragukan, jadi tulis 5,0 × 10¹ cm²."],
+          "ans": "5,0 × 10¹ cm²" },
+        { "q": "Lebar meja diukur tiga kali: 50,2 cm, 50,4 cm dan 50,0 cm. Tuliskan hasil beserta ketidakpastiannya.",
+          "steps": ["Rata-rata: (50,2 + 50,4 + 50,0) ÷ 3 = 150,6 ÷ 3 = 50,2 cm.", "Σx² = 2.520,04 + 2.540,16 + 2.500,00 = 7.560,20, dan (Σx)² = 150,6² = 22.680,36.", "Δx = (1/3) × √[(3 × 7.560,20 − 22.680,36) ÷ 2] = (1/3) × √0,12 ≈ 0,12 cm, dibulatkan 0,1 cm."],
+          "ans": "(50,2 ± 0,1) cm, dengan ketidakpastian relatif sekitar 0,2%." }
+      ],
+      "life": "Gambar teknik suku cadang selalu menulis toleransi, misalnya Ø 20,00 ± 0,05 mm. Hasil tes laboratorium kesehatan juga disertai rentang normal. Tanpa ketidakpastian, angka hasil ukur tidak bisa dipercaya atau dibandingkan."
+    }
+  ]
+}

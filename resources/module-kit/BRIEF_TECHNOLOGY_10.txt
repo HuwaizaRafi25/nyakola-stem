@@ -1,0 +1,26 @@
+NYAKOLA • TECHNOLOGY KELAS 10 • Empat usulan awal untuk ditinjau
+Salin SATU blok ke akhir master prompt. Lampirkan HTML Hukum Newton v9.3. Setiap blok adalah satu modul terpisah. Angka hasil di sini untuk pengujian pembuat. Jangan membocorkan jawaban misi saat siswa mulai.
+
+──── T10-01 • Computational Thinking • Kelas 10 Technology ────
+Tujuan — memecah masalah, menemukan pola dan membangun model data sederhana. Tampilkan koperasi sekolah dengan meja sortir, label, pengemasan, dan penyerahan. Ikuti perjalanan satu pesanan. Jadikan penyusunan algoritma jembatan ke modul kedua.
+I Dekomposisi. Perlihatkan hubungan pekerjaan yang bisa berjalan bersamaan dan yang harus menunggu. Enam petugas dibagi menjadi petugas label dan isi. Satu petugas membuat dua label atau satu isi per menit. Awal tanpa stok. A satu petugas label, B tiga. Kapasitas paket lengkap adalah minimum dari kedua hasil, yakni 2 dan 3 per menit. Tampilkan sisa label dan isi. Misi mencapai 4 paket/menit dengan 6 orang. Dua di label, empat di isi.
+II Pengenalan pola. Paket bernomor 1–12 melintas. A tandai mulai 2 dengan jarak 2. B mulai sama dengan jarak 3. Perlihatkan kapan penanda turun dan nomor yang lolos. Misi menentukan awal dan jarak dari catatan 3, 7, 11, lalu memprediksi nomor berikutnya pada jalur yang diperpanjang sampai 16. Verifikasi 15. Jelaskan asumsi selisih tetap.
+III Abstraksi. Objek pesanan bisa diperiksa. Pilih kolom yang tampak di kasir. A harga, jumlah, warna. B hilangkan warna dan bandingkan dua pesanan yang hanya berbeda warna dengan harga sama. Total harus tetap. Misi ubah tujuan menjadi pengantaran ke kelas. Untuk menentukan tujuan dan mencocokkan paket unik, pilih nomor pesanan dan kelas tujuan. Buat contoh pesanan sehingga menghapus salah satu membuat informasi ambigu. Jelaskan mengapa beberapa data berubah relevansinya.
+
+──── T10-02 • Algoritma Dasar • Kelas 10 Technology ────
+Tujuan — menyusun dan menelusuri algoritma. Buat gudang koperasi tani dengan timbangan, pencetak label, jalur bercabang dan konveyor. Hubungkan setiap langkah pseudocode ke kejadian nyata.
+I Sekuens. A timbang, cetak berat, kirim. B tukar dua langkah awal. Tampilkan lokasi kesalahan dan data yang belum tersedia. Misi susun timbang → cetak berat → tempel label → kirim dari urutan acak. Validasi prasyarat tiap langkah.
+II Percabangan. Masukan 2, 4, 5, 6, 8 kg. A gunakan >5 dan B gunakan ≥5. Tunjukkan peti 5 kg berpindah. Misi alihkan semua peti minimal 6 kg ke jalur B dan sisanya ke A. Uji 5, 6, 7 serta data lain. Terima aturan setara untuk domain berat yang dinyatakan.
+III Perulangan. Muat 3 buah per putaran. A dua putaran, B empat. Perlihatkan penghitung mulai nol. Misi 15 buah tanpa sisa dalam maksimal 5 putaran, kapasitas tetap yang dipilih 1–3 buah per putaran. Uji nol, kelebihan muatan dan kondisi berhenti.
+
+──── T10-03 • Pemrograman Dasar • Kelas 10 Technology ────
+Tujuan — membaca, mengubah dan menelusuri program Python sederhana. Buat kebun sekolah, gudang bibit dan panel kode yang menyorot baris aktif. Sediakan editor terbatas atau blok kode yang bisa diubah serta tabel nilai. Jalankan subset instruksi yang dinyatakan melalui interpreter lokal terbatas. Jangan mengeksekusi masukan bebas memakai eval. Beri label “Simulasi Python terbatas” jika bukan runtime Python penuh.
+I Variabel, tipe dan ekspresi. Stok awal 7, kiriman 5. A operator tambah dan B kurang. Tunjukkan nilai lama dan baru. Misi hitung stok awal 12 setelah 4 bibit keluar dan 3 masuk. Periksa rangkaian operasi dengan beberapa nilai awal agar angka 11 tidak bisa sekadar diketik sebagai hasil.
+II if dan else. A stok < 4, B stok <= 4, uji 3, 4, 5 pada keduanya. Misi cetak PESAN hanya untuk stok kurang dari 6 dan CUKUP untuk lainnya. Jalankan beberapa kasus termasuk 5, 6, 7.
+III for, range dan akumulator. A tiga iterasi, B lima, masing-masing tambah 3. Gerakkan keranjang tiap iterasi. Misi jumlahkan hasil baris 2, 4, 3, 5 lewat perulangan. Hasil 14. Uji daftar lain, termasuk daftar kosong. Jelaskan mengapa inisialisasi di dalam perulangan menghapus hasil sebelumnya.
+
+──── T10-04 • Sistem Bilangan dan Logika Digital • Kelas 10 Technology ────
+Tujuan — membaca representasi data dan merancang aturan logika sederhana. Buat papan kontrol taman sekolah dengan sakelar, kabel, indikator, display dan dua sensor.
+I Biner. Tunjukkan bobot 8, 4, 2, 1. A 0101 dan B 1101. Amati pengaruh satu sakelar. Misi nyalakan kode desimal 11 dan jelaskan bobot aktif. Hasil 1011.
+II Heksadesimal. Tampilkan dua kelompok empat bit. A 0010 1010, B 0011 1010. Hasil 2A dan 3A, selisih desimal 16. Misi konversi 0100 1110 menjadi 4E. Perlihatkan kaitan setiap nibble dengan digit dan nilai desimal 78.
+III AND, OR, NOT. A sensor gelap, B sensor orang. Bandingkan AND dengan OR pada masukan sama 10. Tunjukkan NOT untuk membalik satu masukan. Misi nyalakan lampu hanya saat gelap dan ada orang. Siswa wajib mencoba keempat kombinasi dengan konfigurasi gerbang yang sama. Ketika gerbang berubah, catatan lama tidak boleh dihitung untuk gerbang baru. Keluaran 00, 01, 10, 11 berturut-turut 0, 0, 0, 1.

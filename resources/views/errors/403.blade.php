@@ -7,7 +7,7 @@
     $homeLabel = $u ? 'Kembali ke Ruang Kerja Saya' : 'Kembali ke Beranda';
 @endphp
 <div class="max-w-2xl mx-auto px-5 py-24 text-center space-y-6">
-    <div class="nyakola-logo-pill w-14 h-14 mx-auto rounded-2xl bg-white border border-nyakola-forest/10 p-2 shadow-sm flex items-center justify-center">
+    <div class="w-12 h-12 mx-auto flex items-center justify-center">
         <x-nyakola-art name="logo-mark" alt="NYAKOLA" class="w-full h-full" />
     </div>
     <div class="w-32 h-32 mx-auto">
