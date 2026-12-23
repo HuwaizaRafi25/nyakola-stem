@@ -1,0 +1,1310 @@
+{
+  "module": "M10-01",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pangkat negatif",
+      "q": "Hitung 4⁻² dalam desimal.",
+      "a": {
+        "accepted": [
+          "0.0625",
+          "0.062",
+          "1/16"
+        ],
+        "numeric": 0.0625,
+        "tolerance": 0.001
+      },
+      "e": "4⁻²=1/4²=1/16."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pangkat pecahan",
+      "q": "Hitung 125^(2/3).",
+      "a": {
+        "accepted": [
+          "25"
+        ],
+        "numeric": 25.0,
+        "tolerance": 0.001
+      },
+      "e": "Akar pangkat tiga 125 adalah 5; kuadratnya 25."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "perkalian",
+      "q": "Hitung 3²×3⁴.",
+      "a": {
+        "accepted": [
+          "729"
+        ],
+        "numeric": 729.0,
+        "tolerance": 0.001
+      },
+      "e": "3^(2+4)=3⁶=729."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pembagian",
+      "q": "Hitung 7⁵÷7³.",
+      "a": {
+        "accepted": [
+          "49"
+        ],
+        "numeric": 49.0,
+        "tolerance": 0.001
+      },
+      "e": "7^(5−3)=49."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pangkat luar",
+      "q": "Hitung (2³)².",
+      "a": {
+        "accepted": [
+          "64"
+        ],
+        "numeric": 64.0,
+        "tolerance": 0.001
+      },
+      "e": "2^(3×2)=64."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "nol",
+      "q": "Untuk a bukan nol, a⁰=1.",
+      "a": "B",
+      "e": "aⁿ/aⁿ=a⁰=1."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "tanda",
+      "q": "(−3)⁴ bernilai negatif.",
+      "a": "S",
+      "e": "Pangkat genap memberi hasil positif."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "penjumlahan",
+      "q": "Dina menyederhanakan 2³+2² menjadi 2⁵. Langkah ini setara.",
+      "a": "S",
+      "e": "8+4=12, bukan 32; aturan pangkat untuk perkalian."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "akar",
+      "q": "81^(1/4)=3.",
+      "a": "B",
+      "e": "3⁴=81."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "rasio",
+      "q": "Jika x bukan nol, x⁻²×x² selalu 1.",
+      "a": "B",
+      "e": "Eksponen dijumlah menjadi nol."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "basis",
+      "q": "3²×5² dapat ditulis 15².",
+      "a": "B",
+      "e": "Pangkat sama dapat difaktorkan sebagai (3×5)²."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "batas",
+      "q": "0⁻¹ memiliki nilai real.",
+      "a": "S",
+      "e": "Pembagian 1/0 tidak terdefinisi."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "tanda",
+      "q": "Bandingkan −2⁴ dan (−2)⁴.",
+      "a": "B",
+      "e": "Pangkat didahulukan; tanda dalam kurung ikut dipangkatkan.",
+      "o": [
+        [
+          "−16 dan −16",
+          "Pangkat genap dari basis negatif positif."
+        ],
+        [
+          "−16 dan 16",
+          ""
+        ],
+        [
+          "16 dan 16",
+          "Tanda di luar kurung tidak ikut."
+        ],
+        [
+          "−8 dan 8",
+          "2⁴=16."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "sifat",
+      "q": "Bentuk yang setara dengan (a²b³)² untuk a,b real?",
+      "a": "B",
+      "e": "Pangkat luar berlaku pada kedua faktor.",
+      "o": [
+        [
+          "a⁸b⁹",
+          "Bukan kuadrat eksponen."
+        ],
+        [
+          "a⁴b⁶",
+          ""
+        ],
+        [
+          "a⁴b³",
+          "b juga harus dipangkatkan."
+        ],
+        [
+          "a⁴b⁵",
+          "Pangkat pada b dikalikan, bukan dijumlah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "radikal",
+      "q": "Rani menulis 16^(3/4)=12 dari 16×3/4. Koreksi?",
+      "a": "C",
+      "e": "Akar keempat 16=2; 2³=8.",
+      "o": [
+        [
+          "4",
+          "Ini akar kuadrat 16."
+        ],
+        [
+          "12",
+          "Pangkat bukan perkalian."
+        ],
+        [
+          "Hasilnya 8",
+          ""
+        ],
+        [
+          "64",
+          "Tidak mengambil akar keempat."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "notasi",
+      "q": "Satu file berukuran 2⁸ KB; tiga file identik. Bentuk tepat total?",
+      "a": "C",
+      "e": "Jumlah tiga file berarti faktor 3.",
+      "o": [
+        [
+          "2¹¹ KB",
+          "Bertambah 3 pada eksponen berarti faktor 8."
+        ],
+        [
+          "6⁸ KB",
+          "Basis berubah secara tidak sah."
+        ],
+        [
+          "3×2⁸ KB",
+          ""
+        ],
+        [
+          "2²⁴ KB",
+          "Ini perkalian tiga salinan nilai."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "banding",
+      "q": "Mana lebih besar: 2¹⁰ atau 4⁴?",
+      "a": "B",
+      "e": "4⁴=2⁸, sehingga 2¹⁰ lebih besar.",
+      "o": [
+        [
+          "Sama",
+          "Eksponen setara 10 dan 8 berbeda."
+        ],
+        [
+          "2¹⁰",
+          ""
+        ],
+        [
+          "4⁴",
+          "Basis besar tidak cukup."
+        ],
+        [
+          "Tidak dapat dibandingkan",
+          "Basis dapat disamakan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "syarat",
+      "q": "Untuk menyederhanakan x³/x³ menjadi 1, syarat penting?",
+      "a": "A",
+      "e": "Jika x=0 penyebut nol.",
+      "o": [
+        [
+          "x bukan nol",
+          ""
+        ],
+        [
+          "x=1",
+          "Tidak harus satu."
+        ],
+        [
+          "x positif saja",
+          "Bilangan negatif pun berlaku."
+        ],
+        [
+          "x bilangan bulat",
+          "Tidak harus bulat."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit",
+      "q": "Pilih semua penyederhanaan yang benar untuk x,y bukan nol.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Gunakan operasi eksponen yang sesuai.",
+      "o": [
+        [
+          "x²+x⁵=x⁷",
+          "Penjumlahan bukan perkalian."
+        ],
+        [
+          "(x²)⁵=x⁷",
+          "Pangkat luar dikalikan."
+        ],
+        [
+          "x²x⁵=x⁷",
+          ""
+        ],
+        [
+          "x²/x⁵=x⁻³",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "akar",
+      "q": "Pilih semua persamaan benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Akar positif dan pangkat pecahan konsisten.",
+      "o": [
+        [
+          "25^(1/2)=−5",
+          "Akar utama bernilai positif."
+        ],
+        [
+          "64^(1/3)=4",
+          ""
+        ],
+        [
+          "9^(−1/2)=1/3",
+          ""
+        ],
+        [
+          "8^(2/3)=16",
+          "Akar kubik 8=2; kuadrat 4."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Kotak berisi 3³ komponen dan ada 3² kotak. Pilih klaim tepat.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Jumlah total 3⁵=243.",
+      "o": [
+        [
+          "Total 3⁶",
+          "Eksponen 3+2=5."
+        ],
+        [
+          "Kotak berjumlah 9",
+          ""
+        ],
+        [
+          "Komponen per kotak 9",
+          "3³=27."
+        ],
+        [
+          "Total 243",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "banding",
+      "q": "Pilih perbandingan yang benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Samakan basis atau hitung nilai.",
+      "o": [
+        [
+          "2⁶=8²",
+          ""
+        ],
+        [
+          "5⁻¹<5⁰",
+          ""
+        ],
+        [
+          "3⁴<9",
+          "81>9."
+        ],
+        [
+          "(−2)³>0",
+          "Pangkat ganjil negatif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Koperasi sekolah menyusun paket 4 lapis, tiap lapis berisi 4 baris dan tiap baris 4 alat. Rancang cara menghitung stok untuk 4 paket serta jelaskan alasan.",
+      "a": {
+        "model_answer": "Satu paket 4³=64 alat; empat paket 4×4³=4⁴=256. Pangkat menunjukkan jumlah faktor, bukan penjumlahan.",
+        "rubric": [
+          "Menuliskan 4³",
+          "Mengalikan empat paket menjadi 256",
+          "Menjelaskan hukum perkalian basis sama"
+        ]
+      },
+      "e": "Model berlapis dapat dihitung dengan eksponen."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman di laboratorium menulis 10⁻³ sebagai −1000. Nilai klaim dan jelaskan makna 10⁻³ meter dengan contoh pengukuran.",
+      "a": {
+        "model_answer": "10⁻³=0,001; pangkat negatif berarti kebalikan. 0,001 m sama dengan 1 mm, bukan panjang negatif.",
+        "rubric": [
+          "Menolak klaim",
+          "Menghitung 0,001",
+          "Menjelaskan hubungan meter dan milimeter"
+        ]
+      },
+      "e": "Pangkat negatif menyatakan kebalikan, bukan tanda negatif."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "pertumbuhan",
+      "q": "Bibit 80 bertambah 25% tiap tahap. Banyak setelah 2 tahap?",
+      "a": {
+        "accepted": [
+          "125"
+        ],
+        "numeric": 125.0,
+        "tolerance": 0.001
+      },
+      "e": "80×1,25²=125."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "peluruhan",
+      "q": "Bahan 500 g menyusut 20% per jam. Sisa 2 jam dalam g?",
+      "a": {
+        "accepted": [
+          "320"
+        ],
+        "numeric": 320.0,
+        "tolerance": 0.001
+      },
+      "e": "500×0,8²=320."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "faktor",
+      "q": "Populasi dari 120 menjadi 180 dalam satu periode. Faktor pertumbuhan?",
+      "a": {
+        "accepted": [
+          "1.5"
+        ],
+        "numeric": 1.5,
+        "tolerance": 0.001
+      },
+      "e": "180/120=1,5."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "tahap",
+      "q": "Kultur 9 sel menjadi 243 dengan faktor 3 tiap periode. Berapa periode?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "243/9=27=3³."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "awal",
+      "q": "Sebuah besaran setelah tiga kali pelipatan dua adalah 96. Nilai awal?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.001
+      },
+      "e": "96/2³=12."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "konstan",
+      "q": "Pada pertumbuhan eksponensial dengan faktor tetap, rasio dua periode berurutan tetap.",
+      "a": "B",
+      "e": "N(t+1)/N(t)=r."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "linear",
+      "q": "Data 50,60,70,80 merupakan pertumbuhan eksponensial faktor tetap.",
+      "a": "S",
+      "e": "Selisih tetap, rasio tidak tetap."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "penyusutan",
+      "q": "Turun 15% per tahap berarti faktor 0,85.",
+      "a": "B",
+      "e": "Sisa 100%−15%=85%."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "kumulatif",
+      "q": "Naik 10% lalu turun 10% membuat nilai kembali persis.",
+      "a": "S",
+      "e": "1,1×0,9=0,99."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "nol",
+      "q": "Model 80×0,5^t bernilai tepat nol pada t=10.",
+      "a": "S",
+      "e": "Untuk t hingga, nilai tetap positif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "laju",
+      "q": "Dua proses dengan nilai awal sama dan faktor 1,1 serta 1,2; faktor 1,2 lebih besar setelah t=3.",
+      "a": "B",
+      "e": "Pangkat positif mempertahankan urutan basis positif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "asumsi",
+      "q": "Model penduduk tumbuh eksponensial pasti berlaku selamanya.",
+      "a": "S",
+      "e": "Sumber daya dan laju dapat berubah."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "pola",
+      "q": "Data jumlah tanaman 20,30,45. Model yang sesuai untuk tahap t?",
+      "a": "C",
+      "e": "Rasio 30/20=45/30=1,5.",
+      "o": [
+        [
+          "20+10t",
+          "Tahap kedua 40 bukan 45."
+        ],
+        [
+          "20×2^t",
+          "Tahap pertama 40."
+        ],
+        [
+          "20×1,5^t",
+          ""
+        ],
+        [
+          "30×1,5^t",
+          "Nilai awal seharusnya 20."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "persentase",
+      "q": "Barang 200 unit menyusut 30% dua periode. Sisa tepat?",
+      "a": "A",
+      "e": "200×0,7²=98.",
+      "o": [
+        [
+          "98",
+          ""
+        ],
+        [
+          "80",
+          "Mengurangi 60% dari awal mengabaikan perubahan basis."
+        ],
+        [
+          "60",
+          "Ini jumlah susut periode pertama."
+        ],
+        [
+          "140",
+          "Hanya satu periode."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "banding",
+      "q": "Kolam A awal 100 bertambah 20 per hari; B awal 100 dikali 1,2 per hari. Hari ke-2?",
+      "a": "B",
+      "e": "A selisih tetap; B rasio tetap.",
+      "o": [
+        [
+          "Keduanya 144",
+          "A tidak majemuk."
+        ],
+        [
+          "A=140, B=144",
+          ""
+        ],
+        [
+          "Keduanya 140",
+          "B menggunakan faktor."
+        ],
+        [
+          "A=144, B=140",
+          "Model tertukar."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Sensor kehilangan setengah cadangan tiap 3 jam. Model untuk t jam?",
+      "a": "C",
+      "e": "t/3 menghitung periode paruh.",
+      "o": [
+        [
+          "N₀×2^(t/3)",
+          "Ini pertumbuhan."
+        ],
+        [
+          "N₀×(1−t/3)",
+          "Ini linear."
+        ],
+        [
+          "N₀×(1/2)^(t/3)",
+          ""
+        ],
+        [
+          "N₀×(1/2)^t",
+          "Periode bukan satu jam."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "keputusan",
+      "q": "Bakteri simulasi naik 3 kali tiap jam. Saat ruang hampir penuh, langkah terbaik?",
+      "a": "B",
+      "e": "Keterbatasan bisa mengubah laju.",
+      "o": [
+        [
+          "Pakai faktor 3 selamanya",
+          "Asumsi belum diuji."
+        ],
+        [
+          "Ukur lagi dan evaluasi faktor sebelum ekstrapolasi",
+          ""
+        ],
+        [
+          "Tetapkan faktor nol langsung",
+          "Tidak berdasar pengamatan."
+        ],
+        [
+          "Ganti semua data awal",
+          "Data historis tetap berguna."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit",
+      "q": "Stok 250 unit turun 10% per periode. Pilih klaim benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Model 250×0,9^t.",
+      "o": [
+        [
+          "Setelah 1 periode 225",
+          ""
+        ],
+        [
+          "Faktornya 0,1",
+          "Ini bagian yang hilang."
+        ],
+        [
+          "Setelah 2 periode 202,5 pada model",
+          ""
+        ],
+        [
+          "Turun tepat 25 tiap periode",
+          "Basis berubah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "tabel",
+      "q": "Data 12,24,48,96. Pilih klaim benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Rasio tetap dua.",
+      "o": [
+        [
+          "Faktor 2",
+          ""
+        ],
+        [
+          "Tahap berikutnya 192 jika pola tetap",
+          ""
+        ],
+        [
+          "Tahap awal 0",
+          "Awal 12."
+        ],
+        [
+          "Selisih tetap 12",
+          "Selisih 12,24,48."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "perbandingan",
+      "q": "Model X=50×1,2^t dan Y=50×1,1^t. Pilih klaim benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Faktor X lebih besar.",
+      "o": [
+        [
+          "Y menyusut",
+          "1,1>1."
+        ],
+        [
+          "X>Y untuk t positif",
+          ""
+        ],
+        [
+          "X selalu dua kali Y",
+          "Rasionya berubah."
+        ],
+        [
+          "Awal sama 50",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "susut",
+      "q": "Model 64×(1/2)^t. Pilih klaim benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Sisa separuh tiap tahap.",
+      "o": [
+        [
+          "t=2 memberi 16",
+          ""
+        ],
+        [
+          "t=6 memberi 1",
+          ""
+        ],
+        [
+          "t=3 memberi 4",
+          "64/8=8."
+        ],
+        [
+          "t=7 memberi tepat nol",
+          "Nilainya 0,5."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Bank sampah sekolah mencatat 40,48,57,6 kg selama tiga minggu. Susun model dan rencana mengecek apakah masih berlaku minggu berikutnya.",
+      "a": {
+        "model_answer": "Rasio 1,2; model 40×1,2^t dan prediksi berikut 69,12 kg. Catat timbangan minggu berikut dan bandingkan selisih, periksa perubahan partisipasi.",
+        "rubric": [
+          "Menentukan rasio 1,2",
+          "Prediksi 69,12 kg",
+          "Merancang pemeriksaan data baru"
+        ]
+      },
+      "e": "Model harus diperiksa dengan observasi."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Petugas perpustakaan menyatakan penurunan 20% dua bulan berarti turun 40% dari awal. Nilai klaim dengan awal 100 buku rusak.",
+      "a": {
+        "model_answer": "Sisa 100×0,8²=64, turun 36%. Persentase kedua terhadap 80, bukan 100.",
+        "rubric": [
+          "Menentukan faktor 0,8",
+          "Menghitung 64 dan penurunan 36%",
+          "Menjelaskan basis persentase berubah"
+        ]
+      },
+      "e": "Penyusutan majemuk tidak sama dengan pengurangan tetap."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "nilai",
+      "q": "Hitung log basis 5 dari 625.",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "5⁴=625."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "pecahan",
+      "q": "Hitung log basis 2 dari 1/32.",
+      "a": {
+        "accepted": [
+          "-5"
+        ],
+        "numeric": -5.0,
+        "tolerance": 0.001
+      },
+      "e": "2⁻⁵=1/32."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "produk",
+      "q": "Hitung log basis 3 dari 27 ditambah log basis 3 dari 9.",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "3+2=5."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "rasio",
+      "q": "Hitung log basis 10 dari 100000/100.",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "100000/100=1000=10³."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "invers",
+      "q": "Jika log basis 4 dari x=3, berapa x?",
+      "a": {
+        "accepted": [
+          "64"
+        ],
+        "numeric": 64.0,
+        "tolerance": 0.001
+      },
+      "e": "x=4³."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "definisi",
+      "q": "Log basis a dari b menanyakan eksponen yang menghasilkan b pada basis a.",
+      "a": "B",
+      "e": "a^x=b."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "domain",
+      "q": "Log basis 2 dari −8 mempunyai nilai real.",
+      "a": "S",
+      "e": "Numerus harus positif."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "basis",
+      "q": "Basis logaritma boleh sama dengan 1.",
+      "a": "S",
+      "e": "Basis 1 tidak menghasilkan nilai unik."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sifat",
+      "q": "log basis 2 dari (8+8) = log basis 2 dari 8 + log basis 2 dari 8.",
+      "a": "S",
+      "e": "Kiri 4, kanan 6."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "nol",
+      "q": "Untuk basis sah a, log basis a dari 1 sama dengan 0.",
+      "a": "B",
+      "e": "a⁰=1."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "invers",
+      "q": "Jika log basis 3 dari x=2, x pasti 9.",
+      "a": "B",
+      "e": "Definisi eksponen x=3²."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "basis kecil",
+      "q": "log basis 1/2 dari 4 bernilai −2.",
+      "a": "B",
+      "e": "(1/2)⁻²=4."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "koreksi",
+      "q": "Teman menghitung log₂ 16=8 karena 16/2. Koreksi?",
+      "a": "D",
+      "e": "2⁴=16, bukan pembagian.",
+      "o": [
+        [
+          "16",
+          "2¹⁶ jauh lebih besar."
+        ],
+        [
+          "8",
+          "Ini 16/2."
+        ],
+        [
+          "2",
+          "2²=4."
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "produk",
+      "q": "Sederhanakan log₅(25×125).",
+      "a": "C",
+      "e": "2+3=5.",
+      "o": [
+        [
+          "2",
+          "Mengabaikan 125."
+        ],
+        [
+          "6",
+          "Mengalikan 2 dan 3 tidak tepat."
+        ],
+        [
+          "5",
+          ""
+        ],
+        [
+          "3",
+          "Mengabaikan 25."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "pangkat",
+      "q": "Jika log₂ a=3, nilai log₂(a²)?",
+      "a": "D",
+      "e": "2 log₂ a=6.",
+      "o": [
+        [
+          "5",
+          "Tidak menambah eksponen biasa."
+        ],
+        [
+          "3",
+          "Pangkat dua memengaruhi log."
+        ],
+        [
+          "9",
+          "Bukan kuadrat nilai log."
+        ],
+        [
+          "6",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Benda awal 5 berkembang menjadi 40 dengan faktor 2 tiap tahap. Bentuk pencarian tahap?",
+      "a": "D",
+      "e": "2^t=8.",
+      "o": [
+        [
+          "log₂ 40",
+          "Nilai awal harus dibagi."
+        ],
+        [
+          "40/2",
+          "Bukan persamaan eksponensial."
+        ],
+        [
+          "log₅ 40",
+          "Basis pertumbuhan 2."
+        ],
+        [
+          "log₂(40/5)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "basis",
+      "q": "Mengapa log basis 10 dari 0 tidak terdefinisi?",
+      "a": "A",
+      "e": "Eksponen dengan basis positif selalu positif.",
+      "o": [
+        [
+          "Tidak ada pangkat real yang membuat 10^x=0",
+          ""
+        ],
+        [
+          "Karena 10 bukan basis sah",
+          "10 basis sah."
+        ],
+        [
+          "Karena log hasilnya nol",
+          "log 1 yang nol."
+        ],
+        [
+          "Karena semua log negatif",
+          "Log dapat positif, negatif, atau nol."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "invers",
+      "q": "Pilih hubungan eksponen dan log yang tepat.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Hubungan saling invers pada basis sah.",
+      "o": [
+        [
+          "log₂ 32=5",
+          ""
+        ],
+        [
+          "log₅ 1=1",
+          "5⁰=1."
+        ],
+        [
+          "log₄ 16=4",
+          "4²=16."
+        ],
+        [
+          "log₃(1/9)=−2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "sifat",
+      "q": "Pilih persamaan benar untuk x,y positif.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Sifat berlaku pada perkalian, pembagian dan pangkat.",
+      "o": [
+        [
+          "log₂(xy)=log₂ x+log₂ y",
+          ""
+        ],
+        [
+          "log₂(x²)=(log₂ x)²",
+          "Pangkat menjadi faktor 2."
+        ],
+        [
+          "log₂(x/y)=log₂ x−log₂ y",
+          ""
+        ],
+        [
+          "log₂(x+y)=log₂ x+log₂ y",
+          "Penjumlahan numerus bukan perkalian."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "domain",
+      "q": "Pilih ekspresi yang memiliki nilai real.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Basis positif tidak satu; numerus positif.",
+      "o": [
+        [
+          "log₂(−4)",
+          "Numerus negatif."
+        ],
+        [
+          "log₂(1/8)",
+          ""
+        ],
+        [
+          "log₁ 4",
+          "Basis 1 tidak sah."
+        ],
+        [
+          "log_(1/3)(9)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "nilai",
+      "q": "Pilih hasil log yang benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Uji dengan mengembalikan ke bentuk eksponen.",
+      "o": [
+        [
+          "log₂ 64=8",
+          "2⁶=64."
+        ],
+        [
+          "log₇ 49=2",
+          ""
+        ],
+        [
+          "log₃ 27=9",
+          "3³=27."
+        ],
+        [
+          "log₁₀ 0,01=−2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Komunitas literasi membagikan informasi ke tiga orang baru tiap tahap dalam model ideal mulai 4 orang. Rancang cara mencari tahap untuk 108 orang.",
+      "a": {
+        "model_answer": "108/4=27, maka 3^t=27 dan t=log₃27=3. Jelaskan asumsi tidak ada penerima ganda dan batas peserta.",
+        "rubric": [
+          "Menyusun model 4×3^t",
+          "Menentukan t=3",
+          "Menjelaskan asumsi model"
+        ]
+      },
+      "e": "Log menemukan pangkat yang dibutuhkan."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menghitung log₁₀(100+100) menjadi 4. Jelaskan kesalahan dengan membandingkan prosedur yang tepat.",
+      "a": {
+        "model_answer": "Aturan jumlah log berlaku untuk perkalian: log₁₀(100×100)=4. Untuk 200, nilainya antara 2 dan 3 karena 100<200<1000.",
+        "rubric": [
+          "Membedakan jumlah dan produk",
+          "Menentukan batas 2 sampai 3",
+          "Memberi alasan berdasarkan pangkat sepuluh"
+        ]
+      },
+      "e": "Log tidak linear terhadap penjumlahan numerus."
+    }
+  ]
+}

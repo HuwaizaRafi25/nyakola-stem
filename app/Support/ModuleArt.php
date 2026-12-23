@@ -39,6 +39,28 @@ class ModuleArt
         'rekayasa' => '#FBEBD8', 'matematika' => '#F4EEDB',
     ];
 
+    /**
+     * Ilustrasi katalog resmi V1.2 untuk paket kelas 10.
+     * Pilihan adegan eksplisit dan ilustrasi yang dipilih mentor tetap menang.
+     */
+    public static function catalogCodeFor(?Module $module, ?string $scene = null): ?string
+    {
+        if ($module === null || ($scene !== null && $scene !== '') ||
+            $module->delivery !== 'package' ||
+            ($module->illustration !== null && $module->illustration !== '')) {
+            return null;
+        }
+
+        $codes = [
+            'S10-01', 'S10-02', 'S10-03', 'S10-04',
+            'T10-01', 'T10-02', 'T10-03', 'T10-04',
+            'E10-01', 'E10-02', 'E10-03', 'E10-04',
+            'M10-01', 'M10-02', 'M10-03', 'M10-04', 'M10-05', 'M10-06',
+        ];
+
+        return in_array($module->code, $codes, true) ? $module->code : null;
+    }
+
     public static function sceneFor(?Module $module, ?string $scene = null): string
     {
         if ($scene && isset(self::SCENES[$scene])) {

@@ -1,0 +1,1140 @@
+{
+  "module": "T10-03",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "input() menerima 8, lalu program mencoba menambah 1 langsung. Mengapa gagal?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Delapan terlalu besar",
+          "Tidak ada batas itu."
+        ],
+        [
+          "Masukan masih teks",
+          ""
+        ],
+        [
+          "Satu harus negatif",
+          "Tanda bilangan tidak mengatasi perbedaan tipe."
+        ]
+      ],
+      "e": "Konversi dengan int sebelum menjumlahkan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "Apa tipe hasil int('09')?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "str",
+          "Itu tipe sebelum konversi."
+        ],
+        [
+          "int",
+          ""
+        ],
+        [
+          "bool",
+          "Tidak ada perbandingan."
+        ]
+      ],
+      "e": "Konversi menghasilkan angka sembilan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "stok pernah diisi 10. Instruksi stok = 2 mengganti stok padahal dua adalah kiriman. Pilih koreksi.",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "stok = stok + 2",
+          ""
+        ],
+        [
+          "stok + 2",
+          "Hasil tidak disimpan."
+        ],
+        [
+          "stok = 10",
+          "Kiriman masih diabaikan."
+        ]
+      ],
+      "e": "Stok lama perlu dilibatkan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Program menghasilkan '34' padahal diharapkan 7 dari dua masukan digit. Apa masalahnya?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Variabel kosong",
+          "Ada dua digit dalam hasil."
+        ],
+        [
+          "Keduanya digabung sebagai teks",
+          ""
+        ],
+        [
+          "Angka dikalikan",
+          "Perkalian menghasilkan 12."
+        ]
+      ],
+      "e": "Ubah keduanya menjadi int sebelum +."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Pilih dua ekspresi yang menghasilkan bilangan 12.",
+      "y": "multi",
+      "a": [
+        "A",
+        "D"
+      ],
+      "o": [
+        [
+          "4 + 2 * 4",
+          ""
+        ],
+        [
+          "(4 + 2) * 4",
+          "Hasilnya 24."
+        ],
+        [
+          "'1' + '2'",
+          "Hasilnya teks."
+        ],
+        [
+          "int('6') * 2",
+          ""
+        ]
+      ],
+      "e": "Dua ekspresi benar memberi dua belas bertipe angka."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Pilih dua data yang sebaiknya tetap berupa teks untuk menjaga bentuk aslinya.",
+      "y": "multi",
+      "a": [
+        "B",
+        "D"
+      ],
+      "o": [
+        [
+          "Banyak baris untuk range",
+          "range di sini membutuhkan bilangan bulat."
+        ],
+        [
+          "Nama petak 'A2'",
+          ""
+        ],
+        [
+          "Jumlah bibit yang akan ditambah langsung",
+          "Perhitungan memerlukan angka."
+        ],
+        [
+          "Kode '004'",
+          ""
+        ]
+      ],
+      "e": "Kode dengan nol depan dan huruf memiliki makna sebagai teks."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "Variabel dan ekspresi",
+      "q": "Nama x dan X dapat menyimpan nilai berbeda.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Huruf besar dibedakan oleh Python."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Jika angka 5 disimpan di a dan b = a, mengubah b menjadi teks otomatis mengubah tipe nilai a.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Penugasan ke b tidak mengubah nilai yang dirujuk a."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "Variabel dan ekspresi",
+      "q": "Hasil input() otomatis bertipe int bila pengguna mengetik digit saja.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "input mengembalikan teks."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "int('dua') dapat langsung dipakai untuk menghasilkan angka 2.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Konversi ini memerlukan bentuk angka yang sah."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Ekspresi 2 + 5 * 3 sama dengan 2 + (5 * 3).",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Perkalian sudah didahulukan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Dengan x = 2, instruksi x = x * x menyimpan 4 tanpa membutuhkan dua variabel.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Kedua pembacaan memakai nilai lama."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "x = 14 lalu x = x - 8 lalu x = x * 2. Nilai akhir?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Enam digandakan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "a = 5 dan b = 3. Berapa a * b - b?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Lima belas dikurangi tiga."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "Berapa int('3' + '0') + 4?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "34"
+        ],
+        "numeric": 34,
+        "tolerance": 0
+      },
+      "e": "Gabungkan teks menjadi 30 lalu konversi dan tambah empat."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Stok seharusnya bertambah 6 namun malah dikurangi 6 dari awal yang sama. Berapa besar selisih kedua hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Jarak antara tambahan enam dan pengurangan enam ialah dua belas."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "x = 3 lalu y = x + 1 lalu x = y * 2. Berapa x?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "y menjadi empat sebelum dikalikan dua."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "awalnya s = 20. Setelah s = s - 3 * 4, berapa s?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Kurangi dua belas dari dua puluh."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "x = 5 dan y = 9. Jalankan x = y lalu y = x. Berapa jumlah akhir keduanya?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "18"
+        ],
+        "numeric": 18,
+        "tolerance": 0
+      },
+      "e": "Nilai awal x hilang. Keduanya kini sembilan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "Berapa (2 + 3) * (6 - 2)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20,
+        "tolerance": 0
+      },
+      "e": "Lima kali empat."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Variabel dan ekspresi",
+      "q": "Total biaya dicetak 45 setelah harga dikali 5 lalu dikurangi 5. Berapa harga awal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10,
+        "tolerance": 0
+      },
+      "e": "Kembalikan potongan menjadi 50 lalu bagi lima."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Variabel dan ekspresi",
+      "q": "n = 4 lalu n = n + n lalu n = n + 1. Berapa n?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9,
+        "tolerance": 0
+      },
+      "e": "Nilai lama empat dibaca dua kali lalu ditambah satu."
+    },
+    {
+      "t": 0,
+      "l": "C6",
+      "c": "Variabel dan ekspresi",
+      "q": "Susun langkah Python untuk mencatat bibit keluar dari kebun kelas di Garut. Masukan jumlah keluar berupa teks digit. Berikan contoh hasil.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Tetapkan stok = 15, keluar = int('4'), lalu stok = stok - keluar dan print(stok). Hasilnya 11.",
+        "rubric": [
+          "Mengonversi teks",
+          "Memperbarui stok dengan pengurangan",
+          "Menunjukkan hasil konsisten"
+        ]
+      },
+      "e": "Tetapkan stok = 15, keluar = int('4'), lalu stok = stok - keluar dan print(stok). Hasilnya 11."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "Variabel dan ekspresi",
+      "q": "Kasir kantin Cianjur menjumlahkan teks '5000' dan '2000'. Jelaskan akibat dan perbaikan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Gabungan menjadi '50002000'. Jumlahkan int('5000') + int('2000') untuk memperoleh 7000 rupiah.",
+        "rubric": [
+          "Menunjukkan hasil keliru",
+          "Menjelaskan peran tipe",
+          "Memberi perbaikan dan hasil"
+        ]
+      },
+      "e": "Gabungan menjadi '50002000'. Jumlahkan int('5000') + int('2000') untuk memperoleh 7000 rupiah."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Dua pesan muncul meski seharusnya tepat satu. Kondisi pertama x >= 0 dan kedua x <= 0. Kapan keduanya muncul?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "Saat negatif satu",
+          "Syarat pertama salah."
+        ],
+        [
+          "Saat nol",
+          ""
+        ],
+        [
+          "Saat satu",
+          "Syarat kedua salah."
+        ]
+      ],
+      "e": "Kedua uji terpisah menerima nol."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Apa hasil 8 != 8?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "8",
+          "Hasilnya bertipe logika."
+        ],
+        [
+          "True",
+          "Itu hasil ==."
+        ],
+        [
+          "False",
+          ""
+        ]
+      ],
+      "e": "Nilai sama sehingga pernyataan berbeda salah."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Blok if memeriksa x == 2. Kurang satu karakter = menjadi x = 2 pada kondisi. Apa akibatnya?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "Penulisan kondisi tidak sah",
+          ""
+        ],
+        [
+          "Selalu salah",
+          "Program tidak sampai memilih cabang."
+        ],
+        [
+          "Selalu benar",
+          "Penugasan biasa tidak menjadi syarat sah."
+        ]
+      ],
+      "e": "Gunakan == untuk membandingkan di sini."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "Kondisi if dan else",
+      "q": "Ketika stok 0 harus muncul KOSONG, untuk selain itu ADA. Pilih syarat cabang KOSONG.",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "stok < 0",
+          "Nol tidak masuk."
+        ],
+        [
+          "stok != 0",
+          "Itu syarat ADA."
+        ],
+        [
+          "stok == 0",
+          ""
+        ]
+      ],
+      "e": "Hanya nol memenuhi syarat."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Pilih dua kondisi benar saat x = 3.",
+      "y": "multi",
+      "a": [
+        "A",
+        "D"
+      ],
+      "o": [
+        [
+          "x <= 3",
+          ""
+        ],
+        [
+          "x == 2",
+          "Nilainya bukan dua."
+        ],
+        [
+          "x > 3",
+          "Tiga tidak lebih besar dari tiga."
+        ],
+        [
+          "x != 4",
+          ""
+        ]
+      ],
+      "e": "Tiga berbeda dari empat dan sama dengan batas tiga."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Untuk kondisi x >= 5 pilih dua masukan yang menjalankan else.",
+      "y": "multi",
+      "a": [
+        "B",
+        "C"
+      ],
+      "o": [
+        [
+          "5",
+          "Lima masuk if."
+        ],
+        [
+          "0",
+          ""
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "9",
+          "Sembilan memenuhi syarat."
+        ]
+      ],
+      "e": "else menampung semua nilai di bawah lima."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "Kondisi if dan else",
+      "q": "Satu if dapat ditulis tanpa else.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Saat kondisi salah, blok dilewati."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Jika dua if independen saling berlawanan seperti x == 1 dan x != 1 dan x tidak berubah, tepat satu blok berjalan.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Kedua kondisi saling melengkapi."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Memindahkan print keluar dari if selalu menjaga hasil program untuk semua masukan.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Saat kondisi salah, perintah di luar tetap berjalan."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "Kondisi if dan else",
+      "q": "Tanda titik dua setelah else boleh dihapus dari kode Python.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Titik dua membuka blok."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Untuk nilai bulat, x <= 0 sama dengan x < 1.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Tidak ada bilangan bulat di antara nol dan satu."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Kondisi stok == 3 menerima setiap stok di bawah 4 pada data bulat nonnegatif.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Nol, satu dan dua tidak memenuhi kesamaan."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Untuk x = 2, jika x < 5 maka tambah 6, selain itu kurangi 1. Hasil x?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Cabang pertama menambahkan enam."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Dari [0, 3, 4, 0, 2], berapa kali x != 0 benar?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Tiga, empat dan dua bukan nol."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Jika x = 4, jalankan dua if terpisah. Jika x < 5 tambah 3 lalu jika x > 6 kurangi 2. Nilai akhir?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Uji kedua membaca tujuh dan menguranginya dua."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Untuk stok 9, pesan sebanyak 12 - stok bila stok < 10. Berapa yang dipesan?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Sembilan lolos, hitung dua belas dikurangi sembilan."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "x bulat. x < b benar pada 6 dan salah pada 7. Berapa b bulat?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7,
+        "tolerance": 0
+      },
+      "e": "Batas tepat di tujuh."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Untuk x dari 1 sampai 8 inklusif, berapa kali cabang else dipilih pada if x <= 3?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Empat sampai delapan memilih else."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Dari [2, 2, 3, 4], berapa hasil berubah jika == 2 diganti != 2?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Semua keputusan dibalik."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Kondisi if dan else",
+      "q": "Jika nilai >= 75, bonus 2. Selain itu bonus 1. Berapa total bonus untuk 70, 75, 80?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Satu ditambah dua ditambah dua."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Kondisi if dan else",
+      "q": "Awal stok 5. Jika stok < 6 tambah 2, jika tidak tambah 4. Sesudah itu kurangi 3 di luar blok. Hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Lima menjadi tujuh lalu empat."
+    },
+    {
+      "t": 1,
+      "l": "C6",
+      "c": "Kondisi if dan else",
+      "q": "Rancang kondisi stok air minum panitia olahraga di Solo. Tampilkan ISI untuk maksimal dua dus dan AMAN untuk sisanya. Sertakan uji batas.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Gunakan if dus <= 2 untuk ISI dan else untuk AMAN. Satu dan dua menghasilkan ISI, tiga menghasilkan AMAN.",
+        "rubric": [
+          "Memakai batas inklusif",
+          "Membedakan keluaran",
+          "Menguji dua sisi dan batas"
+        ]
+      },
+      "e": "Gunakan if dus <= 2 untuk ISI dan else untuk AMAN. Satu dan dua menghasilkan ISI, tiga menghasilkan AMAN."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "Kondisi if dan else",
+      "q": "Program koperasi Bandung mencetak BELI saat stok rendah tetapi juga selalu mencetak CUKUP. Perintah kedua rata kiri. Analisis dan perbaiki.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Perintah CUKUP berada di luar blok sehingga tetap berjalan. Pindahkan ke dalam else. Uji stok rendah dan tinggi agar masing-masing hanya mencetak satu pesan.",
+        "rubric": [
+          "Menjelaskan pengaruh indentasi",
+          "Memperbaiki percabangan",
+          "Memeriksa dua kasus"
+        ]
+      },
+      "e": "Perintah CUKUP berada di luar blok sehingga tetap berjalan. Pindahkan ke dalam else. Uji stok rendah dan tinggi agar masing-masing hanya mencetak satu pesan."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Hasil untuk [1, 2, 3] benar ketika menjumlahkan 1 sampai 3, tetapi gagal untuk [8, 2, 1]. Apa yang harus dibaca?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Hanya angka pertama",
+          "Dua elemen lain ikut berkontribusi."
+        ],
+        [
+          "Hanya panjang daftar",
+          "Panjang sama, isi berbeda."
+        ],
+        [
+          "Nilai setiap elemen",
+          ""
+        ]
+      ],
+      "e": "Nomor urut belum tentu sama dengan isi."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Urutan yang dihasilkan range(2, 3)?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "2 dan 3",
+          "Tiga adalah batas akhir."
+        ],
+        [
+          "Tidak ada",
+          "Dua masih kurang dari tiga."
+        ],
+        [
+          "2 saja",
+          ""
+        ]
+      ],
+      "e": "Mulai dua dan berhenti sebelum tiga."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Mengapa total menjadi negatif untuk daftar positif dengan awal nol?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Setiap x ditambah",
+          "Total seharusnya positif."
+        ],
+        [
+          "Hanya jumlah putaran berubah",
+          "Mengubah banyak penambahan positif tidak menghasilkan negatif."
+        ],
+        [
+          "Setiap x dikurangkan",
+          ""
+        ]
+      ],
+      "e": "Nol dikurangi bilangan positif menghasilkan negatif."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "Perulangan dan akumulator",
+      "q": "Bagaimana menguji bahwa program tidak hanya mengembalikan elemen terakhir?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Gunakan [2] saja",
+          "Kedua cara menghasilkan dua."
+        ],
+        [
+          "Gunakan [0, 2] saja",
+          "Jumlah sama dengan dua."
+        ],
+        [
+          "Gunakan [5, 2] dan harapkan 7",
+          ""
+        ]
+      ],
+      "e": "Hasil terakhir dua berbeda dari jumlah."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Pilih dua urutan yang menghasilkan tepat empat putaran.",
+      "y": "multi",
+      "a": [
+        "A",
+        "C"
+      ],
+      "o": [
+        [
+          "range(4)",
+          ""
+        ],
+        [
+          "range(1, 4)",
+          "Hanya tiga nilai."
+        ],
+        [
+          "range(2, 6)",
+          ""
+        ],
+        [
+          "range(0, 4, 2)",
+          "Hanya nol dan dua."
+        ]
+      ],
+      "e": "Hitung nilai awal hingga sebelum batas sesuai langkah."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Pilih dua instruksi yang menambah x ke total numerik.",
+      "y": "multi",
+      "a": [
+        "A",
+        "B"
+      ],
+      "o": [
+        [
+          "total = x + total",
+          ""
+        ],
+        [
+          "total += x",
+          ""
+        ],
+        [
+          "total + x",
+          "Hasil tidak disimpan."
+        ],
+        [
+          "total = x",
+          "Nilai lama diganti."
+        ]
+      ],
+      "e": "Keduanya memakai nilai lama dan menyimpan hasil penjumlahan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "range(5, 5) tidak memuat nilai.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Batas akhir tidak termasuk."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Memindahkan total = 0 ke dalam for tetap benar untuk setiap daftar yang memiliki dua elemen.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Untuk 2 dan 3 hanya tersisa 3."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Urutan [4, 1] dan [1, 4] menghasilkan jumlah akhir sama tetapi total sementara pertama berbeda.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Keduanya berjumlah lima namun dimulai berbeda."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "Perulangan dan akumulator",
+      "q": "for hanya bisa digunakan bersama range.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Daftar juga bisa ditelusuri langsung."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Mengubah letak print dari dalam ke luar for tidak mengubah jumlah baris keluaran untuk daftar tiga elemen.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Tiga keluaran menjadi satu."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "range(0, 6, 3) menghasilkan 0 dan 3.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Enam sudah menjadi batas akhir."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Berapa jumlah semua nilai range(2, 6)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "14"
+        ],
+        "numeric": 14,
+        "tolerance": 0
+      },
+      "e": "Dua tambah tiga tambah empat tambah lima."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Berapa banyak nilai range(1, 10, 3)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Satu, empat dan tujuh."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Daftar [4, 0, 7]. Jika total = 0 di awal tiap putaran lalu tambah x, berapa hasil terakhir?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7,
+        "tolerance": 0
+      },
+      "e": "Hanya nilai terakhir bertahan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Total awal 5 lalu tambah semua dalam daftar kosong. Berapa hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Tidak ada pembaruan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Berapa total setelah putaran kedua untuk [6, 3, 8] dari nol?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9,
+        "tolerance": 0
+      },
+      "e": "Hanya enam dan tiga yang sudah diproses."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Jumlah akhir 22 setelah menambah [4, 7, 5]. Berapa total awal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6,
+        "tolerance": 0
+      },
+      "e": "Kurangi dua puluh dua dengan jumlah data enam belas."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Total mulai 0. Tambah 2 * x untuk x dalam [1, 4, 5]. Hasil?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20,
+        "tolerance": 0
+      },
+      "e": "Dua kali jumlah sepuluh."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Perulangan dan akumulator",
+      "q": "Cetak sekali di dalam setiap putaran range(4) dan sekali sesudahnya. Berapa cetakan?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5,
+        "tolerance": 0
+      },
+      "e": "Empat cetakan proses dan satu akhir."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Perulangan dan akumulator",
+      "q": "Dari nol, berapa total setelah menambahkan nilai range(0, 8, 2)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Nol, dua, empat dan enam."
+    },
+    {
+      "t": 2,
+      "l": "C6",
+      "c": "Perulangan dan akumulator",
+      "q": "Kelas di Semarang menghitung sampah terpilah [3, 2, 6] kg. Rancang perulangan dan cara menangani hari tanpa setoran.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Isi total nol sebelum for, tambahkan setiap massa dan tampilkan total setelahnya. Hasil 11 kg, sedangkan daftar kosong memberi nol.",
+        "rubric": [
+          "Menetapkan nilai awal",
+          "Menjelaskan pembaruan",
+          "Menguji data dan kasus kosong"
+        ]
+      },
+      "e": "Isi total nol sebelum for, tambahkan setiap massa dan tampilkan total setelahnya. Hasil 11 kg, sedangkan daftar kosong memberi nol."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "Perulangan dan akumulator",
+      "q": "Kebun di Cianjur mencatat jumlah kumulatif 3, 8, 10. Seorang siswa menjumlahkan ketiga angka sebagai hasil panen. Nilai dan perbaiki.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Angka sudah memuat panen sebelumnya. Tambahan per baris 3, 5, 2 sehingga total akhir 10, bukan 21.",
+        "rubric": [
+          "Membedakan catatan kumulatif",
+          "Menemukan tambahan per baris",
+          "Menjelaskan hitungan ganda"
+        ]
+      },
+      "e": "Angka sudah memuat panen sebelumnya. Tambahan per baris 3, 5, 2 sehingga total akhir 10, bukan 21."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Domain",
+          "p": [
+            "Domain menjelaskan input yang diizinkan oleh rumus atau konteks. Penyebut nol harus dikeluarkan."
+          ]
+        },
+        {
+          "h": "Kodomain dan range",
+          "p": [
+            "Kodomain adalah himpunan tujuan yang ditetapkan. Range hanya anggota tujuan yang benar-benar dihasilkan."
+          ]
+        },
+        {
+          "h": "Uji fungsi",
+          "p": [
+            "Setiap input tepat satu output. Grafik fungsi tidak boleh mempunyai dua titik berbeda pada garis vertikal yang sama."
+          ]
+        },
+        {
+          "h": "Diskret dan kontinu",
+          "p": [
+            "Domain diskret ditampilkan sebagai titik. Menghubungkan titik dengan garis bisa memberi kesan input tambahan yang sebenarnya tidak sah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "f(x)=3x−1 dengan domain {−1,0,2}. Cari range.",
+          "steps": [
+            "f(−1)=−4, f(0)=−1.",
+            "f(2)=5."
+          ],
+          "ans": "{−4,−1,5}."
+        },
+        {
+          "q": "g(x)=x² pada domain {−3,3}. Apakah fungsi?",
+          "steps": [
+            "g(−3)=9.",
+            "g(3)=9; tiap input punya satu keluaran."
+          ],
+          "ans": "Fungsi, range {9}."
+        }
+      ],
+      "life": "Sistem absensi sekolah yang memasangkan setiap nomor induk dengan satu identitas siswa merupakan contoh fungsi."
+    },
+    {
+      "sections": [
+        {
+          "h": "Rasio perubahan",
+          "p": [
+            "Gradien adalah Δy/Δx, bukan salah satu koordinat. Pilih dua titik dengan absis berbeda."
+          ]
+        },
+        {
+          "h": "Intersep",
+          "p": [
+            "Dalam y=mx+b, b adalah potongan sumbu y. Untuk potongan sumbu x, set y=0."
+          ]
+        },
+        {
+          "h": "Arah dan kesetaraan",
+          "p": [
+            "m positif berarti naik, negatif berarti turun, nol berarti konstan. Garis berbeda dengan gradien sama sejajar."
+          ]
+        },
+        {
+          "h": "Konteks dan satuan",
+          "p": [
+            "Gradien membawa satuan output per input, misalnya liter per menit. Model hanya valid pada rentang yang masuk akal."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Garis melalui (1,4),(5,12). Cari persamaan.",
+          "steps": [
+            "m=(12−4)/(5−1)=2.",
+            "4=2×1+b, b=2."
+          ],
+          "ans": "y=2x+2."
+        },
+        {
+          "q": "Tandon awal 18 L dikeluarkan 3 L per menit. Kapan kosong?",
+          "steps": [
+            "V=18−3t.",
+            "0=18−3t."
+          ],
+          "ans": "6 menit."
+        }
+      ],
+      "life": "Biaya pencetakan tugas kelas dapat dimodelkan dengan biaya tetap ditambah tarif tiap lembar, selama tarifnya tetap."
+    },
+    {
+      "sections": [
+        {
+          "h": "Bentuk kuadrat",
+          "p": [
+            "Pangkat tertinggi dua dan koefisien a tidak nol. Grafik berbentuk parabola."
+          ]
+        },
+        {
+          "h": "Puncak dan sumbu",
+          "p": [
+            "Bentuk a(x−h)²+k menunjukkan puncak (h,k), sumbu x=h. Pada bentuk umum, h=−b/(2a)."
+          ]
+        },
+        {
+          "h": "Akar dan potongan y",
+          "p": [
+            "Akar diperoleh saat y=0; titik potong sumbu y diperoleh saat x=0. Bisa dua, satu, atau nol akar real."
+          ]
+        },
+        {
+          "h": "Domain model",
+          "p": [
+            "Model benda atau lengkungan sering dibatasi pada wilayah fisik yang relevan. Puncak global mungkin di luar batas konteks."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Cari puncak y=x²−10x+21.",
+          "steps": [
+            "h=10/2=5.",
+            "y(5)=25−50+21=−4."
+          ],
+          "ans": "(5,−4)."
+        },
+        {
+          "q": "Tentukan akar y=−(x−6)²+16.",
+          "steps": [
+            "(x−6)²=16.",
+            "x−6=±4."
+          ],
+          "ans": "x=2 dan 10."
+        }
+      ],
+      "life": "Grafik kuadrat membantu mempelajari bentuk lengkungan dekoratif dalam proyek sekolah dengan model ideal dan batas yang jelas."
+    }
+  ]
+}

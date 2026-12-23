@@ -38,6 +38,7 @@ class QuestionGenerator
             return [];
         }
 
+        $module->loadMissing('chapters'); // judul topik modul bab berasal dari babnya
         $topics = $module->topicTitles();
         $topicLine = $topic !== null && isset($topics[$topic])
             ? 'Topik: '.$topics[$topic].'. '.(($module->topics_json[$topic]['summary'] ?? '') ?: '')

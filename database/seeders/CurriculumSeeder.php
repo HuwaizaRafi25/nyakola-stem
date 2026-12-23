@@ -7,13 +7,14 @@ use App\Models\QuestionItem;
 use App\Services\BankImporter;
 use App\Services\PackageImporter;
 use App\Support\Curriculum;
+use App\Support\TopicMap;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 /**
  * Menyusun katalog NYAKOLA mengikuti peta kurikulum Kelas → Rumpun → Modul:
- * - empat modul Sains Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
+ * - empat modul Sains dan empat modul Teknologi Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
  * - modul energi lama dipetakan ke kode kurikulum resmi;
  * - judul lain dari peta kurikulum menjadi slot kosong (coming_soon) yang bisa diklaim mentor di Studio Modul.
  * Aman dijalankan berulang.
@@ -22,6 +23,174 @@ class CurriculumSeeder extends Seeder
 {
     /** Modul paket yang sudah lulus produksi. */
     private const PACKAGES = [
+                'E10-01' => [
+            'slug' => 'e10-01-engineering-design-process',
+            'file' => 'resources/nyakola-engineering-10/engineering-design-process.html',
+            'subtitle' => 'Kenali masalah, rancang solusi, dan perbaiki berdasarkan hasil pengujian.',
+            'hook' => 'Mengapa seorang insinyur tidak langsung membangun ketika menemukan masalah?',
+            'summary' => 'Rancang model jembatan melalui identifikasi kebutuhan, perbandingan prototipe, pengujian, dan iterasi.',
+            'goals' => [
+                'Mengidentifikasi kebutuhan, kriteria, dan batasan desain.',
+                'Membandingkan alternatif solusi dan prototipe berdasarkan data.',
+                'Mengevaluasi hasil pengujian untuk memperbaiki rancangan.',
+            ],
+        ],
+        'E10-02' => [
+            'slug' => 'e10-02-pesawat-sederhana',
+            'file' => 'resources/nyakola-engineering-10/pesawat-sederhana.html',
+            'subtitle' => 'Permudah pekerjaan dengan memahami hubungan gaya, jarak, dan usaha.',
+            'hook' => 'Bagaimana alat sederhana membantu kita mengangkat benda dengan gaya lebih kecil?',
+            'summary' => 'Eksplorasi tuas, katrol, dan bidang miring melalui simulasi gaya, keuntungan mekanis, dan usaha.',
+            'goals' => [
+                'Menganalisis hubungan lengan dan momen gaya pada tuas.',
+                'Menghitung gaya dan panjang tarikan pada sistem katrol.',
+                'Membandingkan gaya, jarak, usaha, dan efisiensi bidang miring.',
+            ],
+        ],
+        'E10-03' => [
+            'slug' => 'e10-03-mekanisme-dan-mesin-dasar',
+            'file' => 'resources/nyakola-engineering-10/mekanisme-dan-mesin-dasar.html',
+            'subtitle' => 'Ubah gerak, atur transmisi, dan pahami cara kerja sistem mesin.',
+            'hook' => 'Bagaimana putaran motor dapat berubah menjadi gerakan lurus pada sebuah mesin?',
+            'summary' => 'Eksplorasi mekanisme engkol, transmisi roda gigi, sabuk, rantai, dan sistem konveyor.',
+            'goals' => [
+                'Menganalisis perubahan rotasi menjadi gerak bolak-balik.',
+                'Menghitung rasio transmisi, putaran, dan torsi ideal.',
+                'Menentukan konfigurasi konveyor berdasarkan target kecepatan.',
+            ],
+        ],
+        'E10-04' => [
+            'slug' => 'e10-04-pengenalan-energi-terbarukan',
+            'file' => 'resources/nyakola-engineering-10/pengenalan-energi-terbarukan.html',
+            'subtitle' => 'Pahami sumber, konversi, dan pemilihan solusi energi terbarukan.',
+            'hook' => 'Bagaimana sebuah desa dapat memenuhi kebutuhan listrik dengan sumber energi di sekitarnya?',
+            'summary' => 'Eksplorasi potensi energi surya, konversi energi mikrohidro, dan pemilihan kombinasi sumber energi.',
+            'goals' => [
+                'Membedakan sumber energi dan memperkirakan produksi energi harian.',
+                'Menghitung daya dan efisiensi konversi pada model mikrohidro.',
+                'Memilih kombinasi energi berdasarkan kebutuhan, anggaran, dan dampak.',
+            ],
+        ],
+                'M10-01' => [
+            'slug' => 'm10-01-eksponen-dan-logaritma',
+            'file' => 'resources/nyakola-matematika-10/eksponen-dan-logaritma.html',
+            'subtitle' => 'Pahami perpangkatan, pertumbuhan eksponensial, dan logaritma.',
+            'hook' => 'Bagaimana sebuah populasi dapat bertambah berkali-kali lipat dalam waktu singkat?',
+            'summary' => 'Eksplorasi sifat eksponen, model pertumbuhan dan peluruhan, serta hubungan eksponen dengan logaritma.',
+            'goals' => [
+                'Menerapkan sifat-sifat eksponen.',
+                'Menganalisis pertumbuhan dan peluruhan eksponensial.',
+                'Menggunakan logaritma untuk menyelesaikan permasalahan.',
+            ],
+        ],
+        'M10-02' => [
+            'slug' => 'm10-02-persamaan-dan-pertidaksamaan',
+            'file' => 'resources/nyakola-matematika-10/persamaan-dan-pertidaksamaan.html',
+            'subtitle' => 'Temukan solusi dan batasan melalui model matematika.',
+            'hook' => 'Bagaimana matematika membantu menentukan pilihan ketika anggaran terbatas?',
+            'summary' => 'Eksplorasi persamaan linear, sistem persamaan linear dua variabel, dan pertidaksamaan.',
+            'goals' => [
+                'Menyelesaikan persamaan linear satu variabel.',
+                'Menganalisis sistem persamaan linear dua variabel.',
+                'Menentukan himpunan solusi pertidaksamaan.',
+            ],
+        ],
+        'M10-03' => [
+            'slug' => 'm10-03-fungsi-dan-grafik',
+            'file' => 'resources/nyakola-matematika-10/fungsi-dan-grafik.html',
+            'subtitle' => 'Pahami hubungan antarvariabel melalui fungsi dan grafik.',
+            'hook' => 'Bagaimana sebuah grafik dapat membantu kita memprediksi suatu perubahan?',
+            'summary' => 'Eksplorasi konsep fungsi, fungsi linear, dan fungsi kuadrat melalui grafik interaktif.',
+            'goals' => [
+                'Membedakan relasi dan fungsi serta menentukan domain dan range.',
+                'Menganalisis gradien dan grafik fungsi linear.',
+                'Menganalisis karakteristik grafik fungsi kuadrat.',
+            ],
+        ],
+        'M10-04' => [
+            'slug' => 'm10-04-trigonometri-dasar',
+            'file' => 'resources/nyakola-matematika-10/trigonometri-dasar.html',
+            'subtitle' => 'Temukan hubungan sudut, panjang sisi, dan jarak.',
+            'hook' => 'Bagaimana mengukur tinggi sebuah bangunan tanpa harus memanjatnya?',
+            'summary' => 'Eksplorasi perbandingan trigonometri, lingkaran satuan, serta penerapan sudut elevasi dan depresi.',
+            'goals' => [
+                'Menentukan nilai sinus, cosinus, dan tangen.',
+                'Menganalisis sudut dan nilai trigonometri pada lingkaran satuan.',
+                'Menerapkan trigonometri dalam pengukuran jarak dan tinggi.',
+            ],
+        ],
+        'M10-05' => [
+            'slug' => 'm10-05-statistika-dasar',
+            'file' => 'resources/nyakola-matematika-10/statistika-dasar.html',
+            'subtitle' => 'Ubah data menjadi informasi yang bermakna.',
+            'hook' => 'Apakah nilai rata-rata selalu mampu menggambarkan kondisi sebenarnya?',
+            'summary' => 'Eksplorasi penyajian data, ukuran pemusatan, dan ukuran penyebaran data.',
+            'goals' => [
+                'Menginterpretasikan tabel dan diagram data.',
+                'Menentukan dan membandingkan mean, median, dan modus.',
+                'Menganalisis ukuran penyebaran data.',
+            ],
+        ],
+        'M10-06' => [
+            'slug' => 'm10-06-probabilitas-dasar',
+            'file' => 'resources/nyakola-matematika-10/probabilitas-dasar.html',
+            'subtitle' => 'Pahami peluang dan ketidakpastian melalui eksperimen.',
+            'hook' => 'Bisakah matematika membantu kita memahami kejadian yang tidak pasti?',
+            'summary' => 'Eksplorasi ruang sampel, peluang empiris dan teoretis, serta peluang kejadian majemuk.',
+            'goals' => [
+                'Menentukan ruang sampel dan peluang kejadian.',
+                'Membandingkan peluang empiris dengan peluang teoretis.',
+                'Menganalisis peluang kejadian majemuk dan bersyarat.',
+            ],
+        ],
+        'T10-01' => [
+            'slug' => 't10-01-computational-thinking',
+            'file' => 'resources/nyakola-teknologi-10/computational-thinking.html',
+            'subtitle' => 'Pecah masalah, temukan pola, dan pilih informasi yang relevan.',
+            'hook' => 'Semua petugas sibuk, mengapa masih ada paket yang menunggu label?',
+            'summary' => 'Bantu koperasi sekolah membagi tugas, memperkirakan kedatangan pesanan, dan memilih data untuk kasir dan kurir.',
+            'goals' => [
+                'Urai pekerjaan menjadi tugas kecil. Tentukan hasil tiap tugas dan cara menggabungkannya.',
+                'Cari keteraturan, buat prediksi, lalu periksa apakah data baru mendukungnya.',
+                'Pilih informasi yang cukup untuk mengambil keputusan. Periksa apa yang hilang.',
+            ],
+        ],
+        'T10-02' => [
+            'slug' => 't10-02-algoritma-dasar',
+            'file' => 'resources/nyakola-teknologi-10/algoritma-dasar.html',
+            'subtitle' => 'Susun urutan, pilih cabang, dan hentikan perulangan pada waktu yang tepat.',
+            'hook' => 'Apa yang terjadi bila label berat dicetak sebelum peti ditimbang?',
+            'summary' => 'Susun instruksi untuk mengirim peti dari gudang tani, memilah berat, dan menghitung jumlah buah.',
+            'goals' => [
+                'Susun proses penimbangan sampai peti siap dikirim.',
+                'Bedakan batas ketat dan batas yang mencakup nilai sama.',
+                'Tentukan jumlah putaran dan periksa kapan proses berhenti.',
+            ],
+        ],
+        'T10-03' => [
+            'slug' => 't10-03-pemrograman-dasar',
+            'file' => 'resources/nyakola-teknologi-10/pemrograman-dasar.html',
+            'subtitle' => 'Telusuri nilai variabel, kondisi dan perulangan dalam potongan Python.',
+            'hook' => 'Kiriman datang, mengapa jumlah bibit justru berkurang?',
+            'summary' => 'Perbaiki pencatatan stok, aturan pemesanan dan jumlah panen dengan simulasi Python terbatas di kebun sekolah.',
+            'goals' => [
+                'Telusuri perubahan nilai stok setelah transaksi.',
+                'Uji syarat pada stok di bawah, sama dengan, dan di atas batas.',
+                'Gunakan for untuk mengumpulkan hasil dari beberapa baris.',
+            ],
+        ],
+        'T10-04' => [
+            'slug' => 't10-04-sistem-bilangan-dan-logika-digital',
+            'file' => 'resources/nyakola-teknologi-10/sistem-bilangan-dan-logika-digital.html',
+            'subtitle' => 'Baca bilangan biner, heksadesimal dan keluaran gerbang logika.',
+            'hook' => 'Bagaimana lampu taman dapat menyala hanya ketika gelap dan ada orang?',
+            'summary' => 'Atur sakelar pada panel taman, terjemahkan kode dan uji aturan lampu dengan dua sensor.',
+            'goals' => [
+                'Baca dan susun kode biner empat bit.',
+                'Hubungkan delapan bit dengan dua digit heksadesimal.',
+                'Uji AND, OR, dan NOT dengan dua sensor.',
+            ],
+        ],
         'S10-01' => [
             'slug' => 'besaran-dan-pengukuran',
             'file' => 'resources/nyakola-sains-10/besaran-pengukuran.html',
@@ -86,6 +255,24 @@ class CurriculumSeeder extends Seeder
 
     public function run(): void
     {
+        // Periksa slot teknologi sebelum menyentuh modul atau bank soal milik mentor.
+        foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04',
+                'E10-01', 'E10-02', 'E10-03', 'E10-04',
+                'M10-01', 'M10-02', 'M10-03',
+    'M10-04', 'M10-05', 'M10-06',
+                ] as $code) {
+            $meta = self::PACKAGES[$code];
+            $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->get();
+            foreach ($slots as $slot) {
+                $emptySlot = $slot->status === 'coming_soon' && empty($slot->package_path);
+                $official = $slot->delivery === 'package' && $slot->package_path === $meta['file'];
+                if ($slots->count() > 1 || $slot->author_id !== null || $slot->code !== $code
+                    || $slot->slug !== $meta['slug'] || (! $emptySlot && ! $official)) {
+                    throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda. Periksa modul sebelum melanjutkan.");
+                }
+            }
+        }
+
         Module::whereIn('slug', self::RETIRED_STUBS)
             ->whereDoesntHave('userProgress')
             ->delete();
@@ -139,6 +326,7 @@ class CurriculumSeeder extends Seeder
             $slot->save();
         }
 
+        TopicMap::backfill();
         $this->importLegacyDiagnostics();
 
         foreach (app(BankImporter::class)->importAll() as $code => $r) {
@@ -191,6 +379,8 @@ class CurriculumSeeder extends Seeder
                 QuestionItem::updateOrCreate(
                     ['module_id' => $module->id, 'external_id' => 'DQ'.$q->id],
                     [
+                        'topic_index' => $q->topic_index,
+                        'origin_phase' => 'diagnostik',
                         'type' => 'mcq',
                         'stem' => $q->question_text,
                         'options_json' => collect($q->options_json ?? [])->map(fn ($o) => [

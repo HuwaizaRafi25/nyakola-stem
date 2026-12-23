@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Kesetaraan",
+          "p": [
+            "Persamaan mendefinisikan nilai yang membuat kedua ruas sama. Operasi sama pada kedua ruas menjaga solusi jika operasinya dapat dibalik."
+          ]
+        },
+        {
+          "h": "Koefisien dan konstanta",
+          "p": [
+            "Koefisien mengalikan variabel; konstanta tidak. Gabungkan hanya suku sejenis."
+          ]
+        },
+        {
+          "h": "Menghapus penyebut",
+          "p": [
+            "Kalikan seluruh persamaan dengan kelipatan persekutuan penyebut tak nol agar bentuk lebih sederhana."
+          ]
+        },
+        {
+          "h": "Cek dan pengecualian",
+          "p": [
+            "Jika variabel hilang, hasil benar identik berarti semua nilai; hasil mustahil berarti tidak ada solusi. Substitusikan kandidat pada bentuk awal."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Selesaikan 4x+9=2x+25.",
+          "steps": [
+            "Kurangi 2x dan 9 pada kedua ruas.",
+            "2x=16; bagi 2."
+          ],
+          "ans": "x=8."
+        },
+        {
+          "q": "Selesaikan 5(x−1)=35.",
+          "steps": [
+            "Bagi kedua ruas 5: x−1=7.",
+            "Tambah 1 dan cek."
+          ],
+          "ans": "x=8."
+        }
+      ],
+      "life": "Bendahara kelas dapat menuliskan biaya tetap dan harga satuan sebagai persamaan untuk mencari harga barang tanpa menebak."
+    },
+    {
+      "sections": [
+        {
+          "h": "Dua syarat",
+          "p": [
+            "Satu persamaan linear dua variabel biasanya memiliki banyak pasangan. Sistem menuntut pasangan yang memenuhi kedua syarat."
+          ]
+        },
+        {
+          "h": "Eliminasi",
+          "p": [
+            "Samakan koefisien suatu variabel dengan mengalikan persamaan, lalu jumlahkan atau kurangkan agar variabel itu hilang."
+          ]
+        },
+        {
+          "h": "Substitusi",
+          "p": [
+            "Nyatakan satu variabel melalui yang lain, lalu masukkan ke persamaan kedua. Cek kedua persamaan asli."
+          ]
+        },
+        {
+          "h": "Grafik dan konsistensi",
+          "p": [
+            "Titik potong berarti satu solusi, garis berimpit tak hingga real, dan garis sejajar berbeda tidak ada solusi. Konteks membatasi solusi real."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "x+y=16, 2x+y=24. Tentukan pasangan.",
+          "steps": [
+            "Kurangi persamaan kedua dengan pertama: x=8.",
+            "y=16−8=8; cek kedua ruas."
+          ],
+          "ans": "(8,8)."
+        },
+        {
+          "q": "y=3x−1 dan y=x+5. Temukan potongannya.",
+          "steps": [
+            "3x−1=x+5.",
+            "2x=6; x=3; y=8."
+          ],
+          "ans": "(3,8)."
+        }
+      ],
+      "life": "Pedagang pasar dapat memeriksa jumlah dua jenis paket dari catatan jumlah barang dan harga total, bila kedua persamaan independen."
+    },
+    {
+      "sections": [
+        {
+          "h": "Arti perbandingan",
+          "p": [
+            "Pertidaksamaan mencakup semua nilai yang membuat hubungan ukuran benar. Tanda ketat tidak mencakup batas."
+          ]
+        },
+        {
+          "h": "Operasi negatif",
+          "p": [
+            "Mengalikan dengan bilangan negatif membalik urutan, sehingga tanda perbandingan harus dibalik."
+          ]
+        },
+        {
+          "h": "Domain real dan diskret",
+          "p": [
+            "Pada jumlah objek, solusi dibatasi bilangan bulat tak negatif. Maksimum tidak sama dengan seluruh himpunan solusi."
+          ]
+        },
+        {
+          "h": "Gabungan kendala",
+          "p": [
+            "Syarat yang harus berlaku bersamaan berarti irisannya. Gambar batas pada garis bilangan untuk menghindari salah arah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Selesaikan 18−3x≥6.",
+          "steps": [
+            "Kurangi 18: −3x≥−12.",
+            "Bagi −3 dan balik tanda."
+          ],
+          "ans": "x≤4."
+        },
+        {
+          "q": "Kuota 29 token, biaya tetap 4 dan 6 per barang. Maksimum?",
+          "steps": [
+            "6x≤25; x≤25/6.",
+            "Cek 4 membutuhkan 28; 5 membutuhkan 34."
+          ],
+          "ans": "4 barang."
+        }
+      ],
+      "life": "Pembagian anggaran kegiatan kelas sering memerlukan jumlah bulat yang tidak melampaui kapasitas dan menyisakan dana."
+    }
+  ]
+}
