@@ -132,9 +132,13 @@ class User extends Authenticatable
         return $this->hasMany(StudySession::class, 'host_id');
     }
 
+    /** Nama depan tanpa gelar atau singkatan di depannya: "Ir. Hendra Wijaya, M.T." menjadi "Hendra". */
     public function firstName(): string
     {
-        return explode(' ', trim((string) $this->name))[0] ?: (string) $this->name;
+        $name = trim((string) $this->name);
+        $bare = preg_replace('/^(?:\p{L}{1,5}\.\s*|(?:prof|drs|dra|drg|dr|ir|hj|kh|h)\s+)+/iu', '', $name);
+
+        return rtrim(explode(' ', (string) $bare)[0], ',') ?: $name;
     }
 
     /** Jawaban onboarding untuk personalisasi (lihat OnboardingController). */

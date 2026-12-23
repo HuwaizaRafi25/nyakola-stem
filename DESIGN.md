@@ -31,6 +31,9 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Hari jeda** | Penjaga runtut saat satu hari terlewat. Didapat tiap 7 hari runtut, maksimal 2. | Freeze |
 | **Papan Pekan** | Peringkat tetes minggu ini, per kelas atau sekolah. Hanya bagi yang memilih tampil. | Leaderboard |
 | **Balai Karsa** | Forum tanya-jawab. | Forum |
+| **Menunggu jawaban → Ada jawaban → ✓ Diperiksa mentor** | Status pertanyaan di Balai Karsa. *Diperiksa mentor* berarti dijawab langsung oleh mentor atau ada jawaban yang diverifikasi mentor. | Terjawab, Solved |
+| **Pilihan penanya** | Jawaban yang dipilih oleh penanya sendiri. Terpisah dari pemeriksaan mentor. | Jawaban terbaik |
+| **Dijawab mentor** | Jawaban yang ditulis akun mentor. Otomatis dianggap sudah diperiksa. | Verified |
 | **Ruang Bersama** | Sesi belajar video terjadwal. | Meet, kelas online |
 | **Studio** | Lab 3D interaktif di dalam modul. | Lab, simulasi (boleh sebagai keterangan) |
 | **Pendamping** | Orang tua atau kakak yang melihat kemajuan lewat tautan khusus. | Wali |
@@ -98,7 +101,7 @@ Aturan:
 Tujuannya membuat siswa betah dan kembali besok, bukan membuat mereka mengejar angka.
 
 - Tetes hanya untuk langkah belajar nyata, dengan kunci idempoten (`Gamification::award($user, $key, ...)`). Tidak ada tetes untuk login, membuka halaman, atau mengulang langkah yang sama.
-- Besaran tetes mengikuti usaha: soal 1–2, bab 8, cek awal 10, evaluasi 20, misi 25, Paham 40, Tuntas 50, Kokoh 80, jawaban terbaik di Balai Karsa 20.
+- Besaran tetes mengikuti usaha: soal 1–2, bab 8, cek awal 10, evaluasi 20, misi 25, Paham 40, Tuntas 50, Kokoh 80, pilihan penanya di Balai Karsa 20.
 - Runtut dihitung per hari WIB (`APP_TIMEZONE=Asia/Jakarta`). Hari jeda menutup hari yang terlewat secara otomatis dan tercatat di kalender.
 - Target harian (20/40/80 tetes) dipilih siswa di onboarding dan bisa diubah di profil.
 - Lencana menghargai karakter dan ketekunan (jujur pada diri, berani meralat, penolong, teman belajar), bukan sekadar jumlah.

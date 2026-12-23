@@ -23,32 +23,41 @@ class ForumController extends Controller
 
     public function index(Request $request)
     {
-        $categories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
         $activeCategorySlug = $request->query('tema');
         $search = trim((string) $request->query('cari', ''));
         $moduleSlug = (string) $request->query('modul', '');
         $filterModule = $moduleSlug !== '' ? Module::where('slug', $moduleSlug)->first() : null;
-        $unanswered = $request->boolean('belum-terjawab');
+        $statuses = ['menunggu' => 'Menunggu jawaban', 'diperiksa' => 'Diperiksa mentor'];
+        if (Auth::user()?->isMentor()) {
+            $statuses['perlu-diperiksa'] = 'Perlu diperiksa mentor';
+        }
+        $activeStatus = $request->query('status');
+        $activeStatus = is_string($activeStatus) && isset($statuses[$activeStatus]) ? $activeStatus : null;
 
-        $query = ForumThread::with(['category', 'user', 'module'])
-            ->withCount('replies')
+        // Satu aturan untuk daftar dan angka di sidebar. Angka tiap kelompok mengikuti filter lain yang aktif,
+        // sehingga selalu sama dengan jumlah pertanyaan yang muncul saat pilihan itu ditekan.
+        $filter = function ($query, ?string $category, ?string $status) use ($filterModule, $search) {
+            return $query
+                ->when($category, fn ($q) => $q->whereHas('category', fn ($c) => $c->where('slug', $category)))
+                ->when($filterModule, fn ($q) => $q->where('module_id', $filterModule->id))
+                ->when($status === 'menunggu', fn ($q) => $q->doesntHave('replies'))
+                ->when($status === 'diperiksa', fn ($q) => $q->mentorChecked())
+                ->when($status === 'perlu-diperiksa', fn ($q) => $q->needsMentorCheck())
+                ->when($search !== '', fn ($q) => $q->where(
+                    fn ($w) => $w->where('title', 'like', "%{$search}%")->orWhere('body', 'like', "%{$search}%")
+                ));
+        };
+
+        $categories = ForumCategory::withCount(['threads' => fn ($q) => $filter($q, null, $activeStatus)])->orderBy('order_index')->get();
+        $statusCounts = [];
+        foreach (array_keys($statuses) as $status) {
+            $statusCounts[$status] = $filter(ForumThread::query(), $activeCategorySlug, $status)->count();
+        }
+
+        $query = $filter(ForumThread::with(['category', 'user', 'module']), $activeCategorySlug, $activeStatus)
+            ->withAnswerStatus()
             ->orderByDesc('is_pinned')
             ->latest();
-
-        if ($activeCategorySlug) {
-            $query->whereHas('category', fn ($q) => $q->where('slug', $activeCategorySlug));
-        }
-        if ($filterModule) {
-            $query->where('module_id', $filterModule->id);
-        }
-        if ($unanswered) {
-            $query->has('replies', '=', 0);
-        }
-        if ($search !== '') {
-            $query->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")->orWhere('body', 'like', "%{$search}%");
-            });
-        }
 
         $threads = $query->paginate(12)->withQueryString();
 
@@ -65,7 +74,7 @@ class ForumController extends Controller
         $prefillModule = $request->query('tanya') ? Module::where('slug', $request->query('tanya'))->first() : null;
 
         return view('forum.index', compact(
-            'categories', 'threads', 'activeCategorySlug', 'search', 'filterModule', 'unanswered',
+            'categories', 'threads', 'activeCategorySlug', 'search', 'filterModule', 'statuses', 'activeStatus', 'statusCounts',
             'upcomingSessions', 'modules', 'prefillModule'
         ));
     }
@@ -114,6 +123,7 @@ class ForumController extends Controller
     public function show(string $slug)
     {
         $thread = ForumThread::with(['category', 'user', 'module', 'replies' => fn ($q) => $q->orderByDesc('is_best_answer')->oldest(), 'replies.user'])
+            ->withAnswerStatus()
             ->where('slug', $slug)
             ->firstOrFail();
 
@@ -159,7 +169,7 @@ class ForumController extends Controller
                 .'<h2 style="margin:0 0 10px;">'.e($who).' membalas topikmu</h2>'
                 .'<p style="font-size:13px;margin:0 0 10px;"><strong>Topik:</strong> '.e($thread->title).'</p>'
                 .'<p style="background:#FFFDF8;padding:14px;border-left:4px solid #398B60;border-radius:8px;line-height:1.6;">'.e(Str::limit($data['body'], 500)).'</p>'
-                .'<p style="font-size:13px;margin:12px 0 0;"><a href="'.e(route('forum.show', $thread->slug)).'">Buka percakapan</a>. Kalau jawabannya membantu, pilih sebagai jawaban terbaik.</p>'
+                .'<p style="font-size:13px;margin:12px 0 0;"><a href="'.e(route('forum.show', $thread->slug)).'">Buka percakapan</a>. Kalau jawabannya membantu, tandai sebagai pilihan penanya.</p>'
                 .'</div>';
 
             NyakolaSystemService::sendAndLogEmail($thread->user, 'forum_reply', "{$who} membalas topikmu di Balai Karsa", $html);
@@ -173,33 +183,72 @@ class ForumController extends Controller
         $user = Auth::user();
         $thread = $reply->thread;
 
-        if (! $user || ($user->id !== $thread->user_id && ! $user->isMentor() && ! $user->isAdmin())) {
-            abort(403, 'Hanya pembuat topik, mentor, atau admin yang bisa memilih jawaban terbaik.');
+        if (! $user || $user->id !== $thread->user_id) {
+            abort(403, 'Hanya penanya yang bisa menentukan pilihan penanya.');
         }
-        if ($thread->is_locked && ! $user->isAdmin()) {
+        if ($thread->is_locked) {
             return back()->with('status', 'Topik sudah dikunci.');
         }
 
-        DB::transaction(function () use ($thread, $reply, $user): void {
+        DB::transaction(function () use ($thread, $reply): void {
             ForumReply::where('forum_thread_id', $thread->id)->update(['is_best_answer' => false]);
-            $reply->update(['is_best_answer' => true, 'is_mentor_verified' => $user->isMentor() || $reply->is_mentor_verified]);
+            $reply->update(['is_best_answer' => true]);
             $thread->update(['is_solved' => true]);
         });
 
         $author = $reply->user;
         if ($author && $author->id !== $thread->user_id) {
-            $rewards->award($author, "terbaik:{$reply->id}", 20, 'bantu', 'Jawabanmu dipilih sebagai jawaban terbaik');
+            $rewards->award($author, "terbaik:{$reply->id}", 20, 'bantu', 'Jawabanmu menjadi pilihan penanya');
             $rewards->grant($author, 'penolong');
         }
 
-        NyakolaSystemService::logActivity($user, 'forum.best_answer_marked', "{$user->name} menandai jawaban terbaik pada topik {$thread->title}.", 'ForumThread', $thread->id);
+        NyakolaSystemService::logActivity($user, 'forum.best_answer_marked', "{$user->name} menentukan pilihan penanya pada topik {$thread->title}.", 'ForumThread', $thread->id);
 
-        return back()->with('status', 'Jawaban terbaik dipilih. Topik ditandai terjawab.');
+        return back()->with('status', 'Jawaban ini sekarang menjadi pilihan penanya.');
+    }
+
+    /** Mentor memvalidasi jawaban yang konsepnya sudah tepat, atau membatalkannya. Peran dijaga di rute. */
+    public function verifyReply(Request $request, ForumReply $reply)
+    {
+        $verified = (bool) $request->validate(['verified' => ['required', 'boolean']])['verified'];
+
+        if ($reply->isByMentor()) {
+            return back()->with('status', 'Jawaban mentor otomatis dianggap sudah diperiksa.');
+        }
+
+        $user = Auth::user();
+        $reply->update(['is_mentor_verified' => $verified]);
+
+        NyakolaSystemService::logActivity(
+            $user,
+            $verified ? 'forum.reply_verified' : 'forum.reply_unverified',
+            "{$user->name} ".($verified ? 'memverifikasi' : 'membatalkan verifikasi')." jawaban pada topik {$reply->thread->title}.",
+            'ForumReply',
+            $reply->id
+        );
+
+        return redirect()->to(route('forum.show', $reply->thread->slug).'#balasan-'.$reply->id)
+            ->with('status', $verified ? 'Jawaban ditandai sudah diperiksa mentor.' : 'Verifikasi jawaban dibatalkan.');
+    }
+
+    /** Mentor menyematkan pertanyaan di urutan teratas, atau melepasnya. Peran dijaga di rute. */
+    public function pinThread(Request $request, ForumThread $thread)
+    {
+        $pinned = (bool) $request->validate(['pinned' => ['required', 'boolean']])['pinned'];
+
+        $user = Auth::user();
+        $thread->update(['is_pinned' => $pinned]);
+
+        NyakolaSystemService::logActivity($user, 'forum.thread_pinned', "{$user->name} ".($pinned ? 'menyematkan' : 'melepas sematan')." topik Balai Karsa: {$thread->title}.", 'ForumThread', $thread->id);
+
+        return back()->with('status', $pinned ? 'Pertanyaan disematkan di urutan teratas.' : 'Sematan dilepas.');
     }
 
     public function upvoteThread(ForumThread $thread)
     {
         $user = Auth::user();
+        abort_if($user->isMentor(), 403, 'Tanda "ingin tahu" hanya untuk pelajar.');
+
         $key = 'upvote:thread:'.$thread->id.':'.$user->id;
         if (Cache::has($key)) {
             return back()->with('status', 'Sudah tercatat bahwa kamu juga ingin tahu jawabannya.');
