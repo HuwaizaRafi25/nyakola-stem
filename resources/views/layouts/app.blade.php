@@ -260,16 +260,17 @@
     @if(!$isStudioRoute)
         <footer id="nyakola-footer-vista" class="scroll-mt-20 {{ $isLanding ? '' : 'mt-16' }} border-t border-nyakola-forest/10 bg-[#FCF7EA] text-nyakola-forest relative overflow-hidden">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-12 pb-6 relative z-20">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-10">
-                    <div class="sm:col-span-2 lg:col-span-5 space-y-4">
+                <div class="grid grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-8">
+                    <div class="col-span-2 lg:col-span-5 space-y-3">
                         @if(file_exists(public_path('images/nyakola/logo_nyakola_full.webp')))
                             <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}?v={{ filemtime(public_path('images/nyakola/logo_nyakola_full.webp')) }}" alt="NYAKOLA" loading="lazy" class="h-9 w-auto object-contain select-none">
                         @else
                             <span class="font-display font-extrabold text-xl tracking-tight text-nyakola-forest leading-none">NYAKOLA</span>
                         @endif
                         <p class="text-sm text-nyakola-forest/80 leading-relaxed max-w-md hc-muted">
-                            Belajar STEM SMA dari nol sampai paham, gratis. Satu langkah setiap hari, diuji ulang sampai benar-benar melekat.
+                            Karena ilmu seharusnya dipahami dan dipakai, bukan cuma dihafal.
                         </p>
+                        <p class="text-xs text-nyakola-forest/70 hc-muted">&copy; {{ now()->year }} NYAKOLA</p>
                     </div>
 
                     <nav class="lg:col-span-3 grid grid-cols-1 gap-2.5 content-start" aria-label="Tautan footer">
@@ -292,18 +293,14 @@
                     </nav>
                 </div>
 
-                <div class="mt-10 pt-5 border-t border-nyakola-forest/15 text-xs text-nyakola-forest/70 hc-muted">
-                    <p>&copy; {{ now()->year }} NYAKOLA</p>
-                </div>
-
                 @if($isLanding)
-                    <div class="pt-16 pb-8 lg:pt-20 flex flex-col items-center text-center gap-4">
+                    <div class="mt-10 pt-10 lg:pt-12 border-t border-nyakola-forest/15 flex flex-col items-center text-center gap-3">
                         <p class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-nyakola-forest leading-tight text-balance max-w-3xl hc-ink">
                             <span class="lg:block">Mulai dari rasa penasaran,</span>
                             <span class="lg:block">lanjut sampai paham.</span>
                         </p>
                         <p class="text-base text-nyakola-forest/80 hc-muted">Gratis untuk siapa saja yang ingin mulai belajar.</p>
-                        <a href="{{ $authUser ? $workspaceUrl : route('modules.index') }}" class="mt-2 inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">
+                        <a href="{{ $authUser ? $workspaceUrl : route('modules.index') }}" class="inline-flex mt-2 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">
                             {{ $authUser ? 'Lanjut ke Dasbor' : 'Mulai Belajar' }}
                         </a>
                     </div>

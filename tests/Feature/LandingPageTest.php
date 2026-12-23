@@ -34,8 +34,13 @@ class LandingPageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Mulai belajar, gratis')
-            ->assertSee(route('learn.player', 'hukum-newton'))
+            ->assertSee(route('register'))
+            ->assertSee('data-hero-studio', false)
+            ->assertSee('Karena ilmu seharusnya dipahami dan dipakai, bukan cuma dihafal.')
+            ->assertSee(route('sessions.index'))
+            ->assertDontSee('Buka studio 3D-nya')
+            ->assertDontSee('Coba satu soal')
+            ->assertDontSee('Mulai belajar, gratis')
             ->assertSee(route('learn.overview', 'hukum-newton'))
             ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
             ->assertSee(route('learn.overview', 'battery-energy-storage'))
