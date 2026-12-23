@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class ForumThread extends Model
@@ -27,6 +28,40 @@ class ForumThread extends Model
         'is_locked' => 'boolean',
         'is_solved' => 'boolean',
     ];
+
+    public const STATUS_WAITING = 'waiting';
+
+    public const STATUS_ANSWERED = 'answered';
+
+    public const STATUS_CHECKED = 'checked';
+
+    /** Muat jumlah balasan yang dibutuhkan answerStatus(). */
+    public function scopeWithAnswerStatus(Builder $query): void
+    {
+        $query->withCount(['replies', 'replies as mentor_checked_count' => fn ($q) => $q->mentorChecked()]);
+    }
+
+    /** Pertanyaan yang belum dijawab maupun diverifikasi mentor. */
+    public function scopeNeedsMentorCheck(Builder $query): void
+    {
+        $query->whereDoesntHave('replies', fn ($q) => $q->mentorChecked());
+    }
+
+    /** Pertanyaan yang sudah dijawab mentor atau punya jawaban yang diverifikasi mentor. */
+    public function scopeMentorChecked(Builder $query): void
+    {
+        $query->whereHas('replies', fn ($q) => $q->mentorChecked());
+    }
+
+    /** Tingkat status pertanyaan. Butuh scope withAnswerStatus(). */
+    public function answerStatus(): string
+    {
+        return match (true) {
+            $this->mentor_checked_count > 0 => self::STATUS_CHECKED,
+            $this->replies_count > 0 => self::STATUS_ANSWERED,
+            default => self::STATUS_WAITING,
+        };
+    }
 
     public function category()
     {

@@ -53,7 +53,7 @@
             <div class="rounded-2xl bg-white/10 p-4">
                 <dt class="text-[11px] font-bold uppercase tracking-wider text-nyakola-mint/70">Bersama</dt>
                 <dd class="font-display font-extrabold text-2xl text-white">{{ $counts['bantu'] }} bantuan</dd>
-                <dd class="text-[11px] text-nyakola-mint/70">jawaban terbaik · {{ $counts['sesi'] }} sesi diikuti</dd>
+                <dd class="text-[11px] text-nyakola-mint/70">pilihan penanya · {{ $counts['sesi'] }} sesi diikuti</dd>
             </div>
         </dl>
     </section>
@@ -178,7 +178,7 @@
                             <li>Evaluasi akhir: 20</li>
                             <li>Paham (lulus evaluasi akhir): 40</li>
                             <li>Tuntas: 50 · Kokoh: 80</li>
-                            <li>Membalas pertanyaan di Balai Karsa: 3 (jawaban terbaik: 20)</li>
+                            <li>Membalas pertanyaan di Balai Karsa: 3 (pilihan penanya: 20)</li>
                             <li>Hadir di Ruang Bersama: 10</li>
                         </ul>
                         <p class="mt-2">Setiap langkah hanya dihitung sekali. Mengulang halaman yang sama tidak menambah tetes.</p>

@@ -39,7 +39,7 @@ class Gamification
         'penjelajah-lab' => ['Penjelajah lab', 'Menyelesaikan sepuluh misi mandiri di studio.', 'flask'],
         'jujur-pada-diri' => ['Jujur pada diri', 'Rasa yakinmu cocok dengan kenyataan pada minimal 80% dari 30 jawaban terakhir.', 'scale'],
         'berani-meralat' => ['Berani meralat', 'Lulus ujian setelah sebelumnya keliru dengan sangat yakin.', 'turn'],
-        'penolong' => ['Penolong', 'Jawabanmu di Balai Karsa dipilih sebagai jawaban terbaik.', 'hand'],
+        'penolong' => ['Penolong', 'Jawabanmu di Balai Karsa menjadi pilihan penanya.', 'hand'],
         'teman-belajar' => ['Teman belajar', 'Hadir di tiga sesi Ruang Bersama.', 'people'],
     ];
 

@@ -82,6 +82,9 @@
 
         {{-- Soal --}}
         <main class="min-w-0">
+            @if($focusTopics)
+                <p class="mb-4 text-xs text-nyakola-forest/70">Fokus latihan ini diarahkan ke: {{ implode('; ', $focusTopics) }}.</p>
+            @endif
             @if($isDrill && $formats && $formats['has_data'])
                 <p class="mb-4 text-xs text-nyakola-forest/70">Bentuk soal latihan menyesuaikan bentuk yang paling membantumu memperbaiki pemahaman.</p>
             @endif

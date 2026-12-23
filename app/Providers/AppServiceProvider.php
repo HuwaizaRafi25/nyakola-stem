@@ -15,7 +15,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Carbon::setLocale(config('app.locale', 'id'));
+        // Tanggal dan waktu selalu berbahasa Indonesia, apa pun APP_LOCALE di server. "5 jam lalu", bukan "5 jam yang lalu".
+        Carbon::setLocale('id');
+        Carbon::getTranslator()->setMessages('id', ['ago' => ':time lalu']);
 
         // Bilah dunia NYAKOLA di header: runtut, tetes hari ini, target, surat belum dibaca.
         View::composer('layouts.app', function ($view): void {

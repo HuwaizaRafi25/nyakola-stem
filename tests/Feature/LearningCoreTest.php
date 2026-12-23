@@ -223,7 +223,7 @@ class LearningCoreTest extends TestCase
         $this->actingAs($galih)->get('/dashboard')->assertOk()
             ->assertSee('Langkah pertamamu')
             ->assertSee('S10-01')
-            ->assertSee('Belajar bareng')
+            ->assertDontSee('Belajar bareng')
             ->assertDontSee('Sedang disusun');
     }
 
@@ -239,6 +239,47 @@ class LearningCoreTest extends TestCase
 
         $this->assertSame('recall', $step['kind']);
         $this->assertSame(route('assess.start', [$module->slug, 'mastery']), $step['url']);
+    }
+
+    public function test_dashboard_map_only_shows_the_chosen_grade_and_links_to_the_full_catalog(): void
+    {
+        $student = $this->student();
+        $student->update(['grade' => 12]);
+        $page = $this->actingAs($student)->get('/dashboard')->assertOk()
+            ->assertSeeInOrder(['Peta belajarmu', 'Kelas 12', 'Ingin belajar kelas lain?', 'Lihat semua modul'])
+            ->assertSee(route('modules.index', ['kelas' => 0]))
+            ->assertDontSee('aria-label="Pilih kelas"', false);
+
+        $this->assertNotEmpty($page->viewData('mapModules'));
+        $this->assertSame([12], $page->viewData('mapModules')->pluck('grade')->map(fn ($g) => (int) $g)->unique()->values()->all());
+    }
+
+    public function test_dashboard_hides_cards_until_they_have_data(): void
+    {
+        $student = $this->student();
+        $student->update(['learner_profile_json' => ['obstacles' => ['lupa']]]);
+        UserModuleProgress::where('user_id', $student->id)->update(['mastered_at' => null, 'durable_at' => null]);
+        AssessmentAttempt::where('user_id', $student->id)->delete();
+
+        $this->actingAs($student)->get('/dashboard')->assertOk()
+            ->assertDontSee('Diuji ulang supaya melekat')
+            ->assertDontSee('Ketepatan keyakinan');
+
+        $module = $this->newton();
+        $progress = UserModuleProgress::updateOrCreate(['user_id' => $student->id, 'module_id' => $module->id], [
+            'module_passed' => true, 'mastery_level' => 'nyakola_tuntas', 'mastered_at' => now()->subDay(), 'last_chapter_order' => 4,
+        ]);
+        $this->get('/dashboard')->assertDontSee('Diuji ulang supaya melekat');
+
+        $progress->update(['mastered_at' => now()->subDays(4)]);
+        AssessmentAttempt::create([
+            'user_id' => $student->id, 'module_id' => $module->id, 'kind' => 'drill', 'status' => 'submitted', 'submitted_at' => now(),
+            'item_ids_json' => [], 'result_json' => ['items' => array_fill(0, 8, ['id' => 0, 'correct' => true, 'confidence' => 'high'])],
+        ]);
+        $this->get('/dashboard')->assertOk()
+            ->assertSee('Diuji ulang supaya melekat')
+            ->assertSee(route('assess.start', [$module->slug, 'mastery']))
+            ->assertSeeInOrder(['Ketepatan keyakinan', '100%']);
     }
 
     public function test_mastery_exam_is_not_offered_when_the_bank_is_too_small(): void
@@ -305,8 +346,10 @@ class LearningCoreTest extends TestCase
         $this->assertStringNotContainsString('answer_json', $html);
         $this->assertStringNotContainsString('"explanation"', $html);
 
-        $entry = $attempt->item_ids_json[0];
-        $client = app(AssessmentService::class)->clientItems($attempt)[0];
+        // Urutan ujian acak, dan soal isian/uraian tidak punya opsi. Periksa soal pertama yang punya.
+        $index = collect($attempt->item_ids_json)->search(fn ($e) => ! empty(QuestionItem::find($e['id'])->options_json));
+        $entry = $attempt->item_ids_json[$index];
+        $client = app(AssessmentService::class)->clientItems($attempt)[$index];
         $original = array_column(QuestionItem::find($entry['id'])->options_json, 'key');
         $this->assertSame(array_map(fn ($i) => $original[$i], $entry['perm']), array_column($client['options'], 'key'));
     }

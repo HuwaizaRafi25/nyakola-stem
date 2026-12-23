@@ -1,4 +1,4 @@
-@props(['module' => null, 'scene' => null])
+@props(['module' => null, 'scene' => null, 'fit' => 'slice'])
 {{--
     Ilustrasi 2D beranimasi untuk kartu modul. Pilihan adegan:
     1) $scene eksplisit, 2) kolom modules.illustration, 3) katalog resmi V1.2, 4) kata kunci judul, 5) rumpun.
