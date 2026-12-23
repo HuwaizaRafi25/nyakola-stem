@@ -139,11 +139,8 @@ class LearningJourney
         $progress = $this->progressMap($user);
         $modules = Module::where('status', 'published')->orderBy('grade')->orderBy('order_index')->get()->keyBy('id');
 
-        foreach ($progress as $p) {
-            $m = $modules[$p->module_id] ?? null;
-            if ($m && $p->mastered_at && ! $p->durable_at && $p->mastered_at->lte(now()->subDays(Curriculum::DURABLE_GAP_DAYS))) {
-                return $this->step('recall', 'Uji ingatan: '.$m->title, 'Sudah '.(int) $p->mastered_at->diffInDays(now()).' hari sejak kamu tuntas. Ujian dengan soal lain akan menunjukkan apakah pemahamanmu masih kokoh.', 'Mulai uji ingatan', route('assess.start', [$m->slug, 'mastery']), $m);
-            }
+        if ($recall = $this->dueRecall($progress, $modules)) {
+            return $recall;
         }
 
         // Modul yang sudah lulus tetapi bank soalnya belum siap untuk Ujian Ketuntasan tidak ditawarkan sebagai langkah utama.
@@ -177,18 +174,33 @@ class LearningJourney
         return $this->step('help', 'Semua modul yang tersedia sudah kamu tuntaskan', 'Bantu teman yang sedang belajar di Balai Karsa. Menjelaskan adalah cara terbaik untuk menguji pemahaman sendiri.', 'Buka Balai Karsa', route('forum.index'));
     }
 
+    /**
+     * Uji ingatan yang sudah jatuh tempo, atau null bila belum ada.
+     *
+     * @param  Collection<int, UserModuleProgress>  $progress
+     * @param  Collection<int, Module>  $modules  modul terbit, dikunci dengan id
+     */
+    public function dueRecall(Collection $progress, Collection $modules): ?array
+    {
+        foreach ($progress as $p) {
+            $m = $modules[$p->module_id] ?? null;
+            if ($m && $p->mastered_at && ! $p->durable_at && $p->mastered_at->lte(now()->subDays(Curriculum::DURABLE_GAP_DAYS))) {
+                return $this->step('recall', 'Uji ingatan: '.$m->title, 'Sudah '.(int) $p->mastered_at->diffInDays(now()).' hari sejak kamu tuntas. Ujian dengan soal lain akan menunjukkan apakah pemahamanmu masih kokoh.', 'Mulai uji ingatan', route('assess.start', [$m->slug, 'mastery']), $m);
+            }
+        }
+
+        return null;
+    }
+
     /** Langkah berikutnya di dalam satu modul. */
     public function moduleStep(Module $module, ?UserModuleProgress $p): array
     {
         $learnUrl = $module->isPackage() ? route('learn.player', $module->slug) : route('learn.overview', $module->slug);
 
         if (! $p) {
-            $detail = $module->isPackage()
-                ? 'Dibuka dengan 5 soal cek awal, lalu Topik I. Kemajuanmu tersimpan otomatis, jadi boleh berhenti kapan saja.'
-                : 'Dibuka dengan cek awal singkat, lalu bab pertama. Kemajuanmu tersimpan otomatis.';
             $startUrl = $module->isPackage() ? $learnUrl : route('learn.diagnostic', $module->slug);
 
-            return $this->step('start', 'Mulai '.$module->code.' · '.$module->title, $detail, 'Mulai modul', $startUrl, $module);
+            return $this->step('start', $module->code.' · Cek awal', 'Beberapa soal singkat untuk memetakan yang sudah kamu tahu. Tidak dinilai.', 'Mulai cek awal', $startUrl, $module);
         }
 
         if (($p->module_passed || $p->mastery_level === 'nyakola_tuntas') && ! AssessmentService::examReady($module)) {
@@ -202,7 +214,7 @@ class LearningJourney
         if ($module->isPackage()) {
             $state = json_decode((string) $p->package_state_json, true) ?: [];
             $titles = $module->topicTitles();
-            if (empty($state['diag']['done'])) {
+            if (empty($state['diag']['done']) && empty($state['opened']['diag'])) {
                 return $this->step('learn', $module->code.' · Cek awal', 'Lima soal singkat untuk memetakan yang sudah kamu tahu. Tidak dinilai.', 'Lanjutkan', $learnUrl, $module);
             }
             $roman = ['I', 'II', 'III', 'IV', 'V'];

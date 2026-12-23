@@ -2,6 +2,7 @@
 
 @section('content')
 @use('App\Support\Curriculum')
+@use('App\Support\ModuleArt')
 @php
     $stageOrder = ['mulai' => 1, 'paham' => 2, 'tuntas' => 3, 'kokoh' => 4];
     $currentStage = $stepProgress?->stage();
@@ -9,13 +10,11 @@
     $goal = max(1, (int) ($user->daily_goal ?: 40));
     $todayPct = min(100, (int) round($today / $goal * 100));
     $ringLen = 2 * M_PI * 42;
-    $grades = $byGrade->keys()->map(fn ($g) => (int) $g)->sort()->values();
-    $startGrade = $grades->contains((int) $user->grade) ? (int) $user->grade : ($grades->first() ?? 10);
     $hour = (int) now()->format('G');
     $greet = $hour < 11 ? 'Selamat pagi' : ($hour < 15 ? 'Selamat siang' : ($hour < 19 ? 'Selamat sore' : 'Selamat malam'));
     $avatar = $user->avatarUrl();
 @endphp
-<div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 lg:py-12 space-y-8" x-data="{ grade: {{ $startGrade }} }">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-8 lg:py-12 space-y-8">
 
     {{-- Sapaan --}}
     <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -66,8 +65,11 @@
         {{-- SATU langkah utama --}}
         <section aria-labelledby="next-step-title" class="lg:col-span-8 rounded-[2rem] bg-nyakola-forest text-nyakola-cream shadow-xl relative overflow-hidden flex flex-col sm:flex-row">
             @if($stepModule)
-                <div class="sm:w-2/5 shrink-0 relative min-h-[150px]">
-                    <x-module-art :module="$stepModule" class="absolute inset-0 w-full h-full" />
+                {{-- Wadah memakai rasio kanvas ilustrasi (240:150) supaya grafisnya selalu utuh. --}}
+                <div class="sm:w-2/5 shrink-0 flex items-center justify-center p-5 sm:p-6" style="background-color: {{ ModuleArt::background(ModuleArt::sceneFor($stepModule)) }}">
+                    <div class="w-full max-w-[15rem] sm:max-w-none aspect-[8/5] rounded-2xl overflow-hidden">
+                        <x-module-art :module="$stepModule" class="w-full h-full" />
+                    </div>
                 </div>
             @endif
             <div class="relative z-10 p-7 sm:p-8 space-y-4 flex-1">
@@ -132,12 +134,12 @@
                             stroke-dasharray="{{ round($ringLen, 2) }}" stroke-dashoffset="{{ round($ringLen * (1 - $todayPct / 100), 2) }}"/>
                     </svg>
                     <span class="absolute inset-0 flex flex-col items-center justify-center">
-                        <span class="font-display font-extrabold text-2xl text-nyakola-forest leading-none">{{ $today }}</span>
-                        <span class="text-[10px] font-bold text-nyakola-forest/60">dari {{ $goal }}</span>
+                        <span class="font-display font-extrabold text-2xl text-nyakola-forest leading-none hc-ink">{{ $today }}</span>
+                        <span class="text-[10px] font-bold text-nyakola-forest/60 hc-muted">dari {{ $goal }}</span>
                     </span>
                 </div>
                 <div class="space-y-1 text-sm">
-                    <p class="font-bold text-nyakola-forest flex items-center gap-1.5"><x-tetes-icon class="w-4 h-4" /> Tetes hari ini</p>
+                    <p class="font-bold text-nyakola-forest hc-ink flex items-center gap-1.5"><x-tetes-icon class="w-4 h-4" /> Tetes hari ini</p>
                     <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted">
                         @if($today >= $goal)
                             Target hari ini tercapai. Yang kamu kerjakan setelah ini tetap tercatat.
@@ -150,17 +152,17 @@
                 </div>
             </div>
 
-            <div class="rounded-2xl {{ $streak['today_done'] ? 'bg-nyakola-mint/70' : ($streak['at_risk'] ? 'bg-nyakola-yellow/30' : 'bg-nyakola-forest/5') }} p-4 space-y-2">
+            <div class="rounded-2xl {{ $streak['today_done'] ? 'bg-nyakola-mint/70' : ($streak['at_risk'] ? 'bg-nyakola-yellow/30' : 'bg-nyakola-forest/5') }} p-4 space-y-2 hc-panel">
                 <div class="flex items-center justify-between">
-                    <p class="flex items-center gap-2 font-display font-bold text-nyakola-forest">
+                    <p class="flex items-center gap-2 font-display font-bold text-nyakola-forest hc-ink">
                         <x-runtut-icon :active="$streak['today_done']" class="w-6 h-6" />
                         Runtut {{ $streak['current'] }} hari
                     </p>
-                    <span class="text-[11px] font-bold text-nyakola-forest/60" title="Hari jeda menyelamatkan runtut saat kamu absen sehari. Didapat setiap 7 hari beruntun, maksimal 2.">
+                    <span class="text-[11px] font-bold text-nyakola-forest/60 hc-muted" title="Hari jeda menyelamatkan runtut saat kamu absen sehari. Didapat setiap 7 hari beruntun, maksimal 2.">
                         {{ $streak['freezes'] }} hari jeda
                     </span>
                 </div>
-                <p class="text-xs text-nyakola-forest/75 leading-relaxed">
+                <p class="text-xs text-nyakola-forest/75 leading-relaxed hc-muted">
                     @if($streak['today_done'])
                         Runtut hari ini aman. Sampai jumpa besok.
                     @elseif($streak['at_risk'])
@@ -171,7 +173,7 @@
                     @endif
                 </p>
                 @if($streak['longest'] > $streak['current'])
-                    <p class="text-[11px] text-nyakola-forest/55">Terpanjang: {{ $streak['longest'] }} hari</p>
+                    <p class="text-[11px] text-nyakola-forest/55 hc-muted">Terpanjang: {{ $streak['longest'] }} hari</p>
                 @endif
             </div>
 
@@ -182,31 +184,25 @@
                             {{ $d['active'] ? 'bg-nyakola-fresh text-white' : ($d['future'] ? 'bg-nyakola-forest/5 text-nyakola-forest/30' : 'bg-nyakola-forest/10 text-nyakola-forest/50') }}
                             {{ $d['today'] ? 'ring-2 ring-offset-1 ring-nyakola-yellow' : '' }}"
                             title="{{ $d['label'] }}{{ $d['active'] ? ' · belajar' : '' }}">{{ $d['active'] ? '✓' : '' }}</span>
-                        <span class="text-[10px] font-semibold text-nyakola-forest/60">{{ $d['label'] }}</span>
+                        <span class="text-[10px] font-semibold text-nyakola-forest/60 hc-muted">{{ $d['label'] }}</span>
                     </li>
                 @endforeach
             </ol>
-            <p class="text-[11px] text-nyakola-forest/60">Pekan ini {{ $weekTetes }} tetes · <a href="{{ route('board') }}" class="font-bold text-nyakola-fresh hover:underline">Papan Pekan</a></p>
+            <p class="text-[11px] text-nyakola-forest/60 hc-muted">Pekan ini {{ $weekTetes }} tetes · <a href="{{ route('board') }}" class="font-bold text-nyakola-fresh hover:underline">Papan Pekan</a></p>
         </section>
     </div>
 
-    {{-- Bantuan sesuai jawaban perkenalan --}}
-    @if(count($help))
-        <section aria-label="Disesuaikan untukmu" class="grid sm:grid-cols-2 gap-4">
-            @foreach($help as $h)
-                <div class="rounded-2xl bg-white border border-nyakola-forest/10 p-5 flex gap-4 hc-panel">
-                    <span class="w-10 h-10 shrink-0 rounded-xl bg-nyakola-mint flex items-center justify-center">
-                        <img src="{{ asset('images/nyakola/aru_teaching.webp') }}" alt="" class="w-9 h-9 object-contain">
-                    </span>
-                    <div class="space-y-1.5 min-w-0">
-                        <p class="font-display font-bold text-nyakola-forest">{{ $h['title'] }}</p>
-                        <p class="text-sm text-nyakola-forest/70 leading-relaxed hc-muted">{{ $h['body'] }}</p>
-                        @if($h['url'])
-                            <a href="{{ $h['url'] }}" class="inline-block text-xs font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">{{ $h['cta'] }}</a>
-                        @endif
-                    </div>
-                </div>
-            @endforeach
+    {{-- Hanya muncul saat ada uji ingatan yang jatuh tempo. Tanpa jadwal, tidak ada kartu di posisi ini. --}}
+    @if($recall)
+        <section aria-labelledby="recall-title" class="rounded-2xl bg-white border border-nyakola-forest/10 p-5 flex gap-4 hc-panel">
+            <span class="w-10 h-10 shrink-0 rounded-xl bg-nyakola-mint flex items-center justify-center">
+                <img src="{{ asset('images/nyakola/aru_teaching.webp') }}" alt="" class="w-9 h-9 object-contain">
+            </span>
+            <div class="space-y-1.5 min-w-0">
+                <h2 id="recall-title" class="font-display font-bold text-nyakola-forest hc-ink">Diuji ulang supaya melekat</h2>
+                <p class="text-sm text-nyakola-forest/70 leading-relaxed hc-muted">{{ $recall['module']->title }} sudah waktunya diuji ulang dengan soal lain. Itu yang membuat pemahaman kokoh.</p>
+                <a href="{{ $recall['url'] }}" class="inline-block text-xs font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">{{ $recall['cta'] }}</a>
+            </div>
         </section>
     @endif
 
@@ -236,27 +232,16 @@
                 </section>
             @endif
 
-            {{-- Peta belajar: hanya modul yang sudah bisa dipakai --}}
+            {{-- Peta belajar: modul terbit di kelas siswa. Kelas lain lewat katalog. --}}
             <section aria-labelledby="map-title" class="space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                    <div>
-                        <h2 id="map-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta belajarmu</h2>
-                        <p class="text-sm text-nyakola-forest/65 hc-muted">Setiap modul punya empat anak tangga: Mulai, Paham, Tuntas, Kokoh.</p>
-                    </div>
-                    @if($grades->count() > 1)
-                        <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5" role="tablist" aria-label="Pilih kelas">
-                            @foreach($grades as $g)
-                                <button type="button" role="tab" :aria-selected="grade === {{ $g }}" @click="grade = {{ $g }}"
-                                    class="px-4 py-1.5 rounded-full text-xs font-bold transition"
-                                    :class="grade === {{ $g }} ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Kelas {{ $g }}</button>
-                            @endforeach
-                        </div>
-                    @endif
+                <div>
+                    <h2 id="map-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Peta belajarmu <span class="text-lg font-semibold text-nyakola-forest/65 hc-muted">· Kelas {{ $mapGrade }}</span></h2>
+                    <p class="text-sm text-nyakola-forest/65 hc-muted">Setiap modul punya empat anak tangga: Mulai, Paham, Tuntas, Kokoh.</p>
                 </div>
 
-                @forelse($grades as $g)
-                    <div x-show="grade === {{ $g }}" @if($g !== $startGrade) x-cloak @endif class="space-y-6">
-                        @foreach($byGrade[$g]->groupBy('strand')->sortBy(fn ($m, $strand) => ($strand === $user->focus_strand ? '0' : '1').$strand) as $strand => $mods)
+                @if($mapModules->isNotEmpty())
+                    <div class="space-y-6">
+                        @foreach($mapModules->groupBy('strand')->sortBy(fn ($m, $strand) => ($strand === $user->focus_strand ? '0' : '1').$strand) as $strand => $mods)
                             <div class="space-y-3">
                                 <h3 class="text-xs font-bold uppercase tracking-wider text-nyakola-forest/60 hc-muted">{{ Curriculum::strandLabel($strand) }}</h3>
                                 <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -288,10 +273,10 @@
                             </div>
                         @endforeach
                     </div>
-                @empty
-                    <p class="text-sm text-nyakola-forest/60">Belum ada modul yang terbit.</p>
-                @endforelse
-                <a href="{{ route('modules.index') }}" class="inline-flex text-sm font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">Lihat semua modul</a>
+                @else
+                    <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada modul untuk kelas {{ $mapGrade }}. Kamu bisa mulai dari modul kelas lain.</p>
+                @endif
+                <p class="text-sm text-nyakola-forest/70 hc-muted">Ingin belajar kelas lain? <a href="{{ route('modules.index', ['kelas' => 0]) }}" class="font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">Lihat semua modul →</a></p>
             </section>
         </div>
 
@@ -314,7 +299,7 @@
                             <span class="text-[11px] text-nyakola-forest/60">{{ $s->participants_count }} ikut{{ $s->module ? ' · '.$s->module->code : '' }}</span>
                         </a>
                     @empty
-                        <p class="text-xs text-nyakola-forest/60">Belum ada sesi terjadwal dalam waktu dekat.</p>
+                        <p class="text-xs text-nyakola-forest/60 hc-muted">Belum ada sesi terjadwal dalam waktu dekat.</p>
                     @endforelse
                 </div>
                 <a href="{{ route('sessions.create') }}" class="inline-flex text-xs font-bold px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Ajak teman belajar bareng</a>
@@ -334,26 +319,24 @@
                             <p class="text-xs font-bold text-nyakola-forest leading-snug line-clamp-2 hc-ink">{{ $th->title }}</p>
                         </a>
                     @empty
-                        <p class="text-xs text-nyakola-forest/60">Belum ada diskusi. Jadilah yang pertama bertanya.</p>
+                        <p class="text-xs text-nyakola-forest/60 hc-muted">Belum ada diskusi. Jadilah yang pertama bertanya.</p>
                     @endforelse
                 </div>
             </section>
 
-            {{-- Ketepatan keyakinan --}}
+            {{-- Ketepatan keyakinan: hanya bila jawabannya sudah cukup untuk dihitung --}}
+            @if($calibration)
             <section aria-labelledby="calib-title" class="nyakola-surface rounded-[2rem] p-6 space-y-3">
                 <h2 id="calib-title" class="font-display font-bold text-lg text-nyakola-forest hc-ink">Ketepatan keyakinan</h2>
-                @if($calibration)
-                    <p class="font-display font-extrabold text-4xl text-nyakola-forest hc-ink">{{ $calibration['matched_pct'] }}%</p>
-                    <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted">
-                        Dari {{ $calibration['total'] }} jawaban terakhir, sebanyak ini rasa yakinmu sesuai kenyataan: yakin saat benar, ragu saat memang belum tahu.
-                        @if($calibration['overconfident'] > 0)
-                            Ada {{ $calibration['overconfident'] }} jawaban yang kamu yakini padahal keliru. Itu yang paling perlu diperiksa.
-                        @endif
-                    </p>
-                @else
-                    <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted">Setiap menjawab soal, kamu juga memilih seberapa yakin. Setelah beberapa latihan, angka di sini menunjukkan seberapa cocok rasa yakinmu dengan kenyataan.</p>
-                @endif
+                <p class="font-display font-extrabold text-4xl text-nyakola-forest hc-ink">{{ $calibration['matched_pct'] }}%</p>
+                <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted">
+                    Dari {{ $calibration['total'] }} jawaban terakhir, sebanyak ini rasa yakinmu sesuai kenyataan: yakin saat benar, ragu saat memang belum tahu.
+                    @if($calibration['overconfident'] > 0)
+                        Ada {{ $calibration['overconfident'] }} jawaban yang kamu yakini padahal keliru. Itu yang paling perlu diperiksa.
+                    @endif
+                </p>
             </section>
+            @endif
         </aside>
     </div>
 </div>

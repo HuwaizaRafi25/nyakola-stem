@@ -45,6 +45,7 @@ class User extends Authenticatable
             'cognitive_profile_json' => 'array',
             'accessibility_prefs' => 'array',
             'onboarded_at' => 'datetime',
+            'module_guide_seen_at' => 'datetime',
             'grade' => 'integer',
             'weekly_target_days' => 'integer',
             'daily_goal' => 'integer',
@@ -55,6 +56,14 @@ class User extends Authenticatable
             'learner_profile_json' => 'array',
             'leaderboard_visible' => 'boolean',
         ];
+    }
+
+    /** Panduan cara belajar tampil otomatis sekali saja, pada modul pertama yang dibuka akun ini. */
+    public function needsModuleGuide(): bool
+    {
+        return $this->isStudent()
+            && $this->module_guide_seen_at === null
+            && ! UserModuleProgress::where('user_id', $this->id)->exists();
     }
 
     public function isMentor(): bool

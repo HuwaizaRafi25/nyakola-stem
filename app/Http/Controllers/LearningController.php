@@ -13,6 +13,7 @@ use App\Models\UserQuestionAttempt;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
+use App\Support\DiagnosticGate;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +23,7 @@ class LearningController extends Controller
     public function overview(string $slug)
     {
         $module = Module::with(['chapters' => fn ($q) => $q->orderBy('order_index'), 'author'])
-            ->withCount(['diagnosticQuestions', 'allDiscussions'])
+            ->withCount('diagnosticQuestions')
             ->where('slug', $slug)
             ->firstOrFail();
 
@@ -57,9 +58,11 @@ class LearningController extends Controller
             ? AssessmentAttempt::where('user_id', $user->id)->where('module_id', $module->id)->where('status', 'submitted')
                 ->latest('submitted_at')->take(5)->get()
             : collect();
+        $isOpen = DiagnosticGate::isOpen($module, $user, $progress);
         $title = $module->code.' · '.$module->title.' · NYAKOLA';
 
         return view('learn.overview', compact(
+            'isOpen',
             'module',
             'user',
             'progress',
@@ -93,6 +96,10 @@ class LearningController extends Controller
         $progress = ($user && ! $isPreviewMode)
             ? UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first()
             : null;
+
+        if ($phase === 'post' && ! DiagnosticGate::isOpen($module, $user, $progress)) {
+            return $this->backToDiagnostic($module);
+        }
 
         // Strip answer keys & misconception tags from client payload so answers never leak in HTML source
         $safeQuestions = $module->diagnosticQuestions->map(function ($q) {
@@ -143,6 +150,9 @@ class LearningController extends Controller
 
         $isPreviewMode = $user !== null && $user->isStaff();
         $phase = $data['phase'];
+        if ($phase === 'post' && ! DiagnosticGate::isOpen($module, $user, $this->progressFor($module, $user))) {
+            return response()->json(['status' => 'locked', 'message' => DiagnosticGate::MESSAGE], 403);
+        }
         $questions = $module->diagnosticQuestions;
         $totalQuestions = max(1, $questions->count());
 
@@ -215,6 +225,10 @@ class LearningController extends Controller
             ];
         }
 
+        if (! $user && $phase === 'pre') {
+            DiagnosticGate::rememberForGuest($module);
+        }
+
         $rawScore = (int) round(($correctCount / $totalQuestions) * 100);
         $cbmIndex = round($cbmPoints / $totalQuestions, 1);
         $uniqueTags = array_values(array_unique($detectedMisconceptions));
@@ -238,10 +252,11 @@ class LearningController extends Controller
                     UserQuestionAttempt::create($row);
                 }
 
+                // Belum ada bab yang dibuka, jadi langkah berikutnya tetap bab pertama.
                 $firstChapterOrder = $module->chapters()->min('order_index') ?? 1;
                 $progress = UserModuleProgress::firstOrCreate(
                     ['user_id' => $user->id, 'module_id' => $module->id],
-                    ['last_chapter_order' => $firstChapterOrder]
+                    ['last_chapter_order' => max(0, $firstChapterOrder - 1)]
                 );
 
                 $previousPreScore = $progress->pre_score;
@@ -331,6 +346,9 @@ class LearningController extends Controller
         if (! $chapter) {
             return redirect()->route('learn.overview', $module->slug);
         }
+        if (! DiagnosticGate::isOpen($module, $user, $this->progressFor($module, $user))) {
+            return $this->backToDiagnostic($module);
+        }
 
         $progress = null;
         if ($user && ! $isPreviewMode) {
@@ -409,6 +427,10 @@ class LearningController extends Controller
             ? UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first()
             : null;
 
+        if (! DiagnosticGate::isOpen($module, $user, $progress)) {
+            return $this->backToDiagnostic($module);
+        }
+
         $initialSimState = $progress?->last_simulation_state_json;
 
         $chatLogs = ($user && ! $isPreviewMode)
@@ -449,6 +471,10 @@ class LearningController extends Controller
                 'message' => 'Mode Pratinjau Mentor/Admin: progres siswa tidak dicatat.',
                 'redirect' => route('learn.overview', $module->slug),
             ]);
+        }
+
+        if (! DiagnosticGate::isOpen($module, $user, $this->progressFor($module, $user))) {
+            return response()->json(['ok' => false, 'status' => 'locked', 'message' => DiagnosticGate::MESSAGE], 403);
         }
 
         $data = $request->validate([
@@ -799,6 +825,30 @@ class LearningController extends Controller
             'nextModule' => $index !== false ? $neighbours->get($index + 1) : null,
             'title' => $module->code.' · '.$module->title.' · NYAKOLA',
         ]);
+    }
+
+    /** Panduan cara belajar sudah tampil di akun ini; jangan muncul otomatis lagi. */
+    public function guideSeen(Request $request)
+    {
+        /** @var User $user */
+        $user = $request->user();
+        if ($user->module_guide_seen_at === null) {
+            $user->forceFill(['module_guide_seen_at' => now()])->save();
+        }
+
+        return response()->json(['status' => 'ok']);
+    }
+
+    private function progressFor(Module $module, ?User $user): ?UserModuleProgress
+    {
+        return $user && ! $user->isStaff()
+            ? UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first()
+            : null;
+    }
+
+    private function backToDiagnostic(Module $module)
+    {
+        return redirect()->route('learn.diagnostic', $module->slug)->with('status', DiagnosticGate::MESSAGE);
     }
 
     protected function canAccessModule(Module $module, ?User $user): bool

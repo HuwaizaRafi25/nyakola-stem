@@ -44,13 +44,6 @@ class PackageProgressService
             }
         }
 
-        $passed = $post['done']
-            && $post['pct'] >= 70
-            && $post['cbm'] >= 85
-            && empty($post['critical'])
-            && $topicsTotal > 0
-            && $missions >= $topicsTotal;
-
         $progress = UserModuleProgress::firstOrCreate(
             ['user_id' => $user->id, 'module_id' => $module->id],
             ['last_chapter_order' => 1]
@@ -58,6 +51,21 @@ class PackageProgressService
         if ($progress->wasRecentlyCreated) {
             $progress->refresh(); // ambil nilai bawaan kolom dari database
         }
+
+        // Materi dan evaluasi baru terbuka setelah cek awal. State yang melompatinya tidak dihitung.
+        $isOpen = ! empty($state['diag']['done']) || $progress->pre_score !== null;
+        if (! $isOpen) {
+            $post = ['done' => false, 'pct' => null, 'cbm' => null, 'critical' => []];
+            $topicsDone = (int) $progress->topics_done;
+            $missions = (int) $progress->missions_passed;
+        }
+
+        $passed = $post['done']
+            && $post['pct'] >= 70
+            && $post['cbm'] >= 85
+            && empty($post['critical'])
+            && $topicsTotal > 0
+            && $missions >= $topicsTotal;
 
         $previousEffort = $this->effort(json_decode((string) $progress->package_state_json, true) ?: []);
         $encoded = json_encode($state, JSON_UNESCAPED_UNICODE);
@@ -88,7 +96,7 @@ class PackageProgressService
 
         // Tetes (dan hari belajar) hanya lahir dari langkah belajar nyata, bukan sekadar membuka atau berpindah layar.
         if ($this->effort($state) > $previousEffort) {
-            $this->reward($user, $module, $state, $diag, $post, $passed);
+            $this->reward($user, $module, $isOpen ? $state : ['diag' => $state['diag'] ?? []], $diag, $post, $passed);
         }
 
         if ($passed && $progress->wasChanged('module_passed')) {

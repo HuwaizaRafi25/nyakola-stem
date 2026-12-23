@@ -1,8 +1,9 @@
-@props(['module' => null, 'scene' => null])
+@props(['module' => null, 'scene' => null, 'fit' => 'slice'])
 {{--
     Ilustrasi 2D beranimasi untuk kartu modul. Pilihan adegan:
     1) $scene eksplisit, 2) kolom modules.illustration, 3) kata kunci judul, 4) rumpun.
     Animasi memakai kelas .na-* di public/css/nyakola.css dan berhenti bila pengguna memilih kurangi gerak.
+    fit="meet" menampilkan adegan utuh tanpa terpotong.
     Katalog adegan (untuk Studio Modul): App\Support\ModuleArt::SCENES.
 --}}
 @php
@@ -11,7 +12,7 @@
     $label = $module ? 'Ilustrasi modul '.$module->title : 'Ilustrasi';
     $uid = 'na'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ $label }}" {{ $attributes->merge(['class' => 'na-art block']) }} preserveAspectRatio="xMidYMid slice">
+<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ $label }}" {{ $attributes->merge(['class' => 'na-art block']) }} preserveAspectRatio="xMidYMid {{ $fit }}">
     <rect width="240" height="150" fill="{{ $bg }}"/>
     @switch($scene)
         @case('pengukuran')

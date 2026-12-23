@@ -21,7 +21,7 @@ class LearnerProfile
         'dalami' => ['Mendalami karena penasaran', 'Ingin tahu lebih jauh dan mencoba soal yang menantang.'],
     ];
 
-    /** Setiap penghambat memunculkan satu bantuan nyata di dasbor (lihat help()). */
+    /** 'terlalu_cepat' mengaktifkan mode pelan (lihat slowPace()). Dasbor tidak menampilkan kartu tips statis untuk jawaban ini. */
     public const OBSTACLES = [
         'bingung_mulai' => 'Bingung harus mulai dari mana',
         'terlalu_cepat' => 'Penjelasannya terlalu cepat',
@@ -59,28 +59,5 @@ class LearnerProfile
         return self::has($user, 'terlalu_cepat')
             || ($confidence[$user->focus_strand] ?? null) === 'bingung'
             || self::goal($user) === 'ulang';
-    }
-
-    /**
-     * Bantuan di dasbor sesuai penghambat yang dipilih siswa.
-     *
-     * @return array<int, array{key:string, title:string, body:string, cta:?string, url:?string}>
-     */
-    public static function help(User $user): array
-    {
-        $cards = [];
-        foreach ((array) $user->profile('obstacles', []) as $key) {
-            $cards[] = match ($key) {
-                'bingung_mulai' => ['key' => $key, 'title' => 'Tidak perlu memilih', 'body' => 'Kartu hijau di atas selalu menunjukkan satu langkah berikutnya. Ikuti saja itu.', 'cta' => null, 'url' => null],
-                'terlalu_cepat' => ['key' => $key, 'title' => 'Mode pelan aktif', 'body' => 'Di dalam modul, suara Aru sedikit lebih pelan dan petunjuk misi sudah muncul setelah satu kali percobaan. Bagian "Baca lebih dalam" juga langsung terbuka.', 'cta' => null, 'url' => null],
-                'bosan' => ['key' => $key, 'title' => 'Mulai dari mencoba', 'body' => 'Di setiap topik, tebak dulu hasilnya, lalu buktikan di studio. Membaca jadi terasa perlu, bukan kewajiban.', 'cta' => null, 'url' => null],
-                'sendirian' => ['key' => $key, 'title' => 'Belajar bareng', 'body' => 'Ikut sesi di Ruang Bersama atau tanyakan apa saja di Balai Karsa. Ada teman dan mentor yang menjawab.', 'cta' => 'Lihat Ruang Bersama', 'url' => route('sessions.index')],
-                'lupa' => ['key' => $key, 'title' => 'Diuji ulang supaya melekat', 'body' => 'Setelah tuntas, NYAKOLA mengajakmu uji ingatan beberapa hari kemudian dengan soal lain. Itu yang membuat pemahaman kokoh.', 'cta' => null, 'url' => null],
-                'takut_salah' => ['key' => $key, 'title' => 'Salah itu bagian dari belajar', 'body' => 'Jawaban "masih ragu" tidak pernah mengurangi apa pun. Kamu juga tidak tampil di Papan Pekan kecuali kamu mengaktifkannya di profil.', 'cta' => 'Atur profil', 'url' => route('profile.show')],
-                default => null,
-            };
-        }
-
-        return array_values(array_filter($cards));
     }
 }
