@@ -22,7 +22,7 @@ class PackagePlayerController extends Controller
         private PackageProgressService $progressService,
     ) {}
 
-    public function player(string $slug)
+    public function player(Request $request, string $slug)
     {
         $module = $this->findPackageModule($slug);
         /** @var User|null $user */
@@ -40,6 +40,9 @@ class PackagePlayerController extends Controller
             'user' => $user,
             'tracksProgress' => $tracksProgress,
             'savedState' => $savedState,
+            'autoGuide' => $user === null || $user->needsModuleGuide(),
+            // Tautan "Ulangi" cek awal dari ringkasan modul. Tahap yang masih terkunci tetap tidak terbuka.
+            'startStage' => ['cek' => 1][$request->query('tahap')] ?? null,
             'summary' => $this->progressService->summary($progress),
             'title' => $module->code.' · '.$module->title.' — NYAKOLA',
         ]);
@@ -58,6 +61,8 @@ class PackagePlayerController extends Controller
             'storeKey' => $module->package_store_key,
             'label' => $module->code.' · '.$module->title,
             'signedIn' => $viewer !== null && $viewer->isStudent(),
+            'staff' => $viewer !== null && $viewer->isStaff(),
+            'art' => asset('images/nyakola').'/',
             'slow' => $viewer !== null && $viewer->isStudent() && LearnerProfile::slowPace($viewer),
         ];
 
@@ -67,7 +72,7 @@ class PackagePlayerController extends Controller
             (string) file_get_contents(resource_path('js/package-bridge.js'))
         );
 
-        // Tema dan bacaan tambahan NYAKOLA. Bacaan tambahan ada di folder extra/ di samping paket,
+        // Tema, alur (kunci tahap, balon maskot), dan bacaan tambahan NYAKOLA. Bacaan tambahan ada di folder extra/ di samping paket,
         // bernama sama dengan paketnya (mis. extra/hukum-newton.json). Paket tanpa file itu berjalan apa adanya.
         $theme = (string) file_get_contents(resource_path('css/package-theme.css'));
         $extra = '';
@@ -86,8 +91,9 @@ class PackagePlayerController extends Controller
             .'<style>#hdrAruBtn,#aruFilePick{display:none!important}</style>';
 
         // Disisipkan dengan posisi string (bukan preg_replace) karena isi skrip memuat $ dan \.
+        $extra .= "\n".(string) file_get_contents(resource_path('js/package-flow.js'));
         $html = (string) file_get_contents($path);
-        if ($extra !== '' && ($pos = strripos($html, '</body>')) !== false) {
+        if (($pos = strripos($html, '</body>')) !== false) {
             $html = substr_replace($html, '<script>'.$extra.'</script>', $pos, 0);
         }
         // Tema diletakkan tepat sebelum </head> supaya menang atas gaya bawaan paket.

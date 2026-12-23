@@ -119,30 +119,13 @@
         @endif
 
         @if(isset($progress) && $progress && !empty($progress->detected_misconceptions_json))
-            <aside class="rounded-3xl bg-nyakola-yellow/25 border border-nyakola-forest/15 p-5 sm:p-6 flex items-start gap-4 hc-panel">
-                <div class="w-12 h-12 rounded-2xl bg-nyakola-paper p-1.5 shrink-0 border border-nyakola-forest/10">
-                    <x-nyakola-art name="bara-observing" alt="Catatan adaptif Bara" class="w-full h-full" />
-                </div>
-                <div class="space-y-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest hc-ink">Penyesuaian Belajar Adaptif • Catatan Bara</span>
-                    <p class="text-xs sm:text-sm text-nyakola-forest/85 leading-relaxed hc-ink">
-                        Dari pemetaan awalmu, perhatikan bagian mekanisme fisis dan contoh hitungan di modul ini yang terkait topik:
-                        <strong class="font-mono">{{ implode(', ', $progress->detected_misconceptions_json) }}</strong>, lalu uji pembuktiannya di Studio Simulasi 3D.
-                    </p>
-                </div>
-            </aside>
+            <x-maskot-bicara art="bara-observing" name="Bara" label="Catatan dari cek awalmu">
+                Ada <strong>{{ count($progress->detected_misconceptions_json) }} bagian</strong> yang masih perlu diluruskan. Perhatikan cara kerja dan contoh hitungannya di modul ini, lalu buktikan di studio.
+            </x-maskot-bicara>
         @endif
 
         @if($chapter->local_analogy)
-            <aside class="rounded-3xl bg-nyakola-cream/90 border border-nyakola-forest/10 p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5 hc-panel">
-                <div class="w-20 h-20 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0">
-                    <x-nyakola-art name="raka-teaching" alt="Raka menjelaskan analogi lokal" class="w-full h-full" />
-                </div>
-                <div class="space-y-1.5">
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Analogi Kearifan Lokal Nusantara</span>
-                    <p class="text-sm sm:text-base text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->local_analogy }}</p>
-                </div>
-            </aside>
+            <x-maskot-bicara art="raka-teaching" name="Raka" label="Analogi dari sekitar kita">{{ $chapter->local_analogy }}</x-maskot-bicara>
         @endif
 
         @if(!empty($chapter->process_steps_json))
@@ -220,15 +203,7 @@
         @include('learn.partials.chapter-extra')
 
         @if($chapter->key_takeaway)
-            <div class="p-6 rounded-3xl nyakola-surface-mint border-l-4 border-nyakola-fresh flex items-center gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-nyakola-paper p-1.5 border border-nyakola-fresh/15 shrink-0">
-                    <x-nyakola-art name="raka-proud" alt="Intisari Bab" class="w-full h-full" />
-                </div>
-                <div class="space-y-1">
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Intisari Bab Ini</span>
-                    <p class="text-sm sm:text-base font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $chapter->key_takeaway }}</p>
-                </div>
-            </div>
+            <x-maskot-bicara art="raka-proud" name="Raka" label="Intisari bab ini"><strong>{{ $chapter->key_takeaway }}</strong></x-maskot-bicara>
         @endif
     </article>
 

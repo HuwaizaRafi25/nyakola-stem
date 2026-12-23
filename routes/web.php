@@ -86,6 +86,8 @@ Route::middleware('auth')->group(function () {
 Route::get('/modul/{slug}/cek', [LearningController::class, 'diagnostic'])->name('learn.diagnostic');
 Route::post('/modul/{slug}/cek', [LearningController::class, 'submitDiagnostic'])->middleware('throttle:20,1')->name('learn.diagnostic.submit');
 
+Route::post('/panduan-belajar', [LearningController::class, 'guideSeen'])->middleware(['auth', 'throttle:20,1,panduan'])->name('learn.guide-seen');
+
 Route::get('/modul/{slug}/bab/{order}', [LearningController::class, 'chapter'])->name('learn.chapter');
 Route::post('/modul/{slug}/waktu', [LearningController::class, 'trackTime'])->middleware(['auth', 'throttle:30,1'])->name('learn.track-time');
 

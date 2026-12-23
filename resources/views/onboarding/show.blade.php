@@ -63,11 +63,10 @@
                 <p class="text-sm font-semibold text-nyakola-fresh">Halo, {{ $user->firstName() }}.</p>
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">Kamu sekarang di jenjang mana?</h1>
             </div>
-            <div class="grid grid-cols-3 gap-3 items-end" role="radiogroup" aria-label="Kelas">
+            <div class="grid grid-cols-3 gap-3 items-stretch" role="radiogroup" aria-label="Kelas">
                 @foreach($grades as $g => $meta)
                     <button type="button" role="radio" :aria-checked="grade == {{ $g }}" @click="grade = {{ $g }}"
-                        class="nyakola-stair text-left rounded-3xl p-4 sm:p-5 border-2 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-nyakola-yellow"
-                        style="min-height: {{ 120 + ($g - 10) * 34 }}px"
+                        class="flex flex-col items-start justify-start text-left rounded-3xl p-4 sm:p-5 border-2 transition focus:outline-none focus-visible:ring-4 focus-visible:ring-nyakola-yellow"
                         :class="grade == {{ $g }} ? 'border-nyakola-forest bg-nyakola-forest text-nyakola-cream' : 'border-nyakola-forest/10 bg-white hover:border-nyakola-forest/30'">
                         <span class="font-display font-extrabold text-3xl sm:text-4xl block">{{ $g }}</span>
                         <span class="text-xs sm:text-sm font-bold block mt-1">{{ $meta['phase'] }}</span>

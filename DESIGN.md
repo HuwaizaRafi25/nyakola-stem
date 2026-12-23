@@ -90,6 +90,7 @@ Aturan:
 | `<x-module-art :module>` | ilustrasi 2D beranimasi kartu modul (adegan di `App\Support\ModuleArt::SCENES`) |
 | `<x-page-guide key title :steps>` | panduan "cara memakai halaman ini" pada kunjungan pertama, bisa dibuka ulang dengan tombol `?` |
 | `<x-tetes-icon>`, `<x-runtut-icon>`, `<x-lencana>` | ikon gamifikasi |
+| `<x-a11y-dock>` | widget aksesibilitas; satu bentuk untuk semua halaman, termasuk Ruang Belajar |
 | kelas `hc-ink`, `hc-muted`, `hc-panel` | dukungan mode kontras tinggi; tambahkan pada teks dan panel baru |
 
 **Dilarang:** pustaka tur pihak ketiga (driver.js, intro.js), teks UI berbahasa Inggris, warna di luar palet, kuning untuk dekorasi, animasi yang tidak berhenti saat *kurangi gerak* aktif, dan tampilan Bootstrap/default browser yang tidak bertema.
