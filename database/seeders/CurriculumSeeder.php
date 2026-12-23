@@ -22,6 +22,54 @@ class CurriculumSeeder extends Seeder
 {
     /** Modul paket yang sudah lulus produksi. */
     private const PACKAGES = [
+                'E10-01' => [
+            'slug' => 'e10-01-engineering-design-process',
+            'file' => 'resources/nyakola-engineering-10/engineering-design-process.html',
+            'subtitle' => 'Kenali masalah, rancang solusi, dan perbaiki berdasarkan hasil pengujian.',
+            'hook' => 'Mengapa seorang insinyur tidak langsung membangun ketika menemukan masalah?',
+            'summary' => 'Rancang model jembatan melalui identifikasi kebutuhan, perbandingan prototipe, pengujian, dan iterasi.',
+            'goals' => [
+                'Mengidentifikasi kebutuhan, kriteria, dan batasan desain.',
+                'Membandingkan alternatif solusi dan prototipe berdasarkan data.',
+                'Mengevaluasi hasil pengujian untuk memperbaiki rancangan.',
+            ],
+        ],
+        'E10-02' => [
+            'slug' => 'e10-02-pesawat-sederhana',
+            'file' => 'resources/nyakola-engineering-10/pesawat-sederhana.html',
+            'subtitle' => 'Permudah pekerjaan dengan memahami hubungan gaya, jarak, dan usaha.',
+            'hook' => 'Bagaimana alat sederhana membantu kita mengangkat benda dengan gaya lebih kecil?',
+            'summary' => 'Eksplorasi tuas, katrol, dan bidang miring melalui simulasi gaya, keuntungan mekanis, dan usaha.',
+            'goals' => [
+                'Menganalisis hubungan lengan dan momen gaya pada tuas.',
+                'Menghitung gaya dan panjang tarikan pada sistem katrol.',
+                'Membandingkan gaya, jarak, usaha, dan efisiensi bidang miring.',
+            ],
+        ],
+        'E10-03' => [
+            'slug' => 'e10-03-mekanisme-dan-mesin-dasar',
+            'file' => 'resources/nyakola-engineering-10/mekanisme-dan-mesin-dasar.html',
+            'subtitle' => 'Ubah gerak, atur transmisi, dan pahami cara kerja sistem mesin.',
+            'hook' => 'Bagaimana putaran motor dapat berubah menjadi gerakan lurus pada sebuah mesin?',
+            'summary' => 'Eksplorasi mekanisme engkol, transmisi roda gigi, sabuk, rantai, dan sistem konveyor.',
+            'goals' => [
+                'Menganalisis perubahan rotasi menjadi gerak bolak-balik.',
+                'Menghitung rasio transmisi, putaran, dan torsi ideal.',
+                'Menentukan konfigurasi konveyor berdasarkan target kecepatan.',
+            ],
+        ],
+        'E10-04' => [
+            'slug' => 'e10-04-pengenalan-energi-terbarukan',
+            'file' => 'resources/nyakola-engineering-10/pengenalan-energi-terbarukan.html',
+            'subtitle' => 'Pahami sumber, konversi, dan pemilihan solusi energi terbarukan.',
+            'hook' => 'Bagaimana sebuah desa dapat memenuhi kebutuhan listrik dengan sumber energi di sekitarnya?',
+            'summary' => 'Eksplorasi potensi energi surya, konversi energi mikrohidro, dan pemilihan kombinasi sumber energi.',
+            'goals' => [
+                'Membedakan sumber energi dan memperkirakan produksi energi harian.',
+                'Menghitung daya dan efisiensi konversi pada model mikrohidro.',
+                'Memilih kombinasi energi berdasarkan kebutuhan, anggaran, dan dampak.',
+            ],
+        ],
         'T10-01' => [
             'slug' => 't10-01-computational-thinking',
             'file' => 'resources/nyakola-teknologi-10/computational-thinking.html',
@@ -135,7 +183,9 @@ class CurriculumSeeder extends Seeder
     public function run(): void
     {
         // Periksa slot teknologi sebelum menyentuh modul atau bank soal milik mentor.
-        foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04'] as $code) {
+        foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04',
+                'E10-01', 'E10-02', 'E10-03', 'E10-04',
+                ] as $code) {
             $meta = self::PACKAGES[$code];
             $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->get();
             foreach ($slots as $slot) {

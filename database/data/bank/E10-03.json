@@ -1,0 +1,1540 @@
+{
+  "module": "E10-03",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "gerak gabungan",
+      "q": "Pada mesin jahit, roda penggerak berputar dan jarum bergerak naik turun. Bagaimana gerak jarum?",
+      "a": "A",
+      "e": "Gerak bolak-balik adalah translasi berulang dengan arah bergantian.",
+      "o": [
+        [
+          "Translasi bolak-balik",
+          ""
+        ],
+        [
+          "Rotasi",
+          "Jarum tidak berputar terhadap porosnya."
+        ],
+        [
+          "Translasi satu arah terus",
+          "Jarum kembali ke posisi awal."
+        ],
+        [
+          "Tidak bergerak",
+          "Posisi jarum berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "yoke",
+      "q": "Mengapa peluncur pada mekanisme yoke perlu rel?",
+      "a": "D",
+      "e": "Rel membatasi arah gerak keluaran.",
+      "o": [
+        [
+          "Mempercepat motor",
+          "Rel tidak mengatur rpm motor."
+        ],
+        [
+          "Memperbesar jari-jari engkol",
+          "Radius ditetapkan oleh pin."
+        ],
+        [
+          "Menghentikan rotasi engkol",
+          "Engkol tetap berputar."
+        ],
+        [
+          "Membatasi gerak peluncur sepanjang satu sumbu",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "lintasan pin",
+      "q": "Engkol berputar, tetapi pin dapat meluncur vertikal di celah yoke. Mengapa peluncur tidak ikut naik turun?",
+      "a": "C",
+      "e": "Komponen vertikal pin diakomodasi celah; komponen mendatar diteruskan ke yoke.",
+      "o": [
+        [
+          "Celah menghapus rotasi",
+          "Engkol tetap berputar."
+        ],
+        [
+          "Motor hanya bergerak mendatar",
+          "Motor berputar."
+        ],
+        [
+          "Rel menahan yoke agar hanya bergeser mendatar",
+          ""
+        ],
+        [
+          "Pin berhenti bergerak vertikal",
+          "Pin tetap menempuh lingkaran."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "data langkah",
+      "q": "Model A r=2 cm menunjukkan ekstrem −2 dan +2 cm; B r=3 cm ekstrem −3 dan +3 cm. Teman menyebut langkah B hanya 3 cm. Apa koreksi?",
+      "a": "B",
+      "e": "Panjang langkah adalah selisih ekstrem, bukan jarak total satu siklus.",
+      "o": [
+        [
+          "Langkah B 12 cm",
+          "Itu jarak pergi-pulang satu siklus."
+        ],
+        [
+          "Langkah B 6 cm karena jarak antarekstrem",
+          ""
+        ],
+        [
+          "Langkah B 0",
+          "Posisi ekstrem berbeda."
+        ],
+        [
+          "Langkah B 3 cm",
+          "Itu jarak dari pusat ke satu ekstrem."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "frekuensi",
+      "q": "Video model A memperlihatkan 4 siklus dalam 2 s; model B 6 siklus dalam 3 s. Bagaimana frekuensinya?",
+      "a": "A",
+      "e": "Frekuensi adalah jumlah siklus per waktu, bukan jumlah siklus saja.",
+      "o": [
+        [
+          "Keduanya 2 Hz",
+          ""
+        ],
+        [
+          "B lebih tinggi",
+          "Jumlah siklus lebih banyak tetapi waktu lebih lama."
+        ],
+        [
+          "A lebih tinggi",
+          "Rasio siklus/waktu sama."
+        ],
+        [
+          "Keduanya 1 Hz",
+          "4/2=2."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "pemilihan radius",
+      "q": "Model lengan peluncur harus memiliki langkah minimal 5 cm dan ruang langkah maksimum 7 cm. Pilihan radius 2, 3, 4 cm. Mana layak?",
+      "a": "D",
+      "e": "S=2r, jadi hanya r=3 cm cocok.",
+      "o": [
+        [
+          "2 cm",
+          "Langkah 4 cm kurang."
+        ],
+        [
+          "4 cm",
+          "Langkah 8 cm melampaui ruang."
+        ],
+        [
+          "Semuanya",
+          "Hanya langkah 6 cm memenuhi."
+        ],
+        [
+          "3 cm",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "gerak satu siklus",
+      "q": "Dua peluncur punya radius sama, motor A dua kali rpm B. Bagaimana hasil dalam waktu pengamatan sama?",
+      "a": "C",
+      "e": "RPM menentukan frekuensi, radius menentukan langkah.",
+      "o": [
+        [
+          "B menyelesaikan lebih banyak siklus",
+          "RPM B lebih rendah."
+        ],
+        [
+          "Langkah A nol",
+          "RPM tidak menentukan panjang."
+        ],
+        [
+          "A menyelesaikan dua kali siklus, langkah tetap sama",
+          ""
+        ],
+        [
+          "A langkah dua kali panjang",
+          "Radius tidak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "mekanisme",
+      "q": "Apa yang membuat engkol-yoke disebut mekanisme konversi gerak?",
+      "a": "B",
+      "e": "Komponen mekanis menghubungkan dua bentuk gerak.",
+      "o": [
+        [
+          "Semua bagian bergerak sama",
+          "Pin dan peluncur bergerak berbeda."
+        ],
+        [
+          "Gerak putar masukan berubah menjadi gerak lurus berulang",
+          ""
+        ],
+        [
+          "Energi diciptakan",
+          "Mekanisme tidak menciptakan energi."
+        ],
+        [
+          "Roda berhenti permanen",
+          "Engkol tetap berputar."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "analisis satu putaran",
+      "q": "Pin mulai di ekstrem kanan yoke ideal. Pilih keadaan yang tepat.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Satu putaran mencakup perjalanan pergi dan kembali.",
+      "o": [
+        [
+          "Seperempat putaran berada di ekstrem kiri",
+          "Pada posisi tengah."
+        ],
+        [
+          "Setengah putaran adalah satu siklus penuh",
+          "Baru separuh siklus."
+        ],
+        [
+          "Setengah putaran mencapai ekstrem kiri",
+          ""
+        ],
+        [
+          "Satu putaran kembali ke ekstrem kanan",
+          ""
+        ],
+        [
+          "Jarak total peluncur satu putaran adalah dua kali langkah",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "kontrol uji",
+      "q": "Uji pengaruh radius engkol terhadap langkah. Pilih kondisi yang dipertahankan.",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Kontrol menjaga perubahan langkah dapat dikaitkan dengan radius.",
+      "o": [
+        [
+          "Langkah terukur",
+          "Itu keluaran."
+        ],
+        [
+          "RPM motor",
+          ""
+        ],
+        [
+          "Jenis mekanisme dan posisi rel",
+          ""
+        ],
+        [
+          "Cara menentukan titik ekstrem",
+          ""
+        ],
+        [
+          "Radius engkol",
+          "Itu variabel bebas."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C5",
+      "c": "diagnosis",
+      "q": "Video yoke ideal r=4 cm menunjukkan langkah 5 cm. Pilih pemeriksaan yang beralasan.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Model memprediksi 8 cm; ketidaksesuaian memerlukan pemeriksaan.",
+      "o": [
+        [
+          "Periksa skala pengukuran posisi",
+          ""
+        ],
+        [
+          "Periksa apakah rekaman mencakup kedua ekstrem",
+          ""
+        ],
+        [
+          "Periksa apakah peluncur terhalang",
+          ""
+        ],
+        [
+          "Ganti data menjadi 8 tanpa uji",
+          "Menghilangkan bukti."
+        ],
+        [
+          "Simpulkan energi hilang sebanyak 3 cm",
+          "cm adalah panjang, bukan energi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C2",
+      "c": "parameter",
+      "q": "Pilih pasangan besaran dan satuan yang tepat.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Satuan membedakan panjang dan laju pengulangan.",
+      "o": [
+        [
+          "Frekuensi: Hz",
+          ""
+        ],
+        [
+          "Putaran motor: rpm",
+          ""
+        ],
+        [
+          "Langkah: Hz",
+          "Langkah adalah panjang."
+        ],
+        [
+          "Frekuensi: cm",
+          "Frekuensi adalah siklus per detik."
+        ],
+        [
+          "Radius: cm",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "siklus",
+      "q": "Satu putaran engkol yoke ideal menghasilkan satu siklus bolak-balik lengkap.",
+      "a": "B",
+      "e": "Keluaran kembali ke posisi awal setelah satu putaran."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "radius",
+      "q": "Jika radius dua kali lipat sementara rpm tetap, jumlah siklus per menit ikut dua kali lipat.",
+      "a": "S",
+      "e": "Jumlah siklus per menit ditentukan rpm, bukan radius."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "langkah",
+      "q": "Dua mekanisme dengan langkah sama dapat bergerak pada frekuensi berbeda.",
+      "a": "B",
+      "e": "Radius sama tidak mewajibkan rpm sama."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "translasi",
+      "q": "Peluncur yang bergeser sepanjang rel tidak harus berputar terhadap porosnya sendiri.",
+      "a": "B",
+      "e": "Translasi berbeda dari rotasi."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "radius",
+      "q": "Langkah model yoke 9 cm. Berapa radius engkol (cm)?",
+      "a": {
+        "accepted": [
+          "4.5",
+          "4.5 cm"
+        ],
+        "numeric": 4.5,
+        "tolerance": 0.001
+      },
+      "e": "r=S/2=9/2=4,5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "rpm",
+      "q": "Frekuensi gerak peluncur 2,5 Hz. Berapa rpm engkol?",
+      "a": {
+        "accepted": [
+          "150",
+          "150 rpm"
+        ],
+        "numeric": 150,
+        "tolerance": 0.001
+      },
+      "e": "2,5×60=150."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "periode",
+      "q": "Engkol 120 rpm. Berapa lama satu siklus (s)?",
+      "a": {
+        "accepted": [
+          "0.5",
+          "0.5 s"
+        ],
+        "numeric": 0.5,
+        "tolerance": 0.001
+      },
+      "e": "f=120/60=2 Hz; T=1/2=0,5 s."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak siklus",
+      "q": "Langkah yoke 8 cm. Berapa jarak total peluncur dalam dua siklus penuh (cm)?",
+      "a": {
+        "accepted": [
+          "32",
+          "32 cm"
+        ],
+        "numeric": 32,
+        "tolerance": 0.001
+      },
+      "e": "2 siklus×2 langkah×8=32."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih langkah",
+      "q": "Target langkah minimal 7 cm; hasil model r=2,5 cm. Berapa kekurangan panjang langkah (cm)?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 cm"
+        ],
+        "numeric": 2,
+        "tolerance": 0.001
+      },
+      "e": "Hasil 2×2,5=5; selisih 7−5=2."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "audit frekuensi",
+      "q": "Motor tercatat 90 rpm. Pengamatan 8 s mencatat 10 siklus. Berapa kekurangan siklus dibanding prediksi ideal?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 siklus"
+        ],
+        "numeric": 2,
+        "tolerance": 0.001
+      },
+      "e": "Prediksi 90/60×8=12; selisih 2."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancang mekanisme",
+      "q": "Kelompok SMA di Bandung merancang simulasi peluncur penyortir. Langkah target 10 cm dan frekuensi 2 Hz. Tentukan radius dan rpm serta cara menguji hasil.",
+      "a": {
+        "model_answer": "r=10/2=5 cm, rpm=2×60=120. Jalankan model; ukur selisih posisi ekstrem dan hitung siklus selama beberapa detik (misal 10 siklus dalam 5 s). Gunakan rel yang membatasi translasi.",
+        "rubric": [
+          "Menghitung radius 5 cm",
+          "Menentukan 120 rpm",
+          "Merancang pengukuran langkah",
+          "Merancang pengukuran frekuensi"
+        ]
+      },
+      "e": "Radius mengatur langkah; rpm mengatur frekuensi."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "evaluasi klaim",
+      "q": "Pada praktikum, model P r=2 cm, 120 rpm; Q r=4 cm, 60 rpm. Teman berkata Q lebih cepat karena langkah lebih panjang. Nilai klaim dengan membedakan dua besaran.",
+      "a": {
+        "model_answer": "P langkah 4 cm, 2 Hz; Q langkah 8 cm, 1 Hz. Q langkah lebih panjang tetapi P lebih sering menyelesaikan siklus. Bila yang dimaksud jarak total per detik, keduanya ideal 2S×f=16 cm/s; bukan kecepatan sesaat.",
+        "rubric": [
+          "Menghitung langkah P dan Q",
+          "Menghitung frekuensi",
+          "Membedakan frekuensi dan jarak",
+          "Menilai klaim yang ambigu"
+        ]
+      },
+      "e": "Istilah cepat harus disertai besaran yang dimaksud."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "transmisi",
+      "q": "Apa fungsi utama transmisi pada mesin yang digerakkan motor?",
+      "a": "A",
+      "e": "Transmisi dapat mengubah arah, putaran, dan torsi.",
+      "o": [
+        [
+          "Meneruskan gerak putar dan menyesuaikan karakter keluaran",
+          ""
+        ],
+        [
+          "Menciptakan energi baru",
+          "Transmisi tidak menciptakan energi."
+        ],
+        [
+          "Menghapus semua gesekan",
+          "Gesekan nyata tetap mungkin."
+        ],
+        [
+          "Mengubah massa motor",
+          "Tidak terkait fungsi transmisi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "arah gear",
+      "q": "Tiga roda gigi luar A–B–C bersinggungan berurutan. A berputar searah jarum jam. Arah C?",
+      "a": "D",
+      "e": "B berlawanan A, C berlawanan B, sehingga C sama A.",
+      "o": [
+        [
+          "Berlawanan",
+          "Dua kali pembalikan mengembalikan arah."
+        ],
+        [
+          "Diam",
+          "Gerak diteruskan."
+        ],
+        [
+          "Tidak bisa ditentukan",
+          "Susunan kontak diketahui."
+        ],
+        [
+          "Searah jarum jam",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "rasio data",
+      "q": "Dua pasangan gigi P 10:30, Q 20:60. Motor dan torsi masukan sama. Bandingkan rpm keluaran ideal.",
+      "a": "C",
+      "e": "Rasio, bukan ukuran mutlak jumlah gigi, menentukan rpm ideal.",
+      "o": [
+        [
+          "P lebih cepat karena giginya kecil",
+          "Rasio sama."
+        ],
+        [
+          "Q tidak berputar",
+          "Gigi bekerja meneruskan gerak."
+        ],
+        [
+          "Sama karena rasio keduanya 3",
+          ""
+        ],
+        [
+          "Q lebih cepat karena giginya banyak",
+          "Rasio sama."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "pemilihan transmisi",
+      "q": "Motor berputar, poros keluaran tidak berdampingan, arah harus sama. Pilih konsep yang sesuai.",
+      "a": "B",
+      "e": "Sabuk terbuka menghubungkan puli terpisah dengan arah sama.",
+      "o": [
+        [
+          "Poros keluaran dikunci",
+          "Tidak dapat berputar."
+        ],
+        [
+          "Sabuk terbuka tanpa selip",
+          ""
+        ],
+        [
+          "Sepasang roda gigi luar langsung",
+          "Arah berbalik dan perlu kontak."
+        ],
+        [
+          "Tidak ada transmisi",
+          "Gerak tidak diteruskan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "torsi putaran",
+      "q": "Transmisi ideal memperbesar torsi dengan rasio 4. Teman mengklaim daya keluar 4 kali input. Apa koreksi?",
+      "a": "A",
+      "e": "Daya putar bergantung pada torsi dan laju putaran.",
+      "o": [
+        [
+          "RPM turun menjadi seperempat sehingga daya ideal sama",
+          ""
+        ],
+        [
+          "Daya naik 4 kali",
+          "Mengabaikan turunnya rpm."
+        ],
+        [
+          "Torsi tetap",
+          "Torsi ideal naik empat kali."
+        ],
+        [
+          "Energi hilang seluruhnya",
+          "Model ideal tidak memiliki rugi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "audit rasio",
+      "q": "Motor 100 rpm menggerakkan keluaran 25 rpm; pasangan gear masukan 12 gigi. Data mana konsisten?",
+      "a": "D",
+      "e": "i=100/25=4, Z2=12×4=48.",
+      "o": [
+        [
+          "Keluaran 3 gigi",
+          "Itu rasio 0,25 dan mempercepat."
+        ],
+        [
+          "Keluaran 12 gigi",
+          "Rasio 1."
+        ],
+        [
+          "Keluaran 25 gigi",
+          "Rasio 25/12 bukan 4."
+        ],
+        [
+          "Keluaran 48 gigi",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "batas keluaran",
+      "q": "Motor 180 rpm, 3 N·m. Rasio pilihan 2, 3, 6. Target 50–70 rpm dan torsi ideal minimal 8 N·m. Pilih.",
+      "a": "C",
+      "e": "i=3 memberi 60 rpm, 9 N·m.",
+      "o": [
+        [
+          "6",
+          "30 rpm di bawah batas."
+        ],
+        [
+          "Semua",
+          "Hanya rasio 3 memenuhi."
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "2",
+          "90 rpm dan 6 N·m gagal."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "selip",
+      "q": "Mengapa model sabuk tanpa selip dianggap ideal?",
+      "a": "B",
+      "e": "Tanpa selip, laju kontak sabuk dan puli sama.",
+      "o": [
+        [
+          "Semua puli punya rpm sama",
+          "Ukuran puli bisa berbeda."
+        ],
+        [
+          "Kecepatan linear sabuk sama dengan permukaan puli",
+          ""
+        ],
+        [
+          "Sabuk kehilangan panjang",
+          "Tanpa selip bukan berarti panjang hilang."
+        ],
+        [
+          "Puli tidak berputar",
+          "Puli harus berputar."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "diagnosis data",
+      "q": "Gigi masuk 18, keluar 54; masukan 150 rpm dan 2 N·m. Pilih hasil ideal.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "i=54/18=3; rpm=150/3; torsi=2×3.",
+      "o": [
+        [
+          "Torsi 6 N·m",
+          ""
+        ],
+        [
+          "Keluaran 450 rpm",
+          "Reduksi menurunkan putaran."
+        ],
+        [
+          "Torsi 2/3 N·m",
+          "Torsi naik pada reduksi ideal."
+        ],
+        [
+          "Rasio 3",
+          ""
+        ],
+        [
+          "Keluaran 50 rpm",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "arah transmisi",
+      "q": "Pilih hasil arah yang dapat disimpulkan dari susunan ideal.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Arah dipengaruhi jenis kontak dan susunan transmisi.",
+      "o": [
+        [
+          "Dua roda luar searah tanpa roda perantara",
+          "Kontak langsung membalik arah."
+        ],
+        [
+          "Sabuk terbuka selalu berlawanan",
+          "Arah searah."
+        ],
+        [
+          "Dua roda luar langsung berlawanan",
+          ""
+        ],
+        [
+          "Dua puli sabuk terbuka searah",
+          ""
+        ],
+        [
+          "Dua sproket rantai terbuka searah",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C5",
+      "c": "klaim pengujian",
+      "q": "Torsi terukur lebih kecil daripada prediksi transmisi ideal. Pilih langkah evaluasi.",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Perbedaan nyata dan ideal perlu ditelusuri.",
+      "o": [
+        [
+          "Simpulkan torsi mustahil berkurang",
+          "Model nyata dapat rugi."
+        ],
+        [
+          "Periksa gesekan dan rugi mekanis",
+          ""
+        ],
+        [
+          "Catat kondisi beban saat mengukur",
+          ""
+        ],
+        [
+          "Ulangi dengan konfigurasi sama",
+          ""
+        ],
+        [
+          "Abaikan hasil ukur",
+          "Data diperlukan untuk mengevaluasi model."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C2",
+      "c": "komponen transmisi",
+      "q": "Pilih komponen yang dapat meneruskan putaran antarpasangan poros.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Ketiganya menyalurkan gerak putar.",
+      "o": [
+        [
+          "Roda gigi",
+          ""
+        ],
+        [
+          "Puli dan sabuk",
+          ""
+        ],
+        [
+          "Sproket dan rantai",
+          ""
+        ],
+        [
+          "Rel peluncur saja",
+          "Rel membatasi translasi, bukan meneruskan putaran."
+        ],
+        [
+          "Penggaris",
+          "Alat ukur, bukan transmisi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "reduksi",
+      "q": "Rasio i=Z keluar/Z masuk lebih dari satu berarti rpm keluar lebih rendah dalam model roda gigi ideal.",
+      "a": "B",
+      "e": "n keluar=n masuk/i."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "torsi",
+      "q": "Dengan torsi dan rpm input tetap, rasio reduksi yang lebih besar membuat torsi ideal dan rpm keluaran sama-sama naik.",
+      "a": "S",
+      "e": "Torsi naik tetapi rpm turun."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "arah",
+      "q": "Mengganti jumlah gigi roda luar keluaran tanpa mengubah jumlah kontak tidak mengubah fakta bahwa arah kedua roda berlawanan.",
+      "a": "B",
+      "e": "Arah akibat kontak, bukan rasio."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "rantai",
+      "q": "Pada rantai terbuka ideal, dua sproket dengan jumlah gigi berbeda dapat memiliki rpm berbeda.",
+      "a": "B",
+      "e": "Rasio jumlah gigi menentukan rasio rpm."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "rasio",
+      "q": "Puli/transmisi ideal berputar 240 rpm di masukan dan 80 rpm di keluaran. Berapa rasio reduksi?",
+      "a": {
+        "accepted": [
+          "3",
+          "3 "
+        ],
+        "numeric": 3,
+        "tolerance": 0.001
+      },
+      "e": "240/80=3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "gigi masuk",
+      "q": "Rasio reduksi 4 dan roda keluaran 72 gigi. Berapa gigi masukan?",
+      "a": {
+        "accepted": [
+          "18",
+          "18 gigi"
+        ],
+        "numeric": 18,
+        "tolerance": 0.001
+      },
+      "e": "72/4=18."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "torsi masukan",
+      "q": "Torsi ideal keluaran 15 N·m, rasio 3. Berapa torsi masuk (N·m)?",
+      "a": {
+        "accepted": [
+          "5",
+          "5 N·m"
+        ],
+        "numeric": 5,
+        "tolerance": 0.001
+      },
+      "e": "15/3=5."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih torsi",
+      "q": "Torsi input 4 N·m dan i=3. Torsi keluaran terukur 9 N·m. Berapa selisih terhadap torsi ideal (N·m)?",
+      "a": {
+        "accepted": [
+          "3",
+          "3 N·m"
+        ],
+        "numeric": 3,
+        "tolerance": 0.001
+      },
+      "e": "Ideal 12; selisih 12−9=3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "rpm masukan",
+      "q": "Rasio reduksi 2,5 dan keluaran 48 rpm. Berapa rpm motor?",
+      "a": {
+        "accepted": [
+          "120",
+          "120 rpm"
+        ],
+        "numeric": 120,
+        "tolerance": 0.001
+      },
+      "e": "48×2,5=120."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan rasio",
+      "q": "Ekstrakurikuler robotika ingin model transmisi motor 240 rpm, 2 N·m untuk keluaran 75–90 rpm dan torsi minimal 5 N·m. Usulkan jumlah gigi keluar bila gigi masuk 20.",
+      "a": {
+        "model_answer": "Rasio 3 memberi 80 rpm dan 6 N·m; pilih roda keluar 60 gigi kompatibel dalam model. Jika kontak roda luar langsung, arah berlawanan. Periksa rpm dan torsi ideal berdasarkan rasio, lalu catat batas model.",
+        "rubric": [
+          "Mengusulkan rasio dan jumlah gigi",
+          "Menghitung rpm keluar",
+          "Menghitung torsi keluar",
+          "Menjelaskan arah atau asumsi ideal"
+        ]
+      },
+      "e": "Pilihan rasio memenuhi kedua kriteria."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "evaluasi transmisi",
+      "q": "Siswa bengkel sekolah membandingkan A i=2 dan B i=5 pada motor 150 rpm, 3 N·m. Target kecepatan minimal 50 rpm dan torsi minimal 5 N·m. Jelaskan pilihan.",
+      "a": {
+        "model_answer": "A=75 rpm dan 6 N·m, memenuhi keduanya. B=30 rpm, 15 N·m, gagal putaran. Pilih A meski torsi B lebih besar. Angka torsi adalah ideal, bukan rating alat.",
+        "rubric": [
+          "Menghitung A",
+          "Menghitung B",
+          "Memeriksa kedua syarat",
+          "Menjelaskan kompromi"
+        ]
+      },
+      "e": "Rasio tinggi tidak selalu paling sesuai."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "sistem mesin",
+      "q": "Pada konveyor, komponen yang mengubah putaran rol menjadi gerak paket adalah?",
+      "a": "B",
+      "e": "Rol menggerakkan sabuk yang membawa paket.",
+      "o": [
+        [
+          "Roda gigi keluaran saja",
+          "Meneruskan rotasi, bukan langsung membawa paket."
+        ],
+        [
+          "Sabuk yang bergerak karena kontak rol",
+          ""
+        ],
+        [
+          "Motor saja",
+          "Motor menyediakan rotasi, bukan permukaan pembawa."
+        ],
+        [
+          "Rel tanpa sabuk",
+          "Tidak otomatis membawa paket."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "perbandingan rol",
+      "q": "Rol A dan B sama-sama 40 rpm. Jari-jari B dua kali A. Tanpa selip, bagaimana laju sabuk B?",
+      "a": "A",
+      "e": "v=2πRn/60.",
+      "o": [
+        [
+          "Dua kali A",
+          ""
+        ],
+        [
+          "Setengah A",
+          "Keliling B lebih besar."
+        ],
+        [
+          "Sama",
+          "Jarak per putaran berbeda."
+        ],
+        [
+          "Empat kali A",
+          "Kecepatan sebanding radius, bukan kuadrat."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "data kecepatan",
+      "q": "Dua rol A dan B memiliki jari-jari 0,04 m dan 0,08 m. RPM A dua kali B. Tanpa selip, bandingkan kecepatan sabuk.",
+      "a": "D",
+      "e": "Produk radius×rpm sama.",
+      "o": [
+        [
+          "A dua kali B",
+          "Radius A setengah B."
+        ],
+        [
+          "B dua kali A",
+          "RPM B setengah A."
+        ],
+        [
+          "Keduanya nol",
+          "Rol berputar."
+        ],
+        [
+          "Sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "target proses",
+      "q": "Dalam model sortir, paket membutuhkan minimal 4 s untuk melintasi zona 0,8 m agar diamati. Pilihan v=0,15; 0,25; 0,4 m/s. Mana memenuhi?",
+      "a": "C",
+      "e": "t=0,8/v; batas v≤0,2 m/s.",
+      "o": [
+        [
+          "0,4 m/s",
+          "Waktu 2 s kurang."
+        ],
+        [
+          "Semua",
+          "Hanya 0,15 memenuhi."
+        ],
+        [
+          "0,15 m/s",
+          ""
+        ],
+        [
+          "0,25 m/s",
+          "Waktu 3,2 s kurang."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "diagnosis kecepatan",
+      "q": "Rol terukur 60 rpm namun sabuk bergerak lebih lambat dari prediksi radius. Kemungkinan yang perlu diperiksa?",
+      "a": "B",
+      "e": "Tanpa selip, laju permukaan rol dan sabuk sama; selip dapat mengurangi laju sabuk.",
+      "o": [
+        [
+          "RPM motor otomatis naik",
+          "Rol sudah diukur."
+        ],
+        [
+          "Selip antara rol dan sabuk",
+          ""
+        ],
+        [
+          "Waktu menjadi lebih cepat",
+          "Tidak menjelaskan perbedaan."
+        ],
+        [
+          "Radius pasti nol",
+          "Rol memiliki radius."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "input output",
+      "q": "Motor tetap 180 rpm; transmisi A i=3 dan B i=6. Rol B dua kali radius A. Apa hasil ideal?",
+      "a": "A",
+      "e": "n B setengah A, R B dua kali A.",
+      "o": [
+        [
+          "Kecepatan sabuk sama",
+          ""
+        ],
+        [
+          "B setengah A",
+          "Radius B dua kali."
+        ],
+        [
+          "B dua kali A",
+          "RPM B setengah."
+        ],
+        [
+          "A tidak bergerak",
+          "Kedua rol berputar."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "pemilihan model",
+      "q": "Konveyor A 0,2 m/s dan B 0,4 m/s. Zona pemeriksaan 1 m, staf model perlu 4 s. Mana sesuai?",
+      "a": "D",
+      "e": "Pilih laju menurut kebutuhan proses.",
+      "o": [
+        [
+          "B karena lebih cepat",
+          "Hanya 2,5 s."
+        ],
+        [
+          "Keduanya",
+          "B tidak cukup waktu."
+        ],
+        [
+          "Tidak ada",
+          "A memenuhi."
+        ],
+        [
+          "A karena paket berada 5 s di zona",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "jarak per putaran",
+      "q": "Tanpa selip, jarak sabuk setiap rol berputar penuh sama dengan?",
+      "a": "C",
+      "e": "Satu putaran menempuh 2πR pada kontak.",
+      "o": [
+        [
+          "Jari-jari rol",
+          "Bukan panjang satu putaran."
+        ],
+        [
+          "Luas rol",
+          "Satuan luas bukan panjang."
+        ],
+        [
+          "Keliling rol",
+          ""
+        ],
+        [
+          "Diameter rol",
+          "Keliling adalah π kali diameter."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "analisis sistem",
+      "q": "Motor 180 rpm, rasio 3, rol R=0,1 m. Pilih hasil ideal.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "60 rpm=1 putaran/s; keliling 0,2π m.",
+      "o": [
+        [
+          "Rol 60 rpm",
+          ""
+        ],
+        [
+          "Sabuk bergerak 0,2π m/s",
+          ""
+        ],
+        [
+          "Dalam 2 s paket menempuh 0,4π m",
+          ""
+        ],
+        [
+          "Rol 540 rpm",
+          "Reduksi membagi rpm."
+        ],
+        [
+          "Sabuk bergerak 60 m/s",
+          "RPM bukan m/s."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "uji konveyor",
+      "q": "Untuk menguji pengaruh rasio terhadap kecepatan sabuk, pilih kontrol.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Kontrol membuat pengaruh rasio dapat dipelajari.",
+      "o": [
+        [
+          "Jari-jari rol",
+          ""
+        ],
+        [
+          "Cara mengukur jarak dan waktu",
+          ""
+        ],
+        [
+          "Rasio",
+          "Variabel bebas."
+        ],
+        [
+          "Kecepatan sabuk",
+          "Keluaran yang diukur."
+        ],
+        [
+          "RPM motor",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C5",
+      "c": "validasi model",
+      "q": "Konveyor nyata meleset dari target ketika paket bertambah banyak. Pilih data yang berguna untuk menilai sebab.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "Pengamatan pada komponen berbeda membantu menelusuri sumber penurunan laju.",
+      "o": [
+        [
+          "Catatan selip atau gesekan",
+          ""
+        ],
+        [
+          "Warna paket saja",
+          "Tidak menunjukkan kinerja mekanik."
+        ],
+        [
+          "Menghapus hasil saat berat",
+          "Menghilangkan kondisi penting."
+        ],
+        [
+          "RPM rol saat berbagai beban",
+          ""
+        ],
+        [
+          "Kecepatan sabuk saat berbagai beban",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C2",
+      "c": "rantai fungsi",
+      "q": "Pilih hubungan fungsi komponen konveyor yang benar.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Komponen membentuk rantai masukan, transmisi, keluaran.",
+      "o": [
+        [
+          "Sabuk: menghasilkan energi sendiri",
+          "Energi berasal dari penggerak."
+        ],
+        [
+          "Paket: mengatur rpm motor secara ideal",
+          "Paket merupakan muatan."
+        ],
+        [
+          "Motor: penggerak",
+          ""
+        ],
+        [
+          "Transmisi: mengatur rasio putaran",
+          ""
+        ],
+        [
+          "Rol: menggerakkan sabuk",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "laju",
+      "q": "Jika laju sabuk tetap, jarak tempuh paket bertambah sebanding waktu selama paket ikut bergerak tanpa selip.",
+      "a": "B",
+      "e": "d=v×t."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "target",
+      "q": "Menaikkan rasio reduksi pada rol yang sama dengan RPM motor tetap membuat waktu melintasi zona lebih singkat.",
+      "a": "S",
+      "e": "Laju turun, waktu justru naik."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "rpm",
+      "q": "Mengetahui rpm motor saja cukup menghitung kecepatan sabuk numerik tanpa data rasio atau radius.",
+      "a": "S",
+      "e": "Rasio dan ukuran rol diperlukan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "satuan",
+      "q": "RPM harus dikonversi menjadi putaran per detik sebelum dikalikan keliling untuk memperoleh m/s.",
+      "a": "B",
+      "e": "Bagi rpm dengan 60."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "waktu",
+      "q": "Paket bergerak 0,3 m/s sepanjang 1,2 m. Berapa waktu (s)?",
+      "a": {
+        "accepted": [
+          "4",
+          "4 s"
+        ],
+        "numeric": 4,
+        "tolerance": 0.001
+      },
+      "e": "1,2/0,3=4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak putaran",
+      "q": "Rol berkeliling 0,4 m melakukan 5 putaran. Berapa jarak sabuk ideal (m)?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 m"
+        ],
+        "numeric": 2,
+        "tolerance": 0.001
+      },
+      "e": "0,4×5=2."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "rpm rol",
+      "q": "Keliling rol 0,25 m dan laju sabuk 0,5 m/s. Berapa rpm rol tanpa selip?",
+      "a": {
+        "accepted": [
+          "120",
+          "120 rpm"
+        ],
+        "numeric": 120,
+        "tolerance": 0.001
+      },
+      "e": "0,5/0,25=2 putaran/s; ×60=120."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C4",
+      "c": "batas kecepatan",
+      "q": "Konveyor melintas 0,9 m dalam 3 s, target laju maksimal 0,25 m/s. Berapa kelebihan lajunya (m/s)?",
+      "a": {
+        "accepted": [
+          "0.05",
+          "0.05 m/s"
+        ],
+        "numeric": 0.05,
+        "tolerance": 0.001
+      },
+      "e": "0,9/3=0,3; 0,3−0,25=0,05."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak sabuk",
+      "q": "Motor 120 rpm, i=4; keliling rol 0,4 m. Berapa jarak sabuk dalam 3 s (m)?",
+      "a": {
+        "accepted": [
+          "0.6",
+          "0.6 m"
+        ],
+        "numeric": 0.6,
+        "tolerance": 0.001
+      },
+      "e": "Rol 30 rpm=0,5 putaran/s; 0,4×0,5×3=0,6."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancang konveyor",
+      "q": "Koperasi sekolah membuat simulasi konveyor. Motor 180 rpm, keliling rol 0,3 m, target laju 0,15–0,20 m/s. Usulkan rasio, hitung laju dan rancang pengujian.",
+      "a": {
+        "model_answer": "i=5 memberi 36 rpm=0,6 putaran/s. Laju 0,3×0,6=0,18 m/s, memenuhi target. Uji gerak penanda paket selama 5 s; prediksi jarak 0,9 m. Pertahankan motor dan rol.",
+        "rubric": [
+          "Menentukan rasio layak",
+          "Menghitung rpm keluaran",
+          "Menghitung laju sesuai target",
+          "Merancang pengukuran"
+        ]
+      },
+      "e": "Hubungkan masukan, rasio, keliling, dan waktu."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "analisis kinerja",
+      "q": "Kelompok SMA menguji konveyor ideal dengan laju 0,24 m/s. Pada model nyata, paket menempuh 0,8 m dalam 5 s. Nilai perbedaan dan usulkan pemeriksaan.",
+      "a": {
+        "model_answer": "Laju nyata 0,16 m/s, kurang 0,08 m/s dari prediksi. Periksa rpm rol di bawah beban, radius efektif, dan selip sabuk atau paket; ulangi pengukuran dengan kondisi yang sama. Tidak langsung menyimpulkan satu sebab.",
+        "rubric": [
+          "Menghitung laju nyata",
+          "Menghitung selisih",
+          "Menyebut dua sebab yang dapat diuji",
+          "Mengusulkan pengujian ulang"
+        ]
+      },
+      "e": "Perbedaan membutuhkan diagnosis berdasarkan data."
+    }
+  ]
+}

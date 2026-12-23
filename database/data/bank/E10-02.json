@@ -1,0 +1,1535 @@
+{
+  "module": "E10-02",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "jenis tuas",
+      "q": "Pada pinset, tangan menekan bagian tengah sementara benda dijepit di ujung. Termasuk jenis apa?",
+      "a": "A",
+      "e": "Kuasa berada di antara tumpu dan beban.",
+      "o": [
+        [
+          "Tuas III",
+          ""
+        ],
+        [
+          "Tuas I",
+          "Tumpu bukan di tengah."
+        ],
+        [
+          "Tuas II",
+          "Beban tidak di tengah."
+        ],
+        [
+          "Katrol",
+          "Tidak ada roda dan tali."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "momen",
+      "q": "Mengapa membuka pintu lebih mudah dari gagang daripada dekat engsel?",
+      "a": "D",
+      "e": "Gaya yang sama menghasilkan momen lebih besar bila lengan efektif lebih panjang.",
+      "o": [
+        [
+          "Berat pintu hilang",
+          "Berat tidak berubah."
+        ],
+        [
+          "Engsel berpindah",
+          "Engsel tetap."
+        ],
+        [
+          "Gaya gravitasi bertambah",
+          "Bukan penyebab momen buka."
+        ],
+        [
+          "Jarak tegak lurus terhadap poros lebih besar",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "momen berlawanan",
+      "q": "Dua siswa menekan tuas mendatar dari sisi berlawanan. A 20 N pada 1,5 m; B 35 N pada 0,8 m. Sisi mana cenderung turun?",
+      "a": "C",
+      "e": "Momen A 30 N·m melebihi B 28 N·m.",
+      "o": [
+        [
+          "Seimbang",
+          "30 berbeda dari 28."
+        ],
+        [
+          "Tidak bisa dinilai",
+          "Data momen cukup untuk model ideal."
+        ],
+        [
+          "Sisi A",
+          ""
+        ],
+        [
+          "Sisi B",
+          "Gaya lebih besar tetapi momennya hanya 28 N·m."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "pengukuran",
+      "q": "Tuas ideal terukur seimbang pada 40 N di lengan 1,5 m. Data beban 100 N di lengan 0,6 m. Bagaimana menilai hasil?",
+      "a": "B",
+      "e": "Kedua momen 60 N·m.",
+      "o": [
+        [
+          "Keseimbangan berarti gaya nol",
+          "Gaya tetap bekerja."
+        ],
+        [
+          "Konsisten dengan persamaan momen",
+          ""
+        ],
+        [
+          "Tidak konsisten sebab gaya berbeda",
+          "Gaya tidak harus sama."
+        ],
+        [
+          "Tidak konsisten sebab lengan berbeda",
+          "Lengan berbeda dapat mengimbangi gaya."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "pengaruh tumpu",
+      "q": "Pada model batang yang sama, tumpu dipindah mendekati beban, tangan tetap di ujung lain. Apa yang terjadi pada rasio lengan?",
+      "a": "A",
+      "e": "KM membesar karena pembilang naik dan penyebut turun.",
+      "o": [
+        [
+          "Lengan beban mengecil, lengan kuasa membesar",
+          ""
+        ],
+        [
+          "Keduanya mengecil",
+          "Panjang batang tetap."
+        ],
+        [
+          "Lengan beban membesar",
+          "Tumpu justru mendekati beban."
+        ],
+        [
+          "Rasio tetap",
+          "Kedua jarak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "batas ruang",
+      "q": "Tuas A butuh 30 N dengan perjalanan tangan 2 m, B 60 N dengan perjalanan 1 m. Ruang gerak 1,2 m; kemampuan gaya 70 N. Pilih model yang layak.",
+      "a": "D",
+      "e": "Pemilihan harus memeriksa gaya dan jarak bukan gaya saja.",
+      "o": [
+        [
+          "A",
+          "Perjalanan 2 m melampaui ruang."
+        ],
+        [
+          "Keduanya",
+          "A gagal batas ruang."
+        ],
+        [
+          "Tidak ada",
+          "B memenuhi kedua batas."
+        ],
+        [
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "usaha terukur",
+      "q": "Model A menggunakan 25 N sepanjang 2 m, B 40 N sepanjang 1,25 m. Keduanya mengangkat beban sama. Apa yang didukung data?",
+      "a": "C",
+      "e": "25×2 = 40×1,25 = 50 J.",
+      "o": [
+        [
+          "B lebih hemat",
+          "Usaha B juga 50 J."
+        ],
+        [
+          "Beban A lebih ringan",
+          "Beban sama."
+        ],
+        [
+          "Usaha masukan keduanya sama",
+          ""
+        ],
+        [
+          "A lebih hemat energi",
+          "Usaha A 50 J, bukan lebih kecil."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "tuas III",
+      "q": "Mengapa tuas III seperti pinset tetap berguna meskipun KM kurang dari satu?",
+      "a": "B",
+      "e": "Tuas III menukar keuntungan gaya dengan jarak atau kecepatan gerak.",
+      "o": [
+        [
+          "Tidak membutuhkan gaya",
+          "Tangan tetap memberikan gaya."
+        ],
+        [
+          "Gerakan ujung beban dapat lebih besar daripada gerak tangan",
+          ""
+        ],
+        [
+          "Semua tuas harus memperbesar gaya",
+          "Tuas III tidak demikian."
+        ],
+        [
+          "Beban menjadi ringan",
+          "Berat tidak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit model",
+      "q": "Dalam uji tuas, lengan kuasa 2 m, lengan beban 0,5 m, beban 80 N. Pilih kesimpulan konsisten.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "KM=2/0,5; F=80/4; M=80×0,5.",
+      "o": [
+        [
+          "Usaha nol saat mengangkat",
+          "Pengangkatan tetap membutuhkan energi."
+        ],
+        [
+          "Berat turun menjadi 20 N",
+          "Berat 80 N tetap."
+        ],
+        [
+          "KM ideal 4",
+          ""
+        ],
+        [
+          "Kuasa seimbang 20 N",
+          ""
+        ],
+        [
+          "Momen beban 40 N·m",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "uji adil",
+      "q": "Untuk menilai pengaruh panjang lengan kuasa pada model, catatan apa yang harus tetap sama?",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Kontrol membuat pengaruh lengan kuasa dapat diisolasi.",
+      "o": [
+        [
+          "Besar gaya kuasa hasil ukur",
+          "Ini keluaran yang diukur."
+        ],
+        [
+          "Berat beban",
+          ""
+        ],
+        [
+          "Jarak beban dari tumpu",
+          ""
+        ],
+        [
+          "Arah gaya pada saat pengukuran",
+          ""
+        ],
+        [
+          "Lengan kuasa",
+          "Ini variabel yang diubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C5",
+      "c": "klaim tuas",
+      "q": "Teman menyebut model tuas ideal dengan KM 3 mengurangi energi menjadi sepertiga. Pilih koreksi yang sesuai.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Keuntungan gaya dibayar dengan jarak masukan.",
+      "o": [
+        [
+          "Berat beban menjadi sepertiga",
+          "Berat tidak dipengaruhi KM."
+        ],
+        [
+          "Gaya dan jarak sama-sama turun",
+          "Jarak justru naik."
+        ],
+        [
+          "Untuk kenaikan beban sama, jarak kuasa menjadi tiga kali jarak beban",
+          ""
+        ],
+        [
+          "Usaha masukan ideal sama dengan usaha keluaran",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C2",
+      "c": "klasifikasi",
+      "q": "Pilih pasangan contoh dan kelas yang sesuai.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Klasifikasi mengikuti posisi relatif tumpu, beban, kuasa.",
+      "o": [
+        [
+          "Gerobak dorong: tuas II",
+          ""
+        ],
+        [
+          "Pinset: tuas III",
+          ""
+        ],
+        [
+          "Jungkat-jungkit: tuas II",
+          "Tumpu berada di tengah, sehingga tuas I."
+        ],
+        [
+          "Pinset: tuas I",
+          "Kuasa berada di tengah."
+        ],
+        [
+          "Gunting: tuas I",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "momen",
+      "q": "Satuan momen gaya adalah N·m.",
+      "a": "B",
+      "e": "Momen adalah gaya dikali lengan tegak lurus."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "rasio lengan",
+      "q": "Jika kedua lengan tuas ideal diperpanjang dengan faktor yang sama, dengan beban tetap, kuasa seimbang tetap sama.",
+      "a": "B",
+      "e": "Rasio lengan kuasa terhadap lengan beban tidak berubah."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "berat",
+      "q": "Pengungkit menurunkan massa benda yang diangkat.",
+      "a": "S",
+      "e": "Massa dan berat tidak berubah karena alat."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "keseimbangan",
+      "q": "Gaya 10 N pada lengan 2 m selalu mengalahkan gaya 20 N pada lengan 1 m yang melawan putaran pada tuas mendatar.",
+      "a": "S",
+      "e": "Kedua momen sama, 20 N·m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "lengan kuasa",
+      "q": "Momen yang diperlukan 18 N·m. Gaya tegak lurus batang 30 N. Berapa panjang lengan kuasa (m)?",
+      "a": {
+        "accepted": [
+          "0.6",
+          "0.6 m"
+        ],
+        "numeric": 0.6,
+        "tolerance": 0.001
+      },
+      "e": "18/30=0,6 m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "rasio gaya",
+      "q": "Tuas ideal mengubah gaya masukan 15 N menjadi gaya keluaran 75 N. Berapa KM?",
+      "a": {
+        "accepted": [
+          "5",
+          "5 "
+        ],
+        "numeric": 5,
+        "tolerance": 0.001
+      },
+      "e": "75/15=5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "momen beban",
+      "q": "Pada model tuas seimbang, kuasa 50 N pada lengan 0,4 m. Lengan beban 0,25 m. Berapa berat beban (N)?",
+      "a": {
+        "accepted": [
+          "80",
+          "80 N"
+        ],
+        "numeric": 80,
+        "tolerance": 0.001
+      },
+      "e": "50×0,4=20; 20/0,25=80."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih momen",
+      "q": "Momen kuasa 24 N·m dan momen beban 36 N·m yang berlawanan. Berapa tambahan momen kuasa agar seimbang (N·m)?",
+      "a": {
+        "accepted": [
+          "12",
+          "12 N·m"
+        ],
+        "numeric": 12,
+        "tolerance": 0.001
+      },
+      "e": "36−24=12 N·m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak beban",
+      "q": "Tuas ideal KM 4, ujung kuasa bergerak 0,8 m ke bawah. Berapa kenaikan beban (m)?",
+      "a": {
+        "accepted": [
+          "0.2",
+          "0.2 m"
+        ],
+        "numeric": 0.2,
+        "tolerance": 0.001
+      },
+      "e": "Jarak beban=0,8/4=0,2 m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "penilaian usaha",
+      "q": "Laporan tuas ideal menyebut kuasa 20 N sepanjang 1 m mengangkat 100 N setinggi 0,3 m. Berapa kekurangan usaha masukan berdasarkan laporan (J)?",
+      "a": {
+        "accepted": [
+          "10",
+          "10 J"
+        ],
+        "numeric": 10,
+        "tolerance": 0.001
+      },
+      "e": "Keluaran 30 J, masukan 20 J; kurang 10 J sehingga laporan tidak konsisten untuk sistem ideal."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "desain model tuas",
+      "q": "Klub sains sekolah ingin membuat model tuas untuk menaikkan beban 60 N pada lengan 0,2 m. Kuasa tidak boleh lebih dari 15 N dan lengan maksimum 1 m. Rancang panjang lengan serta uji idealnya.",
+      "a": {
+        "model_answer": "Momen beban 12 N·m. Lengan minimum 12/15=0,8 m. Pilih 0,8 m atau sampai 1 m; pada 0,8 m kuasa 15 N. Uji model dengan beban, poros dan arah gaya sama; ukur gaya lalu bandingkan target. Ini model ideal, bukan verifikasi alat nyata.",
+        "rubric": [
+          "Menghitung momen 12 N·m",
+          "Menentukan panjang layak",
+          "Memeriksa kedua batas",
+          "Menetapkan prosedur uji model"
+        ]
+      },
+      "e": "Rancangan menggabungkan persamaan momen dan batas ruang."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "menguji klaim",
+      "q": "Siswa di koperasi membandingkan dua model tuas yang menaikkan 80 N setinggi 0,25 m. A mengukur gaya 40 N sejauh 0,5 m, B 20 N sejauh 1 m. Teman menyatakan B dua kali lebih hemat energi. Tinjau klaim itu.",
+      "a": {
+        "model_answer": "A=40×0,5=20 J, B=20×1=20 J, sama dengan keluaran 80×0,25=20 J. B mengurangi gaya tetapi membutuhkan jarak lebih jauh. Klaim hemat energi tidak sesuai data ideal.",
+        "rubric": [
+          "Menghitung usaha A",
+          "Menghitung usaha B dan keluaran",
+          "Menjelaskan pertukaran gaya dan jarak",
+          "Menyimpulkan klaim berdasarkan data"
+        ]
+      },
+      "e": "Energi ideal tetap untuk beban dan kenaikan sama."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "tali ideal",
+      "q": "Mengapa tegangan pada ruas tali yang sama dianggap sama pada model katrol ideal?",
+      "a": "A",
+      "e": "Asumsi ideal membuat tegangan sepanjang tali kontinu sama.",
+      "o": [
+        [
+          "Tali tak bermassa dan roda tanpa gesekan",
+          ""
+        ],
+        [
+          "Semua roda memiliki diameter sama",
+          "Diameter bukan syarat utama kesamaan tegangan ideal."
+        ],
+        [
+          "Beban dianggap tak bermassa",
+          "Beban tetap memiliki berat."
+        ],
+        [
+          "Gaya tarik nol",
+          "Tegangan diperlukan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "diagram gaya",
+      "q": "Beban model 90 N ditopang tiga ruas vertikal dengan tegangan masing-masing 25 N, diukur saat hendak seimbang. Bagaimana data?",
+      "a": "D",
+      "e": "3×25=75 N; kebutuhan 90 N.",
+      "o": [
+        [
+          "Sudah seimbang",
+          "Total 75 N kurang dari 90 N."
+        ],
+        [
+          "Berlebih 15 N",
+          "Total lebih kecil, bukan lebih besar."
+        ],
+        [
+          "Tegangan harus 90 N tiap ruas",
+          "Beban dibagi antarruas."
+        ],
+        [
+          "Gaya penyangga kurang 15 N",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "roda tambahan",
+      "q": "Di model A, dua ruas menyangga blok bergerak; model B menambah roda tetap untuk mengarahkan tali namun ruas penyangga tetap dua. Apa perbandingan kuasa ideal?",
+      "a": "C",
+      "e": "KM tetap 2 meskipun jumlah roda berubah.",
+      "o": [
+        [
+          "B perlu dua kali kuasa",
+          "Roda tetap ideal hanya mengubah arah."
+        ],
+        [
+          "A tidak bisa mengangkat",
+          "A memiliki dua ruas yang menyangga."
+        ],
+        [
+          "Sama",
+          ""
+        ],
+        [
+          "B perlu setengah kuasa",
+          "Ruas penyangga tidak bertambah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "batas tarikan",
+      "q": "Model A 3 ruas, B 4 ruas. Beban 120 N naik 0,75 m. Kemampuan tarik 45 N, ruang tali 2,5 m. Mana yang memenuhi?",
+      "a": "B",
+      "e": "A memenuhi batas gaya dan jarak, B hanya batas gaya.",
+      "o": [
+        [
+          "Tidak ada",
+          "A butuh 40 N dan 2,25 m."
+        ],
+        [
+          "A",
+          ""
+        ],
+        [
+          "B",
+          "Tarikan 3 m melebihi batas."
+        ],
+        [
+          "Keduanya",
+          "B gagal jarak."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "audit usaha",
+      "q": "Catatan menunjukkan tarik 20 N sepanjang 3 m untuk menaikkan beban 100 N setinggi 0,8 m. Untuk katrol ideal, penilaian mana tepat?",
+      "a": "A",
+      "e": "Tanpa sumber energi lain, keluaran tidak melebihi masukan.",
+      "o": [
+        [
+          "Catatan tidak konsisten, masukan 60 J sedangkan keluaran 80 J",
+          ""
+        ],
+        [
+          "Ideal selalu menghasilkan energi tambahan",
+          "Melanggar kekekalan energi."
+        ],
+        [
+          "Konsisten karena gaya kecil",
+          "Jarak juga harus diperhitungkan."
+        ],
+        [
+          "Keluaran 20 J",
+          "100×0,8=80 J."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "kontrol data",
+      "q": "Uji A 2 ruas mengangkat 80 N; uji B 4 ruas mengangkat 200 N. B memerlukan gaya lebih besar daripada A. Mengapa tidak membuktikan 4 ruas lebih buruk?",
+      "a": "D",
+      "e": "Pengaruh jumlah ruas perlu diuji dengan beban yang sama.",
+      "o": [
+        [
+          "Jumlah ruas tidak memengaruhi gaya",
+          "Dalam model ideal F=W/n."
+        ],
+        [
+          "Tali B pasti rusak",
+          "Tidak dapat disimpulkan."
+        ],
+        [
+          "Pengukuran tidak diperlukan",
+          "Data perlu dibandingkan pada beban sama."
+        ],
+        [
+          "Berat beban ikut berubah",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "tali dan beban",
+      "q": "Saat blok katrol bergerak naik, ruas penyangga ideal masing-masing memendek sejauh kenaikan blok. Apa yang dilakukan ujung tali?",
+      "a": "C",
+      "e": "s=n×h ketika ruas vertikal dan tali tak mulur.",
+      "o": [
+        [
+          "Tidak bergerak",
+          "Tali harus berpindah."
+        ],
+        [
+          "Bergerak berlawanan tetapi nol jarak",
+          "Jarak tidak nol."
+        ],
+        [
+          "Ditarik sepanjang jumlah pemendekan semua ruas",
+          ""
+        ],
+        [
+          "Ditarik sepanjang satu ruas saja",
+          "Panjang seluruh tali tetap."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "pemilihan sistem",
+      "q": "Pada demonstrasi mengangkat 80 N setinggi 0,5 m, siswa mampu memberi 100 N tetapi hanya punya ruang tarikan 0,6 m. Pilihan ideal dari 1, 2, 4 ruas?",
+      "a": "B",
+      "e": "Satu ruas membutuhkan 80 N dan tarikan 0,5 m.",
+      "o": [
+        [
+          "Semua cocok",
+          "Dua dan empat ruas gagal jarak."
+        ],
+        [
+          "Satu ruas",
+          ""
+        ],
+        [
+          "Dua ruas",
+          "Tarikan 1 m melebihi ruang."
+        ],
+        [
+          "Empat ruas",
+          "Tarikan 2 m melebihi ruang."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "diagnosis sistem",
+      "q": "Katrol ideal 5 ruas menyangga beban 150 N, naik 0,4 m. Pilih hasil yang konsisten.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "F=150/5; s=5×0,4; usaha 60 J.",
+      "o": [
+        [
+          "Usaha masukan 60 J",
+          ""
+        ],
+        [
+          "Keluaran 150 J",
+          "Keluaran adalah 150×0,4=60 J."
+        ],
+        [
+          "KM ditentukan oleh jumlah roda",
+          "KM bergantung ruas penyangga."
+        ],
+        [
+          "Tegangan 30 N",
+          ""
+        ],
+        [
+          "Tali ditarik 2 m",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "membandingkan data",
+      "q": "Dalam model ideal, A ber-KM 2 dan B ber-KM 3. Beban dan tinggi sama. Pilih pernyataan.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Gaya berbanding terbalik dengan n, jarak sebanding n.",
+      "o": [
+        [
+          "Berat pada B lebih kecil",
+          "Berat sama."
+        ],
+        [
+          "Gaya B nol",
+          "B tetap memerlukan gaya."
+        ],
+        [
+          "Gaya B lebih kecil daripada A",
+          ""
+        ],
+        [
+          "Jarak tarik B lebih panjang daripada A",
+          ""
+        ],
+        [
+          "Usaha ideal keduanya sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C5",
+      "c": "bukti eksperimen",
+      "q": "Model menunjukkan tarik 45 N, perhitungan ideal 40 N untuk susunan yang diuji. Pilih tindak lanjut yang tepat.",
+      "a": [
+        "B",
+        "C",
+        "D"
+      ],
+      "e": "Perbedaan model dan pengamatan harus diuji, bukan disembunyikan.",
+      "o": [
+        [
+          "Simpulkan energi diciptakan",
+          "Gaya lebih besar justru dapat mencerminkan rugi."
+        ],
+        [
+          "Periksa gesekan alat atau massa bagian bergerak",
+          ""
+        ],
+        [
+          "Ulangi pengukuran pada kecepatan stabil",
+          ""
+        ],
+        [
+          "Catat perbedaan dari prediksi ideal",
+          ""
+        ],
+        [
+          "Ganti hasil ukur menjadi 40 N",
+          "Menghilangkan bukti eksperimen."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C2",
+      "c": "asumsi katrol",
+      "q": "Pilih asumsi dalam persamaan F=W/n untuk ruas vertikal.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "Persamaan sederhana berlaku pada model ideal.",
+      "o": [
+        [
+          "Tali tak bermassa dan tak mulur",
+          ""
+        ],
+        [
+          "Gesekan roda diabaikan",
+          ""
+        ],
+        [
+          "Pengangkatan kuasistatik",
+          ""
+        ],
+        [
+          "Beban kehilangan massa",
+          "Berat tetap."
+        ],
+        [
+          "Tarikan selalu nol",
+          "Gaya tetap diperlukan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "katrol",
+      "q": "Roda tetap ideal dapat membantu mengubah arah tarikan tanpa memperbesar gaya.",
+      "a": "B",
+      "e": "Satu ruas penyangga memberi KM satu."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "ruas penyangga",
+      "q": "Menambah sebuah roda tetap selalu menambah KM satu.",
+      "a": "S",
+      "e": "Roda pengarah tidak otomatis menambah ruas penyangga beban bergerak."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "energi",
+      "q": "Bila berat dan tinggi kenaikan beban sama, sistem ideal dengan jumlah ruas berbeda menghasilkan usaha berguna yang sama.",
+      "a": "B",
+      "e": "Usaha keluar W×h tidak bergantung pada n."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "tarikan",
+      "q": "Dalam model katrol dua ruas, untuk menarik beban naik 1 m diperlukan pemendekan total tali penyangga 2 m.",
+      "a": "B",
+      "e": "s=n×h=2 m."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "jumlah ruas",
+      "q": "Katrol ideal menyangga beban 210 N, gaya kuasa seimbang 70 N. Berapa ruas penyangga?",
+      "a": {
+        "accepted": [
+          "3",
+          "3 ruas"
+        ],
+        "numeric": 3,
+        "tolerance": 0.001
+      },
+      "e": "n=210/70=3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "tinggi beban",
+      "q": "Empat ruas katrol ideal memerlukan tarikan 3,2 m. Berapa kenaikan beban (m)?",
+      "a": {
+        "accepted": [
+          "0.8",
+          "0.8 m"
+        ],
+        "numeric": 0.8,
+        "tolerance": 0.001
+      },
+      "e": "h=3,2/4=0,8."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "berat beban",
+      "q": "Tegangan tali ideal 18 N dan ada 5 ruas vertikal penyangga. Berapa berat yang seimbang (N)?",
+      "a": {
+        "accepted": [
+          "90",
+          "90 N"
+        ],
+        "numeric": 90,
+        "tolerance": 0.001
+      },
+      "e": "W=5×18=90."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "usaha keluaran",
+      "q": "Beban 75 N dinaikkan 0,6 m. Berapa kenaikan energi potensial (J)?",
+      "a": {
+        "accepted": [
+          "45",
+          "45 J"
+        ],
+        "numeric": 45,
+        "tolerance": 0.001
+      },
+      "e": "75×0,6=45."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C4",
+      "c": "batas sistem",
+      "q": "Beban 160 N dengan batas gaya 45 N diangkat melalui katrol ideal. Berapa jumlah ruas minimum bilangan bulat agar memenuhi gaya itu?",
+      "a": {
+        "accepted": [
+          "4",
+          "4 ruas"
+        ],
+        "numeric": 4,
+        "tolerance": 0.001
+      },
+      "e": "160/45≈3,56; dibulatkan ke atas menjadi 4, sehingga F=40 N."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rencana model katrol",
+      "q": "Kelompok sains di sekolah pesisir membuat simulasi katrol untuk memindah model muatan 90 N ke ketinggian 0,6 m. Tarikan maksimal 35 N dan panjang tali yang dapat ditarik 2 m. Rancang jumlah ruas yang memenuhi keduanya, dan jelaskan sifat model.",
+      "a": {
+        "model_answer": "n minimal 90/35 dibulatkan ke atas=3. Dengan 3 ruas, F=30 N dan s=1,8 m, keduanya lolos. Usaha ideal 54 J. Uji model virtual sambil mengamati gaya dan perpindahan; tidak menyimpulkan kapasitas alat nyata.",
+        "rubric": [
+          "Memilih tiga ruas dengan alasan",
+          "Menghitung gaya dan jarak",
+          "Memeriksa kedua batas",
+          "Menjelaskan asumsi ideal"
+        ]
+      },
+      "e": "Desain harus lulus gaya dan panjang tarik sekaligus."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "evaluasi pengujian",
+      "q": "Saat praktikum SMA, model katrol A mengangkat 60 N setinggi 0,5 m dengan 30 N sepanjang 1 m. B mengangkat beban sama dengan 16 N sepanjang 2 m. Bandingkan hasil dan nilai klaim bahwa B paling hemat energi.",
+      "a": {
+        "model_answer": "A masukan 30 J, B 32 J; keluaran keduanya 30 J. B membutuhkan gaya lebih kecil tetapi usaha sedikit lebih besar. Data B menunjukkan rugi atau ketidakpastian pengukuran; bukan bukti lebih hemat. Ulangi uji pada kondisi setara.",
+        "rubric": [
+          "Menghitung masukan kedua sistem",
+          "Menghitung keluaran",
+          "Menilai klaim berdasarkan usaha",
+          "Menyebut keterbatasan pengukuran"
+        ]
+      },
+      "e": "Gaya rendah tidak langsung berarti energi rendah."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "panjang lintasan",
+      "q": "Pada gambar ramp segitiga, bagian mana yang merupakan L pada persamaan gaya ideal?",
+      "a": "B",
+      "e": "L adalah panjang lintasan sejajar gaya masukan.",
+      "o": [
+        [
+          "Tebal papan",
+          "Bukan jarak gerak."
+        ],
+        [
+          "Sisi miring yang dilalui benda",
+          ""
+        ],
+        [
+          "Tinggi platform",
+          "Itu h."
+        ],
+        [
+          "Alas mendatar",
+          "Bukan lintasan miring."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "kemiringan",
+      "q": "Ramp A tinggi 0,5 m, panjang 2 m; B tinggi 1 m, panjang 4 m. Beban sama, tanpa gesekan. Bandingkan gaya.",
+      "a": "A",
+      "e": "F=W h/L; rasio tinggi terhadap panjang menentukan gaya.",
+      "o": [
+        [
+          "Sama karena h/L keduanya 0,25",
+          ""
+        ],
+        [
+          "B lebih kecil karena lebih panjang",
+          "Tinggi B ikut naik."
+        ],
+        [
+          "A lebih kecil karena lebih rendah",
+          "Panjang A juga lebih kecil."
+        ],
+        [
+          "B dua kali lebih besar",
+          "Rasio sama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "usaha ramp",
+      "q": "Ramp A mengangkat 60 N setinggi 0,5 m sepanjang 2 m; B mengangkat beban sama setinggi 0,8 m sepanjang 2 m. Mana butuh usaha ideal lebih besar?",
+      "a": "D",
+      "e": "Usaha A 30 J, B 48 J.",
+      "o": [
+        [
+          "A karena ramp lebih landai",
+          "Kenaikan energi A lebih kecil."
+        ],
+        [
+          "Sama karena panjang sama",
+          "Tinggi berbeda."
+        ],
+        [
+          "Tidak dapat diketahui",
+          "Berat dan tinggi diketahui."
+        ],
+        [
+          "B karena kenaikan energi potensial lebih besar",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "data efisiensi",
+      "q": "Dua model menaikkan beban sama dengan keluaran 80 J. A menggunakan 100 J, B 125 J. Jika hemat energi menjadi tujuan, pilih?",
+      "a": "C",
+      "e": "Untuk keluaran sama, masukan lebih kecil berarti efisiensi lebih tinggi.",
+      "o": [
+        [
+          "Sama karena keluaran sama",
+          "Masukan berbeda."
+        ],
+        [
+          "B karena efisiensi di atas 100%",
+          "Efisiensi B hanya 64%."
+        ],
+        [
+          "A karena efisiensi 80% lebih tinggi daripada 64%",
+          ""
+        ],
+        [
+          "B karena masukan lebih besar",
+          "Ini berarti lebih banyak energi dipakai."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "gesekan",
+      "q": "Model ideal memprediksi 20 N. Model nyata membutuhkan 28 N pada lintasan 3 m, bergerak stabil. Apa yang dapat dihitung dari perbedaan gaya itu?",
+      "a": "B",
+      "e": "Tambahan gaya 8 N × 3 m =24 J.",
+      "o": [
+        [
+          "Efisiensi 140%",
+          "Masukan lebih besar dari keluaran."
+        ],
+        [
+          "Usaha tambahan 24 J",
+          ""
+        ],
+        [
+          "Usaha tambahan 8 J",
+          "8 N adalah selisih gaya, kalikan 3 m."
+        ],
+        [
+          "Keluaran bertambah 84 J",
+          "Ketinggian dan berat tetap."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "batas lintasan",
+      "q": "Model ramp X panjang 3 m memerlukan 40 N, Y panjang 6 m memerlukan 20 N. Keduanya menaikkan beban sama. Ruang maksimum 4 m, kemampuan gaya 45 N. Mana sesuai?",
+      "a": "A",
+      "e": "Pilihan harus lulus batas gaya dan panjang.",
+      "o": [
+        [
+          "X",
+          ""
+        ],
+        [
+          "Y",
+          "Panjang melebihi ruang."
+        ],
+        [
+          "Keduanya",
+          "Y gagal ruang."
+        ],
+        [
+          "Tidak ada",
+          "X lulus kedua syarat."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "validitas data",
+      "q": "Laporan menyebut beban 100 N naik 1 m. Masukan 90 J, tanpa sumber energi lain. Apa masalahnya?",
+      "a": "D",
+      "e": "Efisiensi 100/90>100% menandakan data atau asumsi salah.",
+      "o": [
+        [
+          "Efisiensi 90%",
+          "Rumus keluaran/masukan, bukan kebalikannya."
+        ],
+        [
+          "Ramp mengurangi berat",
+          "Berat tetap."
+        ],
+        [
+          "Laporan normal karena gesekan",
+          "Gesekan membutuhkan masukan tambahan."
+        ],
+        [
+          "Keluaran 100 J melebihi masukan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "efisiensi",
+      "q": "Pada ramp nyata, sebagian energi masukan menjadi panas karena gesekan. Apa akibat pada efisiensi?",
+      "a": "C",
+      "e": "Energi rugi mengurangi bagian yang menjadi usaha berguna.",
+      "o": [
+        [
+          "Selalu nol",
+          "Masih ada keluaran berguna."
+        ],
+        [
+          "Berat menjadi nol",
+          "Gesekan tidak menghapus berat."
+        ],
+        [
+          "Kurang dari 100% bila ada rugi",
+          ""
+        ],
+        [
+          "Selalu lebih besar dari 100%",
+          "Tidak ada energi gratis."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit ramp",
+      "q": "Beban 96 N naik 0,75 m melalui ramp ideal panjang 3 m. Pilih nilai konsisten.",
+      "a": [
+        "A",
+        "B",
+        "C"
+      ],
+      "e": "F=96×0,75/3; KM=3/0,75; usaha=72 J.",
+      "o": [
+        [
+          "Gaya 24 N",
+          ""
+        ],
+        [
+          "KM 4",
+          ""
+        ],
+        [
+          "Usaha 72 J",
+          ""
+        ],
+        [
+          "Tinggi 3 m",
+          "3 m adalah panjang miring."
+        ],
+        [
+          "Usaha 24 J",
+          "24 N adalah gaya, harus dikali jarak."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "kontrol percobaan",
+      "q": "Kelompok membandingkan pengaruh tekstur ramp terhadap gaya nyata. Pilih variabel yang harus sama.",
+      "a": [
+        "A",
+        "B",
+        "E"
+      ],
+      "e": "Mengubah tekstur saja memungkinkan pengaruhnya ditelusuri.",
+      "o": [
+        [
+          "Tinggi dan panjang ramp",
+          ""
+        ],
+        [
+          "Kecepatan gerak pengukuran",
+          ""
+        ],
+        [
+          "Tekstur permukaan",
+          "Itu variabel bebas."
+        ],
+        [
+          "Gaya hasil ukur",
+          "Itu variabel terikat."
+        ],
+        [
+          "Berat beban",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C5",
+      "c": "penilaian laporan",
+      "q": "Sebuah tim mengklaim ramp yang lebih panjang pasti pilihan terbaik. Pilih faktor yang harus dipertimbangkan sebelum menyetujui.",
+      "a": [
+        "A",
+        "D",
+        "E"
+      ],
+      "e": "Pemilihan merupakan kompromi antara kebutuhan, ruang, dan kinerja.",
+      "o": [
+        [
+          "Kebutuhan pengguna",
+          ""
+        ],
+        [
+          "Panjang saja selalu cukup",
+          "Batas dan kondisi lain berpengaruh."
+        ],
+        [
+          "Warna ramp menentukan efisiensi ideal",
+          "Tidak ada dalam persamaan."
+        ],
+        [
+          "Ruang yang tersedia",
+          ""
+        ],
+        [
+          "Gaya dan usaha aktual termasuk gesekan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C2",
+      "c": "satuan fisika",
+      "q": "Pilih pasangan besaran dan satuan yang tepat.",
+      "a": [
+        "C",
+        "D",
+        "E"
+      ],
+      "e": "Besaran berbeda memiliki satuan yang sesuai.",
+      "o": [
+        [
+          "Efisiensi: N",
+          "Efisiensi berupa rasio atau persen."
+        ],
+        [
+          "KM: J",
+          "KM adalah rasio tanpa satuan."
+        ],
+        [
+          "Gaya: N",
+          ""
+        ],
+        [
+          "Usaha: J",
+          ""
+        ],
+        [
+          "Panjang: m",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "energi",
+      "q": "Pada model ideal, ramp tidak mengubah kenaikan energi potensial untuk berat dan tinggi tetap.",
+      "a": "B",
+      "e": "Energi potensial bertambah W×h."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "geometri",
+      "q": "Ramp dengan L=4 m dan h=5 m dapat direpresentasikan sebagai segitiga lintasan lurus biasa.",
+      "a": "S",
+      "e": "Sisi miring paling tidak sepanjang tinggi; 4<5 tidak mungkin."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "gesekan",
+      "q": "Ramp panjang yang lebih landai pasti memerlukan usaha masukan nyata lebih kecil dibanding ramp pendek.",
+      "a": "S",
+      "e": "Gesekan dan jarak dapat memengaruhi usaha masukan; perlu data."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "efisiensi",
+      "q": "Jika usaha keluaran sama dengan usaha masukan, efisiensi ideal sebesar 100%.",
+      "a": "B",
+      "e": "Keluaran/masukan=1."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "tinggi ramp",
+      "q": "Ramp ideal panjang 5 m memiliki KM 4. Berapa tinggi yang dicapai (m)?",
+      "a": {
+        "accepted": [
+          "1.25",
+          "1.25 m"
+        ],
+        "numeric": 1.25,
+        "tolerance": 0.001
+      },
+      "e": "h=L/KM=5/4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak lintasan",
+      "q": "Model menaikkan 150 N setinggi 0,8 m dengan gaya ideal 40 N. Berapa panjang lintasan (m)?",
+      "a": {
+        "accepted": [
+          "3",
+          "3 m"
+        ],
+        "numeric": 3,
+        "tolerance": 0.001
+      },
+      "e": "L=W×h/F=150×0,8/40=3."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "energi rugi",
+      "q": "Ramp nyata memakai masukan 170 J dan menghasilkan 136 J usaha berguna. Berapa rugi energi (J)?",
+      "a": {
+        "accepted": [
+          "34",
+          "34 J"
+        ],
+        "numeric": 34,
+        "tolerance": 0.001
+      },
+      "e": "170−136=34."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "usaha masukan",
+      "q": "Usaha keluaran 90 J dan efisiensi 75%. Berapa usaha masukan (J)?",
+      "a": {
+        "accepted": [
+          "120",
+          "120 J"
+        ],
+        "numeric": 120,
+        "tolerance": 0.001
+      },
+      "e": "90/0,75=120."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C4",
+      "c": "selisih prediksi",
+      "q": "Ramp model 4 m idealnya memerlukan 25 N. Hasil pengukuran 32 N pada kecepatan tetap. Berapa selisih usaha masukan dari prediksi (J)?",
+      "a": {
+        "accepted": [
+          "28",
+          "28 J"
+        ],
+        "numeric": 28,
+        "tolerance": 0.001
+      },
+      "e": "(32−25)×4=28."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "desain ramp virtual",
+      "q": "Tim SMA merancang model ramp untuk menaikkan peti virtual 100 N ke platform 0,8 m. Batas gaya 25 N dan panjang lintasan maksimum 4 m. Tentukan rentang panjang ideal dan cara menguji model.",
+      "a": {
+        "model_answer": "F=80/L; supaya F≤25 maka L≥3,2 m. Maka 3,2–4 m memenuhi gaya dan panjang. Pilih 3,5 m, F≈22,86 N, usaha ideal 80 J. Bandingkan gaya dan jarak di model, pertahankan berat dan tinggi. Ini bukan spesifikasi ramp nyata.",
+        "rubric": [
+          "Menurunkan batas panjang minimal 3,2 m",
+          "Memilih panjang dalam rentang",
+          "Menjelaskan uji dengan kontrol",
+          "Mengakui cakupan model ideal"
+        ]
+      },
+      "e": "Rancangan menyeimbangkan gaya dan ruang tanpa mengklaim keamanan nyata."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "keputusan berbasis data",
+      "q": "Di simulasi kegiatan pasar sekolah, ramp A membutuhkan 35 N sepanjang 4 m; B 24 N sepanjang 6 m. Keduanya menaikkan beban dengan usaha berguna 120 J. Ruang cukup untuk keduanya. Bandingkan efisiensi dan pilihan jika gaya maksimum 30 N.",
+      "a": {
+        "model_answer": "Masukan A 140 J, B 144 J. Efisiensi A≈85,7%, B≈83,3%. A lebih hemat energi tetapi gagal batas gaya 30 N. B lolos gaya sehingga dipilih berdasarkan batas wajib meskipun efisiensinya lebih rendah.",
+        "rubric": [
+          "Menghitung masukan A dan B",
+          "Menghitung atau membandingkan efisiensi",
+          "Memeriksa batas gaya",
+          "Menjelaskan kompromi keputusan"
+        ]
+      },
+      "e": "Efisiensi dan batas gaya adalah dua ukuran berbeda."
+    }
+  ]
+}

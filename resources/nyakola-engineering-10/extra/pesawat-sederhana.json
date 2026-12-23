@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Mengapa lengan mengubah kemampuan putar?",
+          "p": [
+            "Momen gaya adalah ukuran kecenderungan gaya memutar benda terhadap poros. Untuk gaya tegak lurus batang, momen = gaya × lengan, dengan satuan N·m. Secara umum yang dipakai adalah jarak tegak lurus dari poros ke garis kerja gaya, bukan sembarang panjang batang.",
+            "Saat mendorong pintu pada gagang, jarak ke engsel lebih panjang sehingga gaya kecil dapat menghasilkan momen yang sama seperti gaya besar di dekat engsel. Jika garis kerja gaya melewati poros, momennya nol."
+          ]
+        },
+        {
+          "h": "Keseimbangan momen pada tuas ideal",
+          "p": [
+            "Tuas seimbang apabila momen yang berlawanan sama besar. Pada model batang kaku tak bermassa, poros tanpa gesekan serta gaya tegak lurus batang, F × l_k = W × l_b. KM = W/F = l_k/l_b. Ketika momen kuasa lebih kecil, sisi beban cenderung turun.",
+            "Memindahkan tumpu mendekati beban pada batang yang sama memperpendek lengan beban sekaligus memperpanjang lengan kuasa. Rasio lengan bertambah, sehingga kuasa keseimbangan berkurang."
+          ]
+        },
+        {
+          "h": "Tuas I, II, dan III",
+          "p": [
+            "Pada tuas I, titik tumpu berada di antara kuasa dan beban, seperti jungkat-jungkit atau gunting. Rasio lengan menentukan apakah gaya diperbesar atau diperkecil. Pada tuas II, beban berada di tengah seperti gerobak dorong, sehingga lengan kuasa lebih panjang dari lengan beban.",
+            "Pada tuas III, kuasa berada di tengah seperti pinset. Lengan kuasa lebih pendek sehingga KM kurang dari satu. Tuas jenis ini berguna ketika gerakan ujung beban yang lebih besar diinginkan, bukan untuk menghemat gaya."
+          ]
+        },
+        {
+          "h": "Gaya kecil tidak berarti energi lebih kecil",
+          "p": [
+            "Pada tuas ideal seperti Studio, jarak gerak kuasa dibanding jarak kenaikan beban mengikuti rasio lengan, s_k/s_b = l_k/l_b. Untuk kenaikan beban tertentu, lengan kuasa yang lebih panjang menurunkan gaya tetapi memperbesar perpindahan tangan. Usaha masukan ideal F × s_k sama dengan W × s_b.",
+            "Pilih tuas sesuai batas gaya, panjang batang dan ruang gerak. Pada alat nyata, berat batang serta gesekan poros dapat membuat hasil berbeda. Model tidak menetapkan kemampuan menahan beban atau keamanan alat nyata."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Model tuas mempunyai beban 90 N pada lengan 0,3 m. Gaya tangan tersedia maksimal 45 N dan panjang lengan kuasa maksimal 0,8 m. Tentukan rentang lengan kuasa.",
+          "steps": [
+            "Momen beban = 90 × 0,3 = 27 N·m.",
+            "Agar F ≤ 45 N, l_k ≥ 27/45 = 0,6 m.",
+            "Batas ruang 0,8 m, sehingga rentang 0,6–0,8 m."
+          ],
+          "ans": "Lengan 0,6–0,8 m memenuhi batas gaya dan panjang model."
+        },
+        {
+          "q": "Tuas ideal menahan beban 100 N pada lengan 0,25 m; lengan kuasa 0,75 m. Jika beban naik 0,1 m, bandingkan usaha.",
+          "steps": [
+            "KM=0,75/0,25=3.",
+            "Kuasa F=100/3 N; jarak kuasa=3×0,1=0,3 m.",
+            "Usaha masukan=(100/3)×0,3=10 J; keluaran=100×0,1=10 J."
+          ],
+          "ans": "Keduanya 10 J; gaya lebih kecil ditukar dengan jarak tiga kali lebih besar."
+        }
+      ],
+      "life": "Gerobak dorong yang dipakai mengangkut hasil kebun memiliki roda sebagai tumpu, muatan di antara roda dan tangan, serta pegangan sebagai titik kuasa. Pada contoh ideal, posisi muatan relatif terhadap roda memengaruhi gaya yang diperlukan. Kondisi nyata juga bergantung pada kestabilan, massa gerobak dan kondisi jalur."
+    },
+    {
+      "sections": [
+        {
+          "h": "Roda pengarah tidak sama dengan ruas penyangga",
+          "p": [
+            "Katrol tetap ideal mengubah arah gaya tanpa mengubah besar gaya. Katrol bergerak dan susunan majemuk dapat membagi berat ke beberapa ruas tali yang menopang blok bergerak. Untuk menghitung n, bayangkan batas sistem mengelilingi blok dan beban, lalu hitung ruas vertikal yang menopang sistem itu.",
+            "Jumlah roda bukan ukuran KM yang andal. Sebuah roda tetap tambahan yang hanya mengubah arah ujung tali tidak otomatis menambah ruas penyangga."
+          ]
+        },
+        {
+          "h": "Mengapa berat dibagi ke beberapa ruas?",
+          "p": [
+            "Dalam model ideal, tali kontinu dianggap tak bermassa, tak mulur, dan roda tanpa gesekan. Tegangan T sama sepanjang tali tersebut. Jika n ruas vertikal menyangga beban secara kuasistatik, jumlah gaya ke atas nT sama dengan berat W. Ujung tali ditarik dengan gaya F=T=W/n.",
+            "Persamaan ini menggunakan ruas vertikal dan mengabaikan massa blok bergerak. Bila blok turut memiliki berat, gesekan nyata atau sudut tali berbeda, gaya tidak selalu sama dengan hasil sederhana ini."
+          ]
+        },
+        {
+          "h": "Hubungan jarak tali dan tinggi",
+          "p": [
+            "Saat blok naik h, tiap ruas vertikal penyangga memendek h. Karena panjang keseluruhan tali tetap, ujung bebas harus ditarik sejauh s=n×h. Semakin besar n, makin panjang tarikan untuk kenaikan yang sama.",
+            "Usaha ideal F×s=(W/n)×nh=W×h. Katrol mengubah bagaimana gaya diberikan, bukan menghasilkan energi tambahan."
+          ]
+        },
+        {
+          "h": "Memilih susunan dengan data",
+          "p": [
+            "Tentukan berat, tinggi, gaya maksimal dan ruang tarikan. Jumlah ruas harus bilangan bulat. Batas gaya memberi n minimum, sedangkan batas tarikan memberi n maksimum. Jika tidak ada bilangan yang memenuhi keduanya, syarat model perlu ditinjau.",
+            "Saat membandingkan model, pertahankan berat dan tinggi yang sama. Jika pengamatan nyata memerlukan gaya lebih besar daripada hasil ideal, catat perbedaan dan periksa asumsi, bukan mengubah data agar cocok."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Beban virtual 140 N harus naik 0,5 m. Batas gaya 50 N, batas panjang tarikan 1,6 m. Berapa ruas yang memenuhi?",
+          "steps": [
+            "n≥140/50=2,8, maka minimal 3 ruas.",
+            "n≤1,6/0,5=3,2, maka maksimal 3 ruas.",
+            "Untuk n=3, F≈46,67 N dan s=1,5 m."
+          ],
+          "ans": "Tiga ruas, memenuhi kedua batas."
+        },
+        {
+          "q": "Percobaan katrol menaikkan beban 80 N setinggi 0,4 m. Pengukuran memberi tarikan 22 N sejauh 1,6 m. Bandingkan masukan dan keluaran.",
+          "steps": [
+            "Usaha masukan = 22×1,6 = 35,2 J.",
+            "Usaha keluaran = 80×0,4 = 32 J.",
+            "Selisih = 3,2 J; efisiensi = 32/35,2×100%≈90,9%."
+          ],
+          "ans": "Masukan 35,2 J, keluaran 32 J; perbedaan dapat berkaitan dengan rugi energi atau ketidakpastian ukur."
+        }
+      ],
+      "life": "Katrol pada tiang bendera sekolah memudahkan seseorang menarik tali ke bawah ketika bendera naik. Model katrol tetap menjelaskan perubahan arah itu. Dalam kegiatan belajar, susunan katrol bergerak dapat dipelajari melalui simulasi tanpa menggantung beban sungguhan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Geometri ramp menentukan gaya ideal",
+          "p": [
+            "Bidang miring memberi lintasan dengan panjang L yang lebih besar atau sama dengan kenaikan vertikal h. Untuk model tanpa gesekan, gaya sejajar lintasan dan kecepatan tetap, F×L=W×h. Maka F=W×h/L dan KM=L/h.",
+            "Untuk beban dan tinggi tetap, ramp lebih panjang menurunkan gaya ideal. Jika panjang dan tinggi keduanya bertambah dengan faktor sama, rasio h/L tetap, sehingga gaya ideal tidak berubah."
+          ]
+        },
+        {
+          "h": "Panjang lintasan berbeda dari tinggi",
+          "p": [
+            "Panjang L mengikuti permukaan miring, sedangkan h adalah beda tinggi vertikal. Usaha masukan menggunakan jarak sepanjang lintasan; pertambahan energi potensial menggunakan tinggi vertikal. Keduanya tidak boleh tertukar.",
+            "Dalam keadaan ideal, usaha untuk membawa beban ke tinggi yang sama tetap W×h walaupun lintasan berbeda. Ramp memperpanjang perpindahan untuk mengurangi gaya, bukan mengurangi kenaikan energi potensial."
+          ]
+        },
+        {
+          "h": "Mengapa gesekan menurunkan efisiensi?",
+          "p": [
+            "Dalam model nyata, gaya dorong pada kecepatan tetap dapat melebihi gaya ideal karena gesekan. Energi tambahan dapat berubah menjadi panas atau bentuk lain yang tidak menjadi kenaikan energi potensial. Usaha masukan dihitung dari gaya searah gerak dikali panjang bila gaya konstan.",
+            "Efisiensi = usaha keluaran berguna ÷ usaha masukan ×100%. Bila hanya masukan yang dicatat dan tidak ada sumber energi lain, hasil di atas 100% menunjukkan kesalahan data atau asumsi. Ramp yang lebih panjang tidak otomatis lebih efisien karena jarak dan gesekan ikut berpengaruh."
+          ]
+        },
+        {
+          "h": "Batas ruang dan keputusan rekayasa",
+          "p": [
+            "Saat memilih model ramp, gunakan F=W h/L untuk memperkirakan batas panjang minimum agar gaya tidak melampaui kemampuan. Periksa panjang maksimum dan geometri L≥h. Untuk membandingkan tekstur, pertahankan bentuk ramp, berat dan kondisi pengukuran.",
+            "Spesifikasi aksesibilitas maupun kemampuan menahan beban nyata tidak dapat ditentukan dari rumus pembelajaran ini. Pemilihan nyata perlu standar, kondisi permukaan, kebutuhan pengguna dan penilaian yang sesuai."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Model beban 80 N perlu naik 0,6 m. Batas gaya 16 N dan ruang panjang maksimal 3,5 m. Apakah ramp panjang 3,2 m layak?",
+          "steps": [
+            "Panjang minimum = 80×0,6/16 = 3 m.",
+            "3,2 m berada dalam rentang 3–3,5 m.",
+            "Gaya ideal = 48/3,2 = 15 N, usaha 15×3,2=48 J."
+          ],
+          "ans": "Ya, panjang 3,2 m memenuhi kedua batas model."
+        },
+        {
+          "q": "Ramp sepanjang 2,5 m menaikkan 60 N setinggi 0,5 m. Gaya nyata yang konstan adalah 16 N. Hitung efisiensi dan rugi energi.",
+          "steps": [
+            "Keluaran = 60×0,5 = 30 J.",
+            "Masukan = 16×2,5 = 40 J.",
+            "Efisiensi = 30/40×100%=75%; rugi=40−30=10 J."
+          ],
+          "ans": "Efisiensi 75%, rugi energi 10 J."
+        }
+      ],
+      "life": "Saat petugas koperasi memindahkan barang menggunakan lintasan miring menuju platform, lintasan yang lebih panjang dapat menurunkan gaya ideal. Namun ruang gerak, tekstur permukaan dan kestabilan perlu diperhitungkan. Studio membantu membandingkan prinsip gaya dan jarak, bukan menetapkan spesifikasi ramp nyata."
+    }
+  ]
+}

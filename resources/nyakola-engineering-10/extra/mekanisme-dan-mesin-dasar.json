@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Membedakan bentuk gerak",
+          "p": [
+            "Rotasi adalah putaran benda terhadap sumbu, translasi adalah perpindahan tanpa rotasi, sedangkan gerak bolak-balik mengulang perpindahan antara dua posisi. Mesin sering membutuhkan jenis gerak keluaran yang berbeda dari gerak motor.",
+            "Pada model engkol-yoke, pin mengikuti lintasan melingkar karena terhubung ke engkol. Celah vertikal pada yoke membiarkan pin bergerak relatif secara vertikal, sedangkan rel mempertahankan gerak mendatar peluncur. Komponen horizontal gerak pin menggeser yoke."
+          ]
+        },
+        {
+          "h": "Posisi, radius, dan panjang langkah",
+          "p": [
+            "Jika pusat engkol menjadi acuan dan θ=0 saat pin berada di kanan, posisi horizontal peluncur ideal x=r cos θ. Posisi ekstrem adalah +r dan −r sehingga langkah S=2r. Satu siklus membawa peluncur dari satu ekstrem ke ekstrem lain dan kembali, sehingga jarak totalnya 2S=4r.",
+            "Empat kali radius adalah jarak tempuh per siklus, bukan panjang langkah. Jarak total berbeda dari perpindahan akhir yang nol setelah satu siklus."
+          ]
+        },
+        {
+          "h": "Frekuensi dan periode gerak",
+          "p": [
+            "Dalam yoke ideal, satu putaran engkol adalah satu siklus lengkap. Jika n menyatakan putaran per menit, frekuensi f=n/60 Hz; periode T=1/f detik. Radius menentukan panjang langkah, bukan jumlah siklus, sedangkan RPM menentukan laju pengulangan.",
+            "Kecepatan peluncur sesaat tidak selalu tetap: di posisi ekstrem peluncur berganti arah, dan di bagian tengah bergerak paling cepat pada putaran seragam. Jarak tempuh per detik rata-rata dapat dihitung dengan 2S×f, tetapi bukan kecepatan sesaat."
+          ]
+        },
+        {
+          "h": "Menguji mekanisme dengan satu variabel",
+          "p": [
+            "Untuk menguji efek radius, pertahankan rpm motor dan posisi rel, ukur kedua titik ekstrem. Untuk menguji frekuensi, pertahankan radius lalu ubah rpm, hitung siklus selama interval tertentu.",
+            "Jika langkah yang terukur berbeda dari 2r, periksa skala, apakah kedua ekstrem teramati, serta kemungkinan hambatan atau kelonggaran. Rumus ini untuk yoke ideal, bukan semua jenis engkol batang penghubung."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Yoke virtual memiliki radius 3,5 cm dan motor 90 rpm. Tentukan langkah, frekuensi, serta jarak yang ditempuh peluncur dalam satu siklus.",
+          "steps": [
+            "S=2×3,5=7 cm.",
+            "f=90/60=1,5 Hz.",
+            "Jarak pergi-pulang =2×7=14 cm."
+          ],
+          "ans": "Langkah 7 cm; frekuensi 1,5 Hz; jarak per siklus 14 cm."
+        },
+        {
+          "q": "Peluncur model harus memiliki langkah 8–12 cm dan menyelesaikan 6 siklus setiap 4 detik. Tentukan rentang radius dan rpm motor.",
+          "steps": [
+            "r=S/2, sehingga 4≤r≤6 cm.",
+            "f=6/4=1,5 Hz.",
+            "n=60×1,5=90 rpm."
+          ],
+          "ans": "Radius 4–6 cm dan putaran 90 rpm pada model ideal."
+        }
+      ],
+      "life": "Jarum mesin jahit bergerak naik turun ketika penggeraknya berputar. Mekanismenya dapat berbeda dari yoke Studio, tetapi prinsip umum konversi rotasi ke gerak berulang membantu memahami bagaimana gerakan motor digunakan untuk pekerjaan tertentu."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mengapa roda gigi dapat membalik arah?",
+          "p": [
+            "Pada dua roda gigi luar yang bersinggungan langsung, gigi yang berkontak bergerak bersama pada area kontak dan roda berputar berlawanan arah. Pada tiga roda gigi luar berurutan terdapat dua pembalikan, sehingga roda pertama dan ketiga berputar searah.",
+            "Sabuk terbuka tanpa selip dan rantai terbuka meneruskan putaran searah antara puli atau sproket. Arah ditentukan oleh susunan kontak, sedangkan rasio putaran ditentukan ukuran efektif atau jumlah gigi."
+          ]
+        },
+        {
+          "h": "Menghitung rasio dan kecepatan",
+          "p": [
+            "Untuk pasangan roda gigi dengan modul sama, i=Z₂/Z₁ dengan Z₁ gigi penggerak dan Z₂ gigi keluaran. Putaran keluar n₂=n₁/i. Jika roda keluaran lebih besar, i>1 sehingga keluaran berputar lebih lambat. Pada puli tanpa selip, gunakan rasio diameter efektif; pada rantai, rasio jumlah gigi sproket.",
+            "Jumlah gigi absolut berbeda tidak selalu mengubah rasio. Pasangan 10:30 dan 20:60 sama-sama memberi i=3 pada model. Keputusan desain harus memakai rasio dan kondisi kompatibilitas model."
+          ]
+        },
+        {
+          "h": "Pertukaran putaran dan torsi",
+          "p": [
+            "Torsi adalah momen putar. Pada transmisi ideal, τ₂=τ₁i, sementara laju putaran turun sebesar faktor i. Karena daya rotasi adalah τ×ω dan ω sebanding rpm, hasil kali torsi dengan laju putar tetap.",
+            "Transmisi tidak menciptakan energi. Gesekan, deformasi, selip, dan beban nyata dapat menurunkan daya keluaran. Torsi ideal yang dihitung bukan rating mekanis alat sebenarnya."
+          ]
+        },
+        {
+          "h": "Memilih transmisi sesuai target",
+          "p": [
+            "Tentukan rentang rpm dan torsi minimum, lalu hitung keduanya untuk setiap rasio. Rasio yang memberi torsi tinggi dapat gagal karena rpm terlalu rendah. Arah keluaran dan letak poros juga harus dipertimbangkan.",
+            "Pada uji rasio, pertahankan masukan dan prosedur pengukuran. Catat prediksi ideal serta pengamatan; apabila berbeda, telusuri rugi dan kondisi beban, bukan mengubah data."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Motor 200 rpm, torsi 3 N·m, menggerakkan roda 16 gigi ke roda 64 gigi. Tentukan putaran, torsi ideal, dan arah keluaran.",
+          "steps": [
+            "i=64/16=4.",
+            "n₂=200/4=50 rpm; τ₂=3×4=12 N·m.",
+            "Dua gigi luar langsung berputar berlawanan arah."
+          ],
+          "ans": "50 rpm, 12 N·m, arah berlawanan."
+        },
+        {
+          "q": "Motor 180 rpm dan 2 N·m perlu keluaran 55–65 rpm dengan torsi minimal 5 N·m. Gigi masukan 18. Pilih antara roda keluaran 36, 54, 72.",
+          "steps": [
+            "36 gigi: i=2, n₂=90 rpm, τ₂=4 N·m; gagal.",
+            "54 gigi: i=3, n₂=60 rpm, τ₂=6 N·m; cocok.",
+            "72 gigi: i=4, n₂=45 rpm, τ₂=8 N·m; rpm gagal."
+          ],
+          "ans": "54 gigi memenuhi target putaran dan torsi model."
+        }
+      ],
+      "life": "Pada sepeda, rantai menghubungkan sproket depan dan belakang. Perubahan rasio mengubah hubungan putaran pedal dengan putaran roda. Saat belajar, siswa dapat menjelaskan pengaruh rasio tanpa menyimpulkan kapasitas atau keamanan komponen sepeda dari model ideal."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mesin sebagai rangkaian masukan, transmisi, dan keluaran",
+          "p": [
+            "Konveyor menghubungkan beberapa fungsi: motor memberikan putaran, transmisi menyesuaikan putaran, rol memberikan gerak pada sabuk, dan sabuk membawa paket. Jika satu komponen berubah, keluaran sistem bisa ikut berubah.",
+            "Turunkan persamaan berurutan agar tidak tertukar antara rpm motor dan rpm rol. Jika rasio reduksi i, putaran rol n=n_motor/i."
+          ]
+        },
+        {
+          "h": "Mengapa keliling rol menentukan laju?",
+          "p": [
+            "Rol berjari-jari R memiliki keliling 2πR. Pada satu putaran tanpa selip, sabuk maju sejauh keliling tersebut. Karena n rpm sama dengan n/60 putaran per detik, laju sabuk v=2πRn/60 m/s apabila R dalam meter.",
+            "Diameter harus dibagi dua jika rumus menggunakan radius. Dua rol berbeda dapat menghasilkan laju sama apabila hasil kali radius dan rpm sama."
+          ]
+        },
+        {
+          "h": "Menghubungkan laju, jarak, dan waktu proses",
+          "p": [
+            "Pada gerak stabil serta paket tanpa selip terhadap sabuk, jarak s=vt. Jika zona pemeriksaan sepanjang s, paket berada di zona selama t=s/v. Mempercepat sabuk memperpendek waktu pemeriksaan.",
+            "Target laju tidak selalu berarti sebanyak mungkin paket per waktu. Kebutuhan pengamatan, ukuran zona, ruang mesin, dan kriteria proses menentukan laju model yang sesuai."
+          ]
+        },
+        {
+          "h": "Menguji sistem dan keterbatasan model",
+          "p": [
+            "Ubah rasio ketika motor dan radius tetap. Ukur rpm rol serta waktu tempuh penanda paket. Apabila hasil laju meleset, periksa urut dari putaran motor, rasio, rpm rol, kemudian kondisi kontak sabuk.",
+            "Model Studio menggunakan motor dengan rpm tetap, tanpa selip, tanpa akselerasi atau batas torsi. Mesin nyata dapat melambat di bawah beban atau mengalami rugi, sehingga simulasi bukan dasar verifikasi keselamatan mesin."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Motor model 180 rpm menggunakan reduksi 3, rol berjari-jari 0,04 m. Berapa laju sabuk dan jarak selama 5 s?",
+          "steps": [
+            "Rol n=180/3=60 rpm=1 putaran/s.",
+            "v=2π×0,04=0,08π≈0,2513 m/s.",
+            "s=v×5=0,4π≈1,257 m."
+          ],
+          "ans": "Laju sekitar 0,251 m/s; jarak sekitar 1,257 m."
+        },
+        {
+          "q": "Konveyor virtual memiliki rol berkeliling 0,4 m dan motor 120 rpm. Paket harus berada di zona panjang 0,9 m sekurangnya 3 s. Bandingkan i=2 dan i=3.",
+          "steps": [
+            "i=2: rol 60 rpm=1 putaran/s; v=0,4 m/s; t=0,9/0,4=2,25 s.",
+            "i=3: rol 40 rpm=2/3 putaran/s; v=0,4×2/3≈0,267 m/s; t=3,375 s.",
+            "Hanya i=3 memenuhi waktu minimum."
+          ],
+          "ans": "Pilih rasio 3 dalam skenario ideal ini."
+        }
+      ],
+      "life": "Konveyor pada proses pengemasan produk UMKM dapat membawa barang ke tahap pemeriksaan dan pengemasan. Model pembelajaran membantu siswa memahami kompromi antara laju perpindahan dan waktu pemeriksaan tanpa merancang atau mengoperasikan mesin nyata."
+    }
+  ]
+}

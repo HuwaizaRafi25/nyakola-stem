@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Terbarukan berkaitan dengan pemulihan sumber",
+          "p": [
+            "Sumber energi terbarukan diperbarui melalui proses alam dalam skala waktu manusia, seperti sinar matahari, angin, aliran air dalam siklus air, dan panas bumi. Biomassa dapat terbarukan jika pemanfaatannya memungkinkan sumber pulih. Batu bara, minyak bumi dan gas fosil terbentuk pada skala geologis.",
+            "Sumber yang terbarukan belum tentu tersedia konstan atau tanpa dampak. Penggunaan biomassa perlu pengelolaan; aliran air perlu mempertimbangkan ekosistem dan pengguna lain."
+          ]
+        },
+        {
+          "h": "Daya berbeda dari energi",
+          "p": [
+            "Daya menyatakan laju perubahan energi, diukur dalam watt (W). Energi adalah jumlah yang dihasilkan atau digunakan selama suatu durasi. Untuk daya tetap, E=P×t. Jika P dalam W dan t dalam jam, energi dalam Wh; bagi 1000 untuk memperoleh kWh.",
+            "Peralatan berdaya besar yang digunakan sebentar dapat memakai energi lebih sedikit daripada peralatan berdaya kecil yang digunakan lama. Bandingkan daya dan waktu bersama."
+          ]
+        },
+        {
+          "h": "Mengapa jam matahari ekuivalen dipakai?",
+          "p": [
+            "Intensitas cahaya matahari berubah sepanjang hari. Jam matahari ekuivalen menyatakan total radiasi relatif terhadap intensitas acuan, bukan lama waktu antara matahari terbit dan terbenam. Pada model sederhana, energi panel = daya acuan panel × jam ekuivalen.",
+            "Data Studio hipotetis, bukan data cuaca atau potensi satu wilayah nyata. Bayangan, suhu, posisi panel, rugi kabel, dan efisiensi konversi nyata dapat memengaruhi keluaran."
+          ]
+        },
+        {
+          "h": "Data harian dan variasi waktu",
+          "p": [
+            "Bandingkan potensi energi dengan kebutuhan pada periode yang sama. Data dari satu hari cerah atau satu sore berangin tidak cukup mewakili variasi kondisi. Rata-rata, rentang, dan profil waktu mengungkap hal yang berbeda.",
+            "Energi total yang cukup pada satu hari tidak membuktikan pasokan tersedia setiap saat. Kebutuhan dan produksi dapat terjadi pada waktu yang berbeda."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Panel model 350 W memperoleh 3,5 jam matahari ekuivalen. Kebutuhan harian 1,1 kWh. Hitung surplus ideal.",
+          "steps": [
+            "E=350×3,5=1225 Wh.",
+            "1225 Wh=1,225 kWh.",
+            "Surplus=1,225−1,1=0,125 kWh."
+          ],
+          "ans": "Surplus ideal 0,125 kWh."
+        },
+        {
+          "q": "Dua panel acuan 250 W dipasang di skenario A dengan 4 jam ekuivalen dan B dengan 2,4 jam. Hitung selisih energi antara lokasi per panel.",
+          "steps": [
+            "A=0,25×4=1 kWh.",
+            "B=0,25×2,4=0,6 kWh.",
+            "Selisih=1−0,6=0,4 kWh."
+          ],
+          "ans": "A menghasilkan 0,4 kWh lebih banyak per panel dalam skenario itu."
+        }
+      ],
+      "life": "Sekolah dapat mencatat pemakaian lampu serta lama penggunaannya dan membandingkan dengan potensi energi surya hipotetis. Perhitungan mengajarkan beda watt dan watt-jam, sebelum siswa menilai data potensi nyata yang representatif."
+    },
+    {
+      "sections": [
+        {
+          "h": "Rantai konversi pada teknologi energi",
+          "p": [
+            "Fotovoltaik mengubah cahaya menjadi listrik. Turbin angin dan air memanfaatkan gerak fluida untuk menghasilkan putaran, lalu generator mengubah energi mekanik menjadi listrik. Panas bumi memanfaatkan panas, sementara biomassa menyimpan energi kimia.",
+            "Setiap tahap dapat menimbulkan rugi, misalnya panas atau bunyi. Sumber energi, perangkat konversi, dan hasil listrik adalah bagian yang berbeda."
+          ]
+        },
+        {
+          "h": "Mengapa debit dan tinggi memengaruhi daya air?",
+          "p": [
+            "Debit Q adalah volume air per satuan waktu. Tinggi jatuh H menunjukkan beda tinggi yang memberi energi potensial. Daya air ideal P_air=ρgQH, dengan ρ massa jenis (kg/m³), g percepatan gravitasi (m/s²), Q debit (m³/s), dan H (m).",
+            "Untuk debit dalam L/s, bagi 1000 sebelum memasukkan ke rumus SI. Pada ρ=1000 kg/m³ dan g=10 m/s², setiap 1 L/s membawa daya air 10H watt. Jika hanya Q atau H digandakan, daya air juga berlipat dua."
+          ]
+        },
+        {
+          "h": "Efisiensi dan rugi daya",
+          "p": [
+            "Efisiensi η adalah rasio daya listrik berguna terhadap daya air: η=P_listrik/P_air. Masukkan persen sebagai desimal, sehingga 60%=0,6. Rugi daya=P_air−P_listrik. Energi yang dihasilkan selama waktu tertentu diperoleh dengan mengalikan daya listrik dengan durasi.",
+            "Dalam model tanpa sumber energi lain, η tidak boleh melebihi satu. Periksa kembali konversi satuan atau pengukuran jika keluaran terhitung lebih besar dari masukan."
+          ]
+        },
+        {
+          "h": "Batas pemanfaatan aliran",
+          "p": [
+            "Pada Studio, H=3 m, η=0,6, sehingga P_listrik=18×Q jika Q dinyatakan dalam L/s. Target daya minimum 54 W membutuhkan sedikitnya 3 L/s. Namun debit maksimum model 4 L/s, sehingga 3–4 L/s memenuhi kedua syarat.",
+            "Pada lokasi nyata, debit berubah menurut musim. Pemanfaatan air memerlukan pertimbangan kebutuhan masyarakat dan ekosistem. Animasi putaran turbin tidak memprediksi RPM nyata; model bukan panduan pemasangan pembangkit."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Mikrohidro virtual ρ=1000, g=10, Q=2,5 L/s, H=4 m, η=0,7. Hitung daya air, daya listrik dan rugi.",
+          "steps": [
+            "Q=2,5/1000=0,0025 m³/s.",
+            "P_air=1000×10×0,0025×4=100 W.",
+            "P_listrik=0,7×100=70 W; rugi=30 W."
+          ],
+          "ans": "Daya air 100 W, listrik 70 W, rugi 30 W."
+        },
+        {
+          "q": "Model dengan H=2,5 m, η=0,8, ρ=1000 dan g=10 harus mencapai 60 W. Batas debit 3,5 L/s. Apakah layak?",
+          "steps": [
+            "Setiap L/s memberi 1000×10×0,001×2,5×0,8=20 W.",
+            "Debit minimum=60/20=3 L/s.",
+            "Rentang 3–3,5 L/s memenuhi kedua batas model."
+          ],
+          "ans": "Layak pada debit 3–3,5 L/s dalam model."
+        }
+      ],
+      "life": "Aliran air di desa dapat menjadi bahan pembelajaran mikrohidro. Siswa membandingkan skenario tinggi jatuh dan debit berdasarkan data virtual sambil memahami bahwa kebutuhan air warga dan ekosistem harus tetap diperhatikan dalam penilaian lokasi sebenarnya."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mulai dari kebutuhan, bukan nama teknologi",
+          "p": [
+            "Tentukan jumlah energi harian, kebutuhan daya, dan waktu penggunaan. Setelah itu bandingkan potensi sumber, karakteristik teknologi, biaya, kebutuhan pemeliharaan dan dampak. Sumber yang jumlahnya besar di satu periode belum tentu memenuhi kebutuhan saat periode lain.",
+            "Pilihan solusi yang melibatkan warga perlu mempertimbangkan kebutuhan bersama, termasuk pemanfaatan ruang dan air. Kriteria wajib dan preferensi perlu dibedakan."
+          ]
+        },
+        {
+          "h": "Menyusun persamaan bauran energi virtual",
+          "p": [
+            "Studio menyediakan empat posisi yang diisi surya dan angin. Surya menghasilkan 0,6 kWh/hari dan memerlukan 3 kredit; angin 0,3 kWh/hari dan 2 kredit. Dengan n surya, jumlah angin 4−n, maka energi E=0,6n+0,3(4−n)=1,2+0,3n; biaya C=3n+2(4−n)=8+n.",
+            "Setiap mengganti satu angin dengan surya, produksi bertambah 0,3 kWh/hari dan biaya bertambah satu kredit. Angka tersebut hanya skenario virtual, bukan spesifikasi dan harga peralatan nyata."
+          ]
+        },
+        {
+          "h": "Kriteria ganda dan pertukaran biaya–produksi",
+          "p": [
+            "Karena jumlah unit bilangan bulat, periksa seluruh pilihan n=0 sampai 4. Target 2 kWh memerlukan n≥3, sementara anggaran 11 kredit memerlukan n≤3. Maka n=3 dengan satu unit angin memenuhi kedua kriteria.",
+            "Campuran yang paling tinggi energinya bisa gagal anggaran. Campuran termurah bisa gagal energi. Jika beberapa alternatif layak, tujuan tambahan seperti variasi produksi atau dampak setempat membantu memilih."
+          ]
+        },
+        {
+          "h": "Kecukupan energi tidak menjamin pasokan setiap saat",
+          "p": [
+            "Produksi total harian perlu dibandingkan dengan profil kebutuhan. Surya menghasilkan listrik terutama saat ada cahaya; angin dapat berubah. Penyimpanan dapat membantu memindahkan waktu penggunaan energi, tetapi memiliki kapasitas dan rugi.",
+            "Studio tidak memodelkan penyimpanan, jaringan atau profil per jam. Kelulusan target dan kredit hanya berlaku untuk skenario tersebut. Jangan menganggap hasil sebagai rekomendasi pemasangan sistem nyata tanpa data tambahan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Empat unit model, target minimal 1,7 kWh dan anggaran maksimal 10 kredit. Tentukan komposisi yang memenuhi.",
+          "steps": [
+            "E=1,2+0,3n≥1,7 → n≥1,667, sehingga n minimal 2.",
+            "C=8+n≤10 → n maksimal 2.",
+            "n=2: energi 1,8 kWh, biaya 10 kredit."
+          ],
+          "ans": "Dua surya dan dua angin."
+        },
+        {
+          "q": "Empat unit virtual dengan anggaran maksimal 9 kredit diminta menghasilkan minimal 1,8 kWh. Apakah target dapat dipenuhi?",
+          "steps": [
+            "C=8+n≤9 → n≤1.",
+            "Energi maksimum pada n=1 adalah 1,2+0,3=1,5 kWh.",
+            "Defisit 1,8−1,5=0,3 kWh. Tinjau kembali batas atau alternatif yang tersedia."
+          ],
+          "ans": "Tidak ada kombinasi empat unit yang memenuhi kedua batas."
+        }
+      ],
+      "life": "Dalam simulasi penyediaan energi untuk fasilitas desa, siswa dapat membandingkan kebutuhan penerangan malam, potensi surya siang, dan kemungkinan pola angin. Tujuannya mengevaluasi beberapa pilihan secara transparan, bukan menyimpulkan biaya atau teknologi nyata dari kredit virtual."
+    }
+  ]
+}
