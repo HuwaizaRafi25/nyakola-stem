@@ -15,10 +15,12 @@ class EmailLog extends Model
         'body_html',
         'delivery_status',
         'sent_at',
+        'read_at',
     ];
 
     protected $casts = [
         'sent_at' => 'datetime',
+        'read_at' => 'datetime',
     ];
 
     public function user()

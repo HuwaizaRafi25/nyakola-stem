@@ -32,5 +32,8 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="NYAKOLA_DEMO_LOGIN" value="true"/>
+        <env name="NYAKOLA_SEED_SAMPLES" value="true"/>
+        <env name="GEMINI_API_KEY" value=""/>
     </php>
 </phpunit>
