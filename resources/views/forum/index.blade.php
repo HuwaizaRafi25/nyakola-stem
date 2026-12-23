@@ -3,7 +3,8 @@
 
 @section('content')
 @php
-    $base = array_filter(['tema' => $activeCategorySlug, 'cari' => $search, 'modul' => $filterModule?->slug, 'belum-terjawab' => $unanswered ? 1 : null]);
+    $base = array_filter(['tema' => $activeCategorySlug, 'cari' => $search, 'modul' => $filterModule?->slug, 'status' => $activeStatus]);
+    $sideItem = fn (bool $on) => 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition '.($on ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest font-semibold hover:bg-nyakola-mint hc-ink');
     $link = fn (array $change) => route('forum.index', array_filter(array_merge($base, $change), fn ($v) => $v !== null && $v !== ''));
     $avatarFile = fn ($code) => \App\Models\User::avatarAsset($code);
 @endphp
@@ -12,7 +13,7 @@
 
     <nav class="flex gap-2 text-sm font-bold" aria-label="Balai Karsa">
         <a href="{{ route('forum.index') }}" aria-current="page" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow">Tanya jawab</a>
-        <a href="{{ route('sessions.index') }}" class="px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest">Ruang Bersama</a>
+        <a href="{{ route('sessions.index') }}" class="px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest hc-muted">Ruang Bersama</a>
     </nav>
 
     <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -21,7 +22,7 @@
             <div class="space-y-1.5">
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Balai Karsa</h1>
                 <p class="text-sm text-nyakola-forest/75 max-w-2xl leading-relaxed hc-muted">
-                    Tanyakan bagian yang belum jelas, atau bantu jawab pertanyaan teman. Jawaban yang diperiksa mentor diberi tanda, dan penanya bisa memilih jawaban terbaik.
+                    Tanyakan bagian yang belum jelas, atau bantu jawab pertanyaan teman. Jawaban yang diperiksa mentor diberi tanda, dan penanya bisa memilih jawaban yang paling membantunya.
                 </p>
             </div>
         </div>
@@ -58,7 +59,7 @@
                     <input type="search" name="cari" value="{{ $search }}" placeholder="Cari diskusi…" class="nyakola-input pr-9">
                 </label>
                 <label class="block space-y-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55">Modul</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55 hc-muted">Modul</span>
                     <select name="modul" onchange="this.form.submit()" class="nyakola-input">
                         <option value="">Semua modul</option>
                         @foreach($modules as $m)
@@ -68,80 +69,86 @@
                 </label>
             </form>
 
-            <a href="{{ $link(['belum-terjawab' => $unanswered ? null : 1]) }}" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold transition {{ $unanswered ? 'bg-nyakola-yellow text-nyakola-forest' : 'bg-white border border-nyakola-forest/10 text-nyakola-forest hover:border-nyakola-forest/30' }}">
-                <span class="w-2 h-2 rounded-full bg-nyakola-coral"></span> Belum ada yang menjawab
-            </a>
-
-            <div class="nyakola-surface rounded-3xl p-4 space-y-1">
-                <span class="px-3 text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55 block mb-1.5">Tema</span>
-                <a href="{{ $link(['tema' => null]) }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition {{ ! $activeCategorySlug ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest hover:bg-nyakola-mint' }}">Semua tema</a>
-                @foreach($categories as $cat)
-                    <a href="{{ $link(['tema' => $cat->slug]) }}" class="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition {{ $activeCategorySlug === $cat->slug ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest hover:bg-nyakola-mint' }}" title="{{ $cat->description }}">
-                        <span class="truncate">{{ $cat->name }}</span><span class="text-[11px] opacity-70">{{ $cat->threads_count }}</span>
-                    </a>
-                @endforeach
-            </div>
-
-            <div class="rounded-3xl bg-nyakola-mint/50 p-5 text-xs text-nyakola-forest/75 space-y-2 leading-relaxed">
-                <p class="font-bold text-nyakola-forest">Pertanyaan yang cepat dijawab</p>
-                <ul class="list-disc pl-4 space-y-1">
-                    <li>Sebut modul dan topiknya.</li>
-                    <li>Tulis apa yang sudah kamu coba dan di langkah mana kamu buntu.</li>
-                    <li>Kalau ada angka atau gambar, sertakan.</li>
-                </ul>
+            <div class="nyakola-surface rounded-3xl p-4">
+                <nav aria-labelledby="filter-status" class="space-y-1 pb-4 mb-4 border-b border-nyakola-forest/10 hc-panel">
+                    <span id="filter-status" class="px-3 text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55 hc-muted block mb-1.5">Status</span>
+                    <a href="{{ $link(['status' => null]) }}" @if(! $activeStatus) aria-current="true" @endif class="{{ $sideItem(! $activeStatus) }}">Semua status</a>
+                    @foreach($statuses as $key => $label)
+                        <a href="{{ $link(['status' => $key]) }}" @if($activeStatus === $key) aria-current="true" @endif class="{{ $sideItem($activeStatus === $key) }}">
+                            <span class="truncate">{{ $label }}</span><span class="text-[11px] opacity-70">{{ $statusCounts[$key] }}</span>
+                        </a>
+                    @endforeach
+                </nav>
+                <nav aria-labelledby="filter-tema" class="space-y-1">
+                    <span id="filter-tema" class="px-3 text-[11px] font-bold uppercase tracking-wider text-nyakola-forest/55 hc-muted block mb-1.5">Tema</span>
+                    <a href="{{ $link(['tema' => null]) }}" @if(! $activeCategorySlug) aria-current="true" @endif class="{{ $sideItem(! $activeCategorySlug) }}">Semua tema</a>
+                    @foreach($categories as $cat)
+                        <a href="{{ $link(['tema' => $cat->slug]) }}" @if($activeCategorySlug === $cat->slug) aria-current="true" @endif class="{{ $sideItem($activeCategorySlug === $cat->slug) }}" title="{{ $cat->description }}">
+                            <span class="truncate">{{ $cat->name }}</span><span class="text-[11px] opacity-70">{{ $cat->threads_count }}</span>
+                        </a>
+                    @endforeach
+                </nav>
             </div>
         </aside>
 
         <section class="lg:col-span-9 space-y-4">
-            @if($filterModule || $search !== '' || $unanswered || $activeCategorySlug)
+            @if($filterModule || $search !== '' || $activeStatus || $activeCategorySlug)
                 <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <span class="text-nyakola-forest/60">Menampilkan:</span>
-                    @if($filterModule)<a href="{{ $link(['modul' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10">{{ $filterModule->code }} ✕</a>@endif
-                    @if($search !== '')<a href="{{ $link(['cari' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10">"{{ $search }}" ✕</a>@endif
-                    @if($unanswered)<a href="{{ $link(['belum-terjawab' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10">Belum terjawab ✕</a>@endif
-                    @if($activeCategorySlug)<a href="{{ $link(['tema' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10">{{ $categories->firstWhere('slug', $activeCategorySlug)->name ?? $activeCategorySlug }} ✕</a>@endif
-                    <a href="{{ route('forum.index') }}" class="font-bold text-nyakola-fresh underline underline-offset-4">Hapus semua</a>
+                    <span class="text-nyakola-forest/60 hc-muted">Menampilkan:</span>
+                    @if($filterModule)<a href="{{ $link(['modul' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $filterModule->code }} ✕</a>@endif
+                    @if($search !== '')<a href="{{ $link(['cari' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">"{{ $search }}" ✕</a>@endif
+                    @if($activeStatus)<a href="{{ $link(['status' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $statuses[$activeStatus] }} ✕</a>@endif
+                    @if($activeCategorySlug)<a href="{{ $link(['tema' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $categories->firstWhere('slug', $activeCategorySlug)->name ?? $activeCategorySlug }} ✕</a>@endif
+                    <a href="{{ route('forum.index') }}" class="font-bold text-nyakola-fresh underline underline-offset-4 hc-ink">Hapus semua</a>
                 </div>
             @endif
 
             @forelse($threads as $thread)
                 @php $cover = $thread->coverUrl(); @endphp
-                <article class="nyakola-surface rounded-3xl overflow-hidden hover:border-nyakola-fresh/35 transition flex flex-col sm:flex-row">
-                    @if($cover)
-                        <a href="{{ route('forum.show', $thread->slug) }}" class="sm:w-56 shrink-0 block bg-nyakola-mint" tabindex="-1" aria-hidden="true">
-                            <img src="{{ $cover }}" alt="" loading="lazy" class="w-full h-40 sm:h-full object-cover">
-                        </a>
-                    @endif
-                    <div class="p-6 flex-1 min-w-0 space-y-3">
-                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
-                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest">{{ $thread->category->name ?? 'Umum' }}</span>
-                            @if($thread->module)<a href="{{ $link(['modul' => $thread->module->slug]) }}" class="px-2.5 py-0.5 rounded-full bg-nyakola-forest/5 text-nyakola-fresh hover:bg-nyakola-forest/10">{{ $thread->module->code }}</a>@endif
-                            @if($thread->is_pinned)<span class="px-2.5 py-0.5 rounded-full bg-nyakola-forest text-nyakola-yellow">Disematkan</span>@endif
-                            @if($thread->is_solved)<span class="px-2.5 py-0.5 rounded-full bg-nyakola-fresh text-white">✓ Terjawab</span>
-                            @elseif($thread->replies_count === 0)<span class="px-2.5 py-0.5 rounded-full bg-nyakola-coral/15 text-nyakola-coral">Menunggu jawaban</span>@endif
-                            <span class="ml-auto font-semibold text-nyakola-forest/50">{{ $thread->created_at->diffForHumans() }}</span>
-                        </div>
-                        <a href="{{ route('forum.show', $thread->slug) }}" class="block group space-y-1">
+                <article class="nyakola-surface rounded-3xl p-5 sm:p-6 space-y-3 hover:border-nyakola-fresh/35 transition">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <p class="text-xs font-semibold text-nyakola-forest/65 hc-muted">{{ $thread->category->name ?? 'Umum' }}@if($thread->module) · <a href="{{ $link(['modul' => $thread->module->slug]) }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted" title="Lihat pertanyaan modul ini">{{ $thread->module->code }}</a>@endif</p>
+                        <span class="flex flex-wrap items-center gap-1.5">
+                            @include('forum.partials.status', ['thread' => $thread])
+                        </span>
+                    </div>
+                    <div class="flex items-start gap-4 sm:gap-6">
+                        <a href="{{ route('forum.show', $thread->slug) }}" class="block group flex-1 min-w-0 space-y-1">
                             <h2 class="font-display font-bold text-lg sm:text-xl text-nyakola-forest group-hover:text-nyakola-fresh transition leading-snug hc-ink">{{ $thread->title }}</h2>
                             <p class="text-sm text-nyakola-forest/70 line-clamp-2 leading-relaxed hc-muted">{{ $thread->body }}</p>
                         </a>
-                        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-nyakola-forest/60">
-                            <span class="flex items-center gap-2">
-                                <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-5 h-5 rounded-full bg-nyakola-mint object-cover">
-                                <strong class="text-nyakola-forest">{{ $thread->user->name ?? 'Anggota' }}</strong>
-                                @if($thread->user && $thread->user->isMentor())<span class="px-1.5 rounded bg-nyakola-forest text-nyakola-yellow text-[10px] font-bold">Mentor</span>@endif
-                            </span>
-                            <span class="font-semibold">{{ $thread->replies_count }} balasan{{ $thread->upvotes ? " · ".$thread->upvotes." ingin tahu" : "" }}</span>
-                        </div>
+                        @if($cover)
+                            <a href="{{ route('forum.show', $thread->slug) }}" class="shrink-0" tabindex="-1" aria-hidden="true">
+                                <img src="{{ $cover }}" alt="" width="88" height="88" loading="lazy" class="w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] rounded-xl object-cover bg-nyakola-mint">
+                            </a>
+                        @endif
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-nyakola-forest/65 hc-muted">
+                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-5 h-5 rounded-full bg-nyakola-mint object-cover">
+                            <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong>
+                            @if($thread->user?->isMentor())<span>· Mentor</span>@endif
+                            <span>· {{ $thread->created_at->diffForHumans() }}</span>
+                        </span>
+                        <span class="font-semibold">{{ $thread->replies_count }} balasan{{ $thread->upvotes ? " · ".$thread->upvotes." ingin tahu" : "" }}</span>
                     </div>
                 </article>
             @empty
+                @if($activeStatus === 'perlu-diperiksa')
+                <div class="nyakola-surface rounded-3xl p-12 text-center space-y-3">
+                    <x-nyakola-art name="aru-curious" alt="" class="w-20 h-20 mx-auto" />
+                    <p class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tidak ada yang perlu diperiksa di sini</p>
+                    <p class="text-sm text-nyakola-forest/70 hc-muted">Semua pertanyaan yang cocok sudah dijawab atau diperiksa mentor.</p>
+                    <a href="{{ $link(['status' => null]) }}" class="inline-flex text-sm font-bold text-nyakola-fresh underline underline-offset-4 hc-ink">Lihat semua pertanyaan</a>
+                </div>
+                @else
                 <div class="nyakola-surface rounded-3xl p-12 text-center space-y-3">
                     <x-nyakola-art name="aru-curious" alt="" class="w-20 h-20 mx-auto" />
                     <p class="font-display font-bold text-lg text-nyakola-forest">Belum ada diskusi di sini</p>
                     <p class="text-sm text-nyakola-forest/70">Jadilah yang pertama bertanya. Pertanyaanmu kemungkinan juga dipikirkan teman lain.</p>
                     @auth<button type="button" @click="newThreadOpen = true" class="inline-flex px-6 py-3 rounded-full nyakola-btn-primary text-sm">Ajukan pertanyaan</button>@endauth
                 </div>
+                @endif
             @endforelse
 
             <div class="pt-2">{{ $threads->links() }}</div>

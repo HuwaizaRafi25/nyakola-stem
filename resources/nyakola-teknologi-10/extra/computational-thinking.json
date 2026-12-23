@@ -1,0 +1,149 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Kapan berhenti memecah tugas?",
+          "p": [
+            "Berhenti saat orang lain bisa menjelaskan apa yang dibutuhkan, apa yang dilakukan, dan bagaimana mengecek hasilnya. “Urus pesanan” masih kabur. “Cocokkan jumlah buku dengan daftar” punya ukuran selesai."
+          ]
+        },
+        {
+          "h": "Mengapa ada tugas yang harus menunggu?",
+          "p": [
+            "Dua orang bisa membaca salinan pesanan yang sama. Namun pemeriksa tidak bisa memeriksa isi yang belum ada. Tugas yang bebas pun bisa bergantian jika memakai alat tunggal yang sama.",
+            "Bila dua tugas berjalan bersamaan, tunggu yang lebih lama. Bila berurutan, jumlahkan durasinya."
+          ]
+        },
+        {
+          "h": "Mengapa ada antrean?",
+          "p": [
+            "Jika tujuh formulir datang dan lima selesai setiap menit, dua tertunda tiap menit. Dalam tiga menit, enam menunggu. Antrean di depan satu meja memberi petunjuk letak hambatan. Periksa laju sebelum menambah petugas."
+          ]
+        },
+        {
+          "h": "Bagaimana memastikan hasil bisa digabung?",
+          "p": [
+            "Sepakati kode, satuan, dan syarat mutu. Tiga isi dan tiga label belum tentu menjadi tiga paket jika ada kode rangkap. Bila satu set butuh dua pensil, bagi stok pensil dengan dua dan ambil jumlah set utuh sebelum membandingkan dengan label."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Satu set perlu 2 buku dan 1 kantong. Ada 17 buku dan 10 kantong. Berapa set utuh?",
+          "steps": [
+            "17 buku cukup untuk 8 pasang dan tersisa 1 buku.",
+            "Bandingkan 8 pasang dengan 10 kantong."
+          ],
+          "ans": "8 set. Dua kantong dan satu buku belum terpakai."
+        },
+        {
+          "q": "Dua kelompok menyiapkan stan selama 6 dan 9 menit bersamaan. Pemeriksaan perlu 2 menit sesudahnya. Berapa lama seluruhnya?",
+          "steps": [
+            "Tunggu kelompok terakhir pada menit 9.",
+            "Tambahkan pemeriksaan 2 menit."
+          ],
+          "ans": "11 menit. Kelompok pertama menunggu 3 menit."
+        }
+      ],
+      "life": "Saat kerja bakti di sekolah, satu kelompok mengumpulkan daun dan satu lagi mengangkut karung. Jika karung penuh terus menumpuk, ukur dulu kemampuan angkut sebelum menambah penyapu."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mengapa menghitung selisih?",
+          "p": [
+            "Dua jadwal bisa berawal berbeda tetapi memiliki selang sama. Kurangi waktu sebelumnya dari waktu sekarang. Jika melewati jam, ubah ke menit dari titik awal yang sama. Dari 09.57 ke 10.04 ada tujuh menit."
+          ]
+        },
+        {
+          "h": "Bagaimana mengenali pola lain?",
+          "p": [
+            "Urutan 2, 4, 8, 16 berlipat dua. Urutan 1, 3, 6, 10 memiliki kenaikan 2, 3, 4. Jika selisih berubah, periksa rasio atau perubahan selisih sebelum memilih aturan."
+          ]
+        },
+        {
+          "h": "Bagaimana membaca siklus?",
+          "p": [
+            "Pada AAB AAB, huruf ketiga dan keenam selalu B. Singkirkan putaran lengkap lalu baca posisi sisa. Jika tidak ada sisa, ambil simbol terakhir. Dua jadwal yang mulai bersama bertemu lagi pada waktu yang merupakan kelipatan bersama selangnya."
+          ]
+        },
+        {
+          "h": "Mengapa perlu data baru?",
+          "p": [
+            "Dari 2 dan 4, aturan tambah dua dan kali dua sama-sama cocok. Angka berikutnya membedakan dugaan itu. Catatan menyimpang harus diperiksa, bukan langsung dihapus.",
+            "Dua hal yang sering terjadi bersama belum membuktikan sebab. Bandingkan kondisi setara dan pertimbangkan faktor lain."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Paket tiba tiap 4 menit sejak menit 2. Kapan paket kelima?",
+          "steps": [
+            "Lima kedatangan memuat empat selang.",
+            "Tambahkan 4 × 4 ke waktu pertama, 2."
+          ],
+          "ans": "Menit 18."
+        },
+        {
+          "q": "Piket A, B, C berulang. Siapa bertugas hari ke-14?",
+          "steps": [
+            "Empat putaran mengisi 12 hari.",
+            "Sisa dua posisi adalah A lalu B."
+          ],
+          "ans": "B bertugas pada hari ke-14."
+        }
+      ],
+      "life": "Jadwal angkot dekat sekolah bisa berubah ketika hujan. Catat waktu nyata selama beberapa hari dan bandingkan jam yang sama sebelum memilih waktu berangkat."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mengapa tujuan didahulukan?",
+          "p": [
+            "Rak hijau dan biru tidak mengubah biaya sebuah buku. Namun warna rak dibutuhkan bila instruksi pengambilan hanya menggunakan warna. Kegunaan data berubah bersama pertanyaannya."
+          ]
+        },
+        {
+          "h": "Bagaimana menguji kolom yang dihapus?",
+          "p": [
+            "Buat dua catatan yang berbeda hanya pada kolom itu. Jika keputusan berubah, pertahankan kolom tersebut atau penggantinya. Nama yang sama bisa dimiliki dua siswa, jadi gunakan nomor unik untuk membedakan."
+          ]
+        },
+        {
+          "h": "Apa yang hilang saat diringkas?",
+          "p": [
+            "Saring baris sesuai pertanyaan, samakan satuan, lalu jumlahkan per kelompok. Jumlah kelas A dan B berguna untuk menyiapkan stok sekolah tetapi tidak cukup untuk membagi stok per kelas. Rata-rata juga tidak menyimpan urutan kejadian."
+          ]
+        },
+        {
+          "h": "Kapan model perlu diperbarui?",
+          "p": [
+            "Jika ada potongan anggota, harga dan jumlah saja belum menentukan pembayaran. Tambahkan aturan dan status yang relevan. Tampilkan hanya informasi yang dibutuhkan tiap petugas untuk menjaga kerahasiaan data.",
+            "Terakhir, tulis urutan langkah yang bisa diikuti temanmu. Inilah jembatan menuju Algoritma Dasar."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Ada 5 map Rp3.000 per buah. Berapa tagihan jika diskon 10% berlaku?",
+          "steps": [
+            "Total awal 5 × Rp3.000 = Rp15.000.",
+            "Potongan 10% × Rp15.000 = Rp1.500.",
+            "Kurangi potongan dari total awal."
+          ],
+          "ans": "Rp13.500. Model perlu mengetahui diskon."
+        },
+        {
+          "q": "X A memesan 2 lusin dan X B memesan 7 pensil. Berapa stok yang diperlukan seluruhnya?",
+          "steps": [
+            "Ubah 2 lusin menjadi 24 batang.",
+            "Tambahkan 7 batang dari X B."
+          ],
+          "ans": "31 batang. Untuk penyaluran, simpan juga rincian tiap kelas."
+        }
+      ],
+      "life": "Pada pembagian kupon bazar sekolah, nomor antrean dan meja tujuan cukup untuk layar panggilan. Nomor telepon siswa tidak perlu dipajang."
+    }
+  ]
+}

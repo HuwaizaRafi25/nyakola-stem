@@ -1,0 +1,1140 @@
+{
+  "module": "T10-04",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Dua bit aktif menghasilkan 10. Pasangan mana?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "8 dan 2",
+          ""
+        ],
+        [
+          "8 dan 1",
+          "Hanya sembilan."
+        ],
+        [
+          "4 dan 2",
+          "Hanya enam."
+        ]
+      ],
+      "e": "Sepuluh adalah delapan ditambah dua."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa bit minimum untuk membedakan delapan kelas berkode 0 sampai 7?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "2",
+          "Hanya empat kemungkinan."
+        ],
+        [
+          "8",
+          "Satu bit per kelas tidak minimal."
+        ],
+        [
+          "3",
+          ""
+        ]
+      ],
+      "e": "Tiga bit memberi delapan kemungkinan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Kode 0111 berubah menjadi 1110. Operasi apa yang sesuai?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Hanya matikan bit kanan",
+          "Itu menghasilkan enam."
+        ],
+        [
+          "Tambah satu",
+          "Seharusnya menjadi delapan."
+        ],
+        [
+          "Geser kiri dan tambah nol kanan",
+          ""
+        ]
+      ],
+      "e": "Tujuh menjadi empat belas."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "Biner dan nilai tempat",
+      "q": "Syarat panel menyimpan nilai 0 hingga 16. Mengapa empat bit kurang?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Bobot empat hilang",
+          "Bobot empat tetap tersedia."
+        ],
+        [
+          "Nol tidak bisa disimpan",
+          "0000 mewakili nol."
+        ],
+        [
+          "Diperlukan 17 keadaan",
+          ""
+        ]
+      ],
+      "e": "Empat bit hanya memberi 16 keadaan."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Pilih dua kode yang bernilai lebih dari tujuh.",
+      "y": "multi",
+      "a": [
+        "A",
+        "C"
+      ],
+      "o": [
+        [
+          "1010",
+          ""
+        ],
+        [
+          "0111",
+          "Tepat tujuh."
+        ],
+        [
+          "1000",
+          ""
+        ],
+        [
+          "0101",
+          "Hanya lima."
+        ]
+      ],
+      "e": "Bit paling kiri berbobot delapan dan aktif pada kedua jawaban."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Pilih dua kode empat bit yang nilainya genap dan memiliki tepat dua bit aktif.",
+      "y": "multi",
+      "a": [
+        "A",
+        "D"
+      ],
+      "o": [
+        [
+          "1010",
+          ""
+        ],
+        [
+          "1001",
+          "Bit terakhir satu sehingga ganjil."
+        ],
+        [
+          "1110",
+          "Ada tiga bit aktif."
+        ],
+        [
+          "0110",
+          ""
+        ]
+      ],
+      "e": "Syarat genap memerlukan nol kanan. Periksa juga banyak bit satu."
+    },
+    {
+      "t": 0,
+      "l": "C2",
+      "c": "Biner dan nilai tempat",
+      "q": "Menulis nol di kiri bilangan biner tanpa tanda tidak mengubah nilainya.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Posisi terhadap ujung kanan tetap."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Mengganti satu bit dari 1 ke 0 selalu mengurangi nilai sebesar satu.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Mematikan bobot empat mengurangi empat."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Nilai terbesar tiga bit tanpa tanda adalah delapan.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Delapan merupakan banyak kombinasi. Nilai tertinggi tujuh."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Jika semua bit selain yang paling kanan tetap, menukar bit kanan mengubah ganjil menjadi genap atau sebaliknya.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Perubahannya tepat satu."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Dua kode berbeda dengan panjang sama bisa bernilai sama dalam biner tanpa tanda.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Setiap pola bit memiliki jumlah bobot yang unik."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Lima bit memiliki dua kali lebih banyak pola daripada empat bit.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Setiap pola lama bisa diberi nol atau satu di depan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa nilai desimal 1110?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "14"
+        ],
+        "numeric": 14,
+        "tolerance": 0
+      },
+      "e": "Delapan ditambah empat dan dua."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa nilai desimal 10000?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "16"
+        ],
+        "numeric": 16,
+        "tolerance": 0
+      },
+      "e": "Bit aktif berbobot enam belas."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa banyak bit satu pada bentuk biner 13?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Tiga belas adalah 1101."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Panel seharusnya 15 tetapi membaca 7 karena satu bit mati. Berapa bobot bit rusak?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8,
+        "tolerance": 0
+      },
+      "e": "Selisih lima belas dan tujuh adalah delapan."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa nilai terbesar enam bit tanpa tanda?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "63"
+        ],
+        "numeric": 63,
+        "tolerance": 0
+      },
+      "e": "Dua pangkat enam dikurangi satu."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa bobot posisi kelima dari kanan jika posisi pertama berbobot satu?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "16"
+        ],
+        "numeric": 16,
+        "tolerance": 0
+      },
+      "e": "Urutannya satu, dua, empat, delapan, enam belas."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Dari 1010, bit 8 dimatikan dan bit 1 dinyalakan. Berapa nilai akhir desimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Sisa dua ditambah satu."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa nilai desimal 11 biner setelah dua kali geser kiri tanpa kehilangan bit?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Tiga digandakan dua kali."
+    },
+    {
+      "t": 0,
+      "l": "C4",
+      "c": "Biner dan nilai tempat",
+      "q": "Empat bit hanya boleh memiliki satu bit aktif. Berapa nomor berbeda yang mungkin?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Satu pilihan untuk masing-masing posisi aktif."
+    },
+    {
+      "t": 0,
+      "l": "C3",
+      "c": "Biner dan nilai tempat",
+      "q": "Berapa jumlah nilai desimal 0011 dan 1001?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Tiga ditambah sembilan."
+    },
+    {
+      "t": 0,
+      "l": "C6",
+      "c": "Biner dan nilai tempat",
+      "q": "Rancang kode empat lampu untuk zona 0 sampai 9 di kebun sekolah Bogor. Jelaskan penanganan kode lain.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Gunakan bobot 8, 4, 2, 1. Zona 9 menjadi 1001. Tandai 10 sampai 15 tidak sah agar tidak mengaktifkan zona yang tidak tersedia.",
+        "rubric": [
+          "Menetapkan bobot",
+          "Memberi contoh tepat",
+          "Menangani kode sisa"
+        ]
+      },
+      "e": "Gunakan bobot 8, 4, 2, 1. Zona 9 menjadi 1001. Tandai 10 sampai 15 tidak sah agar tidak mengaktifkan zona yang tidak tersedia."
+    },
+    {
+      "t": 0,
+      "l": "C5",
+      "c": "Biner dan nilai tempat",
+      "q": "Panitia festival di Yogyakarta memakai tiga bit untuk stan bernomor 1 hingga 8 dengan nilai biner sama seperti nomor stan. Nilai rancangan itu.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Tiga bit langsung hanya sampai 7. Tambah satu bit agar 8 dapat ditulis 1000. Jika pemetaan boleh berubah gunakan 000 untuk stan pertama hingga 111 untuk stan kedelapan.",
+        "rubric": [
+          "Membedakan banyak pola dan nilai maksimum",
+          "Menunjukkan kasus delapan",
+          "Memberi solusi yang memenuhi ketentuan"
+        ]
+      },
+      "e": "Tiga bit langsung hanya sampai 7. Tambah satu bit agar 8 dapat ditulis 1000. Jika pemetaan boleh berubah gunakan 000 untuk stan pertama hingga 111 untuk stan kedelapan."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Dua digit sama pada kode AA. Mengapa kontribusinya berbeda?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "A kanan berarti sebelas",
+          "A selalu sepuluh."
+        ],
+        [
+          "Posisi kiri berbobot 16",
+          ""
+        ],
+        [
+          "Huruf di kiri tidak dihitung",
+          "Kedua posisi berkontribusi."
+        ]
+      ],
+      "e": "A kiri memberi 160 dan A kanan memberi 10."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Kode desimal 64 dalam heksadesimal?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "64",
+          "Itu 100 dalam desimal."
+        ],
+        [
+          "40",
+          ""
+        ],
+        [
+          "04",
+          "Hanya empat."
+        ]
+      ],
+      "e": "Empat kali enam belas ditambah nol."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Biner 10111 hendak dikelompokkan. Pilih bentuk yang mempertahankan nilai.",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "1011 1000",
+          "Nol kanan mengubah nilai."
+        ],
+        [
+          "1010 0111",
+          "Bit aktif baru ditambahkan."
+        ],
+        [
+          "0001 0111",
+          ""
+        ]
+      ],
+      "e": "Tambahkan nol di depan dan bagi dari kanan."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Kode mana yang tidak sah sebagai heksadesimal?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "0A",
+          "A bernilai 10."
+        ],
+        [
+          "G1",
+          ""
+        ],
+        [
+          "D0",
+          "D bernilai 13."
+        ]
+      ],
+      "e": "Urutan huruf berakhir di F."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Pilih dua representasi bernilai sama dengan desimal 26.",
+      "y": "multi",
+      "a": [
+        "B",
+        "D"
+      ],
+      "o": [
+        [
+          "0010 1010 biner",
+          "Itu empat puluh dua."
+        ],
+        [
+          "0001 1010 biner",
+          ""
+        ],
+        [
+          "A1 heksadesimal",
+          "Posisi digit terbalik."
+        ],
+        [
+          "1A heksadesimal",
+          ""
+        ]
+      ],
+      "e": "Dua puluh enam adalah satu kelompok enam belas ditambah sepuluh."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Pilih dua bilangan heksadesimal yang lebih besar dari 2F.",
+      "y": "multi",
+      "a": [
+        "A",
+        "B"
+      ],
+      "o": [
+        [
+          "3A",
+          ""
+        ],
+        [
+          "30",
+          ""
+        ],
+        [
+          "2E",
+          "Digit rendah lebih kecil."
+        ],
+        [
+          "1F",
+          "Digit tinggi lebih kecil."
+        ]
+      ],
+      "e": "Bandingkan digit tinggi dahulu, baru digit rendah."
+    },
+    {
+      "t": 1,
+      "l": "C2",
+      "c": "Heksadesimal",
+      "q": "Satu byte dapat dituliskan menggunakan tepat dua digit heksadesimal.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Dua kelompok empat bit memuat satu byte."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "F0 menyatakan 15 dalam desimal.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Lima belas di posisi tinggi menyumbang 240."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Menaikkan digit kanan satu langkah tanpa limpahan menambah nilai sebesar 16.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Posisi kanan berbobot satu."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Jika dua digit heksadesimal identik, menukar posisinya tidak mengubah nilai.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Urutan simbol tetap sama."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Simbol E mewakili kelompok 1110.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Delapan, empat dan dua berjumlah empat belas."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Dua digit heksadesimal cukup untuk mewakili 256 sebagai nilai desimal tanpa tanda.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Ada 256 kombinasi namun tertinggi 255."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Ubah 1D heksadesimal menjadi desimal.",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "29"
+        ],
+        "numeric": 29,
+        "tolerance": 0
+      },
+      "e": "Enam belas ditambah tiga belas."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Berapa nilai desimal C0 heksadesimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "192"
+        ],
+        "numeric": 192,
+        "tolerance": 0
+      },
+      "e": "Dua belas dikali enam belas."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Berapa sisa pembagian desimal 99 dengan 16?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Enam kali enam belas adalah sembilan puluh enam."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Kode yang diharapkan 21 tetapi tampil 12 heksadesimal. Berapa selisih mutlak desimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "15"
+        ],
+        "numeric": 15,
+        "tolerance": 0
+      },
+      "e": "Tiga puluh tiga dikurangi delapan belas."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Berapa banyak bit untuk menampilkan tiga digit heksadesimal lengkap?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Tiga kelompok empat bit."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Berapa nilai desimal kelompok rendah kode 7B?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11,
+        "tolerance": 0
+      },
+      "e": "B bernilai sebelas."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Berapa kenaikan desimal dari 3F ke 40 heksadesimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1,
+        "tolerance": 0
+      },
+      "e": "Enam puluh tiga berubah menjadi enam puluh empat."
+    },
+    {
+      "t": 1,
+      "l": "C3",
+      "c": "Heksadesimal",
+      "q": "Nilai desimal 200 ditulis dua digit heksadesimal. Berapa nilai desimal digit tingginya?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12,
+        "tolerance": 0
+      },
+      "e": "Hasil bagi bulat dua ratus oleh enam belas adalah dua belas."
+    },
+    {
+      "t": 1,
+      "l": "C4",
+      "c": "Heksadesimal",
+      "q": "Dari 5C ke 2C, berapa besar penurunan desimal?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "48"
+        ],
+        "numeric": 48,
+        "tolerance": 0
+      },
+      "e": "Tiga langkah pada posisi tinggi bernilai empat puluh delapan."
+    },
+    {
+      "t": 1,
+      "l": "C6",
+      "c": "Heksadesimal",
+      "q": "Panel kelas di Denpasar menerima desimal 173. Tulis dua digit heksadesimal dan delapan bitnya lalu verifikasi.",
+      "y": "essay",
+      "a": {
+        "model_answer": "173 = 10 × 16 + 13 sehingga AD. A menjadi 1010 dan D menjadi 1101. Hasil 1010 1101 dapat dijumlahkan kembali menjadi 173.",
+        "rubric": [
+          "Menentukan hasil bagi dan sisa",
+          "Menuliskan simbol yang tepat",
+          "Menunjukkan delapan bit dan pengecekan"
+        ]
+      },
+      "e": "173 = 10 × 16 + 13 sehingga AD. A menjadi 1010 dan D menjadi 1101. Hasil 1010 1101 dapat dijumlahkan kembali menjadi 173."
+    },
+    {
+      "t": 1,
+      "l": "C5",
+      "c": "Heksadesimal",
+      "q": "Tim pameran sekolah di Medan menulis 0B sebagai B pada layar yang mensyaratkan delapan bit. Nilai dari sisi angka dan format.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Angka keduanya sebelas. B sendiri hanya menuliskan satu kelompok. Tampilkan 0B atau 0000 1011 agar dua kelompok terlihat.",
+        "rubric": [
+          "Menjelaskan kesamaan nilai",
+          "Menyebut kebutuhan lebar",
+          "Memberikan tampilan benar"
+        ]
+      },
+      "e": "Angka keduanya sebelas. B sendiri hanya menuliskan satu kelompok. Tampilkan 0B atau 0000 1011 agar dua kelompok terlihat."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Pada kondisi 00 lampu menyala dan pada 10 lampu mati. Mana aturan yang cocok dari pilihan ini?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "G AND O",
+          "Pada 00 juga nol."
+        ],
+        [
+          "G OR O",
+          "Saat 00 hasil nol."
+        ],
+        [
+          "NOT G",
+          ""
+        ]
+      ],
+      "e": "Membalik bit pertama memberi satu lalu nol."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Lampu selalu mengikuti orang tanpa memedulikan gelap. Masukan mana membedakannya dari AND?",
+      "y": "mcq",
+      "a": "B",
+      "o": [
+        [
+          "11",
+          "Keduanya aktif."
+        ],
+        [
+          "01",
+          ""
+        ],
+        [
+          "00",
+          "Keduanya mati."
+        ]
+      ],
+      "e": "Orang ada tetapi hari terang. O aktif sedangkan AND mati."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "Apa hasil NOT (NOT 1)?",
+      "y": "mcq",
+      "a": "A",
+      "o": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "Tidak sah",
+          "Dua pembalikan boleh dilakukan berurutan."
+        ],
+        [
+          "0",
+          "Baru dibalik sekali."
+        ]
+      ],
+      "e": "Balik menjadi nol lalu balik kembali."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Mengapa menukar urutan dua sensor tidak mengubah hasil AND?",
+      "y": "mcq",
+      "a": "C",
+      "o": [
+        [
+          "Masukan selalu sama",
+          "Masukan bisa 01 atau 10."
+        ],
+        [
+          "AND hanya melihat sensor pertama",
+          "Kedua sensor diperiksa."
+        ],
+        [
+          "Keduanya tetap wajib aktif",
+          ""
+        ]
+      ],
+      "e": "Urutan tidak mengubah syarat bersama."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Pilih dua masukan yang menyebabkan NOT O bernilai 1.",
+      "y": "multi",
+      "a": [
+        "A",
+        "B"
+      ],
+      "o": [
+        [
+          "10",
+          ""
+        ],
+        [
+          "00",
+          ""
+        ],
+        [
+          "01",
+          "O aktif."
+        ],
+        [
+          "11",
+          "O juga aktif."
+        ]
+      ],
+      "e": "Bit kedua harus nol sementara bit pertama bebas."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Pilih dua aturan yang bernilai 1 pada G = 0 dan O = 1.",
+      "y": "multi",
+      "a": [
+        "B",
+        "D"
+      ],
+      "o": [
+        [
+          "G AND O",
+          "G nol."
+        ],
+        [
+          "NOT G",
+          ""
+        ],
+        [
+          "NOT O",
+          "O satu sehingga dibalik menjadi nol."
+        ],
+        [
+          "G OR O",
+          ""
+        ]
+      ],
+      "e": "G nol membuat NOT G benar. O satu membuat OR benar."
+    },
+    {
+      "t": 2,
+      "l": "C2",
+      "c": "Gerbang logika",
+      "q": "NOT membutuhkan dua masukan berbeda.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "NOT cukup satu masukan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "Pada 00, NOT G dan NOT O sama-sama bernilai 1.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Keduanya membalik nol."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "G OR (NOT G) selalu menghasilkan 1.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Salah satu dari nilai dan kebalikannya pasti satu."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "G AND (NOT G) bisa aktif bila O bernilai 1.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "G dan kebalikannya tidak pernah sama-sama satu, sedangkan O tidak terlibat."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Dari hasil OR bernilai 1 saja kita bisa memastikan kedua sensor menyala.",
+      "y": "truefalse",
+      "a": "S",
+      "e": "Satu sensor saja cukup."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Mengganti AND menjadi OR tidak mengubah keputusan ketika dua masukan sama.",
+      "y": "truefalse",
+      "a": "B",
+      "e": "Keduanya memberi nol untuk 00 dan satu untuk 11."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "Berapa kombinasi dari dua masukan biner berbeda posisi?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4,
+        "tolerance": 0
+      },
+      "e": "Dua kali dua pilihan."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "Berapa baris tabel OR dua masukan yang menghasilkan 1?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "01, 10 dan 11."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Dari empat kombinasi, berapa baris berbeda antara AND dan OR?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2,
+        "tolerance": 0
+      },
+      "e": "01 serta 10 memberi hasil berbeda."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "G = 1 dan O = 1. Berapa hasil NOT (G AND O)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "0"
+        ],
+        "numeric": 0,
+        "tolerance": 0
+      },
+      "e": "AND memberi satu dan NOT membaliknya."
+    },
+    {
+      "t": 2,
+      "l": "C3",
+      "c": "Gerbang logika",
+      "q": "Jika G = 0 dan O = 0, berapa G OR (NOT O)?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1,
+        "tolerance": 0
+      },
+      "e": "NOT O satu sehingga OR menerima."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Berapa kali AND menyala selama urutan 11, 01, 11, 00, 10, 11? Hitung tiap pengamatan.",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3,
+        "tolerance": 0
+      },
+      "e": "Pasangan 11 muncul tiga kali."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "G OR O bernilai 0. Berapa nilai O?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "0"
+        ],
+        "numeric": 0,
+        "tolerance": 0
+      },
+      "e": "Kedua masukan harus nol."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Berapa baris aktif untuk (NOT G) AND (NOT O) dari empat kombinasi?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1,
+        "tolerance": 0
+      },
+      "e": "Hanya pasangan 00 yang menghasilkan dua satu setelah dibalik."
+    },
+    {
+      "t": 2,
+      "l": "C4",
+      "c": "Gerbang logika",
+      "q": "Selama 10, 11, 01, 00, berapa kali hasil NOT G berubah antarcatatan berurutan?",
+      "y": "short",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1,
+        "tolerance": 0
+      },
+      "e": "Hasilnya nol, nol, satu, satu. Hanya ada satu transisi."
+    },
+    {
+      "t": 2,
+      "l": "C6",
+      "c": "Gerbang logika",
+      "q": "Rancang lampu maket aula sekolah Surabaya yang menyala jika ada orang atau tombol uji aktif. Buat tabel lengkap dan jelaskan pilihan.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Gunakan OR. Untuk orang dan tombol berurutan 00, 01, 10, 11, hasilnya 0, 1, 1, 1. Satu pemicu cukup dan dua pemicu tetap diterima.",
+        "rubric": [
+          "Menentukan arti input",
+          "Memilih gerbang",
+          "Memeriksa keempat pasangan"
+        ]
+      },
+      "e": "Gunakan OR. Untuk orang dan tombol berurutan 00, 01, 10, 11, hasilnya 0, 1, 1, 1. Satu pemicu cukup dan dua pemicu tetap diterima."
+    },
+    {
+      "t": 2,
+      "l": "C5",
+      "c": "Gerbang logika",
+      "q": "Kebun sekolah di Bandung ingin indikator aktif hanya saat gelap dan kosong. Tim memakai NOT (G AND O). Tunjukkan satu kesalahan dan koreksi.",
+      "y": "essay",
+      "a": {
+        "model_answer": "Pada 00 hasil usulan satu walau terang. Gunakan G AND (NOT O) agar hanya 10 aktif.",
+        "rubric": [
+          "Memilih contoh pembantah",
+          "Menjelaskan perilaku keliru",
+          "Memberikan aturan yang tepat"
+        ]
+      },
+      "e": "Pada 00 hasil usulan satu walau terang. Gunakan G AND (NOT O) agar hanya 10 aktif."
+    }
+  ]
+}

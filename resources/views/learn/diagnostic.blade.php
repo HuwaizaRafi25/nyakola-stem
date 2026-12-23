@@ -63,7 +63,7 @@
             <template x-if="currentQuestion">
                 <div id="tour-cbm-card" class="nyakola-surface rounded-[2.25rem] p-7 sm:p-10 space-y-8">
                     <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-2xl bg-nyakola-mint/70 p-1.5 shrink-0 flex items-center justify-center">
                             <img
                                 :src="answers[currentQuestion.id] ? @js(asset('images/nyakola/raka_thinking.webp')) : @js(asset('images/nyakola/raka_curious.webp'))"
                                 alt="Raka menemani pemetaan pemahaman"
@@ -225,6 +225,20 @@
         </div>
     @endif
 </div>
+
+@if($phase === 'pre' && ! $isPreview && $module->diagnosticQuestions->isNotEmpty())
+    {{-- Kunci "seen" sama dengan panduan di pemutar paket, jadi tamu hanya melihat satu panduan di perangkatnya. --}}
+    <x-page-guide key="seen" :auto="! $user || $user->needsModuleGuide()" :seen-url="$user ? route('learn.guide-seen') : null" :reopen="false"
+        title="Cara belajar di modul ini"
+        intro="Kamu tidak perlu menghafal urutannya. Halaman ringkasan modul selalu menunjukkan langkahmu sekarang."
+        cta="Mengerti, mulai cek awal"
+        :steps="[
+            ['title' => 'Cek awal', 'body' => 'Beberapa soal singkat, tidak dinilai. Jawab sejujurnya, lalu pilih seberapa yakin kamu. Setelah selesai, seluruh isi modul terbuka.'],
+            ['title' => 'Baca bab dan coba di studio', 'body' => 'Semua bab bebas dibuka. Di studio, kamu mengubah keadaan sendiri dan menyelesaikan misi.'],
+            ['title' => 'Evaluasi → Paham', 'body' => 'Paham berarti skor minimal 70%, tidak ada jawaban yang yakin tapi keliru, dan misi studio berhasil.'],
+            ['title' => 'Ujian Ketuntasan → Tuntas, lalu Kokoh', 'body' => 'Soalnya diacak dari bank soal. Beberapa hari kemudian kamu diuji ulang untuk memastikan pemahamanmu bertahan.'],
+        ]" />
+@endif
 @endsection
 
 @push('scripts')

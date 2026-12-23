@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Urutan dan makna",
+          "p": [
+            "Urutan tertulis juga disebut pseudokode jika mengungkapkan cara kerja tanpa terikat tata bahasa pemrograman. BACA mengambil masukan, SIMPAN mencatat nilai dan TULIS menampilkan hasil."
+          ]
+        },
+        {
+          "h": "Kapan boleh bertukar?",
+          "p": [
+            "Dua langkah yang tidak saling membaca atau menimpa hasil dapat bertukar jika keadaan akhirnya tetap sama. Mencatat warna dan memeriksa ukuran secara terpisah adalah contohnya."
+          ]
+        },
+        {
+          "h": "Cara menelusuri",
+          "p": [
+            "Buat satu baris per instruksi. Tulis nilai sebelum dan sesudahnya. Baris pertama yang berbeda dari harapan menunjukkan titik yang perlu diperiksa."
+          ]
+        },
+        {
+          "h": "Data lama",
+          "p": [
+            "Saat peti kedua datang, kosongkan kolom berat. Nilai dari peti sebelumnya terlihat sah, tetapi bisa membuat label salah tanpa peringatan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Urutkan cetak nota, hitung biaya dan baca jumlah. Harga satuan sudah diketahui.",
+          "steps": [
+            "Tentukan kebutuhan nota, yaitu biaya.",
+            "Untuk menghitung biaya, ambil jumlah dahulu."
+          ],
+          "ans": "Baca jumlah → hitung biaya → cetak nota."
+        },
+        {
+          "q": "Nilai awal 4. Tambah 2 lalu gandakan. Apakah urutan bisa ditukar?",
+          "steps": [
+            "Urutan awal memberi 6 lalu 12.",
+            "Urutan sebaliknya memberi 8 lalu 10."
+          ],
+          "ans": "Tidak. Kedua operasi mengubah nilai yang sama."
+        }
+      ],
+      "life": "Petugas bank sampah menimbang setoran tiap warga sebelum mengalikan berat dengan tarif dan mencatat saldo."
+    },
+    {
+      "sections": [
+        {
+          "h": "Batas inklusif",
+          "p": [
+            "“Paling sedikit” dan “tidak kurang dari” berarti ≥. “Tidak melebihi” berarti ≤. Periksa kata-kata ini sebelum memilih tanda."
+          ]
+        },
+        {
+          "h": "Kesetaraan bersyarat",
+          "p": [
+            "Untuk bilangan bulat, lebih dari 3 setara dengan minimal 4. Untuk massa 3,5 kg keduanya berbeda. Selalu tetapkan jenis data dahulu."
+          ]
+        },
+        {
+          "h": "Jalur yang lengkap",
+          "p": [
+            "Satu kondisi dan alternatifnya membagi semua masukan sah tanpa celah. Dua aturan terpisah seperti < 3 dan > 3 menyisakan nilai 3."
+          ]
+        },
+        {
+          "h": "Uji tandingan",
+          "p": [
+            "Satu masukan yang menghasilkan keputusan berbeda cukup untuk membantah klaim bahwa dua aturan selalu sama. Kecocokan satu contoh saja belum membuktikan kesetaraan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Peserta minimal 15 tahun. Bagaimana hasil untuk 14, 15, 16?",
+          "steps": [
+            "Bandingkan masing-masing dengan 15 memakai ≥.",
+            "Empat belas kurang, lima belas sama, enam belas lebih."
+          ],
+          "ans": "Tolak, terima, terima."
+        },
+        {
+          "q": "Apakah suhu > 29 sama dengan ≥ 30?",
+          "steps": [
+            "Pilih suhu pecahan 29,5.",
+            "Uji dua perbandingan secara terpisah."
+          ],
+          "ans": "Tidak untuk suhu pecahan. Hanya syarat pertama benar."
+        }
+      ],
+      "life": "Panitia lomba antarkelas perlu memastikan peserta dengan jumlah anggota tepat pada batas maksimum tetap diterima."
+    },
+    {
+      "sections": [
+        {
+          "h": "Nol putaran",
+          "p": [
+            "Jika jumlah putaran nol, isi blok tidak dijalankan. Nilai awal tetap menjadi hasil. Gunakan kasus ini untuk memeriksa inisialisasi."
+          ]
+        },
+        {
+          "h": "Ulangi selama",
+          "p": [
+            "Pada perulangan dengan syarat di awal, periksa dulu kondisi. Jika benar, jalankan blok lalu periksa lagi. Penghitung perlu bergerak mendekati batas."
+          ]
+        },
+        {
+          "h": "Kelebihan muatan",
+          "p": [
+            "Berhenti setelah total mencapai atau melewati target tidak menjamin tepat sasaran. Dari 0 dengan tambahan 4, target 10 terlewati pada 12."
+          ]
+        },
+        {
+          "h": "Batas putaran",
+          "p": [
+            "Jika kapasitas 2 per putaran dan waktu hanya cukup untuk tiga putaran, hasil terbesar 6. Uji kelayakan target sebelum mencari langkah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Mulai dengan 2 buah, lalu tambah 4 selama tiga putaran. Berapa hasilnya?",
+          "steps": [
+            "Catat total 2 → 6 → 10 → 14.",
+            "Periksa dengan 2 + 3 × 4."
+          ],
+          "ans": "14 buah."
+        },
+        {
+          "q": "Penghitung mulai 0. Selama kurang dari 3, tambah satu. Berapa kali blok dijalankan?",
+          "steps": [
+            "Nilai saat masuk adalah 0, 1, 2.",
+            "Ketika 3, kondisi sudah salah."
+          ],
+          "ans": "Tiga kali."
+        }
+      ],
+      "life": "Saat mengemas jeruk di sentra buah Batu, jumlah kantong dan banyak jeruk per kantong perlu dipisahkan agar stok cocok."
+    }
+  ]
+}

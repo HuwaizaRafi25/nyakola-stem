@@ -1,0 +1,1321 @@
+{
+  "module": "M10-06",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "dadu",
+      "q": "Dadu adil, peluang mata kurang dari 3 dalam desimal atau pecahan?",
+      "a": {
+        "accepted": [
+          "0.33333333",
+          "0.333",
+          "1/3"
+        ],
+        "numeric": 0.3333333333333333,
+        "tolerance": 0.001
+      },
+      "e": "Hasil 1,2 dari 6."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "komplemen",
+      "q": "Jika P(A)=0,65, peluang bukan A?",
+      "a": {
+        "accepted": [
+          "0.35",
+          "7/20"
+        ],
+        "numeric": 0.35,
+        "tolerance": 0.001
+      },
+      "e": "1−0,65=0,35."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "bola",
+      "q": "Kotak 4 hijau, 5 kuning; satu bola diambil seragam. Peluang kuning?",
+      "a": {
+        "accepted": [
+          "0.55555556",
+          "0.556",
+          "5/9"
+        ],
+        "numeric": 0.5555555555555556,
+        "tolerance": 0.001
+      },
+      "e": "5 dari 9."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pasangan",
+      "q": "Dua koin adil bebas, berapa banyak hasil terurut?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "2×2=4."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "jumlah",
+      "q": "Dua dadu adil bebas, berapa banyak pasangan terurut dengan jumlah 9?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "(3,6),(4,5),(5,4),(6,3)."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "ruang",
+      "q": "Ruang sampel memuat semua hasil yang mungkin.",
+      "a": "B",
+      "e": "Kejadian adalah bagian dari ruang sampel."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "prob",
+      "q": "Peluang kejadian diskret tidak dapat melebihi 1.",
+      "a": "B",
+      "e": "Jumlah peluang keseluruhan 1."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "adil",
+      "q": "Dadu berat sebelah pasti memberi peluang 1/6 setiap sisi.",
+      "a": "S",
+      "e": "Kesamaan peluang perlu asumsi adil."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "komplemen",
+      "q": "Kejadian dan komplemennya bersama mencakup seluruh ruang sampel tanpa irisan.",
+      "a": "B",
+      "e": "Komplemen tepat hasil di luar kejadian."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "pasangan",
+      "q": "Dua dadu bebas punya 12 pasangan terurut.",
+      "a": "S",
+      "e": "6×6=36."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "koin",
+      "q": "Peluang tepat dua gambar dalam dua koin adil bebas adalah 1/2.",
+      "a": "S",
+      "e": "GG satu dari empat, 1/4."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "mustahil",
+      "q": "Pada dadu standar satu lemparan, kejadian angka 8 mempunyai peluang 0.",
+      "a": "B",
+      "e": "8 bukan hasil yang mungkin."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "kejadian",
+      "q": "Dadu adil, A angka paling sedikit 4. P(A)?",
+      "a": "D",
+      "e": "4,5,6 dari enam.",
+      "o": [
+        [
+          "4/6",
+          "Nilai batas bukan jumlah hasil."
+        ],
+        [
+          "1/3",
+          "Mengabaikan 4."
+        ],
+        [
+          "2/3",
+          "Empat hasil, bukan tiga."
+        ],
+        [
+          "1/2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "pasangan",
+      "q": "Dua koin adil bebas, P(setidaknya satu angka)?",
+      "a": "C",
+      "e": "AA,AG,GA dari empat.",
+      "o": [
+        [
+          "1/2",
+          "Ini tepat satu angka."
+        ],
+        [
+          "1",
+          "GG tidak memenuhi."
+        ],
+        [
+          "3/4",
+          ""
+        ],
+        [
+          "1/4",
+          "Ini peluang dua gambar atau dua angka saja."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Kartu bernomor 1 sampai 10, dipilih seragam. Peluang kelipatan 3?",
+      "a": "A",
+      "e": "3,6,9.",
+      "o": [
+        [
+          "3/10",
+          ""
+        ],
+        [
+          "1/10",
+          "Ada tiga kartu."
+        ],
+        [
+          "4/10",
+          "10 bukan kelipatan 3."
+        ],
+        [
+          "1/3",
+          "Bukan tiga dari sembilan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "komplemen",
+      "q": "Jika P(A)=0,28, P(bukan A)?",
+      "a": "B",
+      "e": "1−0,28=0,72.",
+      "o": [
+        [
+          "0",
+          "A bukan kejadian pasti."
+        ],
+        [
+          "0,72",
+          ""
+        ],
+        [
+          "1,28",
+          "Peluang melebihi satu."
+        ],
+        [
+          "0,28",
+          "Ini A."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "asumsi",
+      "q": "Roda lima sektor tidak sama luas, diputar dengan model seragam menurut sudut. Peluang tiap sektor?",
+      "a": "B",
+      "e": "Jumlah sektor tidak berarti sama peluang.",
+      "o": [
+        [
+          "Selalu sama dengan frekuensi terakhir",
+          "Hasil terakhir tidak menentukan model."
+        ],
+        [
+          "Sebanding besar sudut sektornya",
+          ""
+        ],
+        [
+          "Selalu 1/5",
+          "Sudut berbeda."
+        ],
+        [
+          "Sektor terkecil pasti muncul",
+          "Tidak pasti."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "dadu",
+      "q": "Dua dadu adil bebas, peluang jumlah 2?",
+      "a": "A",
+      "e": "Hanya pasangan (1,1) dari 36.",
+      "o": [
+        [
+          "1/36",
+          ""
+        ],
+        [
+          "2/36",
+          "Hanya satu pasangan."
+        ],
+        [
+          "1/12",
+          "Banyak pasangan bukan 12."
+        ],
+        [
+          "1/6",
+          "Ini peluang satu sisi dari satu dadu."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "dadu",
+      "q": "Dadu adil, A={2,3,5}. Pilih benar.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "3 hasil dari 6, komplemen {1,4,6}.",
+      "o": [
+        [
+          "A pasti terjadi",
+          "P=1/2."
+        ],
+        [
+          "Bukan A memuat 3",
+          "3 anggota A."
+        ],
+        [
+          "P(A)=1/2",
+          ""
+        ],
+        [
+          "P(bukan A)=1/2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "pasangan",
+      "q": "Dua koin adil bebas, pilih klaim benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Empat pasangan sama mungkin.",
+      "o": [
+        [
+          "P(tepat satu G)=1/2",
+          ""
+        ],
+        [
+          "Ruang sampel hanya G dan A",
+          "Dua percobaan menghasilkan pasangan."
+        ],
+        [
+          "P(GG)=1/4",
+          ""
+        ],
+        [
+          "P(dua A)=1/2",
+          "Satu pasangan dari empat."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "bola",
+      "q": "Kotak 2 merah, 6 biru, satu ditarik seragam. Pilih benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "P merah 1/4, biru 3/4.",
+      "o": [
+        [
+          "P kedua warna sekaligus=1",
+          "Hanya satu bola ditarik."
+        ],
+        [
+          "P merah=1/4",
+          ""
+        ],
+        [
+          "P merah=1/2",
+          "Jumlah warna bukan peluang sama."
+        ],
+        [
+          "P biru=3/4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "komplemen",
+      "q": "Dadu adil, A angka lebih besar dari 2. Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "A={3,4,5,6}; bukan A={1,2}.",
+      "o": [
+        [
+          "P(A)=2/3",
+          ""
+        ],
+        [
+          "A dan bukan A beririsan",
+          "Komplemen tidak beririsan."
+        ],
+        [
+          "P(bukan A)=1/3",
+          ""
+        ],
+        [
+          "A termasuk 2",
+          "Tanda lebih besar ketat."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Guru membuat undian enam kartu bernomor 1–6 untuk memilih giliran. Rancang kejadian dengan peluang 1/3 dan jelaskan cara memastikan pemilihan seragam.",
+      "a": {
+        "model_answer": "Pilih dua kartu misal {1,2}. P=2/6=1/3. Buat kartu serupa, acak tertutup dan pilih satu tanpa melihat.",
+        "rubric": [
+          "Memilih dua hasil",
+          "Menghitung 1/3",
+          "Menjelaskan prosedur seragam"
+        ]
+      },
+      "e": "Peluang teoretis memerlukan asumsi kesetaraan."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menulis peluang angka genap dadu sebagai 2/6 karena angka genap pertama adalah 2. Jelaskan dan perbaiki.",
+      "a": {
+        "model_answer": "Kejadian genap {2,4,6} memiliki tiga hasil, sehingga 3/6=1/2. Angka tercetak bukan jumlah hasil.",
+        "rubric": [
+          "Mengidentifikasi tiga hasil",
+          "Menghitung 1/2",
+          "Menjelaskan kesalahan menghitung"
+        ]
+      },
+      "e": "Numerator merupakan banyak hasil kejadian."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "empiris",
+      "q": "Dari 60 lemparan koin, 33 gambar. Peluang empiris gambar?",
+      "a": {
+        "accepted": [
+          "0.55",
+          "11/20"
+        ],
+        "numeric": 0.55,
+        "tolerance": 0.001
+      },
+      "e": "33/60=0,55."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "harapan",
+      "q": "Dadu adil dilempar 120 kali. Frekuensi harapan angka 6?",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.001
+      },
+      "e": "120/6=20."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "selisih",
+      "q": "P teoretis 0,4 dan empiris 0,45. Selisih mutlak?",
+      "a": {
+        "accepted": [
+          "0.05",
+          "1/20"
+        ],
+        "numeric": 0.05,
+        "tolerance": 0.001
+      },
+      "e": "0,45−0,4=0,05."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "total",
+      "q": "Dalam 40 percobaan A muncul 14 kali. Kemunculan bukan A?",
+      "a": {
+        "accepted": [
+          "26"
+        ],
+        "numeric": 26.0,
+        "tolerance": 0.001
+      },
+      "e": "40−14=26."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "frekuensi",
+      "q": "Frekuensi relatif A=0,35 dari 200 percobaan. Banyak A?",
+      "a": {
+        "accepted": [
+          "70"
+        ],
+        "numeric": 70.0,
+        "tolerance": 0.001
+      },
+      "e": "0,35×200=70."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "harapan",
+      "q": "Frekuensi harapan N×P(A) bukan jaminan jumlah persis.",
+      "a": "B",
+      "e": "Hasil aktual berfluktuasi."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "acak",
+      "q": "Jika koin adil menghasilkan 4 angka berturut-turut, gambar berikut pasti muncul.",
+      "a": "S",
+      "e": "Lemparan bebas tidak dipengaruhi riwayat."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "empiris",
+      "q": "18 gambar dari 30 lemparan memberi 0,6.",
+      "a": "B",
+      "e": "18/30=0,6."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "konvergensi",
+      "q": "Menambah satu percobaan selalu membuat rasio lebih dekat ke peluang teoretis.",
+      "a": "S",
+      "e": "Pendekatan tidak monoton."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "model",
+      "q": "Rasio empiris 0,49 dari 100 lemparan tidak membuktikan pasti adil.",
+      "a": "B",
+      "e": "Ketidakpastian masih ada."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "simulasi",
+      "q": "Simulasi benih tetap cocok untuk mengulang urutan yang sama.",
+      "a": "B",
+      "e": "Algoritme deterministik untuk benih sama."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "data",
+      "q": "Menghapus lemparan yang hasilnya tidak diinginkan meningkatkan validitas estimasi.",
+      "a": "S",
+      "e": "Seleksi menciptakan bias."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "rasio",
+      "q": "Percobaan A 6/10, B 54/100. Mana lebih dekat ke 1/2?",
+      "a": "A",
+      "e": "Selisih 0,04 vs 0,1.",
+      "o": [
+        [
+          "B",
+          ""
+        ],
+        [
+          "Tidak bisa dibandingkan",
+          "Keduanya rasio."
+        ],
+        [
+          "Sama",
+          "Selisih berbeda."
+        ],
+        [
+          "A",
+          "0,6 lebih jauh."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "harapan",
+      "q": "Peluang angka dadu lebih dari 4 adalah 1/3. Dari 90 lemparan harapan berapa?",
+      "a": "B",
+      "e": "90×1/3=30.",
+      "o": [
+        [
+          "90",
+          "Total."
+        ],
+        [
+          "30",
+          ""
+        ],
+        [
+          "60",
+          "Ini komplemen."
+        ],
+        [
+          "3",
+          "Jumlah hasil tidak sama dengan frekuensi harapan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "interpretasi",
+      "q": "Koin model adil, 200 lemparan menghasilkan 110 gambar. Kesimpulan?",
+      "a": "B",
+      "e": "Variasi masih mungkin.",
+      "o": [
+        [
+          "Hasil mustahil",
+          "110 mungkin."
+        ],
+        [
+          "Frekuensi empiris 0,55; belum membuktikan bias",
+          ""
+        ],
+        [
+          "Koin pasti bias",
+          "Belum cukup."
+        ],
+        [
+          "Model teorinya otomatis 0,55",
+          "Model berbeda dengan estimasi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "desain",
+      "q": "Cara mencatat eksperimen dadu secara objektif?",
+      "a": "B",
+      "e": "Mencegah pilihan hasil menguntungkan.",
+      "o": [
+        [
+          "Catat hanya hasil pertama",
+          "Tidak menggunakan semua percobaan."
+        ],
+        [
+          "Catat semua lemparan sesuai rencana sebelum melihat hasil",
+          ""
+        ],
+        [
+          "Buang semua angka 1",
+          "Data bias."
+        ],
+        [
+          "Hentikan saat angka target muncul",
+          "Mengubah rencana berdasarkan hasil."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "bebas",
+      "q": "Setelah tiga angka 6 berturut-turut, pada dadu adil bebas P(6 berikut)?",
+      "a": "B",
+      "e": "Riwayat tidak mengubah peluang.",
+      "o": [
+        [
+          "3/6",
+          "Jumlah riwayat bukan peluang."
+        ],
+        [
+          "1/6",
+          ""
+        ],
+        [
+          "0",
+          "6 masih mungkin."
+        ],
+        [
+          "1",
+          "Tidak dijamin."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "empiris",
+      "q": "Dalam 50 lemparan, 29 gambar dan 21 angka. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Rasio gambar 0,58, angka 0,42.",
+      "o": [
+        [
+          "P empiris angka 0,42",
+          ""
+        ],
+        [
+          "P teori pasti 0,58",
+          "Rasio empiris bukan kepastian model."
+        ],
+        [
+          "Jumlah rasio 0,58",
+          "Keduanya berjumlah 1."
+        ],
+        [
+          "P empiris gambar 0,58",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "harapan",
+      "q": "Model peluang A=0,2 dan 150 eksperimen. Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Harapan 30 dan bukan A 120.",
+      "o": [
+        [
+          "Harapan A=30",
+          ""
+        ],
+        [
+          "A pasti muncul 30",
+          "Harapan bukan jaminan."
+        ],
+        [
+          "Harapan bukan A=120",
+          ""
+        ],
+        [
+          "Harapan A=20",
+          "20% dari 150 adalah 30."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "uji",
+      "q": "Dua seri pada koin adil: 8/10 dan 51/100 gambar. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Selisih dari 0,5 adalah 0,3 dan 0,01.",
+      "o": [
+        [
+          "Peluang teoretis berubah 0,51",
+          "Model tetap 0,5."
+        ],
+        [
+          "Seri pertama rasio 0,8",
+          ""
+        ],
+        [
+          "Seri kedua lebih dekat ke 0,5",
+          ""
+        ],
+        [
+          "Hasil kedua wajib 50 gambar",
+          "Tidak ada jaminan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "prosedur",
+      "q": "Pilih praktik eksperimen yang mengurangi bias.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Rencana dan catatan lengkap.",
+      "o": [
+        [
+          "Berhenti hanya saat rasio 0,5",
+          "Pemilihan waktu berhenti memengaruhi ringkasan."
+        ],
+        [
+          "Catat angka dan gambar",
+          ""
+        ],
+        [
+          "Tentukan jumlah lemparan sebelum mulai",
+          ""
+        ],
+        [
+          "Buang hasil yang tak diinginkan",
+          "Menciptakan bias."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Kelompok praktikum ingin membandingkan hasil 20 dan 100 lemparan koin. Rancang protokol dan cara menyampaikan hasil.",
+      "a": {
+        "model_answer": "Tetapkan N sebelum mulai, catat tiap hasil, seri pertama 20 dan lanjutkan hingga 100, hitung rasio serta selisih terhadap 0,5, ulangi seri lain jika memungkinkan.",
+        "rubric": [
+          "Merancang pencatatan lengkap",
+          "Menghitung rasio dan selisih",
+          "Menjelaskan variasi dan pengulangan"
+        ]
+      },
+      "e": "Laporan harus mencakup seluruh hasil."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Dari 10 lemparan didapat 9 gambar. Teman menyatakan koin pasti bias. Evaluasi dan usulkan perbaikan.",
+      "a": {
+        "model_answer": "Rasio 0,9 pada sampel kecil bisa terjadi kebetulan. Perbanyak percobaan sesuai rencana, ulangi dan bandingkan hasil. Tidak langsung menyimpulkan pasti bias.",
+        "rubric": [
+          "Menentukan 0,9",
+          "Menjelaskan ketidakpastian",
+          "Mengusulkan percobaan tambahan"
+        ]
+      },
+      "e": "Data kecil tidak menetapkan kepastian."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "gabungan",
+      "q": "P(A)=0,5, P(B)=0,3, P(irisan)=0,1. P(gabungan)?",
+      "a": {
+        "accepted": [
+          "0.7",
+          "7/10"
+        ],
+        "numeric": 0.7,
+        "tolerance": 0.001
+      },
+      "e": "0,5+0,3−0,1=0,7."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "bebas",
+      "q": "A dan B bebas, peluang 0,4 dan 0,25. P(keduanya)?",
+      "a": {
+        "accepted": [
+          "0.1",
+          "1/10"
+        ],
+        "numeric": 0.1,
+        "tolerance": 0.001
+      },
+      "e": "0,4×0,25=0,1."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "bersyarat",
+      "q": "P(A)=0,6 dan P(A∩B)=0,3. P(B jika A)?",
+      "a": {
+        "accepted": [
+          "0.5",
+          "1/2"
+        ],
+        "numeric": 0.5,
+        "tolerance": 0.001
+      },
+      "e": "0,3/0,6=0,5."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "tanpa",
+      "q": "Kotak 5 merah 3 biru. Ambil 2 tanpa kembali. P dua merah?",
+      "a": {
+        "accepted": [
+          "0.35714286",
+          "0.357",
+          "5/14"
+        ],
+        "numeric": 0.35714285714285715,
+        "tolerance": 0.001
+      },
+      "e": "5/8×4/7=20/56=5/14."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "dengan",
+      "q": "Kotak 2 merah 3 biru. Ambil 2 dengan kembali dan pengacakan ulang. P dua merah?",
+      "a": {
+        "accepted": [
+          "0.16",
+          "4/25"
+        ],
+        "numeric": 0.16,
+        "tolerance": 0.001
+      },
+      "e": "2/5×2/5=4/25."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "irisan",
+      "q": "Irisan A dan B berarti kedua kejadian terjadi.",
+      "a": "B",
+      "e": "Irisan memuat hasil bersama."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "gabungan",
+      "q": "P(A∪B) selalu P(A)+P(B) tanpa koreksi.",
+      "a": "S",
+      "e": "Kurangkan irisan jika tumpang tindih."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "lepas",
+      "q": "Dua kejadian saling lepas dengan peluang positif tidak saling bebas.",
+      "a": "B",
+      "e": "P(B jika A)=0 berbeda dari P(B)>0."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "tanpa",
+      "q": "Setelah bola merah diambil tanpa dikembalikan, jumlah bola merah dan total masing-masing berkurang satu.",
+      "a": "B",
+      "e": "Komposisi berubah."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "dengan",
+      "q": "Dengan pengembalian dan pengacakan ulang seragam, peluang merah tarikan kedua sama seperti pertama.",
+      "a": "B",
+      "e": "Komposisi awal dipulihkan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "kondisi",
+      "q": "Rumus P(B jika A)=P(A∩B)/P(A) berlaku jika P(A)=0.",
+      "a": "S",
+      "e": "Pembagi harus positif."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "bebas",
+      "q": "Independensi berarti kejadian tidak mungkin terjadi bersama.",
+      "a": "S",
+      "e": "Dua kejadian bebas bisa sama-sama terjadi."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "gabungan",
+      "q": "Dadu adil: A={1,2,3}, B={3,4,5}. P(A atau B)?",
+      "a": "C",
+      "e": "Gabungan lima hasil.",
+      "o": [
+        [
+          "1/6",
+          "Ini irisan."
+        ],
+        [
+          "6/6",
+          "Angka 3 dihitung dua kali."
+        ],
+        [
+          "5/6",
+          ""
+        ],
+        [
+          "3/6",
+          "Hanya salah satu."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "tanpa",
+      "q": "Kotak 4 kuning, 4 hijau. Pertama kuning tanpa kembali. P(kuning kedua)?",
+      "a": "D",
+      "e": "Tersisa 3 dari 7.",
+      "o": [
+        [
+          "3/8",
+          "Total juga berkurang."
+        ],
+        [
+          "4/8",
+          "Komposisi awal."
+        ],
+        [
+          "4/7",
+          "Kuning juga berkurang."
+        ],
+        [
+          "3/7",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "bebas",
+      "q": "Dua koin adil bebas, P(angka pertama dan gambar kedua)?",
+      "a": "C",
+      "e": "1/2×1/2.",
+      "o": [
+        [
+          "0",
+          "Keduanya bisa terjadi."
+        ],
+        [
+          "1",
+          "Bukan penjumlahan."
+        ],
+        [
+          "1/4",
+          ""
+        ],
+        [
+          "1/2",
+          "Hanya satu lemparan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "kondisi",
+      "q": "Ada 12 siswa ikut klub A, 5 dari mereka juga ikut B. Pemilihan seragam dari A, peluang juga B?",
+      "a": "D",
+      "e": "Kondisi membatasi ke A.",
+      "o": [
+        [
+          "5",
+          "Bukan peluang."
+        ],
+        [
+          "12/5",
+          "Rasio terbalik."
+        ],
+        [
+          "5/17",
+          "Total 17 tidak diketahui."
+        ],
+        [
+          "5/12",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "komplemen",
+      "q": "Dua koin adil bebas. Peluang minimal satu gambar?",
+      "a": "B",
+      "e": "Komplemen AA=1/4.",
+      "o": [
+        [
+          "1/2",
+          "Ini tepat satu gambar."
+        ],
+        [
+          "3/4",
+          ""
+        ],
+        [
+          "1/4",
+          "Ini AA atau GG sendiri."
+        ],
+        [
+          "1",
+          "AA tidak memenuhi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "lepas",
+      "q": "Dadu adil: A hasil 1, B hasil 2. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Saling lepas, tidak bebas.",
+      "o": [
+        [
+          "P(irisan)=1/36",
+          "Kedua tidak dapat bersama satu lemparan."
+        ],
+        [
+          "Irisan kosong",
+          ""
+        ],
+        [
+          "P(gabungan)=2/6",
+          ""
+        ],
+        [
+          "A,B bebas",
+          "P(B jika A)=0."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "tanpa",
+      "q": "Kotak 2 merah, 4 biru. Dua diambil tanpa kembali. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "P merah pertama 2/6, kedua bersyarat 1/5.",
+      "o": [
+        [
+          "P(dua merah)=1/9",
+          "Ini dengan pengembalian."
+        ],
+        [
+          "P(merah pertama)=1/3",
+          ""
+        ],
+        [
+          "P(dua merah)=1/15",
+          ""
+        ],
+        [
+          "P(merah kedua jika pertama merah)=2/6",
+          "Komposisi berubah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "gabungan",
+      "q": "P(A)=0,4, P(B)=0,6, P(irisan)=0,2. Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Gabungan 0,8; hanya A 0,2.",
+      "o": [
+        [
+          "P(gabungan)=0,8",
+          ""
+        ],
+        [
+          "P(gabungan)=1",
+          "Irisan harus dikurangi."
+        ],
+        [
+          "P(hanya A)=0,2",
+          ""
+        ],
+        [
+          "P(hanya B)=0,6",
+          "Kurangi irisan 0,2 menjadi 0,4."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "bebas",
+      "q": "Jika A,B bebas P(A)=1/2, P(B)=1/4. Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Produk 1/8 dan gabungan 5/8.",
+      "o": [
+        [
+          "P(A∩B)=1/8",
+          ""
+        ],
+        [
+          "P(A∪B)=3/4",
+          "Kurangi 1/8."
+        ],
+        [
+          "P(B jika A)=1/4",
+          ""
+        ],
+        [
+          "A dan B saling lepas",
+          "Irisan positif."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Kegiatan prakarya menarik dua bola dari kantong berisi 4 merah dan 2 biru. Rancang perbandingan peluang dua biru dengan dan tanpa pengembalian.",
+      "a": {
+        "model_answer": "Dengan kembali (2/6)²=1/9; tanpa kembali 2/6×1/5=1/15. Jelaskan kondisi pengacakan dan komposisi kedua.",
+        "rubric": [
+          "Menghitung 1/9",
+          "Menghitung 1/15",
+          "Menjelaskan perubahan komposisi"
+        ]
+      },
+      "e": "Peluang bersyarat sesuai kondisi."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menjumlah peluang ikut klub A 0,6 dan B 0,5 menjadi 1,1. Jika irisan 0,3, nilai dan perbaiki.",
+      "a": {
+        "model_answer": "Irisan dihitung dua kali sehingga kurangi: 0,6+0,5−0,3=0,8. Peluang maksimal 1.",
+        "rubric": [
+          "Mengidentifikasi hitung ganda",
+          "Menghitung 0,8",
+          "Menjelaskan batas peluang"
+        ]
+      },
+      "e": "Gabungan inklusif mengurangi irisan."
+    }
+  ]
+}

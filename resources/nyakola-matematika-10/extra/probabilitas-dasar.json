@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Ruang sampel",
+          "p": [
+            "Tentukan percobaan dan hasil dasar terlebih dahulu; pada dua dadu gunakan pasangan terurut supaya hasil tidak tercampur."
+          ]
+        },
+        {
+          "h": "Peluang seragam",
+          "p": [
+            "Rumus banyak hasil kejadian dibagi total hanya berlaku jika hasil dasar sama mungkin. Model tidak seragam memerlukan bobot peluang."
+          ]
+        },
+        {
+          "h": "Komplemen",
+          "p": [
+            "Komplemen memuat semua hasil di luar kejadian. Jumlah kedua peluang satu; terkadang lebih mudah menghitung yang bukan kejadian."
+          ]
+        },
+        {
+          "h": "Pasti dan mustahil",
+          "p": [
+            "Dalam percobaan diskret berhingga yang seragam, kejadian kosong mustahil dan seluruh ruang sampel pasti. Bilangan peluang berada pada [0,1]."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kartu 1–12 ditarik seragam. Peluang kelipatan 4?",
+          "steps": [
+            "Hasil 4,8,12, total 3.",
+            "P=3/12."
+          ],
+          "ans": "1/4."
+        },
+        {
+          "q": "Dua dadu adil bebas, peluang jumlah 3?",
+          "steps": [
+            "Pasangan (1,2),(2,1).",
+            "Dua dari 36."
+          ],
+          "ans": "1/18."
+        }
+      ],
+      "life": "Undian giliran presentasi dengan kartu seragam dapat digunakan agar prosedur pemilihan adil, bukan untuk memprediksi hasil pasti."
+    },
+    {
+      "sections": [
+        {
+          "h": "Peluang dan hasil",
+          "p": [
+            "Peluang teoretis mengikuti model; frekuensi relatif diperoleh dari jumlah kemunculan yang dicatat dibagi total percobaan."
+          ]
+        },
+        {
+          "h": "Harapan",
+          "p": [
+            "N×P(A) adalah rata-rata jumlah kemunculan jika eksperimen diulang berkali-kali, bukan hasil yang dipaksa."
+          ]
+        },
+        {
+          "h": "Hukum bilangan besar",
+          "p": [
+            "Untuk percobaan bebas berpeluang tetap, frekuensi relatif cenderung dekat dengan peluang saat jumlah uji besar, namun tidak selalu makin dekat pada setiap langkah."
+          ]
+        },
+        {
+          "h": "Simulasi yang dapat diperiksa",
+          "p": [
+            "Benih tetap mengulang urutan acak semu agar perbandingan konsisten. Catat seluruh hasil dan gunakan urutan lain untuk memeriksa variasi."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Dalam 40 lemparan, gambar 19. Hitung rasio dan selisih dari 1/2.",
+          "steps": [
+            "Rasio 19/40=0,475.",
+            "Selisih 0,5−0,475."
+          ],
+          "ans": "0,025."
+        },
+        {
+          "q": "Peluang A 1/5, 250 percobaan. Harapan kemunculan?",
+          "steps": [
+            "N×P=250×1/5.",
+            "Frekuensi aktual bisa berbeda."
+          ],
+          "ans": "50."
+        }
+      ],
+      "life": "Praktikum koin di sekolah dapat memperlihatkan perbedaan prediksi matematis dan hasil nyata tanpa menyeleksi hasil percobaan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Gabungan dan irisan",
+          "p": [
+            "Gabungan mencakup setidaknya salah satu kejadian; irisan mencakup keduanya. Rumus gabungan mengurangi hitung ganda."
+          ]
+        },
+        {
+          "h": "Peluang bersyarat",
+          "p": [
+            "Setelah A diketahui, ruang sampel dibatasi pada hasil A. P(B jika A)=P(A∩B)/P(A) jika P(A)>0."
+          ]
+        },
+        {
+          "h": "Perkalian",
+          "p": [
+            "P(A∩B)=P(A)P(B jika A). Untuk kejadian bebas, faktor bersyarat sama dengan P(B)."
+          ]
+        },
+        {
+          "h": "Pengembalian",
+          "p": [
+            "Pengembalian dan pengacakan ulang memulihkan komposisi awal. Tanpa pengembalian, pembilang serta penyebut perlu diperbarui."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kotak 3 hijau, 5 putih. Peluang dua hijau tanpa pengembalian?",
+          "steps": [
+            "P pertama 3/8.",
+            "P kedua jika pertama hijau 2/7; kalikan."
+          ],
+          "ans": "3/28."
+        },
+        {
+          "q": "P(A)=0,35, P(B)=0,45, P(irisan)=0,15. Cari gabungan.",
+          "steps": [
+            "Jumlah awal 0,8.",
+            "Kurangi irisan 0,15."
+          ],
+          "ans": "0,65."
+        }
+      ],
+      "life": "Panitia dapat memahami overlap siswa yang mengikuti dua klub dengan aturan gabungan agar siswa yang sama tidak dihitung dua kali."
+    }
+  ]
+}

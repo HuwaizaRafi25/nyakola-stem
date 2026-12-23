@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Module;
 use App\Models\QuestionItem;
+use App\Support\TopicMap;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
@@ -48,7 +49,7 @@ class PackageImporter
                 $item = QuestionItem::updateOrCreate(
                     ['module_id' => $module->id, 'external_id' => $q['external_id']],
                     [
-                        'topic_index' => $q['topic_index'],
+                        'topic_index' => $q['topic_index'] ?? TopicMap::forPackage($module->code, $q['external_id'], $q['concept']),
                         'origin_phase' => $q['phase'],
                         'type' => 'mcq',
                         'stem' => $q['stem'],
