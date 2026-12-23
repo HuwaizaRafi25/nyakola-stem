@@ -1,0 +1,1309 @@
+{
+  "module": "M10-05",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "total",
+      "q": "Frekuensi empat kategori 7,5,4,9. Jumlah data?",
+      "a": {
+        "accepted": [
+          "25"
+        ],
+        "numeric": 25.0,
+        "tolerance": 0.001
+      },
+      "e": "7+5+4+9=25."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "relatif",
+      "q": "12 dari 48 siswa memilih bus. Frekuensi relatif dalam desimal?",
+      "a": {
+        "accepted": [
+          "0.25",
+          "1/4"
+        ],
+        "numeric": 0.25,
+        "tolerance": 0.001
+      },
+      "e": "12/48=0,25."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "persen",
+      "q": "21 dari 70 responden memilih jalan kaki. Persentase dalam angka (tanpa tanda %)?",
+      "a": {
+        "accepted": [
+          "30"
+        ],
+        "numeric": 30.0,
+        "tolerance": 0.001
+      },
+      "e": "21/70×100=30."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "hilang",
+      "q": "Total 40 siswa; kategori diketahui 11,9,8. Frekuensi kategori tersisa?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.001
+      },
+      "e": "40−28=12."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "bobot",
+      "q": "Jumlah buku: 1 buku untuk 4 siswa, 3 buku untuk 5 siswa. Total buku?",
+      "a": {
+        "accepted": [
+          "19"
+        ],
+        "numeric": 19.0,
+        "tolerance": 0.001
+      },
+      "e": "4×1+5×3=19."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "jenis",
+      "q": "Jenis makanan favorit adalah data kualitatif kategori.",
+      "a": "B",
+      "e": "Nilainya berupa kategori."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "frekuensi",
+      "q": "Jika nilai 4 muncul 3 kali, frekuensinya 4.",
+      "a": "S",
+      "e": "Frekuensinya 3."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "total",
+      "q": "Frekuensi 2,6,5 memiliki jumlah 13.",
+      "a": "B",
+      "e": "Jumlahkan ketiga frekuensi."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "histogram",
+      "q": "Histogram interval kontinu bersebelahan menggunakan batang terpisah dengan sela antar kelas.",
+      "a": "S",
+      "e": "Batang berdempetan untuk interval bersebelahan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "persen",
+      "q": "Persentase 10 dari 25 adalah 40%.",
+      "a": "B",
+      "e": "10/25×100=40."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "waktu",
+      "q": "Histogram frekuensi tetap menunjukkan urutan hari dari data suhu harian.",
+      "a": "S",
+      "e": "Distribusi tidak menyimpan urutan waktu."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sumbu",
+      "q": "Memotong sumbu diagram batang frekuensi dapat menyesatkan perbandingan tinggi.",
+      "a": "B",
+      "e": "Panjang batang semestinya dimulai dari nol."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "diagram",
+      "q": "Survei jenis buku favorit empat kategori. Diagram tepat?",
+      "a": "C",
+      "e": "Kategori nominal dibandingkan dengan batang.",
+      "o": [
+        [
+          "Grafik garis tanpa waktu",
+          "Kategori tidak berurutan waktu."
+        ],
+        [
+          "Histogram interval umur",
+          "Tidak cocok untuk kategori buku."
+        ],
+        [
+          "Diagram batang berlabel kategori dan frekuensi",
+          ""
+        ],
+        [
+          "Diagram tanpa sumbu",
+          "Skala tidak jelas."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "hist",
+      "q": "Dua interval sama lebar memiliki frekuensi 4 dan 12. Perbandingan tinggi histogram?",
+      "a": "B",
+      "e": "Lebar sama, tinggi sebanding frekuensi.",
+      "o": [
+        [
+          "1:1",
+          "Frekuensi berbeda."
+        ],
+        [
+          "1:3",
+          ""
+        ],
+        [
+          "3:1",
+          "Urutan terbalik."
+        ],
+        [
+          "4:1",
+          "12/4=3."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "interpretasi",
+      "q": "Frekuensi 8, 10, 2 dari 20 peserta. Kategori kedua berapa bagian?",
+      "a": "C",
+      "e": "10/20=1/2.",
+      "o": [
+        [
+          "2/20",
+          "Ini kategori terakhir."
+        ],
+        [
+          "20/10",
+          "Rasio terbalik."
+        ],
+        [
+          "1/2",
+          ""
+        ],
+        [
+          "10%",
+          "Frekuensi bukan persen."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "validasi",
+      "q": "Frekuensi tabel 12,7,9 tetapi total laporan 30. Langkah tepat?",
+      "a": "A",
+      "e": "Jumlah baris 28, ada selisih 2.",
+      "o": [
+        [
+          "Periksa dua data yang belum tercatat atau total laporan",
+          ""
+        ],
+        [
+          "Hapus kategori terakhir",
+          "Menghilangkan data."
+        ],
+        [
+          "Gunakan 30 tanpa memeriksa",
+          "Persentase keliru."
+        ],
+        [
+          "Tambah 2 sembarang",
+          "Tidak berdasarkan sumber."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "jenis",
+      "q": "Jumlah saudara 0,1,2,3. Jenis data?",
+      "a": "D",
+      "e": "Berupa hitungan bulat.",
+      "o": [
+        [
+          "Nominal",
+          "Angka menunjukkan banyak."
+        ],
+        [
+          "Kualitatif ordinal",
+          "Ini hitungan numerik."
+        ],
+        [
+          "Kontinu",
+          "Tidak dapat pecahan saudara."
+        ],
+        [
+          "Kuantitatif diskret",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "frekuensi",
+      "q": "Data nilai 2 muncul 5 kali, 4 muncul 3 kali. Jumlah pengamatan dan jumlah nilai?",
+      "a": "B",
+      "e": "5+3=8; 2×5+4×3=22.",
+      "o": [
+        [
+          "22 dan 8",
+          "Tertukar."
+        ],
+        [
+          "8 dan 22",
+          ""
+        ],
+        [
+          "8 dan 8",
+          "Jumlah nilai berbeda."
+        ],
+        [
+          "6 dan 22",
+          "Kategori bukan banyak observasi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "data",
+      "q": "Tabel olahraga: bola voli 8, basket 6, badminton 6. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Total 20; voli 40%.",
+      "o": [
+        [
+          "Total 20",
+          ""
+        ],
+        [
+          "Basket 6%",
+          "6/20=30%."
+        ],
+        [
+          "Badminton lebih sering dari basket",
+          "Frekuensi sama."
+        ],
+        [
+          "Voli 40%",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "relatif",
+      "q": "Frekuensi 4,8,8. Pilih benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Total 20 dan proporsi 20%,40%,40%.",
+      "o": [
+        [
+          "Total 16",
+          "Total 20."
+        ],
+        [
+          "Kategori 2 dan 3 sama",
+          ""
+        ],
+        [
+          "Kategori kedua 8%",
+          "8/20=40%."
+        ],
+        [
+          "Kategori pertama 20%",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "diagram",
+      "q": "Pilih visualisasi yang sesuai tujuan.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Gunakan jenis grafik sesuai struktur data.",
+      "o": [
+        [
+          "Garis waktu untuk hobi acak",
+          "Hobi tidak punya waktu berurutan."
+        ],
+        [
+          "Histogram untuk label warna",
+          "Warna bukan interval numerik."
+        ],
+        [
+          "Histogram untuk distribusi interval berat",
+          ""
+        ],
+        [
+          "Diagram garis untuk tren suhu harian",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "tabel",
+      "q": "Jumlah buku 1,2,4 dengan frekuensi 3,5,2. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Total 10 siswa, total 21 buku.",
+      "o": [
+        [
+          "Total buku 10",
+          "Jumlah buku 3+10+8=21."
+        ],
+        [
+          "Kategori 2 buku paling sering",
+          ""
+        ],
+        [
+          "Banyak siswa 10",
+          ""
+        ],
+        [
+          "Frekuensi 4 buku adalah 4",
+          "Frekuensinya 2."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "OSIS ingin memilih tema kegiatan dari tiga opsi. Rancang pengumpulan data dan penyajiannya agar satu siswa satu pilihan.",
+      "a": {
+        "model_answer": "Buat daftar responden, satu jawaban per siswa, kategorikan, hitung frekuensi dan persentase, cek total lalu gambar batang dari nol.",
+        "rubric": [
+          "Menentukan metode satu suara",
+          "Menyusun tabel frekuensi dan persentase",
+          "Menentukan diagram dan pengecekan total"
+        ]
+      },
+      "e": "Desain data harus transparan."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Laporan kelas menyebut 15 dari 30 siswa memilih tema A berarti 15%. Nilai laporan dan buat perbaikan.",
+      "a": {
+        "model_answer": "15 merupakan frekuensi. Persentase 15/30×100=50%; label harus membedakan orang dan persen.",
+        "rubric": [
+          "Membedakan frekuensi dan persen",
+          "Menghitung 50%",
+          "Mengusulkan label yang benar"
+        ]
+      },
+      "e": "Frekuensi relatif memakai total."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "mean",
+      "q": "Mean data 6,8,10,12,14?",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10.0,
+        "tolerance": 0.001
+      },
+      "e": "Jumlah 50/5=10."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "median",
+      "q": "Median data 3,12,5,9?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.001
+      },
+      "e": "Urut 3,5,9,12; rata tengah 7."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "modus",
+      "q": "Modus data 8,4,8,7,8,4?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.001
+      },
+      "e": "8 muncul tiga kali."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "bobot",
+      "q": "Nilai 30 muncul 2 kali, 50 muncul 3 kali. Mean?",
+      "a": {
+        "accepted": [
+          "42"
+        ],
+        "numeric": 42.0,
+        "tolerance": 0.001
+      },
+      "e": "210/5=42."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "hilang",
+      "q": "Empat angka memiliki mean 9; tiga angka 7,8,10. Angka keempat?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.001
+      },
+      "e": "36−25=11."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "median",
+      "q": "Median mensyaratkan data diurutkan.",
+      "a": "B",
+      "e": "Median didasarkan pada posisi tengah."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "mean",
+      "q": "Mean selalu sama dengan salah satu data.",
+      "a": "S",
+      "e": "Misalnya 2 dan 3 memiliki mean 2,5."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "modus",
+      "q": "Data 2,2,5,5,7 mempunyai modus 2 dan 5.",
+      "a": "B",
+      "e": "Keduanya berfrekuensi 2."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "pencilan",
+      "q": "Data 1,2,3,4,100 memiliki median berubah bila 100 diganti 200.",
+      "a": "S",
+      "e": "Nilai tengah tetap 3."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "pergeseran",
+      "q": "Jika setiap data ditambah 3, mean bertambah 3.",
+      "a": "B",
+      "e": "Jumlah bertambah 3n."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "bobot",
+      "q": "Mean kelompok 10 orang bernilai 60 dan 30 orang bernilai 80 selalu 70.",
+      "a": "S",
+      "e": "Mean berbobot (600+2400)/40=75."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "median",
+      "q": "Median 4,6,8,10 adalah 7.",
+      "a": "B",
+      "e": "Dua tengah 6 dan 8."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "pilih",
+      "q": "Pendapatan harian 30,32,35,35,500 (ribu). Ukuran pusat tahan pencilan?",
+      "a": "B",
+      "e": "Posisi tengah tetap.",
+      "o": [
+        [
+          "Maksimum 500",
+          "Bukan pusat."
+        ],
+        [
+          "Median 35",
+          ""
+        ],
+        [
+          "Mean 126,4",
+          "Dipengaruhi 500."
+        ],
+        [
+          "Minimum 30",
+          "Bukan pusat."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "bobot",
+      "q": "Nilai 70 untuk 3 siswa dan 90 untuk 7 siswa. Mean kelas?",
+      "a": "B",
+      "e": "(210+630)/10=84.",
+      "o": [
+        [
+          "90",
+          "Hanya nilai dominan."
+        ],
+        [
+          "84",
+          ""
+        ],
+        [
+          "840",
+          "Belum dibagi 10."
+        ],
+        [
+          "80",
+          "Bobot berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "median",
+      "q": "Data 13,4,9,7,5. Median?",
+      "a": "A",
+      "e": "Urut 4,5,7,9,13.",
+      "o": [
+        [
+          "7",
+          ""
+        ],
+        [
+          "9",
+          "Urutan asli tidak digunakan."
+        ],
+        [
+          "5",
+          "Ini nilai kedua."
+        ],
+        [
+          "13",
+          "Maksimum."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "perubahan",
+      "q": "Data 2,4,4,6. Tambah satu data 9. Mean baru?",
+      "a": "D",
+      "e": "Jumlah 16+9=25 dibagi 5.",
+      "o": [
+        [
+          "9",
+          "Data baru saja."
+        ],
+        [
+          "4",
+          "Mean lama."
+        ],
+        [
+          "6,25",
+          "Masih membagi 4."
+        ],
+        [
+          "5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "modus",
+      "q": "Survei warna: 7 hijau, 4 merah, 6 biru. Ukuran pusat yang bermakna?",
+      "a": "A",
+      "e": "Kategori paling sering.",
+      "o": [
+        [
+          "Modus hijau",
+          ""
+        ],
+        [
+          "Median warna tanpa urutan",
+          "Tidak ada urutan kategori."
+        ],
+        [
+          "Mean warna",
+          "Kategori bukan numerik."
+        ],
+        [
+          "Modus merah",
+          "Frekuensi 4 lebih rendah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "pusat",
+      "q": "Data 2,4,4,10. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Mean 5, median 4, modus 4.",
+      "o": [
+        [
+          "Modus 10",
+          "4 paling sering."
+        ],
+        [
+          "Mean 5",
+          ""
+        ],
+        [
+          "Median 4",
+          ""
+        ],
+        [
+          "Mean 4",
+          "Jumlah 20 dibagi 4."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "bobot",
+      "q": "Nilai 20 (1 orang) dan 40 (3 orang). Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Total 140 dibagi 4=35.",
+      "o": [
+        [
+          "Mean 35",
+          ""
+        ],
+        [
+          "Median 20",
+          "Dua tengah 40."
+        ],
+        [
+          "Modus 40",
+          ""
+        ],
+        [
+          "Mean 30",
+          "Bobot tidak sama."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "ekstrem",
+      "q": "Data 3,5,5,6,11 menjadi 3,5,5,6,31. Pilih benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Mean bertambah 4, median dan modus tetap.",
+      "o": [
+        [
+          "Mean naik 4",
+          ""
+        ],
+        [
+          "Median tetap 5",
+          ""
+        ],
+        [
+          "Jumlah data berubah",
+          "Tetap 5."
+        ],
+        [
+          "Modus menjadi 31",
+          "31 hanya sekali."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "pergeseran",
+      "q": "Setiap nilai 5,7,7 ditambah 2. Pilih benar.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Data baru 7,9,9.",
+      "o": [
+        [
+          "Median tetap 7",
+          "Median baru 9."
+        ],
+        [
+          "Jumlah bertambah 2",
+          "Bertambah 6."
+        ],
+        [
+          "Modus baru 9",
+          ""
+        ],
+        [
+          "Mean naik 2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Siswa mencatat perjalanan 12,14,15,16,70 menit. Rancang ringkasan pusat yang jujur dan jelaskan mengapa waktu 70 tidak otomatis dibuang.",
+      "a": {
+        "model_answer": "Mean=127/5=25,4; median 15. Laporkan keduanya, periksa penyebab waktu 70 tanpa menghapus tanpa bukti.",
+        "rubric": [
+          "Menghitung mean dan median",
+          "Menjelaskan pengaruh ekstrem",
+          "Mengusulkan pemeriksaan data"
+        ]
+      },
+      "e": "Ringkasan dan data ekstrem sama penting."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Guru menggabungkan dua kelompok, 5 siswa mean 80 dan 15 siswa mean 60. Teman memakai mean 70. Perbaiki.",
+      "a": {
+        "model_answer": "Total 400+900=1300; 20 siswa; mean 65. Rata-rata kelompok tanpa bobot menganggap ukuran sama.",
+        "rubric": [
+          "Menghitung total berbobot",
+          "Menentukan 65",
+          "Menjelaskan perbedaan ukuran kelompok"
+        ]
+      },
+      "e": "Bobot adalah banyak observasi."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "jangkauan",
+      "q": "Jangkauan 9,12,13,20?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.001
+      },
+      "e": "20−9=11."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "iqr",
+      "q": "Q1=5, Q3=14. IQR?",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.001
+      },
+      "e": "14−5=9."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "varians",
+      "q": "Populasi 1,5, mean 3. Varians?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "((−2)²+2²)/2=4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "sd",
+      "q": "Jika varians populasi 2,25 cm², simpangan baku dalam cm?",
+      "a": {
+        "accepted": [
+          "1.5"
+        ],
+        "numeric": 1.5,
+        "tolerance": 0.001
+      },
+      "e": "√2,25=1,5."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "kuartil",
+      "q": "Data 1,3,5,7,9,11,13,15. Q3 metode median separuh?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.001
+      },
+      "e": "Median atas (11+13)/2=12."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "range",
+      "q": "Jangkauan ditentukan maksimum dikurangi minimum.",
+      "a": "B",
+      "e": "Mengukur lebar keseluruhan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "varians",
+      "q": "Varians populasi 2,2,2 selalu nol.",
+      "a": "B",
+      "e": "Semua deviasi nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "sd",
+      "q": "Simpangan baku adalah kuadrat varians.",
+      "a": "S",
+      "e": "Akar varians."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "pergeseran",
+      "q": "Jika semua data dikurangi 4, jangkauan tetap.",
+      "a": "B",
+      "e": "Selisih ekstrem tetap."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "skala",
+      "q": "Mengalikan semua nilai dengan 3 membuat varians tiga kali.",
+      "a": "S",
+      "e": "Deviasi dikali 3; kuadratnya sembilan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "akurasi",
+      "q": "SD kecil menjamin pengukuran tanpa bias.",
+      "a": "S",
+      "e": "Konsistensi tidak otomatis akurasi."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "iqr",
+      "q": "Jika Q1=4 dan Q3=10, IQR=6.",
+      "a": "B",
+      "e": "10−4=6."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "sebaran",
+      "q": "A={4,6,6,8}, B={2,6,6,10}. Mana lebih menyebar?",
+      "a": "A",
+      "e": "Range 8 versus 4; varians B lebih besar.",
+      "o": [
+        [
+          "B",
+          ""
+        ],
+        [
+          "A",
+          "Range A lebih kecil."
+        ],
+        [
+          "Tidak dapat dibandingkan",
+          "Range dapat dibandingkan."
+        ],
+        [
+          "Sama karena mean 6",
+          "Pusat tidak menentukan spread."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "kuartil",
+      "q": "Data 2,6,8,10,12,16. Q1 dan Q3 metode median separuh?",
+      "a": "B",
+      "e": "Median kelompok bawah 6, atas 12.",
+      "o": [
+        [
+          "6 dan 16",
+          "Q3 bukan maksimum."
+        ],
+        [
+          "6 dan 12",
+          ""
+        ],
+        [
+          "8 dan 10",
+          "Ini dua tengah."
+        ],
+        [
+          "2 dan 16",
+          "Ini min maks."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "varians",
+      "q": "Populasi 3,5,7. Varians?",
+      "a": "D",
+      "e": "Mean 5, deviasi kuadrat 4+0+4 dibagi 3.",
+      "o": [
+        [
+          "8",
+          "Belum dibagi 3."
+        ],
+        [
+          "4",
+          "Pembagi sampel n−1, bukan populasi."
+        ],
+        [
+          "0",
+          "Deviasi bertanda saling hapus, bukan kuadrat."
+        ],
+        [
+          "8/3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "skala",
+      "q": "SD data semula 2 cm; angka dikalikan 4. SD baru?",
+      "a": "C",
+      "e": "SD dikali faktor mutlak 4.",
+      "o": [
+        [
+          "16 cm",
+          "Bukan kuadrat untuk SD."
+        ],
+        [
+          "6 cm",
+          "Bukan dijumlah."
+        ],
+        [
+          "8 cm",
+          ""
+        ],
+        [
+          "2 cm",
+          "Ini berlaku untuk penambahan tetap."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "interpretasi",
+      "q": "Kotak plot A lebih sempit daripada B (IQR 3 vs 8). Apa informasi tepat?",
+      "a": "D",
+      "e": "IQR mengukur lebar tengah.",
+      "o": [
+        [
+          "A pasti range lebih kecil",
+          "Min maks mungkin jauh."
+        ],
+        [
+          "A pasti tanpa pencilan",
+          "Tidak bisa disimpulkan."
+        ],
+        [
+          "A pasti mean lebih kecil",
+          "IQR tidak menentukan mean."
+        ],
+        [
+          "Separuh tengah A lebih rapat menurut IQR",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "range",
+      "q": "Data 3,5,5,7. Pilih benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Mean 5, range 4, varians populasi 2.",
+      "o": [
+        [
+          "Varians 4",
+          "(4+0+0+4)/4=2."
+        ],
+        [
+          "Jangkauan 4",
+          ""
+        ],
+        [
+          "Median 7",
+          "Median 5."
+        ],
+        [
+          "Mean 5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "skala",
+      "q": "Semua nilai ditambah 10. Pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Posisi bergeser, sebaran tetap.",
+      "o": [
+        [
+          "Mean naik 10",
+          ""
+        ],
+        [
+          "IQR turun 10",
+          "Selisih kuartil tetap."
+        ],
+        [
+          "SD tetap",
+          ""
+        ],
+        [
+          "Range naik 10",
+          "Selisih ekstrem tetap."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "kuartil",
+      "q": "Data 2,4,6,8,10,12; metode median separuh. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Q1=4, Q3=10, IQR=6.",
+      "o": [
+        [
+          "IQR=6",
+          ""
+        ],
+        [
+          "Median=6",
+          "Dua tengah 6 dan 8 memberi 7."
+        ],
+        [
+          "Q3=12",
+          "Maksimum bukan median separuh."
+        ],
+        [
+          "Q1=4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "populasi",
+      "q": "Data 1,3,5 merupakan seluruh populasi. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Mean 3 dan varians 8/3.",
+      "o": [
+        [
+          "Mean 3",
+          ""
+        ],
+        [
+          "Varians 4",
+          "Pembagi harus N=3."
+        ],
+        [
+          "SD 8/3",
+          "Harus diakar."
+        ],
+        [
+          "Varians 8/3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Kelompok A mengukur panjang 9,10,10,11 cm, kelompok B 7,10,10,13 cm. Buat perbandingan pusat dan sebaran, rekomendasikan cara memilih pengukuran konsisten.",
+      "a": {
+        "model_answer": "Mean keduanya 10; range A=2, B=6; varians A=0,5, B=4,5. A lebih konsisten; akurasi perlu panjang acuan.",
+        "rubric": [
+          "Menghitung dua mean",
+          "Menghitung ukuran sebaran",
+          "Membedakan konsistensi dan akurasi"
+        ]
+      },
+      "e": "Pusat sama tidak berarti variasi sama."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menjumlah deviasi −3,0,0,3 menjadi nol lalu menyebut tidak ada penyebaran. Jelaskan perbaikan.",
+      "a": {
+        "model_answer": "Deviasi bertanda memang nol. Kuadrat 9,0,0,9 memberi varians populasi 18/4=4,5, SD √4,5.",
+        "rubric": [
+          "Menjelaskan pembatalan tanda",
+          "Menghitung varians 4,5",
+          "Menjelaskan SD atau penyebaran positif"
+        ]
+      },
+      "e": "Kuadrat mencegah deviasi saling meniadakan."
+    }
+  ]
+}

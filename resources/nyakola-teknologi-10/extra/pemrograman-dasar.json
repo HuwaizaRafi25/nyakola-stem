@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Tipe mengubah arti",
+          "p": [
+            "Dua teks '2' + '3' membentuk '23'. Dua bilangan 2 + 3 menghasilkan 5. Menambahkan teks dan bilangan secara langsung memicu kesalahan tipe dalam Python."
+          ]
+        },
+        {
+          "h": "Data masukan",
+          "p": [
+            "input() mengembalikan teks. Untuk masukan berupa digit yang sah, int('12') mengubahnya menjadi bilangan 12. Teks seperti 'dua' tidak dapat langsung dikonversi dengan int."
+          ]
+        },
+        {
+          "h": "Nama dan urutan",
+          "p": [
+            "Python membedakan stok dan Stok. Membaca nama yang belum pernah diisi akan gagal. Menyalin bilangan ke nama kedua tidak membuat nama kedua ikut berubah saat nama pertama diisi ulang."
+          ]
+        },
+        {
+          "h": "Perhitungan",
+          "p": [
+            "Perkalian memakai * dan dikerjakan sebelum + atau -. Gunakan kurung untuk mengubah urutan. print menampilkan hasil tanpa mengubah variabel."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Apa keluaran x = 6 lalu y = x lalu x = 2 lalu print(y)?",
+          "steps": [
+            "Saat y diisi, x bernilai 6.",
+            "Penugasan berikutnya hanya mengganti x."
+          ],
+          "ans": "6."
+        },
+        {
+          "q": "Berapa int('4') + 2 * 3?",
+          "steps": [
+            "Konversi '4' menjadi 4.",
+            "Kalikan 2 dengan 3 sebelum menjumlahkan."
+          ],
+          "ans": "10."
+        }
+      ],
+      "life": "Catatan stok bibit cabai di kebun kelas perlu membedakan jumlah bibit dan kode petak '007' yang harus tetap berupa teks."
+    },
+    {
+      "sections": [
+        {
+          "h": "Mengapa memakai dua tanda sama?",
+          "p": [
+            "Satu = mengisi variabel. Dua == membandingkan nilai. Kondisi stok == 0 mendeteksi tepat nol. Tanda != berarti tidak sama."
+          ]
+        },
+        {
+          "h": "Membaca blok",
+          "p": [
+            "Bayangkan garis vertikal di awal if dan else. Baris menjorok berada di dalam blok. Jika print kedua kembali rata kiri, perintah itu berjalan pada kedua hasil kondisi."
+          ]
+        },
+        {
+          "h": "Satu atau dua keputusan?",
+          "p": [
+            "Dua if terpisah memeriksa dua kondisi secara mandiri. Keduanya bisa benar sekaligus. Dengan satu if dan else hanya satu cabang terpilih."
+          ]
+        },
+        {
+          "h": "Menguji syarat",
+          "p": [
+            "Catat dahulu keluaran yang diharapkan. Pilih kasus di kedua sisi dan tepat pada batas. Jika harapan berbeda dari program, periksa tanda dan isi blok secara terpisah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Jika stok <= 2 memicu PESAN, apa hasil untuk 2 dan 3?",
+          "steps": [
+            "Dua sama dengan batas sehingga diterima.",
+            "Tiga melampaui batas."
+          ],
+          "ans": "PESAN lalu CUKUP."
+        },
+        {
+          "q": "Kapan stok < 8 dan stok <= 7 sama?",
+          "steps": [
+            "Periksa 7 dan 8.",
+            "Tidak ada bilangan bulat di antaranya, tetapi ada 7,5."
+          ],
+          "ans": "Setara pada stok bulat."
+        }
+      ],
+      "life": "Pengurus kebun sekolah di Lembang bisa menguji ambang stok dengan kartu angka sebelum memasang program pada pencatat persediaan."
+    },
+    {
+      "sections": [
+        {
+          "h": "Batas range",
+          "p": [
+            "range(2, 5) memberi 2, 3, 4. Batas akhir tidak disertakan. range(1, 7, 2) bergerak dua langkah dan menghasilkan 1, 3, 5."
+          ]
+        },
+        {
+          "h": "Nilai atau nomor?",
+          "p": [
+            "Pada for x in [4, 8], x langsung berisi 4 lalu 8. Pada for i in range(2), i berisi 0 lalu 1. Jangan menambahkan nomor baris jika yang diminta hasil panen."
+          ]
+        },
+        {
+          "h": "Memeriksa total",
+          "p": [
+            "Setelah dua putaran, total seharusnya sama dengan jumlah dua nilai pertama. Cari saat pertama jumlah sementara berbeda dari harapan untuk menemukan kesalahan."
+          ]
+        },
+        {
+          "h": "Posisi tampilan",
+          "p": [
+            "Jika print menjorok di dalam perulangan, setiap hasil sementara ditampilkan. Di luar perulangan, satu hasil akhir ditampilkan. Bentuk total += x di sini sama dengan total = total + x."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Jumlahkan nilai pada range(1, 5).",
+          "steps": [
+            "Tuliskan 1, 2, 3, 4.",
+            "Jumlah sementara 1, 3, 6, 10."
+          ],
+          "ans": "10."
+        },
+        {
+          "q": "Apa hasil jika total = x pada tiap putaran untuk [3, 7, 2]?",
+          "steps": [
+            "Nilai lama diganti.",
+            "Total menjadi 3 lalu 7 lalu 2."
+          ],
+          "ans": "2, bukan jumlah 12."
+        }
+      ],
+      "life": "Tim kebun sekolah dapat mencatat panen kangkung per bedeng lalu menghitung total dengan satu perulangan."
+    }
+  ]
+}

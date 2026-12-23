@@ -1,0 +1,1315 @@
+{
+  "module": "M10-04",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "sin",
+      "q": "Sisi depan 9 dan miring 15. Nilai sinus dalam desimal?",
+      "a": {
+        "accepted": [
+          "0.6",
+          "3/5"
+        ],
+        "numeric": 0.6,
+        "tolerance": 0.001
+      },
+      "e": "9/15=0,6."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "cos",
+      "q": "Sisi samping 24 dan miring 25. Nilai cosinus?",
+      "a": {
+        "accepted": [
+          "0.96",
+          "24/25"
+        ],
+        "numeric": 0.96,
+        "tolerance": 0.001
+      },
+      "e": "24/25=0,96."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "tan",
+      "q": "Sisi depan 7 dan samping 24. Nilai tangen?",
+      "a": {
+        "accepted": [
+          "0.29166667",
+          "0.292",
+          "7/24"
+        ],
+        "numeric": 0.2916666666666667,
+        "tolerance": 0.001
+      },
+      "e": "7/24."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "istimewa",
+      "q": "Panjang miring 18 cm dan sudut 30°. Panjang depan (cm)?",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.001
+      },
+      "e": "18×1/2=9."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pythagoras",
+      "q": "Sisi depan 12 cm dan samping 16 cm. Miring (cm)?",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.001
+      },
+      "e": "√(144+256)=20."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "acuan",
+      "q": "Sisi depan ditentukan relatif terhadap sudut acuan.",
+      "a": "B",
+      "e": "Berganti sudut lancip dapat menukar depan dan samping."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "sisi",
+      "q": "Sisi miring segitiga siku-siku selalu di depan sudut 90°.",
+      "a": "B",
+      "e": "Ini sisi terpanjang."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "tan",
+      "q": "Jika depan=6 dan samping=8, tan=8/6.",
+      "a": "S",
+      "e": "Tangen depan/samping=6/8."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sebangun",
+      "q": "Perbesaran segitiga dua kali mengubah sin sudut yang sama menjadi dua kali.",
+      "a": "S",
+      "e": "Rasio tetap."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sudut",
+      "q": "Untuk miring tetap, sisi depan sudut 60° lebih panjang dari depan 30°.",
+      "a": "B",
+      "e": "√3/2>1/2."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "komplemen",
+      "q": "Pada sudut lancip A dan B yang saling komplemen, sin A=cos B.",
+      "a": "B",
+      "e": "Depan A menjadi samping B."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "batas",
+      "q": "Sin sudut lancip dapat melebihi 1.",
+      "a": "S",
+      "e": "Sisi depan lebih pendek dari miring."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "pilihan",
+      "q": "Diketahui sisi depan dan sudut, ingin mencari miring. Rumus?",
+      "a": "D",
+      "e": "Sin=depan/miring.",
+      "o": [
+        [
+          "miring=depan×tan θ",
+          "Tan tidak memakai miring."
+        ],
+        [
+          "miring=depan×sin θ",
+          "Perlu membagi."
+        ],
+        [
+          "miring=depan/cos θ",
+          "Cos memakai samping."
+        ],
+        [
+          "miring=depan/sin θ",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "rasio",
+      "q": "Segitiga sisi 5,12,13; depan A=12. cos A?",
+      "a": "C",
+      "e": "Samping 5.",
+      "o": [
+        [
+          "12/5",
+          "Ini tangen."
+        ],
+        [
+          "12/13",
+          "Ini sinus."
+        ],
+        [
+          "5/13",
+          ""
+        ],
+        [
+          "13/5",
+          "Rasio terbalik."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "sudut",
+      "q": "Segitiga miring 8, samping 4. Sudut lancip?",
+      "a": "A",
+      "e": "Cos=4/8=1/2.",
+      "o": [
+        [
+          "60°",
+          ""
+        ],
+        [
+          "30°",
+          "Cos 30°=√3/2."
+        ],
+        [
+          "90°",
+          "Sudut acuan lancip."
+        ],
+        [
+          "45°",
+          "Cos 45°=√2/2."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "skala",
+      "q": "Segitiga 7-24-25 diperbesar tiga kali. Jika depan 7, sinus baru?",
+      "a": "A",
+      "e": "21/75 menyederhana 7/25.",
+      "o": [
+        [
+          "7/25",
+          ""
+        ],
+        [
+          "7/75",
+          "Depan juga membesar."
+        ],
+        [
+          "21/25",
+          "Miring juga membesar."
+        ],
+        [
+          "3×7/25",
+          "Rasio tidak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "acuan",
+      "q": "Untuk segitiga 8-15-17 dengan depan A=15, tan sudut lancip lain?",
+      "a": "D",
+      "e": "Depan dan samping bertukar.",
+      "o": [
+        [
+          "15/8",
+          "Ini tangen A."
+        ],
+        [
+          "15/17",
+          "Ini cosinus sudut lain."
+        ],
+        [
+          "8/17",
+          "Ini sinus sudut lain."
+        ],
+        [
+          "8/15",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Sisi miring 10 dan sudut 45°. Dua sisi lainnya?",
+      "a": "C",
+      "e": "Sin dan cos 45°=√2/2.",
+      "o": [
+        [
+          "5 dan 5",
+          "Jumlah kuadrat hanya 50."
+        ],
+        [
+          "10√2 dan 10√2",
+          "Sisi tegak melebihi miring."
+        ],
+        [
+          "5√2 dan 5√2",
+          ""
+        ],
+        [
+          "10 dan 10",
+          "Miring menjadi 10√2."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "rasio",
+      "q": "Segitiga 9-12-15 dengan depan A=9. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "sin 3/5, cos 4/5, tan 3/4.",
+      "o": [
+        [
+          "cos A=4/5",
+          ""
+        ],
+        [
+          "tan A=4/3",
+          "Rasio terbalik."
+        ],
+        [
+          "miring=12",
+          "Miring 15."
+        ],
+        [
+          "sin A=3/5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "komplemen",
+      "q": "Pilih persamaan benar untuk sudut lancip A dan B saling komplemen.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Rasio depan dan samping bertukar.",
+      "o": [
+        [
+          "tan A=tan B selalu",
+          "Hanya bila A=B=45°."
+        ],
+        [
+          "cos A=sin B",
+          ""
+        ],
+        [
+          "sin A=cos B",
+          ""
+        ],
+        [
+          "A+B=180°",
+          "Jumlah 90°."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Miring 12 dan θ=60°. Pilih benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Depan 6√3, samping 6.",
+      "o": [
+        [
+          "Depan 6√3",
+          ""
+        ],
+        [
+          "Depan 6",
+          "Ini samping."
+        ],
+        [
+          "Tan θ=1",
+          "Tan 60°=√3."
+        ],
+        [
+          "Samping 6",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "cek",
+      "q": "Sebuah segitiga siku-siku memiliki sisi depan 15, samping 20. Pilih benar.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Miring 25 dengan Pythagoras.",
+      "o": [
+        [
+          "cos=15/25",
+          "Ini sinus."
+        ],
+        [
+          "Miring 35",
+          "Tidak menjumlah langsung."
+        ],
+        [
+          "sin=3/5",
+          ""
+        ],
+        [
+          "tan=3/4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Buat model segitiga dari karton dengan miring 20 cm dan sudut 60°. Rancang cara menentukan ukuran tegak dan mendatar serta cek.",
+      "a": {
+        "model_answer": "Depan 20 sin60°=10√3 cm, samping 20 cos60°=10 cm. Kuadrat keduanya 300+100=400.",
+        "rubric": [
+          "Memilih sin dan cos",
+          "Menghitung kedua panjang",
+          "Mengecek Pythagoras"
+        ]
+      },
+      "e": "Model karton mengikuti rasio geometri."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman memilih tangen untuk langsung menentukan tinggi dari miring dan sudut. Tinjau langkahnya.",
+      "a": {
+        "model_answer": "Tangen menghubungkan depan dan samping, bukan miring. Gunakan depan=miring×sin sudut atau cari samping dulu.",
+        "rubric": [
+          "Mengidentifikasi sisi yang diketahui",
+          "Menjelaskan tangen",
+          "Memberi rumus sinus"
+        ]
+      },
+      "e": "Rasio dipilih sesuai pasangan sisi."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "radian",
+      "q": "Ubah 120° ke radian dan jawab koefisien π saja.",
+      "a": {
+        "accepted": [
+          "0.66666667",
+          "0.667",
+          "2/3"
+        ],
+        "numeric": 0.6666666666666666,
+        "tolerance": 0.001
+      },
+      "e": "120/180=2/3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "cos",
+      "q": "Hitung cos 180°.",
+      "a": {
+        "accepted": [
+          "-1"
+        ],
+        "numeric": -1.0,
+        "tolerance": 0.001
+      },
+      "e": "Koordinat x pada 180° adalah −1."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "sin",
+      "q": "Hitung sin 330°.",
+      "a": {
+        "accepted": [
+          "-0.5",
+          "-1/2"
+        ],
+        "numeric": -0.5,
+        "tolerance": 0.001
+      },
+      "e": "Kuadran IV, acuan 30°."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "tan",
+      "q": "Hitung tan 135°.",
+      "a": {
+        "accepted": [
+          "-1"
+        ],
+        "numeric": -1.0,
+        "tolerance": 0.001
+      },
+      "e": "Kuadran II, acuan 45°."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "konversi",
+      "q": "Ubah 5π/6 radian ke derajat.",
+      "a": {
+        "accepted": [
+          "150"
+        ],
+        "numeric": 150.0,
+        "tolerance": 0.001
+      },
+      "e": "5×180/6=150."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "putaran",
+      "q": "360° sama dengan 2π radian.",
+      "a": "B",
+      "e": "Satu putaran penuh."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "kuadran",
+      "q": "Sin 225° positif.",
+      "a": "S",
+      "e": "Kuadran III memiliki y negatif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "sumbu",
+      "q": "Cos 270°=0.",
+      "a": "B",
+      "e": "Titik di sumbu y."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "periodik",
+      "q": "Sin 390° sama dengan sin 30°.",
+      "a": "B",
+      "e": "Selisih satu putaran."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "identitas",
+      "q": "Sin²θ+cos²θ=2 untuk sudut 45°.",
+      "a": "S",
+      "e": "Jumlah kuadrat selalu 1."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "tan",
+      "q": "Tan 270° terdefinisi karena sin 270°=−1.",
+      "a": "S",
+      "e": "Cos=0 sehingga pembagian nol."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "acuan",
+      "q": "Sudut 300° memiliki acuan 60°.",
+      "a": "B",
+      "e": "360−300=60°."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "kuadran",
+      "q": "Cos 120° bernilai?",
+      "a": "C",
+      "e": "Acuan 60°, kuadran II.",
+      "o": [
+        [
+          "0",
+          "Cos nol di 90°/270°."
+        ],
+        [
+          "−√3/2",
+          "Magnitudo tertukar."
+        ],
+        [
+          "−1/2",
+          ""
+        ],
+        [
+          "1/2",
+          "Tanda salah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "identitas",
+      "q": "Sin θ=−5/13, θ kuadran IV. Cos θ?",
+      "a": "B",
+      "e": "Cos positif dan kuadrat 144/169.",
+      "o": [
+        [
+          "5/13",
+          "Magnitudo salah."
+        ],
+        [
+          "12/13",
+          ""
+        ],
+        [
+          "8/13",
+          "Identitas tidak terpenuhi."
+        ],
+        [
+          "−12/13",
+          "Tanda salah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "radian",
+      "q": "3π/2 radian berada pada?",
+      "a": "A",
+      "e": "3×90=270°.",
+      "o": [
+        [
+          "Sumbu y negatif",
+          ""
+        ],
+        [
+          "Sumbu x positif",
+          "Itu 0°."
+        ],
+        [
+          "Kuadran III",
+          "270° berada di sumbu."
+        ],
+        [
+          "Sumbu y positif",
+          "Itu 90°."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "periodik",
+      "q": "Sudut −30° memiliki titik sama dengan?",
+      "a": "D",
+      "e": "Tambah 360°. ",
+      "o": [
+        [
+          "150°",
+          "Titik berbeda."
+        ],
+        [
+          "210°",
+          "Titik berbeda."
+        ],
+        [
+          "30°",
+          "Tanda y berbeda."
+        ],
+        [
+          "330°",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "evaluasi",
+      "q": "Klaim sin θ=0,6 dan cos θ=0,6. Penilaian?",
+      "a": "B",
+      "e": "Lingkaran satuan mewajibkan jumlah kuadrat 1.",
+      "o": [
+        [
+          "Mungkin di kuadran I saja",
+          "Identitas tetap wajib."
+        ],
+        [
+          "Mustahil karena jumlah kuadrat 0,72",
+          ""
+        ],
+        [
+          "Mungkin karena keduanya positif",
+          "Syarat tanda tidak cukup."
+        ],
+        [
+          "Mustahil karena sin tidak pernah sama cos",
+          "Keduanya bisa sama."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "tanda",
+      "q": "Pilih tanda benar untuk kuadran III.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "x dan y negatif, tan positif.",
+      "o": [
+        [
+          "Cos positif",
+          "x negatif."
+        ],
+        [
+          "Tan negatif",
+          "Negatif dibagi negatif positif."
+        ],
+        [
+          "Cos negatif",
+          ""
+        ],
+        [
+          "Sin negatif",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "sudut",
+      "q": "Pilih pasangan nilai benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Gunakan sudut istimewa dan tanda.",
+      "o": [
+        [
+          "sin 330°=1/2",
+          "Kuadran IV negatif."
+        ],
+        [
+          "sin 150°=1/2",
+          ""
+        ],
+        [
+          "cos 240°=−1/2",
+          ""
+        ],
+        [
+          "tan 135°=1",
+          "Kuadran II negatif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "putaran",
+      "q": "Pilih sudut yang bersesuaian dengan titik 90°.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Berbeda kelipatan 360°.",
+      "o": [
+        [
+          "450°",
+          ""
+        ],
+        [
+          "180°",
+          "Sumbu x negatif."
+        ],
+        [
+          "270°",
+          "Titik berlawanan."
+        ],
+        [
+          "−270°",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "identitas",
+      "q": "Jika sin θ=0,8 di kuadran I, pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Cos=0,6, tan=4/3.",
+      "o": [
+        [
+          "Tan θ=4/3",
+          ""
+        ],
+        [
+          "Cos θ=−0,6",
+          "Kuadran I positif."
+        ],
+        [
+          "Cos θ=0,6",
+          ""
+        ],
+        [
+          "Sin²+cos²=1,4",
+          "Jumlah kuadrat 1."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "OSIS membuat roda demonstrasi sudut. Tandai titik untuk 120°, 240°, dan 300° beserta tanda sin/cos dan jelaskan cara.",
+      "a": {
+        "model_answer": "Gunakan acuan 60°. 120° (−1/2,√3/2); 240° (−1/2,−√3/2); 300° (1/2,−√3/2). Posisi kuadran menentukan tanda.",
+        "rubric": [
+          "Memilih sudut acuan 60°",
+          "Menentukan tiga koordinat",
+          "Menjelaskan tanda kuadran"
+        ]
+      },
+      "e": "Lingkaran satuan menghubungkan sudut dan koordinat."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menyatakan tan 90° bernilai nol karena cos 90° nol. Jelaskan dan bedakan dengan tan 180°.",
+      "a": {
+        "model_answer": "Tan 90°=1/0 tidak terdefinisi; tan 180°=0/(−1)=0. Pembilang nol berbeda dari penyebut nol.",
+        "rubric": [
+          "Menulis tan sebagai sin/cos",
+          "Menjelaskan pembagian nol",
+          "Membandingkan 180°"
+        ]
+      },
+      "e": "Tan bergantung pada penyebut cos."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "tinggi",
+      "q": "Tinggi mata 1,4 m; jarak 10 m; elevasi 45°. Tinggi objek (m)?",
+      "a": {
+        "accepted": [
+          "11.4"
+        ],
+        "numeric": 11.4,
+        "tolerance": 0.001
+      },
+      "e": "1,4+10×1=11,4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "jarak",
+      "q": "Puncak 12 m dan mata 2 m, elevasi 45°. Jarak mendatar (m)?",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10.0,
+        "tolerance": 0.001
+      },
+      "e": "Beda 10, tan45°=1."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "beda",
+      "q": "Jarak 6 m dan tan elevasi 0,5. Beda tinggi puncak terhadap mata (m)?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "6×0,5=3."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "istimewa",
+      "q": "Jarak horizontal 4√3 m, elevasi 30°, mata 1 m. Tinggi (m)?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "4√3×1/√3+1=5."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "model",
+      "q": "Mata 1,5 m; beda tinggi 7,5 m. Tinggi puncak (m)?",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.001
+      },
+      "e": "1,5+7,5=9."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "acuan",
+      "q": "Elevasi diukur dari horizontal menuju objek di atas mata.",
+      "a": "B",
+      "e": "Acuan horizontal."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "beda",
+      "q": "Jarak 12 m dan elevasi 45° memberi tinggi total 12 m walau mata 1,5 m.",
+      "a": "S",
+      "e": "Total 13,5 m."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "rasio",
+      "q": "Untuk benda tetap, jarak horizontal naik menyebabkan tan elevasi turun.",
+      "a": "B",
+      "e": "Beda tinggi tetap dibagi jarak lebih besar."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "depresi",
+      "q": "Sudut depresi diukur dari horizontal ke bawah.",
+      "a": "B",
+      "e": "Bukan dari vertikal."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "tanah",
+      "q": "Rumus e+d tan θ selalu tepat di tanah miring tanpa koreksi.",
+      "a": "S",
+      "e": "Model mengasumsikan acuan ketinggian sama."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "ukur",
+      "q": "Menggunakan jarak pandang miring sebagai d dalam H=e+d tan θ benar.",
+      "a": "S",
+      "e": "d harus horizontal."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "cek",
+      "q": "Pada elevasi 45°, beda tinggi dan jarak mendatar sama.",
+      "a": "B",
+      "e": "Tan 45°=1."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Mata 1,2 m, jarak 8 m, elevasi 60°. Rumus tinggi?",
+      "a": "D",
+      "e": "Tan60°=√3.",
+      "o": [
+        [
+          "1,2+8/√3",
+          "Ini tan30°."
+        ],
+        [
+          "8√3−1,2",
+          "Tinggi mata harus ditambah."
+        ],
+        [
+          "1,2+4√3",
+          "Ini menggunakan sin60°."
+        ],
+        [
+          "1,2+8√3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "jarak",
+      "q": "Tinggi puncak 13,5 m, mata 1,5 m, tan elevasi 0,75. Jarak?",
+      "a": "B",
+      "e": "Beda 12/0,75=16.",
+      "o": [
+        [
+          "12 m",
+          "Tan bukan satu."
+        ],
+        [
+          "16 m",
+          ""
+        ],
+        [
+          "18 m",
+          "Tinggi total dibagi tanpa koreksi."
+        ],
+        [
+          "9 m",
+          "Mengalikan bukan membagi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "perbandingan",
+      "q": "Sudut di jarak 5 m =60°. Bila jarak bertambah dengan titik tetap, arah perubahan?",
+      "a": "A",
+      "e": "Rasio beda tinggi/jarak menurun.",
+      "o": [
+        [
+          "Mengecil",
+          ""
+        ],
+        [
+          "Tetap",
+          "Beda tinggi/jarak berubah."
+        ],
+        [
+          "Menjadi negatif",
+          "Puncak tetap di atas mata."
+        ],
+        [
+          "Membesar",
+          "Jarak naik membuat rasio turun."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "galat",
+      "q": "Dua siswa mengukur pohon yang sama, hasil berbeda. Tindakan?",
+      "a": "A",
+      "e": "Memeriksa asumsi dan galat.",
+      "o": [
+        [
+          "Ulangi di tanah datar dengan tinggi mata dan jarak horizontal terukur",
+          ""
+        ],
+        [
+          "Pakai sinus tanpa jarak miring",
+          "Rasio tidak sesuai."
+        ],
+        [
+          "Pilih yang terbesar",
+          "Tidak menunjukkan akurasi."
+        ],
+        [
+          "Abaikan tinggi mata",
+          "Menambah bias."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "dep",
+      "q": "Pengamat di atas balkon mengukur sudut depresi 45°, beda tinggi 6 m. Jarak horizontal objek?",
+      "a": "D",
+      "e": "Tan45°=6/d.",
+      "o": [
+        [
+          "12 m",
+          "Tidak ada faktor dua."
+        ],
+        [
+          "0 m",
+          "Objek tepat bawah berarti 90°."
+        ],
+        [
+          "3 m",
+          "Tan bukan 2."
+        ],
+        [
+          "6 m",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "ukur",
+      "q": "Untuk H=e+d tan θ pada tanah datar, pilih data yang dibutuhkan.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Model membutuhkan tinggi mata, jarak horizontal dan sudut.",
+      "o": [
+        [
+          "Tinggi mata e",
+          ""
+        ],
+        [
+          "Jarak horizontal d",
+          ""
+        ],
+        [
+          "Sudut dari vertikal tanpa konversi",
+          "Acuan horizontal."
+        ],
+        [
+          "Jarak pandang menggantikan d",
+          "Sisi miring berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "cek",
+      "q": "Mata 2 m, jarak 6 m, elevasi 45°. Pilih benar.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "H=8 m, beda 6 m.",
+      "o": [
+        [
+          "Tan θ=2",
+          "Tan45°=1."
+        ],
+        [
+          "Tinggi 6 m",
+          "Tinggi mata terlewat."
+        ],
+        [
+          "Beda tinggi 6 m",
+          ""
+        ],
+        [
+          "Tinggi 8 m",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "perbandingan",
+      "q": "Benda 11 m, mata 1 m. Pilih benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Beda 10, tan=10/d.",
+      "o": [
+        [
+          "d=10 memberi 45°",
+          ""
+        ],
+        [
+          "d=5 memberi tan=2",
+          ""
+        ],
+        [
+          "Mendekat mengecilkan elevasi",
+          "Rasio naik."
+        ],
+        [
+          "d=20 memberi tan=2",
+          "10/20=0,5."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "batas",
+      "q": "Pilih asumsi yang relevan untuk model pengukuran.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Model pada bidang vertikal dan tanah datar.",
+      "o": [
+        [
+          "Tan sama dengan sin untuk semua sudut",
+          "Rasio berbeda."
+        ],
+        [
+          "Jarak yang dipakai horizontal",
+          ""
+        ],
+        [
+          "Objek tegak",
+          ""
+        ],
+        [
+          "Tinggi mata selalu nol",
+          "Pengamat biasanya di atas tanah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Rancang pengukuran tinggi tiang bendera sekolah tanpa memanjat. Sebutkan data, rumus, dan cara mengurangi galat.",
+      "a": {
+        "model_answer": "Dari lokasi aman di tanah datar ukur d horizontal, tinggi mata e, sudut elevasi θ. H=e+d tanθ. Ulangi dari posisi lain, bandingkan.",
+        "rubric": [
+          "Menentukan tiga ukuran",
+          "Menulis rumus tepat",
+          "Menjelaskan pengulangan aman"
+        ]
+      },
+      "e": "Model tangen dapat diperiksa tanpa mengakses puncak."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman memakai 12 m jarak pandang miring sebagai jarak horizontal pada rumus tan. Jelaskan perbaikan jika sudut 30° dan mata 1,5 m.",
+      "a": {
+        "model_answer": "Jarak pandang adalah miring, jadi beda tinggi=12 sin30°=6 m, total 7,5 m. Atau d=12 cos30°, lalu pakai tan.",
+        "rubric": [
+          "Membedakan miring dan mendatar",
+          "Menghitung beda 6",
+          "Menambahkan 1,5 menjadi 7,5"
+        ]
+      },
+      "e": "Rasio mengikuti sisi yang diketahui."
+    }
+  ]
+}
