@@ -35,6 +35,7 @@ Akun contoh (hanya bila `NYAKOLA_SEED_SAMPLES=true`, sandi `nyakola2026`): `sisw
 | Modul native (Solar Cell, BESS) | `LearningController`, `resources/views/learn/{overview,chapter,simulation,diagnostic}.blade.php`, materi pendalaman `resources/nyakola-native/extra/<KODE>.json`, video `public/videos/<kode>/` |
 | Langkah berikutnya | `app/Services/LearningJourney.php` (satu-satunya sumber) |
 | Bank soal dan ujian | `database/data/bank/*.json` + `README.md`, `app/Services/BankImporter.php`, `AssessmentService.php`, `EssayGrader.php`, `QuestionGenerator.php`, `resources/views/assess/*` |
+| Penguasaan per topik (BKT + keyakinan) | `app/Services/AdaptiveMasteryService.php` (satu-satunya penulis `user_topic_masteries`), `app/Support/TopicMap.php` (topik soal Cek awal dan Evaluasi modul resmi), `app/Support/Confidence.php` (satu aturan kuadran keyakinan) |
 | Gamifikasi | `app/Services/Gamification.php`, `TetesEvent`, `UserBadge`, `LearningDay` |
 | Profil, Papan Pekan, pendamping | `ProfileController.php`, `resources/views/profile/*` |
 | Ruang Bersama | `StudySessionController.php`, `resources/views/sessions/*`, `config/nyakola.php` (`meet_domain`) |

@@ -16,6 +16,7 @@
 (function () {
     var CONFIG = /*__CONFIG__*/ {};
     var INITIAL = /*__STATE__*/ null;
+    window.NYAKOLA_FLOW = { staff: !!CONFIG.staff, art: CONFIG.art || '' }; // dibaca package-flow.js
     var KEY = CONFIG.storeKey;
     var mem = Object.create(null);
 
@@ -65,7 +66,7 @@
         if (!st || !st.topics) return null;
         var units = 0, total = 2 + 3 * TOPIC_STEPS.length, next = null;
         var T = titles();
-        if (st.diag && st.diag.done) units++;
+        if ((st.diag && st.diag.done) || (st.opened && st.opened.diag)) units++;
         else next = { go: 'diag', text: 'Kerjakan cek awal: 5 soal singkat, tidak dinilai.' };
 
         st.topics.forEach(function (t, k) {
@@ -233,6 +234,19 @@
             goTo(g && g.next);
         } else if (d.type === 'stage') {
             try { goMain(d.stage); } catch (e) {} // eslint-disable-line no-undef
+        } else if (d.type === 'a11y') {
+            // Kontrolnya ada di widget aksesibilitas pemutar; kotak centang paket (tersembunyi) tetap menjadi pengubah aslinya.
+            [['optReduce', d.reduced], ['optHC', d.hc], ['optDys', d.dys]].forEach(function (o) {
+                var box = document.getElementById(o[0]);
+                if (!box || box.checked === !!o[1]) return;
+                box.checked = !!o[1];
+                box.dispatchEvent(new Event('change'));
+            });
+            var main = document.querySelector('main');
+            if (main) main.style.zoom = d.scale && d.scale !== 1 ? d.scale : '';
+        } else if (d.type === 'text') {
+            var content = document.getElementById('content');
+            post({ type: 'text', text: content ? content.innerText : '' });
         } else if (d.type === 'reset') {
             try { confirmResetAll(); } catch (e) {} // eslint-disable-line no-undef
         }

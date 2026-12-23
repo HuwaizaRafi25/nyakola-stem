@@ -5,6 +5,8 @@
     'steps' => [],      // list of ['title' => ..., 'body' => ...]
     'cta' => 'Mengerti, mulai',
     'auto' => true,     // tampil otomatis pada kunjungan pertama
+    'seenUrl' => null,  // bila diisi, server yang menentukan lewat 'auto' dan dicatat sekali per akun
+    'reopen' => true,   // halaman ini punya tombol ? untuk membuka lagi
 ])
 {{--
     Panduan halaman bergaya NYAKOLA. Muncul sekali pada kunjungan pertama, dan bisa dibuka lagi kapan saja:
@@ -15,7 +17,12 @@
         open: false,
         storeKey: 'nyakola_guide_' + @js($key),
         init() {
-            @if($auto)
+            @if($auto && $seenUrl)
+            setTimeout(() => {
+                this.open = true;
+                fetch(@js($seenUrl), { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content } }).catch(() => {});
+            }, 400);
+            @elseif($auto)
             try { if (!localStorage.getItem(this.storeKey)) { setTimeout(() => this.open = true, 400); } } catch (e) {}
             @endif
         },
@@ -45,7 +52,7 @@
                 @endforeach
             </ol>
             <footer class="px-6 sm:px-8 pb-6 flex items-center justify-between gap-3">
-                <span class="text-[11px] text-nyakola-forest/60">Buka lagi lewat tombol <strong>?</strong></span>
+                <span class="text-[11px] text-nyakola-forest/60">@if($reopen)Buka lagi lewat tombol <strong>?</strong>@endif</span>
                 <button type="button" @click="close()" x-effect="if (open) $nextTick(() => $el.focus())" class="px-5 py-2.5 rounded-full nyakola-btn-primary text-sm">{{ $cta }}</button>
             </footer>
         </section>

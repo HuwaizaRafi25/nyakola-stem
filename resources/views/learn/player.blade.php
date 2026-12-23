@@ -11,11 +11,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
+    <link rel="stylesheet" href="{{ asset('css/nyakola.css') }}?v={{ filemtime(public_path('css/nyakola.css')) }}">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.3/dist/cdn.min.js"></script>
     <style>
         html, body { height: 100%; }
         body { margin: 0; display: flex; flex-direction: column; background: #FDF4E3; }
         #pkg-frame { flex: 1; width: 100%; border: 0; display: block; background: #FDF4E3; }
         #menu-panel[hidden], #guide[hidden] { display: none; }
+        body.high-contrast .hc-player-btn:hover { background: rgba(254, 209, 58, .18); }
         .step-bar { transition: width .5s ease; }
     </style>
 </head>
@@ -24,31 +27,41 @@
     $backLabel = $user?->isStudent() ? 'Dasbor' : 'Ringkasan modul';
     $examUrl = $tracksProgress ? route('assess.start', [$module->slug, 'mastery']) : null;
 @endphp
-<body class="font-sans text-nyakola-forest antialiased">
-    <header class="shrink-0 bg-nyakola-paper border-b border-nyakola-forest/10 relative z-20">
+<body
+    x-data="nyakolaPlayerA11y()"
+    x-init="loadPrefs()"
+    x-effect="window.nyakolaPlayer.prefs({ ...prefs })"
+    :class="{
+        'high-contrast': prefs.highContrast,
+        'dyslexia-mode': prefs.dyslexia,
+        'reduced-motion': prefs.reducedMotion
+    }"
+    class="font-sans text-nyakola-forest antialiased"
+>
+    <header class="shrink-0 bg-nyakola-paper border-b border-nyakola-forest/10 relative z-20 hc-panel">
         <div class="px-3 sm:px-5 py-2 flex items-center gap-2 sm:gap-4">
-            <a href="{{ $backUrl }}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold hover:bg-nyakola-mint transition" aria-label="Kembali ke {{ $backLabel }}">
+            <a href="{{ $backUrl }}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold hover:bg-nyakola-mint transition hc-player-btn" aria-label="Kembali ke {{ $backLabel }}">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
                 <span class="hidden sm:inline">{{ $backLabel }}</span>
             </a>
 
             <div class="min-w-0 flex-1">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh truncate">{{ $module->code }} · {{ $module->placementLabel() }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh truncate hc-muted">{{ $module->code }} · {{ $module->placementLabel() }}</p>
                 <h1 class="font-display font-bold text-base sm:text-lg leading-tight truncate">{{ $module->title }}</h1>
             </div>
 
-            <p id="save-status" class="hidden md:block shrink-0 text-xs text-nyakola-forest/70 text-right" aria-live="polite"></p>
+            <p id="save-status" class="hidden md:block shrink-0 text-xs text-nyakola-forest/70 text-right hc-muted" aria-live="polite"></p>
 
             @if($tracksProgress)
                 <a href="{{ $examUrl }}" id="exam-link" @unless($summary['passed']) style="display:none" @endunless class="shrink-0 inline-flex px-4 py-2 rounded-full text-xs font-bold nyakola-btn-primary">Ujian Ketuntasan</a>
             @endif
 
             <div class="relative shrink-0">
-                <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-nyakola-forest/20 text-xs font-bold hover:bg-nyakola-mint transition">
+                <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-panel" aria-label="Menu modul" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full border border-nyakola-forest/20 text-xs font-bold hover:bg-nyakola-mint transition hc-player-btn">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-                    Menu modul
+                    <span class="hidden sm:inline">Menu modul</span>
                 </button>
-                <div id="menu-panel" hidden class="absolute right-0 mt-2 w-80 max-w-[92vw] rounded-2xl bg-white border border-nyakola-forest/10 shadow-xl p-2 text-sm">
+                <div id="menu-panel" hidden class="absolute right-0 mt-2 w-80 max-w-[92vw] rounded-2xl bg-white border border-nyakola-forest/10 shadow-xl p-2 text-sm hc-panel">
                     <button type="button" data-act="guide" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-nyakola-mint">
                         <span class="font-bold block">Cara memakai modul ini</span>
                         <span class="text-xs text-nyakola-forest/70">Urutan langkah dan arti Paham, Tuntas, Kokoh</span>
@@ -84,13 +97,13 @@
 
         {{-- Satu kalimat: apa yang harus dilakukan sekarang. Dihitung dari progres di dalam modul. --}}
         <div class="px-3 sm:px-5 pb-2.5">
-            <div class="flex items-center gap-3 rounded-2xl bg-nyakola-mint/70 border border-nyakola-forest/10 px-3 sm:px-4 py-2">
+            <div class="flex items-center gap-3 rounded-2xl bg-nyakola-mint/70 border border-nyakola-forest/10 px-3 sm:px-4 py-2 hc-panel">
                 <div class="hidden sm:flex shrink-0 flex-col items-center w-12">
                     <span id="step-pct" class="font-display font-extrabold text-sm leading-none">0%</span>
                     <span class="w-full h-1.5 rounded-full bg-white mt-1 overflow-hidden"><span id="step-bar" class="step-bar block h-full bg-nyakola-fresh" style="width:0%"></span></span>
                 </div>
                 <p class="min-w-0 flex-1 text-sm leading-snug">
-                    <span class="font-bold text-nyakola-fresh">Langkah sekarang:</span>
+                    <span class="font-bold text-nyakola-fresh hc-ink">Langkah sekarang:</span>
                     <span id="step-text">Memuat modul…</span>
                 </p>
                 <button type="button" id="step-go" class="hidden shrink-0 px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold hover:opacity-90">Ke sana →</button>
@@ -99,14 +112,14 @@
         </div>
 
         @guest
-            <div class="px-4 sm:px-5 py-2 bg-nyakola-yellow/25 border-t border-nyakola-yellow/50 text-xs sm:text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div class="px-4 sm:px-5 py-2 bg-nyakola-yellow/25 border-t border-nyakola-yellow/50 text-xs sm:text-sm flex flex-wrap items-center gap-x-3 gap-y-1 hc-panel">
                 <span>Kamu sedang mencoba tanpa akun. Progres hanya tersimpan di perangkat ini.</span>
                 <a href="{{ route('register') }}" class="font-bold underline underline-offset-4">Daftar gratis agar progres, latihan, dan ujianmu tersimpan</a>
             </div>
         @endguest
         @if($user && $user->isStaff())
-            <div class="px-4 sm:px-5 py-2 bg-nyakola-mint border-t border-nyakola-forest/10 text-xs sm:text-sm">
-                Mode pratinjau {{ $user->isAdmin() ? 'admin' : 'mentor' }}: kamu melihat modul persis seperti siswa, tetapi progresmu tidak dicatat.
+            <div class="px-4 sm:px-5 py-2 bg-nyakola-mint border-t border-nyakola-forest/10 text-xs sm:text-sm hc-panel">
+                Mode pratinjau {{ $user->isAdmin() ? 'admin' : 'mentor' }}: semua tahap terbuka untuk ditinjau (bagi siswa, materi dan evaluasi terkunci sampai cek awal selesai). Progresmu tidak dicatat.
             </div>
         @endif
     </header>
@@ -117,6 +130,8 @@
         sandbox="allow-scripts allow-modals"
         allow="autoplay"
     ></iframe>
+
+    <x-a11y-dock />
 
     {{-- Panduan: muncul otomatis saat pertama kali membuka modul, dan kapan saja dari Menu modul. --}}
     <div id="guide" hidden class="fixed inset-0 z-50 bg-nyakola-forest/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -129,12 +144,12 @@
                 <ol class="mt-6 space-y-3">
                     <li class="flex gap-4 rounded-2xl bg-white border border-nyakola-forest/10 p-4">
                         <span class="shrink-0 w-9 h-9 rounded-full bg-nyakola-mint grid place-items-center font-display font-extrabold">1</span>
-                        <div><p class="font-bold">Cek awal</p><p class="text-sm text-nyakola-forest/75">5 soal singkat, tidak dinilai. Jawab sejujurnya lalu pilih seberapa yakin kamu. Dari sini modul tahu bagian mana yang perlu kamu perhatikan.</p></div>
+                        <div><p class="font-bold">Cek awal</p><p class="text-sm text-nyakola-forest/75">5 soal singkat, tidak dinilai. Jawab sejujurnya lalu pilih seberapa yakin kamu. Setelah selesai, semua topik dan Evaluasi terbuka.</p></div>
                     </li>
                     <li class="flex gap-4 rounded-2xl bg-white border border-nyakola-forest/10 p-4">
                         <span class="shrink-0 w-9 h-9 rounded-full bg-nyakola-mint grid place-items-center font-display font-extrabold">2</span>
                         <div>
-                            <p class="font-bold">Belajar 3 topik, satu per satu</p>
+                            <p class="font-bold">Belajar 3 topik</p>
                             <p class="text-sm text-nyakola-forest/75">Setiap topik punya urutan yang sama:</p>
                             <p class="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold">
                                 <span class="px-2.5 py-1 rounded-full bg-nyakola-cream">Baca materi</span><span aria-hidden="true">→</span>
@@ -181,6 +196,7 @@
         var saveUrl = @json(route('learn.player.save', $module->slug));
         var token = document.querySelector('meta[name="csrf-token"]').content;
         var initial = @json($savedState);
+        var startStage = @json($startStage);
 
         // Tamu menyimpan progres di perangkat. Setelah mendaftar/masuk, progres itu dipindahkan ke akun.
         var adoptGuestState = false;
@@ -226,6 +242,30 @@
         menuBtn.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(menu.hidden); });
         document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) toggleMenu(false); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { toggleMenu(false); closeGuide(); } });
+        // Klik di dalam modul (iframe) tidak sampai ke halaman ini, jadi menu dan widget ditutup dari sini.
+        window.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement === frame) document.body.click(); }); });
+
+        /* ---- Aksesibilitas: widget bersama di pojok kanan bawah, pilihannya diteruskan ke modul ---- */
+        var prefs = null;
+        try {
+            var saved = initial && initial.a11y;
+            // Belum pernah diatur di halaman lain: pakai pilihan yang tersimpan di progres modul.
+            if (saved && (saved.hc || saved.dys || saved.reduced) && !localStorage.getItem('nyakola_a11y')) {
+                localStorage.setItem('nyakola_a11y', JSON.stringify({ fontScale: 1, highContrast: !!saved.hc, dyslexia: !!saved.dys, reducedMotion: !!saved.reduced }));
+            }
+        } catch (e) {}
+        function applyA11y() {
+            if (!prefs) return;
+            send({
+                type: 'a11y', hc: !!prefs.highContrast, dys: !!prefs.dyslexia, scale: prefs.fontScale || 1,
+                reduced: !!prefs.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches
+            });
+        }
+        window.nyakolaPlayer = {
+            prefs: function (p) { prefs = p; applyA11y(); },
+            onText: null,
+            readText: function (cb) { this.onText = cb; send({ type: 'text' }); }
+        };
 
         var guide = document.getElementById('guide');
         var guideSeenKey = 'nyakola_guide_seen';
@@ -233,7 +273,6 @@
         function closeGuide() {
             if (guide.hidden) return;
             guide.hidden = true;
-            try { localStorage.setItem(guideSeenKey, '1'); } catch (e) {}
         }
         document.querySelectorAll('[data-act]').forEach(function (el) {
             el.addEventListener('click', function () {
@@ -244,9 +283,19 @@
             });
         });
         guide.addEventListener('click', function (e) { if (e.target === guide) closeGuide(); });
-        var firstVisit = false;
-        try { firstVisit = !localStorage.getItem(guideSeenKey) && !initial; } catch (e) {}
-        if (firstVisit) openGuide();
+        // Otomatis hanya sekali: per akun (dicatat server) atau per perangkat untuk tamu.
+        var autoGuide = @json($autoGuide) && !initial;
+        if (!@json($user !== null)) {
+            try { autoGuide = autoGuide && !localStorage.getItem(guideSeenKey); } catch (e) { autoGuide = false; }
+        }
+        if (autoGuide) {
+            openGuide();
+            if (tracks) {
+                fetch(@json(route('learn.guide-seen')), { method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': token } }).catch(function () {});
+            } else {
+                try { localStorage.setItem(guideSeenKey, '1'); } catch (e) {}
+            }
+        }
 
         /* ---- Nada aksi (disimpan di perangkat) ---- */
         var soundKey = 'nyakola_sound';
@@ -297,8 +346,11 @@
             if (ev.source !== frame.contentWindow || !ev.data || ev.data.source !== 'nyakola-package') return;
             var d = ev.data;
             if (d.guide) renderGuide(d.guide);
+            if (d.type === 'text') { if (window.nyakolaPlayer.onText) window.nyakolaPlayer.onText(String(d.text || '')); return; }
             if (d.type === 'ready') {
                 send({ type: 'sound', on: soundOn });
+                applyA11y();
+                if (startStage !== null) { send({ type: 'stage', stage: startStage }); startStage = null; }
                 if (adoptGuestState) {
                     adoptGuestState = false;
                     pending = initial;
@@ -321,6 +373,20 @@
             if (pending || inflight) { e.preventDefault(); e.returnValue = ''; }
         });
     })();
+    </script>
+    <x-a11y-script />
+    <script>
+        function nyakolaPlayerA11y() {
+            const base = nyakolaA11y();
+            return {
+                ...base,
+                // Isi modul ada di iframe terisolasi, jadi teksnya diminta dulu ke modul.
+                speakPage() {
+                    if (this.isSpeaking) return base.speakPage.call(this);
+                    if ('speechSynthesis' in window) window.nyakolaPlayer.readText((text) => this.speakText(text));
+                }
+            };
+        }
     </script>
 </body>
 </html>
