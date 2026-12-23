@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class ForumReply extends Model
@@ -19,6 +20,19 @@ class ForumReply extends Model
         'is_best_answer' => 'boolean',
         'is_mentor_verified' => 'boolean',
     ];
+
+    /** Jawaban yang ditulis akun mentor. Otomatis dianggap sudah diperiksa. */
+    public function isByMentor(): bool
+    {
+        return (bool) $this->user?->isMentor();
+    }
+
+    /** Dijawab langsung oleh mentor, atau jawaban orang lain yang sudah diverifikasi mentor. */
+    public function scopeMentorChecked(Builder $query): void
+    {
+        $query->where(fn ($q) => $q->where('is_mentor_verified', true)
+            ->orWhereHas('user', fn ($u) => $u->where('role', 'mentor')));
+    }
 
     public function thread()
     {
