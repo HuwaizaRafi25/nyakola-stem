@@ -1,17 +1,26 @@
 @props(['module' => null, 'scene' => null])
 {{--
     Ilustrasi 2D beranimasi untuk kartu modul. Pilihan adegan:
-    1) $scene eksplisit, 2) kolom modules.illustration, 3) kata kunci judul, 4) rumpun.
-    Animasi memakai kelas .na-* di public/css/nyakola.css dan berhenti bila pengguna memilih kurangi gerak.
+    1) $scene eksplisit, 2) kolom modules.illustration, 3) katalog resmi V1.2, 4) kata kunci judul, 5) rumpun.
+    Animasi lama memakai public/css/nyakola.css; katalog V1.2 memakai public/css/nyakola-module-art-v12.css.
     Katalog adegan (untuk Studio Modul): App\Support\ModuleArt::SCENES.
 --}}
 @php
+    $catalogCode = \App\Support\ModuleArt::catalogCodeFor($module, $scene);
     $scene = \App\Support\ModuleArt::sceneFor($module, $scene);
     $bg = \App\Support\ModuleArt::background($scene);
     $label = $module ? 'Ilustrasi modul '.$module->title : 'Ilustrasi';
     $uid = 'na'.substr(md5(uniqid('', true)), 0, 8);
 @endphp
-<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ $label }}" {{ $attributes->merge(['class' => 'na-art block']) }} preserveAspectRatio="xMidYMid slice">
+@if($catalogCode !== null)
+    @once
+        <link rel="stylesheet" href="{{ asset('css/nyakola-module-art-v12.css') }}">
+    @endonce
+@endif
+<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{ $label }}" {{ $attributes->merge(['class' => $catalogCode !== null ? 'na-art block nk-card-art' : 'na-art block']) }} preserveAspectRatio="xMidYMid slice"@if($catalogCode !== null) data-catalog-art="{{ $catalogCode }}"@endif>
+    @if($catalogCode !== null)
+        @include('components.module-art-v12', ['catalogCode' => $catalogCode])
+    @else
     <rect width="240" height="150" fill="{{ $bg }}"/>
     @switch($scene)
         @case('pengukuran')
@@ -156,4 +165,5 @@
             <circle r="5" fill="#FED13A" stroke="#123F30" stroke-width="1.5"><animateMotion dur="3s" repeatCount="indefinite" path="M182 75 A62 22 0 1 1 58 75 A62 22 0 1 1 182 75"/></circle>
             <circle r="5" fill="#398B60" stroke="#123F30" stroke-width="1.5"><animateMotion dur="4s" repeatCount="indefinite" rotate="0" path="M151 128.7 A62 22 60 1 1 89 21.3 A62 22 60 1 1 151 128.7"/></circle>
     @endswitch
+    @endif
 </svg>

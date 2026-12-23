@@ -1,0 +1,1308 @@
+{
+  "module": "M10-03",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "nilai",
+      "q": "f(x)=4x−7. Hitung f(6).",
+      "a": {
+        "accepted": [
+          "17"
+        ],
+        "numeric": 17.0,
+        "tolerance": 0.001
+      },
+      "e": "24−7=17."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "kuadrat",
+      "q": "g(x)=x²−3. Hitung g(−4).",
+      "a": {
+        "accepted": [
+          "13"
+        ],
+        "numeric": 13.0,
+        "tolerance": 0.001
+      },
+      "e": "16−3=13."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "input",
+      "q": "h(x)=5x+2. Jika h(x)=27, berapa x?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "5x=25."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "domain",
+      "q": "f(x)=1/(x−7). Nilai real x yang dikecualikan?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.001
+      },
+      "e": "Penyebut nol pada 7."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "range",
+      "q": "Domain {−2,0,3} untuk f(x)=x²+1. Output terbesar?",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10.0,
+        "tolerance": 0.001
+      },
+      "e": "Output 5,1,10."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "fungsi",
+      "q": "Dua input berbeda boleh memiliki output sama.",
+      "a": "B",
+      "e": "Fungsi hanya mensyaratkan satu output per input."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "domain",
+      "q": "f(x)=1/x memiliki nilai f(0) real.",
+      "a": "S",
+      "e": "Penyebut nol."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "vertikal",
+      "q": "Grafik dengan titik (1,2) dan (1,3) bukan fungsi y terhadap x.",
+      "a": "B",
+      "e": "Satu input punya dua output."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "range",
+      "q": "Range selalu sama persis dengan kodomain.",
+      "a": "S",
+      "e": "Kodomain bisa memuat output yang tak dihasilkan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "notasi",
+      "q": "Jika f(x)=2x−3, f(0)=−3.",
+      "a": "B",
+      "e": "Substitusi 0."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "fungsi",
+      "q": "A={1,2}, relasi hanya {(1,4)} adalah fungsi dari A.",
+      "a": "S",
+      "e": "Input 2 tidak punya pasangan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "domain",
+      "q": "Jika domain bilangan bulat, titik grafik fungsi tidak otomatis terhubung kontinu.",
+      "a": "B",
+      "e": "Domain diskret mengecualikan nilai antara."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "relasi",
+      "q": "A={1,2,3}, relasi {(1,5),(2,5),(3,5)}. Kesimpulan?",
+      "a": "C",
+      "e": "Tiap input tepat satu output.",
+      "o": [
+        [
+          "Range kosong",
+          "Output 5 ada."
+        ],
+        [
+          "Range {1,2,3}",
+          "Itu domain."
+        ],
+        [
+          "Fungsi konstan",
+          ""
+        ],
+        [
+          "Bukan fungsi",
+          "Output sama diperbolehkan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "range",
+      "q": "f(x)=2x−1 pada {0,2,4}. Range?",
+      "a": "C",
+      "e": "Substitusi setiap input.",
+      "o": [
+        [
+          "{−1,2,7}",
+          "f(2)=3."
+        ],
+        [
+          "{0,2,4}",
+          "Ini domain."
+        ],
+        [
+          "{−1,3,7}",
+          ""
+        ],
+        [
+          "Semua real",
+          "Domain terbatas."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "domain",
+      "q": "Untuk f(x)=1/(x+5), input tidak sah?",
+      "a": "A",
+      "e": "Penyebut nol.",
+      "o": [
+        [
+          "−5",
+          ""
+        ],
+        [
+          "0",
+          "Penyebut 5."
+        ],
+        [
+          "5",
+          "Penyebut 10."
+        ],
+        [
+          "1",
+          "Penyebut 6."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "grafik",
+      "q": "Sebuah grafik memiliki (−2,4) dan (2,4). Kesimpulan dari dua titik ini?",
+      "a": "C",
+      "e": "Input berbeda boleh output sama.",
+      "o": [
+        [
+          "Bukan fungsi",
+          "Tidak melanggar keunikan input."
+        ],
+        [
+          "Domain hanya 4",
+          "4 adalah output."
+        ],
+        [
+          "Keduanya dapat berada pada fungsi yang sama",
+          ""
+        ],
+        [
+          "Pasti fungsi untuk seluruh grafik",
+          "Dua titik belum cukup."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Mesin f(x)=3x+4 memberi output 19. Input?",
+      "a": "B",
+      "e": "3x=15.",
+      "o": [
+        [
+          "7",
+          "Output 25."
+        ],
+        [
+          "5",
+          ""
+        ],
+        [
+          "15",
+          "Belum dibagi 3."
+        ],
+        [
+          "19",
+          "Ini output."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "kodomain",
+      "q": "A={1,2}, B={2,4,6}, f(x)=2x. Range?",
+      "a": "D",
+      "e": "Hanya output aktual.",
+      "o": [
+        [
+          "{2,4,6}",
+          "Ini kodomain."
+        ],
+        [
+          "{1,2}",
+          "Ini domain."
+        ],
+        [
+          "{6}",
+          "Tidak ada input 3."
+        ],
+        [
+          "{2,4}",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "diagram",
+      "q": "Untuk f(x)=x² pada domain {−2,0,2}, pilih benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Output 4,0,4.",
+      "o": [
+        [
+          "f(−2)=f(2)",
+          ""
+        ],
+        [
+          "Range {0,4}",
+          ""
+        ],
+        [
+          "Bukan fungsi",
+          "Satu output per input terpenuhi."
+        ],
+        [
+          "Range {−2,0,2}",
+          "Ini domain."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "input",
+      "q": "Pilih relasi dari {1,2} yang merupakan fungsi.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Seluruh input tepat satu pasangan.",
+      "o": [
+        [
+          "{(1,3),(1,4),(2,3)}",
+          "Input 1 punya dua output."
+        ],
+        [
+          "{(1,4),(2,5)}",
+          ""
+        ],
+        [
+          "{(1,3)}",
+          "Input 2 tak memiliki pasangan."
+        ],
+        [
+          "{(1,3),(2,3)}",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "nilai",
+      "q": "Untuk f(x)=x−5, domain {4,5,6}, pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Output −1,0,1.",
+      "o": [
+        [
+          "f(6)=11",
+          "Operasi pengurangan."
+        ],
+        [
+          "f(5)=0",
+          ""
+        ],
+        [
+          "f(4)=−1",
+          ""
+        ],
+        [
+          "Range {4,5,6}",
+          "Itu domain."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "cek",
+      "q": "Pilih pasangan pada f(x)=2x+3.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Substitusi setiap x.",
+      "o": [
+        [
+          "(0,0)",
+          "Output 3."
+        ],
+        [
+          "(1,4)",
+          "Output 5."
+        ],
+        [
+          "(2,7)",
+          ""
+        ],
+        [
+          "(−1,1)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Petugas perpustakaan membuat aturan poin f(x)=3x+2 untuk jumlah buku x dari 0 sampai 4. Susun tabel, domain dan range, jelaskan apakah fungsi.",
+      "a": {
+        "model_answer": "Domain {0,1,2,3,4}; output {2,5,8,11,14}; tiap input tepat satu output.",
+        "rubric": [
+          "Menuliskan domain",
+          "Menentukan range lengkap",
+          "Menjelaskan sifat fungsi"
+        ]
+      },
+      "e": "Fungsi sebagai aturan tunggal."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Di kelas, relasi siswa ke hobi yang mereka pilih mencatat satu siswa dengan dua hobi. Apakah fungsi? Rancang perubahan supaya fungsi.",
+      "a": {
+        "model_answer": "Bukan fungsi dari siswa ke satu hobi karena input punya dua output. Tetapkan setiap siswa memilih satu hobi utama, pastikan semua siswa tercatat.",
+        "rubric": [
+          "Mengidentifikasi pelanggaran",
+          "Mengusulkan aturan hobi utama",
+          "Menjamin setiap siswa punya satu output"
+        ]
+      },
+      "e": "Keunikan output penting."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "gradien",
+      "q": "Gradien garis melalui (2,1) dan (5,10)?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "9/3=3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "intersep",
+      "q": "Garis y=4x−7 memotong sumbu y pada ordinat berapa?",
+      "a": {
+        "accepted": [
+          "-7"
+        ],
+        "numeric": -7.0,
+        "tolerance": 0.001
+      },
+      "e": "x=0."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "akar",
+      "q": "Titik potong sumbu x dari y=3x−12 punya absis?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "0=3x−12."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "nilai",
+      "q": "Hitung y untuk x=−2 pada y=−3x+1.",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.001
+      },
+      "e": "6+1=7."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "model",
+      "q": "Jika y=mx+3 melewati (4,15), nilai m?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "12/4=3."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "gradien",
+      "q": "Gradien mengukur perubahan y per satu perubahan x.",
+      "a": "B",
+      "e": "m=Δy/Δx."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "intersep",
+      "q": "y=−5x+2 mempunyai intersep y=−5.",
+      "a": "S",
+      "e": "Intersep 2."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sejajar",
+      "q": "y=7x+3 dan y=7x−1 sejajar berbeda.",
+      "a": "B",
+      "e": "Gradien sama, intersep berbeda."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "konstan",
+      "q": "y=4 memiliki gradien 4.",
+      "a": "S",
+      "e": "Nilai y tetap sehingga gradien nol."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "arah",
+      "q": "Garis dengan gradien −2 menurun saat x naik.",
+      "a": "B",
+      "e": "Perubahan y negatif untuk Δx positif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "vertikal",
+      "q": "Garis x=2 mempunyai gradien real terdefinisi.",
+      "a": "S",
+      "e": "Δx=0, pembagian nol."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "tabel",
+      "q": "Data (0,5),(1,7),(2,9) sesuai fungsi linear.",
+      "a": "B",
+      "e": "Perubahan y tetap 2."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Tandon awal 12 L, diisi 4 L per menit. Model?",
+      "a": "B",
+      "e": "Awal 12, laju 4.",
+      "o": [
+        [
+          "V=12−4t",
+          "Ini pengosongan."
+        ],
+        [
+          "V(t)=12+4t",
+          ""
+        ],
+        [
+          "V=4t",
+          "Awal diabaikan."
+        ],
+        [
+          "V=4+12t",
+          "Tertukar."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "gradien",
+      "q": "Garis melalui (−1,4),(2,−2) memiliki m?",
+      "a": "D",
+      "e": "Δy=−6, Δx=3.",
+      "o": [
+        [
+          "−1/2",
+          "Rasio terbalik."
+        ],
+        [
+          "2",
+          "Tanda negatif hilang."
+        ],
+        [
+          "−6",
+          "Belum dibagi 3."
+        ],
+        [
+          "−2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "tabel",
+      "q": "x=0,2,4 memberi y=1,7,13. Model?",
+      "a": "D",
+      "e": "Kenaikan 6 per 2.",
+      "o": [
+        [
+          "y=3x",
+          "Intersep 1 hilang."
+        ],
+        [
+          "y=x+3",
+          "Tidak cocok awal."
+        ],
+        [
+          "y=6x+1",
+          "Gradien 6/2."
+        ],
+        [
+          "y=3x+1",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "banding",
+      "q": "Dua garis y=2x+3 dan y=2x+8. Pada setiap x, jarak vertikal?",
+      "a": "B",
+      "e": "Selisih y=5.",
+      "o": [
+        [
+          "2",
+          "Ini gradien."
+        ],
+        [
+          "5",
+          ""
+        ],
+        [
+          "11",
+          "Jumlah intersep."
+        ],
+        [
+          "0",
+          "Garis berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "interpretasi",
+      "q": "Model suhu y=−2t+30 hanya diuji 0≤t≤5. Bolehkah pasti memprediksi t=100?",
+      "a": "C",
+      "e": "Laju mungkin berubah.",
+      "o": [
+        [
+          "Ya karena intersep 30",
+          "Intersep tidak menjamin ekstrapolasi."
+        ],
+        [
+          "Tidak karena semua fungsi linear salah",
+          "Model berguna di rentang uji."
+        ],
+        [
+          "Tidak pasti; di luar domain uji",
+          ""
+        ],
+        [
+          "Ya selalu",
+          "Asumsinya belum diuji."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "gradien",
+      "q": "Garis y=−3x+6. Pilih klaim benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "m negatif; potongan y 6, x 2.",
+      "o": [
+        [
+          "Gradien −3",
+          ""
+        ],
+        [
+          "Garis naik",
+          "Gradien negatif."
+        ],
+        [
+          "Potong y di −3",
+          "Ini gradien."
+        ],
+        [
+          "Potong sumbu x di 2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Biaya C=2000+500x. Pilih benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Biaya awal 2000, tambahan 500 per barang.",
+      "o": [
+        [
+          "C(4)=4000",
+          ""
+        ],
+        [
+          "C(0)=2000",
+          ""
+        ],
+        [
+          "C(4)=2000",
+          "Mengabaikan biaya variabel."
+        ],
+        [
+          "Gradien 2000",
+          "Ini intersep."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "tabel",
+      "q": "Data (0,−2),(2,2),(4,6). Pilih tepat.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "m=2, b=−2.",
+      "o": [
+        [
+          "y=2x−2",
+          ""
+        ],
+        [
+          "m=4",
+          "Δy/Δx=4/2."
+        ],
+        [
+          "y(3)=4",
+          ""
+        ],
+        [
+          "b=2",
+          "Awal −2."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "hubungan",
+      "q": "Garis A y=x+2, B y=−x+2. Pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Bertemu di (0,2), gradien berbeda.",
+      "o": [
+        [
+          "Sejajar",
+          "Gradien berbeda."
+        ],
+        [
+          "Gradien berlawanan tanda",
+          ""
+        ],
+        [
+          "Intersep sama",
+          ""
+        ],
+        [
+          "A menurun",
+          "m positif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Kelas mengukur air dalam wadah: 3 L saat mulai dan 11 L pada menit 4. Buat model linear serta cara menguji menit 6.",
+      "a": {
+        "model_answer": "Laju (11−3)/4=2 L/menit, V=2t+3. Prediksi 15 L pada 6 menit; ukur aktual dan cek selisih.",
+        "rubric": [
+          "Menghitung gradien 2",
+          "Menyusun fungsi dan 15 L",
+          "Mengusulkan pengukuran pembanding"
+        ]
+      },
+      "e": "Model membutuhkan bukti."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman membaca y=−4x+18 sebagai bertambah 18 tiap jam. Jelaskan dan beri contoh x=2.",
+      "a": {
+        "model_answer": "18 adalah nilai awal, gradien −4 artinya berkurang 4 tiap jam. y(2)=10.",
+        "rubric": [
+          "Membedakan intersep",
+          "Menjelaskan laju negatif",
+          "Menghitung 10"
+        ]
+      },
+      "e": "Gradien dan intersep punya makna berbeda."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "puncak",
+      "q": "Absis puncak y=(x+5)²−2?",
+      "a": {
+        "accepted": [
+          "-5"
+        ],
+        "numeric": -5.0,
+        "tolerance": 0.001
+      },
+      "e": "x+5=0."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "akar",
+      "q": "Akar positif dari y=x²−25?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "x²=25."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "maksimum",
+      "q": "Nilai maksimum y=−2(x−4)²+12?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.001
+      },
+      "e": "Kuadrat nol saat x=4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "sumbu",
+      "q": "Absis sumbu simetri y=x²−8x+1?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "−b/(2a)=8/2."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "nilai",
+      "q": "Hitung y untuk x=1 pada y=2(x−3)²+1.",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.001
+      },
+      "e": "2×4+1=9."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "bukaan",
+      "q": "Jika a positif, parabola membuka ke atas.",
+      "a": "B",
+      "e": "Puncak minimum."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "akar",
+      "q": "y=x²+1 memiliki akar real.",
+      "a": "S",
+      "e": "x²+1≥1."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "simetri",
+      "q": "Pada y=(x−2)², y(0)=y(4).",
+      "a": "B",
+      "e": "Jarak dari sumbu x=2 sama."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "puncak",
+      "q": "Puncak y=−(x+3)²+7 adalah (3,7).",
+      "a": "S",
+      "e": "Absis −3."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "akar",
+      "q": "y=(x−1)² memiliki satu akar real berbeda.",
+      "a": "B",
+      "e": "x=1."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "intersep",
+      "q": "Titik potong y pada fungsi ax²+bx+c adalah (0,c).",
+      "a": "B",
+      "e": "Substitusi x=0."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "maksimum",
+      "q": "Parabola membuka ke atas pada domain real mempunyai maksimum global.",
+      "a": "S",
+      "e": "Nilai tak berbatas atas."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "puncak",
+      "q": "Puncak y=−3(x+2)²+8?",
+      "a": "A",
+      "e": "Kuadrat nol saat x=−2.",
+      "o": [
+        [
+          "(−2,8)",
+          ""
+        ],
+        [
+          "(2,8)",
+          "Tanda h salah."
+        ],
+        [
+          "(0,8)",
+          "y(0)=−4."
+        ],
+        [
+          "(−2,−8)",
+          "k positif."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "akar",
+      "q": "y=(x−4)²−9 memotong sumbu x di?",
+      "a": "B",
+      "e": "x−4=±3.",
+      "o": [
+        [
+          "x=4 saja",
+          "Ini sumbu simetri."
+        ],
+        [
+          "x=1 dan x=7",
+          ""
+        ],
+        [
+          "x=−3 dan 3",
+          "Pergeseran diabaikan."
+        ],
+        [
+          "x=3 dan 5",
+          "Jarak dari 4 harus 3."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "banding",
+      "q": "Fungsi y=2x² dan y=x². Untuk x bukan nol?",
+      "a": "B",
+      "e": "Koefisien dua menggandakan output.",
+      "o": [
+        [
+          "Tidak dapat dibandingkan",
+          "Kuadrat positif."
+        ],
+        [
+          "2x² lebih tinggi",
+          ""
+        ],
+        [
+          "Selalu sama",
+          "Hanya sama saat x=0."
+        ],
+        [
+          "x² lebih tinggi",
+          "Koefisien lebih kecil."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Lengkungan y=−(x−5)²+25. Lebar antara akar?",
+      "a": "C",
+      "e": "Akar 0 dan 10.",
+      "o": [
+        [
+          "5",
+          "Ini absis puncak."
+        ],
+        [
+          "0",
+          "Akar berbeda."
+        ],
+        [
+          "10",
+          ""
+        ],
+        [
+          "25",
+          "Ini tinggi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "simetri",
+      "q": "Untuk y=−(x−4)²+16, pasangan x mana sama tinggi?",
+      "a": "B",
+      "e": "Keduanya berjarak 3 dari 4.",
+      "o": [
+        [
+          "1 dan 5",
+          "Jarak 3 dan 1."
+        ],
+        [
+          "1 dan 7",
+          ""
+        ],
+        [
+          "2 dan 7",
+          "Jarak 2 dan 3."
+        ],
+        [
+          "0 dan 4",
+          "Akar dan puncak."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "puncak",
+      "q": "Untuk y=2(x−3)²−4, pilih benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Bukaan atas, puncak (3,−4).",
+      "o": [
+        [
+          "Sumbu x=3",
+          ""
+        ],
+        [
+          "Maksimum −4",
+          "Bukaan atas."
+        ],
+        [
+          "Minimum −4",
+          ""
+        ],
+        [
+          "Akar pasti tidak ada",
+          "Nilai minimum negatif, ada dua akar."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "akar",
+      "q": "Untuk y=x²−16, pilih benar.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Akar ±4, puncak (0,−16).",
+      "o": [
+        [
+          "x=−4 akar",
+          ""
+        ],
+        [
+          "x=4 akar",
+          ""
+        ],
+        [
+          "Puncak (0,16)",
+          "k negatif."
+        ],
+        [
+          "y(0)=0",
+          "y(0)=−16."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "lengkung",
+      "q": "Model y=−(x−2)²+4 pada 0≤x≤4. Pilih benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Puncak 2, akar 0 dan 4.",
+      "o": [
+        [
+          "Puncak di x=0",
+          "Akar di 0."
+        ],
+        [
+          "Tinggi maksimum 4",
+          ""
+        ],
+        [
+          "y(4)=4",
+          "y(4)=0."
+        ],
+        [
+          "y(1)=y(3)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "bentuk",
+      "q": "Untuk y=x²+6x+9, pilih benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "(x+3)².",
+      "o": [
+        [
+          "Sumbu x=3",
+          "Tanda keliru."
+        ],
+        [
+          "Puncak (−3,0)",
+          ""
+        ],
+        [
+          "Akar tunggal x=−3",
+          ""
+        ],
+        [
+          "Membuka ke bawah",
+          "a positif."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Tim desain membuat lengkungan ideal dengan akar 0 dan 8 serta tinggi tengah 16. Rancang persamaan bentuk puncak dan cek titik.",
+      "a": {
+        "model_answer": "Puncak (4,16), a=−1 karena y(0)=0. y=−(x−4)²+16; y(8)=0.",
+        "rubric": [
+          "Menentukan puncak",
+          "Menentukan a=−1 dan persamaan",
+          "Cek kedua akar"
+        ]
+      },
+      "e": "Model matematika menggambarkan bentuk ideal, bukan rancangan struktur."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Teman menafsirkan y=3(x−2)²+1 sebagai tinggi maksimum 1. Jelaskan kesalahan dan beri nilai pada x=3.",
+      "a": {
+        "model_answer": "Koefisien positif, puncak (2,1) minimum. y(3)=4 lebih tinggi.",
+        "rubric": [
+          "Mengidentifikasi a positif",
+          "Menyatakan minimum",
+          "Memberi contoh y(3)=4"
+        ]
+      },
+      "e": "Bukaan menentukan ekstrem."
+    }
+  ]
+}

@@ -1,0 +1,1308 @@
+{
+  "module": "M10-02",
+  "format": "Lihat database/data/bank/README.md",
+  "items": [
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "suku",
+      "q": "Selesaikan 7x−5=30.",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "7x=35; x=5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "pecahan",
+      "q": "Selesaikan x/4−3=2.",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.001
+      },
+      "e": "x/4=5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "dua ruas",
+      "q": "Selesaikan 9x−6=4x+19.",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "5x=25."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "negatif",
+      "q": "Selesaikan −4x+3=23.",
+      "a": {
+        "accepted": [
+          "-5"
+        ],
+        "numeric": -5.0,
+        "tolerance": 0.001
+      },
+      "e": "−4x=20."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "kurung",
+      "q": "Selesaikan 3(x−2)=21.",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.001
+      },
+      "e": "x−2=7."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "operasi",
+      "q": "Menambah 5 pada kedua ruas menjaga kesetaraan.",
+      "a": "B",
+      "e": "Operasi yang sama mempertahankan persamaan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "nol",
+      "q": "Mengalikan kedua ruas dengan nol selalu mempertahankan himpunan solusi.",
+      "a": "S",
+      "e": "Semua nilai menjadi 0=0, sehingga solusi bertambah."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "cek",
+      "q": "x=3 memenuhi 2x+5=11.",
+      "a": "B",
+      "e": "Substitusi menghasilkan 11."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "distribusi",
+      "q": "2(x−4)=2x−4.",
+      "a": "S",
+      "e": "Konstanta juga dikali 2."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "tanda",
+      "q": "Jika −3x=12 maka x=−4.",
+      "a": "B",
+      "e": "Bagi dengan −3."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "identitas",
+      "q": "2x+6=2(x+3) berlaku untuk semua x real.",
+      "a": "B",
+      "e": "Kedua bentuk identik."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "kontradiksi",
+      "q": "x+5=x+8 memiliki satu solusi.",
+      "a": "S",
+      "e": "Mengurangi x memberi 5=8, mustahil."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "operasi",
+      "q": "Raka menjadikan 3x−7=8 menjadi 3x=1. Koreksi?",
+      "a": "A",
+      "e": "Tambah 7 kedua ruas.",
+      "o": [
+        [
+          "3x=15",
+          ""
+        ],
+        [
+          "x=15",
+          "Belum bagi 3."
+        ],
+        [
+          "3x=8",
+          "Konstanta belum diimbangi."
+        ],
+        [
+          "3x=1",
+          "Mengurangi 7 lagi salah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Tiga tiket sama dan biaya tetap 5 ribu total 29 ribu. Persamaan?",
+      "a": "C",
+      "e": "x harga satu tiket (ribu).",
+      "o": [
+        [
+          "x+5=29",
+          "Hanya satu tiket."
+        ],
+        [
+          "3x−5=29",
+          "Biaya tetap ditambah."
+        ],
+        [
+          "3x+5=29",
+          ""
+        ],
+        [
+          "3(x+5)=29",
+          "Biaya tetap dihitung tiga kali."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "solusi",
+      "q": "Bentuk 4(x−1)=2x+6 memberi?",
+      "a": "D",
+      "e": "4x−4=2x+6; 2x=10.",
+      "o": [
+        [
+          "x=3",
+          "Ruas 8 dan 12."
+        ],
+        [
+          "x=10",
+          "Belum dibagi 2."
+        ],
+        [
+          "x=1",
+          "Tidak memenuhi."
+        ],
+        [
+          "x=5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "identitas",
+      "q": "Bandingkan 5x+2=5x+2 dan 5x+2=5x+3.",
+      "a": "C",
+      "e": "Persamaan identik dan kontradiksi.",
+      "o": [
+        [
+          "Keduanya satu solusi",
+          "Koefisien x habis."
+        ],
+        [
+          "Keduanya semua real",
+          "Kedua kontradiksi."
+        ],
+        [
+          "Semua real; tidak ada solusi",
+          ""
+        ],
+        [
+          "Keduanya tanpa solusi",
+          "Pertama identik."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "pecahan",
+      "q": "Langkah tepat menghilangkan penyebut dari x/2+x/3=10?",
+      "a": "D",
+      "e": "Kalikan semua suku dengan 6.",
+      "o": [
+        [
+          "6x+6x=60",
+          "Faktor masing-masing salah."
+        ],
+        [
+          "3x+2x=10",
+          "Ruas kanan juga dikali."
+        ],
+        [
+          "x+x=60",
+          "Faktor penyebut diabaikan."
+        ],
+        [
+          "3x+2x=60",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "cek",
+      "q": "Solusi 2x−1=11 adalah x=6. Cara memeriksa?",
+      "a": "B",
+      "e": "Substitusi ke persamaan asli.",
+      "o": [
+        [
+          "6−1=11",
+          "Koefisien 2 hilang."
+        ],
+        [
+          "2×6−1=11",
+          ""
+        ],
+        [
+          "6=11",
+          "Bukan pemeriksaan kedua ruas."
+        ],
+        [
+          "2×11−1=6",
+          "Menukar peran x."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "audit",
+      "q": "Untuk 4x+12=28, pilih langkah setara.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Kurangi 12 lalu bagi 4.",
+      "o": [
+        [
+          "4x=40",
+          "Tanda operasi salah."
+        ],
+        [
+          "4x=16",
+          ""
+        ],
+        [
+          "x=7",
+          "Konstanta 12 belum dikurangi."
+        ],
+        [
+          "x=4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Harga 5 barang identik ditambah biaya 2 ribu total 37 ribu. Pilih yang benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "5x+2=37, x=7.",
+      "o": [
+        [
+          "Lima barang 35 ribu",
+          ""
+        ],
+        [
+          "x=39/5",
+          "Konstanta harus dikurangi."
+        ],
+        [
+          "Harga satu barang 7 ribu",
+          ""
+        ],
+        [
+          "Biaya tetap per barang 2 ribu",
+          "Biaya tetap sekali."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "tanda",
+      "q": "Pilih penyelesaian benar.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Substitusi memeriksa masing-masing.",
+      "o": [
+        [
+          "−2x=8 memberi x=−4",
+          ""
+        ],
+        [
+          "−x=5 memberi x=5",
+          "Negatif harus diperhitungkan."
+        ],
+        [
+          "x−7=−2 memberi x=5",
+          ""
+        ],
+        [
+          "3x=−9 memberi x=3",
+          "Hasil negatif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "kurung",
+      "q": "Untuk 2(x+3)=18, pilih pernyataan benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Bagi 2 atau gunakan distributif.",
+      "o": [
+        [
+          "x+3=9",
+          ""
+        ],
+        [
+          "2x+3=18",
+          "Konstanta harus dikali 2."
+        ],
+        [
+          "x=9",
+          "Belum dikurangi 3."
+        ],
+        [
+          "x=6",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "model",
+      "q": "OSIS punya anggaran 80 ribu untuk 6 buku identik dan biaya kirim 8 ribu. Susun persamaan harga satu buku bila anggaran habis; cek hasil.",
+      "a": {
+        "model_answer": "6x+8=80, 6x=72, x=12 ribu; cek 6×12+8=80.",
+        "rubric": [
+          "Membentuk persamaan",
+          "Menghitung 12",
+          "Memeriksa hasil"
+        ]
+      },
+      "e": "Persamaan mewakili total biaya."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Di koperasi, teman menyelesaikan 5(x−2)=20 menjadi 5x−2=20. Nilai langkahnya lalu perbaiki.",
+      "a": {
+        "model_answer": "Sifat distributif memberi 5x−10=20, 5x=30, x=6. Cek 5(6−2)=20.",
+        "rubric": [
+          "Menunjukkan suku −2 dikali 5",
+          "Menentukan x=6",
+          "Memeriksa kedua ruas"
+        ]
+      },
+      "e": "Operasi kurung harus diterapkan pada seluruh isi."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "eliminasi",
+      "q": "Jika x+y=13 dan 3x+y=25, berapa x?",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6.0,
+        "tolerance": 0.001
+      },
+      "e": "Kurangi: 2x=12."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "substitusi",
+      "q": "Jika x=8 dan 2x+y=23, berapa y?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.001
+      },
+      "e": "23−16=7."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "selisih",
+      "q": "Jika x+y=18 dan x−y=4, berapa x?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.001
+      },
+      "e": "Jumlah persamaan: 2x=22."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "model",
+      "q": "Jumlah dua jenis kartu 14; jenis x memakai 3 stempel, y 1; total 24 stempel. Berapa x?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "3x+y−(x+y)=10, 2x=10."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "grafik",
+      "q": "Garis y=2x+1 dan y=−x+10 bertemu di x berapa?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.001
+      },
+      "e": "3x=9."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "solusi",
+      "q": "Pasangan solusi harus memenuhi kedua persamaan.",
+      "a": "B",
+      "e": "Solusi sistem adalah irisan solusi."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "sejajar",
+      "q": "y=3x+1 dan y=3x−2 memiliki satu titik potong.",
+      "a": "S",
+      "e": "Gradien sama dan intersep berbeda."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "berimpit",
+      "q": "2x+4y=8 dan x+2y=4 memiliki tak hingga solusi real.",
+      "a": "B",
+      "e": "Persamaan pertama dua kali kedua."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "cek",
+      "q": "(2,3) memenuhi x+y=5 dan x−y=1.",
+      "a": "S",
+      "e": "Selisihnya −1."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "eliminasi",
+      "q": "Mengurangkan dua persamaan dengan koefisien y sama menghilangkan y.",
+      "a": "B",
+      "e": "Selisih koefisien y nol."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "konteks",
+      "q": "Jika x jumlah orang, solusi x=2,5 selalu dapat diterima.",
+      "a": "S",
+      "e": "Jumlah orang harus bulat."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "grafik",
+      "q": "Grafik dua persamaan yang berpotongan memiliki tepat satu pasangan solusi.",
+      "a": "B",
+      "e": "Titik potong tunggal."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "cek",
+      "q": "Sistem 2x+y=11 dan x+y=7. Pasangan tepat?",
+      "a": "A",
+      "e": "Selisih memberi x=4, y=3.",
+      "o": [
+        [
+          "(4,3)",
+          ""
+        ],
+        [
+          "(3,4)",
+          "Ruas pertama 10."
+        ],
+        [
+          "(4,4)",
+          "Jumlah 8."
+        ],
+        [
+          "(7,0)",
+          "Ruas pertama 14."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "model",
+      "q": "Ada 12 kendaraan berupa sepeda (x, 2 roda) dan becak (y,3 roda), total 30 roda. Model?",
+      "a": "D",
+      "e": "Jumlah kendaraan dan roda berbeda.",
+      "o": [
+        [
+          "x+y=30; 2x+3y=12",
+          "Total tertukar."
+        ],
+        [
+          "2x+2y=30",
+          "Becak 3 roda."
+        ],
+        [
+          "x−y=12",
+          "Keduanya dijumlah."
+        ],
+        [
+          "x+y=12; 2x+3y=30",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "grafik",
+      "q": "y=2x−1 dan 2y=4x−2. Kesimpulan?",
+      "a": "C",
+      "e": "Persamaan kedua ekuivalen dengan pertama.",
+      "o": [
+        [
+          "Tepat satu titik potong",
+          "Seluruh garis sama."
+        ],
+        [
+          "Sejajar berbeda",
+          "Intersep sama."
+        ],
+        [
+          "Berimpit",
+          ""
+        ],
+        [
+          "Tidak ada solusi",
+          "Ada tak hingga."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "metode",
+      "q": "x=2y+1 dan x+y=10. Langkah langsung?",
+      "a": "C",
+      "e": "Substitusi x.",
+      "o": [
+        [
+          "x+y=2y−1",
+          "Tanda salah."
+        ],
+        [
+          "2x+1+y=10",
+          "Mengganti y, bukan x."
+        ],
+        [
+          "2y+1+y=10",
+          ""
+        ],
+        [
+          "2y+1=10",
+          "Suku y hilang."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "konteks",
+      "q": "Sistem jumlah kotak memberi x=−2, y=12. Kesimpulan terbaik?",
+      "a": "B",
+      "e": "Jumlah kotak tak negatif.",
+      "o": [
+        [
+          "Ganti −2 dengan 2",
+          "Tidak menjamin persamaan."
+        ],
+        [
+          "Solusi aljabar mungkin benar, tetapi tidak layak konteks",
+          ""
+        ],
+        [
+          "Hapus persamaan pertama",
+          "Kedua syarat wajib."
+        ],
+        [
+          "Selalu terima −2",
+          "Tidak sesuai domain."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "sistem",
+      "q": "Untuk x+y=10 dan x−y=2, pilih benar.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Jumlah memberi x=6, y=4.",
+      "o": [
+        [
+          "(4,6) solusi",
+          "Selisih −2."
+        ],
+        [
+          "x=y",
+          "Selisih menjadi nol."
+        ],
+        [
+          "x=6",
+          ""
+        ],
+        [
+          "y=4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "grafik",
+      "q": "Pilih hubungan yang memberikan tidak ada solusi.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Garis sejajar berbeda tidak berpotongan.",
+      "o": [
+        [
+          "y=x dan y=2x",
+          "Berpotongan di nol."
+        ],
+        [
+          "y=x+1 dan y=x+2",
+          ""
+        ],
+        [
+          "y=3x dan 2y=6x",
+          "Berimpit."
+        ],
+        [
+          "y=−2x dan y=−2x+5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Jumlah 9 tiket; tipe x bernilai 2 poin, y 3 poin, total 22. Pilih benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "x+y=9, 2x+3y=22; y=4.",
+      "o": [
+        [
+          "x=4,y=5",
+          "Poin 23."
+        ],
+        [
+          "x=5",
+          ""
+        ],
+        [
+          "Jumlah poin 18",
+          "Poin jenis y tambahan."
+        ],
+        [
+          "y=4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "cek",
+      "q": "Sistem x+y=8 dan 2x+y=11. Pilih klaim benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "x=3, y=5 memenuhi keduanya.",
+      "o": [
+        [
+          "y=5",
+          ""
+        ],
+        [
+          "x=3,y=3",
+          "Jumlah 6."
+        ],
+        [
+          "x=5,y=3",
+          "Ruas kedua 13."
+        ],
+        [
+          "x=3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Panitia sekolah menjual 20 tiket dewasa 2 kupon dan anak 1 kupon, total 32 kupon. Rancang perhitungan dan cek jumlah tiap jenis.",
+      "a": {
+        "model_answer": "x+y=20, 2x+y=32, x=12, y=8. Cek 12+8=20 dan 24+8=32.",
+        "rubric": [
+          "Membuat dua persamaan",
+          "Menentukan 12 dan 8",
+          "Cek kedua syarat"
+        ]
+      },
+      "e": "Eliminasi memisahkan variabel."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Koperasi mencatat dua laporan: x+y=15 dan 2x+2y=32. Jelaskan apakah konsisten dan usulkan tindakan.",
+      "a": {
+        "model_answer": "Persamaan pertama dikali 2 memberi 2x+2y=30, bukan 32. Tidak ada pasangan solusi; periksa catatan sumber.",
+        "rubric": [
+          "Menunjukkan kontradiksi 30 dan 32",
+          "Menyimpulkan tidak ada solusi",
+          "Mengusulkan verifikasi data"
+        ]
+      },
+      "e": "Jangan memaksakan solusi saat data bertentangan."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "maksimum",
+      "q": "Bilangan bulat terbesar x yang memenuhi 4x+1≤21?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "4x≤20."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "minimum",
+      "q": "Bilangan bulat terkecil x dengan 3x−2>10?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.001
+      },
+      "e": "x>4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "negatif",
+      "q": "Batas x pada −5x≥20 adalah x≤berapa?",
+      "a": {
+        "accepted": [
+          "-4"
+        ],
+        "numeric": -4.0,
+        "tolerance": 0.001
+      },
+      "e": "Bagi negatif, balik tanda."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "anggaran",
+      "q": "Anggaran 32 poin, biaya tetap 4 dan 7 per kit. Kit maksimal?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.001
+      },
+      "e": "7x≤28."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "interval",
+      "q": "Berapa banyak bilangan bulat yang memenuhi −2≤x<4?",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6.0,
+        "tolerance": 0.001
+      },
+      "e": "−2,−1,0,1,2,3."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "tanda",
+      "q": "Menambah konstanta sama pada kedua ruas tidak membalik tanda.",
+      "a": "B",
+      "e": "Urutan tetap."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "negatif",
+      "q": "−2x≤8 setara x≤−4.",
+      "a": "S",
+      "e": "Bagi −2, x≥−4."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "ketat",
+      "q": "x>5 tidak memasukkan 5.",
+      "a": "B",
+      "e": "Tanda ketat mengecualikan batas."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "domain",
+      "q": "Jika x jumlah meja, x≤3 mencakup x=−2 di dalam konteks.",
+      "a": "S",
+      "e": "Jumlah meja tak negatif."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "cek",
+      "q": "x=0 memenuhi 4x+3<2.",
+      "a": "S",
+      "e": "3<2 salah."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C3",
+      "c": "gabungan",
+      "q": "x≥2 dan x<5 memasukkan 2 tetapi tidak 5.",
+      "a": "B",
+      "e": "Batas bawah inklusif."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "maksimum",
+      "q": "Jika x bilangan real dan x<6, maksimum x adalah 5,9.",
+      "a": "S",
+      "e": "Selalu ada nilai lebih dekat 6."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "arah",
+      "q": "−4x+2>14 memberi?",
+      "a": "C",
+      "e": "−4x>12, balik tanda saat bagi.",
+      "o": [
+        [
+          "x>−3",
+          "Tanda tidak dibalik."
+        ],
+        [
+          "x<3",
+          "Tanda hasil bagi keliru."
+        ],
+        [
+          "x<−3",
+          ""
+        ],
+        [
+          "x≤−3",
+          "Tanda ketat tidak berubah menjadi inklusif."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "model",
+      "q": "Maksimum muatan 50 kg, keranjang 8 kg, tiap paket 6 kg. Model?",
+      "a": "B",
+      "e": "Muatan tidak boleh melampaui 50.",
+      "o": [
+        [
+          "6x≤50",
+          "Berat keranjang diabaikan."
+        ],
+        [
+          "8+6x≤50",
+          ""
+        ],
+        [
+          "8+6x≥50",
+          "Menetapkan minimum."
+        ],
+        [
+          "8x+6≤50",
+          "Berat tetap dan paket tertukar."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "garis",
+      "q": "Grafik x≥−1 pada garis bilangan?",
+      "a": "B",
+      "e": "−1 termasuk dan x lebih besar.",
+      "o": [
+        [
+          "Titik kosong −1, ke kanan",
+          "Batas harus termasuk."
+        ],
+        [
+          "Titik penuh −1, ke kanan",
+          ""
+        ],
+        [
+          "Titik penuh −1, ke kiri",
+          "Arah salah."
+        ],
+        [
+          "Titik kosong −1, ke kiri",
+          "Batas dan arah salah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "optimasi",
+      "q": "Anggaran 37 token, biaya awal 5, tiap produk 6. Maksimum bulat?",
+      "a": "B",
+      "e": "32/6=5,333; maksimum 5.",
+      "o": [
+        [
+          "6",
+          "41 melebihi 37."
+        ],
+        [
+          "5",
+          ""
+        ],
+        [
+          "4",
+          "Layak tetapi bukan maksimum."
+        ],
+        [
+          "32",
+          "Belum dibagi biaya produk."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "cek",
+      "q": "Mana memenuhi −1<x≤3?",
+      "a": "D",
+      "e": "Batas atas termasuk.",
+      "o": [
+        [
+          "−2",
+          "Kurang dari −1."
+        ],
+        [
+          "−1",
+          "Batas bawah ketat."
+        ],
+        [
+          "4",
+          "Melampaui 3."
+        ],
+        [
+          "3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "interval",
+      "q": "Pilih nilai yang memenuhi 2≤x<5.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Batas 2 termasuk dan 5 tidak.",
+      "o": [
+        [
+          "5",
+          "Batas atas tidak termasuk."
+        ],
+        [
+          "2",
+          ""
+        ],
+        [
+          "1",
+          "Kurang dari 2."
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "negatif",
+      "q": "Pilih bentuk setara dengan −3x<9.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Bagi negatif memberi x>−3.",
+      "o": [
+        [
+          "−3x≤9",
+          "Batas menjadi inklusif."
+        ],
+        [
+          "3x>−9",
+          ""
+        ],
+        [
+          "x>−3",
+          ""
+        ],
+        [
+          "x<−3",
+          "Tanda terbalik."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "anggaran",
+      "q": "Ada 24 token, biaya awal 3 dan 4 per barang. Pilih klaim tepat.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "x≤5,25, jumlah barang maksimum 5.",
+      "o": [
+        [
+          "Maksimum 6",
+          "6 tidak layak."
+        ],
+        [
+          "6 barang layak",
+          "27>24."
+        ],
+        [
+          "4 barang layak",
+          ""
+        ],
+        [
+          "5 barang memerlukan 23 token",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "model",
+      "q": "Syarat kapasitas x≤8 dengan x bulat tak negatif. Pilih nilai layak.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "0 hingga 8 termasuk.",
+      "o": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "−1",
+          "Jumlah tidak negatif."
+        ],
+        [
+          "8,5",
+          "Tidak bulat dan melampaui batas."
+        ],
+        [
+          "8",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "rancangan",
+      "q": "Perpustakaan punya rak aman untuk 60 kg buku; rak menampung kotak kosong 12 kg dan tiap paket 7 kg. Tentukan jumlah paket maksimum dan jelaskan cara cek.",
+      "a": {
+        "model_answer": "12+7x≤60, x≤48/7, maksimum 6. Enam 54 kg, tujuh 61 kg melampaui.",
+        "rubric": [
+          "Membuat pertidaksamaan",
+          "Menentukan 6 bulat",
+          "Cek 6 dan 7"
+        ]
+      },
+      "e": "Batas konteks membedakan hasil real dan jumlah paket."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "kritik",
+      "q": "Panitia menulis −2x≥−14 lalu x≥7 sebagai syarat. Jelaskan kesalahan dan nilai x=5.",
+      "a": {
+        "model_answer": "Dibagi −2, tanda berbalik: x≤7. x=5 memenuhi karena −10≥−14.",
+        "rubric": [
+          "Membalik tanda",
+          "Menentukan batas x≤7",
+          "Substitusi x=5"
+        ]
+      },
+      "e": "Perkalian negatif membalik urutan."
+    }
+  ]
+}
