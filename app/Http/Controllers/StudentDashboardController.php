@@ -34,7 +34,9 @@ class StudentDashboardController extends Controller
         $modules = Module::where('status', 'published')->whereNotNull('grade')
             ->orderBy('grade')->orderBy('code')
             ->get(['id', 'slug', 'code', 'title', 'subtitle', 'grade', 'strand', 'illustration', 'delivery', 'topics_json', 'mystery_hook']);
-        $byGrade = $modules->groupBy('grade');
+        // Peta hanya memuat kelas yang dipilih siswa saat perkenalan. Kelas lain tetap ada di katalog.
+        $mapGrade = (int) $user->grade ?: (int) $modules->min('grade');
+        $mapModules = $modules->where('grade', $mapGrade);
 
         $stepModule = $step['module'] ?? null;
         $stepProgress = $stepModule ? ($progressMap[$stepModule->id] ?? null) : null;
@@ -68,7 +70,8 @@ class StudentDashboardController extends Controller
             'stepModule' => $stepModule,
             'stepProgress' => $stepProgress,
             'progressMap' => $progressMap,
-            'byGrade' => $byGrade,
+            'mapGrade' => $mapGrade,
+            'mapModules' => $mapModules,
             'reviewItems' => $reviewItems,
             'streak' => $rewards->streak($user),
             'today' => $rewards->tetesOn($user, $rewards->today()),
@@ -76,7 +79,7 @@ class StudentDashboardController extends Controller
             'week' => $journey->week($user),
             'calibration' => $journey->calibration($user),
             'newBadges' => $rewards->takeUnseen($user),
-            'help' => LearnerProfile::help($user),
+            'recall' => $journey->dueRecall($progressMap, $modules->keyBy('id')),
             'slowPace' => LearnerProfile::slowPace($user),
             'companions' => $companions,
             'sessions' => $sessions,

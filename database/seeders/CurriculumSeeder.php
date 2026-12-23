@@ -7,6 +7,7 @@ use App\Models\QuestionItem;
 use App\Services\BankImporter;
 use App\Services\PackageImporter;
 use App\Support\Curriculum;
+use App\Support\TopicMap;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -139,6 +140,7 @@ class CurriculumSeeder extends Seeder
             $slot->save();
         }
 
+        TopicMap::backfill();
         $this->importLegacyDiagnostics();
 
         foreach (app(BankImporter::class)->importAll() as $code => $r) {
@@ -191,6 +193,8 @@ class CurriculumSeeder extends Seeder
                 QuestionItem::updateOrCreate(
                     ['module_id' => $module->id, 'external_id' => 'DQ'.$q->id],
                     [
+                        'topic_index' => $q->topic_index,
+                        'origin_phase' => 'diagnostik',
                         'type' => 'mcq',
                         'stem' => $q->question_text,
                         'options_json' => collect($q->options_json ?? [])->map(fn ($o) => [

@@ -18,15 +18,6 @@
 
 @section('content')
 @php
-    $visitor = auth()->user();
-    $workspaceUrl = match (true) {
-        (bool) $visitor?->isAdmin() => route('admin.dashboard'),
-        (bool) $visitor?->isMentor() => route('mentor.dashboard'),
-        default => route('dashboard'),
-    };
-    $demoModule = $featuredModules->firstWhere('slug', 'hukum-newton');
-    $labUrl = $demoModule ? route('learn.player', $demoModule->slug) : route('modules.index');
-
     $stages = [
         [
             'title' => 'Kelas 10 — Fondasi',
@@ -87,8 +78,8 @@
 
 <div>
     {{-- Hero --}}
-    <section class="pt-10 pb-16 lg:pt-14">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+    <section class="pt-8 pb-16 lg:pt-12 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div class="flex flex-col gap-6">
                 <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.4rem] text-nyakola-forest leading-[1.08] text-balance hc-ink">
                     Belajar STEM Bukan Sekadar Hafal, Melainkan Paham hingga
@@ -97,108 +88,30 @@
                 <p class="text-base sm:text-lg text-nyakola-forest/85 leading-relaxed max-w-xl hc-muted">
                     Platform belajar STEM gratis untuk pelajar SMA—mengubah rumus Sains, Teknologi, Teknik, dan Matematika dari dasar Kelas 10 hingga inovasi Kelas 12 menjadi pemahaman nyata lewat analogi sehari-hari, Lab 3D, dan misi pemecahan masalah.
                 </p>
-                <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                    @auth
-                        <a href="{{ $workspaceUrl }}" class="inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Lanjut ke Dasbor</a>
-                    @else
-                        <a href="{{ route('register') }}" class="inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Mulai belajar, gratis</a>
-                    @endauth
-                    <a href="{{ route('modules.index') }}" class="inline-flex items-center px-7 py-3.5 rounded-full border-2 border-nyakola-forest/25 text-base font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat modul per kelas</a>
-                </div>
             </div>
 
-            {{-- Mini-demo: satu soal, satu keyakinan. Inti cara NYAKOLA menilai pemahaman. --}}
-            <div
-                x-data="{
-                    choice: null,
-                    conf: null,
-                    checked: false,
-                    options: [
-                        { key: 'A', text: 'Perlahan berhenti, karena gaya dorongnya lama-lama habis' },
-                        { key: 'B', text: 'Terus bergerak lurus dengan kecepatan tetap' },
-                        { key: 'C', text: 'Makin lama makin cepat' },
-                    ],
-                    get correct() { return this.choice === 'B' },
-                    get verdict() {
-                        if (this.correct) return this.conf === 'high'
-                            ? ['Tepat, dan kamu tahu bahwa kamu tahu.', 'Itulah yang di NYAKOLA disebut paham.']
-                            : ['Tepat, tapi kamu masih ragu.', 'Modul Hukum Newton akan membuatmu yakin karena alasannya, bukan karena tebakan.'];
-                        return this.conf === 'high'
-                            ? ['Kamu yakin, tapi keliru.', 'Ini jenis salah yang paling sering tidak disadari, dan justru paling penting ditemukan. Banyak orang dewasa pun menjawab A.']
-                            : ['Belum tepat, dan kamu jujur masih ragu.', 'Itu titik mulai yang baik. Ragu yang jujur lebih mudah diluruskan daripada yakin yang keliru.'];
-                    },
-                    reset() { this.choice = null; this.conf = null; this.checked = false; }
-                }"
-                class="nyakola-surface rounded-[2rem] p-6 sm:p-8 flex flex-col gap-5"
-            >
-                <div class="flex flex-col gap-1.5">
-                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Coba satu soal</p>
-                    <h2 class="font-display font-bold text-xl sm:text-2xl text-nyakola-forest leading-snug text-balance hc-ink">
-                        Bola menggelinding di lantai yang licin sempurna, tanpa gesekan dan tanpa gaya lain. Apa yang terjadi pada bola?
-                    </h2>
-                </div>
-
-                <div class="flex flex-col gap-2.5" role="radiogroup" aria-label="Pilihan jawaban">
-                    <template x-for="o in options" :key="o.key">
-                        <button type="button" role="radio" :aria-checked="choice === o.key" @click="if (!checked) choice = o.key"
-                            class="text-left flex items-start gap-3 px-4 py-3 rounded-2xl border-2 transition text-[0.95rem] text-nyakola-forest hc-ink"
-                            :class="checked
-                                ? (o.key === 'B' ? 'border-nyakola-fresh bg-nyakola-mint' : (choice === o.key ? 'border-nyakola-coral bg-[#FDF3F0]' : 'border-nyakola-forest/10 opacity-60'))
-                                : (choice === o.key ? 'border-nyakola-forest bg-nyakola-mint/60' : 'border-nyakola-forest/15 hover:border-nyakola-forest/40 bg-white')">
-                            <span class="font-bold" x-text="o.key"></span><span x-text="o.text"></span>
-                        </button>
-                    </template>
-                </div>
-
-                <div x-show="choice && !checked" x-cloak class="flex flex-col gap-2">
-                    <p class="text-sm font-bold text-nyakola-forest hc-ink">Seberapa yakin kamu?</p>
-                    <div class="flex flex-wrap gap-2">
-                        <template x-for="c in [['low','Masih ragu'],['medium','Cukup yakin'],['high','Sangat yakin']]" :key="c[0]">
-                            <button type="button" @click="conf = c[0]" :aria-pressed="conf === c[0]"
-                                class="px-4 py-2 rounded-full text-sm font-bold transition"
-                                :class="conf === c[0] ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-forest/5 text-nyakola-forest hover:bg-nyakola-forest/10'" x-text="c[1]"></button>
-                        </template>
-                    </div>
-                </div>
-
-                <button type="button" x-show="choice && conf && !checked" x-cloak @click="checked = true" class="self-start px-6 py-3 rounded-full nyakola-btn-primary text-sm">Periksa jawabanku</button>
-
-                <div x-show="checked" x-cloak aria-live="polite" class="flex flex-col gap-3 border-t border-nyakola-forest/10 pt-5">
-                    <p class="font-display font-bold text-lg text-nyakola-forest hc-ink" x-text="verdict[0]"></p>
-                    <p class="text-sm text-nyakola-forest/85 leading-relaxed hc-muted" x-text="verdict[1]"></p>
-                    <p class="text-sm text-nyakola-forest/85 leading-relaxed hc-muted">Tanpa gaya, tidak ada yang mengubah gerak benda. Bola di lantai biasa berhenti karena gesekan, bukan karena “gayanya habis”.</p>
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
-                        <a href="{{ $labUrl }}" class="inline-flex items-center px-6 py-3 rounded-full nyakola-btn-primary text-sm">Buktikan di studio 3D →</a>
-                        <button type="button" @click="reset()" class="text-sm font-bold text-nyakola-forest/70 hover:text-nyakola-forest underline underline-offset-4">Ulangi</button>
-                    </div>
-                </div>
-
-                <p x-show="!checked" class="text-xs text-nyakola-forest/60 hc-muted">Di NYAKOLA, setiap jawaban disertai seberapa yakin kamu. Dari situ terlihat mana yang sudah paham, mana yang masih tebakan.</p>
-            </div>
+            <x-hero-studio />
         </div>
     </section>
 
     {{-- Peta alur belajar: tiga jenjang disusun seperti sawah berundak --}}
     <section class="pt-6 pb-16 lg:pb-20">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
-            <div class="max-w-2xl flex flex-col gap-4">
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
+            {{-- Di layar lebar judul mengisi ruang kosong di atas anak tangga pertama. --}}
+            <div>
+                <h2 class="max-w-xl font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
                     Belajar STEM Bertahap dari Kelas 10 hingga Kelas 12
                 </h2>
-                <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">
-                    Materi disusun bertahap supaya kamu tidak sekadar hafal rumus, tetapi paham penerapannya di dunia nyata. Semua modul yang tersedia dapat langsung kamu buka sekarang.
-                </p>
+                <ol data-reveal-stairs class="mt-8 lg:mt-4 xl:-mt-6 grid grid-cols-1 lg:grid-cols-3 lg:items-end">
+                    @foreach($stages as $stage)
+                        <li class="flex flex-col gap-3 p-7 sm:p-9 {{ $stage['surface'] }}">
+                            <h3 class="font-display font-extrabold text-2xl {{ $stage['heading'] }}">{{ $stage['title'] }}</h3>
+                            <p class="text-[0.95rem] leading-relaxed {{ $stage['text'] }}">{{ $stage['body'] }}</p>
+                            <p class="text-sm leading-relaxed italic lg:mt-auto pt-2 {{ $stage['text'] }}">Proyek terpadu: {{ $stage['project'] }}</p>
+                        </li>
+                    @endforeach
+                </ol>
             </div>
-
-            <ol data-reveal-stairs class="grid grid-cols-1 lg:grid-cols-3 lg:items-end">
-                @foreach($stages as $stage)
-                    <li class="flex flex-col gap-3 p-7 sm:p-9 {{ $stage['surface'] }}">
-                        <h3 class="font-display font-extrabold text-2xl {{ $stage['heading'] }}">{{ $stage['title'] }}</h3>
-                        <p class="text-[0.95rem] leading-relaxed {{ $stage['text'] }}">{{ $stage['body'] }}</p>
-                        <p class="text-sm leading-relaxed italic lg:mt-auto pt-2 {{ $stage['text'] }}">Proyek terpadu: {{ $stage['project'] }}</p>
-                    </li>
-                @endforeach
-            </ol>
 
             <div class="flex flex-col gap-6">
                 @if($readyModules->isNotEmpty())
@@ -270,44 +183,48 @@
     </section>
 
     {{-- Tidak belajar sendirian --}}
-    <section class="pb-20 lg:pb-28">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-10">
+    <section class="pb-16 lg:pb-20">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-8 lg:gap-10">
             <div class="max-w-2xl flex flex-col gap-4">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Sedikit setiap hari, dan tidak sendirian</h2>
                 <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Pemahaman tumbuh dari langkah kecil yang diulang, seperti tetes air yang lama-lama melubangi batu. NYAKOLA membantu kamu menjaga langkah itu.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article class="rounded-3xl bg-white border border-nyakola-forest/10 p-7 flex flex-col gap-4 hc-panel">
-                    <div class="flex items-end gap-1.5 h-16" aria-hidden="true">
-                        @foreach([3, 5, 4, 7, 6, 8, 9] as $i => $h)
-                            <span class="w-5 rounded-t-md {{ $i === 6 ? 'bg-nyakola-sky' : 'bg-nyakola-fresh/70' }}" style="height: {{ $h * 7 }}px"></span>
+            <div class="grid grid-cols-1 md:grid-cols-3 rounded-[2rem] bg-nyakola-paper border border-nyakola-forest/10 divide-y md:divide-y-0 md:divide-x divide-nyakola-forest/10 hc-panel">
+                <div class="p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
+                    {{-- Bentuk tetes sama dengan <x-tetes-icon>: tiga hari terisi, satu hari jeda, satu hari berikutnya --}}
+                    <div class="mb-2 h-10 flex items-center gap-1.5 text-nyakola-sky hc-ink" aria-hidden="true">
+                        @foreach(['isi', 'isi', 'isi', 'jeda', 'kosong'] as $day)
+                            <svg viewBox="2.2 0.2 11.6 15.2" fill="none" class="w-5 h-auto"><path d="M8 1.2c2.7 3.3 4.8 5.9 4.8 8.4a4.8 4.8 0 0 1-9.6 0c0-2.5 2.1-5.1 4.8-8.4Z" @if($day === 'isi') class="fill-nyakola-sky" @elseif($day === 'jeda') stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.9 1.5" opacity=".75" @else stroke="currentColor" stroke-width=".9" opacity=".6" @endif/></svg>
                         @endforeach
-                        <x-runtut-icon class="w-8 h-8 ml-2" />
                     </div>
-                    <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Runtut dan tetes</h3>
-                    <p class="text-[0.95rem] text-nyakola-forest/80 leading-relaxed hc-muted">Satu langkah belajar sehari menjaga runtutmu. Setiap tujuh hari kamu mendapat hari jeda, jadi absen sehari tidak langsung menghapus usahamu. Tetes mencatat usaha, bukan kecepatan.</p>
-                </article>
-                <article class="rounded-3xl bg-white border border-nyakola-forest/10 p-7 flex flex-col gap-4 hc-panel">
-                    <div class="flex items-center -space-x-3 h-16" aria-hidden="true">
-                        @foreach(['raka_happy', 'aru_curious', 'bara_happy'] as $face)
-                            <img src="{{ asset('images/nyakola/'.$face.'.webp') }}" alt="" loading="lazy" class="w-14 h-14 rounded-full bg-nyakola-mint border-4 border-white object-cover">
-                        @endforeach
-                        <span class="ml-5 text-xs font-bold px-3 py-1 rounded-full bg-nyakola-sky/15 text-nyakola-sky">Panggilan video</span>
-                    </div>
-                    <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Ruang Bersama</h3>
-                    <p class="text-[0.95rem] text-nyakola-forest/80 leading-relaxed hc-muted">Sesi belajar lewat panggilan video, dipandu mentor atau dibuat sendiri bersama teman. Setiap sesi punya agenda yang jelas, dan ringkasannya disimpan untuk yang berhalangan hadir.</p>
-                    <a href="{{ route('sessions.index') }}" class="mt-auto self-start text-sm font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">Lihat jadwal sesi</a>
-                </article>
-                <article id="pendamping" class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-7 flex flex-col gap-4">
-                    <div class="flex items-center gap-3 h-16" aria-hidden="true">
-                        <span class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
-                            <svg class="w-7 h-7 text-nyakola-yellow" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.2 10.8a3 3 0 0 0-4.24 0l-3 3a3 3 0 0 0 4.24 4.24l.8-.8m-.2-4.04a3 3 0 0 0 4.24 0l3-3a3 3 0 0 0-4.24-4.24l-.8.8"/></svg>
+                    <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Runtut dan tetes</h3>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Satu langkah belajar sehari menjaga runtutmu. Kalau absen sehari, hari jeda melindunginya.</p>
+                </div>
+                <div class="p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
+                    <div class="mb-2 h-10 flex items-center gap-2 lg:gap-3" aria-hidden="true">
+                        <span class="flex -space-x-2">
+                            @foreach(['raka' => 'w-[113%] -left-[8%] -top-[10%]', 'aru' => 'w-[213%] -left-[54%] -top-[57%]', 'bara' => 'w-[113%] -left-[7%] -top-[10%]'] as $mascot => $crop)
+                                <span class="relative w-8 h-8 rounded-full overflow-hidden bg-nyakola-mint ring-2 ring-white">
+                                    <img src="{{ asset('images/nyakola/'.$mascot.'_happy.webp') }}" alt="" loading="lazy" class="absolute max-w-none h-auto {{ $crop }}">
+                                </span>
+                            @endforeach
                         </span>
-                        <span class="text-xs font-semibold text-nyakola-mint/80">Tanpa akun, tanpa kata sandi</span>
+                        <span class="rounded-full bg-nyakola-mint/70 px-3.5 py-1.5 text-xs font-semibold text-nyakola-forest whitespace-nowrap">Sesi video</span>
                     </div>
-                    <h3 class="font-display font-bold text-xl text-nyakola-yellow">Untuk orang tua dan kakak</h3>
-                    <p class="text-[0.95rem] text-nyakola-cream/90 leading-relaxed">Pelajar bisa membuat tautan pendamping dari profilnya. Lewat tautan itu, orang tua atau kakak melihat kemajuan dengan bahasa sehari-hari, topik yang masih keliru, dan cara mendampingi tanpa harus menguasai materinya.</p>
-                </article>
+                    <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Ruang Bersama</h3>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Belajar lewat panggilan video bersama mentor atau teman, dengan agenda yang jelas.</p>
+                    <a href="{{ route('sessions.index') }}" class="text-base font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">Lihat jadwal sesi</a>
+                </div>
+                <div id="pendamping" class="scroll-mt-28 p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
+                    <div class="mb-2 h-10 flex items-center" aria-hidden="true">
+                        <span class="inline-flex items-center gap-2 md:gap-1.5 lg:gap-2 rounded-full bg-nyakola-mint/70 px-3.5 md:px-2.5 lg:px-3.5 py-1.5 text-xs font-semibold text-nyakola-forest whitespace-nowrap">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            Tautan · Tanpa akun
+                        </span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Untuk orang tua dan kakak</h3>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Lewat tautan pendamping dari pelajar, kemajuan belajar bisa dilihat tanpa akun dan tanpa harus menguasai materinya.</p>
+                </div>
             </div>
         </div>
     </section>
