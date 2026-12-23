@@ -34,8 +34,9 @@ class LandingPageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Mulai Belajar')
-            ->assertSee(route('learn.simulation', 'solar-cell-photovoltaic'))
+            ->assertSee('Mulai belajar, gratis')
+            ->assertSee(route('learn.player', 'hukum-newton'))
+            ->assertSee(route('learn.overview', 'hukum-newton'))
             ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
             ->assertSee(route('learn.overview', 'battery-energy-storage'))
             ->assertSeeInOrder(['Beranda', 'Modul STEM', 'Balai Karsa', 'Tentang', 'Daftar', 'Masuk'])
@@ -94,8 +95,8 @@ class LandingPageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Mengapa panel surya di atap seng')
-            ->assertDontSee('Mengapa baterai lampu jalan');
+            ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
+            ->assertDontSee(route('learn.overview', 'battery-energy-storage'));
     }
 
     public function test_shows_the_three_latest_unlocked_forum_topics_with_escaped_titles(): void

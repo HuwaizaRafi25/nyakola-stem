@@ -2,94 +2,66 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AssessmentAttempt;
 use App\Models\EmailLog;
 use App\Models\ForumThread;
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
-use App\Models\UserModuleProgress;
-use App\Models\UserQuestionAttempt;
+use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class StudentDashboardController extends Controller
 {
-    public function index()
+    public function index(LearningJourney $journey)
     {
         /** @var User $user */
         $user = Auth::user();
 
-        $modules = Module::with(['chapters'])
-            ->where('status', 'published')
-            ->orderBy('order_index')
-            ->get();
+        if ($user->needsOnboarding()) {
+            return redirect()->route('onboarding.show');
+        }
 
-        $publishedIds = $modules->pluck('id')->all();
+        $step = $journey->nextStep($user);
+        $week = $journey->week($user);
+        $calibration = $journey->calibration($user);
+        $progressMap = $journey->progressMap($user);
 
-        $progressMap = UserModuleProgress::where('user_id', $user->id)
-            ->whereIn('module_id', $publishedIds)
-            ->get()
-            ->keyBy('module_id');
+        // Peta kurikulum: semua modul yang sudah terpetakan ke kelas dan rumpun (terbit maupun sedang disusun).
+        $curriculum = Module::whereIn('status', ['published', 'coming_soon'])
+            ->whereNotNull('grade')
+            ->orderBy('grade')->orderBy('code')
+            ->get(['id', 'slug', 'code', 'title', 'grade', 'strand', 'status', 'delivery', 'topics_json']);
 
-        $resumeModule = $modules->first(function ($mod) use ($progressMap) {
-            $prog = $progressMap[$mod->id] ?? null;
+        $grades = $curriculum->groupBy('grade')->map(fn ($mods) => $mods->groupBy('strand'));
 
-            return ! $prog || $prog->mastery_level !== 'nyakola_tuntas';
-        }) ?? $modules->first();
+        $stepModule = $step['module'] ?? null;
+        $stepProgress = $stepModule ? ($progressMap[$stepModule->id] ?? null) : null;
 
-        $resumeProgress = $resumeModule ? ($progressMap[$resumeModule->id] ?? null) : null;
+        // Konsep yang dijawab salah dengan sangat yakin pada percobaan terakhir tiap modul.
+        $latestAttempts = AssessmentAttempt::with('module:id,slug,code,title')
+            ->where('user_id', $user->id)->where('status', 'submitted')
+            ->latest('submitted_at')->take(12)->get()
+            ->unique('module_id');
 
-        $attempts = UserQuestionAttempt::with(['module'])
-            ->where('user_id', $user->id)
-            ->whereIn('module_id', $publishedIds)
-            ->latest()
-            ->get();
+        $criticalIds = $latestAttempts->flatMap(fn ($a) => collect($a->result_json['items'] ?? [])
+            ->where('quadrant', 'critical_misconception')->pluck('id'))->take(4);
+        $reviewItems = QuestionItem::with('module:id,slug,code,title')->whereIn('id', $criticalIds)->get();
 
-        $activeTags = $progressMap
-            ->flatMap(fn ($p) => is_array($p->detected_misconceptions_json) ? $p->detected_misconceptions_json : [])
-            ->unique()
-            ->values();
+        $stats = [
+            'mastered' => $progressMap->filter(fn ($p) => $p->mastered_at)->count(),
+            'durable' => $progressMap->filter(fn ($p) => $p->durable_at)->count(),
+            'active' => $progressMap->filter(fn ($p) => ! $p->mastered_at)->count(),
+        ];
 
-        $latestPerQuestion = $attempts->unique('diagnostic_question_id');
-
-        $reviewItems = $latestPerQuestion
-            ->filter(fn ($a) => ! $a->is_correct && $a->misconception_title && ($activeTags->isEmpty() || $activeTags->contains($a->misconception_tag)))
-            ->unique('misconception_tag')
-            ->take(3)
-            ->values();
-
-        $totalMinutes = (int) round($progressMap->sum('time_spent_seconds') / 60);
-        $completedModules = $progressMap->where('mastery_level', 'nyakola_tuntas')->count();
-        $masteredAnswers = $latestPerQuestion->where('cbm_quadrant', 'mastery')->count();
+        $recentThreads = ForumThread::with(['category', 'user'])->latest()->take(3)->get();
         $unreadEmails = EmailLog::where('user_id', $user->id)->count();
 
-        $recentThreads = ForumThread::with(['category', 'user'])
-            ->latest()
-            ->take(3)
-            ->get();
-
-        $circadian = $user->circadianAdvisory();
-
-        $profile = array_merge([
-            'prior_exposure' => 'pemula_murni',
-            'math_comfort' => 'worked_example',
-            'learning_goal' => 'konsep_dasar',
-        ], $user->cognitive_profile_json ?? []);
-
         return view('dashboard.student', compact(
-            'user',
-            'modules',
-            'progressMap',
-            'resumeModule',
-            'resumeProgress',
-            'reviewItems',
-            'totalMinutes',
-            'completedModules',
-            'masteredAnswers',
-            'unreadEmails',
-            'recentThreads',
-            'circadian',
-            'profile'
+            'user', 'step', 'stepModule', 'stepProgress', 'week', 'calibration',
+            'progressMap', 'grades', 'reviewItems', 'stats', 'recentThreads', 'unreadEmails'
         ));
     }
 

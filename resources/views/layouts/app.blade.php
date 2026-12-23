@@ -341,18 +341,18 @@
                         </ul>
                     </nav>
 
-                    <nav class="lg:col-span-4 grid grid-cols-1 gap-2.5 content-start" aria-label="Modul aktif">
-                        <h2 class="font-display font-bold text-base text-nyakola-forest hc-ink">Modul aktif</h2>
+                    <nav class="lg:col-span-4 grid grid-cols-1 gap-2.5 content-start" aria-label="Modul per kelas">
+                        <h2 class="font-display font-bold text-base text-nyakola-forest hc-ink">Modul per kelas</h2>
                         <ul class="space-y-1.5 text-sm text-nyakola-forest/80 hc-muted">
-                            <li><a href="{{ route('learn.overview', 'solar-cell-photovoltaic') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Solar Cell</a></li>
-                            <li><a href="{{ route('learn.overview', 'battery-energy-storage') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Battery &amp; Battery Charger</a></li>
+                            @foreach(\App\Support\Curriculum::GRADES as $footGrade => $footMeta)
+                                <li><a href="{{ route('modules.index', ['kelas' => $footGrade]) }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kelas {{ $footGrade }} · {{ $footMeta['phase'] }}</a></li>
+                            @endforeach
                         </ul>
                     </nav>
                 </div>
 
                 <div class="mt-10 pt-5 border-t border-nyakola-forest/15 flex flex-col lg:flex-row lg:items-baseline justify-between gap-3 text-sm text-nyakola-forest/80 leading-relaxed hc-muted">
                     <p>Raka memberi teladan di depan, Aru membangun semangat di tengah, Bara mendorong dari belakang.</p>
-                    <p lang="su" class="italic lg:shrink-0">Cikaracak ninggang batu, laun-laun jadi legok.</p>
                 </div>
 
                 @if($isLanding)

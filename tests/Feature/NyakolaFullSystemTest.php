@@ -31,7 +31,7 @@ class NyakolaFullSystemTest extends TestCase
         $this->get('/')->assertStatus(200)->assertSee('NYAKOLA');
         $this->get('/modul')->assertStatus(200)->assertSee('Solar Cell');
         $this->get('/balai-karsa')->assertStatus(200)->assertSee('Balai Karsa');
-        $this->get('/tentang')->assertStatus(200)->assertSee('Confidence-Based Marking');
+        $this->get('/tentang')->assertStatus(200)->assertSee('Belajar dari Pemahaman, Bukan Sekadar Tebakan');
         $this->get('/kotak-surat')->assertRedirect('/login');
     }
 

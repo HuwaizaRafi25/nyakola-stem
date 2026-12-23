@@ -17,6 +17,10 @@ class User extends Authenticatable
         'role',
         'mentor_request_status',
         'institution',
+        'grade',
+        'focus_strand',
+        'weekly_target_days',
+        'onboarded_at',
         'avatar_code',
         'is_demo',
         'cognitive_profile_json',
@@ -36,6 +40,9 @@ class User extends Authenticatable
             'is_demo' => 'boolean',
             'cognitive_profile_json' => 'array',
             'accessibility_prefs' => 'array',
+            'onboarded_at' => 'datetime',
+            'grade' => 'integer',
+            'weekly_target_days' => 'integer',
         ];
     }
 
@@ -109,6 +116,21 @@ class User extends Authenticatable
     public function forumThreads()
     {
         return $this->hasMany(ForumThread::class);
+    }
+
+    public function learningDays()
+    {
+        return $this->hasMany(LearningDay::class);
+    }
+
+    public function assessmentAttempts()
+    {
+        return $this->hasMany(AssessmentAttempt::class);
+    }
+
+    public function needsOnboarding(): bool
+    {
+        return $this->isStudent() && $this->onboarded_at === null;
     }
 
     public function emailLogs()

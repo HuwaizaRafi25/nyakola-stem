@@ -6,7 +6,10 @@ use App\Models\Chapter;
 use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\User;
+use App\Models\UserModuleProgress;
 use App\Services\NyakolaSystemService;
+use App\Support\Curriculum;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 
@@ -14,9 +17,10 @@ class PublicPageController extends Controller
 {
     public function home()
     {
-        $featuredModules = Module::with(['chapters' => fn ($q) => $q->orderBy('order_index')])
-            ->where('status', 'published')
-            ->orderBy('order_index')
+        // Modul paket (standar terbaru) ditampilkan lebih dulu, lalu urut kelas dan kode.
+        $featuredModules = Module::where('status', 'published')
+            ->orderByRaw("case when delivery = 'package' then 0 else 1 end")
+            ->orderBy('grade')->orderBy('code')
             ->get();
 
         $stats = Cache::remember('nyakola_landing_stats', 60, function () use ($featuredModules) {
@@ -39,19 +43,19 @@ class PublicPageController extends Controller
         return view('welcome', compact('featuredModules', 'stats', 'latestThreads'));
     }
 
-    public function modules()
+    public function modules(Request $request)
     {
         /** @var User|null $user */
         $user = Auth::user();
 
-        $publishedModules = Module::with(['chapters', 'author'])
+        $publishedModules = Module::with(['chapters:id,module_id,title,order_index', 'author:id,name'])
             ->where('status', 'published')
-            ->orderBy('order_index')
+            ->orderByRaw('grade is null')->orderBy('grade')->orderBy('code')
             ->get();
 
         $roadmapModules = Module::where('status', 'coming_soon')
-            ->orderBy('order_index')
-            ->get();
+            ->orderByRaw('grade is null')->orderBy('grade')->orderBy('code')
+            ->get(['id', 'code', 'title', 'grade', 'strand', 'category', 'roadmap_votes']);
 
         $pendingModules = collect();
         if ($user?->isAdmin()) {
@@ -67,22 +71,22 @@ class PublicPageController extends Controller
                 ->get();
         }
 
-        $pendingCount = Module::where('status', 'pending_review')->count();
+        $progressMap = $user && $user->isStudent()
+            ? UserModuleProgress::where('user_id', $user->id)->get()->keyBy('module_id')
+            : collect();
 
-        $categories = $publishedModules->pluck('category')
-            ->merge($roadmapModules->pluck('category'))
-            ->merge($pendingModules->pluck('category'))
-            ->unique()
-            ->values();
+        $grade = (int) $request->query('kelas', $user?->isStudent() ? (int) $user->grade : 0);
+        $strand = (string) $request->query('rumpun', '');
 
-        return view('modules.index', compact(
-            'publishedModules',
-            'roadmapModules',
-            'pendingModules',
-            'pendingCount',
-            'categories',
-            'user'
-        ));
+        return view('modules.index', [
+            'publishedModules' => $publishedModules,
+            'roadmapModules' => $roadmapModules,
+            'pendingModules' => $pendingModules,
+            'progressMap' => $progressMap,
+            'user' => $user,
+            'initialGrade' => array_key_exists($grade, Curriculum::GRADES) ? $grade : 0,
+            'initialStrand' => array_key_exists($strand, Curriculum::STRANDS) ? $strand : '',
+        ]);
     }
 
     public function voteModule(Module $module)

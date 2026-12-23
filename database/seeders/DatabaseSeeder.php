@@ -11,6 +11,7 @@ use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\ForumReply;
 use App\Models\ForumThread;
+use App\Models\LearningDay;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
@@ -45,7 +46,10 @@ class DatabaseSeeder extends Seeder
             'email' => 'siswa.aktif@nyakola.id',
             'password' => $password,
             'role' => 'student',
-            'institution' => 'Politeknik Manufaktur Bandung',
+            'institution' => 'SMAN 1 Sumedang',
+            'grade' => 11,
+            'focus_strand' => 'engineering',
+            'onboarded_at' => now()->subDays(12),
             'avatar_code' => 'bara-badak',
             'is_demo' => true,
             'cognitive_profile_json' => [
@@ -82,6 +86,8 @@ class DatabaseSeeder extends Seeder
             'password' => $password,
             'role' => 'student',
             'institution' => 'SMAN 3 Bandung',
+            'grade' => 10,
+            'onboarded_at' => now()->subDays(20),
             'avatar_code' => 'raka-komodo',
             'is_demo' => false,
         ]);
@@ -91,7 +97,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'siti@nyakola.id',
             'password' => $password,
             'role' => 'student',
-            'institution' => 'Polman Bandung',
+            'institution' => 'SMKN 2 Bandung',
+            'grade' => 12,
+            'onboarded_at' => now()->subDays(30),
             'avatar_code' => 'aru-cendrawasih',
             'is_demo' => false,
         ]);
@@ -1050,5 +1058,12 @@ class DatabaseSeeder extends Seeder
             'delivery_status' => 'logged_local',
             'sent_at' => now()->subHour(),
         ]);
+
+        // Jejak hari belajar Nadia (persona siswa aktif) sejak ia mulai 12 hari lalu.
+        foreach ([1, 2, 4, 6, 8, 9, 11] as $daysAgo) {
+            LearningDay::create(['user_id' => $siswaAktif->id, 'day' => now()->subDays($daysAgo)->toDateString(), 'actions' => 3]);
+        }
+
+        $this->call(CurriculumSeeder::class);
     }
 }

@@ -1,0 +1,203 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\AssessmentAttempt;
+use App\Models\Module;
+use App\Models\QuestionItem;
+use App\Models\User;
+use App\Models\UserModuleProgress;
+use App\Services\AssessmentService;
+use App\Services\QuestionGenerator;
+use App\Support\Curriculum;
+use Illuminate\Http\Request;
+
+class AssessmentController extends Controller
+{
+    public function __construct(
+        private AssessmentService $service,
+        private QuestionGenerator $generator,
+    ) {}
+
+    public function start(Request $request, string $slug, string $kind)
+    {
+        abort_unless(in_array($kind, ['drill', 'mastery'], true), 404);
+        $module = $this->visibleModule($slug, $request->user());
+
+        $topic = $request->filled('topik') ? max(0, (int) $request->query('topik') - 1) : null;
+        if ($topic !== null && $topic >= max(1, count($module->topicTitles()))) {
+            $topic = null;
+        }
+
+        $verified = QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')->count();
+        if ($kind === 'mastery' && $verified < AssessmentService::MIN_MASTERY_BANK) {
+            return redirect()->route('learn.overview', $module->slug)
+                ->with('status', 'Bank soal modul ini belum cukup untuk Ujian Ketuntasan.');
+        }
+
+        $attempt = $this->service->openAttempt($request->user(), $module, $kind, $kind === 'drill' ? $topic : null);
+
+        return redirect()->route('assess.show', $attempt);
+    }
+
+    public function show(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        if ($attempt->isSubmitted()) {
+            return redirect()->route('assess.result', $attempt);
+        }
+
+        $module = $attempt->module;
+        $user = $request->user();
+        $items = $this->service->clientItems($attempt);
+        $formats = $attempt->kind === 'drill' && $user->isStudent() ? $this->service->preferredFormats($user) : null;
+        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
+
+        return view('assess.runner', [
+            'attempt' => $attempt,
+            'module' => $module,
+            'items' => $items,
+            'responses' => (object) ($attempt->responses_json ?? []),
+            'isDrill' => $attempt->kind === 'drill',
+            'aiAvailable' => $this->generator->available(),
+            'needsMore' => $attempt->kind === 'drill' && count($items) < AssessmentService::DRILL_SIZE,
+            'formats' => $formats,
+            'progress' => $progress,
+            'topicTitle' => $attempt->topic_index !== null ? ($module->topicTitles()[$attempt->topic_index] ?? null) : null,
+            'title' => ($attempt->kind === 'drill' ? 'Latihan Asah ' : 'Ujian Ketuntasan ').$module->code.' — NYAKOLA',
+        ]);
+    }
+
+    public function respond(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        abort_if($attempt->isSubmitted(), 409, 'Sesi ini sudah dikirim.');
+
+        $data = $request->validate([
+            'item_id' => ['required', 'integer'],
+            'answer' => ['nullable'],
+            'confidence' => ['nullable', 'in:low,medium,high'],
+            'flagged' => ['nullable', 'boolean'],
+            'time_ms' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $this->assertItemInAttempt($attempt, (int) $data['item_id']);
+        if (is_string($data['answer'] ?? null) && mb_strlen($data['answer']) > 4000) {
+            $data['answer'] = mb_substr($data['answer'], 0, 4000);
+        }
+        if (is_array($data['answer'] ?? null)) {
+            $data['answer'] = array_values(array_slice(array_map('strval', $data['answer']), 0, 8));
+        }
+
+        $payload = array_intersect_key($data, array_flip(['answer', 'confidence', 'flagged', 'time_ms']));
+        $saved = $this->service->saveResponse($attempt, (int) $data['item_id'], $payload);
+
+        return response()->json(['status' => 'ok', 'response' => $saved]);
+    }
+
+    public function check(Request $request, AssessmentAttempt $attempt, QuestionItem $item)
+    {
+        $this->authorizeOwner($request, $attempt);
+        abort_unless($attempt->kind === 'drill', 403, 'Ujian Ketuntasan diperiksa setelah semua soal dikirim.');
+        abort_if($attempt->isSubmitted(), 409);
+        $this->assertItemInAttempt($attempt, $item->id);
+
+        return response()->json(['status' => 'ok', 'feedback' => $this->service->checkOne($attempt->fresh(), $item)]);
+    }
+
+    public function generate(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        abort_unless($attempt->kind === 'drill' && ! $attempt->isSubmitted(), 403);
+
+        if (count($attempt->item_ids_json) >= 16) {
+            return response()->json(['status' => 'full', 'items' => []]);
+        }
+
+        $user = $request->user();
+        $formats = $user->isStudent() ? $this->service->preferredFormats($user)['order'] : ['mcq', 'short', 'multi'];
+        $need = max(3, AssessmentService::DRILL_SIZE - count($attempt->item_ids_json));
+        $new = $this->generator->generate($attempt->module, $attempt->topic_index, array_slice($formats, 0, 3), min(5, $need), $user);
+
+        if (! $new) {
+            return response()->json(['status' => 'unavailable', 'items' => []]);
+        }
+
+        $order = $attempt->item_ids_json;
+        foreach ($new as $q) {
+            $order[] = ['id' => $q->id, 'perm' => range(0, max(0, count($q->options_json ?? []) - 1))];
+        }
+        $attempt->update(['item_ids_json' => $order]);
+
+        $client = collect($this->service->clientItems($attempt->fresh()))
+            ->whereIn('id', collect($new)->pluck('id'))
+            ->values();
+
+        return response()->json(['status' => 'ok', 'items' => $client]);
+    }
+
+    public function submit(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        $attempt = $this->service->submit($attempt);
+
+        return $request->expectsJson()
+            ? response()->json(['status' => 'ok', 'redirect' => route('assess.result', $attempt)])
+            : redirect()->route('assess.result', $attempt);
+    }
+
+    public function result(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        if (! $attempt->isSubmitted()) {
+            return redirect()->route('assess.show', $attempt);
+        }
+
+        $module = $attempt->module;
+        $items = QuestionItem::whereIn('id', collect($attempt->item_ids_json)->pluck('id'))->get()->keyBy('id');
+        $progress = UserModuleProgress::where('user_id', $attempt->user_id)->where('module_id', $module->id)->first();
+
+        $previous = AssessmentAttempt::where('user_id', $attempt->user_id)
+            ->where('module_id', $module->id)->where('kind', $attempt->kind)->where('status', 'submitted')
+            ->where('id', '<', $attempt->id)->latest('id')->first();
+
+        return view('assess.result', [
+            'attempt' => $attempt,
+            'module' => $module,
+            'items' => $items,
+            'progress' => $progress,
+            'previous' => $previous,
+            'passScore' => Curriculum::PASS_SCORE,
+            'title' => 'Hasil '.($attempt->kind === 'drill' ? 'Latihan Asah ' : 'Ujian Ketuntasan ').$module->code.' — NYAKOLA',
+        ]);
+    }
+
+    public function reflect(Request $request, AssessmentAttempt $attempt)
+    {
+        $this->authorizeOwner($request, $attempt);
+        $data = $request->validate(['reflection' => ['required', 'string', 'min:10', 'max:1200']]);
+        $attempt->update(['reflection' => $data['reflection']]);
+
+        return back()->with('status', 'Catatan refleksimu tersimpan. Kamu bisa membacanya lagi sebelum ujian berikutnya.');
+    }
+
+    private function visibleModule(string $slug, ?User $user): Module
+    {
+        $module = Module::where('slug', $slug)->firstOrFail();
+        $visible = $module->status === 'published'
+            || ($user && ($user->isAdmin() || ($user->isMentor() && $module->author_id === $user->id)));
+        abort_unless($visible, 404);
+
+        return $module;
+    }
+
+    private function authorizeOwner(Request $request, AssessmentAttempt $attempt): void
+    {
+        abort_unless($attempt->user_id === $request->user()->id, 403, 'Sesi ini milik pengguna lain.');
+    }
+
+    private function assertItemInAttempt(AssessmentAttempt $attempt, int $itemId): void
+    {
+        abort_unless(collect($attempt->item_ids_json)->pluck('id')->contains($itemId), 422, 'Soal tidak termasuk dalam sesi ini.');
+    }
+}

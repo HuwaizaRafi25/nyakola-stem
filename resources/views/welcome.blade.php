@@ -23,7 +23,8 @@
         (bool) $visitor?->isMentor() => route('mentor.dashboard'),
         default => route('dashboard'),
     };
-    $labUrl = route('learn.simulation', 'solar-cell-photovoltaic');
+    $demoModule = $featuredModules->firstWhere('slug', 'hukum-newton');
+    $labUrl = $demoModule ? route('learn.player', $demoModule->slug) : route('modules.index');
 
     $stages = [
         [
@@ -52,21 +53,8 @@
         ],
     ];
 
-    $publishedSlugs = $featuredModules->pluck('slug');
-    $readyModules = collect([
-        [
-            'slug' => 'solar-cell-photovoltaic',
-            'title' => 'Solar Cell — Konversi Energi Fotovoltaik',
-            'grade' => 'Kelas 11',
-            'question' => 'Mengapa panel surya di atap seng siang terik justru mengalami penurunan daya?',
-        ],
-        [
-            'slug' => 'battery-energy-storage',
-            'title' => 'Battery & Battery Charger (BESS)',
-            'grade' => 'Kelas 12',
-            'question' => 'Mengapa baterai lampu jalan tenaga surya di desa sering mati sebelum setahun?',
-        ],
-    ])->filter(fn (array $module): bool => $publishedSlugs->contains($module['slug']));
+    $readyModules = $featuredModules->take(6);
+    $roadmapCount = $stats['roadmap_modules'] ?? 0;
 
     $steps = [
         [
@@ -87,8 +75,8 @@
         ],
         [
             'number' => '03',
-            'title' => 'Berdampak lewat Misi Nyata',
-            'body' => 'Tuntaskan misi mandiri berbasis permasalahan sekitar, lengkap dengan pembahasan jawaban dan refleksi agar ilmu yang dipelajari terasa manfaatnya.',
+            'title' => 'Tuntas, lalu Kokoh',
+            'body' => 'Selesaikan misi dengan angkamu sendiri, lalu buktikan lewat ujian dengan soal acak. Beberapa hari kemudian kamu diuji lagi dengan soal lain, karena paham yang sebenarnya tidak luntur dalam sepekan.',
             'art' => 'aru-digital',
             'alt' => 'Aru si Cendrawasih',
             // Gambar Aru punya ruang kosong lebih lebar, jadi diperbesar agar setara Raka dan Bara.
@@ -113,86 +101,79 @@
                     @auth
                         <a href="{{ $workspaceUrl }}" class="inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Lanjut ke Dasbor</a>
                     @else
-                        <a href="{{ route('modules.index') }}" class="inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Mulai Belajar</a>
+                        <a href="{{ route('register') }}" class="inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Mulai belajar, gratis</a>
                     @endauth
-                    <a href="{{ $labUrl }}" class="inline-flex items-center px-7 py-3.5 rounded-full border-2 border-nyakola-forest/25 text-base font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Coba Lab 3D</a>
+                    <a href="{{ route('modules.index') }}" class="inline-flex items-center px-7 py-3.5 rounded-full border-2 border-nyakola-forest/25 text-base font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat modul per kelas</a>
                 </div>
             </div>
 
-            {{-- Mini-demo panel surya --}}
+            {{-- Mini-demo: satu soal, satu keyakinan. Inti cara NYAKOLA menilai pemahaman. --}}
             <div
                 x-data="{
-                    demoTemp: 30,
-                    get demoWatt() {
-                        return Math.round(304 * Math.max(0.55, 1 - 0.0042 * (this.demoTemp - 25)));
+                    choice: null,
+                    conf: null,
+                    checked: false,
+                    options: [
+                        { key: 'A', text: 'Perlahan berhenti, karena gaya dorongnya lama-lama habis' },
+                        { key: 'B', text: 'Terus bergerak lurus dengan kecepatan tetap' },
+                        { key: 'C', text: 'Makin lama makin cepat' },
+                    ],
+                    get correct() { return this.choice === 'B' },
+                    get verdict() {
+                        if (this.correct) return this.conf === 'high'
+                            ? ['Tepat, dan kamu tahu bahwa kamu tahu.', 'Itulah yang di NYAKOLA disebut paham.']
+                            : ['Tepat, tapi kamu masih ragu.', 'Modul Hukum Newton akan membuatmu yakin karena alasannya, bukan karena tebakan.'];
+                        return this.conf === 'high'
+                            ? ['Kamu yakin, tapi keliru.', 'Ini jenis salah yang paling sering tidak disadari, dan justru paling penting ditemukan. Banyak orang dewasa pun menjawab A.']
+                            : ['Belum tepat, dan kamu jujur masih ragu.', 'Itu titik mulai yang baik. Ragu yang jujur lebih mudah diluruskan daripada yakin yang keliru.'];
                     },
-                    get isHot() {
-                        return this.demoTemp > 35;
-                    }
+                    reset() { this.choice = null; this.conf = null; this.checked = false; }
                 }"
-                class="nyakola-surface rounded-[2rem] p-6 sm:p-8 flex flex-col gap-6"
+                class="nyakola-surface rounded-[2rem] p-6 sm:p-8 flex flex-col gap-5"
             >
                 <div class="flex flex-col gap-1.5">
+                    <p class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Coba satu soal</p>
                     <h2 class="font-display font-bold text-xl sm:text-2xl text-nyakola-forest leading-snug text-balance hc-ink">
-                        Coba dulu: panel surya makin panas, listriknya makin besar?
+                        Bola menggelinding di lantai yang licin sempurna, tanpa gesekan dan tanpa gaya lain. Apa yang terjadi pada bola?
                     </h2>
-                    <p id="demo-instruction" class="text-sm text-nyakola-forest/80 hc-muted">Geser suhu di bawah dan amati perubahan dayanya.</p>
                 </div>
 
-                <div class="flex items-end justify-between gap-4">
-                    <div>
-                        <p class="font-display font-extrabold text-5xl sm:text-6xl leading-none tabular-nums text-nyakola-forest hc-ink">
-                            <span x-text="demoWatt">298</span>
-                            <span class="text-xl sm:text-2xl font-bold">Watt</span>
-                        </p>
-                        <p class="mt-2 text-sm text-nyakola-forest/75 hc-muted">Daya panel surya</p>
+                <div class="flex flex-col gap-2.5" role="radiogroup" aria-label="Pilihan jawaban">
+                    <template x-for="o in options" :key="o.key">
+                        <button type="button" role="radio" :aria-checked="choice === o.key" @click="if (!checked) choice = o.key"
+                            class="text-left flex items-start gap-3 px-4 py-3 rounded-2xl border-2 transition text-[0.95rem] text-nyakola-forest hc-ink"
+                            :class="checked
+                                ? (o.key === 'B' ? 'border-nyakola-fresh bg-nyakola-mint' : (choice === o.key ? 'border-nyakola-coral bg-[#FDF3F0]' : 'border-nyakola-forest/10 opacity-60'))
+                                : (choice === o.key ? 'border-nyakola-forest bg-nyakola-mint/60' : 'border-nyakola-forest/15 hover:border-nyakola-forest/40 bg-white')">
+                            <span class="font-bold" x-text="o.key"></span><span x-text="o.text"></span>
+                        </button>
+                    </template>
+                </div>
+
+                <div x-show="choice && !checked" x-cloak class="flex flex-col gap-2">
+                    <p class="text-sm font-bold text-nyakola-forest hc-ink">Seberapa yakin kamu?</p>
+                    <div class="flex flex-wrap gap-2">
+                        <template x-for="c in [['low','Masih ragu'],['medium','Cukup yakin'],['high','Sangat yakin']]" :key="c[0]">
+                            <button type="button" @click="conf = c[0]" :aria-pressed="conf === c[0]"
+                                class="px-4 py-2 rounded-full text-sm font-bold transition"
+                                :class="conf === c[0] ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-forest/5 text-nyakola-forest hover:bg-nyakola-forest/10'" x-text="c[1]"></button>
+                        </template>
                     </div>
-                    <img
-                        src="{{ asset('images/nyakola/bara_happy.webp') }}"
-                        :src="isHot ? @js(asset('images/nyakola/bara_surprised.webp')) : @js(asset('images/nyakola/bara_happy.webp'))"
-                        alt="Reaksi Bara terhadap suhu panel"
-                        fetchpriority="high"
-                        decoding="async"
-                        class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 object-contain select-none"
-                    >
                 </div>
 
-                <div class="h-3 rounded-full bg-nyakola-mint overflow-hidden" aria-hidden="true">
-                    <div
-                        class="h-full rounded-full transition-all duration-200"
-                        :class="isHot ? 'bg-amber-500' : 'bg-nyakola-fresh'"
-                        style="width: 93%"
-                        :style="'width:' + Math.round((demoWatt / 320) * 100) + '%'"
-                    ></div>
-                </div>
+                <button type="button" x-show="choice && conf && !checked" x-cloak @click="checked = true" class="self-start px-6 py-3 rounded-full nyakola-btn-primary text-sm">Periksa jawabanku</button>
 
-                <div class="flex flex-col gap-2">
-                    <div class="flex items-center justify-between text-sm font-bold text-nyakola-forest hc-ink">
-                        <label for="demo-temperature">Suhu permukaan panel</label>
-                        <span class="tabular-nums" x-text="demoTemp + ' °C'">30 °C</span>
+                <div x-show="checked" x-cloak aria-live="polite" class="flex flex-col gap-3 border-t border-nyakola-forest/10 pt-5">
+                    <p class="font-display font-bold text-lg text-nyakola-forest hc-ink" x-text="verdict[0]"></p>
+                    <p class="text-sm text-nyakola-forest/85 leading-relaxed hc-muted" x-text="verdict[1]"></p>
+                    <p class="text-sm text-nyakola-forest/85 leading-relaxed hc-muted">Tanpa gaya, tidak ada yang mengubah gerak benda. Bola di lantai biasa berhenti karena gesekan, bukan karena “gayanya habis”.</p>
+                    <div class="flex flex-wrap items-center gap-4 pt-1">
+                        <a href="{{ $labUrl }}" class="inline-flex items-center px-6 py-3 rounded-full nyakola-btn-primary text-sm">Buktikan di studio 3D →</a>
+                        <button type="button" @click="reset()" class="text-sm font-bold text-nyakola-forest/70 hover:text-nyakola-forest underline underline-offset-4">Ulangi</button>
                     </div>
-                    <input
-                        id="demo-temperature"
-                        type="range"
-                        min="25"
-                        max="75"
-                        step="1"
-                        value="30"
-                        x-model.number="demoTemp"
-                        :aria-valuetext="demoTemp + ' derajat Celsius, daya ' + demoWatt + ' Watt'"
-                        aria-describedby="demo-instruction"
-                        class="w-full h-8 accent-nyakola-forest cursor-pointer"
-                    >
                 </div>
 
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-nyakola-forest/10 pt-5">
-                    <p
-                        aria-live="polite"
-                        class="min-h-10 flex items-center text-sm font-semibold text-nyakola-forest hc-ink"
-                        x-text="isHot ? '&quot;Semakin panas, dayanya justru turun. Penasaran alasannya?&quot;' : '&quot;Suhu ideal, daya listrik keluar maksimal.&quot;'"
-                    >"Suhu ideal, daya listrik keluar maksimal."</p>
-                    <a href="{{ $labUrl }}" class="shrink-0 whitespace-nowrap text-sm font-bold text-nyakola-forest underline decoration-nyakola-yellow decoration-2 underline-offset-4 hover:decoration-nyakola-forest hc-ink">Buka Lab 3D Penuh →</a>
-                </div>
+                <p x-show="!checked" class="text-xs text-nyakola-forest/60 hc-muted">Di NYAKOLA, setiap jawaban disertai seberapa yakin kamu. Dari situ terlihat mana yang sudah paham, mana yang masih tebakan.</p>
             </div>
         </div>
     </section>
@@ -221,20 +202,18 @@
 
             <div class="flex flex-col gap-6">
                 @if($readyModules->isNotEmpty())
-                    <h3 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Sudah siap kamu coba</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <h3 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Sudah bisa kamu pelajari sekarang</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
                         @foreach($readyModules as $module)
                             <article class="nyakola-surface rounded-3xl p-6 sm:p-7 flex flex-col gap-4">
                                 <div>
-                                    <p class="text-sm font-semibold text-nyakola-forest/75 hc-muted">{{ $module['grade'] }}</p>
-                                    <h4 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $module['title'] }}</h4>
+                                    <p class="text-sm font-semibold text-nyakola-fresh">{{ $module->code }} · {{ $module->placementLabel() }}</p>
+                                    <h4 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $module->title }}</h4>
                                 </div>
-                                <p class="text-[0.95rem] text-nyakola-forest/85 leading-relaxed hc-muted">"{{ $module['question'] }}"</p>
-                                <a
-                                    href="{{ route('learn.overview', $module['slug']) }}"
-                                    aria-label="Buka Modul {{ $module['title'] }}"
-                                    class="mt-auto self-start inline-flex items-center px-6 py-2.5 rounded-full nyakola-btn-secondary text-sm"
-                                >Buka Modul</a>
+                                @if($module->mystery_hook)
+                                    <p class="text-[0.95rem] text-nyakola-forest/85 leading-relaxed hc-muted">“{{ $module->mystery_hook }}”</p>
+                                @endif
+                                <a href="{{ route('learn.overview', $module->slug) }}" aria-label="Buka modul {{ $module->title }}" class="mt-auto self-start inline-flex items-center px-6 py-2.5 rounded-full nyakola-btn-secondary text-sm">Buka modul</a>
                             </article>
                         @endforeach
                     </div>
@@ -242,9 +221,9 @@
 
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted">
-                        Modul pembuka Kelas 10 (Hukum Newton) dan topik STEM lainnya sedang ditambahkan bertahap.
+                        {{ $featuredModules->count() }} modul siap dipelajari{{ $roadmapCount ? ', '.$roadmapCount.' lainnya sedang disusun dengan standar yang sama' : '' }}. Modul baru terbit setelah lolos kurasi.
                     </p>
-                    <a href="{{ route('modules.index') }}" class="shrink-0 self-start md:self-auto inline-flex items-center px-6 py-3 rounded-full border-2 border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat Semua Modul STEM →</a>
+                    <a href="{{ route('modules.index') }}" class="shrink-0 self-start md:self-auto inline-flex items-center px-6 py-3 rounded-full border-2 border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat peta lengkap →</a>
                 </div>
             </div>
         </div>
