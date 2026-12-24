@@ -49,6 +49,7 @@ class ModuleArt
 
     /** Modul resmi: adegan dipilih sesuai pertanyaan pemantik modulnya. */
     private const BY_CODE = [
+        'S11-01' => 'momentum',
         'S10-01' => 'pengukuran', 'S10-02' => 'vektor', 'S10-03' => 'kinematika', 'S10-04' => 'newton',
         'T10-01' => 'parsel', 'T10-02' => 'alur', 'T10-03' => 'teknologi', 'T10-04' => 'logika',
         'E10-01' => 'siklus', 'E10-02' => 'tuas', 'E10-03' => 'rekayasa', 'E10-04' => 'angin',
@@ -86,6 +87,7 @@ class ModuleArt
     ];
 
     private const SCENE_STRAND = [
+        'momentum' => 'science',
         'pengukuran' => 'science', 'vektor' => 'science', 'kinematika' => 'science', 'newton' => 'science', 'sains' => 'science',
         'parsel' => 'technology', 'alur' => 'technology', 'teknologi' => 'technology', 'logika' => 'technology',
         'siklus' => 'engineering', 'tuas' => 'engineering', 'rekayasa' => 'engineering', 'angin' => 'engineering',
