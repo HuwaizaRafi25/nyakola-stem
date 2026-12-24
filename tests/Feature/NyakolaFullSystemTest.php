@@ -4,14 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\ActivityLog;
 use App\Models\DiagnosticQuestion;
-use App\Models\Discussion;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
@@ -23,7 +21,6 @@ class NyakolaFullSystemTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed(DatabaseSeeder::class);
     }
 
     public function test_all_public_pages_render_properly(): void
@@ -31,7 +28,7 @@ class NyakolaFullSystemTest extends TestCase
         $this->get('/')->assertStatus(200)->assertSee('NYAKOLA');
         $this->get('/modul')->assertStatus(200)->assertSee('Solar Cell');
         $this->get('/balai-karsa')->assertStatus(200)->assertSee('Balai Karsa');
-        $this->get('/tentang')->assertStatus(200)->assertSee('Belajar dari Pemahaman, Bukan Sekadar Tebakan');
+        $this->get('/tentang')->assertStatus(200)->assertSee('Belajar dari pemahaman, bukan tebakan');
         $this->get('/kotak-surat')->assertRedirect('/login');
     }
 
@@ -53,18 +50,21 @@ class NyakolaFullSystemTest extends TestCase
     public function test_cbm_diagnostic_detects_misconception_and_dispatches_email_report(): void
     {
         $this->post('/auth/demo/siswa_baru');
-        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
-        $q1 = DiagnosticQuestion::where('module_id', $solar->id)->where('order_index', 1)->firstOrFail();
+        $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
+        // Modul bab (native) yang tersisa: E12-01. Pilih pengecoh pertama yang membawa tag miskonsepsi.
+        $q1 = DiagnosticQuestion::where('module_id', $native->id)->orderBy('order_index')->get()
+            ->first(fn ($q) => collect($q->options_json)->whereNotNull('misconception_tag')->isNotEmpty());
+        $wrong = collect($q1->options_json)->whereNotNull('misconception_tag')->first();
         $emailsBefore = EmailLog::count();
 
-        $res = $this->postJson("/modul/{$solar->slug}/cek", [
+        $res = $this->postJson("/modul/{$native->slug}/cek", [
             'phase' => 'pre',
-            'answers' => [$q1->id => 'A'],
+            'answers' => [$q1->id => $wrong['key']],
             'confidences' => [$q1->id => 'high'],
         ]);
 
         $res->assertStatus(200)
-            ->assertJsonFragment(['detected_misconceptions' => ['TEMP_PARADOX']])
+            ->assertJsonFragment(['detected_misconceptions' => [$wrong['misconception_tag']]])
             ->assertJsonFragment(['email_dispatched' => true]);
 
         $this->assertGreaterThan($emailsBefore, EmailLog::count());
@@ -88,11 +88,11 @@ class NyakolaFullSystemTest extends TestCase
     public function test_bara_ai_socratic_tutor_and_balai_karsa_forum_work_properly(): void
     {
         $this->post('/auth/demo/siswa_aktif');
-        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
 
-        $aiRes = $this->postJson("/modul/{$solar->slug}/bara-ai", [
-            'message' => 'Mengapa suhu panas menurunkan daya panel surya?',
-            'simulation_state' => ['tiltAngle' => 18, 'irradiance' => 950, 'temperature' => 65, 'powerOutput' => 240],
+        $aiRes = $this->postJson("/modul/{$native->slug}/bara-ai", [
+            'message' => 'Mengapa baterai tidak boleh dikuras sampai SoC 0% setiap malam?',
+            'simulation_state' => ['chargerType' => 'mppt', 'soc' => 55, 'load' => 180, 'mode' => 'malam'],
         ]);
         $aiRes->assertStatus(200)->assertJsonStructure(['status', 'reply']);
 
@@ -111,11 +111,11 @@ class NyakolaFullSystemTest extends TestCase
     public function test_learning_flow_pages_render_and_security_guards_enforce_boundaries(): void
     {
         $this->post('/auth/demo/siswa_aktif');
-        $this->get('/modul/solar-cell-photovoltaic')->assertStatus(200);
-        $this->get('/modul/solar-cell-photovoltaic/bab/1')->assertStatus(200);
-        $this->get('/modul/solar-cell-photovoltaic/bab/5')->assertStatus(200);
-        $this->get('/modul/solar-cell-photovoltaic/simulasi')->assertStatus(200);
-        $this->get('/modul/solar-cell-photovoltaic/diskusi')->assertStatus(200);
+        $this->get('/modul/battery-energy-storage')->assertStatus(200);
+        $this->get('/modul/battery-energy-storage/bab/1')->assertStatus(200);
+        $this->get('/modul/battery-energy-storage/bab/5')->assertStatus(200);
+        $this->get('/modul/battery-energy-storage/simulasi')->assertStatus(200);
+        $this->get('/modul/battery-energy-storage/diskusi')->assertRedirect(route('forum.index', ['modul' => 'battery-energy-storage']));
         $this->get('/halaman-yang-tidak-ada')->assertStatus(404)->assertSee('Raka');
 
         // Student cannot access pending_review module diagnostic directly
@@ -124,13 +124,13 @@ class NyakolaFullSystemTest extends TestCase
         // Completing simulation mission without post-test should not grant nyakola_tuntas
         $this->post('/auth/demo/siswa_baru');
         $siswaBaru = User::where('email', 'siswa.baru@nyakola.id')->firstOrFail();
-        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
-        UserModuleProgress::updateOrCreate(['user_id' => $siswaBaru->id, 'module_id' => $solar->id], ['pre_score' => 50]);
-        $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])
+        $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
+        UserModuleProgress::updateOrCreate(['user_id' => $siswaBaru->id, 'module_id' => $native->id], ['pre_score' => 50]);
+        $this->postJson("/modul/{$native->slug}/misi", ['simulation_state' => ['chargerType' => 'mppt', 'soc' => 80, 'blackout' => false]])
             ->assertStatus(200)
             ->assertJson(['ok' => true, 'status' => 'ok'])
             ->assertJsonStructure(['redirect']);
-        $prog = UserModuleProgress::where('user_id', $siswaBaru->id)->where('module_id', $solar->id)->firstOrFail();
+        $prog = UserModuleProgress::where('user_id', $siswaBaru->id)->where('module_id', $native->id)->firstOrFail();
         $this->assertTrue((bool) $prog->mission_completed);
         $this->assertNotEquals('nyakola_tuntas', $prog->mastery_level);
 
@@ -138,18 +138,18 @@ class NyakolaFullSystemTest extends TestCase
         $this->post('/auth/demo/mentor');
         $this->get('/modul/mikrohidro-pltmh-desa/simulasi')
             ->assertStatus(200)
-            ->assertSee('Mode Pratinjau Mentor')
+            ->assertSee('Pratinjau mentor')
             ->assertSee('Debit Aliran Sungai');
 
         // Official modules belong to "Tim NYAKOLA": a mentor cannot edit them...
-        $qSolar = DiagnosticQuestion::where('module_id', $solar->id)->firstOrFail();
-        $this->patch("/mentor/soal/{$qSolar->id}", ['question_text' => 'Diubah tanpa hak'])->assertForbidden();
+        $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qNative->id}", ['question_text' => 'Diubah tanpa hak'])->assertForbidden();
 
         // ...but can edit questions of a module they own.
-        $solar->update(['author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
-        $qSolar = DiagnosticQuestion::where('module_id', $solar->id)->firstOrFail();
-        $this->patch("/mentor/soal/{$qSolar->id}", [
-            'question_text' => $qSolar->question_text,
+        $native->update(['author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
+        $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qNative->id}", [
+            'question_text' => $qNative->question_text,
             'option_a' => 'Opsi A diperbarui',
             'option_b' => 'Opsi B diperbarui',
             'option_c' => 'Opsi C diperbarui',
@@ -159,7 +159,7 @@ class NyakolaFullSystemTest extends TestCase
             'misconception_title' => 'Paradoks Panas',
             'scientific_explanation' => 'Penjelasan ilmiah teruji.',
         ])->assertRedirect();
-        $this->assertEquals('Penjelasan ilmiah teruji.', $qSolar->fresh()->scientific_explanation);
+        $this->assertEquals('Penjelasan ilmiah teruji.', $qNative->fresh()->scientific_explanation);
 
         // Mentor IDOR protection: a second mentor cannot manage or verify Ir. Hendra's module
         $otherMentor = User::create([
@@ -170,20 +170,16 @@ class NyakolaFullSystemTest extends TestCase
             'institution' => 'SMK Lain',
         ]);
         $this->actingAs($otherMentor);
-        $this->get("/mentor/modul/{$solar->id}/kelola")->assertStatus(403);
+        $this->get("/mentor/modul/{$native->id}/kelola")->assertStatus(403);
         $this->get('/modul/mikrohidro-pltmh-desa/simulasi')->assertRedirect('/modul');
 
-        $discussion = Discussion::where('module_id', $solar->id)->first();
-        if ($discussion) {
-            $this->post("/mentor/diskusi/{$discussion->id}/verifikasi")->assertStatus(403);
-        }
     }
 
     public function test_hardened_rbac_inbox_isolation_mission_validation_and_mentor_approval(): void
     {
         // 1. Guest blocked on auth-only mutation endpoints
-        $solar = Module::where('slug', 'solar-cell-photovoltaic')->firstOrFail();
-        $this->postJson("/modul/{$solar->slug}/bara-ai", ['message' => 'Halo'])->assertStatus(401);
+        $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
+        $this->postJson("/modul/{$native->slug}/bara-ai", ['message' => 'Halo'])->assertStatus(401);
 
         // 2. Demo student inbox strictly shows only their own emails (no cross-user leak)
         $this->post('/auth/demo/siswa_aktif');
@@ -204,28 +200,28 @@ class NyakolaFullSystemTest extends TestCase
             ->assertDontSee('RAHASIA SISWA BARU UNIK 9981');
 
         // 3. Diagnostic HTML never leaks correct_option or scientific_explanation before submission
-        $this->get("/modul/{$solar->slug}/cek")
+        $this->get("/modul/{$native->slug}/cek")
             ->assertStatus(200)
             ->assertDontSee('"correct_option"')
             ->assertDontSee('"scientific_explanation"');
 
         // 4. Simulation mission rejects unmet telemetry (422) and accepts valid telemetry (200)
-        $this->postJson("/modul/{$solar->slug}/misi", [
-            'simulation_state' => ['powerOutput' => 110, 'temperature' => 60],
+        $this->postJson("/modul/{$native->slug}/misi", [
+            'simulation_state' => ['chargerType' => 'pwm', 'soc' => 40],
         ])->assertStatus(422);
 
         // 5. Mentor preview does NOT write UserModuleProgress or UserQuestionAttempt
         $this->post('/auth/demo/mentor');
         $mentor = User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail();
         $attemptsBefore = UserQuestionAttempt::where('user_id', $mentor->id)->count();
-        $this->get("/modul/{$solar->slug}/bab/1")->assertStatus(200);
-        $this->postJson("/modul/{$solar->slug}/misi", ['simulation_state' => ['powerOutput' => 280]])
+        $this->get("/modul/{$native->slug}/bab/1")->assertStatus(200);
+        $this->postJson("/modul/{$native->slug}/misi", ['simulation_state' => ['chargerType' => 'mppt', 'soc' => 80, 'blackout' => false]])
             ->assertStatus(200)
             ->assertJson(['status' => 'preview']);
         $this->assertEquals($attemptsBefore, UserQuestionAttempt::where('user_id', $mentor->id)->count());
         $this->assertDatabaseMissing('user_module_progress', [
             'user_id' => $mentor->id,
-            'module_id' => $solar->id,
+            'module_id' => $native->id,
         ]);
 
         // 6. Mentor self-registration starts as pending student until Admin approves
@@ -238,6 +234,7 @@ class NyakolaFullSystemTest extends TestCase
             'password' => 'secret123',
             'password_confirmation' => 'secret123',
             'prior_exposure' => 'praktisi_vokasi',
+            'consent' => '1',
         ])->assertRedirect('/dashboard');
 
         $calon = User::where('email', 'calon.mentor@nyakola.id')->firstOrFail();

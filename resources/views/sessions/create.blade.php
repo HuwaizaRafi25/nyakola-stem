@@ -10,7 +10,7 @@
         <h1 class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $kind === 'mentor' ? 'Jadwalkan sesi mentor' : 'Buat sesi belajar bareng' }}</h1>
         <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
             {{ $kind === 'mentor'
-                ? 'Pilih topik yang paling sering keliru di modul Anda. Sesi yang fokus pada satu topik jauh lebih berguna daripada sesi umum.'
+                ? 'Pilih topik yang paling sering keliru di modulmu. Sesi yang fokus pada satu topik jauh lebih berguna daripada sesi umum.'
                 : 'Ajak teman membahas satu topik bersama. Sesi yang punya tujuan jelas lebih seru dan lebih cepat membuat paham.' }}
         </p>
     </header>

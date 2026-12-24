@@ -5,39 +5,62 @@
     $isPreview = $isPreviewMode ?? false;
     $canManage = $canManageModule ?? false;
     $firstChap = $firstChapterOrder ?? 1;
+    $firstUnit = $firstUnitLabel ?? 'Bab '.$firstChap;
+    $isTopic = $isTopicModule ?? false;
+    $lockedAt = $evaluationLockedAt ?? null;
+    $hasQuestions = $safeQuestions->isNotEmpty();
 @endphp
 <div
     x-data="diagnosticFlow()"
     class="max-w-2xl mx-auto px-5 sm:px-6 py-12 lg:py-20 space-y-8"
 >
     @if($isPreview)
-        <div class="p-4 rounded-2xl bg-nyakola-yellow/25 border border-nyakola-yellow/70 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span class="font-bold text-nyakola-forest">Mode Uji Coba Soal ({{ $user->isAdmin() ? 'Admin' : 'Mentor' }}) — Jawaban tidak dicatat ke CBM kelas.</span>
-            @if($canManage)
-                <a href="{{ route('mentor.modules.manage', $module->id) }}" class="px-3.5 py-1.5 rounded-full nyakola-btn-primary text-[11px]">Kelola Bank Soal</a>
-            @endif
-        </div>
+        @include('learn.partials.preview-strip', ['manageLabel' => 'Ubah soal'])
     @endif
 
     <div class="flex items-center justify-between gap-4">
         <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
-            <span>← Kembali ke {{ $module->code }}</span>
+            <span>← Ringkasan modul</span>
         </a>
         <span class="text-xs font-bold uppercase tracking-widest text-nyakola-fresh">
-            {{ $isPreview ? 'Pratinjau Soal CBM' : ($phase === 'post' ? 'Evaluasi Akhir Pemahaman' : 'Cek Pemahaman Awal') }}
+            {{ $phase === 'post' ? 'Evaluasi' : 'Cek awal' }}
         </span>
     </div>
 
-    @if($module->diagnosticQuestions->isEmpty())
+    @if($lockedAt !== null)
+        {{-- Evaluasi modul topik: terbuka setelah misi mandiri di semua topik berhasil. --}}
+        <div class="nyakola-surface rounded-[2.25rem] p-8 sm:p-10 text-center space-y-5 hc-panel">
+            <div class="w-28 h-28 mx-auto">
+                <x-nyakola-art name="raka-thinking" alt="Raka si Komodo" class="w-full h-full" />
+            </div>
+            <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">{{ \App\Services\TopicFlow::EVALUATION_LOCKED }}</h1>
+            <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
+                @if($user)
+                    Evaluasi menguji seluruh modul. Selesaikan dulu misi di Topik {{ ['I', 'II', 'III', 'IV', 'V'][$lockedAt - 1] ?? $lockedAt }}, lalu kembali ke sini.
+                @else
+                    Masuk atau daftar dulu supaya misi dan jawabanmu tersimpan.
+                @endif
+            </p>
+            <div class="pt-2">
+                @if($user)
+                    <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $lockedAt]) }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
+                        Lanjut ke Topik {{ ['I', 'II', 'III', 'IV', 'V'][$lockedAt - 1] ?? $lockedAt }} →
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Masuk untuk melanjutkan →</a>
+                @endif
+            </div>
+        </div>
+    @elseif(! $hasQuestions)
         <div class="nyakola-surface rounded-[2.25rem] p-10 text-center space-y-5">
             <div class="w-28 h-28 mx-auto">
                 <x-nyakola-art name="raka-surprised" alt="Raka si Komodo" class="w-full h-full" />
             </div>
-            <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Belum Ada Soal Diagnostik pada Modul Ini</h1>
-            <p class="text-sm text-nyakola-forest/75 hc-muted">Kamu bisa langsung mulai membaca Bab 01 atau membuka Studio Simulasi.</p>
+            <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Modul ini belum punya soal {{ $phase === 'post' ? 'Evaluasi' : 'cek awal' }}</h1>
+            <p class="text-sm text-nyakola-forest/75 hc-muted">Kamu bisa langsung mulai dari {{ $firstUnit }}.</p>
             <div class="pt-2">
                 <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="inline-flex px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                    Mulai Membaca Bab {{ str_pad($firstChap, 2, '0', STR_PAD_LEFT) }}
+                    Mulai dari {{ $firstUnit }} →
                 </a>
             </div>
         </div>
@@ -45,9 +68,9 @@
         <div x-show="!result" class="space-y-8">
             <p class="rounded-2xl bg-nyakola-mint/70 border border-nyakola-fresh/20 px-5 py-3.5 text-sm text-nyakola-forest leading-relaxed">
                 @if($phase === 'post')
-                    <strong>Evaluasi akhir.</strong> Jawab tanpa membuka bab lagi. Setelah memilih jawaban, pilih juga seberapa yakin kamu. Jawaban yang yakin tapi keliru menandai bagian yang perlu kamu baca ulang.
+                    <strong>Evaluasi.</strong> Jawab tanpa membuka {{ $isTopic ? 'topik' : 'bab' }} lagi. Setelah memilih jawaban, pilih juga seberapa yakin kamu. Jawaban yang yakin tapi keliru menandai bagian yang perlu kamu baca ulang.
                 @else
-                    <strong>Cek awal ini tidak dinilai.</strong> Kalau belum tahu, pilih tebakan terbaikmu lalu pilih "Masih ragu". Hasilnya memberi tahu bab mana yang perlu kamu baca lebih teliti.
+                    <strong>Cek awal ini tidak dinilai.</strong> Kalau belum tahu, pilih tebakan terbaikmu lalu pilih "Masih ragu". Hasilnya memberi tahu {{ $isTopic ? 'topik' : 'bab' }} mana yang perlu kamu baca lebih teliti.
                 @endif
             </p>
             <div id="tour-cbm-progress" class="space-y-2.5">
@@ -143,7 +166,7 @@
                             :class="canProceed() ? 'nyakola-btn-primary' : 'bg-nyakola-mint text-nyakola-forest/40 cursor-not-allowed'"
                             class="px-7 py-3.5 rounded-full text-sm font-bold transition"
                         >
-                            Pertanyaan Berikutnya
+                            Soal berikutnya →
                         </button>
 
                         <button
@@ -154,7 +177,7 @@
                             :class="canProceed() ? 'nyakola-btn-primary' : 'bg-nyakola-mint text-nyakola-forest/40 cursor-not-allowed'"
                             class="px-7 py-3.5 rounded-full text-sm font-bold transition"
                         >
-                            <span x-text="submitting ? 'Menganalisis...' : 'Lihat Hasil & Pembahasan'"></span>
+                            <span x-text="submitting ? 'Memeriksa…' : 'Lihat hasil & pembahasan'"></span>
                         </button>
                     </div>
                 </div>
@@ -176,48 +199,48 @@
                         </div>
                         <div class="space-y-2 text-center sm:text-left">
                             <span class="text-xs font-bold uppercase tracking-widest text-nyakola-yellow">
-                                {{ $phase === 'post' ? 'Ringkasan Evaluasi Akhir' : 'Peta Pemahaman Awalmu Siap' }}
+                                {{ $phase === 'post' ? 'Hasil evaluasi' : 'Peta pemahaman awalmu' }}
                             </span>
-                            <h2 class="font-display font-extrabold text-3xl text-white" x-text="result.correct_count + ' dari ' + result.total_questions + ' Tepat (' + result.score + '%)'"></h2>
+                            <h2 class="font-display font-extrabold text-3xl text-white" x-text="result.correct_count + ' dari ' + result.total_questions + ' tepat (' + result.score + '%)'"></h2>
                             <p class="text-xs sm:text-sm text-nyakola-mint/85 leading-relaxed">
-                                <span x-show="result.preview_mode">Mode pratinjau pendidik: hasil uji coba ini tidak disimpan ke database CBM siswa.</span>
-                                <span x-show="!result.preview_mode && result.phase === 'post' && result.previous_pre_score !== null" x-text="'Skormu berkembang dari ' + result.previous_pre_score + '% (Cek Awal) menjadi ' + result.score + '%! '"></span>
-                                <span x-show="!result.preview_mode && result.email_dispatched">Rapor belajar dan pengingat kurva lupa telah dikirim ke Kotak Suratmu.</span>
-                                <span x-show="!result.preview_mode && !result.email_dispatched">Masuk dengan akunmu kapan saja agar progres dan rapor email tersimpan otomatis.</span>
+                                <span x-show="result.preview_mode">Pratinjau: hasil ini tidak dicatat sebagai progres siswa.</span>
+                                <span x-show="!result.preview_mode && result.phase === 'post' && result.previous_pre_score !== null" x-text="'Cek awal ' + result.previous_pre_score + '%, Evaluasi ' + result.score + '%. '"></span>
+                                <span x-show="!result.preview_mode && result.email_dispatched">Rapor belajarmu sudah dikirim ke kotak surat.</span>
+                                <span x-show="!result.preview_mode && !result.email_dispatched">{{ $user ? 'Hasilmu sudah tersimpan.' : 'Masuk dengan akunmu agar progresmu tersimpan.' }}</span>
                             </p>
                         </div>
                     </div>
 
                     <div class="space-y-4">
-                        <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Pembahasan Singkat Setiap Konsep</h3>
+                        <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Pembahasan setiap soal</h3>
                         <template x-for="(item, idx) in result.feedback" :key="item.question_id">
                             <div class="nyakola-surface rounded-3xl p-6 sm:p-7 space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-nyakola-forest/65 hc-muted" x-text="'Pertanyaan ' + (idx + 1)"></span>
                                     <span
-                                        :class="item.is_correct ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-amber-100 text-amber-950'"
+                                        :class="item.is_correct ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-nyakola-coral/15 text-nyakola-forest'"
                                         class="px-3 py-1 rounded-full text-[11px] font-bold"
                                         x-text="item.quadrant_label"
                                     ></span>
                                 </div>
                                 <p class="text-sm font-bold text-nyakola-forest hc-ink" x-text="item.question_text"></p>
-                                <p x-show="item.misconception_title" class="text-xs font-semibold text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200" x-text="'Catatan untuk diuji di simulasi: ' + item.misconception_title"></p>
-                                <p class="text-xs sm:text-sm text-nyakola-forest/80 leading-relaxed hc-muted" x-text="'Penjelasan ilmiah (Kunci ' + item.correct_option + '): ' + item.explanation"></p>
+                                <p x-show="item.misconception_title" class="text-xs font-semibold text-nyakola-forest bg-nyakola-cream p-3 rounded-xl border border-nyakola-yellow/50" x-text="'Uji lagi di studio: ' + item.misconception_title"></p>
+                                <p class="text-xs sm:text-sm text-nyakola-forest/80 leading-relaxed hc-muted" x-text="'Jawaban tepat: ' + item.correct_option + '. ' + item.explanation"></p>
                             </div>
                         </template>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                         <a x-show="result.email_dispatched" href="{{ route('emails.index') }}" class="text-xs font-bold text-nyakola-fresh hover:underline">
-                            Lihat Rapor di Kotak Surat Email
+                            Lihat rapor di kotak surat
                         </a>
                         <div class="flex flex-wrap items-center gap-3 ml-auto">
-                            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                                {{ $isPreview ? 'Pratinjau Bab Materi' : 'Lanjut Membaca Bab ' . str_pad($firstChap, 2, '0', STR_PAD_LEFT) }}
-                            </a>
-                            <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="px-6 py-3.5 rounded-full nyakola-btn-secondary text-sm">
-                                {{ $isPreview ? 'Pratinjau Studio Simulasi' : 'Buka Studio Simulasi' }}
-                            </a>
+                            @if($phase === 'post')
+                                {{-- Status Paham dan langkah berikutnya dihitung LearningJourney di halaman modul. --}}
+                                <a href="{{ route('learn.overview', $module->slug) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Lihat langkah berikutnya →</a>
+                            @else
+                                <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Lanjut ke {{ $firstUnit }} →</a>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -226,7 +249,7 @@
     @endif
 </div>
 
-@if($phase === 'pre' && ! $isPreview && $module->diagnosticQuestions->isNotEmpty())
+@if($phase === 'pre' && ! $isPreview && $hasQuestions)
     {{-- Kunci "seen" sama dengan panduan di pemutar paket, jadi tamu hanya melihat satu panduan di perangkatnya. --}}
     <x-page-guide key="seen" :auto="! $user || $user->needsModuleGuide()" :seen-url="$user ? route('learn.guide-seen') : null" :reopen="false"
         title="Cara belajar di modul ini"
@@ -234,7 +257,7 @@
         cta="Mengerti, mulai cek awal"
         :steps="[
             ['title' => 'Cek awal', 'body' => 'Beberapa soal singkat, tidak dinilai. Jawab sejujurnya, lalu pilih seberapa yakin kamu. Setelah selesai, seluruh isi modul terbuka.'],
-            ['title' => 'Baca bab dan coba di studio', 'body' => 'Semua bab bebas dibuka. Di studio, kamu mengubah keadaan sendiri dan menyelesaikan misi.'],
+            ['title' => $isTopic ? 'Baca topik dan coba di studio' : 'Baca bab dan coba di studio', 'body' => ($isTopic ? 'Semua topik' : 'Semua bab').' bebas dibuka. Di studio, kamu mengubah keadaan sendiri dan menyelesaikan misi.'],
             ['title' => 'Evaluasi → Paham', 'body' => 'Paham berarti skor minimal 70%, tidak ada jawaban yang yakin tapi keliru, dan misi studio berhasil.'],
             ['title' => 'Ujian Ketuntasan → Tuntas, lalu Kokoh', 'body' => 'Soalnya diacak dari bank soal. Beberapa hari kemudian kamu diuji ulang untuk memastikan pemahamanmu bertahan.'],
         ]" />
@@ -291,13 +314,13 @@
                     window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
                     if (window.nyakolaToast) {
                         window.nyakolaToast(
-                            data.preview_mode ? 'Pratinjau Selesai' : 'Pemetaan Selesai',
-                            data.preview_mode ? 'Hasil pratinjau tampil tanpa mengubah data CBM kelas.' : 'Analisis pemahamanmu telah siap.'
+                            data.preview_mode ? 'Pratinjau selesai' : 'Jawabanmu sudah diperiksa',
+                            data.preview_mode ? 'Hasil ini tidak dicatat sebagai progres siswa.' : 'Pembahasannya ada di bawah.'
                         );
                     }
                 } catch (e) {
                     if (window.nyakolaToast) {
-                        window.nyakolaToast('Gagal Mengirim', e?.message || 'Silakan coba kirim ulang jawabanmu.', 'error');
+                        window.nyakolaToast('Gagal mengirim', e?.message || 'Periksa koneksi lalu kirim ulang jawabanmu.', 'error');
                     }
                 } finally {
                     this.submitting = false;

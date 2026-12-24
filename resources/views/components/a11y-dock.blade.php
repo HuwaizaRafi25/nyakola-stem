@@ -1,4 +1,4 @@
-{{-- Widget aksesibilitas. Satu-satunya di NYAKOLA: dipakai layout utama dan Ruang Belajar (learn/player).
+{{-- Widget aksesibilitas. Satu-satunya di NYAKOLA: dipakai layout utama dan semua halaman belajar.
      Harus berada di dalam x-data yang memuat nyakolaA11y() (lihat components/a11y-script). --}}
 <div class="fixed bottom-4 right-4 z-40" x-data="{ openA11y: false }" @keydown.window.escape="openA11y = false">
     <div class="relative">
@@ -11,7 +11,7 @@
         >
             <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-3">
                 <span class="font-display font-bold text-sm text-nyakola-forest hc-ink">Aksesibilitas &amp; Suara</span>
-                <button type="button" @click="resetA11y()" class="text-xs font-semibold text-nyakola-fresh hover:underline">Setel Ulang</button>
+                <button type="button" @click="resetA11y()" class="text-xs font-semibold text-nyakola-fresh hover:underline">Setel ulang</button>
             </div>
 
             <div class="space-y-3">
@@ -47,7 +47,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
                     </svg>
-                    <span x-text="isSpeaking ? 'Hentikan Narasi' : 'Bacakan Seluruh Halaman'"></span>
+                    <span x-text="isSpeaking ? 'Hentikan narasi' : 'Bacakan seluruh halaman'"></span>
                 </button>
             </div>
         </div>

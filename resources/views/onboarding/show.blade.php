@@ -46,7 +46,7 @@
         <template x-for="o in obstacles" :key="o"><input type="hidden" name="obstacles[]" :value="o"></template>
 
         @if($errors->any())
-            <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-semibold" role="alert">{{ $errors->first() }}</div>
+            <div class="mb-6 p-4 rounded-2xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm font-semibold" role="alert">{{ $errors->first() }}</div>
         @endif
 
         {{-- Pemandu: maskot + kalimat singkat mengapa pertanyaan ini ditanyakan --}}

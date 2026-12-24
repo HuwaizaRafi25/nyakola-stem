@@ -30,15 +30,21 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Runtut** | Hari belajar berturut-turut. | Streak (di UI) |
 | **Hari jeda** | Penjaga runtut saat satu hari terlewat. Didapat tiap 7 hari runtut, maksimal 2. | Freeze |
 | **Papan Pekan** | Peringkat tetes minggu ini, per kelas atau sekolah. Hanya bagi yang memilih tampil. | Leaderboard |
-| **Balai Karsa** | Forum tanya-jawab. | Forum |
+| **Balai Karsa** | Satu-satunya forum tanya-jawab. Pertanyaan bisa dikaitkan ke modul. | Forum, Ruang Karsa, diskusi modul |
 | **Menunggu jawaban → Ada jawaban → ✓ Diperiksa mentor** | Status pertanyaan di Balai Karsa. *Diperiksa mentor* berarti dijawab langsung oleh mentor atau ada jawaban yang diverifikasi mentor. | Terjawab, Solved |
 | **Pilihan penanya** | Jawaban yang dipilih oleh penanya sendiri. Terpisah dari pemeriksaan mentor. | Jawaban terbaik |
 | **Dijawab mentor** | Jawaban yang ditulis akun mentor. Otomatis dianggap sudah diperiksa. | Verified |
 | **Ruang Bersama** | Sesi belajar video terjadwal. | Meet, kelas online |
-| **Studio** | Lab 3D interaktif di dalam modul. | Lab, simulasi (boleh sebagai keterangan) |
+| **Studio** | Lab 3D interaktif di setiap topik atau bab: Amati, Uji A, Uji B, Bandingkan, Misi, Refleksi. | Lab, simulasi (boleh sebagai keterangan) |
+| **Topik** / **Bab** | Satuan belajar di dalam modul. Modul topik punya Topik I–III, modul bab punya Bab 1–N. | Lesson, Unit |
+| **Modul unggulan** | Modul resmi tim NYAKOLA: adegan khusus, misi diperiksa server, video pengiring atau Panduan Aru. | Modul premium, Featured |
+| **Disusun mentor** | Penanda modul biasa yang disusun mentor lewat Studio Modul. Mesinnya sama dengan modul unggulan. | Modul komunitas, UGC |
+| **Video pengiring** / **Panduan Aru** | Pemandu di studio: video tim per topik bila ada; selain itu Aru memperagakan langkah Amati. | Tutorial, Walkthrough |
+| **Studio Modul** | Tempat mentor menyusun dan mengajukan modul paket. | Studio Mentor, Studio Buat Modul |
+| **Ruang mentor** | Dasbor mentor: modul yang disusun, kelas, dan pertanyaan yang perlu diperiksa. | Studio Mentor |
 | **Pendamping** | Orang tua atau kakak yang melihat kemajuan lewat tautan khusus. | Wali |
 
-Tokoh: **Raka** si Komodo (menjelaskan dengan analogi), **Aru** si Cendrawasih (pemandu di paket modul), **Bara** si Badak Jawa (pendamping AI di Studio). Jangan menambah tokoh baru.
+Tokoh: **Raka** si Komodo (menjelaskan dengan analogi), **Aru** si Cendrawasih (pemandu di studio), **Bara** si Badak Jawa (pendamping AI di Studio). Jangan menambah tokoh baru.
 
 ## 3. Alur belajar
 
@@ -46,8 +52,9 @@ Tokoh: **Raka** si Komodo (menjelaskan dengan analogi), **Aru** si Cendrawasih (
 Katalog modul ─► Halaman modul (alur + "Langkahmu sekarang")
                    │
                    ├─ Cek awal (tidak dinilai)
-                   ├─ Belajar: 3 topik (paket) atau N bab (native)
-                   │     materi → "Baca lebih dalam" → studio → misi mandiri → 5 soal
+                   ├─ Belajar: 3 topik (modul topik) atau N bab (modul bab)
+                   │     materi → "Baca lebih dalam" → Studio (Amati → Uji A → Uji B →
+                   │     Bandingkan → Misi → Refleksi) → 5 soal latihan
                    ├─ Evaluasi ──► Paham
                    ├─ Ujian Ketuntasan ──► Tuntas      (terbuka setelah Paham)
                    └─ Uji ingatan (≥3 hari) ──► Kokoh
@@ -55,10 +62,13 @@ Katalog modul ─► Halaman modul (alur + "Langkahmu sekarang")
 
 Aturan:
 
-- **Satu sumber "langkah berikutnya":** `App\Services\LearningJourney`. Dasbor, halaman modul, dan pemutar paket membaca dari sana atau dari `package-bridge.js` (`guide()`). Jangan menulis logika langkah kedua di view.
+- **Satu sumber "langkah berikutnya":** `App\Services\LearningJourney`. Dasbor dan halaman modul membaca dari sana; langkah di dalam studio topik dibaca dari `TopicFlow`. Logika langkah tidak ditulis ulang di view.
 - **Kemajuan selalu tersimpan otomatis.** Jangan menambah tombol "Simpan" untuk progres belajar.
 - **Tidak ada jalan buntu.** Setiap halaman hasil berakhir dengan tombol ke langkah berikutnya. Setiap error menjelaskan apa yang bisa dilakukan.
-- **Halaman staf dibedakan jelas.** Mentor/admin yang membuka modul melihat bar "Pratinjau" dan tidak menghasilkan progres atau tetes.
+- **Halaman staf dibedakan jelas.** Mentor/admin yang membuka modul melihat bar pratinjau mint yang sama di semua tahap (`learn/partials/preview-strip`), semua tahap terbuka, dan tidak menghasilkan progres atau tetes.
+- **Satu pengalaman modul.** Semua modul dirender platform dengan halaman, kosakata, warna, bar pratinjau, dan Studio NYAKOLA yang sama. Modul topik ditulis sebagai paket HTML; platform mengurai isinya menjadi topik dan hanya mengambil adegan 3D-nya untuk studio. Dua modul bab (E11-05, E12-01) tetap modul bab dengan studio lengkapnya. Modul baru masuk lewat Studio Modul dan baru terbit setelah lolos `ModuleReadiness`; panel admin hanya bisa menarik modul dari katalog atau menghapus draf.
+- **Mutu hanya naik.** Bila dua bagian berbeda mutu, yang lemah dinaikkan. Studio, Bara, video pengiring, dan label benda tidak dikurangi demi keseragaman.
+- **Kelas adalah penanda, bukan gerbang.** Semua modul terbuka untuk semua siswa. Katalog dan Peta belajarmu dibuka di kelas siswa; modul kelas lain yang sudah dimulai tetap tampil di peta, dan bila kelasnya baru punya sedikit modul, peta menawarkan fondasi dari kelas sebelumnya di rumpun pilihannya.
 
 ## 4. Visual
 
@@ -87,15 +97,72 @@ Aturan:
 | `.nyakola-btn-primary` / `.nyakola-btn-secondary` | tombol utama / sekunder |
 | `.nyakola-surface`, `.nyakola-surface-mint` | kartu dan panel |
 | `.nyakola-input` | semua input |
-| `<x-module-art :module>` | ilustrasi 2D beranimasi kartu modul (adegan di `App\Support\ModuleArt::SCENES`) |
+| `<x-password-input id>` | semua kolom kata sandi, dengan tombol mata untuk menampilkan isinya |
+| `<x-file-input name accept>` | semua unggahan berkas; tombol bawaan browser ("Choose File") tidak boleh tampil |
+| `<x-module-tier :module>` | penanda *Modul unggulan* (forest) atau *Disusun mentor* (mint) di katalog dan halaman modul |
+| `<x-module-art :module>` | ilustrasi kartu modul: pulau megamendung mini dengan satu benda dari isi modul (adegan di `App\Support\ModuleArt::SCENES`, modul resmi dipetakan per kode). Bila tidak ada adegan yang benar-benar ada di modul, pakai adegan umum rumpun (`ModuleArt::GENERIC`). Adegan baru ditambahkan pengembang, bukan digambar ulang per modul |
+| `errors/partials/body` | halaman galat 403/404/419/429: maskot, apa yang terjadi, apa yang bisa dilakukan, tombol forest. 500/503 berdiri sendiri tanpa basis data |
 | `<x-page-guide key title :steps>` | panduan "cara memakai halaman ini" pada kunjungan pertama, bisa dibuka ulang dengan tombol `?` |
 | `<x-tetes-icon>`, `<x-runtut-icon>`, `<x-lencana>` | ikon gamifikasi |
 | `<x-a11y-dock>` | widget aksesibilitas; satu bentuk untuk semua halaman, termasuk Ruang Belajar |
 | kelas `hc-ink`, `hc-muted`, `hc-panel` | dukungan mode kontras tinggi; tambahkan pada teks dan panel baru |
 
-**Dilarang:** pustaka tur pihak ketiga (driver.js, intro.js), teks UI berbahasa Inggris, warna di luar palet, kuning untuk dekorasi, animasi yang tidak berhenti saat *kurangi gerak* aktif, dan tampilan Bootstrap/default browser yang tidak bertema.
+**Dilarang:** pustaka tur pihak ketiga (driver.js, intro.js), teks UI berbahasa Inggris, warna di luar palet, kuning untuk dekorasi elemen UI (di dalam ilustrasi dan adegan 3D kuning boleh dipakai sebagai warna gambar), animasi yang tidak berhenti saat *kurangi gerak* aktif, dan tampilan Bootstrap/default browser yang tidak bertema.
 
-**Paket modul (iframe):** `PackagePlayerController` menyisipkan `resources/css/package-theme.css` (palet, huruf, header paket disembunyikan) dan `resources/js/package-bridge.js`. Jangan mengatur gaya paket dari dalam paket bila tema platform sudah mengaturnya.
+**Adegan paket (iframe).** Untuk modul topik, `PackagePlayerController::package` menyajikan paket dalam mode adegan: CSP sandbox, tanpa kunci jawaban, dengan `package-theme.css` dan `package-scene.css`, dan hanya kartu studionya yang tampil. Materi, soal, langkah, dan penilaian dirender NYAKOLA. Paket tidak mengatur gayanya sendiri bila tema platform sudah mengaturnya.
+
+**Studio NYAKOLA (satu bentuk untuk semua modul).** Modul topik (`learn/topic-studio`) dan modul bab (`learn/simulation`) memakai kerangka yang sama:
+1. **Rel kiri** (`learn/partials/studio-rail`): kembali, ringkasan modul, materi, studio, pertanyaan modul di Balai Karsa, cara memakai studio, dan aksesibilitas.
+2. **Kepala adegan:** logo, kode modul, "Studio 3D · Topik I" (atau "Pratinjau admin/mentor"), dan judul topik. Di kanan: *▶ Video pengiring* bila ada, selain itu *▶ Panduan Aru*, lalu *⤢ Perbesar studio*.
+3. **Bar tujuan** di bawahnya: label koral (*Baca dulu*, *Amati*, *Coba*, *Bandingkan*, *Misi*, *Refleksi*) dan satu kalimat tujuan langkah aktif, diambil dari isi topik.
+4. **Adegan di panggung yang sama.** `public/js/nyakola-studio-look.js` memberi bahan toon tiga tingkat, kontur forest, tanah krem bundar dengan garis kontur, pepohonan di kiri-kanan (tidak di depan alat), dan langit krem berkabut tipis. Tidak ada tombol kamera: adegan diputar dengan seret dan didekatkan dengan cubit atau gulir. **Mode ringan** (gambar datar) dinyalakan dari tab *Tips & alat*, dan menyala sendiri saat hemat data aktif atau memori perangkat ≤ 2 GB. **Angka langsung** (`#statsRow`) ada di bawah adegan dengan angka yang dicari bertanda panel forest.
+5. **Label bagian** pada benda penting lewat `window.NYAKOLA_STUDIO.label(induk, teks, [x, y, z])`, tingginya ±22 px di semua ukuran. Benda yang disebut di materi wajib berlabel.
+6. **Panel kanan** dengan tab *Langkah* (Amati dan tebak → Uji A → Uji B → Bandingkan → Misi → Refleksi; tiap langkah diakhiri satu tombol kuning ke langkah berikutnya), *Kendali & data* (penggeser misi dan tabel percobaanmu), dan *Tips & alat* (rumus kunci, salah paham yang sering muncul, batas berlakunya, istilah, alat di studio, intisari).
+7. **Bara** di pojok kanan bawah adegan, membaca keadaan studio (topik, langkah, hasil uji, nilai misi). Tanpa Gemini, Bara menjawab dari isi topik yang sedang dibuka.
+8. **Pemandu.** Video pengiring per topik tampil di pojok kiri bawah, berhenti saat topik berganti, dan diberi catatan bahwa angka di video bisa berbeda. Tanpa video, Panduan Aru memperagakan langkah Amati.
+9. **Strip topik** di bawah: status tiap topik (*Sedang dibuka*, *Selesai*, *Latihan menunggu*, *Buka studionya*, *Baca materinya dulu*) dan *← Ringkasan modul*.
+10. **Perbesar studio** untuk layar penuh (Esc untuk keluar).
+
+Di ponsel, kepala studio dan bar tujuan berada di atas adegan (tidak menimpanya), adegan setinggi ±80% layar ditaruh di atas panel langkah, dan tombol uji menggulir kembali ke adegan saat uji berjalan. Adegan 2D (grafik Matematika, mode ringan) memakai panggung krem yang sama.
+
+Tombol hijau tua menjalankan langkah ("▶ Jalankan Uji A"); tombol kuning membawa ke langkah berikutnya. Misi bernilai dinilai server dari nilai lulus misi (`MissionCheck`).
+
+**Modul unggulan dan modul biasa.** Modul unggulan (20 modul resmi) punya adegan khusus buatan tim, label pada benda penting, nilai lulus misi yang diperiksa server, video pengiring atau Panduan Aru, materi pendalaman tiap topik, dan bank ≥100 soal. Modul biasa *Disusun mentor* memakai kerangka yang sama dan baru terbit bila setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi. Misinya dinilai dari putusan adegan sampai tim membuatkan nilai lulusnya. Misi pilihan (memilih urutan, gerbang, atau kombinasi) juga diperiksa server dari daftar pilihan yang lulus.
+
+Kerumitan adegan tidak wajib. Yang wajib adalah tujuan yang jelas, benda yang diberi nama, dan angka yang berubah langsung saat siswa mencoba.
+
+**Ilustrasi dan 3D.** Semua gambar NYAKOLA, baik SVG kartu modul, maskot, maupun adegan Three.js, memakai satu gaya:
+- warna rata bertingkat (cel shading, `MeshToonMaterial` dengan 3 tingkat), tanpa gradien realistis atau tekstur foto;
+- kontur forest `#123F30` yang tebalnya konsisten;
+- palet di atas, tanpa warna baru;
+- motif Nusantara secukupnya, dan tiap motif punya tempatnya sendiri:
+  - **awan megamendung** (forest, pita kuning, krem, pilin kuning) untuk langit dan pijakan: pulau di hero 3D dan kartu modul, dasar panel akun;
+  - **sulur bunga** untuk pemisah antarbagian di halaman yang panjang (beranda, Tentang, bab modul), dengan garis tipis di kiri-kanannya.
+  Satu motif per area sudah cukup. Motif adalah aksen, bukan latar penuh.
+
+Setiap adegan harus berasal dari isi modul yang sudah terbit. Jangan memamerkan simulasi yang tidak ada di modulnya.
+
+**Gerak.**
+- Pengungkap gulir memakai atribut `data-aos` (`fade-up` bawaan, `fade`, `fade-left`, `fade-right`, `zoom-in`) dan `data-aos-delay` (100–600). Implementasinya ada di `public/css/nyakola.css` dan layout, tanpa pustaka. Tanpa JS atau saat *kurangi gerak* aktif, semua langsung tampil.
+- Pakai pada judul bagian dan kelompok kartu, bukan pada setiap paragraf. Jeda bertingkat maksimal 4 langkah.
+- Animasi yang berputar sendiri lebih dari 5 detik wajib punya tombol jeda dan berhenti saat tidak terlihat atau tab disembunyikan.
+- Di hero, kursor hanya memiringkan sudut pandang sedikit. Tidak ada seret, tidak ada `pointer-capture`, dan gambar diberi `draggable="false"`, supaya gulir dan klik tetap normal.
+
+**Kesetaraan perangkat.** Tidak ada fitur yang lebih lengkap di desktop:
+- semua informasi dan tindakan juga ada di 390 px sentuh, tanpa ada yang hanya muncul saat *hover*;
+- target ketuk minimal 44 px;
+- 3D diturunkan mutunya (DPR ≤ 1,75, tanpa bayangan di perangkat lemah), bukan dihilangkan;
+- dengan mode hemat data atau tanpa WebGL, tampil gambar diam beserta keterangan yang cocok.
+
+## 4a. Beranda
+
+Beranda menunjukkan, lalu menjelaskan seperlunya. Urutan mata pembaca:
+1. **Hero.** Judul singkat dalam *sentence case*, satu kalimat yang menjelaskan isi, lalu panggung 3D yang memutar cuplikan studio dari modul yang sudah terbit (`<x-hero-world>`). Tiap cuplikan punya pertanyaan pemantik dan angka yang berubah langsung. Angka di hero diambil dari data (jumlah modul, jumlah soal), tidak ditulis tangan.
+2. **Cara belajar.** Tiga langkah modul dan satu contoh soal dengan *seberapa yakin* yang bisa dicoba tanpa akun.
+3. **Isi per rumpun.** Judul modul yang benar-benar terbit. Kelas atau modul yang belum ada tidak dijanjikan.
+4. **Kebiasaan dan teman belajar**, lalu **Balai Karsa**.
+
+Tombol kuning di beranda hanya "Daftar gratis" di navigasi. Di halaman lain tombol "Daftar gratis" tamu berwarna forest, karena halaman itu punya tombol utamanya sendiri. Tombol lain berwarna forest atau berupa tautan. Hindari klaim tanpa bukti ("terbaik", "paling lengkap", "revolusioner").
 
 ## 5. Gamifikasi
 
@@ -126,5 +193,9 @@ Tujuannya membuat siswa betah dan kembali besok, bukan membuat mereka mengejar a
 - [ ] Semua teks memakai kosakata di bagian 2.
 - [ ] Tidak ada tombol, tautan, atau fitur buntu.
 - [ ] Tampil benar di 390 px dan 1440 px, mode kontras tinggi, dan *kurangi gerak*.
+- [ ] Semua yang ada di desktop juga bisa dilakukan di ponsel sentuh. Target ketuk ≥44 px.
+- [ ] Animasi otomatis punya jeda dan diam saat *kurangi gerak*. Gambar tidak bisa terseret.
+- [ ] Studio yang diubah dicoba sampai Refleksi di satu modul topik dan satu modul bab, termasuk Perbesar studio, Bara, dan video atau Panduan Aru.
+- [ ] Tidak ada bagian yang mutunya turun dibanding sebelum perubahan.
 - [ ] Dicoba sebagai siswa baru, siswa aktif, mentor, admin, dan tamu.
 - [ ] `npm run build` dan `php artisan test` lolos.

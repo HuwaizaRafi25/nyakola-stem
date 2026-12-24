@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
+use App\Services\BankImporter;
+use App\Services\ExtraMaterial;
 use App\Services\ModuleReadiness;
 use App\Services\NyakolaSystemService;
 use App\Services\PackageImporter;
@@ -28,6 +30,8 @@ class ModuleStudioController extends Controller
         private PackageInspector $inspector,
         private PackageImporter $importer,
         private QuestionGenerator $generator,
+        private ExtraMaterial $extra,
+        private BankImporter $bankImporter,
     ) {}
 
     /** Pilih slot kurikulum yang akan disusun. */
@@ -48,14 +52,17 @@ class ModuleStudioController extends Controller
     public function kit(string $file)
     {
         $kit = [
-            'master-prompt' => ['module-kit/MASTER_PROMPT_NYAKOLA.txt', 'text/plain; charset=UTF-8'],
-            'contoh-brief' => ['module-kit/BRIEF_TECHNOLOGY_10.txt', 'text/plain; charset=UTF-8'],
-            'referensi-hukum-newton' => ['nyakola-sains-10/hukum-newton.html', 'text/html; charset=UTF-8'],
+            'master-prompt' => ['resources/module-kit/MASTER_PROMPT_NYAKOLA.txt', 'text/plain; charset=UTF-8', null],
+            'contoh-brief' => ['resources/module-kit/BRIEF_TECHNOLOGY_10.txt', 'text/plain; charset=UTF-8', null],
+            'referensi-hukum-newton' => ['resources/nyakola-sains-10/hukum-newton.html', 'text/html; charset=UTF-8', 'NYAKOLA_Referensi_Hukum_Newton.html'],
+            'format-bank-soal' => ['database/data/bank/README.md', 'text/markdown; charset=UTF-8', 'NYAKOLA_Format_Bank_Soal.md'],
+            'contoh-bank-soal' => ['database/data/bank/S10-04.json', 'application/json', 'NYAKOLA_Contoh_Bank_Soal_Hukum_Newton.json'],
+            'contoh-materi-pendalaman' => ['resources/nyakola-sains-10/extra/hukum-newton.json', 'application/json', 'NYAKOLA_Contoh_Materi_Pendalaman_Hukum_Newton.json'],
         ][$file] ?? abort(404);
-        $path = resource_path($kit[0]);
+        $path = base_path($kit[0]);
         abort_unless(is_file($path), 404);
 
-        $name = $file === 'referensi-hukum-newton' ? 'NYAKOLA_Referensi_Hukum_Newton.html' : basename($kit[0]);
+        $name = $kit[2] ?? basename($kit[0]);
 
         return response()->download($path, $name, ['Content-Type' => $kit[1]]);
     }
@@ -126,6 +133,10 @@ class ModuleStudioController extends Controller
             'filter' => $status,
             'aiAvailable' => $this->generator->available(),
             'uploadReport' => session('upload_report'),
+            'extraReport' => session('extra_report'),
+            'importReport' => session('import_report'),
+            'extraStatus' => $this->extra->status($module),
+            'extraWritable' => $this->extra->writable($module),
             'title' => $module->code.' · Studio Modul',
         ]);
     }
@@ -191,6 +202,63 @@ class ModuleStudioController extends Controller
         return redirect()->to(route('mentor.studio.show', $module).'#langkah-2')
             ->with('upload_report', $summary)
             ->with('status', 'Paket diterima. Topik dan soal dari paket sudah masuk bank soal.');
+    }
+
+    /** Materi pendalaman: bacaan lanjutan, contoh soal berlangkah, dan kaitan sehari-hari per topik. */
+    public function uploadExtra(Request $request, Module $module)
+    {
+        $this->authorizeStudio($request, $module);
+        $back = route('mentor.studio.show', $module).'#materi-pendalaman';
+
+        if (! $this->extra->writable($module) || count((array) $module->topics_json) === 0) {
+            return redirect()->to($back)->with('status', 'Unggah paket interaktif dulu. Materi pendalaman mengikuti urutan topik di paket.');
+        }
+
+        $request->validate([
+            'extra' => ['required', 'file', 'max:'.(ExtraMaterial::MAX_BYTES / 1024), 'extensions:json'],
+        ], [
+            'extra.extensions' => 'Unggah satu berkas .json.',
+            'extra.max' => 'Ukuran materi pendalaman maksimal 512 KB.',
+        ]);
+
+        $report = $this->extra->validate((string) file_get_contents($request->file('extra')->getRealPath()), count((array) $module->topics_json));
+        if ($report['ok']) {
+            $this->extra->store($module, $report['data']);
+            NyakolaSystemService::logActivity($request->user(), 'module.extra_uploaded', "Materi pendalaman modul {$module->code} diunggah.", 'Module', $module->id);
+        }
+
+        return redirect()->to($back)
+            ->with('extra_report', ['ok' => $report['ok'], 'errors' => $report['errors'], 'warnings' => $report['warnings']])
+            ->with('status', $report['ok'] ? 'Materi pendalaman tersimpan dan langsung tampil di halaman materi tiap topik.' : 'Materi pendalaman belum bisa dipakai. Perbaiki masalah yang tercantum lalu unggah ulang.');
+    }
+
+    /** Impor soal dari berkas JSON berformat bank soal NYAKOLA. */
+    public function importQuestions(Request $request, Module $module)
+    {
+        $this->authorizeStudio($request, $module);
+        $back = route('mentor.studio.show', $module).'#langkah-3';
+
+        if (count((array) $module->topics_json) === 0) {
+            return redirect()->to($back)->with('status', 'Unggah paket interaktif dulu. Indeks topik soal mengikuti urutan topik di paket.');
+        }
+
+        $request->validate([
+            'bank' => ['required', 'file', 'max:2048', 'extensions:json'],
+        ], [
+            'bank.extensions' => 'Unggah satu berkas .json berformat bank soal.',
+            'bank.max' => 'Ukuran berkas soal maksimal 2 MB.',
+        ]);
+
+        $result = $this->bankImporter->importForMentor($module, (string) file_get_contents($request->file('bank')->getRealPath()), $request->user()->id);
+        if ($result['ok']) {
+            NyakolaSystemService::logActivity($request->user(), 'module.bank_imported', "{$result['created']} soal baru dan {$result['updated']} soal diperbarui di modul {$module->code}.", 'Module', $module->id);
+        }
+
+        return redirect()->to($back)
+            ->with('import_report', $result)
+            ->with('status', $result['ok']
+                ? $result['created'].' soal baru masuk bank'.($result['updated'] ? ', '.$result['updated'].' soal yang sudah ada diperbarui' : '').'.'
+                : 'Belum ada soal yang diimpor. Perbaiki masalah yang tercantum lalu unggah ulang.');
     }
 
     public function storeQuestion(Request $request, Module $module)

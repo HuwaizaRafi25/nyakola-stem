@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Chapter;
 use App\Models\ForumThread;
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Support\Curriculum;
@@ -28,6 +29,7 @@ class PublicPageController extends Controller
             return [
                 'published_modules' => $featuredModules->count(),
                 'total_chapters' => Chapter::whereIn('module_id', $publishedIds)->count(),
+                'questions' => QuestionItem::whereIn('module_id', $publishedIds)->count(),
                 'forum_threads' => ForumThread::count(),
             ];
         });
@@ -85,5 +87,10 @@ class PublicPageController extends Controller
     public function about()
     {
         return view('tentang');
+    }
+
+    public function privacy()
+    {
+        return view('privasi', ['contactEmail' => (string) config('nyakola.contact_email')]);
     }
 }

@@ -1,13 +1,12 @@
 <?php
 
-use App\Support\TopicMap;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 /**
- * Penguasaan per topik untuk Latihan Asah yang adaptif, beserta pengisian topik soal Cek awal dan Evaluasi
- * yang selama ini kosong.
+ * Penguasaan per topik untuk Latihan Asah yang adaptif. Topik soal Cek awal dan Evaluasi diisi oleh
+ * CurriculumSeeder (TopicMap::backfill), bukan di sini: migrasi tidak boleh bergantung pada kode aplikasi.
  */
 return new class extends Migration
 {
@@ -33,8 +32,6 @@ return new class extends Migration
             $table->timestamps();
             $table->unique(['user_id', 'module_id', 'topic_index']);
         });
-
-        TopicMap::backfill();
     }
 
     public function down(): void

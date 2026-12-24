@@ -1,0 +1,59 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "model",
+  "topics": [
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          4,
+          14
+        ]
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    }
+  ]
+}

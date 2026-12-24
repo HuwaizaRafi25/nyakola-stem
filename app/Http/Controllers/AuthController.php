@@ -60,7 +60,9 @@ class AuthController extends Controller
             'role' => ['required', 'in:student,mentor'],
             'institution' => ['required_if:role,mentor', 'nullable', 'string', 'max:120'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'consent' => ['accepted'],
         ], [
+            'consent.accepted' => 'Centang persetujuan dulu. Kalau umurmu di bawah 18 tahun, minta izin orang tua atau walimu.',
             'email.unique' => 'Email ini sudah terdaftar. Coba masuk, atau pakai "Lupa kata sandi".',
             'institution.required_if' => 'Tulis sekolah atau lembaga tempatmu mengajar.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
@@ -78,6 +80,7 @@ class AuthController extends Controller
             'password' => Hash::make($data['password']),
             'avatar_code' => $requestedMentor ? 'aru-teaching' : 'raka-ready',
             'is_demo' => false,
+            'privacy_consent_at' => now(),
         ]);
 
         Auth::login($user, true);

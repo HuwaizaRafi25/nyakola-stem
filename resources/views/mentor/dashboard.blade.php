@@ -1,17 +1,19 @@
 @extends('layouts.app')
-@php $title ??= 'Studio Mentor · NYAKOLA'; @endphp
+@php
+    $title ??= 'Ruang mentor · NYAKOLA';
+@endphp
 
 @section('content')
-<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12" x-data="{ newModOpen: @json($errors->any()) }">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 space-y-12">
     <header class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-nyakola-forest/10 pb-10">
         <div class="flex items-center gap-5">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-nyakola-cream border border-nyakola-forest/10 p-2 shrink-0 hidden sm:flex items-center justify-center">
                 <x-nyakola-art name="aru-teaching" alt="Aru Mendampingi Mentor" class="w-full h-full" />
             </div>
             <div class="space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ruang Pendidik & Kreator Kurikulum</span>
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-nyakola-fresh">Ruang mentor</span>
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
-                    Studio Mentor · {{ $user->name }}
+                    Halo, {{ $user->name }}
                 </h1>
                 <p class="text-xs sm:text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
                     {{ $user->institution }} • Susun modul, lihat bagian mana yang paling sering membuat siswa keliru, dan bantu mereka di Balai Karsa.
@@ -39,12 +41,12 @@
             <span class="text-xs text-nyakola-forest/65 hc-muted">Jawaban benar dengan "Sangat yakin"</span>
         </div>
         <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Benar tapi ragu</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest">Benar tapi ragu</span>
             <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['lucky_guess'] }}</p>
             <span class="text-xs text-nyakola-forest/65 hc-muted">Perlu latihan agar yakin</span>
         </div>
         <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-sky-800">Salah dan ragu</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-sky">Salah dan ragu</span>
             <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['knowledge_gap'] }}</p>
             <span class="text-xs text-nyakola-forest/65 hc-muted">Sadar belum tahu, wajar dipelajari</span>
         </div>
@@ -59,10 +61,9 @@
         <div class="lg:col-span-7 space-y-10">
             <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-6">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Studio Kurikulum</span>
-                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Modul yang Kamu Ampu & Ajukan</h2>
-                    <p class="text-xs text-nyakola-forest/60 mt-1">Modul baru disusun sebagai paket interaktif lewat Studio Modul. Butuh simulasi satu rumus sederhana?
-                        <button type="button" @click="newModOpen = true" class="font-bold underline underline-offset-4">Pakai format lama</button>.</p>
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Studio Modul</span>
+                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Modul yang kamu susun</h2>
+                    <p class="text-xs text-nyakola-forest/60 mt-1">Modul baru disusun sebagai paket interaktif lewat Studio Modul, lalu diajukan ke admin untuk diterbitkan.</p>
                 </div>
 
                 <div class="space-y-4">
@@ -73,7 +74,7 @@
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }}</span>
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $mod->status === 'published' ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-nyakola-yellow text-nyakola-forest' }}">
-                                        {{ $mod->status === 'published' ? 'Terbit' : ($mod->status === 'pending_review' ? 'Menunggu Kurasi Admin' : 'Draf') }}
+                                        {{ $mod->status === 'published' ? 'Terbit' : ($mod->status === 'pending_review' ? 'Menunggu kurasi admin' : 'Draf') }}
                                     </span>
                                     <span class="text-[11px] text-nyakola-forest/60 hc-muted">{{ $mod->placementLabel() }} · {{ $mod->isPackage() ? 'Paket interaktif' : $mod->chapters_count.' bab · format lama' }}</span>
                                 </div>
@@ -81,11 +82,11 @@
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <a href="{{ route('learn.overview', $mod->slug) }}" class="px-3.5 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition">
-                                    Pratinjau Modul
+                                    Pratinjau
                                 </a>
                                 @if($canManageMod)
                                     @if($mod->isPackage() || $mod->status === 'draft')
-                                        <a href="{{ route('mentor.studio.show', $mod) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Buka Studio</a>
+                                        <a href="{{ route('mentor.studio.show', $mod) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Buka di Studio</a>
                                     @else
                                         <a href="{{ route('mentor.modules.manage', $mod->id) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Kelola bab &amp; soal</a>
                                     @endif
@@ -113,7 +114,7 @@
                                     @if($rm->author_id === null)
                                         <a href="{{ route('mentor.studio.create', ['kode' => $rm->code]) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-yellow transition shrink-0">Susun modul ini</a>
                                     @elseif($canManageRm)
-                                        <a href="{{ route('mentor.studio.show', $rm) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-yellow transition shrink-0">Buka Studio</a>
+                                        <a href="{{ route('mentor.studio.show', $rm) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-yellow transition shrink-0">Buka di Studio</a>
                                     @endif
                                 </div>
                             @endforeach
@@ -125,9 +126,9 @@
             <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-5">
                 <div class="flex items-start justify-between gap-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas Pembahasan Kelas</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas pembahasan kelas</span>
                         <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Miskonsepsi yang paling sering muncul</h2>
-                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Dari cek awal dan evaluasi modul Solar Cell dan BESS, diurutkan dari yang paling sering.</p>
+                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Dari cek awal dan evaluasi {{ $user->isAdmin() ? 'semua modul bab' : 'modul bab yang kamu susun' }}, diurutkan dari yang paling sering.</p>
                     </div>
                     <x-nyakola-art name="aru-surprised" alt="Temuan miskonsepsi kelas" class="w-11 h-11 shrink-0" />
                 </div>
@@ -204,44 +205,36 @@
         </div>
 
         <aside class="lg:col-span-5 space-y-8">
-            <section class="nyakola-surface-mint rounded-[2rem] p-7 space-y-5">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Moderasi Akademik</span>
-                    <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Verifikasi Ilmiah Ruang Karsa</h2>
-                    <p class="text-xs text-nyakola-forest/75 mt-1 hc-muted">Pelajar otomatis menerima email apresiasi saat tanggapannya diverifikasi.</p>
+            <section class="nyakola-surface-mint rounded-[2rem] p-7 space-y-5 hc-panel">
+                <div class="space-y-1">
+                    <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Perlu diperiksa mentor <span class="text-nyakola-forest/50">· {{ $threadsToCheckCount }}</span></h2>
+                    <p class="text-sm text-nyakola-forest/75 hc-muted">Pertanyaan Balai Karsa yang belum dijawab atau diverifikasi mentor. Yang paling lama menunggu di atas.</p>
                 </div>
-
-                <div class="space-y-3">
-                    @foreach($discussions as $disc)
-                        <div class="p-4 rounded-2xl bg-nyakola-paper border border-nyakola-forest/10 space-y-2.5 hc-panel">
-                            <div class="flex items-center justify-between gap-2">
-                                <div>
-                                    <span class="text-xs font-bold text-nyakola-forest block hc-ink">{{ $disc->user->name ?? 'Pelajar' }}</span>
-                                    <span class="text-[11px] text-nyakola-fresh">{{ $disc->module->code ?? '-' }} • {{ $disc->created_at->diffForHumans() }}</span>
-                                </div>
-                                <form action="{{ route('mentor.discussions.verify', $disc->id) }}" method="POST">
-                                    @csrf
-                                    <button type="submit" class="px-3 py-1 rounded-full text-[11px] font-bold transition {{ $disc->is_mentor_verified ? 'bg-nyakola-fresh text-white' : 'bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-yellow' }}">
-                                        {{ $disc->is_mentor_verified ? 'Terverifikasi' : 'Verifikasi' }}
-                                    </button>
-                                </form>
-                            </div>
-                            <p class="text-xs text-nyakola-forest/80 leading-relaxed hc-muted">{{ $disc->body }}</p>
-                        </div>
-                    @endforeach
-                </div>
+                <ul class="space-y-2">
+                    @forelse($threadsToCheck as $thread)
+                        <li>
+                            <a href="{{ route('forum.show', $thread->slug) }}" class="block p-4 rounded-2xl bg-nyakola-paper border border-nyakola-forest/10 hover:border-nyakola-fresh/40 transition hc-panel">
+                                <span class="block text-xs font-bold text-nyakola-fresh hc-muted">{{ $thread->module->code ?? 'Umum' }} · {{ $thread->user->name ?? 'Pelajar' }} · {{ $thread->created_at->diffForHumans() }}</span>
+                                <span class="block mt-1 font-semibold text-sm text-nyakola-forest leading-snug hc-ink">{{ $thread->title }}</span>
+                                <span class="block mt-1 text-xs text-nyakola-forest/65 hc-muted">{{ $thread->replies_count > 0 ? $thread->replies_count.' jawaban, belum diverifikasi' : 'Menunggu jawaban' }}</span>
+                            </a>
+                        </li>
+                    @empty
+                        <li class="text-sm text-nyakola-forest/70 hc-muted">Semua pertanyaan sudah diperiksa mentor.</li>
+                    @endforelse
+                </ul>
+                @if($threadsToCheckCount > $threadsToCheck->count())
+                    <a href="{{ route('forum.index', ['status' => 'perlu-diperiksa']) }}" class="inline-flex items-center min-h-11 text-sm font-bold text-nyakola-fresh hover:underline hc-ink">Lihat semua di Balai Karsa →</a>
+                @endif
             </section>
 
             <section class="nyakola-surface rounded-[2rem] p-7 space-y-4">
-                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Kemajuan Pelajar Terkini</h2>
+                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Kemajuan siswa terbaru</h2>
                 @php
-                    $recentProgress = $students->flatMap(fn ($stu) => $stu->moduleProgress->map(fn ($mp) => ['stu' => $stu, 'mp' => $mp]))
-                        ->filter(fn ($r) => $r['mp']->module)
-                        ->sortByDesc(fn ($r) => $r['mp']->updated_at)
-                        ->take(12)->values();
+                    $recentRows = $recentProgress->filter(fn ($mp) => $mp->module && $mp->user)->map(fn ($mp) => ['stu' => $mp->user, 'mp' => $mp]);
                 @endphp
                 <div class="space-y-2.5 text-xs">
-                    @forelse($recentProgress as $r)
+                    @forelse($recentRows as $r)
                         @php
                             $mp = $r['mp'];
                             $stageKey = $mp->stage();
@@ -260,104 +253,11 @@
                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold {{ in_array($stageKey, ['tuntas', 'kokoh']) ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }}">{{ $meta['label'] }}</span>
                         </div>
                     @empty
-                        <p class="text-nyakola-forest/70 hc-muted">Belum ada siswa yang mulai belajar.</p>
+                        <p class="text-nyakola-forest/70 hc-muted">{{ $user->isAdmin() ? 'Belum ada siswa yang mulai belajar.' : 'Belum ada siswa yang mulai belajar di modul yang kamu susun.' }}</p>
                     @endforelse
                 </div>
             </section>
         </aside>
-    </div>
-
-    <div x-show="newModOpen" x-cloak x-transition @keydown.window.escape="newModOpen = false" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] bg-nyakola-forest/65 flex items-center justify-center p-5 overflow-y-auto">
-        <div @click.outside="newModOpen = false" class="max-w-2xl w-full rounded-[2rem] nyakola-surface p-7 sm:p-9 my-8 space-y-6 max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Authoring Tanpa Koding</span>
-                    <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Ajukan Modul &amp; Simulasi Interaktif Baru</h2>
-                </div>
-                <button type="button" @click="newModOpen = false" class="text-xs font-bold text-nyakola-forest/65 hover:text-nyakola-forest">Tutup</button>
-            </div>
-
-            @if($errors->any())
-                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-semibold space-y-1">
-                    <p class="font-bold">Pengajuan belum tersimpan, periksa kolom berikut:</p>
-                    @foreach($errors->all() as $err)
-                        <p>• {{ $err }}</p>
-                    @endforeach
-                </div>
-            @endif
-
-            <form action="{{ route('mentor.modules.store') }}" method="POST" class="space-y-4 text-xs">
-                @csrf
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="font-bold block mb-1">Kode Modul</label>
-                        <input type="text" name="code" value="{{ old('code') }}" required maxlength="20" placeholder="EBT-07" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">
-                    </div>
-                    <div class="sm:col-span-2">
-                        <label class="font-bold block mb-1">Judul Modul (min. 6 karakter)</label>
-                        <input type="text" name="title" value="{{ old('title') }}" required minlength="6" maxlength="160" placeholder="Biogas Biodigester Peternakan Desa" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="font-bold block mb-1">Kategori Rumpun STEM</label>
-                        <input type="text" name="category" value="{{ old('category', 'Energi Terbarukan') }}" required class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">
-                    </div>
-                    <div>
-                        <label class="font-bold block mb-1">Mesin Simulasi</label>
-                        <select name="engine_type" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15 font-bold">
-                            <option value="interactive_diagram" {{ old('engine_type', 'interactive_diagram') === 'interactive_diagram' ? 'selected' : '' }}>Diagram Interaktif + Rumus Dinamis</option>
-                            <option value="solar_pv_3d" {{ old('engine_type') === 'solar_pv_3d' ? 'selected' : '' }}>Preset 3D Fotovoltaik (Variasi Kasus)</option>
-                            <option value="battery_ess_3d" {{ old('engine_type') === 'battery_ess_3d' ? 'selected' : '' }}>Preset 3D Penyimpanan Baterai</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="font-bold block mb-1">Subjudul Singkat</label>
-                    <input type="text" name="subtitle" value="{{ old('subtitle') }}" required placeholder="Konsep kunci yang dibahas dalam modul ini" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">
-                </div>
-
-                <div>
-                    <label class="font-bold block mb-1">Kasus Misteri Lapangan (min. 12 karakter)</label>
-                    <textarea name="mystery_hook" rows="2" required minlength="12" placeholder="Mengapa fenomena lapangan ini bisa terjadi?" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">{{ old('mystery_hook') }}</textarea>
-                </div>
-
-                <div>
-                    <label class="font-bold block mb-1">Ringkasan Modul (min. 15 karakter)</label>
-                    <textarea name="summary" rows="2" required minlength="15" placeholder="Ringkasan capaian belajar bagi pelajar..." class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-cream/70 border border-nyakola-forest/15">{{ old('summary') }}</textarea>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-nyakola-mint/55 border border-nyakola-fresh/20 space-y-3">
-                    <span class="font-bold text-nyakola-forest block uppercase tracking-wider text-[11px]">Konfigurasi Rumus Simulasi Dinamis (Aman Tanpa Eval)</span>
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" name="var1_key" value="{{ old('var1_key', 'Q') }}" placeholder="Simbol 1" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-mono">
-                        <input type="text" name="var1_label" value="{{ old('var1_label', 'Debit Masukan') }}" placeholder="Label 1" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="text" name="var1_unit" value="{{ old('var1_unit', 'L/s') }}" placeholder="Satuan" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" name="var2_key" value="{{ old('var2_key', 'H') }}" placeholder="Simbol 2" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-mono">
-                        <input type="text" name="var2_label" value="{{ old('var2_label', 'Tinggi Jatuhan') }}" placeholder="Label 2" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="text" name="var2_unit" value="{{ old('var2_unit', 'm') }}" placeholder="Satuan" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <input type="text" name="output_label" value="{{ old('output_label', 'Daya Listrik') }}" placeholder="Label Output" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="text" name="output_unit" value="{{ old('output_unit', 'Watt') }}" placeholder="Satuan Output" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="text" name="output_formula" value="{{ old('output_formula', '9.81 * Q * H * 0.75') }}" placeholder="Rumus" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-mono">
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <input type="text" name="mission_title" value="{{ old('mission_title', 'Misi Energi Dusun Mandiri') }}" placeholder="Judul Misi" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                        <input type="number" name="mission_target" value="{{ old('mission_target', '8000') }}" placeholder="Target Output Minimal" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                    </div>
-                </div>
-
-                <div class="pt-2 flex justify-end gap-3">
-                    <button type="button" @click="newModOpen = false" class="px-5 py-2.5 rounded-full font-bold text-nyakola-forest">Batal</button>
-                    <button type="submit" class="px-7 py-3 rounded-full nyakola-btn-primary">Ajukan &amp; Kelola Bab</button>
-                </div>
-            </form>
-        </div>
     </div>
 </div>
 @endsection

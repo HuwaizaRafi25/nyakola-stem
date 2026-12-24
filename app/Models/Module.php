@@ -17,6 +17,7 @@ class Module extends Model
         'strand',
         'illustration',
         'delivery',
+        'is_flagship',
         'package_path',
         'package_store_key',
         'topics_json',
@@ -43,12 +44,34 @@ class Module extends Model
         'topics_json' => 'array',
         'learning_goals_json' => 'array',
         'grade' => 'integer',
+        'is_flagship' => 'boolean',
         'estimated_minutes' => 'integer',
     ];
 
     public function isPackage(): bool
     {
         return $this->delivery === 'package';
+    }
+
+    /** Modul terbit terbuka untuk semua orang. Draf hanya terbuka untuk admin dan mentor penyusunnya. */
+    public function isOpenTo(?User $user): bool
+    {
+        return $this->status === 'published'
+            || ($user !== null && ($user->isAdmin() || ($user->isMentor() && $this->author_id === $user->id)));
+    }
+
+    /** Modul resmi tim NYAKOLA: adegan khusus, misi diperiksa ulang di server, video pengiring atau panduan Aru. */
+    public function isFlagship(): bool
+    {
+        return (bool) $this->is_flagship;
+    }
+
+    /** Tempat staf mengubah modul ini: Studio Modul untuk paket, halaman bab & soal untuk modul native. */
+    public function manageUrl(): string
+    {
+        return $this->isPackage()
+            ? route('mentor.studio.show', $this)
+            : route('mentor.modules.manage', $this->id);
     }
 
     /** Label rumpun dalam bahasa Indonesia, mis. "Sains". */
@@ -110,6 +133,12 @@ class Module extends Model
     public function allDiscussions()
     {
         return $this->hasMany(Discussion::class);
+    }
+
+    /** Pertanyaan Balai Karsa yang dikaitkan ke modul ini. */
+    public function forumThreads()
+    {
+        return $this->hasMany(ForumThread::class);
     }
 
     public function userProgress()

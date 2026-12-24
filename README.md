@@ -10,16 +10,18 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 
 - Memilih modul per kelas (10–12) dan rumpun. Setiap kartu modul menunjukkan isinya dengan ilustrasi.
 - Mengikuti satu langkah jelas di setiap saat ("Langkahmu sekarang"). Kemajuan tersimpan otomatis.
+- Membuktikan konsep di Studio 3D setiap topik atau bab: amati dan tebak, Uji A, Uji B, bandingkan, misi mandiri, refleksi. Studio dipandu video pengiring tim atau Panduan Aru, dan Bara menemani dengan membaca keadaan studio.
 - Menandai *seberapa yakin* pada setiap jawaban. Jawaban yang yakin tapi keliru ditandai agar diluruskan.
 - Tangga penguasaan **Mulai → Paham → Tuntas → Kokoh**.
 - Latihan Asah dengan pembahasan langsung. Soal latihan buatan AI menyesuaikan bentuk soal yang paling membantu siswa.
+- Penguasaan per topik diperkirakan dari setiap jawaban dan tingkat keyakinannya (Bayesian Knowledge Tracing, dihitung di server tanpa API berbayar). Latihan Asah memprioritaskan topik yang lemah, kartu *Diuji ulang* di dasbor mengikuti jadwal ulang tiap topik, dan Bara di Studio mengetahui bab mana yang perlu diluruskan.
 - Tetes, runtut harian dengan hari jeda, target harian, lencana karakter, dan Papan Pekan yang bisa dimatikan.
 - Balai Karsa untuk bertanya dan menjawab, serta Ruang Bersama untuk sesi belajar video terjadwal.
 - Profil dan tautan **pendamping** baca-saja untuk orang tua atau kakak.
 
 ### Mentor
 
-- Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis) → lengkapi bank soal → ajukan.
+- Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis: struktur, fungsi jembatan, dan langkah studio tiap topik) → materi pendalaman → bank soal (bisa impor JSON) → ajukan.
 - Meninjau soal buatan AI sebelum dipakai di ujian, dan menambah soal sendiri ke bank modulnya.
 
 ### Admin
@@ -28,14 +30,30 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 
 ## Isi saat ini
 
-| Modul | Kode | Bentuk | Bank soal |
-| --- | --- | --- | --- |
-| Besaran dan Pengukuran | S10-01 | paket 3 topik + studio 3D | 100 |
-| Vektor | S10-02 | paket 3 topik + studio 3D | 100 |
-| Kinematika Gerak | S10-03 | paket 3 topik + studio 3D | 100 |
-| Hukum Newton | S10-04 | paket 3 topik + studio 3D | 100 |
-| Solar Cell — Konversi Energi Fotovoltaik | E11-05 | 5 bab + studio 3D + video pemandu | 40 |
-| Battery Energy Storage System | E12-01 | 5 bab + studio 3D + video pemandu | 38 |
+Kelas 10 lengkap untuk keempat rumpun (18 modul topik), ditambah dua modul bab untuk kelas 11 dan 12. Ke-20 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
+
+| Modul | Kode | Rumpun | Bentuk | Bank soal |
+| --- | --- | --- | --- | --- |
+| Besaran dan Pengukuran | S10-01 | Sains | paket 3 topik + studio 3D | 100 |
+| Vektor | S10-02 | Sains | paket 3 topik + studio 3D | 100 |
+| Kinematika Gerak | S10-03 | Sains | paket 3 topik + studio 3D | 100 |
+| Hukum Newton | S10-04 | Sains | paket 3 topik + studio 3D | 100 |
+| Computational Thinking | T10-01 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Algoritma Dasar | T10-02 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Pemrograman Dasar | T10-03 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Sistem Bilangan dan Logika Digital | T10-04 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Engineering Design Process | E10-01 | Rekayasa | paket 3 topik + studio 3D | 100 |
+| Pesawat Sederhana | E10-02 | Rekayasa | paket 3 topik + studio 3D | 100 |
+| Mekanisme dan Mesin Dasar | E10-03 | Rekayasa | paket 3 topik + studio 3D | 100 |
+| Pengenalan Energi Terbarukan | E10-04 | Rekayasa | paket 3 topik + studio 3D | 100 |
+| Eksponen dan Logaritma | M10-01 | Matematika | paket 3 topik + studio 3D | 100 |
+| Persamaan dan Pertidaksamaan | M10-02 | Matematika | paket 3 topik + studio 3D | 100 |
+| Fungsi dan Grafik | M10-03 | Matematika | paket 3 topik + studio 3D | 100 |
+| Trigonometri Dasar | M10-04 | Matematika | paket 3 topik + studio 3D | 100 |
+| Statistika Dasar | M10-05 | Matematika | paket 3 topik + studio 3D | 100 |
+| Probabilitas Dasar | M10-06 | Matematika | paket 3 topik + studio 3D | 100 |
+| Solar Cell | E11-05 | Rekayasa | 5 bab + studio 3D + video pengiring | 100 |
+| Battery Energy Storage System | E12-01 | Rekayasa | 5 bab + studio 3D + video pengiring | 101 |
 
 Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul.
 
@@ -66,8 +84,9 @@ Fitur AI (Bara, soal latihan AI, penilaian uraian) aktif bila `GEMINI_API_KEY` d
 ### Tes
 
 ```bash
-php artisan test
+php artisan test                 # ±15 detik
 php artisan nyakola:bank-check
+node tools/browser_check.mjs langkah.json   # buka halaman sebagai peran tertentu dan potret layar
 ```
 
 ## Untuk kontributor
@@ -76,6 +95,7 @@ php artisan nyakola:bank-check
 - [DESIGN.md](DESIGN.md): prinsip desain, kosakata baku, palet, komponen, gamifikasi, dan suara teks.
 - [database/data/bank/README.md](database/data/bank/README.md): format dan standar bank soal.
 - `resources/module-kit/`: master prompt untuk menyusun paket modul.
+- `.claude/skills/`: skill tim yang bisa dibaca agen AI mana pun. `nyakola-arah` (menimbang permintaan dan bukti sebelum klaim), `nyakola-ui`, `nyakola-modul`, dan `nyakola-studio`.
 
 ## Teknologi
 

@@ -1,0 +1,36 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "NewtonPhysics",
+  "topics": [
+    {
+      "control": {
+        "min": 0,
+        "max": 0.4,
+        "step": 0.05
+      },
+      "passes": [
+        0.2
+      ]
+    },
+    {
+      "control": {
+        "min": 0,
+        "max": 250,
+        "step": 10
+      },
+      "passes": [
+        150
+      ]
+    },
+    {
+      "control": {
+        "min": 2,
+        "max": 10,
+        "step": 1
+      },
+      "passes": [
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "EngineeringModel",
+  "topics": [
+    {
+      "control": {
+        "min": 1,
+        "max": 4,
+        "step": 0.5
+      },
+      "passes": [
+        3,
+        3.5,
+        4
+      ]
+    },
+    {
+      "control": {
+        "min": 10,
+        "max": 50,
+        "step": 10
+      },
+      "passes": [
+        30,
+        40
+      ]
+    },
+    {
+      "control": {
+        "min": 1,
+        "max": 5,
+        "step": 1
+      },
+      "passes": [
+        3,
+        4
+      ]
+    }
+  ]
+}
