@@ -306,7 +306,7 @@ const SHORT = [
 const DIAGNOSTIC_Q = [
   {
     "id": "D1",
-    "concept": "kebutuhan",
+    "concept": "T1-kebutuhan",
     "q": "Siswa harus menyeberangi saluran air. Apa yang perlu diketahui sebelum memilih bentuk jembatan?",
     "ans": 0,
     "opts": [
@@ -325,7 +325,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D2",
-    "concept": "batasan",
+    "concept": "T1-batasan",
     "q": "Dana prototipe maksimal 54 kredit. Ini termasuk apa?",
     "ans": 2,
     "opts": [
@@ -344,7 +344,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D3",
-    "concept": "prototipe",
+    "concept": "T2-prototipe",
     "q": "Apa tujuan prototipe?",
     "ans": 1,
     "opts": [
@@ -363,7 +363,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D4",
-    "concept": "uji adil",
+    "concept": "T3-uji-adil",
     "q": "Agar pengaruh penguat dapat diketahui, apa yang harus dijaga sama?",
     "ans": 3,
     "opts": [
@@ -382,7 +382,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D5",
-    "concept": "iterasi",
+    "concept": "T3-iterasi",
     "q": "Prototipe tidak memenuhi target. Apa langkah berikut yang tepat?",
     "ans": 0,
     "opts": [
@@ -957,7 +957,7 @@ const LESSONS = [
 const POST_Q = [
   {
     "id": "P1",
-    "concept": "kebutuhan",
+    "concept": "T1-kebutuhan",
     "q": "Sekolah ingin jalur untuk kursi roda. Bukti mana paling relevan sebelum merancang?",
     "ans": 2,
     "opts": [
@@ -976,7 +976,7 @@ const POST_Q = [
   },
   {
     "id": "P2",
-    "concept": "spesifikasi",
+    "concept": "T1-spesifikasi",
     "q": "Celah model 6 m, tumpuan 0,5 m di tiap sisi, panjang maksimum 8 m. Pilihan terpendek yang valid?",
     "ans": 0,
     "opts": [
@@ -995,7 +995,7 @@ const POST_Q = [
   },
   {
     "id": "P3",
-    "concept": "batasan",
+    "concept": "T1-batasan",
     "q": "Tim menentukan biaya maksimal 50 dan cakupan minimal 5 m. Pernyataan tepat?",
     "ans": 3,
     "opts": [
@@ -1014,7 +1014,7 @@ const POST_Q = [
   },
   {
     "id": "P4",
-    "concept": "biaya",
+    "concept": "T2-biaya",
     "q": "Dalam katalog virtual, empat penguat dipasang. Biaya 30+6n adalah...",
     "ans": 1,
     "opts": [
@@ -1033,7 +1033,7 @@ const POST_Q = [
   },
   {
     "id": "P5",
-    "concept": "kompromi",
+    "concept": "T2-kompromi",
     "q": "A: skor 80 biaya 54; B: skor 70 biaya 48. Target skor ≥70 dan pilih biaya terendah. Pilih?",
     "ans": 2,
     "opts": [
@@ -1052,7 +1052,7 @@ const POST_Q = [
   },
   {
     "id": "P6",
-    "concept": "alternatif",
+    "concept": "T2-alternatif",
     "q": "Desain mahal memiliki skor tinggi tetapi melebihi anggaran. Apa langkah tepat?",
     "ans": 0,
     "opts": [
@@ -1071,7 +1071,7 @@ const POST_Q = [
   },
   {
     "id": "P7",
-    "concept": "prototipe",
+    "concept": "T2-prototipe",
     "q": "Tim membuat dua model untuk membandingkan penggunaan material. Mengapa?",
     "ans": 1,
     "opts": [
@@ -1090,7 +1090,7 @@ const POST_Q = [
   },
   {
     "id": "P8",
-    "concept": "data",
+    "concept": "T3-data",
     "q": "Pada beban virtual 60, n=1 memberi indeks 20 dan n=3 memberi indeks 12. Kesimpulan terbatas yang tepat?",
     "ans": 3,
     "opts": [
@@ -1109,7 +1109,7 @@ const POST_Q = [
   },
   {
     "id": "P9",
-    "concept": "uji adil",
+    "concept": "T3-uji-adil",
     "q": "Uji A memakai beban 60 dan satu penguat. Uji B memakai beban 90 dan tiga penguat. Apa kelemahannya?",
     "ans": 2,
     "opts": [
@@ -1128,7 +1128,7 @@ const POST_Q = [
   },
   {
     "id": "P10",
-    "concept": "iterasi",
+    "concept": "T3-iterasi",
     "q": "Target indeks ≤15 dan biaya ≤54. Untuk n=4, indeks 10 dan biaya 54. Apa keputusan?",
     "ans": 0,
     "opts": [
@@ -1326,6 +1326,8 @@ function makeStudio(){
  function frame(k,r,p){
    const next=[k,r.v,r.gap].join(':');
    if(key!==next){key=next;clear();deck=[];braces=[];load=null;
+   // Label bagian Studio NYAKOLA; namanya sama dengan istilah di materi topik.
+   const L=(g,t,at)=>window.NYAKOLA_STUDIO&&window.NYAKOLA_STUDIO.label&&window.NYAKOLA_STUDIO.label(g,t,at);
    if(k===0){
      const gap=r.gap;box(model,0,-.42,0,13,.2,7,mats.water);
      for(const sign of [-1,1]){box(model,sign*(gap/2+(13-gap)/4),-.18,0,(13-gap)/2,.55,7,mats.grass);
@@ -1342,7 +1344,10 @@ function makeStudio(){
      for(const z of [-.78,.78]){beam(model,[-3,.62,z],[3,.62,z],.15,mats.wood);for(let i=0;i<r.v;i++){let x=-3+i*6/Math.max(1,r.v);let end=-3+(i+1)*6/Math.max(1,r.v);let g=new T.Group();model.add(g);beam(g,[x,.92,z],[end,1.8,z],.13,mats.dark);beam(g,[end,1.8,z],[end,.92,z],.13,mats.dark);braces.push(g);}}
      if(k===1){box(model,-4.7,.7,-1.7,1.6,1.4,1.6,mats.white);for(let i=0;i<5;i++)box(model,-4.7,.2+i*.16,1.7,1.5,.1,.3,mats.wood);}
      else {for(const x of [-4,4])box(model,x,2,0,.23,4,2,mats.blue);box(model,0,4,0,8.3,.25,2,mats.blue);load=box(model,0,3.2,0,1.1,.65,1.1,mats.coral);box(model,0,3.8,0,.2,.7,.2,mats.dark);}
-   }}
+   }
+   if(k===0){L(model,'Celah saluran',[0,-.2,2.6]);if(deck.length)L(deck[deck.length>>1],'Model jembatan',[0,.3,0]);}
+   else{L(model,'Tumpuan',[-3,.75,1.2]);L(model,'Rangka penguat',[k===2?2.4:0,2.05,.8]);if(k===1)L(model,'Stok bahan',[-4.7,1.65,-1.7]);if(load)L(load,'Beban uji',[0,.5,0]);}
+   }
    if(k===0){deck.forEach(o=>o.position.y=.42+1.2*(1-p));}
    if(k===1){braces.forEach((o,i)=>o.visible=p>=((i%Math.max(1,r.v))+.1)/Math.max(1,r.v));}
    if(k===2){if(load)load.position.y=3.2-1.75*p;deck.forEach(o=>{const f=1-Math.pow(o.position.x/3,2);o.position.y=.82-.013*r.index*f*p;});}
@@ -1476,7 +1481,7 @@ function viewOverview() {
       </div>
     </div>
     <div class="card pad stack">
-      <div class="row"><div><div class="eyebrow">Alur Belajar E10-01</div><h2>Peta Perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
+      <div class="row"><div><div class="eyebrow">Alur Belajar E10-01</div><h2>Peta perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
       <div class="note"><b>Raka:</b> "Belum pernah belajar Engineering Design Process sama sekali? Aman! Baca materi dari nol, lalu ikuti panduan <b>Aru</b> sambil mengamati simulasi 3D sebelum mencoba Uji A & B sendiri!"</div>
       <div class="grid3">
         ${[0,1,2].map(i=>`<button class="card tile" onclick="openTopic(${i},'learn')">
@@ -1497,7 +1502,7 @@ function viewQuizRunner(key, questions, title, subtitle, finishLabel, onFinish) 
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;
@@ -1568,12 +1573,12 @@ function viewTopic() {
       <fieldset><legend>Prediksimu (opsional, tanpa nilai)</legend><div style="font-size:13.5px">${L.predQ}</div>
         ${L.predOpts.concat('Belum yakin').map((o,i)=>`<label><input type="radio" name="pred" ${tp.pred===i?'checked':''} onchange="s.topics[${k}].pred=${i};save()">${o}</label>`).join('')}
       </fieldset>
-      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Demo Animasi Aru</button>
+      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Panduan Aru</button>
       <button class="primary" onclick="aruPlaying=false;stopAllMotion();s.topicMode='A';save();render(false)">Langsung ke Uji A →</button>`;
   } else if (mode === 'A' || mode === 'B') {
     const isB = mode === 'B', info = isB ? L.testB : L.testA, done = Boolean(isB ? tp.trialB : tp.trialA);
     panel = `<span class="eyebrow">Percobaan ${mode}</span><h2>${info.title}</h2><p>${info.desc}</p>
-      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Demo Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
+      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Panduan Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
       <button id="btnRunTrial" class="${done?'plain':'primary'}" onclick="runStudentTrial()">${done?`Ulangi Uji ${mode}`:`Jalankan Uji ${mode}`}</button>
       ${done?`<button class="gold-btn" style="width:100%" onclick="aruPlaying=false;stopAllMotion();s.topicMode='${isB?'compare':'B'}';save();render(false)">${isB?'Bandingkan A dan B →':'Lanjut ke Uji B →'}</button>`:''}`;
   } else if (mode === 'compare') {
@@ -1588,7 +1593,7 @@ function viewTopic() {
         <input id="mSlider" type="range" min="${M.min}" max="${M.max}" step="${M.step}" value="${tp.missionVal}" oninput="document.getElementById('mValLbl').textContent=this.value+' ${M.unit}'" onchange="onMissionSlide(this.value)">
         <div class="row"><button onclick="onMissionSlide(s.topics[s.k].missionVal-${M.step})">− ${fmt(M.step)}</button><small>${fmt(M.min)}–${fmt(M.max)} ${M.unit}</small><button onclick="onMissionSlide(s.topics[s.k].missionVal+${M.step})">+ ${fmt(M.step)}</button></div>
       </div>
-      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=2?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
+      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=(window.NYAKOLA_SLOW?1:2)?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
       <button id="btnRunTrial" class="${tp.missionPassed?'plain':'primary'}" onclick="runStudentTrial()">Uji pilihanku</button>
       ${tp.missionPassed?`<fieldset><legend>Refleksi wajib</legend><div style="font-size:13.5px">${M.refQ}</div>
         ${M.refOpts.map((o,i)=>`<label><input type="radio" name="mref" ${tp.refAns===i?'checked':''} onchange="s.topics[${k}].refAns=${i};s.topics[${k}].refChecked=true;save();render(false)">${o}</label>`).join('')}
@@ -1621,7 +1626,7 @@ function viewTopic() {
               <div class="aru-head">
                 <span class="aru-name"><span id="aruStepLbl">Aru · Langkah ${tp.mentorStep+1}/${curScript.length}</span><span id="aruBars" class="sound-bars"><i></i><i></i><i></i><i></i></span></span>
                 <div class="aru-ctrls">
-                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar Demo</button>
+                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar demo</button>
                   <button onclick="aruReplay()" title="Ulangi langkah">↺</button>
                   <button onclick="aruStepMove(-1)" ${tp.mentorStep===0?'disabled':''} aria-label="Langkah sebelumnya">←</button>
                   <button onclick="aruStepMove(1)" ${tp.mentorStep===curScript.length-1?'disabled':''} aria-label="Langkah berikutnya">→</button>
@@ -1697,7 +1702,7 @@ function confirmResetAll() {
 }
 function openGuide() {
   $('mt').textContent = 'Panduan Studio 3D V9.3';
-  $('mb').innerHTML = `<b>Demo Animasi Aru:</b> tekan <b>▶ Putar Demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
+  $('mb').innerHTML = `<b>Panduan Aru:</b> tekan <b>▶ Putar demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
     <b>Kontrol 3D:</b> seret untuk memutar, panah keyboard untuk arah, <code>+</code>/<code>−</code> zoom, <code>Home</code> reset.`;
   $('mOk').style.display = 'none'; modal.showModal();
 }

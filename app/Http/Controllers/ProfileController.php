@@ -9,7 +9,10 @@ use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
+use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
@@ -85,6 +88,69 @@ class ProfileController extends Controller
         $request->user()->forceFill(['guardian_token' => null])->save();
 
         return back()->with('status', 'Tautan pendamping dimatikan. Tautan lama tidak bisa dibuka lagi.');
+    }
+
+    /** Tabel yang menyimpan data milik satu pengguna. Dipakai untuk unduhan "Unduh dataku". */
+    private const PERSONAL_TABLES = [
+        'user_module_progress' => 'kemajuan_modul',
+        'user_topic_masteries' => 'penguasaan_topik',
+        'assessment_attempts' => 'ujian_dan_latihan',
+        'user_question_attempts' => 'jawaban_soal',
+        'tetes_events' => 'tetes',
+        'user_badges' => 'lencana',
+        'learning_days' => 'hari_belajar',
+        'forum_threads' => 'pertanyaan_balai_karsa',
+        'forum_replies' => 'jawaban_balai_karsa',
+        'ai_chat_logs' => 'percakapan_bara',
+        'study_session_participants' => 'ruang_bersama',
+    ];
+
+    public function exportData(Request $request)
+    {
+        $user = $request->user();
+        $data = [
+            'diunduh_pada' => now()->toIso8601String(),
+            'akun' => $user->only([
+                'name', 'email', 'role', 'institution', 'grade', 'focus_strand', 'daily_goal', 'weekly_target_days',
+                'bio', 'avatar_code', 'leaderboard_visible', 'learner_profile_json', 'cognitive_profile_json',
+                'accessibility_prefs', 'created_at', 'onboarded_at', 'privacy_consent_at',
+            ]),
+        ];
+        foreach (self::PERSONAL_TABLES as $table => $label) {
+            $data[$label] = DB::table($table)->where('user_id', $user->id)->get();
+        }
+
+        return response()->json($data, 200, [
+            'Content-Disposition' => 'attachment; filename="data-nyakola-'.now()->format('Y-m-d').'.json"',
+        ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    public function destroy(Request $request)
+    {
+        $user = $request->user();
+        if ($user->isAdmin()) {
+            return back()->withErrors(['delete_password' => 'Akun admin tidak bisa dihapus dari profil. Minta admin lain untuk menghapusnya di Panel admin.']);
+        }
+        $request->validate(
+            ['delete_password' => ['required', 'current_password']],
+            ['delete_password.required' => 'Tulis kata sandimu untuk memastikan ini memang kamu.',
+                'delete_password.current_password' => 'Kata sandi belum cocok. Coba lagi.']
+        );
+
+        // Keluar dulu: logout menyimpan ulang token "ingat aku", yang akan menulis kembali baris yang sudah dihapus.
+        Auth::logout();
+        DB::transaction(function () use ($user) {
+            // Log menyimpan nama dan email sebagai teks, jadi dihapus terpisah. Sisanya terhapus lewat kunci asing.
+            DB::table('activity_logs')->where('user_id', $user->id)->delete();
+            DB::table('email_logs')->where('user_id', $user->id)->delete();
+            $user->delete();
+        });
+        NyakolaSystemService::logActivity(null, 'user.self_deleted', 'Satu akun menghapus dirinya sendiri lewat profil.');
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home')->with('status', 'Akunmu dan semua datanya sudah dihapus. Terima kasih sudah belajar bersama NYAKOLA.');
     }
 
     public function board(Request $request, Gamification $rewards)

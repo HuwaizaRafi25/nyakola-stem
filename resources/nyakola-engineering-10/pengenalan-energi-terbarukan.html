@@ -306,7 +306,7 @@ const SHORT = [
 const DIAGNOSTIC_Q = [
   {
     "id": "D1",
-    "concept": "sumber",
+    "concept": "T1-sumber",
     "q": "Manakah sumber energi yang terbarukan?",
     "opts": [
       "Batu bara",
@@ -325,7 +325,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D2",
-    "concept": "energi",
+    "concept": "T1-energi",
     "q": "Panel berdaya 200 W secara ideal beroperasi setara 4 jam penuh. Satuan energi hasilnya dapat dinyatakan dalam…",
     "opts": [
       "W saja",
@@ -344,7 +344,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D3",
-    "concept": "konversi",
+    "concept": "T2-konversi",
     "q": "Kincir air menggerakkan generator. Perubahan utama pada generator adalah…",
     "opts": [
       "Listrik menjadi air",
@@ -363,7 +363,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D4",
-    "concept": "sumber",
+    "concept": "T1-sumber",
     "q": "Mengapa keluaran turbin angin dapat berubah?",
     "opts": [
       "Kecepatan angin berubah",
@@ -382,7 +382,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D5",
-    "concept": "pemilihan",
+    "concept": "T3-pemilihan",
     "q": "Sebelum memilih teknologi listrik untuk desa, data penting adalah…",
     "opts": [
       "Warna alat saja",
@@ -957,7 +957,7 @@ const LESSONS = [
 const POST_Q = [
   {
     "id": "P1",
-    "concept": "sumber",
+    "concept": "T1-sumber",
     "q": "Sumber panas dari dalam bumi yang dapat dimanfaatkan disebut…",
     "opts": [
       "Energi pasang surut",
@@ -976,7 +976,7 @@ const POST_Q = [
   },
   {
     "id": "P2",
-    "concept": "energi",
+    "concept": "T1-energi",
     "q": "Diketahui sebuah panel surya berkapasitas 300 W beroperasi ideal (tanpa kerugian energi) dengan durasi penyinaran ekuivalen 4 jam setiap hari. Hitunglah besar energi harian yang diproduksi panel tersebut!",
     "opts": [
       "1200 kWh",
@@ -995,7 +995,7 @@ const POST_Q = [
   },
   {
     "id": "P3",
-    "concept": "sumber",
+    "concept": "T1-sumber",
     "q": "Dua lokasi menggunakan panel identik. Lokasi A 2 jam ekuivalen, B 5 jam. Perbandingan energi B/A?",
     "opts": [
       "0,4",
@@ -1014,7 +1014,7 @@ const POST_Q = [
   },
   {
     "id": "P4",
-    "concept": "konversi",
+    "concept": "T2-konversi",
     "q": "Pembangkit surya fotovoltaik mengubah…",
     "opts": [
       "Energi cahaya menjadi listrik",
@@ -1033,7 +1033,7 @@ const POST_Q = [
   },
   {
     "id": "P5",
-    "concept": "daya",
+    "concept": "T2-daya",
     "q": "Diketahui data sebuah pembangkit mikrohidro: percepatan gravitasi g=10, massa jenis air ρ=1000, tinggi terjunan H=3 m, efisiensi η=0,6, dan debit aliran  Q=4 L/s. Hitunglah daya listrik keluarannya!",
     "opts": [
       "120 W",
@@ -1052,7 +1052,7 @@ const POST_Q = [
   },
   {
     "id": "P6",
-    "concept": "efisiensi",
+    "concept": "T2-efisiensi",
     "q": "Diketahui daya mekanik yang masuk ke sebuah generator adalah 80 W, sedangkan daya listrik yang dihasilkan sebesar 64 W. Hitunglah besar efisiensi kerja generator tersebut!",
     "opts": [
       "16%",
@@ -1071,7 +1071,7 @@ const POST_Q = [
   },
   {
     "id": "P7",
-    "concept": "konversi",
+    "concept": "T2-konversi",
     "q": "Pada model mikrohidro, tinggi jatuh air digandakan, debit dan efisiensi sama. Daya listrik…",
     "opts": [
       "Setengah",
@@ -1090,7 +1090,7 @@ const POST_Q = [
   },
   {
     "id": "P8",
-    "concept": "pemilihan",
+    "concept": "T3-pemilihan",
     "q": "Diketahui kapasitas produksi 1 unit panel surya adalah 0,6 kWh dan 1 unit turbin angin adalah 0,3 kWh pada sistem berjumlah 4 unit. Apabila 1 unit angin digantikan oleh 1 unit surya, energi sistem tersebut…",
     "opts": [
       "Naik 0,3 kWh/hari",
@@ -1109,7 +1109,7 @@ const POST_Q = [
   },
   {
     "id": "P9",
-    "concept": "pemilihan",
+    "concept": "T3-pemilihan",
     "q": "Diketahui dua pilihan konfigurasi pembangkit: Opsi A (4 unit angin: 1,2 kWh; 8 kredit) dan Opsi B (3 unit surya + 1 unit angin: 2,1 kWh; 11 kredit). Tentukan pilihan yang memenuhi syarat target energi minimal 2 kWh dan anggaran maksimal 11 kredit!",
     "opts": [
       "A saja",
@@ -1128,7 +1128,7 @@ const POST_Q = [
   },
   {
     "id": "P10",
-    "concept": "dampak",
+    "concept": "T3-dampak",
     "q": "Desa ingin memasang mikrohidro pada aliran sungai. Data yang harus ditinjau sebelum keputusan?",
     "opts": [
       "Debit sekali saja",
@@ -1355,6 +1355,8 @@ function makeStudio(){
   const next=[k,r.v].join(':');
   if(key!==next){
    key=next;clear();sunball=null;rays=[];flow=[];rotors=[];lights=[];meterA=[];meterB=[];cables=[];
+   // Label bagian Studio NYAKOLA; namanya sama dengan istilah di materi topik.
+   const L=(g,t,at)=>window.NYAKOLA_STUDIO&&window.NYAKOLA_STUDIO.label&&window.NYAKOLA_STUDIO.label(g,t,at);
    box(model,0,-.21,0,13,.42,7.5,mats.grass);
    box(model,0,.012,2.9,12,.025,1.0,mats.wood);
    if(k===0){
@@ -1365,6 +1367,7 @@ function makeStudio(){
     cable([-.9,.06,.1],[3,.06,.1]);
     meterA=meter(-3,1.65,12,mats.blue);
     box(model,-3,.15,-1.5,1.65,.30,.7,mats.floor);
+    L(model,'Panel surya',[-.9,2.05,0]);L(sunball,'Matahari',[0,-1.05,0]);L(model,'Rumah',[3,2.35,-.7]);
    }else if(k===1){
     box(model,-4.2,1.45,0,3.0,2.9,3.2,mats.floor);
     box(model,-4.2,3.0,0,2.75,.12,2.9,mats.water);
@@ -1380,6 +1383,7 @@ function makeStudio(){
     cable([-.55,.12,-1.2],[3,.12,0]);
     for(let i=0;i<r.v*4;i++)flow.push(sphere(model,-2.85,2.95,0,.055,mats.white));
     meterA=meter(1.3,2,15,mats.blue);meterB=meter(2.3,2,15,mats.coral);
+    L(model,'Bak air',[-4.2,3.4,0]);L(model,'Tinggi jatuh',[-2.1,2.35,.35]);L(model,'Turbin',[-.55,1.95,.3]);L(model,'Generator',[.55,1.35,-1.2]);
    }else{
     house(3.5,0,1.55);tree(4.9,-2.2);tree(2.5,2);
     for(let i=0;i<4;i++){
@@ -1389,6 +1393,7 @@ function makeStudio(){
       cable([x,.12,z],[2.4,.12,0]);
     }
     meterA=meter(1.7,1.7,12,mats.blue);meterB=meter(2.45,1.7,12,mats.coral);
+    if(r.v>0)L(model,'Panel surya',[-4.4,1.6,-1.9]);if(r.v<4)L(model,'Turbin angin',[-4.4+(r.v%2)*2.5,2.2,-1.9+Math.floor(r.v/2)*3.2]);L(model,'Rumah',[3.5,2.6,0]);
    }
   }
   if(k===0){
@@ -1552,7 +1557,7 @@ function viewOverview() {
       </div>
     </div>
     <div class="card pad stack">
-      <div class="row"><div><div class="eyebrow">Alur Belajar E10-04</div><h2>Peta Perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
+      <div class="row"><div><div class="eyebrow">Alur Belajar E10-04</div><h2>Peta perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
       <div class="note"><b>Raka:</b> "Belum pernah belajar Pengenalan Energi Terbarukan sama sekali? Aman! Baca materi dari nol, lalu ikuti panduan <b>Aru</b> sambil mengamati simulasi 3D sebelum mencoba Uji A & B sendiri!"</div>
       <div class="grid3">
         ${[0,1,2].map(i=>`<button class="card tile" onclick="openTopic(${i},'learn')">
@@ -1573,7 +1578,7 @@ function viewQuizRunner(key, questions, title, subtitle, finishLabel, onFinish) 
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;
@@ -1644,12 +1649,12 @@ function viewTopic() {
       <fieldset><legend>Prediksimu (opsional, tanpa nilai)</legend><div style="font-size:13.5px">${L.predQ}</div>
         ${L.predOpts.concat('Belum yakin').map((o,i)=>`<label><input type="radio" name="pred" ${tp.pred===i?'checked':''} onchange="s.topics[${k}].pred=${i};save()">${o}</label>`).join('')}
       </fieldset>
-      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Demo Animasi Aru</button>
+      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Panduan Aru</button>
       <button class="primary" onclick="aruPlaying=false;stopAllMotion();s.topicMode='A';save();render(false)">Langsung ke Uji A →</button>`;
   } else if (mode === 'A' || mode === 'B') {
     const isB = mode === 'B', info = isB ? L.testB : L.testA, done = Boolean(isB ? tp.trialB : tp.trialA);
     panel = `<span class="eyebrow">Percobaan ${mode}</span><h2>${info.title}</h2><p>${info.desc}</p>
-      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Demo Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
+      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Panduan Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
       <button id="btnRunTrial" class="${done?'plain':'primary'}" onclick="runStudentTrial()">${done?`Ulangi Uji ${mode}`:`Jalankan Uji ${mode}`}</button>
       ${done?`<button class="gold-btn" style="width:100%" onclick="aruPlaying=false;stopAllMotion();s.topicMode='${isB?'compare':'B'}';save();render(false)">${isB?'Bandingkan A dan B →':'Lanjut ke Uji B →'}</button>`:''}`;
   } else if (mode === 'compare') {
@@ -1664,7 +1669,7 @@ function viewTopic() {
         <input id="mSlider" type="range" min="${M.min}" max="${M.max}" step="${M.step}" value="${tp.missionVal}" oninput="document.getElementById('mValLbl').textContent=this.value+' ${M.unit}'" onchange="onMissionSlide(this.value)">
         <div class="row"><button onclick="onMissionSlide(s.topics[s.k].missionVal-${M.step})">− ${fmt(M.step)}</button><small>${fmt(M.min)}–${fmt(M.max)} ${M.unit}</small><button onclick="onMissionSlide(s.topics[s.k].missionVal+${M.step})">+ ${fmt(M.step)}</button></div>
       </div>
-      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=2?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
+      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=(window.NYAKOLA_SLOW?1:2)?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
       <button id="btnRunTrial" class="${tp.missionPassed?'plain':'primary'}" onclick="runStudentTrial()">Uji pilihanku</button>
       ${tp.missionPassed?`<fieldset><legend>Refleksi wajib</legend><div style="font-size:13.5px">${M.refQ}</div>
         ${M.refOpts.map((o,i)=>`<label><input type="radio" name="mref" ${tp.refAns===i?'checked':''} onchange="s.topics[${k}].refAns=${i};s.topics[${k}].refChecked=true;save();render(false)">${o}</label>`).join('')}
@@ -1697,7 +1702,7 @@ function viewTopic() {
               <div class="aru-head">
                 <span class="aru-name"><span id="aruStepLbl">Aru · Langkah ${tp.mentorStep+1}/${curScript.length}</span><span id="aruBars" class="sound-bars"><i></i><i></i><i></i><i></i></span></span>
                 <div class="aru-ctrls">
-                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar Demo</button>
+                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar demo</button>
                   <button onclick="aruReplay()" title="Ulangi langkah">↺</button>
                   <button onclick="aruStepMove(-1)" ${tp.mentorStep===0?'disabled':''} aria-label="Langkah sebelumnya">←</button>
                   <button onclick="aruStepMove(1)" ${tp.mentorStep===curScript.length-1?'disabled':''} aria-label="Langkah berikutnya">→</button>
@@ -1773,7 +1778,7 @@ function confirmResetAll() {
 }
 function openGuide() {
   $('mt').textContent = 'Panduan Studio 3D V9.3';
-  $('mb').innerHTML = `<b>Demo Animasi Aru:</b> tekan <b>▶ Putar Demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
+  $('mb').innerHTML = `<b>Panduan Aru:</b> tekan <b>▶ Putar demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
     <b>Kontrol 3D:</b> seret untuk memutar, panah keyboard untuk arah, <code>+</code>/<code>−</code> zoom, <code>Home</code> reset.`;
   $('mOk').style.display = 'none'; modal.showModal();
 }

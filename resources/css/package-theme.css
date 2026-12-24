@@ -1,8 +1,7 @@
 /*
- * Tema NYAKOLA untuk paket modul.
- * Disisipkan server ke setiap paket HTML supaya modul terasa satu dunia dengan platform:
- * huruf, warna, dan sudut yang sama. Paket tetap bisa dibuka sendiri tanpa file ini.
- * Kepala paket disembunyikan karena navigasi modul (kembali, panduan, ulangi) ada di halaman pemutar.
+ * Tema NYAKOLA untuk adegan paket modul.
+ * Disisipkan PackagePlayerController ke setiap paket yang tampil sebagai adegan Studio NYAKOLA, supaya huruf,
+ * warna, dan sudutnya sama dengan platform. Tata letak adegan diatur package-scene.css.
  */
 :root{
   --bg:#FDF4E3;--paper:#FFFDF8;--ink:#123F30;--muted:#47625a;--line:#e3dcc8;
@@ -23,39 +22,14 @@ button{border-radius:999px}
 .eyebrow{letter-spacing:.06em}
 .topics button,.subtabs button,.choices button,.tile{border-radius:14px}
 .formula b{font-family:"Bricolage Grotesque",sans-serif!important}
-#path button{font-weight:600}
-#path button.current{border-color:var(--ink)}
-#path button.current strong{background:var(--ink);color:var(--gold)}
-.a11y-bar span:last-child:empty{display:none}
 
-/* Bacaan tambahan dan contoh soal tambahan yang disuntikkan platform */
-.nk-deep{border:1px solid var(--line);border-radius:16px;background:#fff;padding:0;overflow:hidden}
-.nk-deep>summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.nk-deep>summary::-webkit-details-marker{display:none}
-.nk-deep>summary::after{content:"+";font-size:20px;line-height:1;color:var(--brand)}
-.nk-deep[open]>summary::after{content:"−"}
-.nk-deep>summary small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
-.nk-deep .nk-body{padding:0 16px 16px;display:grid;gap:12px}
-.nk-deep .nk-body p{margin:0;color:var(--ink)}
-.nk-deep .nk-body h4{margin:6px 0 0;font-size:15px;font-family:"Bricolage Grotesque",sans-serif}
-.nk-ex{border-left:4px solid var(--gold);background:var(--gold-bg);border-radius:10px;padding:10px 12px}
-.nk-ex ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px}
-.nk-ex .nk-ans{margin-top:6px;font-weight:700}
-.nk-life{border-left:4px solid var(--brand);background:var(--soft);border-radius:10px;padding:10px 12px}
-
-/* Aksesibilitas (x-a11y-dock) dan status simpan ada di halaman pemutar (learn/player.blade.php) */
-footer.a11y-bar{display:none!important}
-
-/* Tahap terkunci (package-flow.js) */
-.nk-lock{flex:none;vertical-align:-2px}
-#path button.nk-locked{opacity:1;color:var(--muted);cursor:not-allowed}
-#path button.nk-locked strong,#path button.nk-locked .lbl{opacity:.6}
-.tile.nk-info{cursor:default}
-.nk-hint{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-weight:600}
-
-/* Balon bicara tokoh, sama dengan .nyakola-bubble di halaman perkenalan */
-.nk-say{display:flex;align-items:center;gap:14px}
-.nk-say>img{width:56px;height:56px;flex:none;object-fit:contain}
-.nk-bubble{position:relative;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:11px 16px;font-size:14px;color:var(--ink)}
-.nk-bubble::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--paper);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
-.nk-name{display:block;font-size:12.5px;color:var(--brand)}
+/* Kamera dan angka langsung: satu bentuk chip untuk semua templat paket (DESIGN.md, Studio NYAKOLA) */
+#statsRow>*:last-child{background:var(--ink);color:var(--bg);border-radius:14px}
+#statsRow>*:last-child *{color:inherit!important}
+.toolbar,.cttools{display:flex!important;justify-content:flex-start!important;align-items:center;flex-wrap:wrap;gap:6px!important;padding:8px 10px!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.toolbar button,.cttools button,.cttools select{min-height:36px!important;padding:4px 11px!important;font-size:12.5px!important;font-weight:600;border-radius:10px!important;background:#f4f7ee;border:1px solid rgba(18,63,48,.14);color:var(--ink)}
+#orbitTip{display:block;padding:8px 12px 0;font-size:12px;color:var(--muted);text-align:left}
+/* Tombol utama di dalam paket: hijau untuk menjalankan, kuning (.gold-btn) untuk lanjut ke langkah berikutnya. */
+html body:not(.hc) button.primary{background:var(--brand);color:#fff}
+html body:not(.hc) button.primary:hover:not(:disabled){background:var(--brand-d);color:#fff}
+@media (pointer:coarse){.toolbar button,.cttools button,.cttools select{min-height:44px!important}}

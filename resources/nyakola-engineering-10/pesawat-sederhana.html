@@ -306,7 +306,7 @@ const SHORT = [
 const DIAGNOSTIC_Q = [
   {
     "id": "D1",
-    "concept": "tuas",
+    "concept": "T1-tuas",
     "q": "Saat membuka tutup kaleng dengan tuas, titik yang menjadi poros putaran disebut…",
     "opts": [
       "Beban",
@@ -325,7 +325,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D2",
-    "concept": "keuntungan mekanis",
+    "concept": "T1-keuntungan-mekanis",
     "q": "Jika lengan kuasa lebih panjang, untuk beban dan lengan beban tetap gaya yang dibutuhkan…",
     "opts": [
       "Bertambah",
@@ -344,7 +344,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D3",
-    "concept": "katrol",
+    "concept": "T2-katrol",
     "q": "Katrol tetap ideal digunakan terutama untuk…",
     "opts": [
       "Mengurangi berat benda",
@@ -363,7 +363,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D4",
-    "concept": "bidang miring",
+    "concept": "T3-bidang-miring",
     "q": "Untuk menaikkan kotak ke ketinggian sama, lintasan yang lebih panjang tanpa gesekan membuat gaya…",
     "opts": [
       "Lebih kecil",
@@ -382,7 +382,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D5",
-    "concept": "usaha",
+    "concept": "T3-usaha",
     "q": "Alat ideal mengurangi gaya. Apa konsekuensinya?",
     "opts": [
       "Energi muncul gratis",
@@ -771,7 +771,7 @@ const LESSONS = [
   },
   {
     "tag": "Topik III",
-    "hookTitle": "Mengapa troli dinaikkan lewat ramp?",
+    "hookTitle": "Mengapa troli dinaikkan lewat lintasan miring?",
     "hook": "Jalur landai memperbesar jarak yang ditempuh untuk mencapai ketinggian yang sama.",
     "bigIdea": "Pada bidang miring ideal, usaha sepanjang lintasan sama dengan pertambahan energi potensial W h. Makin panjang lintasan dengan tinggi tetap, makin kecil gaya. Pada alat nyata gesekan menambah usaha.",
     "formula": "F = W h/L; η = U_keluar/U_masuk × 100%",
@@ -797,16 +797,16 @@ const LESSONS = [
     "svg": "<svg viewBox=\"0 0 360 130\" role=\"img\" aria-label=\"Bidang miring, panjang lintasan L dan tinggi h\"><rect width=\"360\" height=\"130\" rx=\"12\" fill=\"#E9F2DF\"/><path d=\"M30 105H310V30Z\" fill=\"#68AC7B\" stroke=\"#123F30\" stroke-width=\"2\"/><rect x=\"132\" y=\"55\" width=\"44\" height=\"27\" rx=\"3\" transform=\"rotate(-15 154 69)\" fill=\"#E66858\"/><path d=\"M315 30H330V105H315\" stroke=\"#123F30\" fill=\"none\"/><g font-size=\"11\" fill=\"#123F30\"><text x=\"325\" y=\"69\">h</text><text x=\"206\" y=\"39\">L</text><text x=\"140\" y=\"121\">Jarak mendatar</text></g></svg>",
     "workedTitle": "Contoh langkah demi langkah",
     "worked": [
-      "Beban 120 N dinaikkan 1 m melalui ramp 3 m.",
+      "Beban 120 N dinaikkan 1 m melalui lintasan miring 3 m.",
       "F=120×1/3=40 N; usaha ideal=40×3=120 J.",
       "Jika usaha nyata 150 J, efisiensi=120/150×100%=80%."
     ],
     "misconception": "Panjang lintasan tidak sama dengan tinggi vertikal.",
-    "limit": "Model ideal tanpa gesekan, gaya sejajar lintasan pada kecepatan tetap. Bukan panduan batas keamanan ramp nyata.",
+    "limit": "Model ideal tanpa gesekan, gaya sejajar lintasan pada kecepatan tetap. Bukan panduan batas keamanan lintasan miring nyata.",
     "storyTitle": "Memindahkan stok ke platform",
     "story": "Dorong peti 120 N pada platform setinggi 1 m. Bandingkan lintasan 2 dan 4 m.",
     "observe": "Amati kemiringan, gaya, dan jarak tempuh.",
-    "predQ": "Ramp lebih panjang dengan tinggi sama membuat gaya…",
+    "predQ": "Lintasan lebih panjang dengan tinggi sama membuat gaya…",
     "predOpts": [
       "Lebih kecil",
       "Lebih besar",
@@ -814,11 +814,11 @@ const LESSONS = [
     ],
     "predAns": 0,
     "testA": {
-      "title": "Uji A — Ramp pendek",
+      "title": "Uji A — Lintasan pendek",
       "desc": "Lintasan 2 m, tinggi 1 m."
     },
     "testB": {
-      "title": "Uji B — Ramp panjang",
+      "title": "Uji B — Lintasan panjang",
       "desc": "Lintasan 4 m, tinggi 1 m."
     },
     "cmpQ": "Mengapa usaha ideal A dan B sama?",
@@ -836,7 +836,7 @@ const LESSONS = [
     ],
     "takeaway": "Bandingkan gaya, jarak, usaha, dan efisiensi.",
     "mission": {
-      "title": "Misi III — Pilih panjang ramp",
+      "title": "Misi III — Pilih panjang lintasan miring",
       "task": "Naikkan peti 120 N setinggi 1 m dengan gaya ≤30 N dan panjang lintasan ≤5 m.",
       "label": "Panjang lintasan",
       "unit": "m",
@@ -845,7 +845,7 @@ const LESSONS = [
       "step": 0.5,
       "start": 2,
       "hint": "Periksa 120/L. Pilih L antara 4–5 m.",
-      "refQ": "Apa konsekuensi memakai ramp lebih panjang?",
+      "refQ": "Apa konsekuensi memakai lintasan miring lebih panjang?",
       "refOpts": [
         "Jarak bertambah, gaya turun",
         "Gaya dan jarak turun",
@@ -957,7 +957,7 @@ const LESSONS = [
 const POST_Q = [
   {
     "id": "P1",
-    "concept": "momen",
+    "concept": "T1-momen",
     "q": "Beban 90 N berada 2 m dari poros. Gaya kuasa vertikal saat tuas mendatar dan lengan kuasa 3 m?",
     "opts": [
       "30 N",
@@ -976,7 +976,7 @@ const POST_Q = [
   },
   {
     "id": "P2",
-    "concept": "tuas",
+    "concept": "T1-tuas",
     "q": "Mengapa pegangan pembuka botol yang lebih panjang memudahkan kerja?",
     "opts": [
       "Tutup botol kehilangan massa",
@@ -995,7 +995,7 @@ const POST_Q = [
   },
   {
     "id": "P3",
-    "concept": "tuas",
+    "concept": "T1-tuas",
     "q": "Titik tumpu gerobak dorong berada pada roda; muatan di tengah; tangan pada pegangan. Jenis?",
     "opts": [
       "Golongan pertama",
@@ -1014,7 +1014,7 @@ const POST_Q = [
   },
   {
     "id": "P4",
-    "concept": "katrol",
+    "concept": "T2-katrol",
     "q": "Beban 240 N ditopang empat ruas tali ideal. Gaya tarikan?",
     "opts": [
       "60 N",
@@ -1033,7 +1033,7 @@ const POST_Q = [
   },
   {
     "id": "P5",
-    "concept": "katrol",
+    "concept": "T2-katrol",
     "q": "Dua sistem mengangkat beban sama setinggi 1 m. A dua ruas, B empat ruas. Perbandingan tarikan tali B terhadap A?",
     "opts": [
       "Setengah",
@@ -1052,7 +1052,7 @@ const POST_Q = [
   },
   {
     "id": "P6",
-    "concept": "usaha",
+    "concept": "T2-usaha",
     "q": "Katrol ideal mengangkat 150 N setinggi 2 m. Usaha masukan?",
     "opts": [
       "75 J",
@@ -1071,7 +1071,7 @@ const POST_Q = [
   },
   {
     "id": "P7",
-    "concept": "katrol",
+    "concept": "T2-katrol",
     "q": "Sebuah sistem katrol terdiri dari dua roda katrol, namun beban yang bergerak hanya ditahan oleh satu bagian tali. Tentukan besar keuntungan mekanis (KM) idealnya!",
     "opts": [
       "2",
@@ -1090,7 +1090,7 @@ const POST_Q = [
   },
   {
     "id": "P8",
-    "concept": "bidang miring",
+    "concept": "T3-bidang-miring",
     "q": "Beban 180 N menuju ketinggian 1,5 m melalui lintasan 6 m. Gaya ideal?",
     "opts": [
       "45 N",
@@ -1109,8 +1109,8 @@ const POST_Q = [
   },
   {
     "id": "P9",
-    "concept": "bidang miring",
-    "q": "Dua ramp mengangkat 100 N ke tinggi sama. Lintasan A 2 m, B 4 m. Pernyataan benar?",
+    "concept": "T3-bidang-miring",
+    "q": "Dua lintasan miring mengangkat 100 N ke tinggi sama. Lintasan A 2 m, B 4 m. Pernyataan benar?",
     "opts": [
       "Gaya B dan usaha B setengah",
       "Gaya B setengah A, usaha ideal sama",
@@ -1128,7 +1128,7 @@ const POST_Q = [
   },
   {
     "id": "P10",
-    "concept": "energi",
+    "concept": "T3-energi",
     "q": "Sebuah sistem mekanik membutuhkan energi sebesar 150 J untuk mengangkat sebuah beban, sehingga beban tersebut memperoleh energi sebesar 120 J. Berapakah efisiensi sistem tersebut?",
     "opts": [
       "125%",
@@ -1195,12 +1195,12 @@ const ARU_SCRIPTS = [
     {
       "value": 2,
       "pose": "greet",
-      "txt": "Peti harus naik satu meter. Ramp dua meter memerlukan gaya 60 newton pada model ideal."
+      "txt": "Peti harus naik satu meter. Lintasan dua meter memerlukan gaya 60 newton pada model ideal."
     },
     {
       "value": 4,
       "pose": "point",
-      "txt": "Ramp empat meter menjadi lebih landai. Gaya turun menjadi 30 newton."
+      "txt": "Lintasan empat meter menjadi lebih landai. Gaya turun menjadi 30 newton."
     },
     {
       "value": 4,
@@ -1210,7 +1210,7 @@ const ARU_SCRIPTS = [
     {
       "value": 4,
       "pose": "cheer",
-      "txt": "Uji kedua ramp sendiri, lalu pilih panjang yang memenuhi batas misi."
+      "txt": "Uji kedua lintasan miring sendiri, lalu pilih panjang yang memenuhi batas misi."
     }
   ]
 ];
@@ -1343,6 +1343,8 @@ function makeStudio(){
    if(key!==next){
     key=next;clear();rig=null;payload=null;handle=null;moving=[];segments=[];layout=null;
     box(model,0,-.18,0,12,.35,7,mats.floor);
+    // Label bagian Studio NYAKOLA; namanya sama dengan istilah di materi topik.
+    const L=(g,t,at)=>window.NYAKOLA_STUDIO&&window.NYAKOLA_STUDIO.label&&window.NYAKOLA_STUDIO.label(g,t,at);
     // Painted floor guides give a stable reference as the apparatus moves.
     for(let i=-5;i<=5;i++)box(model,i,.006,0,.025,.012,6,mats.white);
     if(k===0){
@@ -1352,6 +1354,7 @@ function makeStudio(){
      for(let x=-1;x<=r.v+.001;x+=.5)box(rig,x,.095,.29,.035,.035,.06,mats.white);
      payload=crate(model,-1,2.72,0);handle=box(model,r.v,2.7,0,.18,.4,.18,mats.blue);
      for(let j=0;j<2;j++)box(model,-1,.13,j===0?.7:-.7,1.15,.25,.22,mats.grass);
+     L(model,'Titik tumpu',[0,.35,1.05]);L(payload,'Beban',[0,.42,0]);L(handle,'Kuasa',[0,.35,0]);
     }else if(k===1){
      box(model,0,4.42,0,6,.25,1.0,mats.dark);for(const x of [-2.85,2.85])box(model,x,2.2,-.33,.23,4.4,.23,mats.dark);
      layout=route(r.v,0);
@@ -1360,8 +1363,9 @@ function makeStudio(){
      const lower=layout.wheels.filter(w=>w.lower).map(w=>w.x);
      if(r.v%2===1)lower.push(layout.x0);
      const left=Math.min(...lower),right=Math.max(...lower),cx=(left+right)/2;
+     const fixed=layout.wheels.find(w=>!w.lower);if(fixed)L(model,'Katrol tetap',[fixed.x,fixed.y+.5,0]);
      if(r.v>1){
-      moving.push(box(model,cx,1.12,0,Math.max(.55,right-left+.65),.16,.5,mats.blue));
+      const block=box(model,cx,1.12,0,Math.max(.55,right-left+.65),.16,.5,mats.blue);moving.push(block);L(block,'Katrol bergerak',[0,.25,0]);
       for(const x of lower)moving.push(box(model,x,1.28,-.15,.08,.3,.12,mats.blue));
      }
      payload=crate(model,cx,.72,0);moving.push(payload);moving.push(box(model,cx,1.07,0,.09,.32,.12,mats.dark));
@@ -1372,14 +1376,16 @@ function makeStudio(){
      moving.forEach(a=>a.userData.baseY=a.position.y);
      handle=box(model,layout.end,3.25,0,.18,.25,.28,mats.blue);
      box(model,cx,.07,0,1.2,.12,1.1,mats.grass);
+     L(payload,'Beban',[0,-.35,.5]);L(handle,'Kuasa',[0,.3,0]);
     }else{
      const run=Math.sqrt(r.v*r.v-1),start=-run/2,end=run/2;
      const shape=new T.Shape();shape.moveTo(start,0);shape.lineTo(end,0);shape.lineTo(end,1);shape.closePath();
      const mesh=new T.Mesh(new T.ExtrudeGeometry(shape,{depth:1.65,bevelEnabled:false}),mats.grass);mesh.position.z=-.825;model.add(mesh);
      beam(model,[start,.025,-.84],[end,1.025,-.84],.085,mats.dark);beam(model,[start,.025,.84],[end,1.025,.84],.085,mats.dark);
      box(model,end+.65,.5,0,1.30,1,1.65,mats.wood);
-     // Crate slides along the ramp face; its bottom stays on the plane.
+     // Crate slides along the lintasan miring face; its bottom stays on the plane.
      rig=new T.Group();model.add(rig);payload=crate(rig,0,.29,0);rig.rotation.z=Math.asin(1/r.v);
+     L(model,'Bidang miring',[0,.5,.95]);L(payload,'Beban',[0,.42,0]);
     }
    }
    if(k===0){
@@ -1534,7 +1540,7 @@ function viewOverview() {
       </div>
     </div>
     <div class="card pad stack">
-      <div class="row"><div><div class="eyebrow">Alur Belajar E10-02</div><h2>Peta Perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
+      <div class="row"><div><div class="eyebrow">Alur Belajar E10-02</div><h2>Peta perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
       <div class="note"><b>Raka:</b> "Belum pernah belajar Pesawat Sederhana sama sekali? Aman! Baca materi dari nol, lalu ikuti panduan <b>Aru</b> sambil mengamati simulasi 3D sebelum mencoba Uji A & B sendiri!"</div>
       <div class="grid3">
         ${[0,1,2].map(i=>`<button class="card tile" onclick="openTopic(${i},'learn')">
@@ -1555,7 +1561,7 @@ function viewQuizRunner(key, questions, title, subtitle, finishLabel, onFinish) 
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;
@@ -1626,12 +1632,12 @@ function viewTopic() {
       <fieldset><legend>Prediksimu (opsional, tanpa nilai)</legend><div style="font-size:13.5px">${L.predQ}</div>
         ${L.predOpts.concat('Belum yakin').map((o,i)=>`<label><input type="radio" name="pred" ${tp.pred===i?'checked':''} onchange="s.topics[${k}].pred=${i};save()">${o}</label>`).join('')}
       </fieldset>
-      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Demo Animasi Aru</button>
+      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Panduan Aru</button>
       <button class="primary" onclick="aruPlaying=false;stopAllMotion();s.topicMode='A';save();render(false)">Langsung ke Uji A →</button>`;
   } else if (mode === 'A' || mode === 'B') {
     const isB = mode === 'B', info = isB ? L.testB : L.testA, done = Boolean(isB ? tp.trialB : tp.trialA);
     panel = `<span class="eyebrow">Percobaan ${mode}</span><h2>${info.title}</h2><p>${info.desc}</p>
-      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Demo Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
+      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Panduan Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
       <button id="btnRunTrial" class="${done?'plain':'primary'}" onclick="runStudentTrial()">${done?`Ulangi Uji ${mode}`:`Jalankan Uji ${mode}`}</button>
       ${done?`<button class="gold-btn" style="width:100%" onclick="aruPlaying=false;stopAllMotion();s.topicMode='${isB?'compare':'B'}';save();render(false)">${isB?'Bandingkan A dan B →':'Lanjut ke Uji B →'}</button>`:''}`;
   } else if (mode === 'compare') {
@@ -1646,7 +1652,7 @@ function viewTopic() {
         <input id="mSlider" type="range" min="${M.min}" max="${M.max}" step="${M.step}" value="${tp.missionVal}" oninput="document.getElementById('mValLbl').textContent=this.value+' ${M.unit}'" onchange="onMissionSlide(this.value)">
         <div class="row"><button onclick="onMissionSlide(s.topics[s.k].missionVal-${M.step})">− ${fmt(M.step)}</button><small>${fmt(M.min)}–${fmt(M.max)} ${M.unit}</small><button onclick="onMissionSlide(s.topics[s.k].missionVal+${M.step})">+ ${fmt(M.step)}</button></div>
       </div>
-      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=2?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
+      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=(window.NYAKOLA_SLOW?1:2)?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
       <button id="btnRunTrial" class="${tp.missionPassed?'plain':'primary'}" onclick="runStudentTrial()">Uji pilihanku</button>
       ${tp.missionPassed?`<fieldset><legend>Refleksi wajib</legend><div style="font-size:13.5px">${M.refQ}</div>
         ${M.refOpts.map((o,i)=>`<label><input type="radio" name="mref" ${tp.refAns===i?'checked':''} onchange="s.topics[${k}].refAns=${i};s.topics[${k}].refChecked=true;save();render(false)">${o}</label>`).join('')}
@@ -1679,7 +1685,7 @@ function viewTopic() {
               <div class="aru-head">
                 <span class="aru-name"><span id="aruStepLbl">Aru · Langkah ${tp.mentorStep+1}/${curScript.length}</span><span id="aruBars" class="sound-bars"><i></i><i></i><i></i><i></i></span></span>
                 <div class="aru-ctrls">
-                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar Demo</button>
+                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar demo</button>
                   <button onclick="aruReplay()" title="Ulangi langkah">↺</button>
                   <button onclick="aruStepMove(-1)" ${tp.mentorStep===0?'disabled':''} aria-label="Langkah sebelumnya">←</button>
                   <button onclick="aruStepMove(1)" ${tp.mentorStep===curScript.length-1?'disabled':''} aria-label="Langkah berikutnya">→</button>
@@ -1755,7 +1761,7 @@ function confirmResetAll() {
 }
 function openGuide() {
   $('mt').textContent = 'Panduan Studio 3D V9.3';
-  $('mb').innerHTML = `<b>Demo Animasi Aru:</b> tekan <b>▶ Putar Demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
+  $('mb').innerHTML = `<b>Panduan Aru:</b> tekan <b>▶ Putar demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
     <b>Kontrol 3D:</b> seret untuk memutar, panah keyboard untuk arah, <code>+</code>/<code>−</code> zoom, <code>Home</code> reset.`;
   $('mOk').style.display = 'none'; modal.showModal();
 }

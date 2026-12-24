@@ -53,7 +53,7 @@
             </ol>
             <footer class="px-6 sm:px-8 pb-6 flex items-center justify-between gap-3">
                 <span class="text-[11px] text-nyakola-forest/60">@if($reopen)Buka lagi lewat tombol <strong>?</strong>@endif</span>
-                <button type="button" @click="close()" x-effect="if (open) $nextTick(() => $el.focus())" class="px-5 py-2.5 rounded-full nyakola-btn-primary text-sm">{{ $cta }}</button>
+                <button type="button" @click="close()" x-effect="if (open) $nextTick(() => $el.focus())" class="px-5 py-2.5 min-h-[44px] rounded-full bg-nyakola-forest text-nyakola-cream font-bold text-sm hover:bg-nyakola-forest/90 transition">{{ $cta }}</button>
             </footer>
         </section>
     </div>

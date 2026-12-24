@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\AiChatLog;
-use App\Models\Discussion;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\ForumThread;
@@ -26,16 +25,22 @@ class AdminController extends Controller
         $activeTab = $request->query('tab', 'ringkasan');
 
         $modules = Module::with('author')
-            ->withCount(['chapters', 'diagnosticQuestions', 'allDiscussions'])
+            ->withCount(['questionItems', 'forumThreads'])
             ->orderBy('order_index')
             ->get();
 
         $pendingModules = $modules->where('status', 'pending_review');
+        // Syarat wajib yang belum terpenuhi per kiriman, supaya admin tahu sebelum menekan Terbitkan.
+        $readiness = app(ModuleReadiness::class);
+        $pendingGaps = $pendingModules->mapWithKeys(fn (Module $m) => [
+            $m->id => $m->isPackage()
+                ? collect($readiness->check($m)['checks'])->where('required', true)->where('ok', false)->pluck('label')->all()
+                : [],
+        ]);
         $users = User::orderBy('id')->get();
         $pendingMentors = $users->where('mentor_request_status', 'pending')->where('role', 'student')->values();
         $forumCategories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
         $forumThreads = ForumThread::with(['category', 'user'])->withCount('replies')->latest()->take(20)->get();
-        $discussions = Discussion::with(['user', 'module'])->latest()->take(20)->get();
         $activityLogs = ActivityLog::latest()->take(35)->get();
 
         $geminiStatus = Cache::get('nyakola_gemini_last_status', NyakolaSystemService::hasGeminiKey() ? 'configured' : 'unconfigured');
@@ -58,11 +63,11 @@ class AdminController extends Controller
             'activeTab',
             'modules',
             'pendingModules',
+            'pendingGaps',
             'pendingMentors',
             'users',
             'forumCategories',
             'forumThreads',
-            'discussions',
             'activityLogs',
             'health'
         ));
@@ -90,14 +95,14 @@ class AdminController extends Controller
         if ($module->author) {
             $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:26px;color:#123F30;border-radius:14px;">'
                 . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">PUBLIKASI MODUL NYAKOLA</p>'
-                . '<h2 style="margin:0 0 10px;">Modul ' . e($module->code) . ' Resmi Diterbitkan!</h2>'
+                . '<h2 style="margin:0 0 10px;">Modul ' . e($module->code) . ' sudah terbit</h2>'
                 . '<p style="line-height:1.6;">Selamat, <strong>' . e($module->author->name) . '</strong>. Modul <strong>' . e($module->title) . '</strong> telah disetujui Administrator dan kini aktif di Katalog STEM NYAKOLA.</p>'
                 . '</div>';
 
             NyakolaSystemService::sendAndLogEmail(
                 $module->author,
                 'module_approval',
-                "[NYAKOLA] Modul {$module->code} Telah Disetujui & Terbit",
+                "[NYAKOLA] Modul {$module->code} sudah terbit",
                 $html
             );
         }
@@ -105,44 +110,50 @@ class AdminController extends Controller
         return back()->with('status', "Modul {$module->code} disetujui dan kini aktif untuk seluruh pelajar.");
     }
 
+    /**
+     * Satu-satunya perubahan status dari panel admin: menarik modul terbit kembali menjadi draf.
+     * Menerbitkan selalu lewat approveModule supaya syarat ModuleReadiness tidak terlewati.
+     */
     public function updateModule(Request $request, Module $module)
     {
-        $data = $request->validate([
-            'title' => ['required', 'string', 'min:4', 'max:180'],
-            'status' => ['required', 'in:draft,pending_review,published,coming_soon'],
-            'video_url' => ['nullable', 'string', 'max:255', 'regex:/^(\/[A-Za-z0-9._\-\/]+|https:\/\/[^\s]+)$/'],
-        ]);
+        $request->validate(['action' => ['required', 'in:unpublish']]);
+        abort_unless($module->status === 'published', 422, 'Hanya modul terbit yang bisa ditarik dari katalog.');
 
-        $module->update($data);
+        $module->update(['status' => 'draft']);
         Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
-            'module.updated',
-            "Memperbarui metadata/status modul {$module->code} menjadi {$module->status}.",
+            'module.unpublished',
+            "Menarik modul {$module->code} dari katalog. Statusnya kembali draf.",
             'Module',
             $module->id
         );
 
-        return back()->with('status', "Konfigurasi modul {$module->code} berhasil diperbarui.");
+        return back()->with('status', "Modul {$module->code} ditarik dari katalog dan kembali menjadi draf.");
     }
 
+    /** Menghapus draf atau kiriman mentor. Modul terbit dan slot kosong tidak bisa dihapus dari sini. */
     public function deleteModule(Module $module)
     {
+        abort_unless(in_array($module->status, ['draft', 'pending_review'], true), 422, 'Hanya draf dan modul yang menunggu kurasi yang bisa dihapus. Tarik modul terbit dari katalog dulu.');
+
         $code = $module->code;
         $moduleId = $module->id;
         $module->delete();
+        // Slot kurikulumnya kembali kosong supaya bisa diambil mentor lain.
+        app(\Database\Seeders\CurriculumSeeder::class)->restoreSlot($code);
         Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
             Auth::user(),
             'module.deleted',
-            "Menghapus modul {$code} dari katalog.",
+            "Menghapus draf modul {$code}.",
             'Module',
             $moduleId
         );
 
-        return back()->with('status', "Modul {$code} berhasil dihapus.");
+        return back()->with('status', "Draf {$code} dihapus. Slotnya kembali kosong.");
     }
 
     public function storeUser(Request $request)
@@ -181,7 +192,7 @@ class AdminController extends Controller
 
         if ($targetUser->id === Auth::id() && $data['role'] !== 'admin') {
             return back()->withErrors([
-                'role' => 'Tidak dapat menurunkan peran akun Administrator yang sedang Anda gunakan.',
+                'role' => 'Tidak dapat menurunkan peran akun admin yang sedang kamu pakai.',
             ]);
         }
 
@@ -219,15 +230,15 @@ class AdminController extends Controller
         );
 
         $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;border-radius:14px;">'
-            . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">VERIFIKASI MENTOR NYAKOLA</p>'
-            . '<h2 style="margin:0 0 10px;">Akun Mentor Kamu Telah Disetujui!</h2>'
-            . '<p style="line-height:1.6;">Selamat, <strong>' . e($targetUser->name) . '</strong>. Pengajuan peran Pendidik / Mentor telah disetujui Administrator. Kamu kini dapat mengakses Studio Mentor dan menyusun modul STEM baru.</p>'
+            . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">AKUN MENTOR NYAKOLA</p>'
+            . '<h2 style="margin:0 0 10px;">Akun mentormu sudah aktif</h2>'
+            . '<p style="line-height:1.6;">Selamat, <strong>' . e($targetUser->name) . '</strong>. Pengajuanmu sebagai mentor disetujui admin. Sekarang kamu bisa membuka Ruang mentor dan menyusun modul di Studio Modul.</p>'
             . '</div>';
 
         NyakolaSystemService::sendAndLogEmail(
             $targetUser,
             'module_approval',
-            '[NYAKOLA] Pengajuan Peran Mentor Disetujui',
+            '[NYAKOLA] Akun mentormu sudah aktif',
             $html
         );
 
@@ -362,19 +373,4 @@ class AdminController extends Controller
         return back()->with('status', 'Topik diskusi berhasil dihapus.');
     }
 
-    public function deleteDiscussion(Discussion $discussion)
-    {
-        $discussionId = $discussion->id;
-        $discussion->delete();
-
-        NyakolaSystemService::logActivity(
-            Auth::user(),
-            'discussion.deleted',
-            "Administrator menghapus komentar Ruang Karsa #{$discussionId}.",
-            'Discussion',
-            $discussionId
-        );
-
-        return back()->with('status', 'Komentar Ruang Karsa berhasil dihapus.');
-    }
 }

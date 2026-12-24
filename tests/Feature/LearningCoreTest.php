@@ -11,8 +11,10 @@ use App\Models\UserModuleProgress;
 use App\Services\AssessmentService;
 use App\Services\LearningJourney;
 use App\Services\PackageInspector;
+use App\Services\PackageProgressService;
+use App\Services\TopicFlow;
+use App\Support\Curriculum;
 use App\Support\JsLiteral;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -31,7 +33,6 @@ class LearningCoreTest extends TestCase
     {
         parent::setUp();
         config(['services.gemini.key' => null]); // tanpa panggilan AI sungguhan saat tes
-        $this->seed(DatabaseSeeder::class);
     }
 
     private function student(): User
@@ -46,14 +47,20 @@ class LearningCoreTest extends TestCase
 
     // ---------- Kurikulum & paket ----------
 
-    public function test_curriculum_seeder_publishes_the_four_science_packages_with_their_question_bank(): void
+    public function test_curriculum_seeder_publishes_every_grade_10_package_with_its_question_bank(): void
     {
         $packages = Module::where('delivery', 'package')->where('status', 'published')->orderBy('code')->get();
 
-        $this->assertSame(['S10-01', 'S10-02', 'S10-03', 'S10-04'], $packages->pluck('code')->all());
+        $expected = [];
+        foreach (['E' => 4, 'M' => 6, 'S' => 4, 'T' => 4] as $letter => $count) {
+            foreach (range(1, $count) as $n) {
+                $expected[] = sprintf('%s10-%02d', $letter, $n);
+            }
+        }
+        $this->assertSame($expected, $packages->pluck('code')->all());
         foreach ($packages as $m) {
-            $this->assertSame(10, $m->grade);
-            $this->assertSame('science', $m->strand);
+            $this->assertSame((int) substr($m->code, 1, 2), $m->grade);
+            $this->assertSame(Curriculum::strandFromLetter($m->code[0]), $m->strand, $m->code);
             $this->assertCount(3, $m->topicTitles());
             $bank = QuestionItem::where('module_id', $m->id)->where('review_status', 'verified');
             $total = (clone $bank)->count();
@@ -67,8 +74,17 @@ class LearningCoreTest extends TestCase
         $this->seed(\Database\Seeders\CurriculumSeeder::class);
         $this->assertSame($before, QuestionItem::count());
 
-        $this->assertSame('E11-05', Module::where('slug', 'solar-cell-photovoltaic')->value('code'));
-        $this->assertGreaterThan(60, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
+        // E11-05 tetap modul bab dengan studio surya lengkapnya.
+        $solar = Module::withCount('chapters')->where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        $this->assertSame(['E11-05', 'native', 'solar_pv_3d', 5], [$solar->code, $solar->delivery, $solar->engine_type, $solar->chapters_count]);
+        $bankTopics = QuestionItem::where('module_id', $solar->id)->where('source', 'nyakola')->pluck('topic_index')->countBy();
+        $this->assertSame([0, 1, 2, 3, 4], $bankTopics->keys()->sort()->values()->all());
+        $this->assertTrue($bankTopics->every(fn ($n) => $n >= 8), 'Setiap bab E11-05 butuh minimal 8 soal bank.');
+        // Setiap slot peta kurikulum terisi tepat sekali (terbit, diklaim mentor, atau belum diklaim).
+        $slots = Module::whereNotNull('grade')->pluck('code');
+        $this->assertCount(72, $slots);
+        $this->assertCount(72, $slots->unique());
+        $this->assertGreaterThan(40, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
     }
 
     public function test_js_literal_parser_reads_data_without_executing_code(): void
@@ -94,21 +110,13 @@ class LearningCoreTest extends TestCase
         $this->assertNotEmpty($bad['errors']);
     }
 
-    public function test_package_is_served_sandboxed_with_bridge_and_without_the_developer_button(): void
-    {
-        $response = $this->get(route('learn.player.package', 'hukum-newton'));
-
-        $response->assertOk()
-            ->assertHeader('Content-Security-Policy', 'sandbox allow-scripts allow-modals')
-            ->assertSee('#hdrAruBtn,#aruFilePick{display:none!important}', false)
-            ->assertSee('nyakola-package', false);
-    }
-
     public function test_guest_can_open_a_package_module_without_signing_up(): void
     {
         $this->get(route('learn.overview', 'hukum-newton'))->assertOk()->assertSee('Coba sekarang, tanpa daftar');
-        $this->get(route('learn.player', 'hukum-newton'))->assertOk();
-        $this->get('/sains/10/hukum-newton.html')->assertRedirect(route('learn.player', 'hukum-newton'));
+        $this->get(route('learn.diagnostic', 'hukum-newton'))->assertOk();
+        // Alamat lama pemutar dan berkas paket mengarah ke ringkasan modul.
+        $this->get(route('learn.player', 'hukum-newton'))->assertRedirect(route('learn.overview', 'hukum-newton'));
+        $this->get('/sains/10/hukum-newton.html')->assertRedirect(route('learn.overview', 'hukum-newton'));
     }
 
     // ---------- Progres paket ----------
@@ -144,54 +152,64 @@ class LearningCoreTest extends TestCase
             'score' => 100, 'passed' => true];
     }
 
-    public function test_server_recomputes_package_scores_and_ignores_client_claims(): void
+    public function test_server_recomputes_package_scores_and_ignores_stored_claims(): void
     {
         $module = $this->newton();
         $student = $this->student();
+        $flow = app(TopicFlow::class);
+        $summary = fn ($progress) => app(PackageProgressService::class)->summary($progress);
 
-        $this->actingAs($student)
-            ->postJson(route('learn.player.save', $module->slug), ['state' => $this->packageState($module, false, 'low')])
-            ->assertOk()->assertJsonPath('summary.passed', false);
-
-        $progress = UserModuleProgress::where('user_id', $student->id)->where('module_id', $module->id)->first();
+        // State memuat klaim palsu (score 100, passed true); skor tetap dihitung dari jawaban.
+        $progress = $flow->apply($module, $student, fn () => $this->packageState($module, false, 'low'));
         $this->assertSame(0, (int) $progress->post_score);
         $this->assertFalse((bool) $progress->module_passed);
+        $this->assertFalse($summary($progress)['passed']);
 
-        $this->actingAs($student)
-            ->postJson(route('learn.player.save', $module->slug), ['state' => $this->packageState($module, true)])
-            ->assertOk()->assertJsonPath('summary.passed', true)->assertJsonPath('summary.stage', 'paham');
+        $progress = $flow->apply($module, $student, fn () => $this->packageState($module, true));
+        $this->assertTrue($summary($progress)['passed']);
+        $this->assertSame('paham', $summary($progress)['stage']);
         $this->assertSame(3, (int) $progress->fresh()->topics_done);
     }
 
     public function test_module_does_not_pass_without_all_missions(): void
     {
-        $this->actingAs($this->student())
-            ->postJson(route('learn.player.save', 'hukum-newton'), ['state' => $this->packageState($this->newton(), true, 'high', false)])
-            ->assertOk()->assertJsonPath('summary.passed', false);
+        $module = $this->newton();
+        $progress = app(TopicFlow::class)->apply($module, $this->student(), fn () => $this->packageState($module, true, 'high', false));
+
+        $this->assertFalse((bool) $progress->module_passed);
     }
 
     public function test_staff_preview_and_guests_never_write_progress(): void
     {
-        $state = ['state' => $this->packageState($this->newton(), true)];
+        $module = $this->newton();
+        $trial = route('learn.topic.trial', [$module->slug, 1, 'A']);
 
-        $this->postJson(route('learn.player.save', 'hukum-newton'), $state)->assertUnauthorized();
-        $this->actingAs(User::where('role', 'mentor')->first())
-            ->postJson(route('learn.player.save', 'hukum-newton'), $state)->assertJsonPath('status', 'preview');
+        // Tamu boleh mencoba studio, tetapi hasilnya tidak disimpan. Membaca topik sebagai langkah tercatat perlu akun.
+        $this->postJson($trial, ['summary' => []])->assertOk();
+        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('login'));
 
-        $this->assertSame(0, UserModuleProgress::where('module_id', $this->newton()->id)->count());
+        $this->actingAs(User::where('role', 'mentor')->firstOrFail());
+        $this->post(route('learn.topic.read', [$module->slug, 1]))
+            ->assertRedirect(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]));
+        $this->postJson($trial, ['summary' => []])->assertOk();
+
+        $this->assertSame(0, UserModuleProgress::where('module_id', $module->id)->count());
     }
 
     public function test_learning_day_counts_real_steps_not_just_opening_the_module(): void
     {
         $student = $this->student();
+        $module = Module::where('slug', 'vektor')->firstOrFail();
         LearningDay::where('user_id', $student->id)->delete();
 
-        $empty = ['mainStage' => 1, 'diag' => ['answers' => [], 'conf' => [], 'done' => false], 'topics' => []];
-        $this->actingAs($student)->postJson(route('learn.player.save', 'vektor'), ['state' => $empty])->assertOk();
+        $this->actingAs($student)->get(route('learn.overview', $module->slug))->assertOk();
+        $this->get(route('learn.diagnostic', $module->slug))->assertOk();
         $this->assertSame(0, LearningDay::where('user_id', $student->id)->count());
 
-        $empty['diag']['answers'] = ['D1' => 1];
-        $this->actingAs($student)->postJson(route('learn.player.save', 'vektor'), ['state' => $empty])->assertOk();
+        $item = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->orderBy('id')->firstOrFail();
+        $this->postJson(route('learn.diagnostic.submit', $module->slug), [
+            'phase' => 'pre', 'answers' => [$item->id => $item->answer_json['key']], 'confidences' => [$item->id => 'medium'],
+        ])->assertOk();
         $this->assertSame(1, LearningDay::where('user_id', $student->id)->count());
     }
 
@@ -241,7 +259,7 @@ class LearningCoreTest extends TestCase
         $this->assertSame(route('assess.start', [$module->slug, 'mastery']), $step['url']);
     }
 
-    public function test_dashboard_map_only_shows_the_chosen_grade_and_links_to_the_full_catalog(): void
+    public function test_dashboard_map_follows_the_chosen_grade_and_offers_foundations(): void
     {
         $student = $this->student();
         $student->update(['grade' => 12]);
@@ -250,8 +268,17 @@ class LearningCoreTest extends TestCase
             ->assertSee(route('modules.index', ['kelas' => 0]))
             ->assertDontSee('aria-label="Pilih kelas"', false);
 
-        $this->assertNotEmpty($page->viewData('mapModules'));
-        $this->assertSame([12], $page->viewData('mapModules')->pluck('grade')->map(fn ($g) => (int) $g)->unique()->values()->all());
+        // Peta memuat modul kelas siswa ditambah modul kelas lain yang sudah dimulainya.
+        $progressIds = UserModuleProgress::where('user_id', $student->id)->pluck('module_id')->all();
+        $map = $page->viewData('mapModules');
+        $this->assertNotEmpty($map->where('grade', 12));
+        $this->assertTrue($map->every(fn ($m) => (int) $m->grade === 12 || in_array($m->id, $progressIds)));
+
+        // Kelas 12 baru punya sedikit modul, jadi peta menawarkan fondasi dari kelas sebelumnya yang belum dimulai.
+        $foundation = $page->viewData('foundationModules');
+        $this->assertNotEmpty($foundation);
+        $this->assertTrue($foundation->every(fn ($m) => (int) $m->grade < 12 && ! in_array($m->id, $progressIds)));
+        $page->assertSee('Fondasi dari kelas sebelumnya');
     }
 
     public function test_dashboard_hides_cards_until_they_have_data(): void
@@ -445,9 +472,9 @@ class LearningCoreTest extends TestCase
         $admin = User::where('role', 'admin')->firstOrFail();
         $this->actingAs($mentor);
 
-        $this->get(route('mentor.studio.create', ['kode' => 'T10-01']))->assertOk()->assertSee('Computational Thinking');
-        $this->post(route('mentor.studio.store'), ['code' => 'T10-01', 'title' => 'Computational Thinking'])->assertRedirect();
-        $module = Module::where('code', 'T10-01')->firstOrFail();
+        $this->get(route('mentor.studio.create', ['kode' => 'T11-01']))->assertOk()->assertSee('Pemrograman Lanjutan');
+        $this->post(route('mentor.studio.store'), ['code' => 'T11-01', 'title' => 'Pemrograman Lanjutan'])->assertRedirect();
+        $module = Module::where('code', 'T11-01')->firstOrFail();
         $this->assertSame('draft', $module->status);
         $this->assertSame($mentor->id, $module->author_id);
 
@@ -456,7 +483,7 @@ class LearningCoreTest extends TestCase
         $this->assertSame('draft', $module->fresh()->status);
 
         $this->post(route('mentor.studio.identity', $module), [
-            'title' => 'Computational Thinking',
+            'title' => 'Pemrograman Lanjutan',
             'subtitle' => 'Memecah masalah, mengenali pola, dan merumuskan langkah.',
             'mystery_hook' => 'Bagaimana koperasi sekolah menyiapkan 300 paket alat tulis dalam satu jam?',
             'summary' => 'Kamu belajar dekomposisi, pengenalan pola, dan abstraksi.',
@@ -490,8 +517,8 @@ class LearningCoreTest extends TestCase
     {
         $this->isolateStorage();
         $mentor = User::where('role', 'mentor')->firstOrFail();
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M10-01', 'title' => 'Fungsi'])->assertRedirect();
-        $module = Module::where('code', 'M10-01')->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M11-01', 'title' => 'Komposisi dan Invers Fungsi'])->assertRedirect();
+        $module = Module::where('code', 'M11-01')->firstOrFail();
 
         $bad = UploadedFile::fake()->createWithContent('modul.html', '<html><body>bukan paket</body></html>');
         $this->post(route('mentor.studio.package', $module), ['package' => $bad])->assertRedirect()->assertSessionHas('upload_report.ok', false);

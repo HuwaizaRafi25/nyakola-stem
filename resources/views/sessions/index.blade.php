@@ -8,7 +8,7 @@
 @endphp
 <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 lg:py-12 space-y-10">
     <nav class="flex gap-2 text-sm font-bold" aria-label="Balai Karsa">
-        <a href="{{ route('forum.index') }}" class="px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest">Tanya jawab</a>
+        <a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest">Tanya jawab</a>
         <a href="{{ route('sessions.index') }}" aria-current="page" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow">Ruang Bersama</a>
     </nav>
 
@@ -77,7 +77,7 @@
                 </div>
                 <p class="font-display font-bold text-lg text-nyakola-forest">Belum ada sesi terjadwal</p>
                 <p class="text-sm text-nyakola-forest/65 max-w-md mx-auto">Jadilah yang pertama. Pilih satu topik yang ingin kamu bahas, tentukan waktunya, lalu bagikan halamannya ke teman.</p>
-                @auth<a href="{{ route('sessions.create') }}" class="inline-flex px-6 py-3 rounded-full nyakola-btn-primary text-sm">Buat sesi</a>@endauth
+                @auth<a href="{{ route('sessions.create') }}" class="inline-flex px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Buat sesi</a>@endauth
             </div>
         @endforelse
     </section>

@@ -18,7 +18,7 @@
         <div class="p-4 rounded-2xl bg-nyakola-mint border border-nyakola-fresh/25 text-nyakola-forest text-sm" role="status">{{ session('status') }}</div>
     @endif
     @if($errors->any())
-        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm" role="alert">{{ $errors->first() }}</div>
+        <div class="p-4 rounded-2xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm hc-panel hc-ink" role="alert">{{ $errors->first() }}</div>
     @endif
 
     <form action="{{ route('password.email') }}" method="POST" class="space-y-5">

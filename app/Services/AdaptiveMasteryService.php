@@ -174,6 +174,45 @@ class AdaptiveMasteryService
         ];
     }
 
+    /** Topik yang perlu diperkuat: penguasaannya rendah, atau pernah diyakini keliru dan belum pulih. */
+    public function needsWork(UserTopicMastery $mastery): bool
+    {
+        return $mastery->mastery_score < self::WEAK
+            || ($mastery->misconception_count > 0 && $mastery->mastery_score < self::STRONG);
+    }
+
+    /** @return Collection<int, int> id modul yang punya setidaknya satu topik yang perlu diperkuat */
+    public function weakModuleIds(User $user): Collection
+    {
+        return UserTopicMastery::where('user_id', $user->id)->get()
+            ->filter(fn (UserTopicMastery $m) => $this->needsWork($m))
+            ->pluck('module_id')->unique()->values()->toBase();
+    }
+
+    /**
+     * Ringkasan penguasaan per topik untuk konteks Bara. Null bila belum ada data.
+     *
+     * @param  list<string>  $titles  judul topik atau bab, urut dari 0
+     */
+    public function summary(User $user, Module $module, array $titles, string $unit = 'Topik'): ?string
+    {
+        $profile = $this->profile($user, $module)->sortKeys();
+        if ($profile->isEmpty()) {
+            return null;
+        }
+
+        return $profile->map(function (UserTopicMastery $m, int $topic) use ($titles, $unit) {
+            $state = match (true) {
+                $this->needsWork($m) => 'perlu diperkuat',
+                $m->mastery_score >= self::STRONG => 'kuat',
+                default => 'cukup',
+            };
+            $misconceived = $m->misconception_count > 0 ? ", {$m->misconception_count} kali yakin tapi keliru" : '';
+
+            return sprintf('%s %d (%s): %s, %d%%%s', $unit, $topic + 1, $titles[$topic] ?? '-', $state, round($m->mastery_score * 100), $misconceived);
+        })->implode('; ');
+    }
+
     /** Seberapa jauh tingkat kesulitan soal dari yang sesuai untuk penguasaan ini. 0 = sesuai. */
     public function difficultyGap(int $difficulty, float $score): int
     {

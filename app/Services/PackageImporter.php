@@ -2,16 +2,19 @@
 
 namespace App\Services;
 
+use App\Models\Chapter;
 use App\Models\Module;
 use App\Models\QuestionItem;
+use App\Support\PackageContent;
 use App\Support\TopicMap;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
 /**
  * Menghubungkan paket HTML ke modul di basis data: menyimpan topik dan kunci penyimpanan,
- * lalu menyalin soal paket ke bank soal (sumber "package", terverifikasi karena sudah melalui
- * standar produksi). Soal paket yang sudah ada diperbarui, bukan digandakan.
+ * menyalin soal paket ke bank soal (sumber "package", terverifikasi karena sudah melalui
+ * standar produksi), dan menulis satu bab per topik dari isi paket. Bab dan soal yang sudah ada
+ * diperbarui, bukan digandakan.
  */
 class PackageImporter
 {
@@ -31,12 +34,14 @@ class PackageImporter
             throw new RuntimeException("Berkas paket tidak ditemukan: {$packagePath}");
         }
 
-        $report = $this->inspector->inspect((string) file_get_contents($absolute));
+        $html = (string) file_get_contents($absolute);
+        $report = $this->inspector->inspect($html);
         if (! $report['ok']) {
             return $report;
         }
+        $content = PackageContent::parse($html);
 
-        DB::transaction(function () use ($module, $packagePath, $report): void {
+        DB::transaction(function () use ($module, $packagePath, $report, $content): void {
             $module->update([
                 'delivery' => 'package',
                 'package_path' => $packagePath,
@@ -71,8 +76,40 @@ class PackageImporter
                 ->where('source', 'package')
                 ->whereNotIn('id', $keep)
                 ->delete();
+
+            $this->writeChapters($module, $content);
         });
 
         return $report;
+    }
+
+    /** Satu bab per topik. Kunci stabilnya (modul, urutan), jadi id bab dan progres baca tetap. */
+    private function writeChapters(Module $module, array $content): void
+    {
+        $roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+        foreach ($content['topics'] as $k => $topic) {
+            $badge = 'Topik '.($roman[$k] ?? (string) ($k + 1));
+            $words = str_word_count(PackageContent::plain($topic['hook'].' '.$topic['big_idea'].' '.implode(' ', $topic['worked']).' '.$topic['story'].' '.$topic['misconception']));
+            Chapter::updateOrCreate(
+                ['module_id' => $module->id, 'order_index' => $k + 1],
+                [
+                    'badge_label' => $badge,
+                    'title' => $content['titles'][$k] ?? PackageContent::plain($topic['hook_title']),
+                    'reading_minutes' => max(3, min(15, (int) ceil($words / 110))),
+                    'body_narrative' => trim(PackageContent::plain($topic['hook'])."\n\n".PackageContent::plain($topic['big_idea'])),
+                    // Cerita paket adalah situasi studio (tampil di kartu studio). Analogi Raka diambil dari materi pendalaman.
+                    'local_analogy' => null,
+                    'process_steps_json' => $topic['flow'] ?: null,
+                    // Rumus kunci dan intisari sudah punya tempat sendiri; judul contoh ada di content_json.worked_title.
+                    'worked_example_json' => $topic['worked'] ? [
+                        'steps' => array_map(fn ($step) => PackageContent::plain($step), $topic['worked']),
+                    ] : null,
+                    'key_takeaway' => PackageContent::plain($topic['takeaway']),
+                    'content_json' => $topic,
+                ]
+            );
+        }
+
+        $module->chapters()->where('order_index', '>', count($content['topics']))->delete();
     }
 }

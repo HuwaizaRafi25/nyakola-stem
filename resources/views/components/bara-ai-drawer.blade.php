@@ -1,7 +1,7 @@
-@props(['module', 'chatLogs', 'anchoredInStage' => false])
+@props(['module', 'chatLogs', 'anchoredInStage' => false, 'chips' => null])
 
 @php
-    $promptChips = $module->simulation_config_json['prompt_chips'] ?? [
+    $promptChips = $chips ?? $module->simulation_config_json['prompt_chips'] ?? [
         'Jelaskan prinsip kerja utama modul ini dengan perumpamaan sederhana.',
         'Berdasarkan posisi sliderku saat ini, variabel apa yang paling berpengaruh?'
     ];
@@ -160,11 +160,11 @@
         type="button"
         @click="open = !open"
         :aria-expanded="open"
-        class="inline-flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full nyakola-btn-primary text-xs sm:text-sm shadow-xl"
+        class="inline-flex items-center gap-2 pl-2 pr-4 min-h-11 rounded-full nyakola-btn-secondary text-xs sm:text-sm shadow-xl"
     >
         <span class="w-7 h-7 rounded-full bg-nyakola-cream p-1 flex items-center justify-center shadow-sm">
             <x-nyakola-art name="bara-digital" alt="Bara AI" class="w-full h-full" />
         </span>
-        <span>Tanya Bara AI</span>
+        <span>Tanya Bara</span>
     </button>
 </div>

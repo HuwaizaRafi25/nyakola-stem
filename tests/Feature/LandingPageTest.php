@@ -6,7 +6,6 @@ use App\Models\ForumCategory;
 use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\User;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
@@ -18,7 +17,6 @@ class LandingPageTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->seed(DatabaseSeeder::class);
     }
 
     /**
@@ -26,7 +24,8 @@ class LandingPageTest extends TestCase
      */
     protected function beforeRefreshingDatabase(): void
     {
-        $this->assertSame(':memory:', config('database.connections.'.config('database.default').'.database'));
+        $this->assertSame('sqlite', config('database.default'));
+        $this->assertStringStartsWith(sys_get_temp_dir().DIRECTORY_SEPARATOR.'nyakola-tes-', config('database.connections.sqlite.database'));
     }
 
     public function test_guest_sees_learning_calls_to_action_and_public_navigation(): void
@@ -35,17 +34,23 @@ class LandingPageTest extends TestCase
 
         $response->assertOk()
             ->assertSee(route('register'))
-            ->assertSee('data-hero-studio', false)
+            ->assertSee('data-hero-world', false)
+            ->assertSee('Seberapa yakin?')
+            ->assertDontSee('Lab 3D')
             ->assertSee('Karena ilmu seharusnya dipahami dan dipakai, bukan cuma dihafal.')
             ->assertSee(route('sessions.index'))
             ->assertDontSee('Buka studio 3D-nya')
             ->assertDontSee('Coba satu soal')
             ->assertDontSee('Mulai belajar, gratis')
-            ->assertSee(route('learn.overview', 'hukum-newton'))
             ->assertSee(route('learn.overview', 'solar-cell-photovoltaic'))
             ->assertSee(route('learn.overview', 'battery-energy-storage'))
             ->assertSeeInOrder(['Beranda', 'Modul', 'Balai Karsa', 'Tentang', 'Masuk', 'Daftar gratis'])
-            ->assertDontSee('Lanjut ke Dasbor');
+            ->assertDontSee('Lanjut ke dasbor');
+
+        // Setiap rumpun terwakili oleh modul pembukanya, bukan hanya rumpun yang kodenya paling awal.
+        foreach (['S10-01', 'T10-01', 'E10-01', 'M10-01'] as $code) {
+            $response->assertSee(route('learn.overview', Module::where('code', $code)->value('slug')));
+        }
     }
 
     #[DataProvider('workspaces')]
@@ -55,7 +60,7 @@ class LandingPageTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('Lanjut ke Dasbor')
+            ->assertSee('Lanjut ke dasbor')
             ->assertSee('href="'.url($path).'" class="inline-flex', false)
             ->assertDontSee('href="'.route('login').'"', false)
             ->assertDontSee('href="'.route('register').'"', false);

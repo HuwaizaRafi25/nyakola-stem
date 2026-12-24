@@ -13,11 +13,13 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicPageController;
 use App\Http\Controllers\StudySessionController;
 use App\Http\Controllers\StudentDashboardController;
+use App\Http\Controllers\TopicStepController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/modul', [PublicPageController::class, 'modules'])->name('modules.index');
 Route::get('/tentang', [PublicPageController::class, 'about'])->name('tentang');
+Route::get('/privasi', [PublicPageController::class, 'privacy'])->name('privasi');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -41,6 +43,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/profil', [ProfileController::class, 'update'])->name('profile.update');
     Route::post('/profil/pendamping', [ProfileController::class, 'createGuardianLink'])->middleware('throttle:6,1,pendamping')->name('profile.guardian.create');
     Route::delete('/profil/pendamping', [ProfileController::class, 'revokeGuardianLink'])->name('profile.guardian.revoke');
+    Route::get('/profil/data-saya', [ProfileController::class, 'exportData'])->middleware('throttle:6,1')->name('profile.export');
+    Route::delete('/profil', [ProfileController::class, 'destroy'])->middleware('throttle:6,1')->name('profile.destroy');
     Route::get('/pelajar/{user}', [ProfileController::class, 'publicProfile'])->whereNumber('user')->name('profile.public');
 });
 Route::get('/papan', [ProfileController::class, 'board'])->middleware(['auth', 'role:student'])->name('board');
@@ -70,7 +74,6 @@ Route::get('/modul/{slug}', [LearningController::class, 'overview'])->name('lear
 // Modul paket interaktif (materi + studio 3D + latihan dalam satu paket HTML).
 Route::get('/modul/{slug}/belajar', [PackagePlayerController::class, 'player'])->name('learn.player');
 Route::get('/modul/{slug}/paket', [PackagePlayerController::class, 'package'])->name('learn.player.package');
-Route::post('/modul/{slug}/progres', [PackagePlayerController::class, 'save'])->middleware(['auth', 'throttle:90,1,paket'])->name('learn.player.save');
 
 // Latihan Asah dan Ujian Ketuntasan.
 Route::middleware('auth')->group(function () {
@@ -89,16 +92,25 @@ Route::post('/modul/{slug}/cek', [LearningController::class, 'submitDiagnostic']
 Route::post('/panduan-belajar', [LearningController::class, 'guideSeen'])->middleware(['auth', 'throttle:20,1,panduan'])->name('learn.guide-seen');
 
 Route::get('/modul/{slug}/bab/{order}', [LearningController::class, 'chapter'])->name('learn.chapter');
+// Modul topik (asal paket): membaca topik membuka studionya, latihan topik dinilai server per soal.
+Route::post('/modul/{slug}/topik/{topik}/baca', [TopicStepController::class, 'read'])->middleware(['auth', 'throttle:60,1,topik'])->whereNumber('topik')->name('learn.topic.read');
+Route::post('/modul/{slug}/topik/{topik}/latihan/{item}', [TopicStepController::class, 'quiz'])->middleware(['auth', 'throttle:60,1,latihan'])->whereNumber(['topik', 'item'])->name('learn.topic.quiz');
+// Langkah studio modul topik. Siswa: urutan dijaga dan progres ditulis server. Tamu dan staf: dinilai tanpa disimpan.
+Route::prefix('/modul/{slug}/topik/{topik}')->whereNumber('topik')->middleware('throttle:120,1,studio')->group(function () {
+    Route::post('/prediksi', [TopicStepController::class, 'predict'])->name('learn.topic.predict');
+    Route::post('/uji/{which}', [TopicStepController::class, 'trial'])->whereIn('which', ['A', 'B'])->name('learn.topic.trial');
+    Route::post('/bandingkan', [TopicStepController::class, 'compare'])->name('learn.topic.compare');
+    Route::post('/misi', [TopicStepController::class, 'mission'])->name('learn.topic.mission');
+    Route::post('/refleksi', [TopicStepController::class, 'reflect'])->name('learn.topic.reflect');
+});
 Route::post('/modul/{slug}/waktu', [LearningController::class, 'trackTime'])->middleware(['auth', 'throttle:30,1'])->name('learn.track-time');
 
 Route::get('/modul/{slug}/simulasi', [LearningController::class, 'simulation'])->name('learn.simulation');
 Route::post('/modul/{slug}/misi', [LearningController::class, 'completeMission'])->middleware('throttle:15,1')->name('learn.mission');
 
-Route::get('/modul/{slug}/diskusi', [LearningController::class, 'discussion'])->name('learn.discussion');
-Route::post('/modul/{slug}/diskusi', [LearningController::class, 'postDiscussion'])->middleware(['auth', 'throttle:15,1'])->name('learn.discussion.post');
-Route::post('/diskusi/{discussion}/upvote', [LearningController::class, 'upvoteDiscussion'])->middleware(['auth', 'throttle:20,1'])->name('learn.discussion.upvote');
+// Diskusi per modul sudah digabung ke Balai Karsa. Tautan lama diarahkan ke pertanyaan modul itu.
+Route::get('/modul/{slug}/diskusi', fn (string $slug) => redirect()->route('forum.index', ['modul' => $slug]))->name('learn.discussion');
 Route::post('/modul/{slug}/bara-ai', [LearningController::class, 'askBaraAi'])->middleware(['auth', 'throttle:15,1'])->name('learn.ai-chat');
-Route::post('/modul/{slug}/diskusi/ringkas', [LearningController::class, 'summarizeDiscussion'])->middleware(['auth', 'throttle:10,1'])->name('learn.discussion.summarize');
 
 Route::get('/balai-karsa', [ForumController::class, 'index'])->name('forum.index');
 Route::post('/balai-karsa', [ForumController::class, 'storeThread'])->middleware(['auth', 'throttle:10,1'])->name('forum.store');
@@ -113,7 +125,6 @@ Route::post('/balai-karsa/{slug}/ringkas', [ForumController::class, 'summarizeTh
 Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor.')->group(function () {
     Route::get('/', [MentorController::class, 'dashboard'])->name('dashboard');
     Route::get('/ekspor-cbm', [MentorController::class, 'exportCbmCsv'])->name('export-cbm');
-    Route::post('/modul', [MentorController::class, 'storeModule'])->name('modules.store');
     Route::get('/modul/{module}/kelola', [MentorController::class, 'manageModule'])->name('modules.manage');
     Route::post('/modul/{module}/bab', [MentorController::class, 'storeChapter'])->name('chapters.store');
     Route::patch('/bab/{chapter}', [MentorController::class, 'updateChapter'])->name('chapters.update');
@@ -121,16 +132,17 @@ Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor
     Route::post('/modul/{module}/soal', [MentorController::class, 'storeQuestion'])->name('questions.store');
     Route::patch('/soal/{question}', [MentorController::class, 'updateQuestion'])->name('questions.update');
     Route::delete('/soal/{question}', [MentorController::class, 'deleteQuestion'])->name('questions.delete');
-    Route::post('/diskusi/{discussion}/verifikasi', [MentorController::class, 'verifyDiscussion'])->name('discussions.verify');
 
     // Studio Modul: identitas → paket → bank soal → pratinjau → ajukan kurasi.
     Route::get('/studio/baru', [ModuleStudioController::class, 'create'])->name('studio.create');
-    Route::get('/studio/kit/{file}', [ModuleStudioController::class, 'kit'])->whereIn('file', ['master-prompt', 'contoh-brief', 'referensi-hukum-newton'])->name('studio.kit');
+    Route::get('/studio/kit/{file}', [ModuleStudioController::class, 'kit'])->whereIn('file', ['master-prompt', 'contoh-brief', 'referensi-hukum-newton', 'format-bank-soal', 'contoh-bank-soal', 'contoh-materi-pendalaman'])->name('studio.kit');
     Route::post('/studio', [ModuleStudioController::class, 'store'])->name('studio.store');
     Route::get('/studio/{module}', [ModuleStudioController::class, 'show'])->name('studio.show');
     Route::post('/studio/{module}/identitas', [ModuleStudioController::class, 'updateIdentity'])->name('studio.identity');
     Route::post('/studio/{module}/paket', [ModuleStudioController::class, 'uploadPackage'])->middleware('throttle:12,1,paket-unggah')->name('studio.package');
+    Route::post('/studio/{module}/materi', [ModuleStudioController::class, 'uploadExtra'])->middleware('throttle:12,1,materi-unggah')->name('studio.extra');
     Route::post('/studio/{module}/soal', [ModuleStudioController::class, 'storeQuestion'])->name('studio.questions.store');
+    Route::post('/studio/{module}/soal/impor', [ModuleStudioController::class, 'importQuestions'])->middleware('throttle:12,1,soal-impor')->name('studio.questions.import');
     Route::post('/studio/{module}/soal/{item}/tinjau', [ModuleStudioController::class, 'reviewQuestion'])->name('studio.questions.review');
     Route::delete('/studio/{module}/soal/{item}', [ModuleStudioController::class, 'deleteQuestion'])->name('studio.questions.delete');
     Route::post('/studio/{module}/ajukan', [ModuleStudioController::class, 'submit'])->name('studio.submit');
@@ -151,7 +163,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/forum/topik/{thread}/sematkan', [AdminController::class, 'togglePinThread'])->name('forum.threads.pin');
     Route::post('/forum/topik/{thread}/kunci', [AdminController::class, 'toggleLockThread'])->name('forum.threads.lock');
     Route::delete('/forum/topik/{thread}', [AdminController::class, 'deleteThread'])->name('forum.threads.delete');
-    Route::delete('/diskusi/{discussion}', [AdminController::class, 'deleteDiscussion'])->name('discussions.delete');
 });
 // Tautan lama paket Sains Kelas 10 diarahkan ke modul resminya di katalog.
 $legacyPackages = [
@@ -163,7 +174,7 @@ $legacyPackages = [
 Route::get('/sains/10', fn () => redirect()->route('modules.index', ['kelas' => 10, 'rumpun' => 'science']))->name('sains10.index');
 Route::get('/sains/10/{file}', function (string $file) use ($legacyPackages) {
     return isset($legacyPackages[$file])
-        ? redirect()->route('learn.player', $legacyPackages[$file])
+        ? redirect()->route('learn.overview', $legacyPackages[$file])
         : redirect()->route('modules.index', ['kelas' => 10, 'rumpun' => 'science']);
 })->name('sains10.chapter');
 Route::get('/fisika', fn () => redirect()->route('sains10.index'));
