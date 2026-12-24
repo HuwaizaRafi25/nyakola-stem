@@ -4,7 +4,7 @@
 @section('content')
 @php
     $base = array_filter(['tema' => $activeCategorySlug, 'cari' => $search, 'modul' => $filterModule?->slug, 'status' => $activeStatus]);
-    $sideItem = fn (bool $on) => 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition '.($on ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest font-semibold hover:bg-nyakola-mint hc-ink');
+    $sideItem = fn (bool $on) => 'flex items-center justify-between gap-2 min-h-11 px-3 py-2 rounded-xl text-xs transition '.($on ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest font-semibold hover:bg-nyakola-mint hc-ink');
     $link = fn (array $change) => route('forum.index', array_filter(array_merge($base, $change), fn ($v) => $v !== null && $v !== ''));
     $avatarFile = fn ($code) => \App\Models\User::avatarAsset($code);
 @endphp
@@ -12,8 +12,8 @@
     x-data="{ newThreadOpen: @json($errors->any() || (bool) $prefillModule), coverName: '' }">
 
     <nav class="flex gap-2 text-sm font-bold" aria-label="Balai Karsa">
-        <a href="{{ route('forum.index') }}" aria-current="page" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow">Tanya jawab</a>
-        <a href="{{ route('sessions.index') }}" class="px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest hc-muted">Ruang Bersama</a>
+        <a href="{{ route('forum.index') }}" aria-current="page" class="inline-flex items-center min-h-11 px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow">Tanya jawab</a>
+        <a href="{{ route('sessions.index') }}" class="inline-flex items-center min-h-11 px-4 py-2 rounded-full text-nyakola-forest/70 hover:bg-nyakola-mint hover:text-nyakola-forest hc-muted">Ruang Bersama</a>
     </nav>
 
     <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -95,11 +95,11 @@
             @if($filterModule || $search !== '' || $activeStatus || $activeCategorySlug)
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <span class="text-nyakola-forest/60 hc-muted">Menampilkan:</span>
-                    @if($filterModule)<a href="{{ $link(['modul' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $filterModule->code }} ✕</a>@endif
-                    @if($search !== '')<a href="{{ $link(['cari' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">"{{ $search }}" ✕</a>@endif
-                    @if($activeStatus)<a href="{{ $link(['status' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $statuses[$activeStatus] }} ✕</a>@endif
-                    @if($activeCategorySlug)<a href="{{ $link(['tema' => null]) }}" class="px-3 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $categories->firstWhere('slug', $activeCategorySlug)->name ?? $activeCategorySlug }} ✕</a>@endif
-                    <a href="{{ route('forum.index') }}" class="font-bold text-nyakola-fresh underline underline-offset-4 hc-ink">Hapus semua</a>
+                    @if($filterModule)<a href="{{ $link(['modul' => null]) }}" class="inline-flex items-center min-h-11 px-4 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $filterModule->code }} ✕</a>@endif
+                    @if($search !== '')<a href="{{ $link(['cari' => null]) }}" class="inline-flex items-center min-h-11 px-4 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">"{{ $search }}" ✕</a>@endif
+                    @if($activeStatus)<a href="{{ $link(['status' => null]) }}" class="inline-flex items-center min-h-11 px-4 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $statuses[$activeStatus] }} ✕</a>@endif
+                    @if($activeCategorySlug)<a href="{{ $link(['tema' => null]) }}" class="inline-flex items-center min-h-11 px-4 py-1 rounded-full bg-nyakola-forest/5 font-bold text-nyakola-forest hover:bg-nyakola-forest/10 hc-ink">{{ $categories->firstWhere('slug', $activeCategorySlug)->name ?? $activeCategorySlug }} ✕</a>@endif
+                    <a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 px-2 font-bold text-nyakola-fresh underline underline-offset-4 hc-ink">Hapus semua</a>
                 </div>
             @endif
 

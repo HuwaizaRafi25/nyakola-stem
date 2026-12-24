@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Support\Curriculum;
+use App\Support\PackageContent;
 
 /**
  * Daftar periksa yang sama untuk mentor (sebelum mengajukan) dan admin (sebelum menerbitkan).
@@ -19,7 +20,7 @@ class ModuleReadiness
 
     public const ESSAY_TARGET = 5;
 
-    public function __construct(private PackageImporter $importer, private PackageInspector $inspector) {}
+    public function __construct(private PackageImporter $importer, private PackageInspector $inspector, private ExtraMaterial $extra) {}
 
     /**
      * @return array{checks: list<array{key:string,label:string,ok:bool,required:bool,detail:string}>, ready:bool, bank:array, report:?array}
@@ -55,6 +56,8 @@ class ModuleReadiness
         $topics = count((array) ($module->topics_json ?? []));
         $add('topics', 'Tiga topik', $topics === 3, true, $topics ? $topics.' topik terbaca dari paket.' : 'Topik terbaca setelah paket diunggah.');
 
+        $add('studio', 'Studio tiap topik lengkap', ...$this->studioCheck($module));
+
         $bank = $this->bank($module);
         $add('bank_min', 'Bank soal cukup untuk Ujian Ketuntasan', $bank['verified'] >= AssessmentService::MIN_MASTERY_BANK, true,
             $bank['verified'].' soal terverifikasi, minimal '.AssessmentService::MIN_MASTERY_BANK.'.');
@@ -67,13 +70,52 @@ class ModuleReadiness
         $add('hots', 'Minimal '.self::HOTS_TARGET_PCT.'% soal HOTS (C4–C6)', $hotsPct >= self::HOTS_TARGET_PCT, false, $bank['hots'].' soal HOTS ('.$hotsPct.'%).');
         $add('essay', 'Minimal '.self::ESSAY_TARGET.' soal uraian', $bank['types']['essay'] >= self::ESSAY_TARGET, false, $bank['types']['essay'].' soal uraian dengan rubrik.');
         $variety = count(array_filter($bank['types']));
-        $add('variety', 'Minimal 3 bentuk soal', $variety >= 3, false, $variety.' bentuk: '.implode(', ', array_keys(array_filter($bank['types']))).'.');
+        $add('variety', 'Minimal 3 bentuk soal', $variety >= 3, false, $variety.' bentuk: '.implode(', ', array_map(fn ($t) => mb_strtolower(QuestionItem::TYPE_LABELS[$t] ?? $t), array_keys(array_filter($bank['types'])))).'.');
         $add('review', 'Tidak ada soal yang menunggu ditinjau', $bank['unreviewed'] === 0, false,
             $bank['unreviewed'] ? $bank['unreviewed'].' soal (biasanya buatan AI) belum ditinjau dan tidak dipakai di ujian.' : 'Semua soal sudah ditinjau.');
+
+        $extra = $this->extra->status($module);
+        $add('extra', 'Materi pendalaman tiap topik', $extra['complete'], false,
+            ! $extra['exists'] ? 'Belum ada. Per topik: minimal '.ExtraMaterial::MIN_SECTIONS.' bagian bacaan, '.ExtraMaterial::MIN_EXAMPLES.' contoh soal berlangkah, dan 1 kaitan sehari-hari.'
+                : implode(' · ', array_map(fn ($t, $k) => 'Topik '.($k + 1).': '.$t['sections'].' bagian, '.$t['examples'].' contoh'.($t['life'] ? '' : ', tanpa kaitan sehari-hari'), $extra['topics'], array_keys($extra['topics']))).'.');
 
         $ready = collect($checks)->where('required', true)->every(fn ($c) => $c['ok']);
 
         return ['checks' => $checks, 'ready' => $ready, 'bank' => $bank, 'report' => $report];
+    }
+
+    /**
+     * Setiap topik butuh langkah studio yang bisa diselesaikan siswa: Uji A, Uji B, bandingkan, misi, dan refleksi.
+     *
+     * @return array{0: bool, 1: bool, 2: string} [ok, wajib, keterangan]
+     */
+    private function studioCheck(Module $module): array
+    {
+        $roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+        $blank = fn ($v) => trim(PackageContent::plain(is_string($v) ? $v : '')) === '';
+        $chapters = $module->chapters()->orderBy('order_index')->get();
+        $missing = [];
+        foreach ($chapters as $i => $chapter) {
+            $s = $chapter->content()['studio'] ?? [];
+            $gaps = array_keys(array_filter([
+                'Uji A' => $blank($s['tests']['A']['desc'] ?? null),
+                'Uji B' => $blank($s['tests']['B']['desc'] ?? null),
+                'pertanyaan bandingkan' => $blank($s['cmp']['q'] ?? null) || count($s['cmp']['opts'] ?? []) < 2,
+                'tugas misi' => $blank($s['mission']['task'] ?? null),
+                'refleksi' => $blank($s['ref']['q'] ?? null) || count($s['ref']['opts'] ?? []) < 2,
+            ]));
+            if ($gaps) {
+                $missing[] = 'Topik '.($roman[$i] ?? $i + 1).': '.implode(', ', $gaps);
+            }
+        }
+
+        if ($chapters->isEmpty()) {
+            return [false, true, 'Langkah studio terbaca setelah paket diunggah.'];
+        }
+
+        return $missing === []
+            ? [true, true, 'Setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi.']
+            : [false, true, 'Belum lengkap: '.implode('; ', $missing).'.'];
     }
 
     public function bank(Module $module): array

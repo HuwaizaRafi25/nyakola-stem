@@ -5,11 +5,11 @@ namespace Tests\Feature;
 use App\Models\AssessmentAttempt;
 use App\Models\DiagnosticQuestion;
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Services\LearningJourney;
 use App\Support\DiagnosticGate;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -24,7 +24,6 @@ class ModuleFlowTest extends TestCase
     {
         parent::setUp();
         config(['services.gemini.key' => null]);
-        $this->seed(DatabaseSeeder::class);
     }
 
     private function student(): User
@@ -146,55 +145,55 @@ class ModuleFlowTest extends TestCase
         $this->actingAs(User::where('email', 'admin@nyakola.id')->firstOrFail())->withCookie(DiagnosticGate::COOKIE, '')->get($chapter)->assertOk();
     }
 
-    public function test_package_state_that_skips_cek_awal_earns_nothing_on_the_server(): void
+    public function test_topic_steps_before_cek_awal_earn_nothing_on_the_server(): void
     {
         $user = $this->student();
         $module = $this->module('vektor');
-        $topic = ['learnDone' => true, 'trialA' => 'x', 'trialB' => 'x', 'cmpChecked' => true, 'missionPassed' => true, 'refChecked' => true];
-        $state = ['mainStage' => 4, 'diag' => ['answers' => [], 'done' => false], 'post' => ['answers' => [], 'done' => true], 'topics' => [$topic, $topic, $topic]];
         $before = $user->fresh()->tetes_total;
 
-        $this->actingAs($user)->postJson(route('learn.player.save', $module->slug), ['state' => $state])->assertOk();
-        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->firstOrFail();
-        $this->assertSame([0, null], [(int) $progress->missions_passed, $progress->post_score]);
+        // Sebelum Cek awal: membaca topik diarahkan ke Cek awal dan langkah studio ditolak.
+        $this->actingAs($user)->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('learn.diagnostic', $module->slug));
+        $this->postJson(route('learn.topic.trial', [$module->slug, 1, 'A']), ['summary' => []])->assertStatus(409);
+        $this->assertSame(0, UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->count());
         $this->assertSame($before, $user->fresh()->tetes_total);
 
-        $state['diag']['done'] = true;
-        $this->postJson(route('learn.player.save', $module->slug), ['state' => $state])->assertOk();
-        $this->assertSame(3, (int) $progress->fresh()->missions_passed);
+        // Setelah Cek awal, langkah yang sama diterima.
+        $items = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->get();
+        $this->postJson(route('learn.diagnostic.submit', $module->slug), [
+            'phase' => 'pre',
+            'answers' => $items->mapWithKeys(fn ($q) => [$q->id => 'A'])->all(),
+            'confidences' => $items->mapWithKeys(fn ($q) => [$q->id => 'low'])->all(),
+        ])->assertOk();
+        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]));
+        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->firstOrFail();
+        $state = json_decode((string) $progress->package_state_json, true);
+        $this->assertTrue($state['topics'][0]['learnDone']);
 
-        // Mengulang cek awal tidak mengembalikan siswa ke belakang gerbang.
+        // Progres lama yang menandai Cek awal belum selesai tidak mengembalikan siswa ke belakang gerbang.
         $state['diag']['done'] = false;
-        $state['opened'] = ['diag' => true];
         $progress->update(['package_state_json' => json_encode($state)]);
         $this->assertStringNotContainsString('Cek awal', app(LearningJourney::class)->moduleStep($module, $progress->fresh())['title']);
     }
 
-    public function test_every_package_gets_the_flow_script_and_the_player_owns_accessibility(): void
+    public function test_topic_pages_use_the_same_accessibility_dock_as_home(): void
     {
-        foreach (Module::where('delivery', 'package')->where('status', 'published')->pluck('slug') as $slug) {
-            $html = $this->get(route('learn.player.package', $slug))->assertOk()->getContent();
-            $this->assertSame(1, substr_count($html, 'Alur NYAKOLA untuk paket modul'), $slug);
-            $this->assertStringContainsString('footer.a11y-bar{display:none!important}', $html);
-            $this->assertStringContainsString('"staff":false', $html);
-        }
-        // Widget aksesibilitas Ruang Belajar persis sama dengan Beranda.
         $dock = view('components.a11y-dock')->render();
         $this->get(route('home'))->assertSee($dock, false);
-        $this->get(route('learn.player', 'vektor'))->assertSee($dock, false)->assertDontSee('id="a11y-btn"', false);
-
-        $admin = User::where('email', 'admin@nyakola.id')->firstOrFail();
-        $this->assertStringContainsString('"staff":true', $this->actingAs($admin)->get(route('learn.player.package', 'vektor'))->getContent());
+        $this->get(route('learn.overview', 'vektor'))->assertSee($dock, false);
+        $this->get(route('learn.diagnostic', 'vektor'))->assertSee($dock, false);
     }
 
     public function test_learning_guide_opens_once_per_account(): void
     {
         $user = $this->student();
-        $this->assertTrue($this->actingAs($user)->get(route('learn.player', 'vektor'))->viewData('autoGuide'));
+        $this->assertTrue($user->needsModuleGuide());
+        // Panduan terbuka sendiri di langkah pertama modul (Cek awal), untuk modul topik maupun modul bab.
+        $this->actingAs($user)->get(route('learn.diagnostic', 'vektor'))->assertSee('Cara belajar di modul ini')->assertSee('keepalive: true', false);
         $this->get(route('learn.diagnostic', self::BESS))->assertSee('Cara belajar di modul ini');
 
         $this->postJson(route('learn.guide-seen'))->assertOk();
         $this->assertFalse($user->fresh()->needsModuleGuide());
-        $this->actingAs($user->fresh())->get(route('learn.player', 'hukum-newton'))->assertViewHas('autoGuide', false);
+        $this->actingAs($user->fresh())->get(route('learn.diagnostic', 'hukum-newton'))
+            ->assertSee('Cara belajar di modul ini')->assertDontSee('keepalive: true', false);
     }
 }

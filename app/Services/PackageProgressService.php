@@ -142,7 +142,7 @@ class PackageProgressService
             $this->rewards->award($user, "$m:cek:$qid", 1, 'cek', "Menjawab cek awal $code");
         }
         if ($diag['done']) {
-            $this->rewards->award($user, "$m:cek", 10, 'cek', "Cek titik mulai $code selesai");
+            $this->rewards->award($user, "$m:cek", 10, 'cek', "Cek awal $code selesai");
         }
         foreach ((array) ($state['topics'] ?? []) as $k => $t) {
             if (! is_array($t)) {
@@ -167,7 +167,7 @@ class PackageProgressService
             }
         }
         if ($post['done']) {
-            $this->rewards->award($user, "$m:evaluasi", 20, 'evaluasi', "Evaluasi akhir $code");
+            $this->rewards->award($user, "$m:evaluasi", 20, 'evaluasi', "Evaluasi $code");
         }
         if ($passed) {
             $this->rewards->award($user, "$m:paham", 40, 'paham', "Paham: lulus evaluasi $code");
@@ -240,7 +240,12 @@ class PackageProgressService
         return $out;
     }
 
-    private function scorePhase($items, array $bucket): array
+    /**
+     * Skor satu fase (Cek awal atau Evaluasi). $items berkunci external_id, $bucket = {answers, conf, done}.
+     *
+     * @return array{done: bool, pct: ?int, cbm: ?int, critical: array<int, string>}
+     */
+    public function scorePhase($items, array $bucket): array
     {
         $answers = is_array($bucket['answers'] ?? null) ? $bucket['answers'] : [];
         $conf = is_array($bucket['conf'] ?? null) ? $bucket['conf'] : [];

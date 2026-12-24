@@ -112,7 +112,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'opening',
                     'video' => '/videos/e11-05/00-opening.mp4',
                     'duration' => 25,
-                    'title' => 'Opening: Konteks Desa & Pompa Irigasi',
+                    'title' => 'Pembuka: Konteks desa & pompa irigasi',
                     'caption' => 'Bayangkan sebuah desa petani yang membutuhkan pompa irigasi namun pasokan listriknya terbatas, padahal sinar matahari melimpah. Yuk, temukan solusinya lewat simulasi sel surya!',
                     'camera' => 'isometrik',
                     'focusKey' => null,
@@ -124,7 +124,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e11-05/01-babak-1.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 1: Orientasi & Panen Foton',
+                    'title' => 'Babak 1: Orientasi & panen foton',
                     'caption' => 'Perhatikan butiran cahaya (foton) saat mengenai sel silikon. Pukul 12.00 siang dengan kemiringan panel 15° dan suhu 26°C menghasilkan daya sekitar 267 Watt.',
                     'focusKey' => 'sun',
                     'cues' => [
@@ -138,7 +138,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e11-05/02-babak-2.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 2: Efek Iradiasi vs Arus Isc',
+                    'title' => 'Babak 2: Efek iradiasi pada arus Isc',
                     'caption' => 'Matahari bergeser ke pukul 16.00 sore dan kemiringan panel menjadi 38°. Cahaya berkurang sehingga arus listrik menurun dan daya turun menjadi sekitar 98 Watt.',
                     'focusKey' => 'sun',
                     'cues' => [
@@ -152,7 +152,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e11-05/03-babak-3.mp4',
                     'duration' => 20,
-                    'title' => 'Babak 3: Thermal Derating (Suhu 60°C)',
+                    'title' => 'Babak 3: Panas menurunkan tegangan (60°C)',
                     'caption' => 'Ketika suhu sel mencapai 60°C, tegangan menurun meski cahaya matahari masih kuat (thermal derating). Daya kini hanya sekitar 200 Watt — ventilasi bawah panel sangat penting.',
                     'focusKey' => 'pv_surface',
                     'cues' => [
@@ -166,7 +166,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e11-05/04-babak-4.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 4: Titik MPPT Optimal Misi',
+                    'title' => 'Babak 4: Titik MPPT optimal untuk misi',
                     'caption' => 'Dengan kemiringan 12°, suhu 25°C, dan pelacakan titik daya maksimum (MPPT), daya kembali mencapai sekitar 269 Watt. Pompa irigasi pun kembali berputar kencang!',
                     'focusKey' => 'mppt_inverter',
                     'cues' => [
@@ -207,8 +207,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulSolar->id,
             'order_index' => 1,
-            'badge_label' => 'Bab 01 • Fondasi Fenomena Alam',
-            'title' => 'Mengapa Cahaya Matahari Bisa Menggerakkan Listrik Tanpa Mesin?',
+            'badge_label' => 'Bab 01 • Fondasi fenomena alam',
+            'title' => 'Mengapa cahaya matahari bisa menggerakkan listrik tanpa mesin?',
             'reading_minutes' => 4,
             'body_narrative' => "Hampir seluruh pembangkit listrik konvensional—baik batubara, air, maupun gas—bekerja dengan satu prinsip mekanis yang sama: memutar turbin agar kumparan di dalam generator berputar menghasilkan listrik. Namun, sel surya (Photovoltaic) bekerja secara sunyi tanpa satu pun komponen yang bergerak.\n\nRahasianya terletak pada sifat alami cahaya. Cahaya matahari bukan sekadar gelombang hangat, melainkan aliran jutaan paket energi mikroskopis bernama foton. Ketika foton ini menumbuk material semikonduktor khusus seperti silikon kristalin, energinya mampu melepaskan elektron dari ikatan atomnya sehingga tercipta aliran listrik searah (DC).",
             'local_analogy' => 'Bayangkan dua petak sawah terasering bertingkat di lereng pegunungan Priangan. Petak bawah (Silikon Tipe-P) menampung air, sedangkan petak atas (Silikon Tipe-N) berada di ketinggian lebih tinggi. Foton sinar matahari bertindak seperti tenaga yang menimba air dari petak bawah naik ke petak atas. Selama pintu saluran ditutup, air yang mengumpul di atas menghasilkan beda ketinggian yang disebut Tegangan (Volt). Begitu saluran ke kincir beban dibuka lewat kabel, air mengalir deras turun sebagai Arus Listrik (Ampere).',
@@ -218,8 +218,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulSolar->id,
             'order_index' => 2,
-            'badge_label' => 'Bab 02 • Mekanisme Fisis Internal',
-            'title' => 'Di Dalam Lapisan Silikon: Cara Kerja Sambungan P-N (P-N Junction)',
+            'badge_label' => 'Bab 02 • Mekanisme di dalam sel',
+            'title' => 'Di dalam lapisan silikon: cara kerja sambungan P-N',
             'reading_minutes' => 5,
             'body_narrative' => 'Silikon murni memiliki empat elektron valensi yang saling mengikat erat sehingga tidak mudah mengalirkan listrik. Agar mampu memisahkan muatan secara terarah, para insinyur melakukan proses doping (penambahan atom khusus dalam jumlah sangat kecil) untuk membentuk dua lapisan tipis yang saling menempel.',
             'process_steps_json' => [
@@ -234,8 +234,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulSolar->id,
             'order_index' => 3,
-            'badge_label' => 'Bab 03 • Kurva Karakteristik & Miskonsepsi',
-            'title' => 'Membaca Kurva I-V, Titik MPP, dan Paradoks Panas Tropis',
+            'badge_label' => 'Bab 03 • Kurva karakteristik',
+            'title' => 'Membaca kurva I-V, titik MPP, dan paradoks panas tropis',
             'reading_minutes' => 5,
             'body_narrative' => "Di lapangan, salah satu kesalahpahaman paling umum pada pemasangan PLTS adalah anggapan bahwa cuaca yang semakin panas akan menaikkan produksi listrik. Pada kenyataannya, panel surya justru menyukai langit yang cerah dengan suhu udara yang sejuk dan berangin.\n\nKetika suhu permukaan sel silikon naik jauh di atas suhu standar uji laboratorium (25 derajat Celsius), getaran termal atom silikon menyempitkan celah pita energi semikonduktor. Dampaknya, tegangan rangkaian terbuka (Voc) merosot sekitar 0.38% hingga 0.45% untuk setiap kenaikan 1 derajat Celsius.",
             'process_steps_json' => [
@@ -249,8 +249,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulSolar->id,
             'order_index' => 4,
-            'badge_label' => 'Bab 04 • Contoh Perhitungan Rekayasa',
-            'title' => 'Menghitung Daya Aktual Pompa Irigasi Sawah Desa (Worked Example)',
+            'badge_label' => 'Bab 04 • Contoh perhitungan',
+            'title' => 'Menghitung daya aktual pompa irigasi sawah desa',
             'reading_minutes' => 5,
             'body_narrative' => 'Sebelum menguji langsung di Studio Simulasi 3D, mari kita ikuti satu perhitungan rekayasa langkah demi langkah agar kamu bisa membuktikan secara matematis bagaimana ventilasi suhu menentukan keberhasilan pompa irigasi desa.',
             'worked_example_json' => [
@@ -269,8 +269,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulSolar->id,
             'order_index' => 5,
-            'badge_label' => 'Bab 05 • Proteksi & Aplikasi Lapangan',
-            'title' => 'Bayangan Parsial (Partial Shading), Bypass Diode, dan Desain Atap Tropis',
+            'badge_label' => 'Bab 05 • Proteksi dan aplikasi lapangan',
+            'title' => 'Bayangan parsial, dioda bypass, dan desain atap tropis',
             'reading_minutes' => 4,
             'body_narrative' => "Sebanyak 60 sel silikon di dalam satu modul surya dirangkai secara seri agar tegangannya cukup tinggi (~38V Voc). Karena tersusun seri seperti gerbong kereta, arus yang mengalir pada seluruh modul dibatasi oleh sel yang paling lemah. Jika hanya satu sudut panel tertutup bayangan daun atau kotoran burung, sel yang terbayangi berubah dari penghasil listrik menjadi beban pemanas (hotspot).\n\nUntuk mencegah kerusakan permanen tersebut, kotak sambungan (junction box) di balik panel memasang komponen Bypass Diode yang mengalihkan jalur arus melewati kelompok sel yang sedang tertutup bayangan.",
             'local_analogy' => 'Bayangkan saluran irigasi sawah yang terhubung seri. Jika satu petak tersumbat daun kering, air di seluruh saluran meluap dan merusak pematang. Bypass diode berperan seperti saluran pelimpah darurat (by-pass) yang mengalirkan air melewati petak tersumbat agar sawah berikutnya tetap terairi.',
@@ -304,7 +304,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'opening',
                     'video' => '/videos/e12-01/00-opening.mp4',
                     'duration' => 25,
-                    'title' => 'Opening: Posyandu & Kulkas Vaksin',
+                    'title' => 'Pembuka: Posyandu & kulkas vaksin',
                     'caption' => 'Posyandu desa butuh listrik untuk lampu dan kulkas vaksin, termasuk saat malam hari ketika matahari tak lagi bersinar. Yuk, pelajari peran sistem penyimpanan energi!',
                     'camera' => 'isometrik',
                     'focusKey' => null,
@@ -316,7 +316,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e12-01/01-babak-1.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 1: Panen Siang & Arsitektur ESS',
+                    'title' => 'Babak 1: Panen siang & arsitektur ESS',
                     'caption' => 'Saat siang hari, panel surya menyuplai listrik ke Posyandu melalui sistem pengendali daya. Kelebihan energi disimpan ke baterai untuk dimanfaatkan saat malam.',
                     'focusKey' => 'ess_sun_pv',
                     'cues' => [
@@ -330,7 +330,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e12-01/02-babak-2.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 2: Duel MPPT vs PWM',
+                    'title' => 'Babak 2: MPPT dibanding PWM',
                     'caption' => 'Beralih dari kontroler MPPT ke PWM dengan beban sekitar 180 Watt membuat arus pengisian hanya 1,5 Ampere. MPPT memanfaatkan energi panel lebih optimal.',
                     'focusKey' => 'scc_controller',
                     'cues' => [
@@ -344,7 +344,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e12-01/03-babak-3.mp4',
                     'duration' => 20,
-                    'title' => 'Babak 3: Otonomi Malam & Risiko Blackout',
+                    'title' => 'Babak 3: Otonomi malam & risiko padam',
                     'caption' => 'Saat malam tiba dengan kapasitas tersisa 12% dan beban 320 Watt, baterai cepat terkuras sehingga lampu dan kulkas vaksin Posyandu terancam padam total.',
                     'focusKey' => 'battery_bank',
                     'cues' => [
@@ -358,7 +358,7 @@ class DatabaseSeeder extends Seeder
                     'role' => 'babak',
                     'video' => '/videos/e12-01/04-babak-4.mp4',
                     'duration' => 15,
-                    'title' => 'Babak 4: Keseimbangan Mikrogrid Aman',
+                    'title' => 'Babak 4: Keseimbangan mikrogrid aman',
                     'caption' => 'Gunakan pengontrol MPPT, atur beban menjadi 140 Watt, dan jaga kapasitas baterai di 78% agar misi berhasil. Sekarang ambil alih kendali dan coba atur sendiri!',
                     'focusKey' => 'scc_controller',
                     'cues' => [
@@ -399,8 +399,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulBattery->id,
             'order_index' => 1,
-            'badge_label' => 'Bab 01 • Filosofi Lumbung Energi',
-            'title' => 'Mengatasi Sifat Intermiten Matahari dengan Sistem Penyimpanan',
+            'badge_label' => 'Bab 01 • Lumbung energi',
+            'title' => 'Mengatasi sifat matahari yang putus-sambung dengan penyimpanan',
             'reading_minutes' => 4,
             'body_narrative' => "Panel surya hanya memproduksi energi pada siang hari saat sinar matahari tersedia, sementara kebutuhan vital manusia—penerangan rumah, ruang belajar, hingga pendingin vaksin Posyandu—terus berjalan di malam hari. Tanpa sistem penyimpanan energi (Energy Storage System), listrik surya tidak akan mampu menopang kemandirian desa.\n\nAudit lapangan pada proyek PLTS pedesaan menunjukkan fakta penting: sebagian besar kegagalan sistem dalam tahun pertama bukanlah kerusakan panel surya, melainkan kematian dini baterai akibat pengisian tanpa kendali dan pengosongan yang terlalu dalam.",
             'local_analogy' => 'Dalam tradisi masyarakat Sunda di Kampung Naga, hasil panen padi tidak dihabiskan seketika, melainkan disimpan secara tertib di dalam Leuit (lumbung padi adat). Solar Charge Controller adalah penjaga pintu lumbung yang memastikan hasil panen listrik siang hari masuk dengan aman tanpa merusak struktur sel baterai, dan Battery Management System (BMS) memastikan warga selalu menyisakan cadangan minimal 20% agar lumbung tidak pernah kosong total.',
@@ -410,8 +410,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulBattery->id,
             'order_index' => 2,
-            'badge_label' => 'Bab 02 • Teknologi Pengendali Pengisian',
-            'title' => 'Membandingkan Direct Connection, PWM, dan MPPT Charge Controller',
+            'badge_label' => 'Bab 02 • Pengendali pengisian',
+            'title' => 'Membandingkan sambungan langsung, PWM, dan MPPT',
             'reading_minutes' => 5,
             'body_narrative' => 'Sebuah panel surya 320 Wp bekerja optimal pada tegangan sekitar 32 Volt, sedangkan sistem baterai 12 Volt diisi pada kisaran 13.8 hingga 14.4 Volt. Cara kita menjembatani perbedaan tegangan inilah yang menentukan efisiensi dan keselamatan sistem.',
             'process_steps_json' => [
@@ -425,8 +425,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulBattery->id,
             'order_index' => 3,
-            'badge_label' => 'Bab 03 • Algoritma CC-CV, SoC & DoD',
-            'title' => 'Mengapa Pengisian Baterai Wajib Melalui Tahap CC-CV?',
+            'badge_label' => 'Bab 03 • CC-CV, SoC, dan DoD',
+            'title' => 'Mengapa pengisian baterai wajib melalui tahap CC-CV?',
             'reading_minutes' => 5,
             'body_narrative' => 'Mengisi baterai elektrokimia mirip seperti menuangkan air ke dalam botol berleher sempit: saat botol masih kosong kita bisa menuang dengan debit deras, namun menjelang penuh pancuran harus dikecilkan perlahan agar air tidak meluap. Prinsip inilah yang dijalankan oleh algoritma tiga tahap CC-CV.',
             'process_steps_json' => [
@@ -440,8 +440,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulBattery->id,
             'order_index' => 4,
-            'badge_label' => 'Bab 04 • Contoh Perhitungan Rekayasa',
-            'title' => 'Menghitung Arus MPPT dan Ketahanan Baterai Posyandu (Worked Example)',
+            'badge_label' => 'Bab 04 • Contoh perhitungan',
+            'title' => 'Menghitung arus MPPT dan ketahanan baterai posyandu',
             'reading_minutes' => 5,
             'body_narrative' => 'Mari kita hitung bersama kebutuhan arus pengisian dan batas kapasitas sore hari yang harus dicapai agar layanan kesehatan desa tidak pernah padam di malam hari.',
             'worked_example_json' => [
@@ -460,8 +460,8 @@ class DatabaseSeeder extends Seeder
         Chapter::create([
             'module_id' => $modulBattery->id,
             'order_index' => 5,
-            'badge_label' => 'Bab 05 • C-Rate, Days of Autonomy & LCOE',
-            'title' => 'Menentukan Kapasitas Bank Baterai untuk Hari Mendung & Umur Pakai Desa',
+            'badge_label' => 'Bab 05 • C-rate, hari otonomi, dan LCOE',
+            'title' => 'Menentukan kapasitas baterai untuk hari mendung dan umur pakai',
             'reading_minutes' => 4,
             'body_narrative' => "Di daerah pedesaan Indonesia yang sering mengalami hujan dua hari berturut-turut, merancang baterai hanya untuk satu malam saja membuat listrik desa padam ketika cuaca mendung. Insinyur energi terbarukan memperhitungkan Days of Autonomy (DoA) dan C-Rate pengisian aman.\n\nIstilah C-Rate menyatakan laju arus relatif terhadap kapasitas nominal (Ah). Baterai 100 Ah pada laju 0.2C aman diisi maksimal 0.2 × 100 = 20 Ampere. Selain itu, membandingkan biaya awal (CAPEX) dengan jumlah siklus hidup (LCOE per siklus) membuktikan bahwa teknologi LiFePO4 yang tahan ribuan siklus hingga DoD 80% jauh lebih hemat dalam jangka 5 tahun dibanding aki VRLA biasa.",
             'local_analogy' => 'Menghitung Days of Autonomy mirip menyiapkan cadangan beras di Leuit untuk menghadapi masa paceklik hujan 2–3 hari berturut-turut, sementara C-Rate adalah batas kecepatan mengisi gentong agar tidak meluber dan retak.',
@@ -1094,8 +1094,8 @@ class DatabaseSeeder extends Seeder
             'recipient_email' => $siswaAktif->email,
             'recipient_name' => $siswaAktif->name,
             'category' => 'spaced_repetition_report',
-            'subject' => '[NYAKOLA] Rapor Ketuntasan EBT-01 & Pengingat Memori Jangka Panjang',
-            'body_html' => '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;"><h2 style="margin-top:0;">Selamat, Nadia Suryani!</h2><p>Kamu telah menuntaskan modul <strong>EBT-01: Solar Cell — Konversi Energi Fotovoltaik</strong> dengan peningkatan skor dari <strong>67%</strong> menjadi <strong>100%</strong> (Indeks Keyakinan CBM: 94%).</p><p style="background:#E9F2DF;padding:14px;border-radius:10px;"><strong>Pengingat Spaced Repetition (3 Hari Lagi):</strong> Untuk melawan kurva lupa, ingat satu prinsip kunci ini — <em>Irradiance menentukan Arus (Isc), sedangkan Suhu memengaruhi Tegangan (Voc).</em></p><p>Lanjutkan perjalananmu ke <strong>Modul EBT-02: Battery & Battery Charger</strong> untuk memahami bagaimana listrik surya disimpan aman di malam hari.</p></div>',
+            'subject' => '[NYAKOLA] Rapor Evaluasi E11-05',
+            'body_html' => '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;"><h2 style="margin-top:0;">Selamat, Nadia Suryani!</h2><p>Kamu telah menuntaskan modul <strong>E11-05: Solar Cell — Konversi Energi Fotovoltaik</strong> dengan peningkatan skor dari <strong>67%</strong> menjadi <strong>100%</strong> (skor keyakinan: 94).</p><p style="background:#E9F2DF;padding:14px;border-radius:10px;"><strong>Ingat lagi dalam 3 hari:</strong> satu prinsip kunci — <em>Irradiance menentukan Arus (Isc), sedangkan Suhu memengaruhi Tegangan (Voc).</em></p><p>Lanjutkan perjalananmu ke <strong>Modul EBT-02: Battery & Battery Charger</strong> untuk memahami bagaimana listrik surya disimpan aman di malam hari.</p></div>',
             'delivery_status' => 'logged_local',
             'sent_at' => now()->subHours(3),
         ]);
@@ -1105,8 +1105,8 @@ class DatabaseSeeder extends Seeder
             'recipient_email' => $mentor->email,
             'recipient_name' => $mentor->name,
             'category' => 'module_approval',
-            'subject' => '[NYAKOLA] Pengajuan Modul EBT-03 Mikrohidro Diterima Antrean Kurasi',
-            'body_html' => '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;"><h2 style="margin-top:0;">Terima kasih, Ir. Hendra Wijaya, M.T.</h2><p>Draf modul <strong>EBT-03: Mikrohidro (PLTMH)</strong> beserta konfigurasi variabel fisika dan hotspot interaktif telah tercatat dalam antrean tinjauan Administrator Kurikulum Nyakola.</p></div>',
+            'subject' => '[NYAKOLA] Draf modul E11-07 masuk antrean kurasi',
+            'body_html' => '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;"><h2 style="margin-top:0;">Terima kasih, Ir. Hendra Wijaya, M.T.</h2><p>Draf modul <strong>E11-07: Mikrohidro (PLTMH)</strong> beserta konfigurasi variabel fisika dan hotspot interaktif telah tercatat dalam antrean tinjauan Administrator Kurikulum Nyakola.</p></div>',
             'delivery_status' => 'logged_local',
             'sent_at' => now()->subHour(),
         ]);

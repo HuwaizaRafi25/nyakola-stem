@@ -3,7 +3,7 @@
 @section('content')
 @php
     $kindLabel = $isDrill ? 'Latihan Asah' : 'Ujian Ketuntasan';
-    $exitUrl = $module->isPackage() ? route('learn.player', $module->slug) : route('learn.overview', $module->slug);
+    $exitUrl = route('learn.overview', $module->slug);
 @endphp
 <div
     x-data="nyakolaRunner(@js([
@@ -24,7 +24,7 @@
     {{-- Bilah atas --}}
     <header class="sticky top-0 z-30 bg-nyakola-paper border-b border-nyakola-forest/10">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center gap-3 sm:gap-5">
-            <a href="{{ $exitUrl }}" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold hover:bg-nyakola-mint" title="Jawabanmu tersimpan otomatis. Kamu bisa melanjutkan nanti.">
+            <a href="{{ $exitUrl }}" class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-3 py-2 rounded-full text-sm font-semibold hover:bg-nyakola-mint" title="Jawabanmu tersimpan otomatis. Kamu bisa melanjutkan nanti.">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
                 <span class="hidden sm:inline">Simpan &amp; keluar</span>
             </a>

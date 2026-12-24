@@ -11,8 +11,8 @@ use App\Models\UserModuleProgress;
 use App\Services\BankImporter;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
+use App\Support\PackageScene;
 use Database\Seeders\CurriculumSeeder;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Password;
@@ -30,7 +30,6 @@ class NyakolaWorldTest extends TestCase
     {
         parent::setUp();
         config(['services.gemini.key' => null]);
-        $this->seed(DatabaseSeeder::class);
     }
 
     private function student(): User
@@ -212,20 +211,21 @@ class NyakolaWorldTest extends TestCase
 
     // ---------- Pemutar paket dan modul native ----------
 
-    public function test_package_player_injects_bridge_theme_and_extra_material(): void
+    public function test_package_scene_carries_the_nyakola_studio_look(): void
     {
-        $html = $this->actingAs($this->student())->get(route('learn.player.package', 'hukum-newton'))->assertOk()->getContent();
+        $student = $this->student();
+        $module = Module::where('slug', 'hukum-newton')->firstOrFail();
+        $html = $this->actingAs($student)->get(PackageScene::url($module, $student, 1))->assertOk()->getContent();
 
-        $this->assertStringContainsString('nyakola-package', $html);       // bridge
         $this->assertStringContainsString('body > header{display:none', $html); // tema
-        $this->assertStringContainsString('window.NYAKOLA_EXTRA=', $html);  // materi pendalaman
-        $this->assertSame(1, substr_count($html, 'window.NYAKOLA_EXTRA='));
+        $this->assertStringContainsString('NYAKOLA_STUDIO', $html);             // bahan toon, kontur, panggung, label
+        $this->assertStringContainsString('.nk-card > .scene', $html);          // hanya kartu studio yang tampil
     }
 
     public function test_native_module_steps_follow_cek_awal_then_chapters_then_studio(): void
     {
         $user = $this->freshStudent();
-        $module = Module::with('chapters')->where('slug', 'solar-cell-photovoltaic')->firstOrFail();
+        $module = Module::with('chapters')->where('slug', 'battery-energy-storage')->firstOrFail();
         $journey = app(LearningJourney::class);
         UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->delete();
 
@@ -241,7 +241,7 @@ class NyakolaWorldTest extends TestCase
     public function test_native_chapter_shows_deeper_material(): void
     {
         $this->actingAs($this->student())
-            ->get(route('learn.chapter', ['solar-cell-photovoltaic', 1]))
+            ->get(route('learn.chapter', ['battery-energy-storage', 1]))
             ->assertOk()
             ->assertSee('Baca lebih dalam')
             ->assertSee('Contoh soal lain');

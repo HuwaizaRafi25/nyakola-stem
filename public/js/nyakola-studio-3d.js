@@ -722,7 +722,7 @@
 
             this.registerInspectable('mppt_inverter', {
                 title: 'Kontroler MPPT & Inverter DC-AC',
-                shortLabel: 'MPPT UNIT',
+                shortLabel: 'PENGENDALI MPPT',
                 badge: 'PELACAK DAYA PUNCAK',
                 categoryColor: '#134035',
                 spec: 'Efisiensi Konversi ~96% | Pelacak MPP',
@@ -812,7 +812,7 @@
 
             this.registerInspectable('ess_sun_pv', {
                 title: 'Array Panel Surya Atap (PV Input)',
-                shortLabel: 'PV ARRAY',
+                shortLabel: 'PANEL SURYA',
                 badge: 'PEMBANGKIT SIANG',
                 categoryColor: '#0284c7',
                 spec: 'Keluaran Siang ~240 Wp',
@@ -845,7 +845,7 @@
 
             this.registerInspectable('scc_controller', {
                 title: 'Solar Charge Controller (MPPT vs PWM)',
-                shortLabel: 'SCC CONTROLLER',
+                shortLabel: 'PENGENDALI SCC',
                 badge: 'MANAJEMEN DAYA',
                 categoryColor: '#134035',
                 spec: 'Efisiensi MPPT 96% vs PWM ~74%',

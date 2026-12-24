@@ -6,6 +6,6 @@
 ## Khusus untuk Claude
 
 - Balas dan tulis teks UI dalam bahasa Indonesia, kecuali pengguna meminta lain.
-- Sebelum mengubah tampilan atau teks, pakai skill `nyakola-ui`. Sebelum menyusun modul, materi pendalaman, atau bank soal, pakai skill `nyakola-modul`.
+- Skill tim ada di `.claude/skills/`. Pakai `nyakola-arah` saat permintaan menyentuh mutu, aturan, atau fakta yang perlu dicek; `nyakola-ui` sebelum mengubah tampilan atau teks; `nyakola-modul` sebelum menyusun modul, materi pendalaman, atau bank soal; `nyakola-studio` sebelum mengubah studio, adegan, label, video pengiring, atau Panduan Aru.
 - Setelah mengubah view, jalankan `npm run build`, lalu lihat halamannya di browser sebagai peran yang terdampak. Tes yang lolos belum membuktikan tampilannya benar.
-- Jangan commit atau push kecuali diminta. Jangan commit `.env` atau isi folder `docs/` tanpa izin pemilik repo.
+- Commit dan push hanya bila diminta. `.env` dan isi folder `docs/` di-commit hanya dengan izin pemilik repo.

@@ -410,8 +410,8 @@ function studioView(k,m,t,sub){
  return `<div class="stack">${sub}<div class="lab-grid"><section class="card" style="overflow:hidden"><div class="scene live" id="scene"><div class="tag" id="badge">Studio 3D</div><div id="flat"></div></div>
  <small id="orbitTip" style="display:block;text-align:center;padding:6px">Seret untuk memutar 360° · Cubit untuk memperbesar</small><div class="cttools"><button onclick="world?.move(-Math.PI/6)">↶ Kiri</button><button onclick="world?.move(Math.PI/6)">Kanan ↷</button><button onclick="world?.move(0,false,.26)">↑ Atas</button><button onclick="world?.move(0,false,-.26)">↓ Bawah</button><button aria-label="Perkecil" onclick="world?.move(0,false,0,1/1.2)">−</button><button aria-label="Perbesar" onclick="world?.move(0,false,0,1.2)">+</button><button onclick="world?.move(0,true)">Atur ulang kamera</button><button id="flatBtn" onclick="flat=!flat;render(false)">${flat?'Coba 3D':'Mode ringan'}</button></div>
  <div class="worked" id="read"></div><div id="motion" hidden><progress max="1" id="clock" style="width:100%"></progress><button id="pause" onclick="pause()">Jeda</button></div>
- <div class="aru-bar"><div class="aru-thumb"><img id="pose" src="${poses04[m==='story'?'greet':t.missionPassed?'cheer':'point']}" alt="Aru"></div><div class="aru-body"><b id="who">Aru · ${m==='story'?'Demo tanpa nilai':'Petunjuk'}</b><span id="speech">${m==='story'?ARU_SCRIPTS[k][0]:m==='compare'?'Lihat kedua catatanmu. Hal apa yang sengaja diubah?':m==='mission'?'Uji pilihanmu sendiri, lalu jelaskan hasilnya.':['Hitung yang berpasangan, lalu perhatikan sisanya.','Catat setiap waktu saat kotak masuk.','Perhatikan kolom yang tersedia untuk tugas ini.'][k]}</span></div></div>
- ${m==='story'?`<div class="cttools"><button onclick="demo()">▶ Demo Aru</button><button onclick="seek(-1)">Sebelumnya</button><button onclick="seek(1)">Berikutnya</button><button onclick="demo()">Ulangi</button><select aria-label="Kecepatan" onchange="s.a11y.speed=+this.value;save()">${[.75,.85,1,1.5].map(x=>`<option ${s.a11y.speed===x?'selected':''} value="${x}">${x}×</option>`).join('')}</select><button id="voiceToggle" onclick="toggleCT()">${s.a11y.muted?'Aktifkan suara':'Matikan suara'}</button><button onclick="testCT()">Tes suara</button><small style="flex-basis:100%;text-align:center" id="voiceStatus" role="status">${s.a11y.muted?'Suara dimatikan':'Suara aktif · Tekan Demo Aru untuk mendengarkan'}</small></div>`:''}</section>
+ <div class="aru-bar"><div class="aru-thumb"><img id="pose" src="${poses04[m==='story'?'greet':t.missionPassed?'cheer':'point']}" alt="Aru"></div><div class="aru-body"><b id="who">${m==='story'?'Panduan Aru · tanpa nilai':'Aru · Petunjuk'}</b><span id="speech">${m==='story'?ARU_SCRIPTS[k][0]:m==='compare'?'Lihat kedua catatanmu. Hal apa yang sengaja diubah?':m==='mission'?'Uji pilihanmu sendiri, lalu jelaskan hasilnya.':['Hitung yang berpasangan, lalu perhatikan sisanya.','Catat setiap waktu saat kotak masuk.','Perhatikan kolom yang tersedia untuk tugas ini.'][k]}</span></div></div>
+ ${m==='story'?`<div class="cttools"><button onclick="demo()">▶ Putar demo</button><button onclick="seek(-1)">Sebelumnya</button><button onclick="seek(1)">Berikutnya</button><button onclick="demo()">Ulangi</button><select aria-label="Kecepatan" onchange="s.a11y.speed=+this.value;save()">${[.75,.85,1,1.5].map(x=>`<option ${s.a11y.speed===x?'selected':''} value="${x}">${x}×</option>`).join('')}</select><button id="voiceToggle" onclick="toggleCT()">${s.a11y.muted?'Aktifkan suara':'Matikan suara'}</button><button onclick="testCT()">Tes suara</button><small style="flex-basis:100%;text-align:center" id="voiceStatus" role="status">${s.a11y.muted?'Suara dimatikan':'Suara aktif · Tekan Panduan Aru untuk mendengarkan'}</small></div>`:''}</section>
  <section id="panelCT" class="card pad stack">${panel}</section></div></div>`
 }
 
@@ -458,7 +458,7 @@ function makeStudio(){
  let labels=Array.from({length:12},(_,i)=>box(-5+i%6*.81,1,-.58+Math.floor(i/6)*.63,.64,.12,.47,paper))
  let fills=Array.from({length:6},(_,i)=>parcel(.84+i*.82,1.24,-.25,sky))
  let ready=Array.from({length:4},(_,i)=>parcel(-1.47+i*.98,1.25,2.03))
- sign('Label',-2.9,.57,.53,2);sign('Isi',2.9,.57,.53,2)
+ sign('Label',-3.7,.57,.53,2);sign('Isi',3.7,.57,.53,2)
  tick=(a,p,u)=>{people.forEach((o,i)=>{let left=i<a.n,count=left?a.n:6-a.n;o.position.set((left?-2.9:2.9)+((left?i:i-a.n)-(count-1)/2)*.84,0,-1.55)})
  labels.forEach((o,i)=>{o.visible=i<u.la&&i>=u.c;o.position.z=-.58+Math.floor(i/6)*.63+(i<a.c?u.slide*2:0);o.position.x=(-5+i%6*.81)*(i<a.c?1-u.slide:1)+(i<a.c?(-1.47+i*.98)*u.slide:0);o.position.y=1+(i<a.c?u.slide*.8:0)})
  fills.forEach((o,i)=>{o.visible=i<u.fi&&i>=u.c;let f=i<a.c?u.slide:0;o.position.set((.84+i*.82)*(1-f)+(-1.47+i*.98)*f,1.24,-.25+2.28*f)})
@@ -587,13 +587,13 @@ function pause(){
  else speakCT(ARU_SCRIPTS[s.k][idx])
 }
 let idx=0
-function narrate(i){idx=i;let msg=ARU_SCRIPTS[s.k][i];$('speech').textContent=msg;$('who').textContent='Demo Aru · '+(i+1)+'/5';$('pose').src=poses04[['greet','point','explain','think','cheer'][i]]
+function narrate(i){idx=i;let msg=ARU_SCRIPTS[s.k][i];$('speech').textContent=msg;$('who').textContent='Panduan Aru · '+(i+1)+'/5';$('pose').src=poses04[['greet','point','explain','think','cheer'][i]]
  speakCT(msg)}
 function seek(d){stopAllMotion();$('motion').hidden=true;narrate(Math.max(0,Math.min(4,idx+d)));frame([0,.25,.5,1,1][idx])}
 function demo(){run(true)}
 function run(demo=false){
  stopAllMotion();aruPlaying=demo;let m=s.topicMode,t=tpNow(),k=s.k
- active=model(k,m,t.missionVal);$('motion').hidden=false;$('pause').textContent='Jeda';$('badge').textContent=demo?'Demo Aru · tanpa nilai':'Percobaanmu'
+ active=model(k,m,t.missionVal);$('motion').hidden=false;$('pause').textContent='Jeda';$('badge').textContent=demo?'Panduan Aru · tanpa nilai':'Percobaanmu'
  if(!demo&&innerWidth<850)$('scene').scrollIntoView({block:'start'});if(!demo)$('panelCT').querySelectorAll('button,input').forEach(x=>x.disabled=true)
  let dur=demo?24000/s.a11y.speed:s.a11y.reduced?80:4200,elapsed=0,last=performance.now(),prev=0
  if(demo)narrate(0)
@@ -625,7 +625,7 @@ function viewQuizRunner(key, questions, title, subtitle, finishLabel, onFinish) 
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;

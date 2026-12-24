@@ -63,7 +63,13 @@ class BankImporter
      */
     public function validateFile(string $file): array
     {
-        $data = json_decode((string) @file_get_contents($file), true);
+        return $this->validateJson((string) @file_get_contents($file));
+    }
+
+    /** @return array{items: list<array>, bad: array<int,bool>, errors: list<string>, stats: array} */
+    public function validateJson(string $json, ?int $topicCount = null): array
+    {
+        $data = json_decode($json, true);
         if (! is_array($data) || ! is_array($data['items'] ?? null)) {
             return ['items' => [], 'bad' => [], 'errors' => ['File bukan JSON bank soal yang valid.'], 'stats' => $this->stats([])];
         }
@@ -72,13 +78,47 @@ class BankImporter
         $errors = [];
         $bad = [];
         foreach ($items as $n => $q) {
-            foreach ($this->problems(is_array($q) ? $q : []) as $p) {
+            $problems = $this->problems(is_array($q) ? $q : []);
+            $t = is_array($q) ? ($q['t'] ?? null) : null;
+            if ($topicCount !== null && $t !== null && (! is_int($t) || $t < 0 || $t >= $topicCount)) {
+                $problems[] = 'topik "t" harus 0 sampai '.($topicCount - 1).', atau null untuk lintas topik';
+            }
+            foreach ($problems as $p) {
                 $errors[] = 'Soal #'.($n + 1).': '.$p;
                 $bad[$n] = true;
             }
         }
 
         return ['items' => $items, 'bad' => $bad, 'errors' => $errors, 'stats' => $this->stats($items)];
+    }
+
+    /**
+     * Impor dari Studio Modul. Semua soal harus lolos dulu; satu soal rusak membuat berkas ditolak utuh,
+     * supaya mentor tidak perlu menebak soal mana yang sudah masuk. Kunci soal diambil dari isi teksnya,
+     * jadi mengunggah ulang berkas yang sama memperbarui soal, bukan menggandakannya.
+     *
+     * @return array{ok:bool, created:int, updated:int, errors:list<string>, stats:array}
+     */
+    public function importForMentor(Module $module, string $json, int $userId): array
+    {
+        $topicCount = max(1, count((array) ($module->topics_json ?? [])));
+        $check = $this->validateJson($json, $topicCount);
+        if ($check['errors'] !== [] || $check['items'] === []) {
+            return ['ok' => false, 'created' => 0, 'updated' => 0, 'errors' => array_slice($check['errors'] ?: ['Berkas tidak berisi soal.'], 0, 20), 'stats' => $check['stats']];
+        }
+
+        $created = 0;
+        $updated = 0;
+        foreach ($check['items'] as $raw) {
+            $stem = mb_strtolower(preg_replace('/\s+/u', ' ', trim((string) $raw['q'])));
+            $item = QuestionItem::updateOrCreate(
+                ['module_id' => $module->id, 'external_id' => 'IMP-'.substr(sha1($stem), 0, 24)],
+                ['source' => 'mentor', 'review_status' => 'verified', 'created_by' => $userId] + $this->toAttributes($raw)
+            );
+            $item->wasRecentlyCreated ? $created++ : $updated++;
+        }
+
+        return ['ok' => true, 'created' => $created, 'updated' => $updated, 'errors' => [], 'stats' => $check['stats']];
     }
 
     /** @return list<string> */
