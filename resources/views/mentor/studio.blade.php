@@ -17,7 +17,7 @@
     ];
 @endphp
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-12 space-y-8">
-    <a href="{{ route('mentor.dashboard') }}" class="text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-forest">← Studio Mentor</a>
+    <a href="{{ route('mentor.dashboard') }}" class="text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-forest">← Ruang mentor</a>
 
     <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="space-y-2">
@@ -29,7 +29,7 @@
         @if($hasPackage)
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('learn.overview', $module->slug) }}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-white border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest">Halaman modul ↗</a>
-                <a href="{{ route('learn.player', $module->slug) }}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full nyakola-btn-secondary text-xs">Pratinjau sebagai siswa ↗</a>
+                <a href="{{ route('learn.overview', $module->slug) }}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full nyakola-btn-secondary text-xs">Pratinjau sebagai siswa ↗</a>
             </div>
         @endif
     </header>
@@ -62,17 +62,32 @@
                             <input name="goals[]" value="{{ old('goals.'.$i, $g) }}" maxlength="220" class="w-full px-4 py-2.5 rounded-2xl border border-nyakola-forest/15" placeholder="Tujuan {{ $i + 1 }}">
                         @endforeach
                     </fieldset>
-                    <fieldset class="space-y-2"><legend class="text-sm font-bold">Ilustrasi kartu modul</legend>
-                        <p class="text-xs text-nyakola-forest/60">Tampil di katalog dan dasbor siswa. Pilih yang paling dekat dengan isi modul; "Otomatis" memilih dari judul dan rumpun.</p>
-                        @php $currentArt = old('illustration', $module->illustration); @endphp
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                            <label class="cursor-pointer rounded-2xl border-2 p-2 space-y-1.5 text-xs font-bold text-center has-[:checked]:border-nyakola-fresh has-[:checked]:bg-nyakola-mint/50 border-nyakola-forest/10">
+                    <fieldset class="space-y-3"><legend class="text-sm font-bold">Ilustrasi kartu modul</legend>
+                        <p class="text-xs text-nyakola-forest/70 hc-muted">Tampil di katalog dan dasbor siswa. Pilih adegan khusus hanya bila bendanya memang ada di modulmu. Kalau tidak ada yang pas, pakai ilustrasi umum rumpunnya. Adegan baru ditambahkan tim pengembang di <code>ModuleArt</code>.</p>
+                        @php
+                            $currentArt = old('illustration', $module->illustration);
+                            $artCard = 'cursor-pointer rounded-2xl border-2 p-2 space-y-1.5 text-xs font-bold text-center has-[:checked]:border-nyakola-fresh has-[:checked]:bg-nyakola-mint/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-nyakola-fresh border-nyakola-forest/10';
+                            $specific = array_diff_key(\App\Support\ModuleArt::SCENES, \App\Support\ModuleArt::GENERIC);
+                        @endphp
+                        <p class="text-xs font-bold text-nyakola-fresh hc-muted">Otomatis atau umum per rumpun</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                            <label class="{{ $artCard }}">
                                 <input type="radio" name="illustration" value="" class="sr-only" @checked(blank($currentArt))>
                                 <x-module-art :module="$module->replicate()->fill(['illustration' => null])" class="w-full aspect-[16/9] rounded-xl overflow-hidden" />
-                                <span class="block">Otomatis</span>
+                                <span class="block">Otomatis dari judul</span>
                             </label>
-                            @foreach(\App\Support\ModuleArt::SCENES as $sceneKey => $sceneLabel)
-                                <label class="cursor-pointer rounded-2xl border-2 p-2 space-y-1.5 text-xs font-bold text-center has-[:checked]:border-nyakola-fresh has-[:checked]:bg-nyakola-mint/50 border-nyakola-forest/10">
+                            @foreach(\App\Support\ModuleArt::GENERIC as $sceneKey => $sceneLabel)
+                                <label class="{{ $artCard }}">
+                                    <input type="radio" name="illustration" value="{{ $sceneKey }}" class="sr-only" @checked($currentArt === $sceneKey)>
+                                    <x-module-art :scene="$sceneKey" class="w-full aspect-[16/9] rounded-xl overflow-hidden" />
+                                    <span class="block">{{ $sceneLabel }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        <p class="pt-2 text-xs font-bold text-nyakola-fresh hc-muted">Khusus topik</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                            @foreach($specific as $sceneKey => $sceneLabel)
+                                <label class="{{ $artCard }}">
                                     <input type="radio" name="illustration" value="{{ $sceneKey }}" class="sr-only" @checked($currentArt === $sceneKey)>
                                     <x-module-art :scene="$sceneKey" class="w-full aspect-[16/9] rounded-xl overflow-hidden" />
                                     <span class="block">{{ $sceneLabel }}</span>
@@ -82,7 +97,7 @@
                     </fieldset>
                     <label class="block space-y-1.5 max-w-xs"><span class="text-sm font-bold">Perkiraan durasi (menit)</span>
                         <input type="number" name="estimated_minutes" min="20" max="600" value="{{ old('estimated_minutes', $module->estimated_minutes ?: 90) }}" class="w-full px-4 py-3 rounded-2xl border border-nyakola-forest/15"></label>
-                    <button class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Simpan identitas</button>
+                    <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Simpan identitas</button>
                 </form>
             </section>
 
@@ -104,10 +119,10 @@
                 @endif
 
                 @if($uploadReport)
-                    <div class="rounded-2xl p-4 space-y-2 text-sm {{ $uploadReport['ok'] ? 'bg-nyakola-mint/40 border border-nyakola-fresh/30' : 'bg-rose-50 border border-rose-200' }}" role="status">
+                    <div class="rounded-2xl p-4 space-y-2 text-sm {{ $uploadReport['ok'] ? 'bg-nyakola-mint/40 border border-nyakola-fresh/30' : 'bg-[#FCE6E2] border border-nyakola-coral/40' }}" role="status">
                         <p class="font-bold">{{ $uploadReport['ok'] ? 'Pemeriksaan paket: lolos' : 'Pemeriksaan paket: belum lolos' }}
                             @if(! empty($uploadReport['counts']))<span class="font-normal text-nyakola-forest/70">· diagnostik {{ $uploadReport['counts']['diagnostik'] ?? 0 }}, latihan {{ $uploadReport['counts']['latihan'] ?? 0 }}, evaluasi {{ $uploadReport['counts']['evaluasi'] ?? 0 }}</span>@endif</p>
-                        @foreach($uploadReport['errors'] as $e)<p class="text-rose-900">✕ {{ $e }}</p>@endforeach
+                        @foreach($uploadReport['errors'] as $e)<p class="text-nyakola-forest">✕ {{ $e }}</p>@endforeach
                         @foreach($uploadReport['warnings'] as $w)<p class="text-nyakola-forest/80">• {{ $w }}</p>@endforeach
                     </div>
                 @elseif($check['report'] && ! empty($check['report']['warnings']))
@@ -117,11 +132,46 @@
 
                 <form method="POST" action="{{ route('mentor.studio.package', $module) }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
                     @csrf
-                    <input type="file" name="package" accept=".html,.htm" required class="text-sm file:mr-3 file:px-4 file:py-2 file:rounded-full file:border-0 file:bg-nyakola-forest file:text-nyakola-yellow file:font-bold">
-                    <button class="px-6 py-3 rounded-full nyakola-btn-primary text-sm shrink-0">{{ $hasPackage ? 'Unggah versi baru' : 'Unggah dan periksa' }}</button>
+                    <x-file-input name="package" accept=".html,.htm" required />
+                    <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm shrink-0">{{ $hasPackage ? 'Unggah versi baru' : 'Unggah dan periksa' }}</button>
                 </form>
-                @error('package')<p class="text-sm text-rose-800 font-semibold">{{ $message }}</p>@enderror
+                @error('package')<p class="text-sm text-nyakola-forest font-semibold">{{ $message }}</p>@enderror
                 <p class="text-xs text-nyakola-forest/55">Mengunggah ulang memperbarui soal dari paket. Soal yang kamu tambahkan di langkah 3 tetap tersimpan.</p>
+
+                @if($hasPackage)
+                    <div id="materi-pendalaman" class="scroll-mt-24 border-t border-nyakola-forest/10 pt-5 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Materi pendalaman</h3>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full {{ $extraStatus['complete'] ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-nyakola-forest/5 text-nyakola-forest/70' }}">
+                                {{ $extraStatus['complete'] ? '✓ Lengkap untuk '.count($extraStatus['topics']).' topik' : ($extraStatus['exists'] ? 'Belum memenuhi standar' : 'Belum ada') }}
+                            </span>
+                        </div>
+                        <p class="text-sm text-nyakola-forest/70 leading-relaxed">Tampil di halaman materi tiap topik sebagai <em>Baca lebih dalam</em>, <em>Contoh soal lain</em>, dan <em>Di sekitar kita</em>. Per topik: minimal {{ \App\Services\ExtraMaterial::MIN_SECTIONS }} bagian bacaan yang menjawab "mengapa", {{ \App\Services\ExtraMaterial::MIN_EXAMPLES }} contoh soal berlangkah, dan satu kaitan dengan kehidupan sehari-hari. Urutan topik sama dengan urutan di paket.</p>
+                        @if($extraStatus['exists'])
+                            <ul class="text-xs text-nyakola-forest/70 space-y-0.5">
+                                @foreach($extraStatus['topics'] as $k => $t)<li><span class="font-bold text-nyakola-fresh">{{ $roman[$k] ?? $k + 1 }}</span> {{ $t['sections'] }} bagian · {{ $t['examples'] }} contoh · {{ $t['life'] ? 'ada kaitan sehari-hari' : 'tanpa kaitan sehari-hari' }}</li>@endforeach
+                            </ul>
+                        @endif
+                        @if($extraReport)
+                            <div class="rounded-2xl p-4 space-y-1 text-sm {{ $extraReport['ok'] ? 'bg-nyakola-mint/40 border border-nyakola-fresh/30' : 'bg-[#FCE6E2] border border-nyakola-coral/40' }}" role="status">
+                                <p class="font-bold">{{ $extraReport['ok'] ? 'Materi pendalaman tersimpan' : 'Materi pendalaman ditolak' }}</p>
+                                @foreach($extraReport['errors'] as $e)<p>✕ {{ $e }}</p>@endforeach
+                                @foreach($extraReport['warnings'] as $w)<p class="text-nyakola-forest/80">• {{ $w }}</p>@endforeach
+                            </div>
+                        @endif
+                        @if($extraWritable)
+                            <form method="POST" action="{{ route('mentor.studio.extra', $module) }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                @csrf
+                                <x-file-input name="extra" accept=".json,application/json" required />
+                                <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm shrink-0">{{ $extraStatus['exists'] ? 'Ganti materi pendalaman' : 'Unggah materi pendalaman' }}</button>
+                            </form>
+                            @error('extra')<p class="text-sm text-nyakola-forest font-semibold">{{ $message }}</p>@enderror
+                            <p class="text-xs text-nyakola-forest/55">Format: lihat <a class="inline-flex items-center min-h-11 font-bold underline underline-offset-4" href="{{ route('mentor.studio.kit', 'contoh-materi-pendalaman') }}">contoh materi pendalaman Hukum Newton</a>. Teks boleh memakai &lt;b&gt;, &lt;i&gt;, &lt;sub&gt;, dan &lt;sup&gt;; tag lain dibuang.</p>
+                        @else
+                            <p class="text-xs text-nyakola-forest/60">Modul resmi ini memakai paket dari repo NYAKOLA, jadi materi pendalamannya dikelola di repo bersama paketnya.</p>
+                        @endif
+                    </div>
+                @endif
             </section>
 
             {{-- Langkah 3 --}}
@@ -147,10 +197,39 @@
                     Bentuk: @foreach(array_filter($bank['types']) as $t => $n){{ \App\Models\QuestionItem::TYPE_LABELS[$t] }} {{ $n }}@if(! $loop->last), @endif @endforeach.
                 </p>
 
+                {{-- Impor dari berkas --}}
+                @if($importReport)
+                    <div class="rounded-2xl p-4 space-y-1 text-sm {{ $importReport['ok'] ? 'bg-nyakola-mint/40 border border-nyakola-fresh/30' : 'bg-[#FCE6E2] border border-nyakola-coral/40' }}" role="status">
+                        <p class="font-bold">{{ $importReport['ok'] ? 'Impor selesai: '.$importReport['created'].' soal baru, '.$importReport['updated'].' diperbarui' : 'Impor ditolak, belum ada soal yang masuk' }}</p>
+                        @if(! $importReport['ok'])<p class="text-nyakola-forest/80">Satu berkas diimpor utuh atau tidak sama sekali, supaya kamu tidak perlu menebak soal mana yang sudah masuk.</p>@endif
+                        @foreach($importReport['errors'] as $e)<p>✕ {{ $e }}</p>@endforeach
+                    </div>
+                @endif
+                <details class="rounded-2xl bg-nyakola-cream/50 p-4 text-sm" @if($errors->has('bank')) open @endif>
+                    <summary class="cursor-pointer min-h-11 flex items-center font-bold text-nyakola-forest">Impor banyak soal dari berkas JSON</summary>
+                    <div class="mt-3 space-y-3">
+                        <p class="text-nyakola-forest/70 leading-relaxed">Pakai format bank soal NYAKOLA: satu berkas berisi <code>items</code>, dan tiap soal punya topik <code>t</code> (0 sampai {{ max(0, count($topics) - 1) }}, atau <code>null</code> untuk lintas topik), level C1–C6, pembahasan, dan alasan untuk setiap pengecoh. Mengunggah ulang berkas yang sama memperbarui soal, tidak menggandakannya.</p>
+                        <p class="flex flex-wrap gap-x-4">
+                            <a class="inline-flex items-center min-h-11 font-bold underline underline-offset-4" href="{{ route('mentor.studio.kit', 'format-bank-soal') }}">Panduan format dan aturan menulis soal</a>
+                            <a class="inline-flex items-center min-h-11 font-bold underline underline-offset-4" href="{{ route('mentor.studio.kit', 'contoh-bank-soal') }}">Contoh: bank soal Hukum Newton</a>
+                        </p>
+                        @if(count($topics))
+                            <form method="POST" action="{{ route('mentor.studio.questions.import', $module) }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
+                                @csrf
+                                <x-file-input name="bank" accept=".json,application/json" required />
+                                <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm shrink-0">Periksa dan impor</button>
+                            </form>
+                            @error('bank')<p class="text-sm text-nyakola-forest font-semibold">{{ $message }}</p>@enderror
+                        @else
+                            <p class="text-nyakola-forest/60">Unggah paket interaktif di langkah 2 dulu. Indeks topik soal mengikuti urutan topik di paket.</p>
+                        @endif
+                    </div>
+                </details>
+
                 {{-- Formulir soal --}}
                 <form x-show="adding" x-cloak method="POST" action="{{ route('mentor.studio.questions.store', $module) }}" class="rounded-2xl border-2 border-nyakola-forest/10 p-5 space-y-4">
                     @csrf
-                    @error('stem')<p class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-semibold">{{ $message }}</p>@enderror
+                    @error('stem')<p class="p-3 rounded-xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm font-semibold">{{ $message }}</p>@enderror
                     <div class="grid sm:grid-cols-4 gap-3">
                         <label class="space-y-1"><span class="text-xs font-bold">Bentuk</span>
                             <select name="type" x-model="type" class="w-full px-3 py-2.5 rounded-xl border border-nyakola-forest/15">
@@ -206,7 +285,7 @@
                         <label class="block space-y-1"><span class="text-xs font-bold">Tag konsep</span>
                             <input name="concept" value="{{ old('concept') }}" placeholder="mis. T2-resultan" class="w-full px-3 py-2.5 rounded-xl border border-nyakola-forest/15"></label>
                     </div>
-                    <button class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Simpan ke bank soal</button>
+                    <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Simpan ke bank soal</button>
                 </form>
 
                 {{-- Daftar soal --}}
@@ -225,7 +304,7 @@
                                     @if($item->cognitive_level)<span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ $item->cognitive_level }}{{ $item->is_hots ? ' · HOTS' : '' }}</span>@endif
                                     <span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ ['package' => 'Paket', 'nyakola' => 'Bank NYAKOLA', 'mentor' => 'Mentor', 'ai' => 'AI', 'legacy' => 'Lama'][$item->source] ?? $item->source }}</span>
                                     @if($item->review_status === 'unreviewed')<span class="px-2 py-0.5 rounded-full bg-nyakola-yellow/50">Perlu ditinjau</span>@endif
-                                    @if($item->review_status === 'rejected')<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">Ditolak</span>@endif
+                                    @if($item->review_status === 'rejected')<span class="px-2 py-0.5 rounded-full bg-[#FCE6E2] text-nyakola-forest">Ditolak</span>@endif
                                     @if($item->times_served)<span class="px-2 py-0.5 rounded-full bg-nyakola-forest/5">{{ (int) round($item->times_correct / $item->times_served * 100) }}% benar dari {{ $item->times_served }}×</span>@endif
                                 </p>
                                 <p class="text-sm text-nyakola-forest leading-relaxed">{{ \Illuminate\Support\Str::limit($item->stem, 240) }}</p>
@@ -236,7 +315,7 @@
                                     <form method="POST" action="{{ route('mentor.studio.questions.review', [$module, $item]) }}">@csrf<input type="hidden" name="decision" value="rejected"><button class="px-3 py-1.5 rounded-full bg-nyakola-forest/5 text-xs font-bold">Tolak</button></form>
                                 @endif
                                 @if($item->source !== 'package')
-                                    <form method="POST" action="{{ route('mentor.studio.questions.delete', [$module, $item]) }}" onsubmit="return confirm('Hapus soal ini dari bank?')">@csrf @method('DELETE')<button class="px-3 py-1.5 rounded-full text-xs font-bold text-rose-800 hover:bg-rose-50">Hapus</button></form>
+                                    <form method="POST" action="{{ route('mentor.studio.questions.delete', [$module, $item]) }}" onsubmit="return confirm('Hapus soal ini dari bank?')">@csrf @method('DELETE')<button class="px-3 py-1.5 rounded-full text-xs font-bold text-nyakola-forest hover:bg-[#FCE6E2]">Hapus</button></form>
                                 @endif
                             </div>
                         </li>
@@ -268,10 +347,10 @@
                     <li>Misi dengan jawaban salah lalu benar. Misi tidak boleh lulus hanya dengan menonton demo.</li>
                     <li>Pilihan benar dan salah pada soal, lalu periksa pembahasan dan alasan miskonsepsinya.</li>
                     <li>Muat ulang halaman di tengah topik: progres harus tetap ada.</li>
-                    <li>Kontrol CBM: 8 benar sangat yakin + 2 salah masih ragu memberi skor 80% dan indeks 85. Jika satu salah menjadi sangat yakin, indeks 83 dan muncul miskonsepsi kritis.</li>
+                    <li>Contoh hitungan keyakinan: 8 benar dengan "Sangat yakin" dan 2 salah dengan "Masih ragu" memberi skor 80% dan skor keyakinan 85. Bila satu jawaban salah dijawab "Sangat yakin", skor keyakinan turun menjadi 83 dan muncul <i>yakin tapi keliru</i>.</li>
                 </ul>
                 @if($hasPackage)
-                    <a href="{{ route('learn.player', $module->slug) }}" target="_blank" rel="noopener" class="inline-flex px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Buka pratinjau ↗</a>
+                    <a href="{{ route('learn.overview', $module->slug) }}" target="_blank" rel="noopener" class="inline-flex px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Buka pratinjau ↗</a>
                 @else
                     <p class="text-sm font-semibold text-nyakola-forest/60">Pratinjau tersedia setelah paket diunggah.</p>
                 @endif

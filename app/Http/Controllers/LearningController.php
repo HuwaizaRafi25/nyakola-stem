@@ -5,17 +5,19 @@ namespace App\Http\Controllers;
 use App\Models\AiChatLog;
 use App\Models\AssessmentAttempt;
 use App\Models\QuestionItem;
-use App\Models\Discussion;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
 use App\Services\AdaptiveMasteryService;
 use App\Services\Gamification;
+use App\Services\TopicFlow;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
 use App\Support\Confidence;
 use App\Support\DiagnosticGate;
+use App\Support\PackageContent;
+use App\Support\PackageScene;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -42,10 +44,6 @@ class LearningController extends Controller
             ? UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first()
             : null;
 
-        if ($module->isPackage()) {
-            return $this->packageOverview($module, $user, $progress, $isPreviewMode, $canManageModule);
-        }
-
         $relatedModules = Module::where('status', 'published')
             ->where('id', '!=', $module->id)
             ->where('grade', $module->grade)
@@ -63,6 +61,33 @@ class LearningController extends Controller
         $isOpen = DiagnosticGate::isOpen($module, $user, $progress);
         $title = $module->code.' · '.$module->title.' · NYAKOLA';
 
+        // Modul topik (asal paket): topik tampil sebagai bab, dengan status materi, misi, dan latihan per topik.
+        $isTopicModule = $module->isPackage();
+        $topicStatus = [];
+        $evaluationOpen = $isOpen;
+        $cekCount = $module->diagnostic_questions_count;
+        if ($isTopicModule) {
+            $flow = app(TopicFlow::class);
+            $cekCount = $flow->assessmentItems($module, 'pre')->count();
+            $state = $progress
+                ? $flow->normalise(json_decode((string) $progress->package_state_json, true) ?: [], $flow->topicCount($module))
+                : null;
+            foreach ($module->chapters as $chapter) {
+                $t = $state['topics'][$chapter->order_index - 1] ?? TopicFlow::emptyTopic();
+                $quiz = $flow->quizItems($module, $chapter->order_index - 1);
+                $checked = $quiz->filter(fn ($q) => ! empty(((array) ($t['quizChecked'] ?? []))[$q->external_id]))->count();
+                $topicStatus[$chapter->order_index] = [
+                    'done' => ! empty($t['learnDone']) && ! empty($t['missionPassed']) && ! empty($t['refChecked']) && $quiz->isNotEmpty() && $checked === $quiz->count(),
+                    'note' => collect([
+                        ! empty($t['learnDone']) ? 'Materi ✓' : 'Materi',
+                        ! empty($t['missionPassed']) ? 'Misi ✓' : 'Misi',
+                        'Latihan '.$checked.'/'.$quiz->count(),
+                    ])->implode(' · '),
+                ];
+            }
+            $evaluationOpen = $isOpen && ($user === null || $isPreviewMode || $flow->evaluationOpen($module, $user));
+        }
+
         return view('learn.overview', compact(
             'isOpen',
             'module',
@@ -75,7 +100,11 @@ class LearningController extends Controller
             'step',
             'bank',
             'attempts',
-            'title'
+            'title',
+            'isTopicModule',
+            'topicStatus',
+            'evaluationOpen',
+            'cekCount'
         ));
     }
 
@@ -103,9 +132,27 @@ class LearningController extends Controller
             return $this->backToDiagnostic($module);
         }
 
-        // Strip answer keys & misconception tags from client payload so answers never leak in HTML source
-        $safeQuestions = $module->diagnosticQuestions->map(function ($q) {
-            return [
+        // Kunci jawaban tidak pernah ikut ke HTML: hanya id, teks soal, dan teks pilihan.
+        $isTopicModule = $module->isPackage();
+        $evaluationLockedAt = null;
+        if ($isTopicModule) {
+            $flow = app(TopicFlow::class);
+            // Evaluasi modul topik menunggu misi mandiri di semua topik (syarat Paham yang sama). Staf selalu bisa mencoba.
+            if ($phase === 'post' && ! $isPreviewMode) {
+                $evaluationLockedAt = $user ? $flow->firstOpenMission($module, $user) : 1;
+            }
+            $source = $evaluationLockedAt === null ? $flow->assessmentItems($module, $phase)->values() : collect();
+            $safeQuestions = $source->map(fn ($q, $i) => [
+                'id' => $q->id,
+                'order_index' => $i + 1,
+                'question_text' => $q->stem,
+                'options_json' => collect($q->options_json ?? [])->map(fn ($opt) => [
+                    'key' => (string) ($opt['key'] ?? ''),
+                    'text' => (string) ($opt['text'] ?? ''),
+                ])->values()->all(),
+            ])->values();
+        } else {
+            $safeQuestions = $module->diagnosticQuestions->map(fn ($q) => [
                 'id' => $q->id,
                 'order_index' => $q->order_index,
                 'question_text' => $q->question_text,
@@ -113,10 +160,11 @@ class LearningController extends Controller
                     'key' => $opt['key'] ?? '',
                     'text' => $opt['text'] ?? '',
                 ])->values()->all(),
-            ];
-        })->values();
+            ])->values();
+        }
 
         $firstChapterOrder = $module->chapters->first()?->order_index ?? 1;
+        $firstUnitLabel = $isTopicModule ? 'Topik I' : 'Bab '.$firstChapterOrder;
 
         return view('learn.diagnostic', compact(
             'module',
@@ -126,8 +174,11 @@ class LearningController extends Controller
             'safeQuestions',
             'isPreviewMode',
             'canManageModule',
-            'firstChapterOrder'
-        ));
+            'firstChapterOrder',
+            'firstUnitLabel',
+            'isTopicModule',
+            'evaluationLockedAt'
+        ) + ['title' => ($phase === 'post' ? 'Evaluasi' : 'Cek awal').' · '.$module->code.' — NYAKOLA']);
     }
 
     public function submitDiagnostic(Request $request, string $slug)
@@ -140,6 +191,10 @@ class LearningController extends Controller
         $user = Auth::user();
         if (! $this->canAccessModule($module, $user)) {
             return response()->json(['status' => 'forbidden', 'message' => 'Modul belum diterbitkan.'], 403);
+        }
+
+        if ($module->isPackage()) {
+            return $this->submitTopicAssessment($request, $module, $user);
         }
 
         $data = $request->validate([
@@ -224,7 +279,7 @@ class LearningController extends Controller
                 'correct_option' => $q->correct_option,
                 'is_correct' => $isCorrect,
                 'quadrant' => $quadrant,
-                'quadrant_label' => $this->humanQuadrantLabel($quadrant),
+                'quadrant_label' => Confidence::LABELS[$quadrant],
                 'misconception_title' => $misTitle,
                 'explanation' => $q->scientific_explanation,
             ];
@@ -310,7 +365,7 @@ class LearningController extends Controller
 
             $rewards = app(Gamification::class);
             $rewards->award($user, "lama:{$module->id}:cek:$phase", $phase === 'post' ? 20 : 10, $phase === 'post' ? 'evaluasi' : 'cek',
-                ($phase === 'post' ? 'Evaluasi akhir ' : 'Cek titik mulai ').$module->code);
+                ($phase === 'post' ? 'Evaluasi ' : 'Cek awal ').$module->code);
             if (UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->value('mastery_level') === 'nyakola_tuntas') {
                 $rewards->award($user, "lama:{$module->id}:paham", 40, 'paham', "Paham: lulus evaluasi {$module->code}");
                 $rewards->grant($user, 'paham-pertama');
@@ -357,8 +412,12 @@ class LearningController extends Controller
             return $this->backToDiagnostic($module);
         }
 
+        $isTopicModule = $module->isPackage();
         $progress = null;
-        if ($user && ! $isPreviewMode) {
+        if ($user && ! $isPreviewMode && $isTopicModule) {
+            // Modul topik mencatat bacaan lewat tombol "Lanjut ke studio topik ini" (TopicStepController::read).
+            $progress = $this->progressFor($module, $user);
+        } elseif ($user && ! $isPreviewMode) {
             $progress = UserModuleProgress::firstOrCreate(
                 ['user_id' => $user->id, 'module_id' => $module->id],
                 ['last_chapter_order' => $chapter->order_index]
@@ -376,6 +435,23 @@ class LearningController extends Controller
         $prevChapter = $chapters->where('order_index', '<', $chapter->order_index)->last();
         $nextChapter = $chapters->where('order_index', '>', $chapter->order_index)->first();
 
+        $topicView = [];
+        if ($isTopicModule) {
+            $flow = app(TopicFlow::class);
+            $k = $chapter->order_index - 1;
+            $topicState = $user && ! $isPreviewMode ? $flow->topicState($module, $user, $k) : TopicFlow::emptyTopic();
+            $topicView = [
+                'topic' => $chapter->clientContent(),
+                'topicNumber' => $chapter->order_index,
+                'topicState' => $topicState,
+                'quizItems' => $flow->quizItems($module, $k),
+                'quizOpen' => $isPreviewMode || ($user !== null && TopicFlow::quizOpen($topicState)),
+                'quizLockedText' => $user === null
+                    ? 'Masuk atau daftar dulu supaya misi dan jawaban latihanmu tersimpan.'
+                    : TopicStepController::QUIZ_LOCKED,
+            ];
+        }
+
         return view('learn.chapter', compact(
             'module',
             'chapters',
@@ -385,8 +461,9 @@ class LearningController extends Controller
             'user',
             'progress',
             'isPreviewMode',
-            'canManageModule'
-        ));
+            'canManageModule',
+            'isTopicModule'
+        ) + $topicView + ['title' => $chapter->title.' · '.$module->code.' — NYAKOLA']);
     }
 
     public function trackTime(Request $request, string $slug)
@@ -420,6 +497,11 @@ class LearningController extends Controller
         $module = Module::with(['chapters' => fn ($q) => $q->orderBy('order_index')])
             ->where('slug', $slug)
             ->firstOrFail();
+
+        // Modul topik (asal paket) memakai kerangka Studio NYAKOLA yang sama, satu topik per kunjungan.
+        if ($module->isPackage()) {
+            return $this->topicStudio($module);
+        }
 
         /** @var User|null $user */
         $user = Auth::user();
@@ -459,12 +541,135 @@ class LearningController extends Controller
             'isPreviewMode',
             'canManageModule',
             'firstChapterOrder'
-        ));
+        ) + ['title' => ($isPreviewMode ? 'Pratinjau studio' : 'Studio').' · '.$module->code.' — NYAKOLA']);
+    }
+
+    /**
+     * Studio NYAKOLA untuk satu topik modul topik: adegan paket di panggung (iframe mode adegan), langkah
+     * Amati → Uji A → Uji B → Bandingkan → Misi → Refleksi di panel kanan, dinilai lewat endpoint TopicStepController.
+     */
+    private function topicStudio(Module $module)
+    {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if (! $this->canAccessModule($module, $user)) {
+            return redirect()->route('modules.index')->with('status', 'Modul tersebut belum diterbitkan untuk umum.');
+        }
+
+        $flow = app(TopicFlow::class);
+        $titles = $module->topicTitles();
+        $topicNumber = (int) request()->query('topik', 1);
+        abort_if($topicNumber < 1 || $topicNumber > count($titles), 404);
+
+        $isPreviewMode = $user !== null && $user->isStaff();
+        $canManageModule = $user !== null && ($user->isAdmin() || ($user->isMentor() && $module->author_id === $user->id));
+        $progress = $this->progressFor($module, $user);
+        if (! DiagnosticGate::isOpen($module, $user, $progress)) {
+            return $this->backToDiagnostic($module);
+        }
+
+        $k = $topicNumber - 1;
+        $chapter = $module->chapters->firstWhere('order_index', $topicNumber);
+        $content = $chapter?->clientContent() ?? [];
+        $studio = is_array($content['studio'] ?? null) ? $content['studio'] : [];
+        $writes = TopicFlow::writes($user);
+        $state = $writes ? $flow->topicState($module, $user, $k) : TopicFlow::emptyTopic();
+        $feedback = $flow->answered($module, $k, $state);
+        $statuses = $flow->topicStatuses($module, $user);
+
+        $videos = collect(is_array($module->video_choreography_json) ? $module->video_choreography_json : [])
+            ->filter(fn ($v) => is_array($v) && (int) ($v['topic'] ?? -1) === $k && is_string($v['src'] ?? null)
+                && str_starts_with(ltrim($v['src'], '/'), 'videos/') && is_file(public_path(ltrim($v['src'], '/'))))
+            ->map(fn ($v) => [
+                'title' => (string) ($v['title'] ?? 'Video pengiring'),
+                'src' => asset(ltrim($v['src'], '/')),
+                'caption' => (string) ($v['caption'] ?? ''),
+                'by' => (string) ($v['video_by'] ?? $module->video_mentor_name ?? ''),
+            ])->values()->all();
+
+        $pred = $studio['pred'] ?? ['q' => '', 'opts' => []];
+        $tests = $studio['tests'] ?? [];
+        $cmp = $studio['cmp'] ?? ['q' => '', 'opts' => []];
+        $ref = $studio['ref'] ?? ['q' => '', 'opts' => []];
+        $mission = $studio['mission'] ?? ['title' => '', 'task' => '', 'control' => ['type' => 'custom']];
+        $control = $mission['control'] ?? ['type' => 'custom'];
+        // Isi Alpine Studio: alamat langkah, keadaan siswa, dan kalimat tujuan per langkah. Tanpa kunci jawaban.
+        $cfg = [
+            'slug' => $module->slug,
+            'code' => $module->code,
+            'title' => $module->title,
+            'topic' => $topicNumber,
+            'topicTitle' => $titles[$k] ?? '',
+            'sceneUrl' => PackageScene::url($module, $user, $topicNumber),
+            'writes' => $writes,
+            'mustRead' => $writes && empty($state['learnDone']),
+            'preview' => $isPreviewMode,
+            'state' => [
+                'pred' => $state['pred'] ?? null,
+                'trialA' => $state['trialA'] ?? null,
+                'trialB' => $state['trialB'] ?? null,
+                'cmpChecked' => (bool) ($state['cmpChecked'] ?? false),
+                'missionPassed' => (bool) ($state['missionPassed'] ?? false),
+                'missionTries' => (int) ($state['missionTries'] ?? 0),
+                'missionVal' => $state['missionVal'] ?? null,
+                'refChecked' => (bool) ($state['refChecked'] ?? false),
+            ],
+            'feedback' => $feedback,
+            'predCount' => count($pred['opts'] ?? []),
+            'control' => $control,
+            'goals' => [
+                'amati' => PackageContent::plain($pred['q'] ?? '') ?: 'Amati adegannya, lalu tebak apa yang akan terjadi.',
+                'A' => PackageContent::plain($tests['A']['desc'] ?? '') ?: 'Jalankan Uji A dan catat angkanya.',
+                'B' => PackageContent::plain($tests['B']['desc'] ?? '') ?: 'Jalankan Uji B dan catat angkanya.',
+                'bandingkan' => PackageContent::plain($cmp['q'] ?? '') ?: 'Bandingkan hasil Uji A dan Uji B.',
+                'misi' => PackageContent::plain($mission['task'] ?? '') ?: 'Selesaikan misi dengan pilihanmu sendiri.',
+                'refleksi' => PackageContent::plain($ref['q'] ?? '') ?: 'Jelaskan apa yang kamu temukan.',
+                'selesai' => 'Studio topik ini selesai. Lanjutkan ke langkah berikutnya.',
+            ],
+            'videos' => $videos,
+            'urls' => [
+                'predict' => route('learn.topic.predict', [$module->slug, $topicNumber]),
+                'trialA' => route('learn.topic.trial', [$module->slug, $topicNumber, 'A']),
+                'trialB' => route('learn.topic.trial', [$module->slug, $topicNumber, 'B']),
+                'compare' => route('learn.topic.compare', [$module->slug, $topicNumber]),
+                'mission' => route('learn.topic.mission', [$module->slug, $topicNumber]),
+                'reflect' => route('learn.topic.reflect', [$module->slug, $topicNumber]),
+            ],
+            'origin' => request()->getSchemeAndHttpHost(),
+        ];
+
+        $chatLogs = ($user && ! $isPreviewMode)
+            ? AiChatLog::where('user_id', $user->id)->where('module_id', $module->id)->oldest()->take(20)->get()
+            : collect();
+
+        return view('learn.topic-studio', [
+            'title' => ($isPreviewMode ? 'Pratinjau studio' : 'Studio').' · Topik '.(['I', 'II', 'III', 'IV', 'V', 'VI'][$topicNumber - 1] ?? $topicNumber).' · '.$module->code.' — NYAKOLA',
+            'cfg' => $cfg,
+            'module' => $module,
+            'user' => $user,
+            'topicNumber' => $topicNumber,
+            'titles' => $titles,
+            'content' => $content,
+            'studio' => $studio,
+            'state' => $state,
+            'feedback' => $feedback,
+            'statuses' => $statuses,
+            'videos' => $videos,
+            'chatLogs' => $chatLogs,
+            'isPreviewMode' => $isPreviewMode,
+            'canManageModule' => $canManageModule,
+            'writes' => $writes,
+            'evaluationOpen' => $writes ? $flow->evaluationOpen($module, $user) : true,
+        ]);
     }
 
     public function completeMission(Request $request, string $slug)
     {
         $module = Module::where('slug', $slug)->firstOrFail();
+
+        if ($module->isPackage()) {
+            return response()->json(['ok' => false, 'status' => 'package', 'message' => 'Modul ini dipelajari di pemutar paket.'], 409);
+        }
         /** @var User|null $user */
         $user = Auth::user();
         if (! $this->canAccessModule($module, $user)) {
@@ -475,7 +680,7 @@ class LearningController extends Controller
             return response()->json([
                 'ok' => true,
                 'status' => 'preview',
-                'message' => 'Mode Pratinjau Mentor/Admin: progres siswa tidak dicatat.',
+                'message' => 'Pratinjau staf: progres siswa tidak dicatat.',
                 'redirect' => route('learn.overview', $module->slug),
             ]);
         }
@@ -528,16 +733,16 @@ class LearningController extends Controller
                 );
 
                 $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:28px;color:#123F30;border-radius:16px;">'
-                    .'<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">PENCAPAIAN MISI LABORATORIUM NYAKOLA</p>'
-                    .'<h2 style="margin:0 0 12px;">Misi '.e($module->code).' Berhasil Dituntaskan</h2>'
-                    .'<p style="line-height:1.7;margin:0 0 14px;">Selamat, <strong>'.e($user->name).'</strong>! Kamu telah membuktikan pemahamanmu secara langsung melalui eksperimen simulasi pada modul <strong>'.e($module->title).'</strong>.</p>'
-                    .'<p style="font-size:13px;color:#398B60;margin:0;">Langkah berikutnya: bagikan pengamatanmu di Ruang Karsa dan tuntaskan Evaluasi Akhir untuk meraih predikat Nyakola Tuntas.</p>'
+                    .'<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">MISI MANDIRI NYAKOLA</p>'
+                    .'<h2 style="margin:0 0 12px;">Misi '.e($module->code).' selesai</h2>'
+                    .'<p style="line-height:1.7;margin:0 0 14px;">Selamat, <strong>'.e($user->name).'</strong>! Kamu membuktikan pemahamanmu langsung di studio modul <strong>'.e($module->title).'</strong>.</p>'
+                    .'<p style="font-size:13px;color:#398B60;margin:0;">Langkah berikutnya: kerjakan Evaluasi untuk status Paham. Ada yang masih mengganjal? Tanyakan di Balai Karsa.</p>'
                     .'</div>';
 
                 NyakolaSystemService::sendAndLogEmail(
                     $user,
                     'spaced_repetition_report',
-                    "[NYAKOLA] Misi Laboratorium {$module->code} Tuntas",
+                    "[NYAKOLA] Misi mandiri {$module->code} selesai",
                     $html
                 );
             }
@@ -546,113 +751,9 @@ class LearningController extends Controller
         return response()->json([
             'ok' => true,
             'status' => 'ok',
-            'message' => 'Misi simulasi berhasil dituntaskan! Mengarahkan ke Evaluasi Akhir...',
+            'message' => 'Misi selesai! Membuka Evaluasi…',
             'redirect' => route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']),
         ]);
-    }
-
-    public function discussion(string $slug)
-    {
-        $module = Module::with(['chapters' => fn ($q) => $q->orderBy('order_index')])
-            ->where('slug', $slug)
-            ->firstOrFail();
-
-        /** @var User|null $user */
-        $user = Auth::user();
-        if (! $this->canAccessModule($module, $user)) {
-            return redirect()->route('modules.index')->with('status', 'Modul tersebut belum diterbitkan untuk umum.');
-        }
-
-        $isPreviewMode = $user !== null && $user->isStaff();
-        $canManageModule = $user !== null && ($user->isAdmin() || ($user->isMentor() && $module->author_id === $user->id));
-        $discussions = $module->discussions()->with(['user', 'replies.user'])->get();
-
-        return view('learn.discussion', compact('module', 'user', 'discussions', 'isPreviewMode', 'canManageModule'));
-    }
-
-    public function postDiscussion(Request $request, string $slug)
-    {
-        /** @var User $user */
-        $user = Auth::user();
-        $module = Module::where('slug', $slug)->firstOrFail();
-
-        if (! $this->canAccessModule($module, $user)) {
-            abort(403, 'Modul belum diterbitkan.');
-        }
-
-        $data = $request->validate([
-            'body' => ['required', 'string', 'min:6', 'max:1200'],
-            'parent_id' => ['nullable', 'integer', 'exists:discussions,id'],
-        ]);
-
-        $parent = null;
-        if (! empty($data['parent_id'])) {
-            $parent = Discussion::with('user')->where('id', $data['parent_id'])->where('module_id', $module->id)->first();
-            if (! $parent) {
-                return back()->withErrors(['body' => 'Komentar tujuan tidak ditemukan pada modul ini.'])->withInput();
-            }
-        }
-
-        $discussion = Discussion::create([
-            'module_id' => $module->id,
-            'user_id' => $user->id,
-            'parent_id' => $parent?->id,
-            'body' => $data['body'],
-            'is_mentor_verified' => $user->isMentor() && $module->author_id === $user->id,
-            'upvotes' => 1,
-        ]);
-
-        NyakolaSystemService::logActivity(
-            $user,
-            'discussion.posted',
-            "{$user->name} mengirim tanggapan pada Ruang Karsa modul {$module->code}.",
-            'Discussion',
-            $discussion->id
-        );
-
-        if ($parent && $user->isMentor() && $parent->user && $parent->user->id !== $user->id) {
-            $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;border-radius:14px;">'
-                . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">BALASAN MENTOR DI RUANG KARSA</p>'
-                . '<h2 style="margin:0 0 10px;">' . e($user->name) . ' Menanggapi Diskusimu</h2>'
-                . '<p style="background:#FFFDF8;padding:14px;border-left:4px solid #398B60;border-radius:8px;line-height:1.6;">' . e($data['body']) . '</p>'
-                . '<p style="font-size:12px;color:#398B60;margin:12px 0 0;">Modul: ' . e($module->code . ' — ' . $module->title) . '</p>'
-                . '</div>';
-
-            NyakolaSystemService::sendAndLogEmail(
-                $parent->user,
-                'mentor_reply',
-                "[NYAKOLA] Mentor {$user->name} Membalas Diskusimu di {$module->code}",
-                $html
-            );
-        }
-
-        $totalComments = $module->allDiscussions()->count();
-        if (($totalComments - (int) $module->last_summarized_count) >= 3) {
-            $this->generateDiscussionSummary($module);
-        }
-
-        return back()->with('status', 'Tanggapanmu berhasil ditambahkan ke Ruang Karsa.');
-    }
-
-    public function upvoteDiscussion(Discussion $discussion)
-    {
-        /** @var User $user */
-        $user = Auth::user();
-        $discussion->loadMissing('module');
-        if (! $discussion->module || ! $this->canAccessModule($discussion->module, $user)) {
-            abort(403, 'Tidak dapat mengapresiasi diskusi pada modul ini.');
-        }
-
-        $upvoted = session('upvoted_discussions', []);
-        if (in_array($discussion->id, $upvoted, true)) {
-            return back()->with('status', 'Apresiasi diskusi ini sudah tercatat pada sesi ini.');
-        }
-
-        $discussion->increment('upvotes');
-        $upvoted[] = $discussion->id;
-        session(['upvoted_discussions' => $upvoted]);
-
-        return back()->with('status', 'Apresiasi diskusi berhasil ditambahkan.');
     }
 
     public function askBaraAi(Request $request, string $slug)
@@ -696,6 +797,10 @@ class LearningController extends Controller
                 ->values()
             : collect();
 
+        $mastery = (! $isPreviewMode
+            ? app(AdaptiveMasteryService::class)->summary($user, $module, $module->topicTitles(), $module->isPackage() ? 'Topik' : 'Bab')
+            : null) ?? 'belum ada data';
+
         $simJson = json_encode($simState);
         $chapterContext = $module->chapters
             ->map(fn ($ch) => "Bab {$ch->order_index} ({$ch->title}): {$ch->key_takeaway}")
@@ -709,7 +814,8 @@ class LearningController extends Controller
             .'3. Jangan gunakan emoji. Gunakan Bahasa Indonesia alami dan jernih. '
             ."4. Rujuk angka simulasi siswa saat ini bila relevan: {$simJson}. "
             ."5. Modul: {$module->code} — {$module->title}. Ringkasan bab: {$chapterContext}. "
-            ."6. Profil belajar: {$profileJson}. Riwayat miskonsepsi: {$misconceptions}.";
+            ."6. Profil belajar: {$profileJson}. Riwayat miskonsepsi: {$misconceptions}. "
+            ."7. Penguasaan per bab menurut jawaban siswa sejauh ini: {$mastery}. Bila pertanyaan menyentuh bab yang perlu diperkuat atau pernah diyakini keliru, luruskan konsep dasarnya lebih dulu dengan contoh sehari-hari. Jangan menyebut angka penguasaan ini kepada siswa.";
 
         [$reply, $usedFallback] = $this->callGeminiSocratic($systemPrompt, $userMessage, $module, $simState, $history);
 
@@ -740,100 +846,7 @@ class LearningController extends Controller
         ]);
     }
 
-    public function summarizeDiscussion(string $slug)
-    {
-        /** @var User $user */
-        $user = Auth::user();
-        $module = Module::where('slug', $slug)->firstOrFail();
-
-        if (! $this->canAccessModule($module, $user)) {
-            abort(403, 'Modul belum diterbitkan.');
-        }
-
-        $this->generateDiscussionSummary($module);
-
-        return back()->with('status', 'Ringkasan Kilas Karsa berhasil diperbarui.');
-    }
-
-    protected function generateDiscussionSummary(Module $module): void
-    {
-        $totalCount = $module->allDiscussions()->count();
-        $comments = $module->allDiscussions()->with('user')->latest()->take(15)->get();
-        $compiled = $comments->map(fn ($c) => ($c->user->name ?? 'Pelajar').': '.$c->body)->implode("\n");
-        $summary = $module->ai_discussion_summary_json;
-
-        if ($comments->count() > 0) {
-            $prompt = "Rangkum diskusi pelajar berikut pada modul {$module->title} tanpa emoji:\n{$compiled}\n\n"
-                ."Kembalikan JSON murni dengan 3 key: 'intisari' (2 kalimat), 'perspektif_terbaik' (1-2 kalimat menyebut nama penulis argumen paling tajam), dan 'pertanyaan_pemicu' (1 pertanyaan kritis lanjutan).";
-
-            $raw = NyakolaSystemService::callGemini(
-                [['role' => 'user', 'parts' => [['text' => $prompt]]]],
-                null,
-                true,
-                0.4,
-                400
-            );
-
-            if ($raw) {
-                $decoded = json_decode($raw, true);
-                if (is_array($decoded) && isset($decoded['intisari'])) {
-                    $summary = $decoded;
-                }
-            }
-        }
-
-        if (empty($summary)) {
-            $latest = $comments->first();
-            $author = $latest?->user?->name ?? 'Pelajar Nyakola';
-            $summary = [
-                'intisari' => "Terdapat {$totalCount} tanggapan aktif yang menghubungkan hasil eksperimen studio simulasi dengan efisiensi nyata sistem {$module->title} di lapangan.",
-                'perspektif_terbaik' => "{$author} memberikan catatan penting mengenai pengaruh perubahan parameter fisik terhadap kestabilan keluaran energi.",
-                'pertanyaan_pemicu' => 'Bagaimana strategi rancangan paling tepat bila sistem ini dipasang pada wilayah desa dengan fluktuasi cuaca ekstrem?',
-            ];
-        }
-
-        $module->update([
-            'ai_discussion_summary_json' => $summary,
-            'last_summarized_count' => $totalCount,
-        ]);
-    }
-
     /** Halaman depan modul paket: apa yang dipelajari, apa yang akan dikuasai, dan langkahmu sekarang. */
-    protected function packageOverview(Module $module, ?User $user, ?UserModuleProgress $progress, bool $isPreviewMode, bool $canManageModule)
-    {
-        $bank = QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')
-            ->selectRaw('count(*) as total, sum(case when is_hots then 1 else 0 end) as hots')
-            ->first();
-
-        $attempts = $user && ! $isPreviewMode
-            ? AssessmentAttempt::where('user_id', $user->id)->where('module_id', $module->id)->where('status', 'submitted')
-                ->latest('submitted_at')->take(5)->get()
-            : collect();
-
-        $step = $user && $user->isStudent() ? app(LearningJourney::class)->moduleStep($module, $progress) : null;
-        $state = $progress ? (json_decode((string) $progress->package_state_json, true) ?: []) : [];
-
-        $neighbours = Module::where('status', 'published')
-            ->where('grade', $module->grade)->where('strand', $module->strand)
-            ->orderBy('code')->get(['id', 'slug', 'code', 'title']);
-        $index = $neighbours->search(fn ($m) => $m->id === $module->id);
-
-        return view('learn.package-overview', [
-            'module' => $module,
-            'user' => $user,
-            'progress' => $progress,
-            'state' => $state,
-            'step' => $step,
-            'bank' => ['total' => (int) ($bank->total ?? 0), 'hots' => (int) ($bank->hots ?? 0)],
-            'attempts' => $attempts,
-            'isPreviewMode' => $isPreviewMode,
-            'canManageModule' => $canManageModule,
-            'prevModule' => $index !== false && $index > 0 ? $neighbours[$index - 1] : null,
-            'nextModule' => $index !== false ? $neighbours->get($index + 1) : null,
-            'title' => $module->code.' · '.$module->title.' · NYAKOLA',
-        ]);
-    }
-
     /** Panduan cara belajar sudah tampil di akun ini; jangan muncul otomatis lagi. */
     public function guideSeen(Request $request)
     {
@@ -860,19 +873,7 @@ class LearningController extends Controller
 
     protected function canAccessModule(Module $module, ?User $user): bool
     {
-        if ($module->status === 'published') {
-            return true;
-        }
-
-        if (! $user) {
-            return false;
-        }
-
-        if ($user->isAdmin()) {
-            return true;
-        }
-
-        return $user->isMentor() && $module->author_id === $user->id;
+        return $module->isOpenTo($user);
     }
 
     protected function verifyMissionState(Module $module, array $simState): bool
@@ -937,8 +938,40 @@ class LearningController extends Controller
     {
         $q = mb_strtolower($userMessage);
 
+        $topic = $module->isPackage() ? $this->fallbackTopic($module, $simState) : null;
+
         if (preg_match('/\b(halo|hai|hi|pagi|siang|sore|malam|siapa kamu|kenalan)\b/u', $q)) {
-            return "Halo! Aku Bara, teman belajarmu di modul {$module->title}. Kamu bisa menanyakan fenomena fisika di balik panel, cara mencapai target misi, arti kurva, atau perubahan angka saat menggeser slider di studio ini. Bagian mana yang paling membuatmu penasaran sekarang?";
+            $about = match (true) {
+                $topic !== null => "Sekarang kamu di Topik {$topic['roman']} · {$topic['title']}. Kamu bisa menanyakan rumusnya, arti angka di studio, alasan di balik hasil Uji A dan Uji B, atau cara menyelesaikan misi.",
+                $module->engine_type === 'solar_pv_3d' => 'Kamu bisa menanyakan fenomena fisika di balik panel, cara mencapai target misi, arti kurva, atau perubahan angka saat menggeser slider di studio ini.',
+                default => 'Kamu bisa menanyakan konsep di modul ini, cara mencapai target misi, arti kurva, atau perubahan angka saat menggeser slider di studio ini.',
+            };
+
+            return "Halo! Aku Bara, teman belajarmu di modul {$module->title}. {$about} Bagian mana yang paling membuatmu penasaran sekarang?";
+        }
+
+        if ($topic !== null) {
+            $where = "Topik {$topic['roman']} · {$topic['title']}";
+            if ($topic['formula'] !== '' && preg_match('/rumus|hitung|persamaan|formula/u', $q)) {
+                return trim("Rumus kunci {$where} adalah {$topic['formula']}. {$topic['formula_desc']}").' Coba pakai rumus itu pada angka di bawah adegan studio. Apakah hasil hitunganmu sama dengan angka yang tampil?';
+            }
+            if ($topic['mission'] !== '' && preg_match('/misi|target|lulus|batas/u', $q)) {
+                return "Misinya: {$topic['mission']} Tulis dulu setiap batas yang harus dipenuhi, lalu ubah nilainya sedikit demi sedikit sambil membaca angka di bawah adegan. Batas mana yang paling sulit kamu penuhi sekarang?";
+            }
+
+            $readings = trim(implode(' ', array_filter([
+                $topic['uji_a'] !== '' ? "Hasil Uji A-mu: {$topic['uji_a']}." : '',
+                $topic['uji_b'] !== '' ? "Hasil Uji B-mu: {$topic['uji_b']}." : '',
+            ])));
+            $lines = array_filter([
+                "Pertanyaanmu tentang \"{$userMessage}\" ada di {$where}.",
+                $readings,
+                $topic['takeaway'] !== '' ? "Inti topik ini: {$topic['takeaway']}" : '',
+                $topic['misconception'] !== '' ? "Hati-hati dengan salah paham yang sering muncul: {$topic['misconception']}" : '',
+                'Coba ubah satu hal saja di studio, lalu bandingkan angkanya dengan hasil tadi. Apa yang berubah, dan mengapa?',
+            ]);
+
+            return implode(' ', $lines);
         }
 
         if ($module->engine_type === 'solar_pv_3d') {
@@ -992,14 +1025,86 @@ class LearningController extends Controller
         return "Menanggapi pertanyaanmu tentang \"{$userMessage}\" pada modul {$module->title}, coba uji hipotesismu langsung dengan menggeser satu variabel input di panel kendali sambil menahan variabel lain tetap stabil. Perhatikan perubahan angka keluaran dan grafiknya: apakah hubungannya naik sebanding lurus atau menunjukkan titik batas tertentu?";
     }
 
-    protected function humanQuadrantLabel(string $quadrant): string
+    /**
+     * Bahan jawaban Bara tanpa Gemini di modul topik: isi topik yang sedang dibuka di studio.
+     * Petunjuk misi sengaja tidak dipakai supaya Bara menuntun, bukan memberi jawaban.
+     *
+     * @return array{roman: string, title: string, formula: string, formula_desc: string, takeaway: string, misconception: string, mission: string, uji_a: string, uji_b: string}|null
+     */
+    private function fallbackTopic(Module $module, array $simState): ?array
     {
-        return match ($quadrant) {
-            'mastery' => 'Pemahaman Kokoh',
-            'lucky_guess' => 'Tepat, Namun Masih Ragu',
-            'knowledge_gap' => 'Topik Baru untuk Dipelajari',
-            'critical_misconception' => 'Perlu Diuji Ulang di Simulasi',
-        };
+        $chapters = $module->chapters->sortBy('order_index')->values();
+        if ($chapters->isEmpty()) {
+            return null;
+        }
+        $k = max(1, min($chapters->count(), (int) ($simState['topik'] ?? 1)));
+        $chapter = $chapters[$k - 1];
+        $content = $chapter->content();
+        $plain = fn ($value) => is_string($value) ? trim(PackageContent::plain($value)) : '';
+        $said = fn ($value) => is_string($value) ? mb_substr(trim(strip_tags($value)), 0, 160) : '';
+
+        return [
+            'roman' => ['I', 'II', 'III', 'IV', 'V', 'VI'][$k - 1] ?? (string) $k,
+            'title' => (string) $chapter->title,
+            'formula' => $plain($content['formula'] ?? null),
+            'formula_desc' => $plain($content['formula_desc'] ?? null),
+            'takeaway' => $plain($content['takeaway'] ?? null),
+            'misconception' => $plain($content['misconception'] ?? null),
+            'mission' => $plain($content['studio']['mission']['task'] ?? null),
+            'uji_a' => $said($simState['uji_a'] ?? null),
+            'uji_b' => $said($simState['uji_b'] ?? null),
+        ];
+    }
+
+    /** Cek awal dan Evaluasi modul topik: soal paket, dinilai server lewat TopicFlow. Bentuk jawabannya sama dengan modul bab. */
+    private function submitTopicAssessment(Request $request, Module $module, ?User $user)
+    {
+        $phase = $request->validate(['phase' => ['required', 'in:pre,post']])['phase'];
+        $flow = app(TopicFlow::class);
+        $items = $flow->assessmentItems($module, $phase);
+
+        $data = $request->validate([
+            'answers' => ['required', 'array'],
+            'answers.*' => ['required', 'string', 'max:2'],
+            'confidences' => ['required', 'array'],
+            'confidences.*' => ['required', 'in:low,medium,high'],
+        ]);
+        foreach ($data['answers'] as $id => $answer) {
+            $item = $items->get((int) $id);
+            $keys = collect($item?->options_json ?? [])->pluck('key')->map(fn ($k) => (string) $k)->all();
+            if (! $item || ! in_array($answer, $keys, true)) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['answers' => 'Ada jawaban yang tidak cocok dengan soal modul ini. Muat ulang halaman lalu coba lagi.']);
+            }
+        }
+
+        $isPreviewMode = $user !== null && $user->isStaff();
+        $progress = $this->progressFor($module, $user);
+        if ($phase === 'post' && ! DiagnosticGate::isOpen($module, $user, $progress)) {
+            return response()->json(['status' => 'locked', 'message' => DiagnosticGate::MESSAGE], 403);
+        }
+        if ($phase === 'post' && ! $isPreviewMode && ! ($user && $flow->evaluationOpen($module, $user))) {
+            return response()->json(['status' => 'locked', 'message' => TopicFlow::EVALUATION_LOCKED], 403);
+        }
+
+        $previousPreScore = $progress?->pre_score;
+        $result = $flow->assessment($module, $user, $phase === 'post' ? 'post' : 'diag', $items, $data['answers'], $data['confidences']);
+        if (! $user && $phase === 'pre') {
+            DiagnosticGate::rememberForGuest($module);
+        }
+
+        return response()->json([
+            'status' => 'ok',
+            'preview_mode' => $isPreviewMode,
+            'phase' => $phase,
+            'score' => $result['score'],
+            'previous_pre_score' => $previousPreScore,
+            'cbm_index' => $result['cbm'],
+            'correct_count' => $result['correct_count'],
+            'total_questions' => $result['total'],
+            'detected_misconceptions' => $result['critical'],
+            'email_dispatched' => false,
+            'feedback' => $result['feedback'],
+        ]);
     }
 
     protected function dispatchSpacedRepetitionEmail(
@@ -1010,7 +1115,7 @@ class LearningController extends Controller
         ?int $preScore,
         array $misconceptionTitles
     ): void {
-        $phaseTitle = $phase === 'post' ? 'Evaluasi Akhir' : 'Pemetaan Awal';
+        $phaseTitle = $phase === 'post' ? 'Evaluasi' : 'Cek awal';
         $takeaway = $module->chapters->first()?->key_takeaway ?? $module->summary;
 
         $deltaHtml = '';
@@ -1027,17 +1132,17 @@ class LearningController extends Controller
                 $items .= '<li style="margin-bottom:6px;">' . e($t) . '</li>';
             }
             $reviewBlock = '<div style="background:#FFFDF8;border-left:4px solid #FED13A;padding:14px 16px;border-radius:10px;margin:16px 0;">'
-                . '<strong>Catatan untuk Kamu Buktikan di Studio Simulasi:</strong><ul style="margin:8px 0 0;padding-left:18px;">' . $items . '</ul></div>';
+                . '<strong>Coba buktikan lagi di studio:</strong><ul style="margin:8px 0 0;padding-left:18px;">' . $items . '</ul></div>';
         }
 
         $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:28px;color:#123F30;border-radius:16px;">'
-            . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">RAPOR BELAJAR & SPACED REPETITION NYAKOLA</p>'
+            . '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#398B60;font-weight:700;margin:0 0 8px;">RAPOR BELAJAR NYAKOLA</p>'
             . '<h2 style="margin:0 0 12px;">Hasil ' . $phaseTitle . ' — ' . e($module->code . ': ' . $module->title) . '</h2>'
-            . '<p style="line-height:1.7;margin:0 0 12px;">Halo <strong>' . e($user->name) . '</strong>, terima kasih telah meluangkan waktu memetakan pemahamanmu. Skor akurasimu pada sesi ini adalah <strong>' . $score . '%</strong>.</p>'
+            . '<p style="line-height:1.7;margin:0 0 12px;">Halo <strong>' . e($user->name) . '</strong>, terima kasih sudah mengerjakan soalnya. Skormu kali ini <strong>' . $score . '%</strong>.</p>'
             . $deltaHtml
             . $reviewBlock
             . '<div style="background:#E9F2DF;padding:16px;border-radius:12px;margin:16px 0;">'
-            . '<strong>Pengingat Kurva Lupa (Tinjau Ulang dalam 3 Hari):</strong><br>'
+            . '<strong>Ingat lagi dalam 3 hari:</strong><br>'
             . '<span style="line-height:1.6;">' . e($takeaway) . '</span>'
             . '</div>'
             . '<p style="font-size:13px;color:#398B60;margin:0;">Cikaracak ninggang batu, laun-laun jadi legok.</p>'
@@ -1046,7 +1151,7 @@ class LearningController extends Controller
         NyakolaSystemService::sendAndLogEmail(
             $user,
             'spaced_repetition_report',
-            "[NYAKOLA] Rapor {$phaseTitle} {$module->code} & Pengingat Memori",
+            "[NYAKOLA] Rapor {$phaseTitle} {$module->code}",
             $html
         );
     }

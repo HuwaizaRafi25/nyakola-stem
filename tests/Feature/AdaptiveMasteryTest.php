@@ -4,6 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\AssessmentAttempt;
 use App\Models\DiagnosticQuestion;
+use App\Models\ForumCategory;
+use App\Models\ForumReply;
+use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
@@ -14,9 +17,9 @@ use App\Services\LearningJourney;
 use App\Services\PackageProgressService;
 use App\Support\Confidence;
 use App\Support\TopicMap;
-use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /** Penguasaan per topik (BKT + keyakinan) dan Latihan Asah yang mengikutinya. */
@@ -28,7 +31,6 @@ class AdaptiveMasteryTest extends TestCase
     {
         parent::setUp();
         config(['services.gemini.key' => null]);
-        $this->seed(DatabaseSeeder::class);
     }
 
     private function student(): User
@@ -90,7 +92,10 @@ class AdaptiveMasteryTest extends TestCase
 
     public function test_every_diagnostic_and_evaluation_question_of_official_modules_has_a_valid_topic(): void
     {
-        foreach (['S10-01', 'S10-02', 'S10-03', 'S10-04', 'E11-05', 'E12-01'] as $code) {
+        // Semua paket resmi ikut diperiksa: paket tanpa nomor topik membuat Latihan Asah tidak bisa menyasar topik lemah.
+        $codes = Module::where('delivery', 'package')->where('status', 'published')->pluck('code')->push('E11-05')->push('E12-01');
+        $this->assertCount(20, $codes);
+        foreach ($codes as $code) {
             $module = $this->module($code)->load('chapters');
             $items = QuestionItem::where('module_id', $module->id)->whereIn('origin_phase', ['diagnostik', 'evaluasi'])->get();
             $this->assertNotEmpty($items);
@@ -107,8 +112,9 @@ class AdaptiveMasteryTest extends TestCase
     {
         $filter = fn () => QuestionItem::whereIn('origin_phase', ['diagnostik', 'evaluasi'])->orderBy('id')->pluck('topic_index', 'id')->all();
         $expected = $filter();
-        $newton = $this->module('S10-04')->id;
-        QuestionItem::whereIn('origin_phase', ['diagnostik', 'evaluasi'])->where('module_id', '!=', $newton)->update(['topic_index' => null]);
+        // Hanya modul yang topiknya dipetakan TopicMap. Paket lain membawa nomor topik di tag konsepnya (T1-, H2-, ...).
+        $mapped = Module::whereIn('code', ['S10-01', 'S10-02', 'S10-03', 'E11-05', 'E12-01'])->pluck('id');
+        QuestionItem::whereIn('origin_phase', ['diagnostik', 'evaluasi'])->whereIn('module_id', $mapped)->update(['topic_index' => null]);
         QuestionItem::where('source', 'legacy')->update(['origin_phase' => null]);
         DiagnosticQuestion::query()->update(['topic_index' => null]);
 
@@ -331,7 +337,7 @@ class AdaptiveMasteryTest extends TestCase
     {
         $this->assertSame('lucky_guess', Confidence::quadrant(true, 'medium'));
 
-        $module = $this->module('E11-05');
+        $module = $this->module('E12-01');
         $q = $module->diagnosticQuestions->first();
         $this->actingAs($this->student())->postJson(route('learn.diagnostic.submit', $module->slug), [
             'phase' => 'pre', 'answers' => [$q->id => $q->correct_option], 'confidences' => [$q->id => 'medium'],
@@ -353,5 +359,71 @@ class AdaptiveMasteryTest extends TestCase
 
         $this->submitted($user, $module, [...array_fill(0, 4, $row(true, 'high')), ...array_fill(0, 3, $row(false, 'low')), $row(false, 'high')]);
         $this->assertSame(['total' => 16, 'matched_pct' => 69, 'overconfident' => 1], $journey->calibration($user));
+    }
+
+    // ---------- Penguasaan per topik di luar Latihan Asah ----------
+
+    public function test_dashboard_offers_the_most_urgent_due_topic_with_a_drill_for_it(): void
+    {
+        $user = $this->student();
+        $vektor = $this->module('S10-02');
+        $this->setMastery($user, $vektor, [0 => 0.9, 1 => 0.6, 2 => 0.3], [
+            0 => ['next_review_at' => now()->subDays(2)],
+            1 => ['next_review_at' => now()->subHour()],
+            2 => ['next_review_at' => now()->subHour(), 'misconception_count' => 1],
+        ]);
+
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()
+            ->assertSee('Diuji ulang supaya melekat')
+            ->assertSee($vektor->topicTitles()[2])
+            ->assertSee(route('assess.start', [$vektor->slug, 'drill']).'?topik=3', false);
+    }
+
+    public function test_dashboard_has_no_review_card_before_a_topic_is_due(): void
+    {
+        $user = $this->student();
+        $this->setMastery($user, $this->module('S10-02'), [0 => 0.3]);
+
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()->assertDontSee('Diuji ulang supaya melekat');
+    }
+
+    public function test_bara_receives_the_chapter_mastery_of_the_student(): void
+    {
+        $user = $this->student();
+        $solar = $this->module('E11-05')->load('chapters');
+        $this->setMastery($user, $solar, [0 => 0.85, 2 => 0.6], [2 => ['misconception_count' => 1]]);
+        $titles = $solar->topicTitles();
+
+        $summary = app(AdaptiveMasteryService::class)->summary($user, $solar, $titles, 'Bab');
+        $this->assertStringContainsString("Bab 1 ({$titles[0]}): kuat", $summary);
+        $this->assertStringContainsString("Bab 3 ({$titles[2]}): perlu diperkuat, 60%, 1 kali yakin tapi keliru", $summary);
+        $this->assertNull(app(AdaptiveMasteryService::class)->summary(User::factory()->create(), $solar, $titles));
+
+        config(['services.gemini.key' => 'kunci-tes']);
+        Http::fake(['*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => 'Coba perhatikan suhunya.']]]]]])]);
+        $this->actingAs($user)->postJson(route('learn.ai-chat', $solar->slug), ['message' => 'Kenapa daya panel turun?'])->assertOk();
+        Http::assertSent(fn ($request) => str_contains(json_encode($request->data()), 'perlu diperkuat, 60%'));
+    }
+
+    public function test_dashboard_puts_mentor_checked_threads_of_weak_modules_first(): void
+    {
+        $user = $this->student();
+        $vektor = $this->module('S10-02');
+        $this->setMastery($user, $vektor, [1 => 0.3]);
+        $category = ForumCategory::firstOrFail();
+        $ask = fn (string $title, ?int $module) => ForumThread::create([
+            'forum_category_id' => $category->id, 'user_id' => $user->id, 'module_id' => $module,
+            'slug' => str($title)->slug(), 'title' => $title, 'body' => 'Aku masih bingung di bagian ini.',
+        ]);
+
+        $checked = $ask('Mengapa resultan dua vektor bisa nol?', $vektor->id);
+        ForumReply::create(['forum_thread_id' => $checked->id, 'user_id' => User::where('role', 'mentor')->firstOrFail()->id, 'body' => 'Karena arahnya berlawanan.']);
+        $checked->forceFill(['created_at' => now()->subMonth()])->save();
+        foreach (range(1, 3) as $i) {
+            $ask("Pertanyaan baru ke-$i tentang energi", null);
+        }
+
+        $this->actingAs($user)->get(route('dashboard'))->assertOk()
+            ->assertSeeInOrder(['id="forum-title"', '✓ Diperiksa mentor', 'Mengapa resultan dua vektor bisa nol?', 'Dari modul yang topiknya sedang kamu perkuat.'], false);
     }
 }

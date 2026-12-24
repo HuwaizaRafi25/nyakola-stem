@@ -10,7 +10,7 @@
         'module_approval' => 'Kurasi modul', 'ruang_bersama' => 'Ruang Bersama', 'spaced_repetition_report' => 'Rapor belajar',
     ][$c] ?? 'Info';
     $backUrl = $user->isAdmin() ? route('admin.dashboard') : ($user->isMentor() ? route('mentor.dashboard') : route('dashboard'));
-    $backLabel = $user->isAdmin() ? 'Kembali ke Panel Admin' : ($user->isMentor() ? 'Kembali ke Studio Mentor' : 'Kembali ke Dasbor');
+    $backLabel = $user->isAdmin() ? 'Kembali ke panel admin' : ($user->isMentor() ? 'Kembali ke ruang mentor' : 'Kembali ke dasbor');
 @endphp
 <div
     class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8"

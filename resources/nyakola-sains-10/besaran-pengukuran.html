@@ -391,7 +391,7 @@ const LESSONS = [
       <rect x="8" y="10" width="196" height="135" rx="14" fill="#eef5eb" stroke="#b9cfb6"/>
       <text x="106" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#103f34">Mistar</text>
       <rect x="28" y="52" width="156" height="32" rx="4" fill="#f6d88b" stroke="#6d5218" stroke-width="2"/>
-      ${Array.from({length:11},(_,i)=>`<line x1="${36+i*14}" y1="52" x2="${36+i*14}" y2="${i%5===0?72:64}" stroke="#103f34" stroke-width="1.6"/>`).join('')}
+      <line x1="36" y1="52" x2="36" y2="72" stroke="#103f34" stroke-width="1.6"/><line x1="50" y1="52" x2="50" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="64" y1="52" x2="64" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="78" y1="52" x2="78" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="92" y1="52" x2="92" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="106" y1="52" x2="106" y2="72" stroke="#103f34" stroke-width="1.6"/><line x1="120" y1="52" x2="120" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="134" y1="52" x2="134" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="148" y1="52" x2="148" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="162" y1="52" x2="162" y2="64" stroke="#103f34" stroke-width="1.6"/><line x1="176" y1="52" x2="176" y2="72" stroke="#103f34" stroke-width="1.6"/>
       <text x="106" y="108" text-anchor="middle" font-size="12" font-weight="700" fill="#125b45">nst = 0,1 cm (1 mm)</text>
       <text x="106" y="128" text-anchor="middle" font-size="11" fill="#466055">Kayu, tali, buku</text>
       <rect x="222" y="10" width="196" height="135" rx="14" fill="#fff4d1" stroke="#e4c26f"/>
@@ -862,6 +862,13 @@ function build(key){
  badge(root,0,1.23,0,2,.44,fine?'2,360 cm':'40,00 cm')
  }
  }
+ // Label bagian Studio NYAKOLA; namanya sama dengan istilah di materi topik.
+ const NL=(g,t,at)=>window.NYAKOLA_STUDIO&&window.NYAKOLA_STUDIO.label&&window.NYAKOLA_STUDIO.label(g,t,at)
+ if(key==='scale')NL(root,'Timbangan',[1.5,1.25,0])
+ else if(key==='board'){NL(model.plank,'Papan',[.5,.35,0]);NL(root,'Meteran',[-3.4,-.1,1.6])}
+ else if(key==='ruler'){NL(root,'Mistar',[-2.4,-.35,.2]);NL(root,'Baut',[-1.76,1.3,0])}
+ else if(key==='cal'){NL(root,'Jangka sorong',[2.4,1.0,0]);NL(model.jaw,'Rahang geser',[.13,1.45,0]);NL(model.nut,'Baut',[0,.95,0])}
+ else NL(root,'Mistar',[-3.6,.15,.5])
 }
 function paint(){
  if(!cv.isConnected)return
@@ -938,7 +945,7 @@ function updateAruDom() {
   if (txt) txt.innerHTML = aruTyped + (aruSpeaking ? '<span class="aru-cursor"></span>' : '');
   if (prog) prog.style.width = `${((tp.mentorStep+1)/script.length)*100}%`;
   if (meta) meta.textContent = `Aru · Langkah ${tp.mentorStep+1}/${script.length}`;
-  if (pb) pb.textContent = aruPlaying ? '⏸ Jeda' : (tp.mentorStep === script.length - 1 ? '↺ Putar ulang' : '▶ Putar Demo');
+  if (pb) pb.textContent = aruPlaying ? '⏸ Jeda' : (tp.mentorStep === script.length - 1 ? '↺ Putar ulang' : '▶ Putar demo');
 }
 function playAruStep(idx, auto) {
   stopAllMotion();
@@ -1062,7 +1069,7 @@ function viewOverview() {
       </div>
     </div>
     <div class="card pad stack">
-      <div class="row"><div><div class="eyebrow">Alur Belajar Modul 01</div><h2>Peta Perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik tuntas${passed?' · Paham ✓':''}</span></div>
+      <div class="row"><div><div class="eyebrow">Alur Belajar Modul 01</div><h2>Peta perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik tuntas${passed?' · Paham ✓':''}</span></div>
       <div class="note"><b>Raka:</b> "Ini fondasi belajar sains di kelas 10! Mulai dari diagnostik singkat, baca materi dari nol, lalu coba langsung timbangan, jangka sorong, dan rentang ketidakpastian bersama <b>Aru</b>."</div>
       <div class="grid3">
         ${[0,1,2].map(i=>`<button class="card tile" onclick="openTopic(${i},'learn')">
@@ -1083,7 +1090,7 @@ function viewQuizRunner(key, qs, title, subtitle, finishLabel, onFinish) {
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;
@@ -1154,18 +1161,18 @@ function viewTopic() {
       <fieldset><legend>Prediksimu (opsional, tanpa nilai)</legend><div style="font-size:13.5px">${L.predQ}</div>
         ${L.predOpts.concat('Belum yakin').map((o,i)=>`<label><input type="radio" name="pred" ${tp.pred===i?'checked':''} onchange="s.topics[${k}].pred=${i};save()">${o}</label>`).join('')}
       </fieldset>
-      <button class="gold-btn" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Demo Animasi Aru</button>
+      <button class="gold-btn" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Panduan Aru</button>
       <button class="primary" onclick="aruPlaying=false;demoState.active=false;stopAllMotion();s.topicMode='A';save();render(false)">Langsung ke Uji A →</button>`;
   } else if (mode === 'A' || mode === 'B') {
     const isB = mode === 'B', info = isB ? L.testB : L.testA, done = Boolean(isB ? tp.trialB : tp.trialA);
     panel = `<span class="eyebrow">Percobaan ${mode}</span><h2>${info.title}</h2><p>${info.desc}</p>
-      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${info.result}</div>`:`<small>Demo Aru terpisah dari tabelmu. Klik tombol di bawah untuk mencatat hasil.</small>`}
+      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${info.result}</div>`:`<small>Panduan Aru terpisah dari tabelmu. Klik tombol di bawah untuk mencatat hasil.</small>`}
       <button class="primary" onclick="runTrial('${mode}')">${done?`Ulangi Uji ${mode}`:`Catat Hasil Uji ${mode}`}</button>
       ${done?`<button class="gold-btn" style="width:100%" onclick="s.topicMode='${isB?'compare':'B'}';save();render(false)">${isB?'Bandingkan A dan B →':'Lanjut ke Uji B →'}</button>`:''}`;
   } else if (mode === 'compare') {
     panel = `<span class="eyebrow">Analisis</span><h2>${L.cmpQ}</h2>
       <div class="choices">${L.cmpOpts.map((o,i)=>`<button ${tp.cmpChecked?'disabled':''} aria-pressed="${tp.cmpAns===i}" onclick="s.topics[${k}].cmpAns=${i};save();render(false)">${o}</button>`).join('')}</div>
-      ${!tp.cmpChecked?`<button class="primary" ${tp.cmpAns==null?'disabled':''} onclick="s.topics[${k}].cmpChecked=true;save();render(false)">Periksa penjelasan</button>`:`${explainCard(L.cmpOpts,L.cmpAns,L.cmpExp,L.cmpWhy,tp.cmpAns)}<button class="primary" onclick="s.topicMode='mission';save();render(false)">Coba Misi Mandiri →</button>`}`;
+      ${!tp.cmpChecked?`<button class="primary" ${tp.cmpAns==null?'disabled':''} onclick="s.topics[${k}].cmpChecked=true;save();render(false)">Periksa penjelasan</button>`:`${explainCard(L.cmpOpts,L.cmpAns,L.cmpExp,L.cmpWhy,tp.cmpAns)}<button class="primary" onclick="s.topicMode='mission';save();render(false)">Coba misi mandiri →</button>`}`;
   } else if (mode === 'mission') {
     const M = L.mission, ev = tp.missionLast;
     const valTxt = k === 2 ? fmt3(tp.missionVal) : k === 1 ? fmt2(tp.missionVal) : fmt1(tp.missionVal);
@@ -1183,7 +1190,7 @@ function viewTopic() {
   }
 
   const recordHtml = (tp.trialA || tp.trialB) ? `<div class="card pad" style="padding:10px 12px">
-    <div class="row" style="margin-bottom:3px"><b>Tabel Pembanding Hasilmu</b><small style="color:var(--muted)">Terpisah dari demo Aru</small></div>
+    <div class="row" style="margin-bottom:3px"><b>Tabel pembanding hasilmu</b><small style="color:var(--muted)">Terpisah dari demo Aru</small></div>
     <div class="tbl-wrap"><table><thead><tr><th>Uji</th><th>Ringkasan Pengamatan</th></tr></thead><tbody>
       ${tp.trialA?`<tr><th>A</th><td>${tp.trialA}</td></tr>`:''}
       ${tp.trialB?`<tr><th>B</th><td>${tp.trialB}</td></tr>`:''}
@@ -1207,7 +1214,7 @@ function viewTopic() {
               <div class="aru-head">
                 <span class="aru-name"><span id="aruStepLbl">Aru · Langkah ${tp.mentorStep+1}/${curScript.length}</span><span id="aruBars" class="sound-bars"><i></i><i></i><i></i><i></i></span></span>
                 <div class="aru-ctrls">
-                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar Demo</button>
+                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar demo</button>
                   <button onclick="aruReplay()" title="Ulangi langkah">↺</button>
                   <button onclick="aruStepMove(-1)" ${tp.mentorStep===0?'disabled':''} aria-label="Sebelumnya">←</button>
                   <button onclick="aruStepMove(1)" ${tp.mentorStep===curScript.length-1?'disabled':''} aria-label="Berikutnya">→</button>
@@ -1237,7 +1244,7 @@ function viewSummary() {
   const { postRes, passed } = masterySummary();
   return `<section class="card pad stack-lg">
     <div class="row"><div><div class="eyebrow">Rangkuman Modul 01</div><h1>Hasil Belajarmu</h1></div><span class="pill ${passed?'':'gold'}">${passed?'★ Paham':'Belum Paham'}</span></div>
-    <div class="score-grid"><div class="kpi"><small>Cek awal</small><b>${d?d.pct+'%':'Belum'}</b></div><div class="kpi"><small>Evaluasi</small><b>${postRes?postRes.pct+'%':'Belum'}</b></div><div class="kpi"><small>Skor keyakinan</small><b>${postRes?postRes.cbm:'—'}</b></div><div class="kpi"><small>Misi Mandiri</small><b>${s.topics.filter(t=>t.missionPassed).length}/3</b></div></div>
+    <div class="score-grid"><div class="kpi"><small>Cek awal</small><b>${d?d.pct+'%':'Belum'}</b></div><div class="kpi"><small>Evaluasi</small><b>${postRes?postRes.pct+'%':'Belum'}</b></div><div class="kpi"><small>Skor keyakinan</small><b>${postRes?postRes.cbm:'—'}</b></div><div class="kpi"><small>Misi mandiri</small><b>${s.topics.filter(t=>t.missionPassed).length}/3</b></div></div>
     <div class="${passed?'feedback':'note'}"><b>Syarat Paham:</b> skor Evaluasi minimal 70%, skor keyakinan minimal 85, tidak ada jawaban yang yakin tapi keliru, dan ketiga misi mandiri berhasil. Setelah Paham, Ujian Ketuntasan di menu modul terbuka untuk membuktikan Tuntas.</div>
     <div class="grid3">${[0,1,2].map(k=>`<div class="kpi"><small>Topik ${ROMAN[k]} · ${topicComplete(k)?'Tuntas ✓':'Belum'}</small><b>${LESSONS[k].quiz.filter(q=>s.topics[k].quizAns[q.id]===q.ans).length}/5</b><button style="width:100%;margin-top:7px;font-size:12.5px" onclick="redoTopic(${k})">Ulangi</button></div>`).join('')}</div>
     <div class="worked"><b>Bara:</b><p style="color:var(--ink)">${passed?'Mantap! Pondasi besaran, satuan SI, jangka sorong, dan ketidakpastian sudah kamu kuasai. Siap lanjut ke Modul 02: Vektor!':'Ulangi topik atau misi yang belum lengkap, lalu coba kembali Evaluasi Akhir Modul.'}</p></div>
@@ -1271,10 +1278,10 @@ function confirmResetAll() {
   modal.showModal();
 }
 function openGuide() {
-  $('mt').textContent = 'Panduan Modul 01 · Besaran & Pengukuran';
-  $('mb').innerHTML = `1. <b>Konsep Modul & Diagnostik:</b> kenali peta 3 topik & ukur modal awal.<br><br>
-    2. <b>Materi & Lab:</b> baca penjelasan dari nol, putar <b>Demo Aru</b> (suara utuh tanpa terpotong), lalu catat Uji A & B.<br><br>
-    3. <b>Jangka Sorong Interaktif (Topik II):</b> lihat garis merah yang sejajar lurus pada kaca pembesar untuk membaca skala nonius!`;
+  $('mt').textContent = 'Cara belajar modul ini';
+  $('mb').innerHTML = `1. <b>Cek awal:</b> kenali peta 3 topik dan lihat bagian mana yang perlu kamu perkuat.<br><br>
+    2. <b>Belajar 3 topik:</b> baca penjelasan dari nol, putar <b>demo Aru</b>, lalu catat Uji A dan Uji B di studio.<br><br>
+    3. <b>Jangka sorong (topik II):</b> lihat garis merah yang sejajar lurus pada kaca pembesar untuk membaca skala nonius!`;
   $('mOk').style.display = 'none'; modal.showModal();
 }
 $('optReduce').onchange = e => { s.a11y.reduced = e.target.checked; document.body.classList.toggle('reduced', s.a11y.reduced); save(); };

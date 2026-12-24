@@ -1,32 +1,19 @@
-@extends('layouts.app')
+@extends('layouts.app', ['title' => 'Halaman khusus peran lain — NYAKOLA'])
 
 @section('content')
-@php
-    $u = auth()->user();
-    $homeUrl = $u ? ($u->isAdmin() ? route('admin.dashboard') : ($u->isMentor() ? route('mentor.dashboard') : route('dashboard'))) : url('/');
-    $homeLabel = $u ? 'Kembali ke Ruang Kerja Saya' : 'Kembali ke Beranda';
-@endphp
-<div class="max-w-2xl mx-auto px-5 py-24 text-center space-y-6">
-    <div class="w-12 h-12 mx-auto flex items-center justify-center">
-        <x-nyakola-art name="logo-mark" alt="NYAKOLA" class="w-full h-full" />
-    </div>
-    <div class="w-32 h-32 mx-auto">
-        <x-nyakola-art name="bara-surprised" alt="Bara si Badak terkejut" class="w-full h-full" />
-    </div>
-    <p class="text-xs font-bold uppercase tracking-widest text-nyakola-fresh">Akses Terbatas • 403</p>
-    <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">
-        Ruang Ini Khusus Peran Tertentu
-    </h1>
-    <p class="text-sm sm:text-base text-nyakola-forest/75 leading-relaxed hc-muted">
-        {{ $exception->getMessage() ?: 'Akun yang sedang aktif tidak memiliki wewenang untuk membuka halaman ini.' }}
-    </p>
-    <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
-        <a href="{{ $homeUrl }}" class="inline-flex items-center px-6 py-3 rounded-full nyakola-btn-primary text-sm">
-            ← {{ $homeLabel }}
-        </a>
-        <a href="{{ route('modules.index') }}" class="inline-flex items-center px-6 py-3 rounded-full nyakola-btn-secondary text-sm">
-            Katalog STEM
-        </a>
-    </div>
-</div>
+    @php
+        // Pesan bawaan Laravel berbahasa Inggris; pakai pesan sendiri kalau begitu.
+        $reason = $exception->getMessage();
+        if ($reason === '' || str_starts_with($reason, 'This action')) {
+            $reason = 'Akunmu tidak punya akses ke halaman ini. Kalau menurutmu ini keliru, hubungi admin sekolahmu.';
+        }
+    @endphp
+    @include('errors.partials.body', [
+        'code' => 403,
+        'heading' => 'Halaman ini untuk peran lain',
+        'text' => $reason,
+        'mascot' => 'bara-surprised',
+        'mascotAlt' => 'Bara terkejut',
+        'retry' => false,
+    ])
 @endsection

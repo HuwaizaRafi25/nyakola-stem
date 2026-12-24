@@ -17,7 +17,7 @@ class EnsureUserRole
         }
 
         if (! in_array($user->role, $roles, true)) {
-            abort(403, 'Akses halaman ini hanya diperuntukkan bagi peran yang berwenang.');
+            abort(403, 'Akunmu tidak punya akses ke halaman ini. Kalau menurutmu ini keliru, hubungi admin sekolahmu.');
         }
 
         return $next($request);

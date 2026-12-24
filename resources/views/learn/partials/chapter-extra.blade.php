@@ -1,7 +1,7 @@
 @php
-    // Materi pendalaman modul native: resources/nyakola-native/extra/<KODE>.json, satu entri per bab (urutan bab).
-    $extraFile = resource_path('nyakola-native/extra/'.$module->code.'.json');
-    $extra = is_file($extraFile) ? (json_decode((string) file_get_contents($extraFile), true)['chapters'][$currentPos - 1] ?? null) : null;
+    // $extra dimuat oleh learn/chapter (satu entri materi pendalaman untuk bab/topik ini).
+    // Modul topik menampilkan "Di sekitar kita" sebagai analogi Raka, jadi tidak diulang di sini.
+    $extra = $extra ?? null;
     $openExtra = auth()->check() && \App\Support\LearnerProfile::slowPace(auth()->user());
 @endphp
 @if($extra)
@@ -11,7 +11,7 @@
                 <summary class="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-3 hover:bg-nyakola-mint/50">
                     <span>
                         <span class="block font-display font-bold text-nyakola-forest">Baca lebih dalam</span>
-                        <span class="block text-xs text-nyakola-forest/65">{{ count($extra['sections']) }} bagian yang menjelaskan "mengapa" di balik bab ini</span>
+                        <span class="block text-xs text-nyakola-forest/65">{{ count($extra['sections']) }} bagian yang menjelaskan "mengapa" di balik {{ $module->isPackage() ? 'topik' : 'bab' }} ini</span>
                     </span>
                     <span class="text-nyakola-fresh font-bold transition group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
@@ -56,7 +56,7 @@
             </details>
         @endif
 
-        @if(!empty($extra['life']))
+        @if(!empty($extra['life']) && empty($skipLife))
             <div class="rounded-3xl bg-nyakola-cream/70 border border-nyakola-yellow/40 px-6 py-4">
                 <span class="block text-xs font-bold text-nyakola-forest/70 mb-1">Di sekitar kita</span>
                 <p class="text-sm text-nyakola-forest leading-relaxed">{{ $extra['life'] }}</p>

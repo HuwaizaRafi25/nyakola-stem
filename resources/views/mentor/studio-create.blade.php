@@ -9,7 +9,7 @@
 <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 lg:py-14 space-y-10"
      x-data="{ slots: @js($slotData), code: @js(old('code', $pre?->code ?? '')), title: @js(old('title', $pre?->title ?? '')), custom: {{ old('code') && ! $pre ? 'true' : 'false' }},
                pick(s) { this.code = s.code; this.title = s.title; this.custom = false; } }">
-    <a href="{{ route('mentor.dashboard') }}" class="text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-forest">← Studio Mentor</a>
+    <a href="{{ route('mentor.dashboard') }}" class="text-xs font-bold text-nyakola-forest/60 hover:text-nyakola-forest">← Ruang mentor</a>
 
     <header class="space-y-3 max-w-3xl">
         <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Susun modul baru</h1>
@@ -53,7 +53,7 @@
                 <button type="button" @click="custom = true; code = ''; title = ''" class="text-xs font-bold text-nyakola-fresh underline underline-offset-4">Kode di luar peta</button>
             </div>
 
-            @error('code')<p class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm font-semibold">{{ $message }}</p>@enderror
+            @error('code')<p class="p-3 rounded-xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm font-semibold">{{ $message }}</p>@enderror
 
             <div x-show="!custom" class="max-h-[26rem] overflow-y-auto rounded-2xl border border-nyakola-forest/10 bg-white divide-y divide-nyakola-forest/5">
                 @forelse($slots->groupBy('grade') as $g => $group)

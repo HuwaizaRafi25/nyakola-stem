@@ -30,7 +30,7 @@ class ForumMentorTest extends TestCase
         $this->asker = $this->user('student', 'Galih Pratama');
         $this->helper = $this->user('student', 'Nadia Suryani');
         $this->mentor = $this->user('mentor', 'Ir. Hendra Wijaya, M.T.');
-        $this->category = ForumCategory::create(['slug' => 'konsep', 'name' => 'Tanya konsep']);
+        $this->category = ForumCategory::firstOrCreate(['slug' => 'konsep'], ['name' => 'Tanya konsep']);
     }
 
     private function user(string $role, string $name): User
@@ -185,7 +185,9 @@ class ForumMentorTest extends TestCase
 
     public function test_status_filter_combines_with_search_module_and_theme_and_counts_match(): void
     {
-        $other = ForumCategory::create(['slug' => 'proyek', 'name' => 'Proyek dan percobaan']);
+        // Basis data tes sudah berisi pertanyaan contoh; hitungan tanpa saringan dibandingkan dengan keadaan awal.
+        $before = $this->actingAs($this->mentor)->get(route('forum.index'))->viewData('statusCounts');
+        $other = ForumCategory::firstOrCreate(['slug' => 'proyek'], ['name' => 'Proyek dan percobaan']);
         $module = Module::create(['code' => 'T-01', 'slug' => 'modul-uji', 'title' => 'Modul uji', 'subtitle' => 'Uji', 'summary' => 'Uji', 'status' => 'published', 'author_id' => $this->mentor->id]);
 
         $this->thread('Gravitasi tanpa balasan')->update(['module_id' => $module->id]);
@@ -214,7 +216,11 @@ class ForumMentorTest extends TestCase
         }
 
         $all = $this->get(route('forum.index'))->assertOk();
-        $this->assertSame(['menunggu' => 4, 'diperiksa' => 1, 'perlu-diperiksa' => 5], $all->viewData('statusCounts'));
+        $this->assertSame([
+            'menunggu' => $before['menunggu'] + 4,
+            'diperiksa' => $before['diperiksa'] + 1,
+            'perlu-diperiksa' => $before['perlu-diperiksa'] + 5,
+        ], $all->viewData('statusCounts'));
     }
 
     public function test_unknown_status_is_ignored_and_students_get_two_status_filters(): void

@@ -10,14 +10,14 @@
         @if($isStudent)
             <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted">10 soal dengan pembahasan langsung setelah tiap jawaban. Tidak memengaruhi status. Soal yang pernah salah akan muncul lagi sampai kamu menguasainya.</p>
             <div class="flex flex-wrap gap-2">
-                <a href="{{ route('assess.start', [$module->slug, 'drill']) }}" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold">{{ $topics ? 'Semua topik' : 'Mulai latihan' }}</a>
+                <a href="{{ route('assess.start', [$module->slug, 'drill']) }}" class="inline-flex items-center min-h-11 px-5 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold">{{ $topics ? 'Semua topik' : 'Mulai latihan' }}</a>
                 @foreach($topics as $k => $t)
                     <a href="{{ route('assess.start', [$module->slug, 'drill']) }}?topik={{ $k + 1 }}" class="px-4 py-2 rounded-full bg-white text-nyakola-forest text-xs font-bold border border-nyakola-forest/10 hover:border-nyakola-forest hc-panel" title="{{ $t }}">Topik {{ ['I', 'II', 'III', 'IV', 'V'][$k] ?? $k + 1 }}</a>
                 @endforeach
             </div>
         @else
             <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted"><strong class="text-nyakola-forest hc-ink">{{ $bankTotal }} soal</strong> di bank soal modul ini. Setiap latihan berisi 10 soal dengan pembahasan langsung, dan soal yang pernah salah muncul lagi sampai kamu menguasainya.</p>
-            <a href="{{ route('login') }}" class="inline-flex px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold">Masuk gratis untuk latihan</a>
+            <a href="{{ route('login') }}" class="inline-flex items-center min-h-11 px-5 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold">Masuk gratis untuk latihan</a>
         @endif
     </section>
 @endif

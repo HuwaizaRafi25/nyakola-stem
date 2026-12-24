@@ -1,0 +1,39 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "model",
+  "topics": [
+    {
+      "control": {
+        "type": "custom",
+        "kind": "number",
+        "distinct": false
+      },
+      "passes": [
+        2
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "number",
+        "distinct": false
+      },
+      "passes": [
+        15
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "set",
+        "distinct": false
+      },
+      "passes": [
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}
