@@ -107,6 +107,24 @@
             </g>
             @break
 
+        @case('momentum')
+            <path d="M30 100H210L202 108H38Z" fill="#315373"/>
+            <path d="M30 100H210M46 104H194" stroke="#acdce4" stroke-width="2"/>
+            @foreach(['#168e91', '#df674c'] as $side => $paint)
+                <g transform="{{ $side ? 'translate(240 0) scale(-1 1)' : 'translate(0 0)' }}">
+                    <path d="M47 38H94V30L112 42L94 54V46H47Z" fill="{{ $paint }}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="102" y="79" width="15" height="7" rx="3" fill="#244363"/>
+                    <rect x="42" y="71" width="66" height="17" rx="5" fill="{{ $paint }}" stroke="#234461" stroke-width="2"/>
+                    <path d="M47 75H103" stroke="white" opacity=".6" stroke-width="3"/>
+                    <rect x="54" y="58" width="42" height="13" rx="3" fill="#ffd45b" stroke="#234461" stroke-width="2"/>
+                    <path d="M60 62H89" stroke="#fff1b3" stroke-width="3"/>
+                    @foreach([56, 94] as $wheel)
+                        <circle cx="{{ $wheel }}" cy="91" r="9" fill="#213c58"/>
+                        <circle cx="{{ $wheel }}" cy="91" r="4" fill="#d4f3f2"/>
+                    @endforeach
+                </g>
+            @endforeach
+            @break
         @case('newton')
             {{-- Gerobak hasil panen didorong; karung tertinggal sedikit karena kelembaman. --}}
             <g class="ma-push">
