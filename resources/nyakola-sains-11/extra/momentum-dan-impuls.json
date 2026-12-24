@@ -1,0 +1,163 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Mengapa troli penuh lebih sulit dihentikan?",
+          "p": [
+            "Saat kamu menambah buku tanpa mengubah kecepatan troli, tiap buku ikut bergerak. Momentum seluruh muatan adalah jumlah momentum bagian-bagiannya. Karena semua bergerak bersama, kamu bisa mengalikan massa total dengan kecepatan bersama.",
+            "Untuk berhenti, seluruh momentum itu harus berubah menjadi nol. Kalau waktu pengereman sama, troli yang momentumnya lebih besar memerlukan gaya rata-rata yang lebih besar."
+          ]
+        },
+        {
+          "h": "Arah bergantung pada pilihan sumbu",
+          "p": [
+            "Letakkan titik nol di pintu gudang. Pilih kanan sebagai arah positif. Troli di sebelah kiri pintu yang bergerak ke kanan punya posisi negatif dan momentum positif.",
+            "Jika kamu membalik sumbu, tanda posisi dan momentum ikut berbalik. Gerak fisik troli tetap sama. Gunakan satu sumbu untuk semua benda dalam satu perhitungan."
+          ]
+        },
+        {
+          "h": "Momentum sama, energi berbeda",
+          "p": [
+            "Bandingkan troli 2 kg yang melaju 4 m/s dengan troli 4 kg yang melaju 2 m/s ke arah yang sama. Momentum keduanya 8 kg·m/s. Namun energi kinetik ½mv² masing-masing 16 J dan 8 J.",
+            "Pada momentum tetap, mengganti v dengan p/m memberi Eₖ = p²/(2m). Benda yang lebih ringan harus bergerak lebih cepat dan memiliki energi kinetik lebih besar."
+          ]
+        },
+        {
+          "h": "Siapa yang mengamati?",
+          "p": [
+            "Buku 1 kg tergeletak di troli yang bergerak 2 m/s terhadap lantai. Bagi petugas yang berdiri di lantai, momentum buku 2 kg·m/s. Bagi kamera yang ikut bergerak bersama troli, buku diam.",
+            "Semua angka di Studio mengacu pada lantai. Persamaan p = mv di sini berlaku untuk benda sehari-hari yang bergerak jauh lebih lambat daripada cahaya."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Troli A bermassa 3 kg bergerak 4 m/s ke kiri. Troli B bermassa 5 kg bergerak 2 m/s ke kanan. Mana yang lebih besar momentumnya secara mutlak?",
+          "steps": [
+            "Ambil kanan positif. Kecepatan A adalah −4 m/s.",
+            "Hitung pA = 3 × (−4) = −12 kg·m/s dan pB = 5 × 2 = +10 kg·m/s.",
+            "Bandingkan nilai mutlak 12 dan 10."
+          ],
+          "ans": "Besar momentum A lebih tinggi 2 kg·m/s, arahnya ke kiri."
+        },
+        {
+          "q": "Troli 2 kg membawa enam buku bermassa 0,5 kg per buku. Berapa kecepatan untuk mencapai momentum −15 kg·m/s?",
+          "steps": [
+            "Massa buku = 6 × 0,5 = 3 kg.",
+            "Massa bergerak = 2 + 3 = 5 kg.",
+            "Gunakan v = p/m = −15/5."
+          ],
+          "ans": "Kecepatannya −3 m/s, yaitu 3 m/s ke kiri."
+        }
+      ],
+      "life": "Di koperasi sekolah, dua pengiriman bisa membawa jumlah buku berbeda. Catat massa troli kosong bersama muatannya agar perbandingan momentum kedua pengiriman adil."
+    },
+    {
+      "sections": [
+        {
+          "h": "Dari gaya menuju impuls",
+          "p": [
+            "Hukum II Newton untuk massa tetap memberi ΣF = ma. Kalikan dengan durasi dan gunakan percepatan rata-rata Δv/Δt. Hasilnya ΣF rata-rata × Δt = mΔv.",
+            "Besaran di kanan adalah perubahan momentum. Karena itu, ketika beberapa gaya bekerja, hitung impuls resultan sepanjang sumbu gerak."
+          ]
+        },
+        {
+          "h": "Membaca luas bertanda",
+          "p": [
+            "Bayangkan rekaman sensor dibagi menjadi selang waktu pendek. Tinggi setiap batang adalah gaya dan lebarnya durasi. Luas batang bersatuan N·s, setara kg·m/s.",
+            "Jumlahkan luas di atas sumbu waktu sebagai positif dan di bawahnya sebagai negatif. Dua bagian dapat saling meniadakan meskipun sensor mencatat gaya besar."
+          ]
+        },
+        {
+          "h": "Puncak bukan rata-rata",
+          "p": [
+            "Pada model segitiga, gaya naik secara linear dari nol ke puncak lalu turun ke nol. Luas segitiga adalah setengah alas kali tinggi. Persegi panjang dengan alas dan luas yang sama harus setinggi separuh puncak.",
+            "Itulah sebabnya besar gaya puncak pada model ini dua kali besar gaya rata-rata. Profil gaya lain bisa memiliki perbandingan berbeda."
+          ]
+        },
+        {
+          "h": "Bantalan memerlukan ruang",
+          "p": [
+            "Dalam model simetris, separuh impuls terkumpul pada separuh durasi. Pada dua waktu yang simetris terhadap titik tengah, jumlah kecepatannya sama dengan kecepatan awal jika benda akhirnya diam.",
+            "Kecepatan rata-rata selama kontak menjadi v₀/2. Jarak henti d = v₀T/2 bertambah ketika durasi T diperpanjang. Rumus jarak ini bergantung pada simetri gaya dan keadaan akhir diam."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Bola 0,2 kg datang ke kanan 6 m/s dan memantul ke kiri 4 m/s. Berapa impulsnya?",
+          "steps": [
+            "Tetapkan v awal = +6 m/s dan v akhir = −4 m/s.",
+            "Hitung Δv = −4 − 6 = −10 m/s.",
+            "Kalikan massa dengan Δv, yaitu 0,2 × (−10)."
+          ],
+          "ans": "Impuls −2 N·s, arahnya ke kiri."
+        },
+        {
+          "q": "Sensor mencatat segitiga di bawah sumbu waktu selama 0,3 s dengan puncak −60 N. Berapa impuls dan gaya rata-ratanya?",
+          "steps": [
+            "Beri tanda negatif pada luas karena gaya ke kiri.",
+            "J = ½ × 0,3 × (−60) = −9 N·s.",
+            "F rata-rata = −9/0,3."
+          ],
+          "ans": "Impuls −9 N·s dan gaya rata-rata −30 N."
+        }
+      ],
+      "life": "Saat menerima operan bola basket, tangan ikut bergerak searah bola sebelum menghentikannya. Untuk perubahan momentum yang sama, kontak yang lebih lama mengurangi besar gaya rata-rata."
+    },
+    {
+      "sections": [
+        {
+          "h": "Tentukan batas sistem dahulu",
+          "p": [
+            "Jika kamu hanya memilih troli A, dorongan B adalah gaya luar pada A. Jika sistem mencakup A dan B, gaya kontak keduanya menjadi gaya internal.",
+            "Hubungan yang kita gunakan adalah Δp sistem = impuls luar total. Gaya berat dan gaya normal tidak memberi impuls horizontal pada rel datar ideal."
+          ]
+        },
+        {
+          "h": "Mengapa impuls internal saling meniadakan?",
+          "p": [
+            "Pada setiap saat selama kontak, gaya A pada B dan gaya B pada A sama besar dan berlawanan arah. Keduanya bekerja pada benda berbeda selama selang waktu yang sama.",
+            "Impuls keduanya saling meniadakan dalam jumlah momentum sistem. Perubahan kecepatan bisa berbeda karena massa masing-masing berbeda."
+          ]
+        },
+        {
+          "h": "Menyatu atau memantul?",
+          "p": [
+            "Jika pengait mengunci, kedua troli memiliki kecepatan akhir sama. Kita hanya perlu mencari satu nilai dengan membagi momentum total oleh massa gabungan.",
+            "Jika benda berpisah, satu persamaan momentum tidak cukup untuk mencari dua kecepatan akhir. Pada tumbukan lenting sempurna, energi kinetik total juga kekal."
+          ]
+        },
+        {
+          "h": "Ke mana energi kinetik berpindah?",
+          "p": [
+            "Ketika pengait bertemu, bagian troli dapat berubah bentuk dan bergetar. Sebagian energi berpindah ke energi internal dan bunyi. Jumlah energi seluruh sistem beserta lingkungannya tetap terjaga.",
+            "Dua benda yang bergerak berlawanan bisa memiliki momentum total nol. Energi kinetik keduanya tetap positif sebelum kontak karena kecepatan dikuadratkan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Troli 3 kg melaju 5 m/s dan menyusul troli 2 kg yang melaju 1 m/s. Berapa kecepatan setelah menyatu?",
+          "steps": [
+            "Pilih arah gerak keduanya sebagai positif.",
+            "Jumlahkan momentum 3 × 5 + 2 × 1 = 17 kg·m/s.",
+            "Bagi dengan massa gabungan 5 kg."
+          ],
+          "ans": "Keduanya bergerak 3,4 m/s searah gerak awal."
+        },
+        {
+          "q": "Dua troli 1 kg bergerak saling mendekat dengan kelajuan 2 m/s, lalu menyatu. Berapa penurunan energi kinetiknya?",
+          "steps": [
+            "Jumlah momentum 1 × 2 + 1 × (−2) = 0.",
+            "Kecepatan gabungan nol, sehingga energi kinetik akhir nol.",
+            "Energi kinetik awal 2 × ½ × 1 × 2² = 4 J."
+          ],
+          "ans": "Energi kinetik berkurang 4 J dan berubah ke bentuk energi lain."
+        }
+      ],
+      "life": "Pada model gerbong kereta barang, dua gerbong yang terhubung bergerak bersama. Untuk memperkirakan kecepatan sesaat setelah pengaitan, batasi pengamatan pada selang singkat ketika impuls luar relatif kecil."
+    }
+  ]
+}

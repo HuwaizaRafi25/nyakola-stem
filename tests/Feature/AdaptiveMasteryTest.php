@@ -94,7 +94,8 @@ class AdaptiveMasteryTest extends TestCase
     {
         // Semua paket resmi ikut diperiksa: paket tanpa nomor topik membuat Latihan Asah tidak bisa menyasar topik lemah.
         $codes = Module::where('delivery', 'package')->where('status', 'published')->pluck('code')->push('E11-05')->push('E12-01');
-        $this->assertCount(20, $codes);
+        $expected = array_keys((new \ReflectionClassConstant(\Database\Seeders\CurriculumSeeder::class, 'PACKAGES'))->getValue());
+        $this->assertEqualsCanonicalizing([...$expected, 'E11-05', 'E12-01'], $codes->all());
         foreach ($codes as $code) {
             $module = $this->module($code)->load('chapters');
             $items = QuestionItem::where('module_id', $module->id)->whereIn('origin_phase', ['diagnostik', 'evaluasi'])->get();

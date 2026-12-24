@@ -57,6 +57,8 @@ class LearningCoreTest extends TestCase
                 $expected[] = sprintf('%s10-%02d', $letter, $n);
             }
         }
+        $expected[] = 'S11-01';
+        sort($expected);
         $this->assertSame($expected, $packages->pluck('code')->all());
         foreach ($packages as $m) {
             $this->assertSame((int) substr($m->code, 1, 2), $m->grade);
