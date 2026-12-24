@@ -5,16 +5,19 @@ namespace Database\Seeders;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Services\BankImporter;
+use App\Services\MissionCheck;
+use App\Services\ModuleReadiness;
 use App\Services\PackageImporter;
 use App\Support\Curriculum;
 use App\Support\TopicMap;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 /**
  * Menyusun katalog NYAKOLA mengikuti peta kurikulum Kelas → Rumpun → Modul:
- * - empat modul Sains dan empat modul Teknologi Kelas 10 (paket interaktif) terbit dan soalnya masuk bank soal;
+ * - paket resmi diperiksa bersama bank soal sebelum terbit;
  * - modul energi lama dipetakan ke kode kurikulum resmi;
  * - judul lain dari peta kurikulum menjadi slot kosong (coming_soon) yang bisa diklaim mentor di Studio Modul.
  * Aman dijalankan berulang.
@@ -23,7 +26,19 @@ class CurriculumSeeder extends Seeder
 {
     /** Modul paket yang sudah lulus produksi. */
     private const PACKAGES = [
-                'E10-01' => [
+        'S11-01' => [
+            'slug' => 's11-01-momentum-dan-impuls',
+            'file' => 'resources/nyakola-sains-11/momentum-dan-impuls.html',
+            'subtitle' => 'Selidiki gerak, perubahan momentum, dan tumbukan lewat percobaan troli.',
+            'hook' => 'Mengapa troli penuh buku lebih sulit dihentikan dalam waktu yang sama?',
+            'summary' => 'Bandingkan momentum dua troli, baca grafik gaya terhadap waktu, lalu prediksi gerak setelah kedua troli menyatu.',
+            'goals' => [
+                'Menghitung momentum dan menafsirkan arah gerak.',
+                'Menghubungkan luas grafik gaya terhadap waktu dengan impuls dan jarak henti.',
+                'Memprediksi kecepatan dan membandingkan energi kinetik sebelum dan sesudah tumbukan.',
+            ],
+        ],
+        'E10-01' => [
             'slug' => 'e10-01-engineering-design-process',
             'file' => 'resources/nyakola-engineering-10/engineering-design-process.html',
             'subtitle' => 'Kenali masalah, rancang solusi, dan perbaiki berdasarkan hasil pengujian.',
@@ -292,14 +307,15 @@ class CurriculumSeeder extends Seeder
 
     public function run(): void
     {
-        // Periksa slot teknologi sebelum menyentuh modul atau bank soal milik mentor.
-        foreach (['T10-01', 'T10-02', 'T10-03', 'T10-04',
-                'E10-01', 'E10-02', 'E10-03', 'E10-04',
-                'M10-01', 'M10-02', 'M10-03',
-    'M10-04', 'M10-05', 'M10-06',
-                ] as $code) {
-            $meta = self::PACKAGES[$code];
-            $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->get();
+        DB::transaction(fn () => $this->syncCurriculum());
+        Cache::forget('nyakola_landing_stats');
+    }
+
+    private function syncCurriculum(): void
+    {
+        // Kunci identitas sebelum menulis konten atau soal, termasuk saat mengisi slot baru.
+        foreach (self::PACKAGES as $code => $meta) {
+            $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->lockForUpdate()->get();
             foreach ($slots as $slot) {
                 $emptySlot = $slot->status === 'coming_soon' && empty($slot->package_path);
                 $official = $slot->delivery === 'package' && $slot->package_path === $meta['file'];
@@ -329,7 +345,9 @@ class CurriculumSeeder extends Seeder
             }
 
             if (isset($legacyByCode[$row['kode']])) {
-                Module::where('slug', $legacyByCode[$row['kode']])->update([
+                Module::where('slug', $legacyByCode[$row['kode']])
+                    ->whereIn('code', ['EBT-01', 'EBT-02', 'EBT-03', 'EBT-04', 'EBT-05'])
+                    ->update([
                     'code' => $row['kode'],
                     'grade' => $grade,
                     'strand' => $strand,
@@ -352,23 +370,40 @@ class CurriculumSeeder extends Seeder
 
         // Modul yang kini paket tidak lagi memakai soal diagnostik bab lamanya.
         QuestionItem::where('source', 'legacy')
-            ->whereIn('module_id', Module::where('delivery', 'package')->pluck('id'))
+            ->whereIn('module_id', Module::whereIn('code', array_keys(self::PACKAGES))->pluck('id'))
             ->delete();
 
         TopicMap::backfill();
         foreach (self::CHAPTER_COPY as [$oldBadge, $oldTitle, $newBadge, $newTitle]) {
-            \App\Models\Chapter::where('title', $oldTitle)->update(['badge_label' => $newBadge, 'title' => $newTitle]);
+            \App\Models\Chapter::where('title', $oldTitle)
+                ->whereIn('module_id', Module::whereIn('code', self::FLAGSHIP_LEGACY)->select('id'))
+                ->update(['badge_label' => $newBadge, 'title' => $newTitle]);
         }
         $this->syncVideoTitles();
         $this->importLegacyDiagnostics();
 
-        foreach (app(BankImporter::class)->importAll() as $code => $r) {
-            if ($r['errors'] && $this->command) {
-                $this->command->warn("Bank soal {$code}: ".implode('; ', array_slice($r['errors'], 0, 5)));
+        // Bank paket sudah diimpor bersama paketnya. Hanya dua modul bab resmi yang tersisa.
+        foreach (self::FLAGSHIP_LEGACY as $code) {
+            $module = Module::where('code', $code)->where('slug', $legacyByCode[$code])
+                ->where('delivery', 'native')->where('is_flagship', true)->first();
+            if ($module) {
+                $this->importBank($module);
             }
         }
+    }
 
-        Cache::forget('nyakola_landing_stats');
+    private function importBank(Module $module): void
+    {
+        $bank = app(BankImporter::class);
+        $path = $bank->directory().'/'.$module->code.'.json';
+        $json = is_file($path) ? file_get_contents($path) : '';
+        if ((json_decode($json, true)['module'] ?? null) !== $module->code) {
+            throw new \RuntimeException("Identitas bank {$module->code} tidak cocok.");
+        }
+        $result = $bank->import($module, $path);
+        if ($result['errors'] || $result['skipped'] || ! $result['imported']) {
+            throw new \RuntimeException("Impor bank {$module->code} gagal: ".implode('; ', $result['errors']));
+        }
     }
 
     /** Judul babak video pengiring di modul bab yang sudah terpasang di server mengikuti VIDEO_TITLE_COPY. */
@@ -406,7 +441,7 @@ class CurriculumSeeder extends Seeder
                 'delivery' => 'package',
                 'is_flagship' => true,
                 'order_index' => min(255, $order),
-                'status' => 'published',
+                'status' => Module::where('code', $row['kode'])->value('status') ?? 'coming_soon',
                 'engine_type' => 'interactive_diagram',
                 'mystery_hook' => $meta['hook'],
                 'summary' => $meta['summary'],
@@ -419,15 +454,40 @@ class CurriculumSeeder extends Seeder
         );
 
         $report = app(PackageImporter::class)->import($module, $meta['file']);
-        if (! $report['ok'] && $this->command) {
-            $this->command->warn("Paket {$row['kode']} belum valid: ".implode('; ', $report['errors']));
+        if (! $report['ok']) {
+            throw new \RuntimeException("Paket {$module->code} tidak valid: ".implode('; ', $report['errors']));
         }
+
+        $this->importBank($module);
+        $module->refresh();
+        $review = app(ModuleReadiness::class)->check($module);
+        if (! $review['ready'] || $module->chapters()->count() !== 3) {
+            throw new \RuntimeException("Paket {$module->code} belum siap terbit.");
+        }
+
+        if ($module->code === 'S11-01') {
+            $bank = $review['bank'];
+            $check = app(MissionCheck::class);
+            $counts = collect($report['questions'])->countBy('phase');
+            if ($counts->get('diagnostik') !== 5 || $counts->get('latihan') !== 15 || $counts->get('evaluasi') !== 10
+                || $bank['verified'] < 100 || $bank['weakest_topic'] < 20 || $bank['hots'] * 10 < $bank['verified'] * 3
+                || $bank['types']['essay'] < 5 || ! collect($review['checks'])->firstWhere('key', 'extra')['ok']) {
+                throw new \RuntimeException('Materi atau bank S11-01 belum lengkap.');
+            }
+            foreach ([0, 1, 2] as $topic) {
+                if (! $check->passSet($module, $topic)) {
+                    throw new \RuntimeException('Nilai lulus misi S11-01 belum lengkap.');
+                }
+            }
+        }
+
+        $module->update(['status' => 'published']);
     }
 
     /** Soal diagnostik modul lama ikut masuk bank soal supaya modul lama juga bisa diujikan. */
     private function importLegacyDiagnostics(): void
     {
-        $modules = Module::with('diagnosticQuestions')->where('delivery', 'native')->get();
+        $modules = Module::with('diagnosticQuestions')->whereIn('code', self::FLAGSHIP_LEGACY)->where('delivery', 'native')->get();
 
         foreach ($modules as $module) {
             foreach ($module->diagnosticQuestions as $q) {

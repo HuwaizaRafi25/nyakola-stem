@@ -1,0 +1,1439 @@
+{
+  "module": "S11-01",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T1-satuan",
+      "q": "Pasangan satuan mana yang setara untuk momentum?",
+      "o": [
+        [
+          "kg·m/s dan N·s",
+          ""
+        ],
+        [
+          "kg·m/s dan N",
+          "Newton memuat s² di penyebut."
+        ],
+        [
+          "N·m dan N·s",
+          "Jarak dan waktu berbeda dimensi."
+        ]
+      ],
+      "a": "A",
+      "e": "Substitusi N = kg·m/s² memberi N·s = kg·m/s."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-vektor",
+      "q": "Apa beda momentum dan kelajuan dalam laporan perjalanan?",
+      "o": [
+        [
+          "Momentum memuat arah dan massa",
+          ""
+        ],
+        [
+          "Keduanya cukup ditulis sebagai jarak",
+          "Jarak tidak menyatakan laju."
+        ],
+        [
+          "Kelajuan memuat massa",
+          "Kelajuan adalah besar kecepatan."
+        ]
+      ],
+      "a": "A",
+      "e": "Dua benda dengan kelajuan sama bisa memiliki momentum berbeda karena arah atau massa."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-konversi",
+      "q": "Pesepeda beserta sepeda bermassa 72 kg melaju 18 km/jam. Berapa besar p dalam kg·m/s?",
+      "o": [
+        [
+          "1296",
+          "Kecepatan masih dalam km/jam."
+        ],
+        [
+          "14,4",
+          "Massa dikalikan, bukan dibagi kelajuan."
+        ],
+        [
+          "360",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "18/3,6 = 5 m/s sehingga p = 72 × 5 = 360."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-grafik",
+      "q": "Pada grafik p vertikal terhadap v horizontal, garis A lebih curam daripada B. Keduanya melalui titik asal dan memakai skala sama. Apa artinya?",
+      "o": [
+        [
+          "Gaya A lebih besar",
+          "Sumbu horizontal bukan waktu."
+        ],
+        [
+          "Massa A lebih besar",
+          ""
+        ],
+        [
+          "A selalu lebih cepat",
+          "Kemiringan bukan koordinat v."
+        ]
+      ],
+      "a": "B",
+      "e": "Gradien Δp/Δv adalah massa untuk benda bermassa tetap."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-skalapanah",
+      "q": "Panah momentum 3 cm ke kiri mewakili −12 kg·m/s. Panjang panah untuk +20 kg·m/s pada skala sama?",
+      "o": [
+        [
+          "5 cm ke kanan",
+          ""
+        ],
+        [
+          "5 cm ke kiri",
+          "Tanda positif menunjuk kanan pada skala ini."
+        ],
+        [
+          "4 cm ke kanan",
+          "Empat adalah momentum per sentimeter."
+        ]
+      ],
+      "a": "A",
+      "e": "Setiap cm mewakili 4 kg·m/s. Maka 20/4 = 5 cm."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kamera",
+      "q": "Kamera yang bergerak bersama sabuk konveyor melihat kotak diam. Kamera lantai melihat p kotak +9 kg·m/s. Apa kesimpulan yang tepat?",
+      "o": [
+        [
+          "Keduanya masuk akal karena acuan berbeda",
+          ""
+        ],
+        [
+          "Kamera lantai rusak",
+          "Kotak dapat ikut bergerak bersama sabuk."
+        ],
+        [
+          "Massa kotak berubah",
+          "Acuan mengubah kecepatan relatif."
+        ]
+      ],
+      "a": "A",
+      "e": "Kecepatan relatif terhadap sabuk nol tetapi terhadap lantai dapat positif."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-belok",
+      "q": "Sepeda membelok dari timur ke utara tanpa mengubah kelajuan atau massa. Apa yang berubah pada momentumnya?",
+      "o": [
+        [
+          "Besar saja",
+          "Besar mv tetap."
+        ],
+        [
+          "Tidak ada",
+          "Kecepatan vektor ikut berbelok."
+        ],
+        [
+          "Arah saja",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Momentum mengikuti arah gerak sehingga vektornya berubah."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-rasio",
+      "q": "Muatan membuat massa total naik 50% dan kelajuan turun 20%. Bagaimana perubahan besar momentum?",
+      "o": [
+        [
+          "Naik 30%",
+          "Persentase perubahan faktor tidak dijumlahkan."
+        ],
+        [
+          "Turun 20%",
+          "Massa ikut berubah."
+        ],
+        [
+          "Naik 20%",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Faktor baru 1,5 × 0,8 = 1,2 kali nilai lama."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C5",
+      "c": "T1-data",
+      "q": "Petugas hanya mencatat waktu tempuh dan jarak total perjalanan melewati lintasan berkelok. Bisakah ia menentukan momentum troli saat melewati tikungan?",
+      "o": [
+        [
+          "Belum, perlu massa dan kecepatan saat itu",
+          ""
+        ],
+        [
+          "Bisa, pakai jarak dibagi waktu",
+          "Itu kelajuan rata-rata."
+        ],
+        [
+          "Pasti nol sebab berbelok",
+          "Membelok tidak harus berhenti."
+        ]
+      ],
+      "a": "A",
+      "e": "p sesaat memerlukan data gerak pada saat yang dinilai serta massa."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-relatif",
+      "q": "Troli 2 kg melaju ke timur 5 m/s. Pengamat bergerak ke timur 2 m/s. Berapa momentum menurut pengamat?",
+      "o": [
+        [
+          "6 kg·m/s ke timur",
+          ""
+        ],
+        [
+          "14 kg·m/s ke timur",
+          "Kecepatan searah dikurangkan untuk gerak relatif."
+        ],
+        [
+          "10 kg·m/s ke timur",
+          "Itu hasil terhadap tanah."
+        ]
+      ],
+      "a": "A",
+      "e": "Kecepatan relatif 5 − 2 = 3 m/s, dikali 2 kg."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T2-definisi",
+      "q": "Besaran apa yang sama dengan impuls resultan pada sebuah benda?",
+      "o": [
+        [
+          "Perubahan posisi",
+          "Perpindahan memiliki satuan meter."
+        ],
+        [
+          "Perubahan momentum",
+          ""
+        ],
+        [
+          "Momentum awal",
+          "Momentum akhir juga diperlukan."
+        ]
+      ],
+      "a": "B",
+      "e": "Teorema impuls–momentum memberi J = p akhir − p awal."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-tanda",
+      "q": "Grafik gaya seluruhnya di bawah sumbu waktu. Apa tanda impulsnya untuk durasi positif dan gaya tak nol?",
+      "o": [
+        [
+          "Negatif",
+          ""
+        ],
+        [
+          "Positif karena luas",
+          "Luas di sini bertanda."
+        ],
+        [
+          "Nol karena tidak di atas sumbu",
+          "Bagian bawah memberi kontribusi negatif."
+        ]
+      ],
+      "a": "A",
+      "e": "Gaya negatif dikalikan selang waktu positif memberi impuls negatif."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-rerata",
+      "q": "Momentum berubah dari −3 menjadi +5 kg·m/s selama 0,2 s. Berapa gaya rata-rata?",
+      "o": [
+        [
+          "−40 N",
+          "Perubahan menuju arah positif."
+        ],
+        [
+          "+40 N",
+          ""
+        ],
+        [
+          "+10 N",
+          "Momentum awal negatif harus dikurangkan."
+        ]
+      ],
+      "a": "B",
+      "e": "Δp = 5 − (−3) = 8 lalu bagi 0,2."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-rekam",
+      "q": "Dua sensor mengukur pulsa persegi positif. A mencatat 30 N selama 0,2 s dan B 15 N selama 0,5 s. Mana memberi perubahan momentum lebih besar?",
+      "o": [
+        [
+          "A karena gaya lebih besar",
+          "Durasi A lebih pendek."
+        ],
+        [
+          "Sama karena B setengah gaya A",
+          "Durasi B lebih dari dua kali durasi A."
+        ],
+        [
+          "B sebesar 7,5 N·s",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Bandingkan luas 6 dan 7,5 N·s."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-resultan",
+      "q": "Selama 2 s troli didorong 9 N ke kanan dan mengalami gesekan 3 N ke kiri. Berapa impuls resultan?",
+      "o": [
+        [
+          "12 N·s ke kanan",
+          ""
+        ],
+        [
+          "18 N·s ke kanan",
+          "Gesekan ikut bekerja."
+        ],
+        [
+          "24 N·s ke kanan",
+          "Gaya berlawanan harus dikurangkan."
+        ]
+      ],
+      "a": "A",
+      "e": "Resultan 6 N selama 2 s memberikan 12 N·s."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-puncak",
+      "q": "Sensor hanya menyimpan gaya puncak 100 N dan durasi 0,1 s. Mengapa impuls belum pasti?",
+      "o": [
+        [
+          "Hasil pasti 10 N·s",
+          "Itu mengasumsikan gaya tetap di puncak."
+        ],
+        [
+          "Bentuk kurva menentukan luas",
+          ""
+        ],
+        [
+          "Massa selalu wajib untuk luas",
+          "Grafik lengkap sudah cukup."
+        ]
+      ],
+      "a": "B",
+      "e": "Pulsa persegi memberi 10 N·s, segitiga hanya 5 N·s."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-rol",
+      "q": "Pada selang ketika resultan gaya nol, bagaimana grafik p terhadap waktu?",
+      "o": [
+        [
+          "Mendatar",
+          ""
+        ],
+        [
+          "Selalu berimpit dengan p = 0",
+          "Momentum awal dapat tak nol."
+        ],
+        [
+          "Menanjak tetap",
+          "Kemiringan positif berarti ada gaya."
+        ]
+      ],
+      "a": "A",
+      "e": "Tanpa impuls tambahan, nilai p tetap."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-milidetik",
+      "q": "Pemukul memberikan impuls 3 N·s selama 15 ms. Berapa besar gaya rata-rata?",
+      "o": [
+        [
+          "0,2 N",
+          "Ubah milisekon ke sekon."
+        ],
+        [
+          "45 N",
+          "Durasi dipakai sebagai pembagi."
+        ],
+        [
+          "200 N",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "15 ms = 0,015 s dan 3/0,015 = 200."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "T2-metode",
+      "q": "Untuk membandingkan pengaruh durasi kontak pada gaya rata-rata, pasangan data mana paling adil?",
+      "o": [
+        [
+          "Δp sama, durasi berbeda",
+          ""
+        ],
+        [
+          "Massa sama, kecepatan awal dan akhir bebas",
+          "Perubahan momentum dapat berbeda."
+        ],
+        [
+          "Durasi sama, impuls berbeda",
+          "Variabel yang hendak diuji justru tetap."
+        ]
+      ],
+      "a": "A",
+      "e": "Menahan Δp tetap membuat efek durasi bisa dipisahkan."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-dorong",
+      "q": "Benda 2 kg mulai diam dan mendapat impuls +7 N·s. Berapa kecepatan akhirnya?",
+      "o": [
+        [
+          "+7 m/s",
+          "Itu nilai momentum akhir."
+        ],
+        [
+          "+3,5 m/s",
+          ""
+        ],
+        [
+          "+14 m/s",
+          "Kecepatan diperoleh dengan membagi massa."
+        ]
+      ],
+      "a": "B",
+      "e": "Dari p awal nol diperoleh v akhir = 7/2."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T3-lenting",
+      "q": "Besaran apa yang juga kekal dalam tumbukan lenting sempurna sistem terisolasi selain momentum total?",
+      "o": [
+        [
+          "Energi kinetik total",
+          ""
+        ],
+        [
+          "Kecepatan setiap benda",
+          "Benda bisa bertukar kecepatan."
+        ],
+        [
+          "Momentum masing-masing benda",
+          "Impuls internal mengubah momentum individu."
+        ]
+      ],
+      "a": "A",
+      "e": "Kekekalan energi kinetik total menjadi ciri tumbukan lenting sempurna."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-pasangan",
+      "q": "Saat truk model dan mobil model bertumbukan, bagaimana besar impuls kontak masing-masing?",
+      "o": [
+        [
+          "Truk lebih besar karena lebih berat",
+          "Massa memengaruhi perubahan kecepatan."
+        ],
+        [
+          "Mobil lebih besar karena berubah cepat",
+          "Perubahan kecepatan besar dapat terjadi pada massa kecil."
+        ],
+        [
+          "Sama besar",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Pasangan gaya sama besar berlawanan arah bekerja sama lama."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-susul",
+      "q": "Troli 4 kg berkecepatan +3 m/s menyusul troli 2 kg berkecepatan +1,5 m/s lalu terkunci tanpa impuls luar. Tentukan v akhir.",
+      "o": [
+        [
+          "+2,5 m/s",
+          ""
+        ],
+        [
+          "+2,25 m/s",
+          "Rata-rata biasa mengabaikan beda massa."
+        ],
+        [
+          "+4,5 m/s",
+          "Kecepatan tidak langsung dijumlahkan."
+        ]
+      ],
+      "a": "A",
+      "e": "(4 × 3 + 2 × 1,5)/6 = 2,5."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-khusus",
+      "q": "Dua troli terpisah setelah bertumbukan. Hanya massa dan kecepatan awal yang diketahui, impuls luar nol. Mengapa v akhir keduanya belum unik?",
+      "o": [
+        [
+          "Keduanya wajib memiliki v sama",
+          "Mereka tidak menyatu."
+        ],
+        [
+          "Ada dua variabel akhir dan satu persamaan",
+          ""
+        ],
+        [
+          "Momentum total tidak berlaku",
+          "Impuls luar nol mendukung kekekalan."
+        ]
+      ],
+      "a": "B",
+      "e": "Perlu informasi lain seperti satu kecepatan akhir atau sifat kelentingan."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-pecah",
+      "q": "Dua bagian mainan awalnya diam. Setelah lepas, bagian 0,3 kg bergerak +4 m/s. Jika impuls luar nol, berapa v bagian 0,6 kg?",
+      "o": [
+        [
+          "−2 m/s",
+          ""
+        ],
+        [
+          "+2 m/s",
+          "Momentum harus berlawanan."
+        ],
+        [
+          "−8 m/s",
+          "Bagian lebih berat bergerak lebih lambat."
+        ]
+      ],
+      "a": "A",
+      "e": "0,3 × 4 + 0,6v = 0 memberi v = −2."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-energi",
+      "q": "Dalam acuan lantai, sebuah sistem memiliki momentum total nol tetapi energi kinetik 12 J. Bagaimana keadaan yang mungkin?",
+      "o": [
+        [
+          "Ada benda bergerak dengan momentum saling meniadakan",
+          ""
+        ],
+        [
+          "Semua diam",
+          "Energi kinetik akan nol."
+        ],
+        [
+          "Semua bergerak searah",
+          "Momentum tidak saling meniadakan."
+        ]
+      ],
+      "a": "A",
+      "e": "Momentum bertanda dapat saling menghapus, energi kinetik tiap benda tidak negatif."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-gaya",
+      "q": "Mengapa gaya berat dapat diabaikan dalam neraca momentum horizontal di rel datar?",
+      "o": [
+        [
+          "Gaya berat adalah gaya internal dua troli",
+          "Bumi di luar sistem."
+        ],
+        [
+          "Komponen horizontalnya nol",
+          ""
+        ],
+        [
+          "Gravitasi hilang saat tumbukan",
+          "Berat tetap bekerja."
+        ]
+      ],
+      "a": "B",
+      "e": "Proyeksi gaya vertikal pada sumbu horizontal nol."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-balik",
+      "q": "Sesudah menyatu dua troli bermassa total 5 kg bergerak −0,8 m/s. Sebelum kontak p A = +2 kg·m/s. Tanpa impuls luar, berapa p B?",
+      "o": [
+        [
+          "−2 kg·m/s",
+          "Jumlahnya akan nol."
+        ],
+        [
+          "+6 kg·m/s",
+          "Tanda momentum total negatif."
+        ],
+        [
+          "−6 kg·m/s",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "p total = −4 sehingga p B = −4 − 2."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "T3-klaim",
+      "q": "Tim menyebut tumbukan lenting sempurna karena p total awal dan akhir sama. Penilaian mana paling tepat?",
+      "o": [
+        [
+          "Benar untuk setiap tumbukan",
+          "Menyatu juga dapat mempertahankan momentum."
+        ],
+        [
+          "Pasti keliru karena kedua benda bersentuhan",
+          "Kontak terjadi pada kedua jenis tumbukan."
+        ],
+        [
+          "Bukti belum cukup, bandingkan energi kinetik total",
+          ""
+        ]
+      ],
+      "a": "C",
+      "e": "Uji kelentingan memerlukan data energi kinetik sebelum dan sesudah."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-hilang",
+      "q": "Troli 1 kg berkecepatan 4 m/s menumbuk troli identik diam lalu menyatu pada rel licin. Berapa penurunan energi kinetik?",
+      "o": [
+        [
+          "4 J",
+          ""
+        ],
+        [
+          "8 J",
+          "Gabungan masih bergerak."
+        ],
+        [
+          "0 J",
+          "Momentum kekal tidak menjamin energi kinetik kekal."
+        ]
+      ],
+      "a": "A",
+      "e": "v akhir 2 m/s. Energi awal 8 J dan akhir 4 J."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-setara",
+      "q": "Pilih semua pasangan (massa kg, kecepatan m/s) yang menghasilkan p = −12 kg·m/s.",
+      "o": [
+        [
+          "(6, 2)",
+          "Arah positif keliru."
+        ],
+        [
+          "(2, −6)",
+          ""
+        ],
+        [
+          "(4, −3)",
+          ""
+        ],
+        [
+          "(−2, 6)",
+          "Massa benda tidak negatif."
+        ]
+      ],
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Kedua pasangan sah memiliki massa positif dan hasil kali −12."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-jejak",
+      "q": "Pada rel lurus, posisi troli 2 kg berturut-turut 5, 3, 1 m pada detik 0, 1, 2. Gerak beraturan. Pilih kesimpulan tepat.",
+      "o": [
+        [
+          "p = −4 kg·m/s",
+          ""
+        ],
+        [
+          "v = −2 m/s",
+          ""
+        ],
+        [
+          "p positif karena posisi positif",
+          "Posisi menurun."
+        ],
+        [
+          "Kelajuan menurun",
+          "Selisih posisi tiap detik tetap."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Gradien posisi −2 m/s memberi momentum −4 kg·m/s."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C5",
+      "c": "T1-mutu",
+      "q": "Tim menampilkan panah momentum dua troli pada satu diagram. Pilih dua langkah agar perbandingan dapat diperiksa.",
+      "o": [
+        [
+          "Tandai arah positif lintasan",
+          ""
+        ],
+        [
+          "Normalkan semua panjang menjadi sama",
+          "Informasi besar hilang."
+        ],
+        [
+          "Gunakan warna saja untuk arah",
+          "Tanpa kepala panah, arah mudah tertukar."
+        ],
+        [
+          "Gunakan skala panjang bersama",
+          ""
+        ]
+      ],
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Besar perlu skala yang sama dan tanda perlu arah acuan jelas."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-perubahan",
+      "q": "Data troli bermassa tetap menunjukkan p berturut-turut −8, −4, 0, +4 kg·m/s tiap sekon. Pilih kesimpulan yang didukung.",
+      "o": [
+        [
+          "Momentum selalu positif",
+          "Dua sampel pertama negatif."
+        ],
+        [
+          "Kelajuan selalu bertambah",
+          "Besar p mula-mula turun."
+        ],
+        [
+          "Perubahan p tiap selang +4 kg·m/s",
+          ""
+        ],
+        [
+          "Arah gerak akhir berbeda dari awal",
+          ""
+        ]
+      ],
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Selisih berurutan sama dan tanda berubah melalui nol."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-bentuk",
+      "q": "Pulsa segitiga berpuncak +20 N selama 0,6 s diganti pulsa persegi +10 N sama lama. Pilih yang tetap.",
+      "o": [
+        [
+          "Impuls",
+          ""
+        ],
+        [
+          "Gaya rata-rata",
+          ""
+        ],
+        [
+          "Gaya maksimum",
+          "Puncak turun separuh."
+        ],
+        [
+          "Gaya setiap saat",
+          "Profil waktu berubah."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Luas kedua pulsa 6 N·s selama 0,6 s sehingga rata-ratanya 10 N."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-balik",
+      "q": "Bola 0,5 kg berubah dari +4 ke −2 m/s. Pilih pernyataan yang tepat.",
+      "o": [
+        [
+          "Impuls −3 N·s",
+          ""
+        ],
+        [
+          "Momentum akhir +1 kg·m/s",
+          "Gerak akhir ke kiri."
+        ],
+        [
+          "Energi kinetik turun 3 J",
+          ""
+        ],
+        [
+          "Impuls −1 N·s",
+          "Ini memakai kelajuan tanpa arah."
+        ]
+      ],
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "J = 0,5 × (−6). Energi berubah dari 4 J ke 1 J."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C5",
+      "c": "T2-alat",
+      "q": "Tim memeriksa apakah alat ukur impuls sesuai dengan rekaman gerak benda bermassa tetap. Pilih dua langkah pemeriksaan independen yang perlu dibandingkan.",
+      "o": [
+        [
+          "Hitung m(v akhir − v awal) dari video berskala",
+          ""
+        ],
+        [
+          "Gunakan gaya puncak saja",
+          "Durasi dan profil belum terwakili."
+        ],
+        [
+          "Abaikan tanda kedua hasil",
+          "Kesalahan arah sensor bisa tersembunyi."
+        ],
+        [
+          "Hitung luas bertanda rekaman gaya resultan",
+          ""
+        ]
+      ],
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Teorema impuls memberi dua cara mengukur perubahan yang sama pada selang yang sama."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-ruang",
+      "q": "Pada model penghentian simetris dengan m dan v awal tetap, T digandakan. Apa konsekuensinya?",
+      "o": [
+        [
+          "Impuls menjadi dua kali",
+          "Momentum awal dan akhir tetap."
+        ],
+        [
+          "Besar gaya rata-rata menjadi separuh",
+          ""
+        ],
+        [
+          "Gaya puncak tetap untuk pulsa segitiga",
+          "Lebar ganda memerlukan tinggi separuh."
+        ],
+        [
+          "Jarak henti menjadi dua kali",
+          ""
+        ]
+      ],
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Gunakan d = v₀T/2 dan besar gaya rata-rata = mv₀/T."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-neraca",
+      "q": "Dari video tumbukan, momentum A berubah dari +8 ke +3 dan B dari −2 ke +3 kg·m/s. Pilih kesimpulan yang didukung.",
+      "o": [
+        [
+          "Keduanya pasti menyatu",
+          "Momentum sama tidak menjamin kecepatan sama."
+        ],
+        [
+          "Impuls total sistem nol",
+          ""
+        ],
+        [
+          "A kehilangan 5 kg·m/s momentum ke kanan",
+          ""
+        ],
+        [
+          "Energi kinetik pasti kekal",
+          "Massa dan kecepatan belum diketahui."
+        ]
+      ],
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Total awal dan akhir +6, perubahan A −5 dan B +5."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-batas",
+      "q": "A bermassa 1 kg bergerak +6 m/s, B bermassa 2 kg bergerak −1 m/s. Keduanya menyatu tanpa impuls luar. Pilih kesimpulan.",
+      "o": [
+        [
+          "Kelajuan akhir kurang dari 2 m/s",
+          ""
+        ],
+        [
+          "Gabungan bergerak ke kanan",
+          ""
+        ],
+        [
+          "Troli berat selalu menentukan arah",
+          "Momentum A lebih besar secara mutlak."
+        ],
+        [
+          "Gabungan berhenti",
+          "Jumlah momentum bukan nol."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Kecepatan gabungan (6 − 2)/3 = 4/3 m/s."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-luar",
+      "q": "Dua troli di rel datar saling bertumbukan. Pilih interaksi yang dapat mengubah momentum total horizontal pasangan.",
+      "o": [
+        [
+          "Tarikan pengait antartroli",
+          "Interaksi internal."
+        ],
+        [
+          "Berat vertikal",
+          "Komponen horizontal nol."
+        ],
+        [
+          "Dorongan tangan sepanjang lintasan",
+          ""
+        ],
+        [
+          "Gesekan horizontal dari rel",
+          ""
+        ]
+      ],
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Hanya gaya luar dengan komponen horizontal memberi impuls horizontal pada sistem."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-lentur",
+      "q": "Dua troli identik di rel licin bertumbukan. Kecepatan (+3, −1) menjadi (−1, +3) m/s. Apa yang dapat disimpulkan?",
+      "o": [
+        [
+          "Energi kinetik total kekal",
+          ""
+        ],
+        [
+          "Momentum total kekal",
+          ""
+        ],
+        [
+          "Kedua troli menyatu",
+          "Kecepatan akhir berbeda."
+        ],
+        [
+          "Impuls masing-masing nol",
+          "Kecepatan keduanya berubah."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Kecepatan ditukar pada massa sama sehingga jumlah mv dan ½mv² tetap."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-sumbu",
+      "q": "Membalik arah sumbu positif mengubah besar momentum benda.",
+      "a": "S",
+      "e": "Komponen berubah tanda tetapi besar momentum tetap."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-diam",
+      "q": "Untuk massa positif tetap, momentum sesaat nol saat kecepatan sesaat nol, termasuk di titik balik gerak lurus.",
+      "a": "B",
+      "e": "p = mv berlaku setiap saat, walau percepatan bisa tidak nol."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T1-unit",
+      "q": "Dua catatan 500 g × 4 m/s dan 2 kg × 1 m/s menunjukkan besar momentum berbeda.",
+      "a": "S",
+      "e": "Ubah 500 g menjadi 0,5 kg. Keduanya memberi 2 kg·m/s."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-gaya",
+      "q": "Gaya dapat berubah selama kontak meski satu nilai gaya rata-rata mewakili impuls total.",
+      "a": "B",
+      "e": "Rata-rata yang dikalikan durasi menghasilkan luas bertanda yang sama."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-luas",
+      "q": "Jika gaya sesaat di akhir kontak nol, impuls selama kontak pasti nol.",
+      "a": "S",
+      "e": "Nilai akhir tidak menentukan luas selama seluruh kontak."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T2-silang",
+      "q": "Gaya +6 N selama 2 s disusul −3 N selama 4 s mengembalikan momentum awal jika tak ada gaya lain.",
+      "a": "B",
+      "e": "Impuls +12 dan −12 N·s menghasilkan perubahan total nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-pasang",
+      "q": "Dalam sistem dua troli, gaya kontak internal saling meniadakan pada masing-masing troli.",
+      "a": "S",
+      "e": "Setiap troli menerima satu gaya dari pasangannya. Pembatalan terjadi ketika menjumlahkan gaya sistem."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-diam",
+      "q": "Benda yang mula-mula diam dapat mengalami kenaikan momentum ketika bertumbukan.",
+      "a": "B",
+      "e": "Impuls kontak dapat membuat benda mulai bergerak."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T3-massa",
+      "q": "Dalam tumbukan menyatu tanpa impuls luar antara dua troli bermassa berbeda, kecepatan akhir selalu rata-rata aritmetika kedua kecepatan awal.",
+      "a": "S",
+      "e": "Rata-rata harus berbobot massa. Misalnya 1 kg pada 4 m/s dan 3 kg diam menghasilkan 1 m/s, bukan 2 m/s."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C5",
+      "c": "T3-akurasi",
+      "q": "Sensor dengan ketidakpastian ±0,2 kg·m/s mencatat p awal 5,0 dan p akhir 5,1 kg·m/s. Data ini cukup untuk memastikan ada impuls luar tak nol.",
+      "a": "S",
+      "e": "Rentang 4,8–5,2 dan 4,9–5,3 bertumpang tindih. Selisih 0,1 belum membuktikan perubahan."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-gram",
+      "q": "Bola 250 g melaju 12 m/s. Tuliskan besar momentumnya dalam kg·m/s.",
+      "a": {
+        "accepted": [
+          "3",
+          "3 kg·m/s"
+        ],
+        "numeric": 3,
+        "tolerance": 0.0001
+      },
+      "e": "250 g = 0,25 kg dan 0,25 × 12 = 3."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-beban",
+      "q": "Sebuah troli bermassa 3 kg membawa sejumlah buku dan bergerak dengan kelajuan 2 m/s. Jika besar momentum total troli beserta buku adalah 16 kg·m/s, berapakah massa buku yang dibawa dalam kg?",
+      "a": {
+        "accepted": [
+          "5",
+          "5 kg"
+        ],
+        "numeric": 5,
+        "tolerance": 0.0001
+      },
+      "e": "Massa total 16/2 = 8 kg. Kurangi massa troli 3 kg."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-arah",
+      "q": "Troli bermassa 1,5 kg menempuh 8 m ke kiri dalam 4 s dengan gerak beraturan. Kanan positif. Berapa p dalam kg·m/s?",
+      "a": {
+        "accepted": [
+          "-3",
+          "-3 kg·m/s"
+        ],
+        "numeric": -3,
+        "tolerance": 0.0001
+      },
+      "e": "v = −8/4 = −2 m/s sehingga p = 1,5 × (−2)."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C4",
+      "c": "T1-grafik",
+      "q": "Pada grafik p terhadap v, dua titik (v,p) adalah (−2,−5) dan (4,10) dalam SI. Tentukan massa dari gradien dalam kg.",
+      "a": {
+        "accepted": [
+          "2.5",
+          "2.5 kg"
+        ],
+        "numeric": 2.5,
+        "tolerance": 0.0001
+      },
+      "e": "Gradien (10 + 5)/(4 + 2) = 15/6 = 2,5 kg."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-durasi",
+      "q": "Besar impuls pengereman 18 N·s dan besar gaya rata-rata 45 N. Berapa lama kontak dalam sekon?",
+      "a": {
+        "accepted": [
+          "0.4",
+          "0.4 s"
+        ],
+        "numeric": 0.4,
+        "tolerance": 0.0001
+      },
+      "e": "T = 18/45 = 0,4 s."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-trapesium",
+      "q": "Gaya positif naik linear dari 0 ke 8 N selama 1 s, tetap 2 s, lalu turun linear ke nol selama 1 s. Tentukan impuls dalam N·s.",
+      "a": {
+        "accepted": [
+          "24",
+          "24 N·s"
+        ],
+        "numeric": 24,
+        "tolerance": 0.0001
+      },
+      "e": "Dua segitiga menyumbang 4 + 4 dan persegi panjang 16 N·s."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-akhir",
+      "q": "Momentum awal −5 kg·m/s. Benda menerima impuls +2 N·s. Berapa momentum akhir dalam kg·m/s?",
+      "a": {
+        "accepted": [
+          "-3",
+          "-3 kg·m/s"
+        ],
+        "numeric": -3,
+        "tolerance": 0.0001
+      },
+      "e": "p akhir = −5 + 2 = −3 kg·m/s."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-ruang",
+      "q": "Pada model gaya simetris, troli masuk dengan 6 m/s lalu berhenti dalam 0,3 s. Berapa jarak henti dalam meter?",
+      "a": {
+        "accepted": [
+          "0.9",
+          "0.9 m"
+        ],
+        "numeric": 0.9,
+        "tolerance": 0.0001
+      },
+      "e": "Kecepatan rata-rata 3 m/s selama 0,3 s menghasilkan 0,9 m."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-muatan",
+      "q": "Troli 2 kg berkecepatan 6 m/s menyatu dengan troli diam di rel licin. Kecepatan gabungan 2 m/s. Berapa kg massa troli diam?",
+      "a": {
+        "accepted": [
+          "4",
+          "4 kg"
+        ],
+        "numeric": 4,
+        "tolerance": 0.0001
+      },
+      "e": "Momentum 12 dibagi 2 memberi massa gabungan 6 kg. Kurangi 2 kg."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-luar",
+      "q": "Momentum total awal dua troli +10 kg·m/s. Selama pengaitan ada impuls luar −2 N·s. Jika massa gabungan 4 kg, berapa v akhir dalam m/s?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 m/s"
+        ],
+        "numeric": 2,
+        "tolerance": 0.0001
+      },
+      "e": "Momentum setelah impuls luar 8 kg·m/s. Bagi 4 kg."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-impuls",
+      "q": "Saat kontak tunggal troli A menerima impuls +4,5 N·s dari B. Tuliskan impuls bertanda yang diterima B dari A dalam N·s.",
+      "a": {
+        "accepted": [
+          "-4.5",
+          "-4.5 N·s"
+        ],
+        "numeric": -4.5,
+        "tolerance": 0.0001
+      },
+      "e": "Pasangan gaya kontak berlawanan dan waktu interaksinya sama."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-energi",
+      "q": "Setelah dua troli menyatu, momentum gabungan 12 kg·m/s dan massa total 6 kg. Berapa energi kinetik akhirnya dalam joule?",
+      "a": {
+        "accepted": [
+          "12",
+          "12 J"
+        ],
+        "numeric": 12,
+        "tolerance": 0.0001
+      },
+      "e": "v = 12/6 = 2 m/s lalu Eₖ = ½ × 6 × 2² = 12 J."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-koperasi",
+      "q": "Petugas koperasi menyebut troli 6 kg pada 2 m/s lebih sulit dihentikan daripada troli 3 kg pada 4 m/s karena lebih berat. Nilai klaimnya untuk gaya rata-rata jika keduanya berhenti dalam 0,5 s.",
+      "a": {
+        "model_answer": "Momentum keduanya 12 kg·m/s. Untuk berhenti, besar impuls sama yaitu 12 N·s. Dalam 0,5 s keduanya memerlukan besar gaya rata-rata 24 N. Massa saja tidak mendukung klaim.",
+        "rubric": [
+          "Menghitung momentum keduanya",
+          "Menghubungkan berhenti dengan impuls",
+          "Menghitung 24 N",
+          "Menilai klaim dengan syarat durasi"
+        ]
+      },
+      "e": "Momentum keduanya 12 kg·m/s. Untuk berhenti, besar impuls sama yaitu 12 N·s. Dalam 0,5 s keduanya memerlukan besar gaya rata-rata 24 N. Massa saja tidak mendukung klaim."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-desain",
+      "q": "Rancang dua pengiriman buku berbeda dengan momentum sama ke kanan sebesar 12 kg·m/s. Pilih massa total 3 hingga 6 kg dan kelajuan paling tinggi 4 m/s. Jelaskan cara memeriksanya dengan lintasan 2 m.",
+      "a": {
+        "model_answer": "Pilih 3 kg pada 4 m/s dan 6 kg pada 2 m/s. Kedua hasil kali 12. Untuk gerak beraturan ke kanan, waktu menempuh 2 m masing-masing 0,5 s dan 1 s. Ukur massa dan waktu lalu hitung ulang mv.",
+        "rubric": [
+          "Dua konfigurasi berbeda yang sah",
+          "Momentum dan arah sesuai",
+          "Menjelaskan pengukuran jarak dan waktu",
+          "Memeriksa hasil dengan satuan"
+        ]
+      },
+      "e": "Pilih 3 kg pada 4 m/s dan 6 kg pada 2 m/s. Kedua hasil kali 12. Untuk gerak beraturan ke kanan, waktu menempuh 2 m masing-masing 0,5 s dan 1 s. Ukur massa dan waktu lalu hitung ulang mv."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-sensor",
+      "q": "Dua rekaman penghentian paket kerajinan memiliki grafik gaya negatif segitiga. A berpuncak −80 N selama 0,2 s, B −40 N selama 0,4 s. Nilai pernyataan bahwa B memberi impuls lebih kecil dan jelaskan apa yang berkurang.",
+      "a": {
+        "model_answer": "Kedua luas bertanda −8 N·s. Klaim tentang impuls keliru. Besar gaya puncak turun dari 80 ke 40 N dan besar rata-rata dari 40 ke 20 N karena durasi menjadi dua kali.",
+        "rubric": [
+          "Luas bertanda A",
+          "Luas bertanda B",
+          "Membedakan impuls dan puncak",
+          "Menghubungkan durasi dengan gaya rata-rata"
+        ]
+      },
+      "e": "Kedua luas bertanda −8 N·s. Klaim tentang impuls keliru. Besar gaya puncak turun dari 80 ke 40 N dan besar rata-rata dari 40 ke 20 N karena durasi menjadi dua kali."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-bantalan",
+      "q": "Rancang waktu kontak untuk troli model 1 kg pada 6 m/s yang harus berhenti dengan besar gaya rata-rata maksimal 20 N dan jarak maksimal 1,2 m. Gunakan gaya segitiga simetris. Sertakan satu pilihan yang gagal dan alasannya.",
+      "a": {
+        "model_answer": "Impuls −6 N·s, maka T minimal 0,3 s. Jarak 3T membatasi T maksimal 0,4 s. Pilih 0,4 s untuk 15 N dan 1,2 m. Durasi 0,5 s gagal karena perlu 1,5 m.",
+        "rubric": [
+          "Menentukan impuls",
+          "Menurunkan dua batas T",
+          "Memeriksa satu durasi sah",
+          "Menganalisis satu durasi gagal"
+        ]
+      },
+      "e": "Impuls −6 N·s, maka T minimal 0,3 s. Jarak 3T membatasi T maksimal 0,4 s. Pilih 0,4 s untuk 15 N dan 1,2 m. Durasi 0,5 s gagal karena perlu 1,5 m."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-temu",
+      "q": "Klub sains ingin memperagakan dua troli berbeda massa yang berhenti setelah menyatu tanpa impuls luar. Pilih dua massa dan dua kecepatan tak nol. Jelaskan mengapa energi kinetik awalnya tetap positif.",
+      "a": {
+        "model_answer": "Misalnya 1 kg pada +4 m/s dan 2 kg pada −2 m/s. Momentum +4 dan −4 saling menghapus. Gabungan diam. Energi awal 8 + 4 = 12 J karena setiap suku memakai kuadrat kecepatan.",
+        "rubric": [
+          "Massa berbeda dan arah berlawanan",
+          "Momentum total nol",
+          "Menjelaskan keadaan akhir",
+          "Menghitung energi awal positif"
+        ]
+      },
+      "e": "Misalnya 1 kg pada +4 m/s dan 2 kg pada −2 m/s. Momentum +4 dan −4 saling menghapus. Gabungan diam. Energi awal 8 + 4 = 12 J karena setiap suku memakai kuadrat kecepatan."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-audit",
+      "q": "Rancang cara memeriksa laporan praktikum rel datar sekolah bahwa pengaitan menjaga momentum sekaligus energi kinetik. Gunakan data 2 kg pada 3 m/s dan 1 kg diam yang menyatu pada 2 m/s. Jelaskan pengukuran dan simpulan.",
+      "a": {
+        "model_answer": "Ukur massa dan rekam posisi berskala terhadap waktu sebelum dan sesudah kontak. Ambil sumbu sama dan periksa impuls luar kecil. Momentum 6 kg·m/s tetap, tetapi energi kinetik turun dari 9 menjadi 6 J. Getaran dan deformasi dapat menyerap selisih 3 J.",
+        "rubric": [
+          "Menentukan pengukuran dan sumbu",
+          "Memeriksa syarat impuls luar",
+          "Menghitung kedua momentum",
+          "Menilai klaim energi dengan angka"
+        ]
+      },
+      "e": "Ukur massa dan rekam posisi berskala terhadap waktu sebelum dan sesudah kontak. Ambil sumbu sama dan periksa impuls luar kecil. Momentum 6 kg·m/s tetap, tetapi energi kinetik turun dari 9 menjadi 6 J. Getaran dan deformasi dapat menyerap selisih 3 J."
+    }
+  ]
+}

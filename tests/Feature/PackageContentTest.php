@@ -27,7 +27,14 @@ class PackageContentTest extends TestCase
     public function test_parse_reads_every_official_package(): void
     {
         $packages = $this->officialPackages();
-        $this->assertCount(18, $packages);
+        $codes = collect(file(database_path('data/peta-kurikulum.csv'), FILE_IGNORE_NEW_LINES))
+            ->skip(1)->map(fn ($line) => str_getcsv($line, ',', '"', ''))
+            ->filter(fn ($row) => $row[1] === '10')->pluck(0)->push('S11-01');
+        $this->assertSame([], $codes->diff(array_keys($packages))->values()->all());
+        $files = array_map(fn ($path) => realpath(base_path($path)), array_values($packages));
+        $this->assertCount(count($packages), array_unique($files));
+        $this->assertEqualsCanonicalizing(array_keys($packages), Module::where('delivery', 'package')
+            ->where('is_flagship', true)->where('status', 'published')->pluck('code')->all());
 
         foreach ($packages as $code => $file) {
             $content = PackageContent::parse((string) file_get_contents(base_path($file)));
