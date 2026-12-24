@@ -306,7 +306,7 @@ const SHORT = [
 const DIAGNOSTIC_Q = [
   {
     "id": "D1",
-    "concept": "gerak",
+    "concept": "T1-gerak",
     "q": "Roda sepeda berputar terhadap porosnya. Gerak ini disebut…",
     "opts": [
       "Translasi lurus",
@@ -325,7 +325,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D2",
-    "concept": "mekanisme",
+    "concept": "T1-mekanisme",
     "q": "Batang yang bergerak maju-mundur secara berulang menunjukkan…",
     "opts": [
       "Gerak satu arah",
@@ -344,7 +344,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D3",
-    "concept": "transmisi",
+    "concept": "T2-transmisi",
     "q": "Dua roda gigi luar bersinggungan langsung. Jika roda pertama searah jarum jam, roda kedua…",
     "opts": [
       "Searah",
@@ -363,7 +363,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D4",
-    "concept": "rasio",
+    "concept": "T2-rasio",
     "q": "Roda gigi kecil menggerakkan roda gigi luar lebih besar. Kecepatan keluaran biasanya…",
     "opts": [
       "Lebih rendah",
@@ -382,7 +382,7 @@ const DIAGNOSTIC_Q = [
   },
   {
     "id": "D5",
-    "concept": "sistem mesin",
+    "concept": "T3-sistem-mesin",
     "q": "Apa tujuan memilih rasio transmisi pada konveyor?",
     "opts": [
       "Menghilangkan kebutuhan energi",
@@ -957,7 +957,7 @@ const LESSONS = [
 const POST_Q = [
   {
     "id": "P1",
-    "concept": "langkah",
+    "concept": "T1-langkah",
     "q": "Diketahui sebuah batang yoke bergerak bolak-balik akibat putaran engkol berjari-jari 2,5 cm. Tentukan jarak antara posisi ekstrem kiri dan posisi ekstrem kanan dari yoke tersebut!",
     "opts": [
       "2,5 cm",
@@ -976,7 +976,7 @@ const POST_Q = [
   },
   {
     "id": "P2",
-    "concept": "periode",
+    "concept": "T1-periode",
     "q": "Engkol 60 rpm diamati selama 3 detik. Berapa siklus lengkap?",
     "opts": [
       "6",
@@ -995,7 +995,7 @@ const POST_Q = [
   },
   {
     "id": "P3",
-    "concept": "gerak",
+    "concept": "T1-gerak",
     "q": "Agar langkah peluncur meningkat tanpa mengubah frekuensi siklus, apa yang diubah?",
     "opts": [
       "rpm diperbesar, r tetap",
@@ -1014,7 +1014,7 @@ const POST_Q = [
   },
   {
     "id": "P4",
-    "concept": "rasio",
+    "concept": "T2-rasio",
     "q": "Diketahui roda gigi penggerak berjumlah 15 gigi berputar pada kelajuan 180 rpm. Jika roda gigi tersebut terhubung dengan roda gigi keluaran yang berjumlah 45 gigi, tentukan kecepatan putar roda keluaran dalam satuan rpm!",
     "opts": [
       "60 rpm",
@@ -1033,7 +1033,7 @@ const POST_Q = [
   },
   {
     "id": "P5",
-    "concept": "torsi",
+    "concept": "T2-torsi",
     "q": "Diketahui rasio jumlah gigi roda keluaran terhadap roda masukan Z keluar/Z masuk adalah 2,5. Jika torsi masukan yang diberikan sebesar 2 N·m, berapakah besar torsi ideal pada poros keluaran?",
     "opts": [
       "0,8 N·m",
@@ -1052,7 +1052,7 @@ const POST_Q = [
   },
   {
     "id": "P6",
-    "concept": "arah",
+    "concept": "T2-arah",
     "q": "Pada mekanisme penggerak sepeda yang menggunakan rantai terbuka, sproket depan memutar sproket belakang. Bagaimanakah arah putaran kedua sproket tersebut saat sepeda dikayuh?",
     "opts": [
       "Berlawanan",
@@ -1071,7 +1071,7 @@ const POST_Q = [
   },
   {
     "id": "P7",
-    "concept": "kriteria",
+    "concept": "T2-kriteria",
     "q": "Diketahui roda penggerak berjumlah 20 gigi berputar 120 rpm dengan torsi masukan 2 N·m. Tentukan pilihan roda gigi keluaran yang paling sesuai agar kecepatan putarnya berada di rentang 50–80 rpm dan torsi keluarannya mencapai minimal 3 N·m!",
     "opts": [
       "20 gigi",
@@ -1090,7 +1090,7 @@ const POST_Q = [
   },
   {
     "id": "P8",
-    "concept": "konveyor",
+    "concept": "T3-konveyor",
     "q": "Diketahui sebuah rol berjari-jari 0,05 m berputar 30 rpm dan menggerakkan sabuk tanpa terjadi selip. Kecepatan gerak sabuk tersebut adalah sekitar…",
     "opts": [
       "0,157 m/s",
@@ -1109,7 +1109,7 @@ const POST_Q = [
   },
   {
     "id": "P9",
-    "concept": "konveyor",
+    "concept": "T3-konveyor",
     "q": "Diketahui motor berkecepatan 120 rpm dihubungkan ke rol dengan diameter tetap. Dibandingkan saat menggunakan rasio reduksi 2, kelajuan sabuk pada saat menggunakan rasio reduksi 4 menjadi…",
     "opts": [
       "Dua kali lipat",
@@ -1128,7 +1128,7 @@ const POST_Q = [
   },
   {
     "id": "P10",
-    "concept": "sistem",
+    "concept": "T3-sistem",
     "q": "Konveyor nyata melambat saat diberi beban. Mengapa hasil model ideal berbeda?",
     "opts": [
       "Energi muncul dari sabuk",
@@ -1341,6 +1341,8 @@ function makeStudio(){
   const next=[k,r.v].join(':');
   if(key!==next){
    key=next;clear();crank=yoke=gIn=gOut=pack=motorShaft=null;rollers=[];beltMarks=[];
+   // Label bagian Studio NYAKOLA; namanya sama dengan istilah di materi topik.
+   const L=(g,t,at)=>window.NYAKOLA_STUDIO&&window.NYAKOLA_STUDIO.label&&window.NYAKOLA_STUDIO.label(g,t,at);
    box(model,0,-.2,0,13,.4,7,mats.floor);for(let i=-6;i<=6;i++)box(model,i,.006,0,.025,.012,6,mats.white);
    if(k===0){
     const cx=-2,cy=3.25,rad=.60*r.v;
@@ -1355,12 +1357,14 @@ function makeStudio(){
     for(const sign of [-1,1])box(yoke,0,sign*(slot+.12),.52,.58,.20,.20,mats.blue);
     box(yoke,1.15,0,.52,1.9,.16,.19,mats.dark);box(yoke,2.1,0,.52,.45,.53,.58,mats.coral);
     for(const z of [.17,.87]){box(model,1.1,cy-.38,z,8,.11,.11,mats.wood);for(const x of [-3.3,4.7])box(model,x,1.3,z,.25,2.6,.25,mats.dark);}
+    L(crank,'Engkol',[0,0,.75]);L(yoke,'Yoke',[2.1,.45,.52]);
    }else if(k===1){
     const r1=20*.055,r2=r.v*.055,center=r1+r2, x1=-center/2,x2=center/2,cy=r2+.8;
     gIn=toothed(model,20,r1,mats.grass);gIn.position.set(x1,cy,.25);
     gOut=toothed(model,r.v,r2,mats.blue);gOut.position.set(x2,cy,.25);
     for(const x of [x1,x2]){box(model,x,cy/2,-.55,.42,cy,.55,mats.dark);cylinder(model,x,cy,-.15,.16,1.2,mats.dark);}
     box(model,x1,cy,-1.4,1.1,.85,1,mats.coral);
+    L(gIn,'Roda penggerak',[0,0,.6]);L(gOut,'Roda keluaran',[0,0,.6]);L(model,'Motor',[x1,cy+.5,-1.4]);
    }else{
     const ys=1.45,rad=.25;
     box(model,0,ys-.26,0,8,.12,2.25,mats.dark);box(model,0,ys-.01,0,8,.045,1.65,mats.wood);
@@ -1372,6 +1376,7 @@ function makeStudio(){
     box(model,-4.1,ys-.25,0,.48,.55,.85,mats.blue);
     motorShaft=new T.Group();motorShaft.position.set(-4.75,ys-.25,.1);model.add(motorShaft);cylinder(motorShaft,0,0,0,.16,.25,mats.dark);beam(motorShaft,[0,0,.14],[.13,0,.14],.045,mats.white);
     pack=box(model,-3.55,ys+.32,0,.55,.60,.70,mats.coral);
+    L(pack,'Paket',[0,.38,0]);L(model,'Motor',[-4.75,ys+.2,-.45]);L(model,'Rol',[3.8,ys+.05,1.0]);
    }
   }
   if(k===0){const theta=2*Math.PI*p;crank.rotation.z=theta;yoke.position.set(-2+.60*r.v*Math.cos(theta),3.25,0);}
@@ -1520,7 +1525,7 @@ function viewOverview() {
       </div>
     </div>
     <div class="card pad stack">
-      <div class="row"><div><div class="eyebrow">Alur Belajar E10-03</div><h2>Peta Perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
+      <div class="row"><div><div class="eyebrow">Alur Belajar E10-03</div><h2>Peta perjalananmu</h2></div><span class="pill ${passed?'':'gold'}">${doneN}/3 topik lengkap${passed?' · Paham ✓':''}</span></div>
       <div class="note"><b>Raka:</b> "Belum pernah belajar Mekanisme dan Mesin Dasar sama sekali? Aman! Baca materi dari nol, lalu ikuti panduan <b>Aru</b> sambil mengamati simulasi 3D sebelum mencoba Uji A & B sendiri!"</div>
       <div class="grid3">
         ${[0,1,2].map(i=>`<button class="card tile" onclick="openTopic(${i},'learn')">
@@ -1541,7 +1546,7 @@ function viewQuizRunner(key, questions, title, subtitle, finishLabel, onFinish) 
       <div class="row"><span class="eyebrow">${title}</span><span class="pill">${res.correct}/${res.total} benar</span></div>
       <h2>Hasil ${title}</h2>
       <div class="score-grid"><div class="kpi"><small>Skor</small><b>${res.pct}%</b></div><div class="kpi"><small>Skor keyakinan</small><b>${res.cbm}</b></div><div class="kpi"><small>Yakin tapi keliru</small><b>${res.criticalTags.length}</b></div></div>
-      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
+      <div class="${res.criticalTags.length?'note':'feedback'}"><b>Bara:</b> ${res.criticalTags.length?`Kamu yakin tapi keliru di: ${res.criticalTags.map(t => String(t).replace(/^[A-Z]{1,2}\d-/, '').replace(/-/g, ' ')).join(', ')}. Baca lagi bagian itu sebelum lanjut.`:'Tidak ada jawaban yang yakin tapi keliru. Bagus!'}</div>
       <details><summary>Pembahasan lengkap (${res.total} soal)</summary>${res.items.map((it,i)=>`<div class="rev-item"><b>${i+1}. ${it.q.q}</b><small>Keyakinan: ${confLabel(it.c)} · <b>${quadLabel(it.quad)}</b></small>${explainCard(it.q.opts,it.q.ans,it.q.exp,it.q.why,it.a)}</div>`).join('')}</details>
       <div class="row"><button class="plain" onclick="s.${key}={answers:{},conf:{},done:false,idx:0};save();render(true)">Ulangi ${title}</button><button class="primary" style="width:auto" onclick="${onFinish}">${key==='post'?'Lihat hasil dan syarat Paham →':'Mulai Topik I →'}</button></div>
     </section>`;
@@ -1612,12 +1617,12 @@ function viewTopic() {
       <fieldset><legend>Prediksimu (opsional, tanpa nilai)</legend><div style="font-size:13.5px">${L.predQ}</div>
         ${L.predOpts.concat('Belum yakin').map((o,i)=>`<label><input type="radio" name="pred" ${tp.pred===i?'checked':''} onchange="s.topics[${k}].pred=${i};save()">${o}</label>`).join('')}
       </fieldset>
-      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Demo Animasi Aru</button>
+      <button class="plain" style="width:100%" onclick="aruPlaying=true;playAruStep(0,true)">▶ Tonton Panduan Aru</button>
       <button class="primary" onclick="aruPlaying=false;stopAllMotion();s.topicMode='A';save();render(false)">Langsung ke Uji A →</button>`;
   } else if (mode === 'A' || mode === 'B') {
     const isB = mode === 'B', info = isB ? L.testB : L.testA, done = Boolean(isB ? tp.trialB : tp.trialA);
     panel = `<span class="eyebrow">Percobaan ${mode}</span><h2>${info.title}</h2><p>${info.desc}</p>
-      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Demo Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
+      ${done?`<div class="feedback"><b>Hasilmu tercatat:</b> ${(isB?tp.trialB:tp.trialA).metrics.map(([l,v,u])=>l+': '+fmt(v)+' '+u).join(' · ')}</div>`:`<small>Panduan Aru terpisah dari tabelmu. Jalankan uji ini sendiri untuk mencatat hasil.</small>`}
       <button id="btnRunTrial" class="${done?'plain':'primary'}" onclick="runStudentTrial()">${done?`Ulangi Uji ${mode}`:`Jalankan Uji ${mode}`}</button>
       ${done?`<button class="gold-btn" style="width:100%" onclick="aruPlaying=false;stopAllMotion();s.topicMode='${isB?'compare':'B'}';save();render(false)">${isB?'Bandingkan A dan B →':'Lanjut ke Uji B →'}</button>`:''}`;
   } else if (mode === 'compare') {
@@ -1632,7 +1637,7 @@ function viewTopic() {
         <input id="mSlider" type="range" min="${M.min}" max="${M.max}" step="${M.step}" value="${tp.missionVal}" oninput="document.getElementById('mValLbl').textContent=this.value+' ${M.unit}'" onchange="onMissionSlide(this.value)">
         <div class="row"><button onclick="onMissionSlide(s.topics[s.k].missionVal-${M.step})">− ${fmt(M.step)}</button><small>${fmt(M.min)}–${fmt(M.max)} ${M.unit}</small><button onclick="onMissionSlide(s.topics[s.k].missionVal+${M.step})">+ ${fmt(M.step)}</button></div>
       </div>
-      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=2?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
+      <div id="missionMsg" aria-live="polite">${ev?(ev.ok?`<div class="feedback"><b>✓ Misi berhasil!</b> ${M.success} ${ev.msg}</div>`:`<div class="note">${ev.msg}<br><b>Saran:</b> ${ev.dir} ${M.label.toLowerCase()} lalu uji lagi.${tp.missionTries>=(window.NYAKOLA_SLOW?1:2)?`<br><b>Petunjuk:</b> ${M.hint}`:''}</div>`):''}</div>
       <button id="btnRunTrial" class="${tp.missionPassed?'plain':'primary'}" onclick="runStudentTrial()">Uji pilihanku</button>
       ${tp.missionPassed?`<fieldset><legend>Refleksi wajib</legend><div style="font-size:13.5px">${M.refQ}</div>
         ${M.refOpts.map((o,i)=>`<label><input type="radio" name="mref" ${tp.refAns===i?'checked':''} onchange="s.topics[${k}].refAns=${i};s.topics[${k}].refChecked=true;save();render(false)">${o}</label>`).join('')}
@@ -1665,7 +1670,7 @@ function viewTopic() {
               <div class="aru-head">
                 <span class="aru-name"><span id="aruStepLbl">Aru · Langkah ${tp.mentorStep+1}/${curScript.length}</span><span id="aruBars" class="sound-bars"><i></i><i></i><i></i><i></i></span></span>
                 <div class="aru-ctrls">
-                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar Demo</button>
+                  <button id="aruPlayBtn" class="aru-play" onclick="toggleAruPlay()">▶ Putar demo</button>
                   <button onclick="aruReplay()" title="Ulangi langkah">↺</button>
                   <button onclick="aruStepMove(-1)" ${tp.mentorStep===0?'disabled':''} aria-label="Langkah sebelumnya">←</button>
                   <button onclick="aruStepMove(1)" ${tp.mentorStep===curScript.length-1?'disabled':''} aria-label="Langkah berikutnya">→</button>
@@ -1741,7 +1746,7 @@ function confirmResetAll() {
 }
 function openGuide() {
   $('mt').textContent = 'Panduan Studio 3D V9.3';
-  $('mb').innerHTML = `<b>Demo Animasi Aru:</b> tekan <b>▶ Putar Demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
+  $('mb').innerHTML = `<b>Panduan Aru:</b> tekan <b>▶ Putar demo</b>. Aru memandu dari kotak obrolan di bawah panggung sambil menunjukkan ukuran, komponen, dan perubahan model secara sinkron — tanpa menghalangi eksperimen.<br><br>
     <b>Kontrol 3D:</b> seret untuk memutar, panah keyboard untuk arah, <code>+</code>/<code>−</code> zoom, <code>Home</code> reset.`;
   $('mOk').style.display = 'none'; modal.showModal();
 }

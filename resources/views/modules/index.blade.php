@@ -52,15 +52,15 @@
     {{-- Penyaring --}}
     <div class="flex flex-col lg:flex-row lg:items-center gap-3 sticky top-[4.5rem] z-20 py-3 -mx-2 px-2 bg-[#F7F6EC]/95 backdrop-blur">
         <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5 overflow-x-auto" role="group" aria-label="Kelas">
-            <button type="button" @click="grade = 0" :aria-pressed="grade === 0" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === 0 ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua kelas</button>
+            <button type="button" @click="grade = 0" :aria-pressed="grade === 0" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === 0 ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua kelas</button>
             @foreach($gradesAvail as $g)
-                <button type="button" @click="grade = {{ $g }}" :aria-pressed="grade === {{ $g }}" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === {{ $g }} ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Kelas {{ $g }}</button>
+                <button type="button" @click="grade = {{ $g }}" :aria-pressed="grade === {{ $g }}" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="grade === {{ $g }} ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Kelas {{ $g }}</button>
             @endforeach
         </div>
         <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5 overflow-x-auto" role="group" aria-label="Rumpun">
-            <button type="button" @click="strand = ''" :aria-pressed="strand === ''" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua rumpun</button>
+            <button type="button" @click="strand = ''" :aria-pressed="strand === ''" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">Semua rumpun</button>
             @foreach(collect(Curriculum::STRANDS)->only($strandsAvail) as $key => $sm)
-                <button type="button" @click="strand = '{{ $key }}'" :aria-pressed="strand === '{{ $key }}'" title="{{ $sm['hint'] }}" class="px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '{{ $key }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">{{ $sm['label'] }}</button>
+                <button type="button" @click="strand = '{{ $key }}'" :aria-pressed="strand === '{{ $key }}'" title="{{ $sm['hint'] }}" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition" :class="strand === '{{ $key }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest'">{{ $sm['label'] }}</button>
             @endforeach
         </div>
         <label class="relative flex-1 min-w-[14rem]">
@@ -86,7 +86,7 @@
                         <div class="flex flex-wrap gap-2 pt-1">
                             <a href="{{ route('learn.overview', $pmod->slug) }}" class="px-4 py-2 rounded-full bg-nyakola-mint text-nyakola-forest text-xs font-bold">Pratinjau</a>
                             @if($authUser->isAdmin() || $pmod->author_id === $authUser->id)
-                                <a href="{{ route('mentor.modules.manage', $pmod->id) }}" class="px-4 py-2 rounded-full nyakola-btn-primary text-xs">Kelola</a>
+                                <a href="{{ $pmod->manageUrl() }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Kelola</a>
                             @endif
                         </div>
                     </article>
@@ -121,7 +121,10 @@
                     </a>
                     <div class="p-6 pt-5 flex flex-col gap-4 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
+                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
+                            <x-module-tier :module="$mod" />
+                        </span>
                         @if($stage)
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ in_array($stage, ['tuntas', 'kokoh']) ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }}">{{ Curriculum::stageMeta($stage)['label'] }}</span>
                         @endif
@@ -141,9 +144,9 @@
                     @endif
                     <div class="mt-auto pt-4 border-t border-nyakola-forest/10 flex items-center justify-between gap-3">
                         <span class="text-[11px] text-nyakola-forest/60">
-                            {{ $mod->isPackage() ? 'Studio 3D · 3 misi' : 'Simulasi interaktif' }}@if($mod->estimated_minutes) · ±{{ $mod->estimated_minutes }} menit @endif
+                            Studio 3D · {{ $mod->isPackage() ? count($topics) : 1 }} misi @if($mod->estimated_minutes) · ±{{ $mod->estimated_minutes }} menit @endif
                         </span>
-                        <a href="{{ route('learn.overview', $mod->slug) }}" class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full {{ $stage ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-xs">
+                        <a href="{{ route('learn.overview', $mod->slug) }}" class="shrink-0 inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-full {{ $stage ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-xs">
                             {{ $isStaff ? 'Pratinjau' : ($stage ? 'Lanjutkan' : 'Lihat modul') }} <span aria-hidden="true">→</span>
                         </a>
                     </div>

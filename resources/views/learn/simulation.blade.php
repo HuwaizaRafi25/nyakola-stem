@@ -1,6 +1,5 @@
 @extends('layouts.app')
 
-@section('title', ($isPreviewMode ? 'Pratinjau Studio 3D' : 'Studio 3D Interaktif') . ' — ' . $module->title)
 
 @section('content')
 @php
@@ -42,7 +41,7 @@
                 ]
                 : [
                     'Sudut kemiringan (Tilt Angle) paling efektif di sekitar lintang Nusantara berkisar 10°–18° menghadap lintasan matahari.',
-                    'Panel tidak mendingin otomatis saat iradiasi tinggi; kenaikan suhu >45°C menurunkan tegangan Voc (Thermal Derating).',
+                    'Panel tidak mendingin otomatis saat iradiasi tinggi; kenaikan suhu >45°C menurunkan tegangan Voc (thermal derating).',
                     'Klik objek 3D (Matahari, Sel P-N, Junction Box, Kontroler MPPT, Pompa) untuk membaca fungsi fisika tiap komponen.',
                 ]);
     }
@@ -60,7 +59,7 @@
                 [
                     'babak' => 0,
                     'role' => 'opening',
-                    'title' => 'Opening — Konteks Modul Irigasi Surya',
+                    'title' => 'Pembuka: konteks irigasi surya',
                     'duration' => 25,
                     'video' => '/videos/e11-05/00-opening.mp4',
                     'focusKey' => null,
@@ -70,7 +69,7 @@
                 [
                     'babak' => 1,
                     'role' => 'babak',
-                    'title' => 'Orientasi & Panen Foton',
+                    'title' => 'Orientasi & panen foton',
                     'duration' => 15,
                     'video' => '/videos/e11-05/01-babak-1.mp4',
                     'focusKey' => 'sun',
@@ -81,7 +80,7 @@
                 [
                     'babak' => 2,
                     'role' => 'babak',
-                    'title' => 'Efek Iradiasi vs Arus Isc',
+                    'title' => 'Efek iradiasi pada arus Isc',
                     'duration' => 15,
                     'video' => '/videos/e11-05/02-babak-2.mp4',
                     'focusKey' => 'sun',
@@ -92,18 +91,18 @@
                 [
                     'babak' => 3,
                     'role' => 'babak',
-                    'title' => 'Thermal Derating (60°C)',
+                    'title' => 'Panas menurunkan tegangan (60°C)',
                     'duration' => 20,
                     'video' => '/videos/e11-05/03-babak-3.mp4',
                     'focusKey' => 'pv_surface',
                     'cues' => [['atPct' => 0.52, 'focusKey' => 'junction_box']],
-                    'caption' => 'Saat suhu sel mencapai 60°C, tegangan menurun walau matahari kuat (Thermal Derating). Daya turun menjadi sekitar 200 W — ventilasi bawah panel sangat penting!',
+                    'caption' => 'Saat suhu sel mencapai 60°C, tegangan menurun walau matahari kuat (thermal derating). Daya turun menjadi sekitar 200 W — ventilasi bawah panel sangat penting!',
                     'params' => ['tiltAngle' => 15, 'sunHour' => 12.5, 'temperature' => 60],
                 ],
                 [
                     'babak' => 4,
                     'role' => 'babak',
-                    'title' => 'Titik MPPT Optimal Misi',
+                    'title' => 'Titik MPPT optimal untuk misi',
                     'duration' => 15,
                     'video' => '/videos/e11-05/04-babak-4.mp4',
                     'focusKey' => 'mppt_inverter',
@@ -117,7 +116,7 @@
                 [
                     'babak' => 0,
                     'role' => 'opening',
-                    'title' => 'Opening — Konteks Posyandu & ESS',
+                    'title' => 'Pembuka: konteks posyandu & ESS',
                     'duration' => 25,
                     'video' => '/videos/e12-01/00-opening.mp4',
                     'focusKey' => null,
@@ -127,7 +126,7 @@
                 [
                     'babak' => 1,
                     'role' => 'babak',
-                    'title' => 'Panen Siang & Arsitektur ESS',
+                    'title' => 'Panen siang & arsitektur ESS',
                     'duration' => 15,
                     'video' => '/videos/e12-01/01-babak-1.mp4',
                     'focusKey' => 'ess_sun_pv',
@@ -138,7 +137,7 @@
                 [
                     'babak' => 2,
                     'role' => 'babak',
-                    'title' => 'Duel MPPT vs PWM',
+                    'title' => 'MPPT dibanding PWM',
                     'duration' => 15,
                     'video' => '/videos/e12-01/02-babak-2.mp4',
                     'focusKey' => 'scc_controller',
@@ -149,7 +148,7 @@
                 [
                     'babak' => 3,
                     'role' => 'babak',
-                    'title' => 'Otonomi Malam & Risiko Blackout',
+                    'title' => 'Otonomi malam & risiko padam',
                     'duration' => 20,
                     'video' => '/videos/e12-01/03-babak-3.mp4',
                     'focusKey' => 'battery_bank',
@@ -160,7 +159,7 @@
                 [
                     'babak' => 4,
                     'role' => 'babak',
-                    'title' => 'Keseimbangan Mikrogrid Aman',
+                    'title' => 'Keseimbangan mikrogrid aman',
                     'duration' => 15,
                     'video' => '/videos/e12-01/04-babak-4.mp4',
                     'focusKey' => 'scc_controller',
@@ -186,7 +185,7 @@
                 [
                     'babak' => 1,
                     'role' => 'babak',
-                    'title' => 'Kondisi Aliran Rendah',
+                    'title' => 'Kondisi aliran rendah',
                     'duration' => 8,
                     'focusKey' => 'hotspot-0',
                     'caption' => 'Babak 1: Mengamati keluaran sistem saat variabel masukan masih rendah di tahap awal.',
@@ -195,7 +194,7 @@
                 [
                     'babak' => 2,
                     'role' => 'babak',
-                    'title' => 'Kalibrasi Operasi Normal',
+                    'title' => 'Kalibrasi operasi normal',
                     'duration' => 8,
                     'focusKey' => 'hotspot-1',
                     'caption' => 'Babak 2: Memasuki kondisi normal — perhatikan kurva naik seiring variabel utama dinaikkan.',
@@ -204,7 +203,7 @@
                 [
                     'babak' => 3,
                     'role' => 'babak',
-                    'title' => 'Keluaran Tinggi Menuju Target',
+                    'title' => 'Keluaran tinggi menuju target',
                     'duration' => 9,
                     'focusKey' => 'hotspot-2',
                     'caption' => 'Babak 3: Mengoptimalkan seluruh masukan hingga target misi lapangan terpenuhi!',
@@ -304,7 +303,11 @@
             $hasAnyVideoClip = true;
         }
 
+        // Judul tanpa awalan "Opening:" / "Babak 2:" karena label tahap sudah menyebutnya.
+        $stageTitle = \Illuminate\Support\Str::ucfirst(trim((string) preg_replace('/^(Opening|Pembuka|Babak\s*\d+)\s*[:\x{2014}\x{2013}-]\s*/u', '', (string) ($stage['title'] ?? ''))));
+
         $choreography[] = array_merge($stage, [
+            'title' => $stageTitle,
             'babak' => $bNum,
             'role' => $role,
             'focusKey' => $focusKey,
@@ -322,104 +325,10 @@
      @keydown.window.escape="a11yOpen = false; escapeGuidedMode()"
      class="min-h-screen lg:h-screen lg:overflow-hidden bg-[#F3EDE0] text-nyakola-forest flex flex-col lg:flex-row relative">
 
-    {{-- ===================================================================== --}}
-    {{-- 1. LEFT SLIM NAVIGATION RAIL                                          --}}
-    {{-- ===================================================================== --}}
-    <aside class="lg:w-16 bg-nyakola-forest text-nyakola-paper flex lg:flex-col items-center justify-between px-3 py-2.5 lg:py-4 shrink-0 z-30 shadow-lg">
-        <div class="flex lg:flex-col items-center gap-3">
-            <a href="{{ $canManageModule ? route('mentor.modules.manage', $module) : route('learn.overview', $module->slug) }}"
-               title="{{ $canManageModule ? 'Kembali ke Kelola Modul' : 'Kembali ke Ringkasan Modul' }}"
-               class="w-10 h-10 rounded-xl bg-white/10 hover:bg-nyakola-yellow hover:text-nyakola-forest flex items-center justify-center transition font-bold text-sm">
-                ←
-            </a>
-
-            <div class="hidden lg:block w-8 h-px bg-white/15 my-1"></div>
-
-            <a href="{{ route('learn.overview', $module->slug) }}"
-               title="Beranda Modul"
-               class="w-10 h-10 rounded-xl hover:bg-white/10 flex flex-col items-center justify-center transition text-white/80 hover:text-white">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-            </a>
-
-            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChapterOrder ?? 1]) }}"
-               title="Baca Materi Bab"
-               class="w-10 h-10 rounded-xl hover:bg-white/10 flex flex-col items-center justify-center transition text-white/80 hover:text-white">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            </a>
-
-            <span title="Studio Lab 3D Aktif"
-                  class="w-10 h-10 rounded-xl bg-nyakola-coral text-white flex items-center justify-center shadow-md ring-2 ring-nyakola-yellow/60">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-            </span>
-
-            <a href="{{ url('/modul/' . $module->slug . '/diskusi') }}"
-               title="Ruang Diskusi Karsa"
-               class="w-10 h-10 rounded-xl hover:bg-white/10 flex flex-col items-center justify-center transition text-white/80 hover:text-white">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
-            </a>
-        </div>
-
-        <div class="flex lg:flex-col items-center gap-2.5 relative">
-            <button type="button"
-                    onclick="if (window.startNyakolaStudioTour) window.startNyakolaStudioTour(true)"
-                    title="Panduan Singkat Studio"
-                    class="w-10 h-10 rounded-xl bg-white/10 hover:bg-nyakola-yellow hover:text-nyakola-forest flex items-center justify-center text-xs font-extrabold transition">
-                ?
-            </button>
-
-            {{-- Relocated Accessibility Trigger inside Studio Rail --}}
-            <button type="button"
-                    @click="a11yOpen = !a11yOpen"
-                    title="Aksesibilitas Studio"
-                    class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs font-extrabold transition"
-                    :class="a11yOpen ? 'bg-nyakola-yellow text-nyakola-forest' : ''">
-                Aa
-            </button>
-
-            <a href="{{ $isPreviewMode ? (auth()->user()?->isAdmin() ? route('admin.dashboard') : route('mentor.dashboard')) : route('modules.index') }}"
-               title="{{ $isPreviewMode ? 'Kembali ke Dasbor Staf' : 'Semua Modul Nyakola' }}"
-               class="w-10 h-10 rounded-xl hover:bg-white/10 flex items-center justify-center text-white/75 hover:text-white transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-            </a>
-
-            {{-- Studio Aksesibilitas Popover (anchored safely on mobile & desktop) --}}
-            <div x-show="a11yOpen"
-                 x-cloak
-                 @click.away="a11yOpen = false"
-                 role="dialog"
-                 aria-modal="true"
-                 class="fixed top-14 right-3 lg:top-auto lg:right-auto lg:left-20 lg:bottom-6 w-72 bg-white text-nyakola-forest rounded-2xl shadow-2xl border border-nyakola-forest/15 p-4 z-50 text-left space-y-3 hc-panel">
-                <div class="flex items-center justify-between border-b border-nyakola-forest/10 pb-2">
-                    <span class="font-bold text-xs uppercase tracking-wider hc-ink">Aksesibilitas Lab</span>
-                    <button type="button" @click="a11yOpen = false" class="text-xs font-bold opacity-60 hover:opacity-100 hc-ink">✕</button>
-                </div>
-                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
-                    <span>Font Ramah Disleksia</span>
-                    <input type="checkbox" x-model="prefs.dyslexia" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
-                </label>
-                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
-                    <span>Mode Kontras Tinggi</span>
-                    <input type="checkbox" x-model="prefs.highContrast" @change="savePrefs()" class="w-4 h-4 accent-nyakola-forest rounded">
-                </label>
-                <label class="flex items-center justify-between text-xs font-semibold cursor-pointer hc-ink">
-                    <span>Kurangi Animasi Gerak</span>
-                    <input type="checkbox" x-model="prefs.reducedMotion" @change="savePrefs(); syncMotionRuntime()" class="w-4 h-4 accent-nyakola-forest rounded">
-                </label>
-                <div class="flex items-center justify-between text-xs font-semibold">
-                    <span>Ukuran Teks</span>
-                    <div class="flex gap-1">
-                        <button type="button" @click="setFontScale(0.92)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale <= 0.94 ? 'bg-nyakola-forest text-white' : ''">A-</button>
-                        <button type="button" @click="setFontScale(1)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale === 1 ? 'bg-nyakola-forest text-white' : ''">A</button>
-                        <button type="button" @click="setFontScale(1.12)" class="px-2 py-1 rounded border text-[11px]" :class="prefs.fontScale >= 1.1 ? 'bg-nyakola-forest text-white' : ''">A+</button>
-                    </div>
-                </div>
-                <div class="flex gap-2 pt-1">
-                    <button type="button" @click="speakPage()" class="flex-1 py-1.5 rounded-lg bg-nyakola-mint text-[11px] font-bold">Bacakan</button>
-                    <button type="button" @click="resetA11y()" class="px-3 py-1.5 rounded-lg bg-nyakola-paper text-[11px] font-bold">Reset</button>
-                </div>
-            </div>
-        </div>
-    </aside>
+    @include('learn.partials.studio-rail', [
+        'readUrl' => route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChapterOrder ?? 1]),
+        'readLabel' => 'Baca materi bab',
+    ])
 
     {{-- ===================================================================== --}}
     {{-- 2. MAIN WORKSPACE COLUMN (Canvas + Right Panel + Bottom Strip)        --}}
@@ -452,14 +361,14 @@
                                             <circle cx="0" cy="0" r="5" fill="#FED13A"/>
                                         </g>
                                     </g>
-                                    <text x="635" y="234" text-anchor="middle" fill="#123F30" font-size="13" font-weight="bold">Turbin Crossflow</text>
+                                    <text x="635" y="234" text-anchor="middle" fill="#123F30" font-size="13" font-weight="bold">Turbin crossflow</text>
                                     <path d="M695 275 Q755 245 815 272" stroke="#FED13A" stroke-width="4" class="nyakola-flow-dash"/>
                                     <g transform="translate(790, 240)">
                                         <polygon points="0,35 38,6 76,35" fill="#E66858"/>
                                         <rect x="8" y="35" width="60" height="44" rx="4" fill="#FFFDF8" stroke="#123F30" stroke-width="2.5"/>
                                         <rect x="24" y="48" width="28" height="18" rx="3" :fill="missionMet ? '#FED13A' : '#CBD5E1'"/>
                                     </g>
-                                    <text x="828" y="336" text-anchor="middle" fill="#123F30" font-size="12" font-weight="bold">15 Rumah Desa</text>
+                                    <text x="828" y="336" text-anchor="middle" fill="#123F30" font-size="12" font-weight="bold">15 rumah desa</text>
                                 </svg>
                             @else
                                 <svg viewBox="0 0 900 420" class="w-full h-full max-h-[360px] select-none" fill="none">
@@ -507,9 +416,9 @@
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="text-[10px] font-extrabold uppercase tracking-widest px-1.5 py-0.5 rounded bg-nyakola-forest text-nyakola-yellow">{{ $module->code }}</span>
                                 @if($isPreviewMode)
-                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-950">Mode Pratinjau {{ auth()->user()?->isAdmin() ? 'Admin' : 'Mentor' }}</span>
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-nyakola-mint text-nyakola-forest">Pratinjau {{ auth()->user()?->isAdmin() ? 'admin' : 'mentor' }}</span>
                                 @else
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $isDiagram ? 'Diagram Lab Interaktif' : 'Studio Lab 3D Interaktif' }}</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $isDiagram ? 'Diagram interaktif' : 'Studio 3D' }}</span>
                                 @endif
                             </div>
                             <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-nyakola-forest hc-ink">{{ $module->title }}</h1>
@@ -520,30 +429,17 @@
                         @if($canManageModule)
                             <a href="{{ route('mentor.modules.manage', $module) }}"
                                class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-nyakola-forest border border-nyakola-forest/20 hover:bg-nyakola-mint shadow-sm transition">
-                                ✎ Kelola Bab &amp; Soal
+                                ✎ Ubah bab &amp; soal
                             </a>
                         @endif
 
                         {{-- Mission Status Pill --}}
                         <div class="px-3 py-1.5 rounded-full text-xs font-extrabold border shadow-sm flex items-center gap-1.5 transition"
-                             :class="missionMet ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-nyakola-paper/95 text-nyakola-forest border-nyakola-forest/15 hc-panel hc-ink'">
+                             :class="missionMet ? 'bg-nyakola-fresh text-white border-nyakola-fresh' : 'bg-nyakola-paper/95 text-nyakola-forest border-nyakola-forest/15 hc-panel hc-ink'">
                             <span class="w-2 h-2 rounded-full" :class="missionMet ? 'bg-nyakola-yellow animate-ping' : 'bg-nyakola-coral'"></span>
-                            <span x-text="missionMet ? 'Target Tercapai!' : 'Target: ' + targetText"></span>
+                            <span x-text="missionMet ? 'Target tercapai!' : 'Target: ' + targetText"></span>
                         </div>
 
-                        @if(!$isDiagram)
-                            {{-- Camera Presets Pill --}}
-                            <div class="hidden xl:flex items-center bg-nyakola-paper/95 rounded-full border border-nyakola-forest/15 p-0.5 shadow-sm hc-panel">
-                                @foreach(['isometrik' => 'Iso', 'atas' => 'Atas', 'komponen' => 'Panel', 'sirkuit' => 'Sirkuit'] as $presetKey => $presetLabel)
-                                    <button type="button"
-                                            @click="setCam('{{ $presetKey }}')"
-                                            :class="activeCam === '{{ $presetKey }}' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink'"
-                                            class="px-2.5 py-1 rounded-full text-[11px] font-bold transition">
-                                        {{ $presetLabel }}
-                                    </button>
-                                @endforeach
-                            </div>
-                        @endif
 
                         {{-- Audio Toggle --}}
                         <button type="button"
@@ -551,16 +447,16 @@
                                 @click="togglePhysicsAudio()"
                                 :class="audioActive ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper/95 text-nyakola-forest border border-nyakola-forest/15 hover:bg-nyakola-mint hc-panel hc-ink'"
                                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold shadow-sm transition">
-                            <span x-text="audioActive ? '🔊 Suara Aktif' : '🔇 Suara Foton/Arus'"></span>
+                            <span x-text="audioActive ? '🔊 Suara aktif' : '🔇 Suara foton & arus'"></span>
                         </button>
 
                         {{-- Guided Mentor Video / Choreography Popup Trigger --}}
                         <button type="button"
                                 id="tour-studio-video-btn"
                                 @click="toggleGuidedVideo()"
-                                :class="guidedOpen ? 'bg-nyakola-coral text-white ring-2 ring-nyakola-yellow' : 'bg-nyakola-yellow text-nyakola-forest hover:brightness-95'"
+                                :class="guidedOpen ? 'bg-nyakola-coral text-white' : 'bg-nyakola-forest text-nyakola-cream hover:bg-nyakola-fresh'"
                                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold shadow-sm transition">
-                            <span x-text="guidedOpen ? '🎬 Video Aktif' : '{{ $hasAnyVideoClip ? '▶ Video Pengiring' : '▶ Panduan Simulasi' }}'"></span>
+                            <span x-text="guidedOpen ? '🎬 Video aktif' : '{{ $hasAnyVideoClip ? '▶ Video pengiring' : '▶ Panduan studio' }}'"></span>
                         </button>
                     </div>
                 </div>
@@ -588,7 +484,7 @@
                 {{-- THERMAL / BLACKOUT BANNER WHEN WARNING OCCURS --}}
                 <div x-show="warningBanner"
                      x-cloak
-                     class="hidden sm:flex absolute top-16 left-3 items-center gap-2 bg-red-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-lg z-20">
+                     class="hidden sm:flex absolute top-16 left-3 items-center gap-2 bg-nyakola-coral text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-lg z-20">
                     <span>⚠</span>
                     <span x-text="warningBanner"></span>
                 </div>
@@ -638,7 +534,7 @@
                         <div class="flex items-center gap-2 min-w-0">
                             <span x-show="guidedViewMode === 'floating'" class="text-white/45 text-xs leading-none" title="Seret untuk memindahkan">⋮⋮</span>
                             <span class="w-2 h-2 rounded-full shrink-0"
-                                  :class="guidedPlaying ? 'bg-emerald-400 animate-pulse' : (stageEnded ? 'bg-nyakola-yellow' : 'bg-white/40')"></span>
+                                  :class="guidedPlaying ? 'bg-nyakola-leaf animate-pulse' : (stageEnded ? 'bg-nyakola-yellow' : 'bg-white/40')"></span>
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-yellow truncate"
                                   x-text="stageHeaderLabel"></span>
                         </div>
@@ -647,18 +543,18 @@
                             <button type="button"
                                     x-show="guidedViewMode === 'floating' && hasCustomRect"
                                     @click="resetPopupRect()"
-                                    title="Kembalikan posisi & ukuran default"
+                                    title="Kembalikan posisi & ukuran awal"
                                     class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white/90 transition">
-                                Reset
+                                Posisi awal
                             </button>
                             <button type="button"
                                     @click="togglePopupCover()"
-                                    :title="guidedViewMode === 'cover' ? 'Perkecil ke Ukuran Default' : 'Perbesar Penuh Area Studio'"
+                                    :title="guidedViewMode === 'cover' ? 'Perkecil ke ukuran awal' : 'Perbesar memenuhi studio'"
                                     class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white transition"
                                     x-text="guidedViewMode === 'cover' ? '⤡ Default' : '⤢ Perbesar'"></button>
                             <button type="button"
                                     @click="escapeGuidedMode()"
-                                    title="Tutup & Ambil Alih Kendali (Esc)"
+                                    title="Tutup dan ambil alih kendali (Esc)"
                                     class="px-2 py-1 rounded-lg bg-nyakola-coral hover:brightness-110 text-white text-[10px] font-extrabold transition">
                                 ✕
                             </button>
@@ -688,11 +584,11 @@
                                 @else
                                     <x-nyakola-art name="raka-teaching" class="w-20 h-20 object-contain" />
                                 @endif
-                                <span x-show="guidedPlaying" class="absolute -bottom-1.5 -right-1.5 text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500 text-white font-extrabold shadow">LIVE</span>
+                                <span x-show="guidedPlaying" class="absolute -bottom-1.5 -right-1.5 text-[9px] px-1.5 py-0.5 rounded-full bg-nyakola-fresh text-white font-extrabold shadow">LIVE</span>
                             </div>
                             <div class="max-w-lg space-y-1">
                                 <div class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-yellow"
-                                     x-text="currentStage.title || 'Panduan Mentor'"></div>
+                                     x-text="currentStage.title || 'Video pengiring'"></div>
                                 <p class="text-xs sm:text-sm text-white/95 leading-relaxed"
                                    x-text="currentStage.caption || ''"></p>
                             </div>
@@ -711,12 +607,12 @@
                              x-transition.opacity
                              class="absolute inset-0 bg-[#082018]/90 flex flex-col items-center justify-center text-center p-5 gap-3 z-10">
                             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nyakola-yellow/20 border border-nyakola-yellow/40 text-nyakola-yellow text-[10px] font-extrabold uppercase tracking-widest">
-                                <span x-text="isFinalStage ? 'Penutupan & Tantangan' : 'Jeda Pemahaman'"></span>
+                                <span x-text="isFinalStage ? 'Penutup & tantangan' : 'Jeda pemahaman'"></span>
                             </div>
 
                             <h3 class="font-display font-bold text-white leading-snug"
                                 :class="guidedViewMode === 'cover' ? 'text-xl max-w-lg' : 'text-sm max-w-xs'"
-                                x-text="isFinalStage ? 'Sekarang Giliranmu Mengendalikan Studio!' : (currentStage.title + ' Selesai')"></h3>
+                                x-text="isFinalStage ? 'Sekarang giliranmu mengendalikan studio!' : (currentStage.title + ' Selesai')"></h3>
 
                             <p x-show="guidedViewMode === 'cover'"
                                class="text-xs sm:text-sm text-white/85 max-w-md leading-relaxed"
@@ -738,13 +634,13 @@
                                         x-show="!isFinalStage"
                                         @click="nextStage()"
                                         class="px-4 py-2 rounded-xl bg-nyakola-yellow hover:brightness-95 text-nyakola-forest text-xs font-extrabold shadow transition">
-                                    Lanjut Babak Berikutnya ⏭
+                                    Lanjut babak berikutnya ⏭
                                 </button>
                                 <button type="button"
                                         x-show="isFinalStage"
                                         @click="escapeGuidedMode()"
                                         class="px-4 py-2 rounded-xl bg-nyakola-yellow hover:brightness-95 text-nyakola-forest text-xs font-extrabold shadow transition">
-                                    Ambil Alih &amp; Mulai Misi →
+                                    Ambil alih &amp; mulai misi →
                                 </button>
                             </div>
                         </div>
@@ -774,8 +670,8 @@
                                 </button>
                                 <button type="button"
                                         @click="guidedPlaying ? pauseGuidedVideo() : resumeOrReplay()"
-                                        :title="guidedPlaying ? 'Jeda' : 'Putar / Lanjutkan'"
-                                        class="px-2.5 h-7 rounded-lg bg-nyakola-yellow text-nyakola-forest hover:brightness-95 flex items-center justify-center font-extrabold transition">
+                                        :title="guidedPlaying ? 'Jeda' : 'Putar / lanjutkan'"
+                                        class="px-2.5 h-7 rounded-lg bg-nyakola-cream text-nyakola-forest hover:bg-white flex items-center justify-center font-extrabold transition">
                                     <span x-text="guidedPlaying ? '⏸' : '▶'"></span>
                                 </button>
                                 <button type="button"
@@ -798,7 +694,7 @@
                                 <button type="button"
                                         x-show="currentStageHasClip"
                                         @click="toggleVideoMute()"
-                                        :title="videoMuted ? 'Nyalakan Suara Video Mentor' : 'Bisukan Suara Video Mentor'"
+                                        :title="videoMuted ? 'Nyalakan suara video mentor' : 'Bisukan suara video mentor'"
                                         class="px-2 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold transition">
                                     <span x-text="videoMuted ? '🔇' : '🔊'"></span>
                                 </button>
@@ -826,7 +722,7 @@
                                 <button type="button"
                                         @click="escapeGuidedMode()"
                                         class="px-2.5 h-7 rounded-lg bg-nyakola-coral/90 hover:bg-nyakola-coral text-white text-[10px] font-extrabold transition">
-                                    Ambil Alih
+                                    Ambil alih
                                 </button>
                             </div>
                         </div>
@@ -858,7 +754,7 @@
                  class="lg:hidden mx-3 mt-2 bg-[#0C2C22] text-nyakola-paper rounded-2xl shadow-xl border-2 border-nyakola-yellow/75 overflow-hidden z-20">
                 <div class="flex items-center justify-between gap-2 px-3 py-2 bg-[#082018] border-b border-white/10">
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-nyakola-yellow truncate" x-text="stageHeaderLabel"></span>
-                    <button type="button" @click="escapeGuidedMode()" class="px-2.5 py-1 rounded-lg bg-nyakola-coral text-white text-[10px] font-extrabold">Ambil Alih</button>
+                    <button type="button" @click="escapeGuidedMode()" class="px-2.5 py-1 rounded-lg bg-nyakola-coral text-white text-[10px] font-extrabold">Ambil alih</button>
                 </div>
                 <div class="relative aspect-video bg-black flex items-center justify-center">
                     <video x-ref="mentorVideoMobile"
@@ -929,7 +825,7 @@
                                 :class="rightTab === 'misi' ? 'text-nyakola-coral border-b-2 border-nyakola-coral bg-white hc-panel' : 'text-nyakola-forest/70 hover:text-nyakola-forest hc-muted'"
                                 class="py-3 text-[11px] font-extrabold uppercase tracking-wider transition relative">
                             {{ $isPreviewMode ? 'Pratinjau' : 'Misi' }}
-                            <span x-show="missionMet" class="inline-block w-2 h-2 rounded-full bg-emerald-500 ml-1"></span>
+                            <span x-show="missionMet" class="inline-block w-2 h-2 rounded-full bg-nyakola-fresh ml-1"></span>
                         </button>
                     </div>
 
@@ -939,12 +835,12 @@
                         {{-- Guided Lock Notice inside Kendali --}}
                         <div x-show="isGuidedLocked"
                              x-cloak
-                             class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 flex items-center justify-between gap-2 text-xs text-amber-950">
+                             class="rounded-xl bg-nyakola-cream border border-nyakola-yellow/60 px-3 py-2 flex items-center justify-between gap-2 text-xs text-nyakola-forest">
                             <span class="font-semibold">🔒 Parameter bergerak mengikuti panduan.</span>
                             <button type="button"
                                     @click="escapeGuidedMode()"
                                     class="shrink-0 px-2.5 py-1 rounded-lg bg-nyakola-coral text-white font-bold text-[11px]">
-                                Ambil Alih (Esc)
+                                Ambil alih (Esc)
                             </button>
                         </div>
 
@@ -974,7 +870,7 @@
                                 <div class="space-y-2.5 pt-0.5" :class="isGuidedLocked ? 'opacity-65' : ''">
                                     <div>
                                         <div class="flex justify-between text-xs font-bold mb-0.5 hc-ink">
-                                            <label for="sim-tilt">1. Sudut Kemiringan (Tilt)</label>
+                                            <label for="sim-tilt">1. Sudut kemiringan</label>
                                             <span class="font-mono text-nyakola-coral" x-text="Math.round(sim.tiltAngle) + '°'"></span>
                                         </div>
                                         <input id="sim-tilt" type="range" min="0" max="60" step="1"
@@ -985,7 +881,7 @@
 
                                     <div>
                                         <div class="flex justify-between text-xs font-bold mb-0.5 hc-ink">
-                                            <label for="sim-hour">2. Jam Posisi Matahari</label>
+                                            <label for="sim-hour">2. Jam posisi matahari</label>
                                             <span class="font-mono text-nyakola-coral" x-text="formatHour(sim.sunHour)"></span>
                                         </div>
                                         <input id="sim-hour" type="range" min="7" max="17" step="0.25"
@@ -996,8 +892,8 @@
 
                                     <div>
                                         <div class="flex justify-between text-xs font-bold mb-0.5 hc-ink">
-                                            <label for="sim-temp">3. Suhu Sel Silikon (Thermal)</label>
-                                            <span class="font-mono" :class="sim.temperature > 45 ? 'text-red-600 font-extrabold' : 'text-nyakola-forest hc-ink'" x-text="Math.round(sim.temperature) + ' °C'"></span>
+                                            <label for="sim-temp">3. Suhu sel silikon</label>
+                                            <span class="font-mono" :class="sim.temperature > 45 ? 'text-nyakola-coral font-extrabold' : 'text-nyakola-forest hc-ink'" x-text="Math.round(sim.temperature) + ' °C'"></span>
                                         </div>
                                         <input id="sim-temp" type="range" min="20" max="65" step="1"
                                                :disabled="isGuidedLocked"
@@ -1009,14 +905,14 @@
                                 {{-- Battery ESS Live Metrics --}}
                                 <div class="grid grid-cols-2 gap-2">
                                     <div class="rounded-xl bg-nyakola-forest text-white p-2.5">
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-yellow/80">State of Charge (SoC)</div>
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-yellow/80">Isi baterai (SoC)</div>
                                         <div class="font-display font-bold text-xl mt-0.5"><span x-text="Math.round(sim.soc)"></span> <span class="text-xs font-normal">%</span></div>
                                         <div class="text-[10px] text-white/80">Fase: <strong x-text="sim.chargeStage"></strong></div>
                                     </div>
                                     <div class="rounded-xl bg-white border border-nyakola-forest/15 p-2.5 hc-panel">
-                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Neraca Arus</div>
+                                        <div class="text-[10px] font-bold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Neraca arus</div>
                                         <div class="text-lg font-mono font-bold mt-0.5"
-                                             :class="sim.netCurrent >= 0 ? 'text-emerald-700' : 'text-red-600'">
+                                             :class="sim.netCurrent >= 0 ? 'text-nyakola-fresh' : 'text-nyakola-coral'">
                                             <span x-text="(sim.netCurrent >= 0 ? '+' : '') + sim.netCurrent.toFixed(1) + ' A'"></span>
                                         </div>
                                         <div class="text-[10px] text-nyakola-ink/75 hc-muted" x-text="sim.timeMode === 'siang' ? 'PV Menyala (Siang)' : 'PV 0W (Malam)'"></div>
@@ -1026,10 +922,10 @@
                                 <div class="space-y-2.5 pt-0.5" :class="isGuidedLocked ? 'opacity-65' : ''">
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
-                                            <span class="block text-[11px] font-bold mb-1 hc-ink">Siklus Waktu</span>
+                                            <span class="block text-[11px] font-bold mb-1 hc-ink">Siklus waktu</span>
                                             <div class="grid grid-cols-2 gap-1 bg-white p-1 rounded-xl border border-nyakola-forest/15 hc-panel">
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.timeMode = 'siang'; recalculate()"
-                                                        :class="sim.timeMode === 'siang' ? 'bg-nyakola-yellow text-nyakola-forest font-bold' : 'hc-ink'"
+                                                        :class="sim.timeMode === 'siang' ? 'bg-nyakola-forest text-white font-bold' : 'hc-ink'"
                                                         class="py-1 rounded-lg text-xs disabled:cursor-not-allowed">☀ Siang</button>
                                                 <button type="button" :disabled="isGuidedLocked" @click="sim.timeMode = 'malam'; recalculate()"
                                                         :class="sim.timeMode === 'malam' ? 'bg-nyakola-forest text-white font-bold' : 'hc-ink'"
@@ -1105,7 +1001,7 @@
                             <div class="rounded-xl border border-nyakola-forest/15 bg-[#FAF6EC] p-2 space-y-1.5 hc-panel">
                                 <div class="flex items-center justify-between px-1">
                                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/80 hc-ink">
-                                        {{ $isSolar ? 'Kurva Live I-V & P-V' : ($isBattery ? 'Kurva Neraca Arus (I_net vs SoC)' : 'Kurva Respons Keluaran') }}
+                                        {{ $isSolar ? 'Kurva I-V & P-V langsung' : ($isBattery ? 'Kurva Neraca arus (I_net vs SoC)' : 'Kurva respons keluaran') }}
                                     </span>
                                     @if($isSolar)
                                         <span class="text-[10px] font-mono text-nyakola-ink/75 hc-muted">
@@ -1126,8 +1022,8 @@
                                 <button type="button"
                                         :disabled="isGuidedLocked"
                                         @click="resetDefaults()"
-                                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-nyakola-forest/20 text-[11px] font-bold hover:bg-nyakola-yellow disabled:opacity-40 hc-panel hc-ink">
-                                    Reset
+                                        class="shrink-0 px-2.5 py-1 rounded-lg bg-white border border-nyakola-forest/20 text-[11px] font-bold hover:bg-nyakola-mint disabled:opacity-40 hc-panel hc-ink">
+                                    Setel ulang
                                 </button>
                             </div>
                         </div>
@@ -1135,7 +1031,7 @@
                         {{-- TAB 2: TIPS & DAFTAR KOMPONEN --}}
                         <div x-show="rightTab === 'tips'" x-cloak class="space-y-3">
                             <div class="space-y-2">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Panduan Eksperimen Modul</div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">Panduan percobaan</div>
                                 @foreach($tipsList as $tip)
                                     <div class="flex gap-2 items-start bg-white rounded-xl p-2.5 border border-nyakola-forest/10 text-xs hc-panel">
                                         <span class="w-5 h-5 rounded-full bg-nyakola-yellow text-nyakola-forest font-bold flex items-center justify-center shrink-0 text-[10px]">{{ $loop->iteration }}</span>
@@ -1145,7 +1041,7 @@
                             </div>
 
                             <div class="rounded-xl bg-white border border-nyakola-forest/15 p-3 space-y-1.5 text-xs hc-panel">
-                                <div class="font-bold text-nyakola-forest uppercase tracking-wider text-[10px] hc-ink">Persamaan Fisika Studio</div>
+                                <div class="font-bold text-nyakola-forest uppercase tracking-wider text-[10px] hc-ink">Persamaan fisika</div>
                                 @if($isSolar)
                                     <p class="font-mono text-[11px] bg-nyakola-paper px-2.5 py-1.5 rounded-lg hc-panel">P = Vmp × Imp × [1 - 0.0045 × (T - 25)]</p>
                                 @elseif($isBattery)
@@ -1156,7 +1052,7 @@
                             </div>
 
                             <div class="pt-1">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 mb-2 hc-muted">Klik Untuk Fokus Komponen</div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 mb-2 hc-muted">Klik untuk fokus ke komponen</div>
                                 <div class="flex flex-wrap gap-1.5">
                                     @if($isDiagram)
                                         @foreach($diagramHotspots as $hIdx => $hs)
@@ -1181,16 +1077,16 @@
                         {{-- TAB 3: MISI PRAKTIKUM / PRATINJAU STAF --}}
                         <div x-show="rightTab === 'misi'" x-cloak class="space-y-3.5">
                             @if($isPreviewMode)
-                                <div class="rounded-xl p-4 border border-amber-300 bg-amber-50 space-y-2">
-                                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-amber-900">Mode Pratinjau {{ auth()->user()?->isAdmin() ? 'Admin' : 'Mentor' }}</div>
-                                    <h3 class="font-display font-bold text-sm text-nyakola-forest">Uji Coba Studio Tanpa Mencatat Skor Siswa</h3>
+                                <div class="rounded-xl p-4 border border-nyakola-fresh/25 bg-nyakola-mint space-y-2 hc-panel">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-fresh">Pratinjau {{ auth()->user()?->isAdmin() ? 'admin' : 'mentor' }}</div>
+                                    <h3 class="font-display font-bold text-sm text-nyakola-forest">Uji coba studio tanpa mencatat progres siswa</h3>
                                     <p class="text-xs text-nyakola-ink/85 leading-relaxed">
-                                        Anda dapat menguji semua slider, kurva live, komponen 3D, dan koreografi video pengiring secara leluasa. Interaksi di mode ini tidak mengubah data progres siswa.
+                                        Kamu bisa mencoba semua pengatur, kurva, komponen 3D, dan video pengiring. Tidak ada progres siswa yang berubah.
                                     </p>
                                 </div>
 
                                 <div class="rounded-xl p-3.5 border bg-white border-nyakola-forest/15 space-y-1 hc-panel">
-                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70">Target Misi Siswa Pada Modul Ini</div>
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70">Target misi mandiri di modul ini</div>
                                     <div class="text-xs font-bold text-nyakola-forest" x-text="targetText"></div>
                                     <p class="text-xs text-nyakola-ink/80 leading-relaxed">{{ $missionGoalText }}</p>
                                 </div>
@@ -1199,22 +1095,22 @@
                                     @if($canManageModule)
                                         <a href="{{ route('mentor.modules.manage', $module) }}"
                                            class="w-full py-2.5 rounded-xl bg-nyakola-forest text-nyakola-yellow font-display font-bold text-sm flex items-center justify-center gap-2 hover:bg-nyakola-forest/90 transition">
-                                            ✎ Kelola Bab &amp; Soal Modul Ini
+                                            ✎ Ubah bab &amp; soal modul ini
                                         </a>
                                     @endif
                                     <a href="{{ route('learn.overview', $module->slug) }}"
                                        class="w-full py-2.5 rounded-xl bg-white border border-nyakola-forest/20 text-nyakola-forest font-bold text-xs flex items-center justify-center gap-2 hover:bg-nyakola-mint transition">
-                                        ← Kembali ke Ringkasan Modul
+                                        ← Ringkasan modul
                                     </a>
                                 </div>
                             @else
                                 <div class="rounded-xl p-4 border hc-panel"
-                                     :class="missionMet ? 'bg-emerald-50 border-emerald-300' : 'bg-white border-nyakola-forest/15'">
+                                     :class="missionMet ? 'bg-nyakola-mint border-nyakola-leaf' : 'bg-white border-nyakola-forest/15'">
                                     <div class="flex items-center gap-2 mb-1.5">
                                         <x-nyakola-art name="raka-celebrate" class="w-10 h-10 object-contain" />
                                         <div>
-                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $diagramMission['title'] ?? 'Misi Tantangan Studio' }}</span>
-                                            <h3 class="font-display font-bold text-sm text-nyakola-forest hc-ink" x-text="missionMet ? 'Luar Biasa! Syarat Terpenuhi' : 'Capai Target Operasi Aman'"></h3>
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-nyakola-forest/70 hc-muted">{{ $diagramMission['title'] ?? 'Misi mandiri' }}</span>
+                                            <h3 class="font-display font-bold text-sm text-nyakola-forest hc-ink" x-text="missionMet ? 'Syarat misi terpenuhi' : 'Capai target operasi aman'"></h3>
                                         </div>
                                     </div>
                                     <p class="text-xs text-nyakola-ink/85 leading-relaxed hc-muted">{{ $missionGoalText }}</p>
@@ -1223,7 +1119,7 @@
                                 <button type="button"
                                         @click="submitMission()"
                                         :disabled="savingMission || !missionMet"
-                                        :class="missionMet ? 'bg-nyakola-forest hover:bg-nyakola-forest/90 text-nyakola-yellow shadow-md' : 'bg-gray-200 text-gray-500 cursor-not-allowed'"
+                                        :class="missionMet ? 'bg-nyakola-forest hover:bg-nyakola-forest/90 text-nyakola-yellow shadow-md' : 'bg-nyakola-mint text-nyakola-forest/60 cursor-not-allowed'"
                                         class="w-full py-3 rounded-xl font-display font-bold text-sm transition flex items-center justify-center gap-2">
                                     <span x-show="!savingMission" x-text="missionMet ? 'Simpan misi & lanjut ke Evaluasi →' : 'Target misi belum tercapai'"></span>
                                     <span x-show="savingMission">Menyimpan telemetry...</span>
@@ -1231,7 +1127,7 @@
 
                                 <p x-show="missionFeedback"
                                    x-text="missionFeedback"
-                                   :class="missionFeedbackError ? 'text-red-600' : 'text-emerald-700'"
+                                   :class="missionFeedbackError ? 'text-nyakola-coral' : 'text-nyakola-fresh'"
                                    class="text-xs font-semibold text-center"></p>
                             @endif
                         </div>
@@ -1245,8 +1141,8 @@
         {{-- ===================================================================== --}}
         <footer class="lg:h-20 bg-[#FAF6EC] border-t border-nyakola-forest/15 px-3 sm:px-5 py-2 flex items-center gap-3 overflow-x-auto shrink-0 z-20 hc-panel">
             <div class="hidden md:flex flex-col shrink-0 pr-3 border-r border-nyakola-forest/15">
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-forest/70 hc-muted">Koreografi Mentor</span>
-                <span class="font-display font-bold text-xs text-nyakola-forest hc-ink" x-text="choreography.length + ' Bagian Video'"></span>
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-forest/70 hc-muted">Video pengiring</span>
+                <span class="font-display font-bold text-xs text-nyakola-forest hc-ink" x-text="choreography.length + ' bagian video'"></span>
             </div>
 
             <div class="flex items-center gap-2 flex-1">
@@ -1259,7 +1155,7 @@
                             class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl border text-left transition min-w-[175px] max-w-[225px] shrink-0">
                         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0"
                               :class="activeStageIndex === idx && guidedPlaying ? 'bg-nyakola-coral text-white' : 'bg-nyakola-forest text-nyakola-yellow'"
-                              x-text="stage.role === 'opening' ? 'IN' : (stage.role === 'closing' ? 'END' : (stage.babak || (idx + 1)))"></span>
+                              x-text="stage.role === 'opening' ? '▶' : (stage.role === 'closing' ? '✓' : (stage.babak || (idx + 1)))"></span>
                         <div class="min-w-0">
                             <div class="text-[11px] font-bold text-nyakola-forest truncate hc-ink" x-text="stage.title"></div>
                             <div class="text-[10px] text-nyakola-ink/70 truncate hc-muted"
@@ -1274,7 +1170,7 @@
                         @click="guidedOpen ? escapeGuidedMode() : startGuidedVideo(0)"
                         class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition"
                         :class="guidedOpen ? 'bg-nyakola-coral text-white' : 'bg-nyakola-forest text-nyakola-yellow'">
-                    <span x-text="guidedOpen ? 'Ambil Alih (Esc)' : '▶ Mulai Panduan'"></span>
+                    <span x-text="guidedOpen ? 'Ambil alih (Esc)' : '▶ Mulai panduan'"></span>
                 </button>
             </div>
         </footer>
@@ -1283,6 +1179,8 @@
 
 @if(!$isDiagram)
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+{{-- Gaya Studio NYAKOLA yang sama dengan paket modul: toon tiga tingkat, kontur forest, label bagian. --}}
+<script src="{{ asset('js/nyakola-studio-look.js') }}"></script>
 @endif
 <script src="{{ asset('js/nyakola-audio.js') }}?v={{ filemtime(public_path('js/nyakola-audio.js')) }}"></script>
 <script src="{{ asset('js/nyakola-studio-3d.js') }}?v={{ filemtime(public_path('js/nyakola-studio-3d.js')) }}"></script>
@@ -1390,10 +1288,10 @@ function nyakolaSimulationPage() {
         get stageHeaderLabel() {
             const st = this.currentStage || {};
             if (st.role === 'opening') {
-                return 'Opening · ' + (st.title || 'Perkenalan Modul');
+                return 'Pembuka · ' + (st.title || 'Perkenalan modul');
             }
             if (st.role === 'closing') {
-                return 'Penutupan · ' + (st.title || 'Tantangan Misi');
+                return 'Penutupan · ' + (st.title || 'Misi mandiri');
             }
             const totalBabak = this.choreography.filter((c) => c.role === 'babak').length || this.choreography.length;
             const num = st.babak || (this.activeStageIndex + 1);
@@ -1438,7 +1336,7 @@ function nyakolaSimulationPage() {
         get statusSummary() {
             if (this.isSolarEngine) {
                 if (this.sim.temperature > 50) {
-                    return 'Suhu tinggi (>50°C) menurunkan tegangan Voc (Thermal Derating).';
+                    return 'Suhu tinggi (>50°C) menurunkan tegangan Voc (thermal derating).';
                 }
                 if (this.sim.powerOutput >= solarTargetWatts) {
                     return 'Optimal! Daya pompa irigasi melampaui target misi ' + Math.round(solarTargetWatts) + ' W.';
@@ -1536,7 +1434,7 @@ function nyakolaSimulationPage() {
                 key: 'hotspot-' + idx,
                 title: hs.title || 'Komponen',
                 badge: 'KOMPONEN SISTEM',
-                spec: 'Titik Inspeksi #' + (idx + 1),
+                spec: 'Titik inspeksi #' + (idx + 1),
                 desc: hs.desc || '',
             };
         },
@@ -1565,7 +1463,7 @@ function nyakolaSimulationPage() {
                 const power = this.sim.vmp * this.sim.imp * Math.max(0.5, tempDerate);
                 this.sim.powerOutput = Number(Math.max(0, power).toFixed(1));
                 this.sim.efficiency = Number(Math.min(24, (this.sim.powerOutput / Math.max(1, this.sim.irradiance * 1.45)) * 100).toFixed(1));
-                this.warningBanner = temp > 50 ? 'Thermal Derating Aktif (' + Math.round(temp) + '°C): Tegangan Sel Menurun' : '';
+                this.warningBanner = temp > 50 ? 'Suhu sel ' + Math.round(temp) + '°C: tegangan turun (thermal derating)' : '';
             } else if (this.engineType === 'interactive_diagram') {
                 const resMap = {};
                 this.diagramOutputsMeta.forEach((out) => {
@@ -1597,11 +1495,11 @@ function nyakolaSimulationPage() {
                 }
 
                 if (!isDay && soc <= 10) {
-                    this.warningBanner = 'BLACKOUT POSYANDU! SoC Kritis ≤ 10% di Malam Hari';
+                    this.warningBanner = 'Posyandu padam! SoC kritis ≤ 10% di malam hari';
                 } else if (!isDay && soc <= 15 && loads >= 240) {
-                    this.warningBanner = 'RISIKO BLACKOUT! SoC Kritis ≤ 15% & Beban Berat di Malam Hari';
+                    this.warningBanner = 'Risiko padam! SoC kritis ≤ 15% dan beban berat di malam hari';
                 } else if (soc >= 96 && this.sim.netCurrent > 0.8) {
-                    this.warningBanner = 'RISIKO OVERCHARGE! SoC > 95%, Aktifkan Pembatasan BMS';
+                    this.warningBanner = 'Risiko kelebihan isi! SoC > 95%, aktifkan pembatasan BMS';
                 } else {
                     this.warningBanner = '';
                 }
@@ -2040,7 +1938,7 @@ function nyakolaSimulationPage() {
             this.clearGuidedTimers();
             this.stopAllVideoElements();
 
-            // At the end of the final babak, automatically expand into Penutupan & Tantangan!
+            // At the end of the final babak, automatically expand into Penutup & tantangan!
             if (this.isFinalStage) {
                 this.guidedViewMode = 'cover';
             }
@@ -2234,7 +2132,7 @@ function nyakolaSimulationPage() {
                 if (window.NyakolaAudio) {
                     window.NyakolaAudio.playChime();
                 }
-                this.missionFeedback = data.message || 'Misi tercapai! Mengarahkan ke Evaluasi Akhir...';
+                this.missionFeedback = data.message || 'Misi tercapai! Membuka Evaluasi…';
                 if (data.redirect) {
                     setTimeout(() => {
                         window.location.href = data.redirect;
@@ -2255,10 +2153,10 @@ function nyakolaSimulationPage() {
     title="Studio: buktikan sendiri yang kamu baca"
     intro="Di sini kamu mengubah keadaan dan melihat akibatnya. Tujuannya satu: mencapai target misi, lalu lanjut ke Evaluasi."
     :steps="[
-        ['title' => 'Tonton video pemandu (boleh dilewati)', 'body' => 'Tombol video memutar penjelasan per babak. Model 3D dan pengatur ikut bergerak sesuai video, jadi kamu bisa melihat apa yang dimaksud.'],
+        ['title' => 'Tonton video pengiring (boleh dilewati)', 'body' => 'Tombol video memutar penjelasan per babak. Model 3D dan pengatur ikut bergerak sesuai video, jadi kamu bisa melihat apa yang dimaksud.'],
         ['title' => 'Ubah satu pengatur setiap kali', 'body' => 'Di tab Kendali, geser satu pengatur lalu amati angka dan kurva. Mengubah satu hal saja membuatmu tahu persis apa penyebabnya.'],
         ['title' => 'Klik komponen di model 3D', 'body' => 'Setiap komponen punya penjelasan singkat. Seret untuk memutar model, gulir untuk memperbesar.'],
-        ['title' => 'Capai target di tab Misi', 'body' => 'Tombol simpan baru aktif ketika target terpenuhi. Setelah disimpan, kamu diarahkan ke Evaluasi akhir.'],
+        ['title' => 'Capai target di tab Misi', 'body' => 'Tombol simpan baru aktif ketika target terpenuhi. Setelah disimpan, kamu diarahkan ke Evaluasi.'],
         ['title' => 'Bingung? Tanya Bara', 'body' => 'Bara membaca posisi pengaturmu dan membantu dengan pertanyaan balik, bukan langsung memberi jawaban.'],
     ]" />
 

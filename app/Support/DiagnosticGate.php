@@ -3,21 +3,21 @@
 namespace App\Support;
 
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use Illuminate\Support\Facades\Cookie;
 
 /**
- * Gerbang cek awal untuk modul bab: materi, studio, dan evaluasi terbuka setelah cek awal selesai.
- * Setelah terbuka, semua bab bebas dibuka tanpa urutan. Paket modul memakai aturan yang sama di
- * resources/js/package-flow.js.
+ * Gerbang cek awal untuk semua modul: materi, studio, dan evaluasi terbuka setelah cek awal selesai.
+ * Setelah terbuka, semua bab dan topik bebas dibuka tanpa urutan.
  */
 class DiagnosticGate
 {
     /** Tamu tidak punya akun, jadi cek awal yang selesai diingat di perangkatnya. */
     public const COOKIE = 'nyakola_cek_awal';
 
-    public const MESSAGE = 'Selesaikan cek awal dulu. Setelah itu semua bab, studio, dan evaluasi terbuka.';
+    public const MESSAGE = 'Kerjakan Cek awal dulu. Setelah itu semua materi, Studio, dan Evaluasi modul ini terbuka.';
 
     public static function isOpen(Module $module, ?User $user, ?UserModuleProgress $progress): bool
     {
@@ -28,7 +28,15 @@ class DiagnosticGate
         $done = $user ? $progress?->pre_score !== null : in_array($module->id, self::remembered(), true);
 
         // Modul tanpa soal cek awal tidak boleh menjadi jalan buntu.
-        return $done || ! $module->diagnosticQuestions()->exists();
+        return $done || ! self::hasQuestions($module);
+    }
+
+    /** Modul topik (asal paket) menyimpan soal cek awalnya sebagai soal paket fase diagnostik. */
+    public static function hasQuestions(Module $module): bool
+    {
+        return $module->isPackage()
+            ? QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->exists()
+            : $module->diagnosticQuestions()->exists();
     }
 
     public static function rememberForGuest(Module $module): void

@@ -41,6 +41,14 @@ class PackageInspector
             }
         }
 
+        // Studio NYAKOLA membuka adegan paket lewat jembatan resources/js/package-scene.js.
+        if (! preg_match('/\bfunction\s+openTopic\s*\(/', $html)) {
+            $errors[] = 'Paket tidak memiliki fungsi openTopic(k, mode). Studio NYAKOLA memakainya untuk membuka adegan tiap topik.';
+        }
+        if (! preg_match('/\bfunction\s+(runStudentTrial|runTrial|run)\s*\(/', $html)) {
+            $errors[] = 'Paket tidak memiliki fungsi uji runStudentTrial (atau runTrial/run). Tanpa fungsi itu tombol Jalankan uji di studio tidak bekerja.';
+        }
+
         $storeKey = null;
         if (preg_match('/\bconst\s+STORE_KEY\s*=\s*([\'"])([^\'"]{3,120})\1/', $html, $m)) {
             $storeKey = $m[2];
@@ -85,7 +93,7 @@ class PackageInspector
             $warnings[] = 'Diagnostik berisi '.count($diag).' soal (standar: 5).';
         }
         if (count($post) < 10) {
-            $warnings[] = 'Evaluasi akhir berisi '.count($post).' soal (standar: 10).';
+            $warnings[] = 'Evaluasi berisi '.count($post).' soal (standar: 10).';
         }
         foreach ($lessonQuizzes as $k => $quiz) {
             if (count($quiz) < 5) {

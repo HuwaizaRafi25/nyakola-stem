@@ -16,9 +16,9 @@
         </p>
         <div class="flex flex-wrap items-center gap-3">
             <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5" role="group" aria-label="Lingkup">
-                <a href="{{ route('board') }}" class="px-4 py-1.5 rounded-full text-xs font-bold transition {{ $board['scope'] === 'kelas' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest' }}">Kelas {{ $user->grade }}</a>
+                <a href="{{ route('board') }}" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold transition {{ $board['scope'] === 'kelas' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest' }}">Kelas {{ $user->grade }}</a>
                 @if($user->institution)
-                    <a href="{{ route('board', ['lingkup' => 'sekolah']) }}" class="px-4 py-1.5 rounded-full text-xs font-bold transition {{ $board['scope'] === 'sekolah' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest' }}">{{ $user->institution }}</a>
+                    <a href="{{ route('board', ['lingkup' => 'sekolah']) }}" class="inline-flex items-center min-h-11 px-4 py-1.5 rounded-full text-xs font-bold transition {{ $board['scope'] === 'sekolah' ? 'bg-nyakola-forest text-nyakola-yellow' : 'text-nyakola-forest/70 hover:text-nyakola-forest' }}">{{ $user->institution }}</a>
                 @endif
             </div>
             <span class="text-xs text-nyakola-forest/60">{{ \Illuminate\Support\Carbon::parse($from)->translatedFormat('j M') }} – {{ \Illuminate\Support\Carbon::parse($to)->translatedFormat('j M') }} · {{ $endsIn < 1 ? 'berakhir hari ini' : 'berakhir dalam '.$endsIn.' hari' }}</span>

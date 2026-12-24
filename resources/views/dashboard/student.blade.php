@@ -24,7 +24,7 @@
                 <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-nyakola-forest hc-ink">{{ $greet }}, {{ $user->firstName() }}.</h1>
                 <p class="text-sm text-nyakola-forest/70 hc-muted">
                     Kelas {{ $user->grade }} · fokus {{ Curriculum::strandLabel($user->focus_strand) }} · target {{ $goal }} tetes sehari
-                    <a href="{{ route('onboarding.show') }}" class="ml-1 font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">Ubah rencana</a>
+                    <a href="{{ route('onboarding.show') }}" class="ml-1 inline-flex items-center min-h-11 font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4">Ubah rencana</a>
                 </p>
             </div>
         </div>
@@ -50,7 +50,7 @@
                 </p>
                 <p class="text-sm text-nyakola-forest/75">{{ $newBadges->first()['desc'] }}</p>
             </div>
-            <a href="{{ route('profile.show') }}#lencana" class="shrink-0 text-xs font-bold px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Lihat semua lencana</a>
+            <a href="{{ route('profile.show') }}#lencana" class="shrink-0 inline-flex items-center min-h-11 text-xs font-bold px-5 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Lihat semua lencana</a>
         </section>
     @endif
 
@@ -192,7 +192,7 @@
         </section>
     </div>
 
-    {{-- Hanya muncul saat ada uji ingatan yang jatuh tempo. Tanpa jadwal, tidak ada kartu di posisi ini. --}}
+    {{-- Hanya muncul saat ada uji ingatan atau latihan ulang topik yang jatuh tempo. Tanpa jadwal, tidak ada kartu di posisi ini. --}}
     @if($recall)
         <section aria-labelledby="recall-title" class="rounded-2xl bg-white border border-nyakola-forest/10 p-5 flex gap-4 hc-panel">
             <span class="w-10 h-10 shrink-0 rounded-xl bg-nyakola-mint flex items-center justify-center">
@@ -200,7 +200,13 @@
             </span>
             <div class="space-y-1.5 min-w-0">
                 <h2 id="recall-title" class="font-display font-bold text-nyakola-forest hc-ink">Diuji ulang supaya melekat</h2>
-                <p class="text-sm text-nyakola-forest/70 leading-relaxed hc-muted">{{ $recall['module']->title }} sudah waktunya diuji ulang dengan soal lain. Itu yang membuat pemahaman kokoh.</p>
+                <p class="text-sm text-nyakola-forest/70 leading-relaxed hc-muted">
+                    @if($recall['kind'] === 'topic-review')
+                        {{ $recall['detail'] }}
+                    @else
+                        {{ $recall['module']->title }} sudah waktunya diuji ulang dengan soal lain. Itu yang membuat pemahaman kokoh.
+                    @endif
+                </p>
                 <a href="{{ $recall['url'] }}" class="inline-block text-xs font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">{{ $recall['cta'] }}</a>
             </div>
         </section>
@@ -246,28 +252,7 @@
                                 <h3 class="text-xs font-bold uppercase tracking-wider text-nyakola-forest/60 hc-muted">{{ Curriculum::strandLabel($strand) }}</h3>
                                 <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                                     @foreach($mods as $m)
-                                        @php
-                                            $p = $progressMap[$m->id] ?? null;
-                                            $stage = $p?->stage();
-                                            $pct = $p && $p->topics_total ? (int) round($p->topics_done / $p->topics_total * 100) : null;
-                                        @endphp
-                                        <a href="{{ route('learn.overview', $m->slug) }}" class="group rounded-2xl overflow-hidden border transition flex flex-col bg-white hc-panel {{ $stage ? 'border-nyakola-fresh/40 hover:border-nyakola-forest' : 'border-nyakola-forest/10 hover:border-nyakola-forest/40' }}">
-                                            <span class="relative block aspect-[16/9] overflow-hidden">
-                                                <x-module-art :module="$m" class="absolute inset-0 w-full h-full transition duration-500 group-hover:scale-[1.03]" />
-                                                <span class="absolute top-2.5 right-2.5 text-[10px] font-bold px-2 py-0.5 rounded-full {{ match($stage) { 'kokoh' => 'bg-nyakola-forest text-nyakola-yellow', 'tuntas' => 'bg-nyakola-fresh text-white', 'paham' => 'bg-nyakola-mint text-nyakola-forest', 'mulai' => 'bg-nyakola-yellow text-nyakola-forest', default => 'bg-white/90 text-nyakola-forest/70' } }}">
-                                                    {{ $stage ? Curriculum::stageMeta($stage)['label'] : 'Belum dimulai' }}
-                                                </span>
-                                            </span>
-                                            <span class="p-4 flex flex-col gap-1.5 flex-1">
-                                                <span class="text-[11px] font-bold text-nyakola-fresh">{{ $m->code }}</span>
-                                                <span class="font-display font-bold text-nyakola-forest leading-snug group-hover:underline underline-offset-4 hc-ink">{{ $m->title }}</span>
-                                                @if($stage === 'mulai' && $pct !== null)
-                                                    <span class="mt-auto pt-2 block">
-                                                        <span class="block h-1.5 rounded-full bg-nyakola-mint overflow-hidden" aria-label="{{ $pct }}% topik selesai"><span class="block h-full bg-nyakola-fresh" style="width: {{ $pct }}%"></span></span>
-                                                    </span>
-                                                @endif
-                                            </span>
-                                        </a>
+                                        @include('dashboard.partials.map-card', ['m' => $m])
                                     @endforeach
                                 </div>
                             </div>
@@ -275,6 +260,21 @@
                     </div>
                 @else
                     <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada modul untuk kelas {{ $mapGrade }}. Kamu bisa mulai dari modul kelas lain.</p>
+                @endif
+
+                @if($foundationModules->isNotEmpty())
+                    {{-- Kelasmu belum punya banyak modul. Modul kelas sebelumnya di rumpun pilihanmu menjadi fondasinya. --}}
+                    <div class="space-y-3 pt-2">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Fondasi dari kelas sebelumnya</h3>
+                            <p class="text-sm text-nyakola-forest/65 hc-muted">Modul kelas {{ $mapGrade }} masih sedikit. Modul ini dipakai lagi di kelasmu, jadi layak dikuasai dulu.</p>
+                        </div>
+                        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            @foreach($foundationModules as $m)
+                                @include('dashboard.partials.map-card', ['m' => $m])
+                            @endforeach
+                        </div>
+                    </div>
                 @endif
                 <p class="text-sm text-nyakola-forest/70 hc-muted">Ingin belajar kelas lain? <a href="{{ route('modules.index', ['kelas' => 0]) }}" class="font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">Lihat semua modul →</a></p>
             </section>
@@ -285,7 +285,7 @@
             <section aria-labelledby="sessions-title" class="rounded-[2rem] bg-nyakola-sky/10 border border-nyakola-sky/25 p-6 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 id="sessions-title" class="font-display font-bold text-lg text-nyakola-forest hc-ink">Ruang Bersama</h2>
-                    <a href="{{ route('sessions.index') }}" class="text-xs font-bold text-nyakola-fresh hover:underline">Semua sesi</a>
+                    <a href="{{ route('sessions.index') }}" class="inline-flex items-center min-h-11 text-xs font-bold text-nyakola-fresh hover:underline">Semua sesi</a>
                 </div>
                 <p class="text-xs text-nyakola-forest/70 hc-muted">Belajar lewat panggilan video bersama mentor atau teman, dengan agenda yang jelas.</p>
                 <div class="space-y-2.5">
@@ -302,21 +302,27 @@
                         <p class="text-xs text-nyakola-forest/60 hc-muted">Belum ada sesi terjadwal dalam waktu dekat.</p>
                     @endforelse
                 </div>
-                <a href="{{ route('sessions.create') }}" class="inline-flex text-xs font-bold px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Ajak teman belajar bareng</a>
+                <a href="{{ route('sessions.create') }}" class="inline-flex items-center min-h-11 text-xs font-bold px-5 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Ajak teman belajar bareng</a>
             </section>
 
             {{-- Balai Karsa --}}
             <section aria-labelledby="forum-title" class="nyakola-surface-mint rounded-[2rem] p-6 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 id="forum-title" class="font-display font-bold text-lg text-nyakola-forest hc-ink">Balai Karsa</h2>
-                    <a href="{{ route('forum.index') }}" class="text-xs font-bold text-nyakola-fresh hover:underline">Buka</a>
+                    <a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 text-xs font-bold text-nyakola-fresh hover:underline">Buka</a>
                 </div>
                 <p class="text-xs text-nyakola-forest/70 hc-muted">Tanyakan yang belum jelas, atau bantu jawab pertanyaan teman. Menjelaskan ke orang lain adalah cara paling jujur menguji pemahamanmu sendiri.</p>
                 <div class="space-y-2.5">
                     @forelse($threads as $th)
                         <a href="{{ route('forum.show', $th->slug) }}" class="block p-3.5 rounded-2xl bg-nyakola-paper hover:bg-nyakola-cream border border-nyakola-forest/10 transition hc-panel">
-                            <span class="text-[11px] font-bold text-nyakola-fresh">{{ $th->module->code ?? ($th->category->name ?? 'Umum') }} · {{ $th->replies_count }} balasan</span>
-                            <p class="text-xs font-bold text-nyakola-forest leading-snug line-clamp-2 hc-ink">{{ $th->title }}</p>
+                            <span class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-bold text-nyakola-fresh">{{ $th->module->code ?? ($th->category->name ?? 'Umum') }} · {{ $th->replies_count }} balasan</span>
+                                @include('forum.partials.status', ['thread' => $th])
+                            </span>
+                            <p class="mt-1 text-xs font-bold text-nyakola-forest leading-snug line-clamp-2 hc-ink">{{ $th->title }}</p>
+                            @if($th->for_weak_topic)
+                                <p class="mt-1 text-[11px] text-nyakola-forest/65 hc-muted">Dari modul yang topiknya sedang kamu perkuat.</p>
+                            @endif
                         </a>
                     @empty
                         <p class="text-xs text-nyakola-forest/60 hc-muted">Belum ada diskusi. Jadilah yang pertama bertanya.</p>

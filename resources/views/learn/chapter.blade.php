@@ -10,6 +10,40 @@
     $paragraphs = array_filter(array_map('trim', preg_split("/\r\n\r\n|\n\n/", $chapter->body_narrative)));
     $workedSteps = $chapter->worked_example_json['steps'] ?? [];
     $showMicrohydroDiagram = $currentPos === 1 && ((($module->simulation_config_json['diagram_style'] ?? '') === 'microhydro_schematic') || str_contains(strtolower($module->slug), 'mikrohidro'));
+    // Modul topik (asal paket): bab = topik, dengan studio dan latihan per topik.
+    $isTopic = $isTopicModule ?? false;
+    $unit = $isTopic ? 'topik' : 'bab';
+    $unitLabel = fn ($c) => $isTopic ? \Illuminate\Support\Str::before($c->badge_label, ' ·') : 'Bab '.str_pad($c->order_index, 2, '0', STR_PAD_LEFT);
+    $evaluationUrl = route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']);
+    if ($isTopic) {
+        $studioUrl = route('learn.simulation', ['slug' => $module->slug, 'topik' => $topicNumber]);
+        $checkedQuiz = (array) ($topicState['quizChecked'] ?? []);
+        $quizDone = $quizItems->isNotEmpty() && $quizItems->every(fn ($q) => !empty($checkedQuiz[$q->external_id]));
+        // Sebelum latihan terbuka, studio adalah langkah berikutnya. Setelah latihan selesai, topik berikutnya.
+        $studioIsNext = $isPreview || !isset($user) || $user === null || !\App\Services\TopicFlow::quizOpen($topicState);
+        $nextIsPrimary = !$studioIsNext && $quizDone;
+        $studioSteps = [
+            'Uji A' => !empty($topicState['trialA']),
+            'Uji B' => !empty($topicState['trialB']),
+            'Bandingkan' => !empty($topicState['cmpChecked']),
+            'Misi mandiri' => !empty($topicState['missionPassed']),
+            'Refleksi' => !empty($topicState['refChecked']),
+        ];
+    } else {
+        $studioUrl = url('/modul/' . $module->slug . '/simulasi');
+        $nextIsPrimary = true;
+    }
+    $afterLastUrl = $isTopic ? $evaluationUrl : $studioUrl;
+    // Materi pendalaman. Modul bab: resources/nyakola-native/extra/<KODE>.json ("chapters").
+    // Modul topik: extra/<berkas>.json di samping paketnya ("topics"). Satu entri per bab/topik.
+    $extraFile = $isTopic
+        ? app(\App\Services\ExtraMaterial::class)->path($module)
+        : resource_path('nyakola-native/extra/'.$module->code.'.json');
+    $extra = $extraFile && is_file($extraFile)
+        ? (json_decode((string) file_get_contents($extraFile), true)[$isTopic ? 'topics' : 'chapters'][$currentPos - 1] ?? null)
+        : null;
+    // Modul topik: analogi Raka adalah kaitan sehari-hari dari materi pendalaman.
+    $analogy = $isTopic ? ($extra['life'] ?? null) : $chapter->local_analogy;
 @endphp
 
 <div
@@ -20,19 +54,14 @@
     class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8"
 >
     @if($isPreview)
-        <div class="p-4 rounded-2xl bg-nyakola-yellow/25 border border-nyakola-yellow/70 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span class="font-bold text-nyakola-forest">Mode Pratinjau {{ $user->isAdmin() ? 'Admin' : 'Mentor' }} — Waktu baca &amp; progres tidak dicatat.</span>
-            @if($canManage)
-                <a href="{{ route('mentor.modules.manage', $module->id) }}" class="px-3.5 py-1.5 rounded-full nyakola-btn-primary text-[11px]">Edit Bab di Studio Mentor</a>
-            @endif
-        </div>
+        @include('learn.partials.preview-strip', ['manageLabel' => 'Ubah bab ini'])
     @endif
     <div class="flex flex-wrap items-center justify-between gap-4">
         <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
             </svg>
-            <span>Peta Modul {{ $module->code }}</span>
+            <span>Ringkasan modul</span>
         </a>
 
         <div class="flex items-center gap-2.5">
@@ -46,7 +75,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM15.54 8.46a5 5 0 010 7.07"/>
                 </svg>
-                <span x-text="readingAloud ? 'Hentikan Audio' : 'Dengarkan Bab'"></span>
+                <span x-text="readingAloud ? 'Hentikan suara' : 'Dengarkan bab'"></span>
             </button>
 
             <div id="tour-chapter-toc" class="relative" x-data="{ tocOpen: false }">
@@ -55,7 +84,7 @@
                     @click="tocOpen = !tocOpen"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel"
                 >
-                    <span>Daftar Bab ({{ $currentPos }}/{{ $totalChapters }})</span>
+                    <span>Daftar {{ $unit }} ({{ $currentPos }}/{{ $totalChapters }})</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/>
                     </svg>
@@ -88,7 +117,7 @@
         </div>
         <div class="flex items-center justify-between text-[11px] font-semibold text-nyakola-forest/60 hc-muted">
             <span>{{ $chapter->badge_label }}</span>
-            <span>Estimasi {{ $chapter->reading_minutes }} menit baca • Panah keyboard aktif</span>
+            <span>Sekitar {{ $chapter->reading_minutes }} menit baca</span>
         </div>
     </div>
 
@@ -111,6 +140,10 @@
             @endforeach
         </div>
 
+        @if($isTopic)
+            @include('learn.partials.topic-content', ['part' => 'awal'])
+        @endif
+
         @if($showMicrohydroDiagram)
             <figure class="rounded-3xl overflow-hidden border border-nyakola-forest/10 bg-[#FDF4E3] p-4 space-y-2">
                 <x-nyakola-art name="microhydro-diagram" alt="Skema Pembangkit Listrik Tenaga Mikrohidro (PLTMH)" class="w-full h-auto rounded-2xl" />
@@ -124,13 +157,13 @@
             </x-maskot-bicara>
         @endif
 
-        @if($chapter->local_analogy)
-            <x-maskot-bicara art="raka-teaching" name="Raka" label="Analogi dari sekitar kita">{{ $chapter->local_analogy }}</x-maskot-bicara>
+        @if($analogy)
+            <x-maskot-bicara art="raka-teaching" name="Raka" label="Analogi dari sekitar kita">{{ $analogy }}</x-maskot-bicara>
         @endif
 
         @if(!empty($chapter->process_steps_json))
             <section class="space-y-4">
-                <h2 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Urutan Mekanisme & Konsep Kunci</h2>
+                <h2 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Urutan proses dan konsep kunci</h2>
                 <div class="space-y-3">
                     @foreach($chapter->process_steps_json as $idx => $step)
                         <div class="p-5 rounded-2xl bg-nyakola-mint/50 border border-nyakola-fresh/15 flex items-start gap-4 hc-panel">
@@ -148,15 +181,17 @@
             <section class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-6 sm:p-9 space-y-6">
                 <div class="flex items-start justify-between gap-4">
                     <div class="space-y-2 flex-1">
-                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">Contoh Perhitungan Rekayasa (Worked Example)</span>
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">{!! $isTopic && ($topic['worked_title'] ?? '') !== '' ? $topic['worked_title'] : 'Contoh hitungan' !!}</span>
                         @if(!empty($chapter->worked_example_json['formula']))
                             <div class="p-4 rounded-2xl bg-black/25 font-mono text-xs sm:text-sm text-nyakola-yellow overflow-x-auto">
                                 {{ $chapter->worked_example_json['formula'] }}
                             </div>
                         @endif
-                        <p class="text-sm text-nyakola-mint/90 leading-relaxed pt-1">
-                            {{ $chapter->worked_example_json['case'] ?? '' }}
-                        </p>
+                        @if(!empty($chapter->worked_example_json['case']))
+                            <p class="text-sm text-nyakola-mint/90 leading-relaxed pt-1">
+                                {{ $chapter->worked_example_json['case'] }}
+                            </p>
+                        @endif
                     </div>
                     <div class="w-14 h-14 rounded-2xl bg-nyakola-cream p-1.5 shrink-0 hidden sm:flex items-center justify-center">
                         <img
@@ -184,28 +219,80 @@
                         type="button"
                         x-show="revealedSteps < totalWorkedSteps"
                         @click="revealedSteps++"
-                        class="px-5 py-2.5 rounded-full nyakola-btn-primary text-xs"
+                        class="min-h-11 px-5 py-2.5 rounded-full bg-nyakola-cream text-nyakola-forest font-bold text-xs hover:bg-white transition"
                     >
-                        Buka Langkah Berikutnya (<span x-text="revealedSteps"></span>/<span x-text="totalWorkedSteps"></span>)
+                        Buka langkah berikutnya (<span x-text="revealedSteps"></span>/<span x-text="totalWorkedSteps"></span>)
                     </button>
 
-                    <div
-                        x-show="revealedSteps >= totalWorkedSteps"
-                        class="w-full p-4 rounded-2xl bg-nyakola-yellow/15 border border-nyakola-yellow/40 text-xs sm:text-sm text-nyakola-yellow font-semibold"
-                        style="display: none;"
-                    >
-                        Kesimpulan: {{ $chapter->worked_example_json['conclusion'] ?? '' }}
-                    </div>
+                    @if(!empty($chapter->worked_example_json['conclusion']))
+                        <div
+                            x-show="revealedSteps >= totalWorkedSteps"
+                            class="w-full p-4 rounded-2xl bg-nyakola-yellow/15 border border-nyakola-yellow/40 text-xs sm:text-sm text-nyakola-yellow font-semibold"
+                            style="display: none;"
+                        >
+                            Kesimpulan: {{ $chapter->worked_example_json['conclusion'] }}
+                        </div>
+                    @endif
                 </div>
             </section>
         @endif
 
-        @include('learn.partials.chapter-extra')
+        @if($isTopic)
+            @include('learn.partials.topic-content', ['part' => 'akhir'])
+        @endif
+
+        @include('learn.partials.chapter-extra', ['extra' => $extra, 'skipLife' => $isTopic])
 
         @if($chapter->key_takeaway)
-            <x-maskot-bicara art="raka-proud" name="Raka" label="Intisari bab ini"><strong>{{ $chapter->key_takeaway }}</strong></x-maskot-bicara>
+            <x-maskot-bicara art="raka-proud" name="Raka" label="Intisari {{ $unit }} ini"><strong>{{ $chapter->key_takeaway }}</strong></x-maskot-bicara>
         @endif
     </article>
+
+    @if($isTopic)
+        @php
+            $mission = $topic['studio']['mission'] ?? [];
+            $observe = $topic['studio']['observe'] ?? '';
+            $storyTitle = $topic['story_title'] ?? '';
+        @endphp
+        <section id="studio-topik" class="rounded-[2rem] bg-nyakola-forest text-nyakola-cream p-6 sm:p-9 space-y-5 hc-panel">
+            <div class="space-y-2">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-yellow">Studio {{ mb_strtolower($unitLabel($chapter)) }}</span>
+                <h2 class="font-display font-extrabold text-xl sm:text-2xl leading-snug">{!! ($mission['title'] ?? '') !== '' ? $mission['title'] : 'Buktikan di studio' !!}</h2>
+                @if($storyTitle !== '' || $observe !== '')
+                    <p class="text-sm sm:text-base text-nyakola-cream/90 leading-relaxed">@if($storyTitle !== '')<strong class="text-nyakola-cream">{!! $storyTitle !!}.</strong> @endif{!! $observe !!}</p>
+                @endif
+            </div>
+            @if(!$isPreview && isset($user) && $user)
+                <ul class="flex flex-wrap gap-2" aria-label="Langkah di studio">
+                    @foreach($studioSteps as $label => $done)
+                        <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold {{ $done ? 'bg-nyakola-fresh text-white' : 'bg-white/10 text-nyakola-cream/80' }}">{{ $done ? '✓ ' : '' }}{{ $label }}</li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="text-xs sm:text-sm text-nyakola-cream/75">Uji A, Uji B, bandingkan hasilnya, selesaikan misi mandiri, lalu refleksi singkat.</p>
+            @endif
+            @php
+                $studioBtn = $studioIsNext ? 'nyakola-btn-primary' : 'bg-nyakola-cream text-nyakola-forest hover:bg-white';
+                $studioText = $studioIsNext ? 'Lanjut ke studio topik ini' : 'Buka studio lagi';
+            @endphp
+            @if(!$isPreview && isset($user) && $user)
+                <form method="POST" action="{{ route('learn.topic.read', [$module->slug, $topicNumber]) }}">
+                    @csrf
+                    <button type="submit" class="inline-flex items-center gap-2.5 min-h-11 px-7 py-3.5 rounded-full text-sm font-bold transition {{ $studioBtn }}">
+                        <span>{{ $studioText }}</span><span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            @else
+                <a href="{{ $studioUrl }}" class="inline-flex items-center gap-2.5 min-h-11 px-7 py-3.5 rounded-full text-sm font-bold transition {{ $studioBtn }}">
+                    <span>{{ $studioText }}</span><span aria-hidden="true">→</span>
+                </a>
+            @endif
+        </section>
+
+        @if($quizItems->isNotEmpty())
+            @include('learn.partials.topic-quiz', ['isPreview' => $isPreview])
+        @endif
+    @endif
 
     <div class="flex justify-center opacity-70">
         <div class="w-48">
@@ -219,28 +306,38 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
                 </svg>
-                <span>Bab Sebelumnya</span>
+                <span>{{ $isTopic ? 'Topik sebelumnya' : 'Bab sebelumnya' }}</span>
             </a>
         @elseif($isPreview)
             <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
-                ← Kembali ke Pratinjau Modul
+                ← Ringkasan modul
             </a>
         @else
             <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
-                Ulangi Cek Awal
+                Ulangi cek awal
             </a>
         @endif
 
+        @php
+            $navNext = $nextIsPrimary ? 'nyakola-btn-primary' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hover:bg-nyakola-mint font-bold hc-panel';
+        @endphp
         @if($nextChapter)
-            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
-                <span>Lanjut ke Bab {{ str_pad($nextChapter->order_index, 2, '0', STR_PAD_LEFT) }}</span>
+            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
+                <span>Lanjut ke {{ $unitLabel($nextChapter) }}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                </svg>
+            </a>
+        @elseif($isTopic)
+            <a href="{{ $evaluationUrl }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
+                <span>Lanjut ke Evaluasi</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                 </svg>
             </a>
         @else
-            <a href="{{ url('/modul/' . $module->slug . '/simulasi') }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
-                <span>{{ $isPreview ? 'Pratinjau Studio Simulasi' : 'Buktikan di Studio Simulasi' }}</span>
+            <a href="{{ $studioUrl }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">
+                <span>{{ $isPreview ? 'Lanjut ke studio' : 'Buktikan di studio →' }}</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                 </svg>
@@ -258,7 +355,7 @@
             totalWorkedSteps: {{ count($workedSteps) }},
             readingAloud: false,
             prevUrl: @js($prevChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) : null),
-            nextUrl: @js($nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : url('/modul/' . $module->slug . '/simulasi')),
+            nextUrl: @js($nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : $afterLastUrl),
             initReader() {
                 @if(auth()->check() && !($isPreviewMode ?? false))
                 setInterval(() => {
@@ -275,13 +372,17 @@
                 }, 30000);
                 @endif
             },
+            typing() {
+                const el = document.activeElement;
+                return ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || !!el.closest('[data-quiz-item]');
+            },
             goPrev() {
-                if (this.prevUrl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                if (this.prevUrl && !this.typing()) {
                     window.location.href = this.prevUrl;
                 }
             },
             goNext() {
-                if (this.nextUrl && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+                if (this.nextUrl && !this.typing()) {
                     window.location.href = this.nextUrl;
                 }
             },

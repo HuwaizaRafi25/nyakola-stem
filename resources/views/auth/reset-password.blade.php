@@ -11,7 +11,7 @@
     </div>
 
     @if($errors->any())
-        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-sm" role="alert">{{ $errors->first() }}</div>
+        <div class="p-4 rounded-2xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm hc-panel hc-ink" role="alert">{{ $errors->first() }}</div>
     @endif
 
     <form action="{{ route('password.update') }}" method="POST" class="space-y-5">
@@ -24,11 +24,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
                 <label for="password" class="block text-sm font-bold text-nyakola-forest hc-ink">Kata sandi baru</label>
-                <input id="password" type="password" name="password" autocomplete="new-password" required minlength="8" class="nyakola-input">
+                <x-password-input id="password" autocomplete="new-password" required minlength="8" />
             </div>
             <div class="space-y-1.5">
                 <label for="password_confirmation" class="block text-sm font-bold text-nyakola-forest hc-ink">Ulangi</label>
-                <input id="password_confirmation" type="password" name="password_confirmation" autocomplete="new-password" required class="nyakola-input">
+                <x-password-input id="password_confirmation" autocomplete="new-password" required />
             </div>
         </div>
         <button type="submit" class="w-full py-3.5 rounded-full nyakola-btn-primary text-sm">Simpan dan masuk</button>
