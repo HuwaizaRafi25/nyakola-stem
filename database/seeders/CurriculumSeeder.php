@@ -250,8 +250,45 @@ class CurriculumSeeder extends Seeder
         'smart-microgrid-scada' => 'E12-02',
     ];
 
+    /** Modul bab lama yang resmi dan terbit. */
+    private const FLAGSHIP_LEGACY = ['E11-05', 'E12-01'];
+
+    /**
+     * Judul babak video pengiring modul bab dalam sentence case. Sama seperti CHAPTER_COPY, hanya judul
+     * yang masih persis judul lama yang diganti, jadi suntingan mentor tidak tertimpa. [judul lama => judul baru]
+     */
+    private const VIDEO_TITLE_COPY = [
+        'Opening: Konteks Desa & Pompa Irigasi' => 'Pembuka: Konteks desa & pompa irigasi',
+        'Babak 1: Orientasi & Panen Foton' => 'Babak 1: Orientasi & panen foton',
+        'Babak 2: Efek Iradiasi vs Arus Isc' => 'Babak 2: Efek iradiasi pada arus Isc',
+        'Babak 3: Thermal Derating (Suhu 60°C)' => 'Babak 3: Panas menurunkan tegangan (60°C)',
+        'Babak 4: Titik MPPT Optimal Misi' => 'Babak 4: Titik MPPT optimal untuk misi',
+        'Opening: Posyandu & Kulkas Vaksin' => 'Pembuka: Posyandu & kulkas vaksin',
+        'Babak 1: Panen Siang & Arsitektur ESS' => 'Babak 1: Panen siang & arsitektur ESS',
+        'Babak 2: Duel MPPT vs PWM' => 'Babak 2: MPPT dibanding PWM',
+        'Babak 3: Otonomi Malam & Risiko Blackout' => 'Babak 3: Otonomi malam & risiko padam',
+        'Babak 4: Keseimbangan Mikrogrid Aman' => 'Babak 4: Keseimbangan mikrogrid aman',
+    ];
+
     /** Stub peta jalan lama yang tidak ada di peta kurikulum resmi. */
     private const RETIRED_STUBS = ['electric-mobility-drivetrain', 'applied-math-financial-rates', 'sains-kelas-10'];
+
+    /**
+     * Judul bab modul native dalam sentence case. Hanya mengganti bab yang judulnya masih persis judul lama,
+     * jadi suntingan mentor tidak tertimpa. [label lama, judul lama, label baru, judul baru]
+     */
+    private const CHAPTER_COPY = [
+        ['Bab 01 • Fondasi Fenomena Alam', 'Mengapa Cahaya Matahari Bisa Menggerakkan Listrik Tanpa Mesin?', 'Bab 01 • Fondasi fenomena alam', 'Mengapa cahaya matahari bisa menggerakkan listrik tanpa mesin?'],
+        ['Bab 02 • Mekanisme Fisis Internal', 'Di Dalam Lapisan Silikon: Cara Kerja Sambungan P-N (P-N Junction)', 'Bab 02 • Mekanisme di dalam sel', 'Di dalam lapisan silikon: cara kerja sambungan P-N'],
+        ['Bab 03 • Kurva Karakteristik & Miskonsepsi', 'Membaca Kurva I-V, Titik MPP, dan Paradoks Panas Tropis', 'Bab 03 • Kurva karakteristik', 'Membaca kurva I-V, titik MPP, dan paradoks panas tropis'],
+        ['Bab 04 • Contoh Perhitungan Rekayasa', 'Menghitung Daya Aktual Pompa Irigasi Sawah Desa (Worked Example)', 'Bab 04 • Contoh perhitungan', 'Menghitung daya aktual pompa irigasi sawah desa'],
+        ['Bab 05 • Proteksi & Aplikasi Lapangan', 'Bayangan Parsial (Partial Shading), Bypass Diode, dan Desain Atap Tropis', 'Bab 05 • Proteksi dan aplikasi lapangan', 'Bayangan parsial, dioda bypass, dan desain atap tropis'],
+        ['Bab 01 • Filosofi Lumbung Energi', 'Mengatasi Sifat Intermiten Matahari dengan Sistem Penyimpanan', 'Bab 01 • Lumbung energi', 'Mengatasi sifat matahari yang putus-sambung dengan penyimpanan'],
+        ['Bab 02 • Teknologi Pengendali Pengisian', 'Membandingkan Direct Connection, PWM, dan MPPT Charge Controller', 'Bab 02 • Pengendali pengisian', 'Membandingkan sambungan langsung, PWM, dan MPPT'],
+        ['Bab 03 • Algoritma CC-CV, SoC & DoD', 'Mengapa Pengisian Baterai Wajib Melalui Tahap CC-CV?', 'Bab 03 • CC-CV, SoC, dan DoD', 'Mengapa pengisian baterai wajib melalui tahap CC-CV?'],
+        ['Bab 04 • Contoh Perhitungan Rekayasa', 'Menghitung Arus MPPT dan Ketahanan Baterai Posyandu (Worked Example)', 'Bab 04 • Contoh perhitungan', 'Menghitung arus MPPT dan ketahanan baterai posyandu'],
+        ['Bab 05 • C-Rate, Days of Autonomy & LCOE', 'Menentukan Kapasitas Bank Baterai untuk Hari Mendung & Umur Pakai Desa', 'Bab 05 • C-rate, hari otonomi, dan LCOE', 'Menentukan kapasitas baterai untuk hari mendung dan umur pakai'],
+    ];
 
     public function run(): void
     {
@@ -298,6 +335,8 @@ class CurriculumSeeder extends Seeder
                     'strand' => $strand,
                     'category' => Curriculum::strandLabel($strand),
                     'order_index' => min(255, $order),
+                    // Hanya modul bab resmi yang unggulan; draf contoh mentor lama tetap modul biasa.
+                    'is_flagship' => in_array($row['kode'], self::FLAGSHIP_LEGACY, true),
                 ]);
 
                 continue;
@@ -308,25 +347,19 @@ class CurriculumSeeder extends Seeder
             if (Module::where('code', $row['kode'])->where(fn ($q) => $q->whereNotNull('author_id')->orWhere('status', '!=', 'coming_soon'))->exists()) {
                 continue;
             }
-            $slot = Module::firstOrNew(['slug' => Str::slug($row['kode'].' '.$row['judul'])]);
-            $slot->fill([
-                'code' => $row['kode'],
-                'title' => $row['judul'],
-                'category' => Curriculum::strandLabel($strand),
-                'grade' => $grade,
-                'strand' => $strand,
-                'order_index' => min(255, $order),
-                'status' => 'coming_soon',
-                'engine_type' => 'coming_soon',
-            ]);
-            if (! $slot->exists) {
-                $slot->subtitle = '';
-                $slot->summary = '';
-            }
-            $slot->save();
+            $this->saveEmptySlot($row, $strand, $grade, $order);
         }
 
+        // Modul yang kini paket tidak lagi memakai soal diagnostik bab lamanya.
+        QuestionItem::where('source', 'legacy')
+            ->whereIn('module_id', Module::where('delivery', 'package')->pluck('id'))
+            ->delete();
+
         TopicMap::backfill();
+        foreach (self::CHAPTER_COPY as [$oldBadge, $oldTitle, $newBadge, $newTitle]) {
+            \App\Models\Chapter::where('title', $oldTitle)->update(['badge_label' => $newBadge, 'title' => $newTitle]);
+        }
+        $this->syncVideoTitles();
         $this->importLegacyDiagnostics();
 
         foreach (app(BankImporter::class)->importAll() as $code => $r) {
@@ -336,6 +369,25 @@ class CurriculumSeeder extends Seeder
         }
 
         Cache::forget('nyakola_landing_stats');
+    }
+
+    /** Judul babak video pengiring di modul bab yang sudah terpasang di server mengikuti VIDEO_TITLE_COPY. */
+    private function syncVideoTitles(): void
+    {
+        foreach (Module::whereIn('code', self::FLAGSHIP_LEGACY)->get() as $module) {
+            $stages = (array) ($module->video_choreography_json ?? []);
+            $changed = false;
+            foreach ($stages as $i => $stage) {
+                $title = is_array($stage) ? ($stage['title'] ?? null) : null;
+                if (is_string($title) && isset(self::VIDEO_TITLE_COPY[$title])) {
+                    $stages[$i]['title'] = self::VIDEO_TITLE_COPY[$title];
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $module->update(['video_choreography_json' => $stages]);
+            }
+        }
     }
 
     private function seedPackage(array $row, ?string $strand, ?int $grade, int $order): void
@@ -352,6 +404,7 @@ class CurriculumSeeder extends Seeder
                 'grade' => $grade,
                 'strand' => $strand,
                 'delivery' => 'package',
+                'is_flagship' => true,
                 'order_index' => min(255, $order),
                 'status' => 'published',
                 'engine_type' => 'interactive_diagram',
@@ -359,7 +412,9 @@ class CurriculumSeeder extends Seeder
                 'summary' => $meta['summary'],
                 'learning_goals_json' => $meta['goals'],
                 'estimated_minutes' => 90,
-                'video_mentor_name' => 'Aru',
+                'video_mentor_name' => $meta['video_by'] ?? 'Aru',
+                'video_url' => null,
+                'video_choreography_json' => $meta['videos'] ?? null,
             ]
         );
 
@@ -396,6 +451,46 @@ class CurriculumSeeder extends Seeder
                 );
             }
         }
+    }
+
+    /**
+     * Mengembalikan satu slot kurikulum menjadi slot kosong, mis. setelah admin menghapus draf mentor.
+     * Tidak melakukan apa pun bila kodenya tidak ada di peta kurikulum atau slotnya sedang dipakai.
+     */
+    public function restoreSlot(string $code): void
+    {
+        $order = 1;
+        foreach ($this->curriculumRows() as $row) {
+            $order++;
+            if ($row['kode'] !== $code || isset(self::PACKAGES[$code])) {
+                continue;
+            }
+            if (Module::where('code', $code)->exists()) {
+                return;
+            }
+            [$strand, $grade] = Curriculum::parseCode($code) ?? [null, null];
+            $this->saveEmptySlot($row, $strand, $grade, $order);
+        }
+    }
+
+    private function saveEmptySlot(array $row, ?string $strand, ?int $grade, int $order): void
+    {
+        $slot = Module::firstOrNew(['slug' => Str::slug($row['kode'].' '.$row['judul'])]);
+        $slot->fill([
+            'code' => $row['kode'],
+            'title' => $row['judul'],
+            'category' => Curriculum::strandLabel($strand),
+            'grade' => $grade,
+            'strand' => $strand,
+            'order_index' => min(255, $order),
+            'status' => 'coming_soon',
+            'engine_type' => 'coming_soon',
+        ]);
+        if (! $slot->exists) {
+            $slot->subtitle = '';
+            $slot->summary = '';
+        }
+        $slot->save();
     }
 
     private function curriculumRows(): array

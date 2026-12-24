@@ -28,6 +28,19 @@ RULES = [
     (r"' · Nyakola Tuntas ✓'", "' · Paham ✓'"),
     (r"'Belum tuntas'", "'Belum Paham'"),
     (r"<span[^>]*>Tahu · Paham · Berdampak</span>", ""),
+    # sentence case untuk judul dan tombol (DESIGN.md bagian 6)
+    (r"Peta Perjalananmu", "Peta perjalananmu"),
+    (r"Tabel Pembanding Hasilmu", "Tabel pembanding hasilmu"),
+    (r"<small>Misi Mandiri</small>", "<small>Misi mandiri</small>"),
+    (r"Coba Misi Mandiri →", "Coba misi mandiri →"),
+    (r"▶ Putar Demo", "▶ Putar demo"),
+    # tombol putar di panel Aru paket Teknologi; "▶ Panduan Aru" sudah ada di kepala studio
+    (r'onclick="demo\(\)">▶ (?:Demo|Panduan) Aru</button>', 'onclick="demo()">▶ Putar demo</button>'),
+    # istilah baku pemandu studio: Panduan Aru (DESIGN.md bagian 2)
+    (r"Demo Animasi Aru", "Panduan Aru"),
+    # judul panel Aru paket Teknologi saat memperagakan langkah Amati
+    (r"Aru · \$\{m==='story'\?'Demo tanpa nilai':'Petunjuk'\}", "${m==='story'?'Panduan Aru · tanpa nilai':'Aru · Petunjuk'}"),
+    (r"Demo Aru", "Panduan Aru"),
     (r"'Diagnostik Awal', '5 soal pemetaan awal tanpa nilai akhir\.', 'Selesaikan Diagnostik'",
      "'Cek awal', '5 soal singkat untuk melihat apa yang sudah kamu tahu. Tidak dinilai, salah pun tidak apa-apa: jawab sejujurnya dan pilih seberapa yakin kamu.', 'Selesai, lanjut belajar'"),
     (r"'Evaluasi Akhir Modul', '10 soal baru untuk menguji penguasaan seluruh (?:Modul 0\d|bab)\.', 'Selesaikan Evaluasi Akhir'",
@@ -49,6 +62,9 @@ RULES = [
 ]
 
 def main(d):
+    # Konsol Windows memakai cp1252; tanpa ini tanda "→" di laporan menghentikan skrip.
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     total_bad = 0
     for p in sorted(pathlib.Path(d).glob('*.html')):
         s = p.read_text(encoding='utf-8')
@@ -62,7 +78,7 @@ def main(d):
         for r in report:
             print('   ', r)
         # leftovers
-        for bad in ['Konsep Modul', 'STEM Foundation', 'Indeks CBM', 'NYAKOLA TUNTAS', 'Nyakola Tuntas', 'Diagnostik Awal', 'Independent Mission', 'sesuai main']:
+        for bad in ['Konsep Modul', 'STEM Foundation', 'Indeks CBM', 'NYAKOLA TUNTAS', 'Nyakola Tuntas', 'Diagnostik Awal', 'Independent Mission', 'sesuai main', 'Demo Aru', 'Putar Demo']:
             c = s.count(bad)
             if c:
                 total_bad += c

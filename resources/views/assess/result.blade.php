@@ -7,12 +7,12 @@
     $passed = (bool) ($r['passed'] ?? false);
     $stage = $progress?->stage() ?? 'mulai';
     $stages = ['mulai', 'paham', 'tuntas', 'kokoh'];
-    $learnUrl = $module->isPackage() ? route('learn.player', $module->slug) : route('learn.overview', $module->slug);
+    $learnUrl = route('learn.overview', $module->slug);
     $quadrantLabels = [
-        'mastery' => ['Paham dan yakin', 'bg-nyakola-mint text-nyakola-forest'],
-        'lucky_guess' => ['Tepat, tetapi masih ragu', 'bg-nyakola-yellow/40 text-nyakola-forest'],
-        'knowledge_gap' => ['Belum tepat, dan kamu jujur ragu', 'bg-nyakola-cream text-nyakola-forest'],
-        'critical_misconception' => ['Belum tepat padahal sangat yakin', 'bg-[#FBE7E3] text-[#8A2A1C]'],
+        'mastery' => [\App\Support\Confidence::LABELS['mastery'], 'bg-nyakola-mint text-nyakola-forest'],
+        'lucky_guess' => [\App\Support\Confidence::LABELS['lucky_guess'], 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest'],
+        'knowledge_gap' => [\App\Support\Confidence::LABELS['knowledge_gap'], 'bg-nyakola-cream text-nyakola-forest'],
+        'critical_misconception' => [\App\Support\Confidence::LABELS['critical_misconception'], 'bg-nyakola-coral/15 text-nyakola-forest'],
     ];
     $displayText = function ($item, $answer) {
         if ($answer === null || $answer === '' || $answer === []) return '—';
@@ -66,7 +66,7 @@
                 @endif
             </div>
             <div class="rounded-2xl px-5 py-4 {{ $passed ? 'bg-white/10' : 'bg-nyakola-mint/60' }}">
-                <dt class="text-xs font-semibold opacity-80" title="Indeks keyakinan: 100 bila semua tepat dan kamu yakin; turun tajam bila salah padahal sangat yakin.">Indeks keyakinan</dt>
+                <dt class="text-xs font-semibold opacity-80" title="Skor keyakinan: 100 bila semua tepat dan kamu yakin; turun tajam bila salah padahal sangat yakin.">Skor keyakinan</dt>
                 <dd class="font-display font-extrabold text-4xl tabular-nums">{{ $attempt->cbm_index !== null ? (int) round($attempt->cbm_index) : '—' }}</dd>
             </div>
         </dl>

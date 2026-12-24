@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#123F30">
-    <meta name="description" content="NYAKOLA adalah platform belajar STEM gratis untuk pelajar SMA. Pahami konsep lewat analogi sehari-hari, Lab 3D, dan misi nyata.">
+    <meta name="description" content="{{ $metaDescription ?? 'NYAKOLA adalah platform belajar STEM gratis untuk pelajar SMA. Coba konsepnya sendiri di studio 3D, kerjakan misi, dan buktikan pemahamanmu lewat ujian acak.' }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $title ?? 'NYAKOLA — Platform Pembelajaran STEM Inklusif Nusantara' }}">
-    <meta property="og:description" content="Belajar STEM gratis untuk pelajar SMA lewat analogi sehari-hari, Lab 3D, dan misi nyata.">
+    <meta property="og:description" content="Belajar STEM gratis untuk pelajar SMA: studio 3D, misi, dan ujian acak sampai benar-benar paham.">
     <meta property="og:image" content="{{ asset('images/nyakola/og-cover.jpg') }}">
     <meta name="twitter:card" content="summary_large_image">
     <title>{{ $title ?? 'NYAKOLA — Platform Pembelajaran STEM Inklusif Nusantara' }}</title>
@@ -89,12 +89,12 @@
                 x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
                 :class="toast.type === 'error'
-                    ? 'bg-rose-950 text-rose-50 border-rose-400/50'
+                    ? 'bg-nyakola-forest text-nyakola-cream border-nyakola-coral/50'
                     : 'bg-nyakola-forest text-nyakola-cream border-nyakola-yellow/40'"
                 class="pointer-events-auto rounded-2xl px-5 py-4 shadow-2xl border flex items-start gap-3.5"
             >
                 <div
-                    :class="toast.type === 'error' ? 'bg-rose-500/20 text-rose-300' : 'bg-nyakola-yellow/15 text-nyakola-yellow'"
+                    :class="toast.type === 'error' ? 'bg-nyakola-coral/20 text-[#FCE6E2]' : 'bg-nyakola-yellow/15 text-nyakola-yellow'"
                     class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"
                 >
                     <svg x-show="toast.type !== 'error'" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -105,10 +105,10 @@
                     </svg>
                 </div>
                 <div class="flex-1 min-w-0">
-                    <p class="font-display font-bold text-sm" :class="toast.type === 'error' ? 'text-rose-200' : 'text-nyakola-yellow'" x-text="toast.title"></p>
+                    <p class="font-display font-bold text-sm" :class="toast.type === 'error' ? 'text-[#FCE6E2]' : 'text-nyakola-yellow'" x-text="toast.title"></p>
                     <p class="text-xs opacity-90 mt-0.5 leading-relaxed" x-text="toast.message"></p>
                 </div>
-                <button type="button" @click="dismissToast(toast.id)" class="opacity-65 hover:opacity-100 p-1" aria-label="Tutup notifikasi">
+                <button type="button" @click="dismissToast(toast.id)" class="-m-2.5 shrink-0 inline-flex items-center justify-center min-w-[44px] min-h-[44px] opacity-65 hover:opacity-100" aria-label="Tutup notifikasi">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -130,14 +130,14 @@
                 $adminTab = request('tab', 'ringkasan');
                 $navItems = [
                     ['Kurasi', route('admin.dashboard'), request()->is('admin') && $adminTab !== 'modul'],
-                    ['Kelola modul', route('admin.dashboard', ['tab' => 'modul']), request()->is('admin') && $adminTab === 'modul'],
-                    ['Studio', route('mentor.dashboard'), request()->is('mentor*')],
-                    ['Modul', route('modules.index'), request()->is('modul*')],
+                    ['Semua modul', route('admin.dashboard', ['tab' => 'modul']), request()->is('admin') && $adminTab === 'modul'],
+                    ['Ruang mentor', route('mentor.dashboard'), request()->is('mentor*')],
+                    ['Katalog', route('modules.index'), request()->is('modul*')],
                     ['Balai Karsa', route('forum.index'), request()->is('balai-karsa*') || request()->is('ruang-bersama*')],
                 ];
             } elseif ($authUser->isMentor()) {
                 $navItems = [
-                    ['Studio Mentor', route('mentor.dashboard'), request()->is('mentor*')],
+                    ['Ruang mentor', route('mentor.dashboard'), request()->is('mentor*')],
                     ['Modul', route('modules.index'), request()->is('modul*')],
                     ['Balai Karsa', route('forum.index'), request()->is('balai-karsa*') || request()->is('ruang-bersama*')],
                 ];
@@ -153,7 +153,7 @@
         @endphp
         <header class="sticky top-0 z-40 bg-nyakola-paper/95 backdrop-blur border-b border-nyakola-forest/10 hc-panel">
             <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[4.5rem] flex items-center justify-between gap-4">
-                <a href="{{ $authUser ? $workspaceUrl : url('/') }}" class="flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-nyakola-fresh rounded-lg" aria-label="NYAKOLA, ke halaman utama">
+                <a href="{{ $authUser ? $workspaceUrl : url('/') }}" class="flex items-center min-h-11 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-nyakola-fresh rounded-lg" aria-label="NYAKOLA, ke halaman utama">
                     <img src="{{ asset('images/nyakola/logo_nyakola_full.webp') }}?v={{ filemtime(public_path('images/nyakola/logo_nyakola_full.webp')) }}" alt="NYAKOLA" class="h-8 sm:h-9 w-auto object-contain select-none">
                 </a>
 
@@ -171,7 +171,7 @@
                                 $wbStreak = $worldBar['streak'];
                                 $wbPct = min(100, (int) round($worldBar['today'] / max(1, $worldBar['goal']) * 100));
                             @endphp
-                            <a href="{{ route('profile.show') }}" class="inline-flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full border text-sm font-extrabold transition {{ $wbStreak['today_done'] ? 'bg-nyakola-mint border-nyakola-fresh/30 text-nyakola-forest' : 'bg-nyakola-paper border-nyakola-forest/15 text-nyakola-forest/70' }}"
+                            <a href="{{ route('profile.show') }}" class="inline-flex items-center gap-1.5 min-h-11 pl-2 pr-3 py-1.5 rounded-full border text-sm font-extrabold transition {{ $wbStreak['today_done'] ? 'bg-nyakola-mint border-nyakola-fresh/30 text-nyakola-forest' : 'bg-nyakola-paper border-nyakola-forest/15 text-nyakola-forest/70' }}"
                                title="{{ $wbStreak['current'] > 0 ? 'Runtut '.$wbStreak['current'].' hari'.($wbStreak['today_done'] ? '' : '. Belajar satu langkah hari ini agar tetap tumbuh.') : 'Mulai runtutmu dengan satu langkah belajar hari ini.' }}">
                                 <x-runtut-icon :active="$wbStreak['today_done']" class="w-5 h-5" />
                                 <span>{{ $wbStreak['current'] }}</span>
@@ -188,7 +188,7 @@
                             </a>
                         @endif
 
-                        <a href="{{ route('emails.index') }}" class="relative w-10 h-10 rounded-full flex items-center justify-center text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink" aria-label="Kotak Surat{{ ($worldBar['unread'] ?? 0) ? ', '.$worldBar['unread'].' belum dibaca' : '' }}">
+                        <a href="{{ route('emails.index') }}" class="relative w-11 h-11 rounded-full flex items-center justify-center text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink" aria-label="Kotak Surat{{ ($worldBar['unread'] ?? 0) ? ', '.$worldBar['unread'].' belum dibaca' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 7.5 12 13l8.5-5.5M4.5 5.5h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1Z"/></svg>
                             @if($worldBar['unread'] ?? 0)
                                 <span class="absolute top-1 right-1 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-nyakola-coral text-white text-[10px] font-extrabold flex items-center justify-center">{{ min(9, $worldBar['unread']) }}{{ $worldBar['unread'] > 9 ? '+' : '' }}</span>
@@ -217,16 +217,24 @@
                                 <a href="{{ route('emails.index') }}" class="block px-3.5 py-2 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Kotak Surat</a>
                                 <form action="{{ route('logout') }}" method="POST">
                                     @csrf
-                                    <button type="submit" class="w-full text-left px-3.5 py-2 rounded-xl text-sm font-semibold text-rose-700 hover:bg-rose-50">Keluar</button>
+                                    <button type="submit" class="w-full text-left px-3.5 py-2 rounded-xl text-sm font-semibold text-nyakola-coral hover:bg-[#FCE6E2]">Keluar</button>
                                 </form>
                             </div>
                         </div>
+                    @elseif(request()->routeIs('login', 'register', 'password.*'))
+                        {{-- Di halaman akun, formulirnya sendiri yang menjadi tombol utama. Navigasi cukup menautkan halaman pasangannya. --}}
+                        @if(request()->routeIs('register'))
+                            <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center min-h-11 px-4 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink">Sudah punya akun? Masuk</a>
+                        @else
+                            <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center min-h-11 px-4 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink">Belum punya akun? Daftar</a>
+                        @endif
                     @else
                         <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink">Masuk</a>
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full nyakola-btn-primary text-sm">Daftar gratis</a>
+                        {{-- Kuning hanya di beranda. Halaman lain sudah punya tombol utamanya sendiri. --}}
+                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
                     @endauth
 
-                    <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-nyakola-forest border border-nyakola-forest/15 hc-ink" aria-label="Buka menu" :aria-expanded="mobileMenuOpen">
+                    <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-nyakola-forest border border-nyakola-forest/15 hc-ink" aria-label="Buka menu" :aria-expanded="mobileMenuOpen">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                     </button>
                 </div>
@@ -241,12 +249,12 @@
                     <a href="{{ route('emails.index') }}" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-nyakola-forest hover:bg-nyakola-mint hc-ink">Kotak Surat</a>
                     <form action="{{ route('logout') }}" method="POST" class="pt-2 border-t border-nyakola-forest/10">
                         @csrf
-                        <button type="submit" class="w-full text-center py-2.5 rounded-xl bg-rose-50 text-rose-800 font-bold text-sm">Keluar</button>
+                        <button type="submit" class="w-full text-center py-2.5 rounded-xl bg-[#FCE6E2] text-nyakola-forest font-bold text-sm">Keluar</button>
                     </form>
-                @else
+                @elseif(! request()->routeIs('login', 'register', 'password.*'))
                     <div class="pt-2 border-t border-nyakola-forest/10 grid grid-cols-2 gap-2">
                         <a href="{{ route('login') }}" class="block text-center py-3 rounded-xl bg-nyakola-mint text-nyakola-forest font-bold text-sm">Masuk</a>
-                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl nyakola-btn-primary text-sm">Daftar gratis</a>
+                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
                     </div>
                 @endauth
             </div>
@@ -275,19 +283,20 @@
 
                     <nav class="lg:col-span-3 grid grid-cols-1 gap-2.5 content-start" aria-label="Tautan footer">
                         <h2 class="font-display font-bold text-base text-nyakola-forest hc-ink">Jelajahi</h2>
-                        <ul class="space-y-1.5 text-sm text-nyakola-forest/80 hc-muted">
-                            <li><a href="{{ route('home') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Beranda</a></li>
-                            <li><a href="{{ route('modules.index') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Modul STEM</a></li>
-                            <li><a href="{{ route('forum.index') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Balai Karsa</a></li>
-                            <li><a href="{{ route('tentang') }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Tentang</a></li>
+                        <ul class="lg:space-y-1.5 text-sm text-nyakola-forest/80 hc-muted">
+                            <li><a href="{{ route('home') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Beranda</a></li>
+                            <li><a href="{{ route('modules.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Modul STEM</a></li>
+                            <li><a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Balai Karsa</a></li>
+                            <li><a href="{{ route('tentang') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Tentang</a></li>
+                            <li><a href="{{ route('privasi') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kebijakan privasi</a></li>
                         </ul>
                     </nav>
 
                     <nav class="lg:col-span-4 grid grid-cols-1 gap-2.5 content-start" aria-label="Modul per kelas">
                         <h2 class="font-display font-bold text-base text-nyakola-forest hc-ink">Modul per kelas</h2>
-                        <ul class="space-y-1.5 text-sm text-nyakola-forest/80 hc-muted">
+                        <ul class="lg:space-y-1.5 text-sm text-nyakola-forest/80 hc-muted">
                             @foreach(\App\Support\Curriculum::GRADES as $footGrade => $footMeta)
-                                <li><a href="{{ route('modules.index', ['kelas' => $footGrade]) }}" class="hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kelas {{ $footGrade }} · {{ $footMeta['phase'] }}</a></li>
+                                <li><a href="{{ route('modules.index', ['kelas' => $footGrade]) }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kelas {{ $footGrade }} · {{ $footMeta['phase'] }}</a></li>
                             @endforeach
                         </ul>
                     </nav>
@@ -300,14 +309,14 @@
                             <span class="lg:block">lanjut sampai paham.</span>
                         </p>
                         <p class="text-base text-nyakola-forest/80 hc-muted">Gratis untuk siapa saja yang ingin mulai belajar.</p>
-                        <a href="{{ $authUser ? $workspaceUrl : route('modules.index') }}" class="inline-flex mt-2 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">
-                            {{ $authUser ? 'Lanjut ke Dasbor' : 'Mulai Belajar' }}
+                        <a href="{{ $authUser ? $workspaceUrl : route('modules.index') }}" class="inline-flex mt-2 items-center px-7 py-3.5 rounded-full nyakola-btn-secondary text-base">
+                            {{ $authUser ? 'Lanjut ke dasbor' : 'Lihat semua modul' }} →
                         </a>
                     </div>
                 @endif
             </div>
 
-            {{-- 60fps Layered Eco-Nusantara Panorama: Static Raster Base + Lightweight Kinetic SVG Overlay --}}
+            {{-- Panorama penutup: gambar diam ditambah lapisan SVG bergerak yang ringan. --}}
             <div class="nyakola-vista-stage relative w-full aspect-[1600/660] max-h-[730px] -mt-3 overflow-hidden select-none">
                 <div class="nyakola-footer-feather pointer-events-none absolute top-0 inset-x-0 h-14 sm:h-20 bg-gradient-to-b from-[#FCF7EA] via-[#FCF7EA]/50 to-transparent z-20"></div>
 
@@ -464,7 +473,7 @@
                 <button type="button" @click="confirmDialog.open = false" class="px-5 py-2.5 rounded-full bg-nyakola-mint/70 hover:bg-nyakola-mint text-nyakola-forest text-xs font-bold transition">
                     Batal
                 </button>
-                <button type="button" @click="submitConfirm()" class="px-5 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow transition">
+                <button type="button" @click="submitConfirm()" class="px-5 py-2.5 rounded-full bg-nyakola-coral hover:bg-nyakola-coral text-white text-xs font-bold shadow transition">
                     Ya, Lanjutkan
                 </button>
             </div>

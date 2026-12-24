@@ -9,6 +9,7 @@ use App\Models\QuestionItem;
 use App\Models\StudySession;
 use App\Models\User;
 use App\Models\UserModuleProgress;
+use App\Services\AdaptiveMasteryService;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
 use App\Support\LearnerProfile;
@@ -19,7 +20,7 @@ use Illuminate\Support\Facades\Auth;
  */
 class StudentDashboardController extends Controller
 {
-    public function index(LearningJourney $journey, Gamification $rewards)
+    public function index(LearningJourney $journey, Gamification $rewards, AdaptiveMasteryService $adaptive)
     {
         /** @var User $user */
         $user = Auth::user();
@@ -36,7 +37,14 @@ class StudentDashboardController extends Controller
             ->get(['id', 'slug', 'code', 'title', 'subtitle', 'grade', 'strand', 'illustration', 'delivery', 'topics_json', 'mystery_hook']);
         // Peta hanya memuat kelas yang dipilih siswa saat perkenalan. Kelas lain tetap ada di katalog.
         $mapGrade = (int) $user->grade ?: (int) $modules->min('grade');
-        $mapModules = $modules->where('grade', $mapGrade);
+        // Modul kelas lain yang sudah dimulai siswa tetap muncul di peta, supaya kemajuannya tidak hilang dari pandangan.
+        $mapModules = $modules->filter(fn ($m) => $m->grade === $mapGrade || isset($progressMap[$m->id]))->values();
+        // Kelas yang modulnya masih sedikit: tawarkan modul kelas sebelumnya dari rumpun pilihan siswa sebagai fondasi.
+        $foundationModules = $mapModules->where('grade', $mapGrade)->count() < 4
+            ? $modules->filter(fn ($m) => $m->grade < $mapGrade && ! isset($progressMap[$m->id]))
+                ->sortBy(fn ($m) => ($m->strand === $user->focus_strand ? '0' : '1').$m->grade.$m->code)
+                ->take(3)->values()
+            : collect();
 
         $stepModule = $step['module'] ?? null;
         $stepProgress = $stepModule ? ($progressMap[$stepModule->id] ?? null) : null;
@@ -60,9 +68,14 @@ class StudentDashboardController extends Controller
             ->orderBy('starts_at')->take(6)->get()
             ->reject(fn ($s) => $s->isOver())->take(2)->values();
 
-        $threads = ForumThread::with(['user', 'module'])->withCount('replies')
-            ->when($progressMap->isNotEmpty(), fn ($q) => $q->orderByRaw('CASE WHEN module_id IN ('.$progressMap->keys()->implode(',').') THEN 0 ELSE 1 END'))
-            ->latest()->take(3)->get();
+        // Diskusi yang sudah diperiksa mentor di modul yang topiknya masih lemah didahulukan, lalu modul yang sedang dipelajari.
+        $weakModuleIds = $adaptive->weakModuleIds($user)->map(fn ($id) => (int) $id);
+        $inList = fn ($ids) => $ids->map(fn ($id) => (int) $id)->implode(',');
+        $threads = ForumThread::with(['user', 'module', 'category'])->withAnswerStatus()
+            ->when($weakModuleIds->isNotEmpty(), fn ($q) => $q->orderByRaw('CASE WHEN module_id IN ('.$inList($weakModuleIds).') AND mentor_checked_count > 0 THEN 0 ELSE 1 END'))
+            ->when($progressMap->isNotEmpty(), fn ($q) => $q->orderByRaw('CASE WHEN module_id IN ('.$inList($progressMap->keys()).') THEN 0 ELSE 1 END'))
+            ->latest()->take(3)->get()
+            ->each(fn ($th) => $th->setAttribute('for_weak_topic', $weakModuleIds->contains((int) $th->module_id) && $th->mentor_checked_count > 0));
 
         return view('dashboard.student', [
             'user' => $user,
@@ -72,6 +85,7 @@ class StudentDashboardController extends Controller
             'progressMap' => $progressMap,
             'mapGrade' => $mapGrade,
             'mapModules' => $mapModules,
+            'foundationModules' => $foundationModules,
             'reviewItems' => $reviewItems,
             'streak' => $rewards->streak($user),
             'today' => $rewards->tetesOn($user, $rewards->today()),
@@ -79,7 +93,7 @@ class StudentDashboardController extends Controller
             'week' => $journey->week($user),
             'calibration' => $journey->calibration($user),
             'newBadges' => $rewards->takeUnseen($user),
-            'recall' => $journey->dueRecall($progressMap, $modules->keyBy('id')),
+            'recall' => $journey->dueRecall($progressMap, $modules->keyBy('id')) ?? $journey->dueTopicReview($user, $modules->keyBy('id')),
             'slowPace' => LearnerProfile::slowPace($user),
             'companions' => $companions,
             'sessions' => $sessions,

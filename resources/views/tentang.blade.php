@@ -1,5 +1,7 @@
 @extends('layouts.app')
-@php $title ??= 'Tentang NYAKOLA'; @endphp
+@php
+    $title ??= 'Tentang NYAKOLA';
+@endphp
 
 @push('styles')
     <style>
@@ -68,45 +70,45 @@
             'fit' => '',
             'name' => 'Bara si Badak Jawa',
             'motto' => 'Tut Wuri Handayani',
-            'role' => 'Di belakang memberi dorongan: mendampingimu bereksperimen di Lab 3D.',
+            'role' => 'Di belakang memberi dorongan: mendampingimu bereksperimen di studio 3D.',
         ],
     ];
 
     $principles = [
         [
-            'title' => 'Deteksi Salah Paham Sejak Awal (CBM)',
-            'body' => 'Menjawab soal saja tidak cukup, jadi kamu juga menandai seberapa yakin dengan jawabanmu. Dari situ terlihat jelas mana yang benar-benar paham, mana yang kebetulan menebak, dan mana yang salah tapi dikira benar—supaya bisa diluruskan sejak awal.',
+            'title' => 'Salah paham ketahuan sejak awal',
+            'body' => 'Menjawab soal saja tidak cukup, jadi kamu juga memilih seberapa yakin dengan jawabanmu. Dari situ terlihat jelas mana yang benar-benar paham, mana yang kebetulan menebak, dan mana yang salah tapi dikira benar—supaya bisa diluruskan sejak awal.',
             'reference' => 'Gardner-Medwin, 2006',
         ],
         [
-            'title' => 'Materi Pas dengan Kesiapanmu',
-            'body' => 'Pemetaan awal memastikan materi mulai dari titik yang tepat: tidak terlalu mudah sampai membosankan, dan tidak langsung melompat ke rumus sulit sampai bikin menyerah.',
+            'title' => 'Mulai dari titik yang tepat',
+            'body' => 'Cek awal memetakan topik mana yang sudah kamu kuasai. Latihan Asah lalu lebih banyak mengambil soal dari topik yang masih lemah, jadi kamu tidak mengulang yang sudah bisa.',
             'reference' => 'Vygotsky, 1978',
         ],
         [
-            'title' => 'Bertahap Tanpa Beban Berlebih',
+            'title' => 'Bertahap, tanpa beban berlebih',
             'body' => 'Setiap topik dipecah menjadi potongan pendek yang tenang, dimulai dari analogi sehari-hari dan contoh langkah demi langkah sebelum masuk ke tantangan kasus.',
             'reference' => 'Sweller, 1988',
         ],
         [
-            'title' => 'Pengingat Sebelum Lupa',
-            'body' => 'Rapor berkala membantu mengulas ulang konsep penting di waktu yang tepat agar pemahaman bertahan lama, bukan hilang seusai ujian.',
-            'reference' => 'Ebbinghaus & Zimmerman',
+            'title' => 'Diuji ulang sebelum lupa',
+            'body' => 'Setelah Tuntas, ada uji ingatan paling cepat tiga hari kemudian. Topik yang mulai goyah muncul lagi di dasbor sebagai kartu Diuji ulang, supaya pemahaman bertahan lebih lama dari ujian.',
+            'reference' => 'Ebbinghaus, 1885; Cepeda dkk., 2006',
         ],
     ];
 
     $strengths = [
         [
-            'title' => 'Konsep Terhubung ke Persoalan Nyata',
-            'body' => 'Tidak memisahkan rumus dari konteksnya—mulai dari konsep dasar Kelas 10 hingga penerapan teknologi nyata di Kelas 12 seperti energi surya, penyimpanan baterai, dan topik STEM lainnya.',
+            'title' => 'Konsep terhubung ke persoalan nyata',
+            'body' => 'Rumus tidak dipisahkan dari konteksnya. Konsep dasar kelas 10 dipakai lagi di penerapan nyata, seperti panel surya dan baterai penyimpan energi.',
         ],
         [
-            'title' => 'Simulasi Terpandu, Bukan Dilepas Sendirian',
-            'body' => 'Dilengkapi panduan langsung di dalam simulasi (baik penjelasan mentor maupun pendampingan maskot) sebelum pelajar mengambil alih kendali penuh untuk bereksperimen.',
+            'title' => 'Studio terpandu, tidak dilepas sendirian',
+            'body' => 'Setiap topik punya studio 3D dengan panduan Aru dan misi mandiri yang terukur. Kamu mencoba dulu, baru menjawab soal.',
         ],
         [
-            'title' => 'Ruang Kreator untuk Guru & Dosen',
-            'body' => 'Pendidik dapat menyusun bab materi, soal deteksi miskonsepsi, dan skema interaktif langsung di platform tanpa harus menulis kode ulang.',
+            'title' => 'Studio Modul untuk mentor',
+            'body' => 'Guru dan mentor memilih slot kurikulum, mengunggah paket modul yang diperiksa otomatis, lalu mengisi bank soal. Admin baru bisa menerbitkan setelah semua syarat wajibnya lengkap.',
         ],
     ];
 @endphp
@@ -119,7 +121,7 @@
                 <div class="flex flex-col gap-4 lg:pr-12">
                     <p class="text-sm font-semibold text-nyakola-forest/75 hc-muted">Tentang NYAKOLA</p>
                     <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.4rem] text-nyakola-forest leading-[1.08] text-balance hc-ink">
-                        Mengapa Kami Membangun NYAKOLA?
+                        Mengapa kami membangun NYAKOLA?
                     </h1>
                 </div>
                 <div class="flex flex-col gap-5 max-w-prose lg:pt-9">
@@ -154,7 +156,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4 items-start">
                 <h2 class="md:pr-6 lg:pr-12 font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
-                    Belajar dari Pemahaman, Bukan Sekadar Tebakan
+                    Belajar dari pemahaman, bukan tebakan
                 </h2>
                 <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose md:pt-1.5 hc-muted">
                     Banyak metode belajar masih mengelompokkan siswa ke tipe visual, auditori, atau kinestetik (VAK), padahal riset menunjukkan tidak ada bukti kuat bahwa pengelompokan itu meningkatkan hasil belajar (Pashler dkk., 2008). Karena itu, NYAKOLA menyesuaikan cara penyajian dengan karakter materinya—bukan memberi label kaku pada siswanya.
@@ -177,12 +179,12 @@
     <section class="pt-6 pb-16 lg:pb-20">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-10">
             <h2 class="max-w-2xl font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
-                Dirancang Khusus untuk Konteks STEM Indonesia
+                Dirancang untuk pelajar STEM di Indonesia
             </h2>
 
             <div class="nyakola-surface-mint rounded-[2rem] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-16 items-start">
                 <p class="lg:col-span-2 text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">
-                    PhET Colorado menginspirasi kami lewat simulasi sainsnya yang terbuka untuk siapa saja. NYAKOLA melanjutkan semangat itu dan dibangun khusus untuk pelajar SMA Kelas 10–12 di Indonesia, mencakup sains, teknologi, teknik, dan matematika.
+                    PhET Colorado menginspirasi kami lewat simulasi sainsnya yang terbuka untuk siapa saja. NYAKOLA melanjutkan semangat itu dan dibangun khusus untuk pelajar SMA/SMK kelas 10–12 di Indonesia, mencakup sains, teknologi, teknik, dan matematika.
                 </p>
                 <ul class="lg:col-span-3 divide-y divide-nyakola-forest/20">
                     @foreach($strengths as $strength)
@@ -206,13 +208,13 @@
     <section class="pt-16 pb-4 lg:pt-20 lg:pb-8">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
             <h2 class="lg:pr-12 font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">
-                Gratis, Ringan, dan Terbuka untuk Semua
+                Gratis, ringan, dan terbuka untuk semua
             </h2>
             <div class="flex flex-col gap-6 lg:pt-1.5">
                 <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">
                     Akses ke laboratorium belajar yang baik tidak seharusnya terhalang biaya langganan mahal. NYAKOLA dirancang gratis tanpa iklan: simulasinya dibuat ringan agar berjalan langsung di browser perangkat standar tanpa membebani server, sehingga biaya operasional tetap rendah dan keberlanjutannya bisa dijaga lewat semangat kolaborasi pendidikan terbuka.
                 </p>
-                <a href="{{ route('modules.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Mulai Belajar →</a>
+                <a href="{{ route('modules.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Lihat semua modul →</a>
             </div>
         </div>
     </section>

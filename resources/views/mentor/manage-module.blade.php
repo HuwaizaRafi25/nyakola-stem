@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8">
     @php
         $backRoute = auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard');
-        $backText = auth()->user()->isAdmin() ? 'Kembali ke Manajemen Modul' : 'Kembali ke Studio Mentor';
+        $backText = auth()->user()->isAdmin() ? 'Kembali ke semua modul' : 'Kembali ke ruang mentor';
     @endphp
     <div>
         <a href="{{ $backRoute }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
@@ -20,7 +20,7 @@
             <div class="space-y-1.5">
                 <div class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
                     <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard') }}" class="hover:text-nyakola-forest">
-                        {{ auth()->user()->isAdmin() ? 'Panel Admin' : 'Studio Mentor' }}
+                        {{ auth()->user()->isAdmin() ? 'Panel admin' : 'Ruang mentor' }}
                     </a>
                     <span>/</span>
                     <span class="text-nyakola-fresh font-bold">Kelola {{ $module->code }}</span>
@@ -32,16 +32,16 @@
 
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="{{ route('learn.overview', $module->slug) }}" class="px-4 py-2.5 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
-                Lihat Pengantar Modul
+                Lihat ringkasan modul
             </a>
             <a href="{{ route('learn.simulation', $module->slug) }}" class="px-5 py-2.5 rounded-full nyakola-btn-primary text-xs">
-                Uji Simulasi
+                Coba studio
             </a>
         </div>
     </header>
 
     @if($errors->any())
-        <div class="rounded-2xl bg-rose-50 border border-rose-200 px-5 py-4 text-xs font-semibold text-rose-900 space-y-1">
+        <div class="rounded-2xl bg-[#FCE6E2] border border-nyakola-coral/40 px-5 py-4 text-xs font-semibold text-nyakola-forest space-y-1">
             @foreach($errors->all() as $err)
                 <p>{{ $err }}</p>
             @endforeach
@@ -51,7 +51,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <section class="lg:col-span-6 space-y-6">
             <div class="nyakola-surface rounded-[2rem] p-7 space-y-5">
-                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Daftar Bab Materi ({{ $module->chapters->count() }})</h2>
+                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Daftar bab materi ({{ $module->chapters->count() }})</h2>
                 <div class="space-y-3">
                     @foreach($module->chapters as $chap)
                         <div x-data="{ editing: false }" class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-3 hc-panel">
@@ -64,10 +64,10 @@
                                     <button type="button" @click="editing = !editing" class="px-3 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-yellow text-[11px] font-bold transition">
                                         <span x-text="editing ? 'Batal' : 'Ubah'"></span>
                                     </button>
-                                    <form action="{{ route('mentor.chapters.delete', $chap->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Bab Materi?', 'Bab materi ini akan dihapus secara permanen dari modul.')">
+                                    <form action="{{ route('mentor.chapters.delete', $chap->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus bab ini?', 'Bab materi ini akan dihapus secara permanen dari modul.')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition">
+                                        <button type="submit" class="px-3 py-1 rounded-lg bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-[11px] font-bold transition">
                                             Hapus
                                         </button>
                                     </form>
@@ -85,7 +85,7 @@
                                 <textarea name="body_narrative" rows="3" required class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">{{ $chap->body_narrative }}</textarea>
                                 <input type="text" name="local_analogy" value="{{ $chap->local_analogy }}" placeholder="Analogi lokal (opsional)" class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                                 <input type="text" name="key_takeaway" value="{{ $chap->key_takeaway }}" placeholder="Intisari bab" class="w-full px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
-                                <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-[11px]">Simpan Perubahan Bab</button>
+                                <button type="submit" class="px-4 py-2 rounded-full nyakola-btn-primary text-[11px]">Simpan perubahan bab</button>
                             </form>
                         </div>
                     @endforeach
@@ -93,7 +93,7 @@
             </div>
 
             <div class="nyakola-surface-mint rounded-[2rem] p-7 space-y-4">
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tambah Bab Materi Baru</h3>
+                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tambah bab baru</h3>
                 <form action="{{ route('mentor.chapters.store', $module->id) }}" method="POST" class="space-y-3.5 text-xs">
                     @csrf
                     <div class="grid grid-cols-3 gap-3">
@@ -111,7 +111,7 @@
                         <input type="text" name="title" required placeholder="Judul bab yang jelas dan runtut..." class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                     </div>
                     <div>
-                        <label class="font-bold block mb-1">Isi Narasi Materi</label>
+                        <label class="font-bold block mb-1">Isi materi</label>
                         <textarea name="body_narrative" rows="4" required placeholder="Tulis penjelasan terstruktur (pisahkan paragraf dengan enter dua kali)..." class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15"></textarea>
                     </div>
                     <div>
@@ -129,7 +129,7 @@
 
         <section class="lg:col-span-6 space-y-6">
             <div class="nyakola-surface rounded-[2rem] p-7 space-y-5">
-                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Bank Soal Diagnostik CBM ({{ $module->diagnosticQuestions->count() }})</h2>
+                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Soal Cek awal ({{ $module->diagnosticQuestions->count() }})</h2>
                 <div class="space-y-3">
                     @forelse($module->diagnosticQuestions as $q)
                         @php
@@ -149,10 +149,10 @@
                                             class="px-2.5 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-forest hover:text-white text-[11px] font-bold transition">
                                         <span x-text="editQ ? 'Batal' : 'Ubah'"></span>
                                     </button>
-                                    <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus Soal Diagnostik?', 'Soal CBM beserta riwayat opsi miskonsepsinya akan dihapus.')">
+                                    <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus soal ini?', 'Soal CBM beserta riwayat opsi miskonsepsinya akan dihapus.')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 hover:bg-rose-600 hover:text-white text-[11px] font-bold transition">
+                                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-[11px] font-bold transition">
                                             Hapus
                                         </button>
                                     </form>
@@ -190,7 +190,7 @@
                                 <textarea name="scientific_explanation" rows="2" required placeholder="Pembahasan ilmiah" class="w-full px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">{{ $q->scientific_explanation }}</textarea>
                                 <div class="flex gap-2 justify-end">
                                     <button type="button" @click="editQ = false" class="px-3 py-1 rounded-lg bg-white border border-nyakola-forest/15 font-semibold hc-panel">Batal</button>
-                                    <button type="submit" class="px-3 py-1 rounded-lg bg-nyakola-forest text-nyakola-yellow font-bold">Simpan Soal</button>
+                                    <button type="submit" class="px-3 py-1 rounded-lg bg-nyakola-forest text-nyakola-yellow font-bold">Simpan soal</button>
                                 </div>
                             </form>
                         </div>
@@ -201,11 +201,11 @@
             </div>
 
             <div class="nyakola-surface-mint rounded-[2rem] p-7 space-y-4">
-                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tambah Soal Diagnostik & Tag Miskonsepsi</h3>
+                <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">Tambah soal cek awal/Evaluasi</h3>
                 <form action="{{ route('mentor.questions.store', $module->id) }}" method="POST" class="space-y-3 text-xs">
                     @csrf
                     <div>
-                        <label class="font-bold block mb-1">Pertanyaan Kasus</label>
+                        <label class="font-bold block mb-1">Pertanyaan</label>
                         <textarea name="question_text" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15"></textarea>
                     </div>
                     <div class="grid grid-cols-2 gap-2.5">
@@ -225,10 +225,10 @@
                         <input type="text" name="misconception_title" required placeholder="Label Miskonsepsi" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                     </div>
                     <div>
-                        <label class="font-bold block mb-1">Penjelasan Ilmiah Pembahasan</label>
+                        <label class="font-bold block mb-1">Pembahasan</label>
                         <textarea name="scientific_explanation" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15"></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-full nyakola-btn-primary text-xs">Simpan Soal Diagnostik</button>
+                    <button type="submit" class="w-full py-3 rounded-full nyakola-btn-primary text-xs">Simpan soal</button>
                 </form>
             </div>
         </section>

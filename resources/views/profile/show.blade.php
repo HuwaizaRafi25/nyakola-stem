@@ -59,7 +59,7 @@
     </section>
 
     <div class="grid lg:grid-cols-3 gap-8 items-start">
-        <div class="lg:col-span-2 space-y-8">
+        <div class="lg:col-span-2 min-w-0 space-y-8">
 
             {{-- Kalender --}}
             <section aria-labelledby="cal-title" class="nyakola-surface rounded-[2rem] p-6 sm:p-7 space-y-4">
@@ -169,13 +169,13 @@
                         <p class="text-xs text-nyakola-forest/60">Belum ada. Tetes pertama datang dari langkah belajar pertamamu.</p>
                     @endforelse
                     <details class="text-xs text-nyakola-forest/70 pt-2 border-t border-nyakola-forest/10">
-                        <summary class="cursor-pointer font-bold text-nyakola-forest">Dari mana tetes didapat?</summary>
+                        <summary class="cursor-pointer flex items-center min-h-11 font-bold text-nyakola-forest">Dari mana tetes didapat?</summary>
                         <ul class="mt-2 space-y-1 leading-relaxed">
                             <li>Menyelesaikan bacaan satu topik: 10</li>
                             <li>Menyelesaikan misi di studio: 15</li>
                             <li>Menjawab soal latihan: 2 per soal</li>
                             <li>Cek awal: 1 per soal, ditambah 10 saat selesai</li>
-                            <li>Evaluasi akhir: 20</li>
+                            <li>Evaluasi: 20</li>
                             <li>Paham (lulus evaluasi akhir): 40</li>
                             <li>Tuntas: 50 · Kokoh: 80</li>
                             <li>Membalas pertanyaan di Balai Karsa: 3 (pilihan penanya: 20)</li>
@@ -240,10 +240,10 @@
                         </div>
                         <p class="text-[11px] text-nyakola-forest/55">Target harian tidak memengaruhi runtut. Runtut cukup dengan satu langkah belajar sehari.</p>
                     </fieldset>
-                    <label class="flex items-start gap-3 cursor-pointer">
+                    <label class="flex items-start gap-3 cursor-pointer min-h-11 py-1">
                         <input type="hidden" name="leaderboard_visible" value="0">
-                        <input type="checkbox" name="leaderboard_visible" value="1" @checked($u->leaderboard_visible) class="mt-1 w-4 h-4 accent-[#123F30]">
-                        <span class="text-sm text-nyakola-forest">Tampilkan aku di Papan Pekan<span class="block text-xs text-nyakola-forest/60">Teman sekelas bisa melihat nama, foto, runtut, dan lencanamu. Hasil ujian dan jawabanmu tidak pernah ditampilkan.</span></span>
+                        <input type="checkbox" name="leaderboard_visible" value="1" @checked($u->leaderboard_visible) class="mt-0.5 w-5 h-5 shrink-0 accent-[#123F30]">
+                        <span class="text-sm text-nyakola-forest">Tampilkan aku di Papan Pekan<span class="block text-xs text-nyakola-forest/60">Siswa lain bisa melihat nama, foto, runtut, lencana, dan modul yang sedang kamu pelajari. Hasil ujian dan jawabanmu tidak pernah ditampilkan.</span></span>
                     </label>
                     <button type="submit" class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Simpan perubahan</button>
                 </form>
@@ -262,7 +262,7 @@
                 @if($guardianUrl)
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="text" readonly value="{{ $guardianUrl }}" class="nyakola-input text-xs" onclick="this.select()" aria-label="Tautan pendamping">
-                        <button type="button" class="shrink-0 px-5 py-2.5 rounded-full nyakola-btn-primary text-xs"
+                        <button type="button" class="shrink-0 px-5 py-2.5 rounded-full nyakola-btn-secondary text-xs"
                             @click="navigator.clipboard.writeText(@js($guardianUrl)).then(() => { copied = true; setTimeout(() => copied = false, 2000) })"
                             x-text="copied ? 'Tersalin' : 'Salin tautan'">Salin tautan</button>
                     </div>
@@ -276,11 +276,46 @@
                 @else
                     <form method="POST" action="{{ route('profile.guardian.create') }}">
                         @csrf
-                        <button type="submit" class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Buat tautan pendamping</button>
+                        <button type="submit" class="px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Buat tautan pendamping</button>
                     </form>
                 @endif
             </section>
         </div>
+
+        {{-- Data dan akun: hak unduh dan hapus (Kebijakan privasi) --}}
+        <section id="data-akun" aria-labelledby="data-title" class="nyakola-surface rounded-[2rem] p-6 sm:p-8 space-y-5 scroll-mt-24"
+            x-data="{ confirmOpen: {{ $errors->has('delete_password') ? 'true' : 'false' }} }">
+            <div class="space-y-1.5">
+                <h2 id="data-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">Data dan akunmu</h2>
+                <p class="text-sm text-nyakola-forest/75 hc-muted">Kamu bisa mengunduh semua data yang disimpan NYAKOLA tentangmu, atau menghapus akunmu. Penjelasannya ada di <a href="{{ route('privasi') }}" class="font-bold text-nyakola-fresh underline underline-offset-2">Kebijakan privasi</a>.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a href="{{ route('profile.export') }}" class="inline-flex items-center justify-center min-h-11 px-6 rounded-full nyakola-btn-secondary text-sm">Unduh dataku</a>
+                @unless($u->isAdmin())
+                    <button type="button" @click="confirmOpen = true" x-show="!confirmOpen" class="inline-flex items-center justify-center min-h-11 px-6 rounded-full border-2 border-nyakola-coral/50 text-nyakola-coral font-bold text-sm hover:bg-[#FCE6E2]">Hapus akun…</button>
+                @endunless
+            </div>
+            @unless($u->isAdmin())
+                <form method="POST" action="{{ route('profile.destroy') }}" x-show="confirmOpen" style="display:none" class="rounded-2xl border-2 border-nyakola-coral/40 bg-[#FCE6E2]/60 p-5 space-y-4 hc-panel">
+                    @csrf @method('DELETE')
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-nyakola-forest hc-ink">Hapus akun untuk selamanya?</h3>
+                        <p class="text-sm text-nyakola-forest/80 hc-muted">Kemajuan, jawaban, tetes, lencana, percakapan dengan Bara, serta pertanyaan dan jawabanmu di Balai Karsa ikut terhapus dan tidak bisa dikembalikan. Unduh datamu dulu bila ingin menyimpannya.</p>
+                    </div>
+                    <div class="space-y-1.5 max-w-sm">
+                        <label for="delete_password" class="block text-sm font-bold text-nyakola-forest hc-ink">Tulis kata sandimu untuk memastikan</label>
+                        <x-password-input id="delete_password" autocomplete="current-password" required />
+                        @error('delete_password')<p class="text-xs font-semibold text-nyakola-coral">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="inline-flex items-center justify-center min-h-11 px-6 rounded-full bg-nyakola-coral text-white font-bold text-sm hover:bg-nyakola-forest">Ya, hapus akunku</button>
+                        <button type="button" @click="confirmOpen = false" class="inline-flex items-center justify-center min-h-11 px-6 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint">Batal</button>
+                    </div>
+                </form>
+            @else
+                <p class="text-xs text-nyakola-forest/60 hc-muted">Akun admin dihapus oleh admin lain lewat Panel admin, supaya NYAKOLA tidak pernah kehilangan pengelola.</p>
+            @endunless
+        </section>
     @endif
 </div>
 @endsection

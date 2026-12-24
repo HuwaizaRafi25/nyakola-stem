@@ -29,6 +29,7 @@ class User extends Authenticatable
         'is_demo',
         'cognitive_profile_json',
         'accessibility_prefs',
+        'privacy_consent_at',
     ];
 
     protected $hidden = [
@@ -40,6 +41,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'privacy_consent_at' => 'datetime',
             'password' => 'hashed',
             'is_demo' => 'boolean',
             'cognitive_profile_json' => 'array',

@@ -1,0 +1,36 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "VectorMath",
+  "topics": [
+    {
+      "control": {
+        "min": -50,
+        "max": 20,
+        "step": 5
+      },
+      "passes": [
+        -25
+      ]
+    },
+    {
+      "control": {
+        "min": 0,
+        "max": 100,
+        "step": 10
+      },
+      "passes": [
+        80
+      ]
+    },
+    {
+      "control": {
+        "min": 0,
+        "max": 90,
+        "step": 1
+      },
+      "passes": [
+        37
+      ]
+    }
+  ]
+}

@@ -36,6 +36,26 @@ class JsLiteral
         return $parser->parseValue();
     }
 
+    /**
+     * Letak literal `const NAMA = <literal>` di dalam sumber, untuk diganti dengan substr_replace.
+     *
+     * @return array{0: int, 1: int, 2: mixed}|null [awal, panjang, nilai]; null bila konstanta tidak ada
+     */
+    public static function constSpan(string $source, string $name): ?array
+    {
+        if (! preg_match('/\bconst\s+'.preg_quote($name, '/').'\s*=\s*/', $source, $m, PREG_OFFSET_CAPTURE)) {
+            return null;
+        }
+
+        $parser = new self($source);
+        $parser->pos = $m[0][1] + strlen($m[0][0]);
+        $parser->skip();
+        $start = $parser->pos;
+        $value = $parser->parseValue();
+
+        return [$start, $parser->pos - $start, $value];
+    }
+
     public static function parse(string $literal): mixed
     {
         $parser = new self($literal);

@@ -1,0 +1,48 @@
+/*
+ * Mode adegan paket: hanya kartu studio (adegan, kamera, angka langsung, dan bar Aru saat mengamati) yang tampil,
+ * memenuhi bingkai Studio NYAKOLA. Kelas nk-* dipasang oleh resources/js/package-scene.js setiap paket menggambar ulang.
+ */
+html, body.nk-scene { height: 100%; }
+body.nk-scene { margin: 0 !important; padding: 0 !important; min-height: 0 !important; overflow: hidden !important; background: #F3EDE0 !important; }
+body.nk-scene .nk-off, body.nk-scene dialog { display: none !important; }
+body.nk-scene .nk-path {
+    display: flex !important; flex-direction: column !important; width: 100% !important; max-width: none !important;
+    height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; gap: 0 !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; overflow: hidden !important;
+    align-items: stretch !important; justify-content: flex-start !important;
+}
+body.nk-scene .nk-path > *, body.nk-scene .nk-card { width: auto !important; max-width: none !important; align-self: stretch !important; }
+body.nk-scene .nk-card {
+    display: flex !important; flex-direction: column !important; flex: 1 1 auto !important; min-height: 0 !important; height: auto !important;
+    margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; overflow: hidden !important;
+}
+body.nk-scene .nk-card > .scene {
+    flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; max-height: none !important;
+    aspect-ratio: auto !important; margin: 0 !important; border-radius: 0 !important;
+    /* Adegan 2D (grafik Matematika, mode ringan) berdiri di panggung krem yang sama dengan adegan 3D. */
+    background: #F3EDE0 !important;
+}
+body.nk-scene .nk-card > :not(.scene) { flex: 0 0 auto !important; }
+/* Judul, tanda "Studio 3D", dan pil demo sudah ada di kerangka Studio NYAKOLA (kepala adegan dan Panduan Aru). */
+body.nk-scene .nk-card .tag, body.nk-scene .nk-card #badge, body.nk-scene .nk-card .demo-pill { display: none !important; }
+body.nk-scene .nk-card > .toolbar, body.nk-scene .nk-card > .cttools { padding: 6px 10px !important; margin: 0 !important; }
+/* Di ponsel bilah kamera satu baris yang bisa digeser, supaya adegan mendapat ruang lebih tinggi. */
+@media (max-width: 640px) {
+    body.nk-scene .nk-card > .toolbar, body.nk-scene .nk-card > .cttools { flex-wrap: nowrap !important; overflow-x: auto !important; scrollbar-width: none; }
+    body.nk-scene .nk-card > .toolbar > *, body.nk-scene .nk-card > .cttools > * { flex: 0 0 auto !important; }
+}
+/* Bar Aru hanya saat mengamati; di Uji A, Uji B, dan Misi panduannya ada di panel Studio NYAKOLA. */
+body.nk-scene:not([data-nk-mode="story"]) .aru-bar { display: none !important; }
+/* Misi berpengatur khusus (Teknologi): hanya pengaturnya yang tampil di bawah adegan. */
+body.nk-scene[data-nk-mode="mission"] #panelCT {
+    flex: 0 0 auto !important; display: flex !important; flex-wrap: wrap !important; align-items: flex-end; gap: 8px 14px !important;
+    margin: 0 !important; padding: 10px 14px !important; max-height: 42vh; overflow: auto !important;
+    border: 0 !important; border-top: 1px solid rgba(18, 63, 48, .14) !important; border-radius: 0 !important; box-shadow: none !important;
+}
+body.nk-scene[data-nk-mode="mission"] #panelCT > :not(label):not(.cttools):not(small) { display: none !important; }
+body.nk-scene[data-nk-mode="mission"] #panelCT > label { flex: 1 1 160px; }
+/* Kanvas 3D atau gambar mode ringan memenuhi panggung (menang atas tinggi tetap dari templat paket). */
+html body.nk-scene .nk-card > .scene canvas,
+html body.nk-scene .nk-card > .scene .flat-scene { width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; }
+/* Tombol kamera dan mode ringan paket tidak tampil: adegan diputar dengan seret dan cubit, mode ringan diatur dari Studio NYAKOLA. */
+body.nk-scene .nk-cam { display: none !important; }

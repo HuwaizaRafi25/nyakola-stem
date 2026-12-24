@@ -1,5 +1,6 @@
 {{-- Alur modul. Siswa melihat progresnya; tamu dan staf melihat silabus.
-     Butuh: $rows (label, note, done, url?, cta?, chapters?), $isStudent, $module, $isOpen, $lastRead --}}
+     Butuh: $rows (label, note, done, url?, cta?, chapters?), $isStudent, $module, $isOpen, $lastRead.
+     Opsional: $topicStatus [urutan => {done, note}] untuk modul topik. --}}
 @php $currentIdx = $isStudent ? collect($rows)->search(fn ($r) => ! $r['done']) : null; @endphp
 <section aria-labelledby="flow-title" class="space-y-4">
     <h2 id="flow-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Alur modul</h2>
@@ -29,19 +30,26 @@
                     @if($isStudent && ! $isOpen)
                         <p class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-nyakola-forest/65 hc-muted">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
-                            Semua bab terbuka setelah cek awal selesai
+                            Semua {{ empty($topicStatus) ? 'bab' : 'topik' }} terbuka setelah cek awal selesai
                         </p>
                     @endif
                     <ul class="mt-3 rounded-2xl bg-white border border-nyakola-forest/10 divide-y divide-nyakola-forest/10 hc-panel">
                         @foreach($module->chapters as $chap)
-                            @php $visited = $isStudent && $isOpen && $lastRead >= $chap->order_index; @endphp
+                            @php
+                                $status = $topicStatus[$chap->order_index] ?? null;
+                                $visited = $isStudent && $isOpen && ($status !== null ? $status['done'] : $lastRead >= $chap->order_index);
+                                $about = $module->isPackage() ? ($module->topics_json[$chap->order_index - 1]['summary'] ?? null) : null;
+                            @endphp
                             <li>
                                 <{{ $isOpen ? 'a' : 'div' }} @if($isOpen) href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $chap->order_index]) }}" @endif
                                     class="flex items-center gap-3 px-4 py-3 {{ $isOpen ? 'hover:bg-nyakola-mint/40 transition' : '' }}">
                                     <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-bold {{ $visited ? 'bg-nyakola-fresh text-white' : 'bg-nyakola-cream text-nyakola-forest' }}">{{ $visited ? '✓' : $loop->iteration }}</span>
                                     <span class="min-w-0 flex-1">
                                         <span class="block text-sm font-semibold text-nyakola-forest leading-snug hc-ink">{{ $chap->title }}</span>
-                                        <span class="block text-xs text-nyakola-forest/55 hc-muted">{{ $chap->reading_minutes }} menit baca</span>
+                                        @if($about)
+                                            <span class="block text-xs text-nyakola-forest/70 leading-relaxed mt-0.5 hc-muted">{{ $about }}</span>
+                                        @endif
+                                        <span class="block text-xs text-nyakola-forest/55 hc-muted">{{ $status !== null && $isStudent && $isOpen ? $status['note'] : $chap->reading_minutes.' menit baca' }}</span>
                                     </span>
                                 </{{ $isOpen ? 'a' : 'div' }}>
                             </li>
