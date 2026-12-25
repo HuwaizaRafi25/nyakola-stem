@@ -29,7 +29,8 @@ class PackageContentTest extends TestCase
         $packages = $this->officialPackages();
         $codes = collect(file(database_path('data/peta-kurikulum.csv'), FILE_IGNORE_NEW_LINES))
             ->skip(1)->map(fn ($line) => str_getcsv($line, ',', '"', ''))
-            ->filter(fn ($row) => $row[1] === '10')->pluck(0)->push('S11-01');
+            ->filter(fn ($row) => $row[1] === '10')->pluck(0)
+            ->merge(['S11-01', 'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06', 'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05']);
         $this->assertSame([], $codes->diff(array_keys($packages))->values()->all());
         $files = array_map(fn ($path) => realpath(base_path($path)), array_values($packages));
         $this->assertCount(count($packages), array_unique($files));

@@ -1,0 +1,1427 @@
+{
+  "module": "M11-03",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-kasus0",
+      "q": "Komponen y suatu translasi nol. Lintasan penghubung titik semula dan bayangan yang berbeda sejajar apa?",
+      "a": "C",
+      "e": "Ordinat sama berarti ruas mendatar.",
+      "o": [
+        [
+          "Sumbu y",
+          "Periksa kembali. Ordinat sama berarti ruas mendatar."
+        ],
+        [
+          "Garis y = x",
+          "Cocokkan dengan definisi. Ordinat sama berarti ruas mendatar."
+        ],
+        [
+          "Sumbu x",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus1",
+      "q": "Cap kain pada (−2, 4) digeser (3, −5). Di mana bayangannya?",
+      "a": "A",
+      "e": "Jumlahkan komponen yang bersesuaian.",
+      "o": [
+        [
+          "(1, −1)",
+          ""
+        ],
+        [
+          "(−5, 9)",
+          "Periksa kembali. Jumlahkan komponen yang bersesuaian."
+        ],
+        [
+          "(1, 9)",
+          "Cocokkan dengan definisi. Jumlahkan komponen yang bersesuaian."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus2",
+      "q": "Dua sudut logo awal (1, 0) dan (3, 1) berpindah ke (4, 4) dan (6, 4). Mengapa ini tidak mungkin translasi yang sama?",
+      "a": "C",
+      "e": "Ordinat pertama naik 4, kedua naik 3, sedangkan kedua absis naik 3.",
+      "o": [
+        [
+          "Perubahan absis berbeda",
+          "Periksa kembali. Ordinat pertama naik 4, kedua naik 3, sedangkan kedua absis naik 3."
+        ],
+        [
+          "Kedua titik harus menuju satu lokasi",
+          "Cocokkan dengan definisi. Ordinat pertama naik 4, kedua naik 3, sedangkan kedua absis naik 3."
+        ],
+        [
+          "Perubahan ordinat berbeda",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus3",
+      "q": "Vektor geser yang mengembalikan (+5, −2) ke titik asal adalah ...",
+      "a": "A",
+      "e": "Kedua jumlah komponen harus nol.",
+      "o": [
+        [
+          "(−5, 2)",
+          ""
+        ],
+        [
+          "(−2, 5)",
+          "Cocokkan dengan definisi. Kedua jumlah komponen harus nol."
+        ],
+        [
+          "(5, 2)",
+          "Periksa kembali. Kedua jumlah komponen harus nol."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus4",
+      "q": "Operator hendak menghasilkan jarak lurus lima petak sambil menurunkan ordinat empat petak dan bergerak ke kiri. Pilih vektor.",
+      "a": "B",
+      "e": "Sisa kuadrat komponen horizontal 25 − 16 = 9. Ke kiri berarti negatif.",
+      "o": [
+        [
+          "(−5, −4)",
+          "Periksa kembali. Sisa kuadrat komponen horizontal 25 − 16 = 9. Ke kiri berarti negatif."
+        ],
+        [
+          "(−3, −4)",
+          ""
+        ],
+        [
+          "(3, −4)",
+          "Cocokkan dengan definisi. Sisa kuadrat komponen horizontal 25 − 16 = 9. Ke kiri berarti negatif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-kasus5",
+      "q": "Sebuah segitiga digeser utuh tiga petak ke kanan. Apa yang terjadi pada gradien sisi miringnya?",
+      "a": "C",
+      "e": "Selisih koordinat dua ujung tetap.",
+      "o": [
+        [
+          "Menjadi negatif",
+          "Cocokkan dengan definisi. Selisih koordinat dua ujung tetap."
+        ],
+        [
+          "Naik tiga",
+          "Periksa kembali. Selisih koordinat dua ujung tetap."
+        ],
+        [
+          "Tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus6",
+      "q": "Jalur pertama menggeser tiga petak kanan lalu dua petak atas. Jalur kedua dua petak atas lalu tiga petak kanan. Apa yang sama?",
+      "a": "C",
+      "e": "Penjumlahan vektor komutatif tetapi titik antara dan arah akhir berbeda.",
+      "o": [
+        [
+          "Arah gerak terakhir",
+          "Cocokkan dengan definisi. Penjumlahan vektor komutatif tetapi titik antara dan arah akhir berbeda."
+        ],
+        [
+          "Lokasi setelah tahap pertama",
+          "Periksa kembali. Penjumlahan vektor komutatif tetapi titik antara dan arah akhir berbeda."
+        ],
+        [
+          "Bayangan akhir",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus7",
+      "q": "Garis y = 2x digeser naik tiga satuan. Pilih persamaan hasil.",
+      "a": "B",
+      "e": "Tambahkan tiga pada setiap ordinat tanpa mengubah kemiringan.",
+      "o": [
+        [
+          "y = 5x",
+          "Periksa kembali. Tambahkan tiga pada setiap ordinat tanpa mengubah kemiringan."
+        ],
+        [
+          "y = 2x + 3",
+          ""
+        ],
+        [
+          "y = 2x − 3",
+          "Cocokkan dengan definisi. Tambahkan tiga pada setiap ordinat tanpa mengubah kemiringan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus8",
+      "q": "Garis y = x digeser (2, 2). Mengapa tampak berimpit meski setiap titik bergeser?",
+      "a": "A",
+      "e": "Setiap pasangan baru tetap berabsis dan berordinat sama.",
+      "o": [
+        [
+          "Vektor sejajar garis",
+          ""
+        ],
+        [
+          "Semua titik tetap",
+          "Cocokkan dengan definisi. Setiap pasangan baru tetap berabsis dan berordinat sama."
+        ],
+        [
+          "Vektor bernilai nol",
+          "Periksa kembali. Setiap pasangan baru tetap berabsis dan berordinat sama."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus9",
+      "q": "Diketahui pergeseran mengubah garis y = 0 menjadi y = 3. Informasi tambahan apa yang menentukan vektor secara unik?",
+      "a": "B",
+      "e": "Citra garis hanya menentukan komponen vertikal. Perubahan absis melengkapi komponen horizontal.",
+      "o": [
+        [
+          "Panjang garis semula",
+          "Periksa kembali. Citra garis hanya menentukan komponen vertikal. Perubahan absis melengkapi komponen horizontal."
+        ],
+        [
+          "Perubahan absis satu titik",
+          ""
+        ],
+        [
+          "Warna garis hasil",
+          "Cocokkan dengan definisi. Citra garis hanya menentukan komponen vertikal. Perubahan absis melengkapi komponen horizontal."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-analisis0",
+      "q": "Tim mengecek translasi (−2, 5). Pilih dua akibat yang benar.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Tambahkan setiap komponen, lalu negasikan vektor untuk kembali.",
+      "o": [
+        [
+          "Panjang setiap sisi bertambah tiga",
+          "Cocokkan dengan definisi. Tambahkan setiap komponen, lalu negasikan vektor untuk kembali."
+        ],
+        [
+          "Titik (3, 0) menjadi (1, 5)",
+          ""
+        ],
+        [
+          "Inversnya (2, −5)",
+          ""
+        ],
+        [
+          "Titik asal tetap",
+          "Periksa kembali. Tambahkan setiap komponen, lalu negasikan vektor untuk kembali."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis1",
+      "q": "Motif A(0, 0), B(1, 1), C(2, 0) menjadi A′(3, 2), B′(4, 3), C′(5, 1). Pilih dua hasil audit.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Selisih dua pasangan pertama (3, 2), sedangkan C bergeser (3, 1).",
+      "o": [
+        [
+          "A dan B berpindah identik",
+          ""
+        ],
+        [
+          "Perpindahan C murni vertikal",
+          "Cocokkan dengan definisi. Selisih dua pasangan pertama (3, 2), sedangkan C bergeser (3, 1)."
+        ],
+        [
+          "C′ semestinya (5, 2) jika translasi seragam",
+          ""
+        ],
+        [
+          "Semua memakai vektor (3, 2)",
+          "Periksa kembali. Selisih dua pasangan pertama (3, 2), sedangkan C bergeser (3, 1)."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis2",
+      "q": "Dua mesin menggeser benda masing-masing (4, −2) dan (−4, 2). Apa yang terjadi tanpa rotasi?",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Jumlah vektor nol dalam kedua urutan.",
+      "o": [
+        [
+          "Hasilnya refleksi",
+          "Cocokkan dengan definisi. Jumlah vektor nol dalam kedua urutan."
+        ],
+        [
+          "Urutan mesin boleh ditukar tanpa mengubah hasil akhir",
+          ""
+        ],
+        [
+          "Setiap titik kembali ke asalnya",
+          ""
+        ],
+        [
+          "Hanya titik pusat yang kembali",
+          "Periksa kembali. Jumlah vektor nol dalam kedua urutan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis3",
+      "q": "Dalam aplikasi desain, pilih dua bukti yang jika berdiri sendiri cukup untuk memastikan seluruh titik poligon berlabel ditranslasi.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Perpindahan seragam menjadi ciri translasi. Rotasi juga bisa menjaga luas dan jumlah titik.",
+      "o": [
+        [
+          "Jumlah titik tetap",
+          "Cocokkan dengan definisi. Perpindahan seragam menjadi ciri translasi. Rotasi juga bisa menjaga luas dan jumlah titik."
+        ],
+        [
+          "Luas tetap",
+          "Periksa kembali. Perpindahan seragam menjadi ciri translasi. Rotasi juga bisa menjaga luas dan jumlah titik."
+        ],
+        [
+          "Semua vektor perpindahan titik sudut sama",
+          ""
+        ],
+        [
+          "Semua absis bertambah 3 dan semua ordinat berkurang 2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim0",
+      "q": "Suatu translasi tak nol mempunyai tepat satu titik tetap.",
+      "a": "S",
+      "e": "Semua titik ditambah vektor yang sama dan tak nol, jadi semuanya berpindah."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim1",
+      "q": "Setiap translasi memiliki invers berupa translasi.",
+      "a": "B",
+      "e": "Negasi vektor mengembalikan posisi awal."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim2",
+      "q": "Dua translasi berlawanan arah selalu membatalkan satu sama lain.",
+      "a": "S",
+      "e": "Vektor harus juga sama panjang agar jumlahnya nol."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi0",
+      "q": "Pencetak bergerak dari (−2, 4) ke (5, 1). Berapa komponen vertikal vektor translasinya?",
+      "a": {
+        "accepted": [
+          "-3"
+        ],
+        "numeric": -3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kurangi ordinat akhir dengan ordinat awal, 1 − 4 = −3."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi1",
+      "q": "Sesudah dua translasi, (2, 3) menjadi (1, 8). Translasi pertama (4, 1). Berapa komponen horizontal translasi kedua?",
+      "a": {
+        "accepted": [
+          "-5"
+        ],
+        "numeric": -5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Absis sesudah langkah pertama 6 sehingga dibutuhkan 1 − 6 = −5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi2",
+      "q": "Seluruh label berukuran 6 cm × 4 cm digeser (3, 4) cm. Berapa luas akhirnya dalam cm²?",
+      "a": {
+        "accepted": [
+          "24"
+        ],
+        "numeric": 24.0,
+        "tolerance": 0.0001
+      },
+      "e": "Pergeseran mempertahankan panjang sehingga 6 × 4 = 24."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi3",
+      "q": "Logo digeser 8 petak ke timur dan 6 petak ke utara. Berapa jarak lurus posisi awal dan akhir dalam petak?",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10.0,
+        "tolerance": 0.0001
+      },
+      "e": "Gunakan panjang vektor, akar dari 64 + 36."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-rancang0",
+      "q": "Klub batik ingin menyusun motif A(1, 1), B(3, 2), C(2, 4) supaya titik B mendarat di (7, 1). Buat instruksi untuk operator dan verifikasi panjang AB.",
+      "a": {
+        "model_answer": "Vektor (4, −1) memberi A′(5, 0), B′(7, 1), C′(6, 3). Selisih B − A dan B′ − A′ sama, yaitu (2, 1), sehingga panjang keduanya √5.",
+        "rubric": [
+          "Menentukan vektor",
+          "Menggeser ketiga titik",
+          "Menghitung panjang awal",
+          "Memeriksa invariansi"
+        ]
+      },
+      "e": "Vektor (4, −1) memberi A′(5, 0), B′(7, 1), C′(6, 3). Selisih B − A dan B′ − A′ sama, yaitu (2, 1), sehingga panjang keduanya √5."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-rancang1",
+      "q": "Pola kain bergeser tiga petak ke timur lalu empat petak ke utara. Perancang menyebut jarak lurus tujuh petak. Tinjau dan rancang pengembalian satu langkah.",
+      "a": {
+        "model_answer": "Langkah gabungan (3, 4). Panjang lintasan bertahap tujuh, tetapi jarak lurus √(9 + 16) = 5. Untuk kembali gunakan satu translasi (−3, −4).",
+        "rubric": [
+          "Menentukan perpindahan",
+          "Membedakan lintasan dan jarak lurus",
+          "Menghitung panjang",
+          "Menyusun invers"
+        ]
+      },
+      "e": "Langkah gabungan (3, 4). Panjang lintasan bertahap tujuh, tetapi jarak lurus √(9 + 16) = 5. Untuk kembali gunakan satu translasi (−3, −4)."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-kasus0",
+      "q": "Manakah titik tetap pada cermin x = −2?",
+      "a": "C",
+      "e": "Semua titik tetap harus tepat pada garis cermin.",
+      "o": [
+        [
+          "(2, −2)",
+          "Periksa kembali. Semua titik tetap harus tepat pada garis cermin."
+        ],
+        [
+          "(0, 0)",
+          "Cocokkan dengan definisi. Semua titik tetap harus tepat pada garis cermin."
+        ],
+        [
+          "(−2, 5)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus1",
+      "q": "Cerminkan (−3, 7) terhadap sumbu x.",
+      "a": "B",
+      "e": "Sumbu x mempertahankan absis dan membalik tanda ordinat.",
+      "o": [
+        [
+          "(3, 7)",
+          "Periksa kembali. Sumbu x mempertahankan absis dan membalik tanda ordinat."
+        ],
+        [
+          "(−3, −7)",
+          ""
+        ],
+        [
+          "(3, −7)",
+          "Cocokkan dengan definisi. Sumbu x mempertahankan absis dan membalik tanda ordinat."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus2",
+      "q": "Titik (2, 4) dicerminkan menjadi (4, 2). Mana garis cerminnya?",
+      "a": "B",
+      "e": "Titik tengah (3, 3) dan kemiringan penghubung −1 memerlukan sumbu bergradien 1.",
+      "o": [
+        [
+          "x = 3",
+          "Cocokkan dengan definisi. Titik tengah (3, 3) dan kemiringan penghubung −1 memerlukan sumbu bergradien 1."
+        ],
+        [
+          "y = x",
+          ""
+        ],
+        [
+          "y = −x",
+          "Periksa kembali. Titik tengah (3, 3) dan kemiringan penghubung −1 memerlukan sumbu bergradien 1."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus3",
+      "q": "Berapa absis bayangan (−1, 6) oleh cermin x = 4?",
+      "a": "B",
+      "e": "Jarak lima dari cermin dipertahankan di sisi kanan.",
+      "o": [
+        [
+          "5",
+          "Cocokkan dengan definisi. Jarak lima dari cermin dipertahankan di sisi kanan."
+        ],
+        [
+          "9",
+          ""
+        ],
+        [
+          "7",
+          "Periksa kembali. Jarak lima dari cermin dipertahankan di sisi kanan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus4",
+      "q": "Cermin vertikal berpindah dua meter ke kanan. Benda tetap. Bagaimana absis bayangannya berubah?",
+      "a": "A",
+      "e": "Pada 2t − x, perubahan t sebesar dua digandakan.",
+      "o": [
+        [
+          "Bertambah empat",
+          ""
+        ],
+        [
+          "Berkurang dua",
+          "Cocokkan dengan definisi. Pada 2t − x, perubahan t sebesar dua digandakan."
+        ],
+        [
+          "Bertambah dua",
+          "Periksa kembali. Pada 2t − x, perubahan t sebesar dua digandakan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-kasus5",
+      "q": "Setelah pencerminan, jarak dua titik berbeda pada motif ...",
+      "a": "B",
+      "e": "Refleksi mempertahankan jarak antar titik motif.",
+      "o": [
+        [
+          "selalu nol",
+          "Cocokkan dengan definisi. Refleksi mempertahankan jarak antar titik motif."
+        ],
+        [
+          "sama seperti semula",
+          ""
+        ],
+        [
+          "menjadi dua kali",
+          "Periksa kembali. Refleksi mempertahankan jarak antar titik motif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus6",
+      "q": "Satu titik dicerminkan terhadap sumbu x lalu y. Transformasi tunggal yang setara untuk semua titik adalah ...",
+      "a": "A",
+      "e": "Hasil (−x, −y) merupakan setengah putaran.",
+      "o": [
+        [
+          "Rotasi 180° di asal",
+          ""
+        ],
+        [
+          "Refleksi terhadap y = x",
+          "Periksa kembali. Hasil (−x, −y) merupakan setengah putaran."
+        ],
+        [
+          "Translasi dua petak",
+          "Cocokkan dengan definisi. Hasil (−x, −y) merupakan setengah putaran."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus7",
+      "q": "Titik P dan bayangan Q berbeda. Teman mengusulkan garis melalui P dan Q sebagai cermin. Apa kelemahannya?",
+      "a": "C",
+      "e": "Titik pada garis cermin tidak berpindah. Gunakan pembagi tegak lurus ruas PQ.",
+      "o": [
+        [
+          "Cermin harus selalu horizontal",
+          "Periksa kembali. Titik pada garis cermin tidak berpindah. Gunakan pembagi tegak lurus ruas PQ."
+        ],
+        [
+          "Cermin tidak boleh melalui titik tengah",
+          "Cocokkan dengan definisi. Titik pada garis cermin tidak berpindah. Gunakan pembagi tegak lurus ruas PQ."
+        ],
+        [
+          "Keduanya justru akan tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus8",
+      "q": "Panel berada dua petak di kiri sumbu y. Setelah dipantulkan terhadap sumbu y, berapa jarak bayangan dari sumbu itu?",
+      "a": "A",
+      "e": "Jarak ke sumbu sama, sedangkan jarak antarbayangan dan benda empat.",
+      "o": [
+        [
+          "2 petak",
+          ""
+        ],
+        [
+          "4 petak",
+          "Periksa kembali. Jarak ke sumbu sama, sedangkan jarak antarbayangan dan benda empat."
+        ],
+        [
+          "0 petak",
+          "Cocokkan dengan definisi. Jarak ke sumbu sama, sedangkan jarak antarbayangan dan benda empat."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus9",
+      "q": "Lambang tampak sama setelah dicerminkan di tengahnya. Simpulan paling tepat?",
+      "a": "B",
+      "e": "Pasangan titik dapat bertukar lokasi sehingga bentuk keseluruhan berimpit.",
+      "o": [
+        [
+          "Setiap titik pasti diam",
+          "Periksa kembali. Pasangan titik dapat bertukar lokasi sehingga bentuk keseluruhan berimpit."
+        ],
+        [
+          "Sebagai himpunan titik lambang simetris",
+          ""
+        ],
+        [
+          "Tidak ada refleksi",
+          "Cocokkan dengan definisi. Pasangan titik dapat bertukar lokasi sehingga bentuk keseluruhan berimpit."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-analisis0",
+      "q": "Cermin berada pada garis y = 3. Pilih dua pasangan yang mungkin.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Absis tetap, ordinat baru sama dengan 6 dikurangi ordinat lama.",
+      "o": [
+        [
+          "(1, 2) menjadi (5, 2)",
+          "Periksa kembali. Absis tetap, ordinat baru sama dengan 6 dikurangi ordinat lama."
+        ],
+        [
+          "(0, 0) tetap",
+          "Cocokkan dengan definisi. Absis tetap, ordinat baru sama dengan 6 dikurangi ordinat lama."
+        ],
+        [
+          "(2, 1) menjadi (2, 5)",
+          ""
+        ],
+        [
+          "(0, 3) tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis1",
+      "q": "Sebuah logo dipantulkan di sumbu y. Pilih dampaknya untuk segitiga tak segaris.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Refleksi membalik orientasi, mempertahankan jarak dan membiarkan titik pada cermin tetap.",
+      "o": [
+        [
+          "Panjang semua sisi tetap",
+          ""
+        ],
+        [
+          "Orientasi urutan titik berbalik",
+          ""
+        ],
+        [
+          "Setiap titik berubah tempat",
+          "Periksa kembali. Refleksi membalik orientasi, mempertahankan jarak dan membiarkan titik pada cermin tetap."
+        ],
+        [
+          "Luas menjadi negatif",
+          "Cocokkan dengan definisi. Refleksi membalik orientasi, mempertahankan jarak dan membiarkan titik pada cermin tetap."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis2",
+      "q": "Titik (2, 5) dan bayangannya (8, 5) menentukan cermin. Pilih dua hasil yang dapat disimpulkan.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Ruas penghubung mendatar dan panjangnya enam. Cermin menembus titik tengah secara tegak lurus.",
+      "o": [
+        [
+          "Cermin vertikal x = 5",
+          ""
+        ],
+        [
+          "Jarak masing-masing titik ke cermin 6",
+          "Cocokkan dengan definisi. Ruas penghubung mendatar dan panjangnya enam. Cermin menembus titik tengah secara tegak lurus."
+        ],
+        [
+          "Cermin horizontal y = 5",
+          "Periksa kembali. Ruas penghubung mendatar dan panjangnya enam. Cermin menembus titik tengah secara tegak lurus."
+        ],
+        [
+          "Jarak masing-masing titik ke cermin 3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis3",
+      "q": "Logo dicerminkan terhadap x = 1 kemudian x = 3. Pilih dua akibat.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Hitung 6 − (2 − x) = x + 4. Dua refleksi sejajar menghasilkan translasi.",
+      "o": [
+        [
+          "Orientasi akhir seperti semula",
+          ""
+        ],
+        [
+          "Hasil akhir sama dengan satu pencerminan di x = 2",
+          "Periksa kembali. Hitung 6 − (2 − x) = x + 4. Dua refleksi sejajar menghasilkan translasi."
+        ],
+        [
+          "Absis bertambah empat",
+          ""
+        ],
+        [
+          "Urutan dibalik tetap memberi hasil sama",
+          "Cocokkan dengan definisi. Hitung 6 − (2 − x) = x + 4. Dua refleksi sejajar menghasilkan translasi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim0",
+      "q": "Garis cermin membagi sama panjang ruas yang menghubungkan dua titik saling mencerminkan dan berbeda.",
+      "a": "B",
+      "e": "Setiap titik pada cermin berjarak sama dari dua titik tersebut."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim1",
+      "q": "Refleksi di sumbu y mengubah tanda kedua koordinat semua titik.",
+      "a": "S",
+      "e": "Hanya tanda absis yang dibalik."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim2",
+      "q": "Mencerminkan dua kali terhadap garis yang sama memberi identitas.",
+      "a": "B",
+      "e": "Titik ditukar kembali dengan pasangan awalnya."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi0",
+      "q": "Sebuah titik berabsis −3 dipantulkan menjadi titik berabsis 9 tanpa perubahan ordinat. Berapa absis cermin vertikalnya?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Titik tengah pasangan berada di (−3 + 9)/2 = 3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi1",
+      "q": "Absis lampu 2. Cerminkan terhadap x = 4 lalu terhadap x = 1. Berapa absis akhirnya?",
+      "a": {
+        "accepted": [
+          "-4"
+        ],
+        "numeric": -4.0,
+        "tolerance": 0.0001
+      },
+      "e": "Refleksi pertama memberi 8 − 2 = 6 lalu 2 − 6 = −4."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi2",
+      "q": "Jarak motif dan bayangannya 14 cm. Berapa jarak tegak lurus motif dari sumbu refleksi dalam cm?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "Sumbu membagi ruas penghubung dua bagian sama panjang."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi3",
+      "q": "Panggung menggunakan sumbu cermin y = −1. Berapa ordinat bayangan (7, 2)?",
+      "a": {
+        "accepted": [
+          "-4"
+        ],
+        "numeric": -4.0,
+        "tolerance": 0.0001
+      },
+      "e": "Gunakan ordinat cermin dua kali lalu kurangi ordinat asal, −2 − 2 = −4."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-rancang0",
+      "q": "Periksa apakah pasangan (−2, 4) ke (6, 4) dan (1, 2) ke (3, 3) mungkin berasal dari cermin vertikal yang sama. Usulkan koreksi minimal.",
+      "a": {
+        "model_answer": "Pasangan pertama menentukan x = 2. Pasangan kedua juga memiliki titik tengah berabsis 2 tetapi ordinatnya berubah. Cermin vertikal mempertahankan ordinat. Ganti (3, 3) menjadi (3, 2).",
+        "rubric": [
+          "Menemukan garis cermin",
+          "Menguji ordinat",
+          "Menunjukkan ketidakcocokan",
+          "Memperbaiki koordinat"
+        ]
+      },
+      "e": "Pasangan pertama menentukan x = 2. Pasangan kedua juga memiliki titik tengah berabsis 2 tetapi ordinatnya berubah. Cermin vertikal mempertahankan ordinat. Ganti (3, 3) menjadi (3, 2)."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-rancang1",
+      "q": "Buat dua pencerminan vertikal berurutan yang memberi geseran enam petak ke kiri untuk semua titik. Jelaskan akibat pembalikan urutan.",
+      "a": {
+        "model_answer": "Pilih x = 3 lalu x = 0. Absis x menjadi 6 − x lalu x − 6. Ordinat tetap. Membalik urutan memberi x + 6 sehingga arah berlawanan.",
+        "rubric": [
+          "Memilih garis awal",
+          "Memilih garis kedua",
+          "Membuktikan untuk x umum",
+          "Menjelaskan urutan balik"
+        ]
+      },
+      "e": "Pilih x = 3 lalu x = 0. Absis x menjadi 6 − x lalu x − 6. Ordinat tetap. Membalik urutan memberi x + 6 sehingga arah berlawanan."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kasus0",
+      "q": "Dilatasi positif faktor 1 berpusat di titik mana pun menghasilkan ...",
+      "a": "B",
+      "e": "Setiap vektor relatif dikali satu sehingga tidak berubah.",
+      "o": [
+        [
+          "Perbesaran dua kali",
+          "Cocokkan dengan definisi. Setiap vektor relatif dikali satu sehingga tidak berubah."
+        ],
+        [
+          "Identitas",
+          ""
+        ],
+        [
+          "Pencerminan",
+          "Periksa kembali. Setiap vektor relatif dikali satu sehingga tidak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus1",
+      "q": "Pusat asal, faktor 0,5. Tentukan bayangan (−8, 6).",
+      "a": "C",
+      "e": "Bagi kedua koordinat dengan dua sambil menjaga tanda.",
+      "o": [
+        [
+          "(−16, 12)",
+          "Periksa kembali. Bagi kedua koordinat dengan dua sambil menjaga tanda."
+        ],
+        [
+          "(4, −3)",
+          "Cocokkan dengan definisi. Bagi kedua koordinat dengan dua sambil menjaga tanda."
+        ],
+        [
+          "(−4, 3)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus2",
+      "q": "Dua gambar sebangun memiliki luas 25 dan 100 cm². Keliling gambar kecil 18 cm. Tentukan keliling terbesar.",
+      "a": "C",
+      "e": "Rasio luas empat memberi rasio panjang dua dan keliling 36 cm.",
+      "o": [
+        [
+          "72 cm",
+          "Periksa kembali. Rasio luas empat memberi rasio panjang dua dan keliling 36 cm."
+        ],
+        [
+          "9 cm",
+          "Cocokkan dengan definisi. Rasio luas empat memberi rasio panjang dua dan keliling 36 cm."
+        ],
+        [
+          "36 cm",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus3",
+      "q": "Sebuah poster diubah dari 8 × 12 menjadi 12 × 16. Apakah ini dilatasi seragam?",
+      "a": "A",
+      "e": "Rasio 12/8 tidak sama dengan 16/12. Penambahan sama tidak menjamin skala sama.",
+      "o": [
+        [
+          "Tidak karena faktor sisi berbeda",
+          ""
+        ],
+        [
+          "Ya karena kedua sisi bertambah empat",
+          "Periksa kembali. Rasio 12/8 tidak sama dengan 16/12. Penambahan sama tidak menjamin skala sama."
+        ],
+        [
+          "Ya karena luas meningkat",
+          "Cocokkan dengan definisi. Rasio 12/8 tidak sama dengan 16/12. Penambahan sama tidak menjamin skala sama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus4",
+      "q": "Luas segitiga 6 cm². Panjang tiap sisinya dikali empat. Luas akhirnya ...",
+      "a": "B",
+      "e": "Kalikan luas dengan 4².",
+      "o": [
+        [
+          "48 cm²",
+          "Cocokkan dengan definisi. Kalikan luas dengan 4²."
+        ],
+        [
+          "96 cm²",
+          ""
+        ],
+        [
+          "24 cm²",
+          "Periksa kembali. Kalikan luas dengan 4²."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus5",
+      "q": "Perancang menginginkan luas akhir 25% dari awal tanpa mengubah bentuk. Faktor panjang positif yang diperlukan ...",
+      "a": "B",
+      "e": "Akar 0,25 adalah 0,5. Persentase luas bukan persentase panjang.",
+      "o": [
+        [
+          "0,25",
+          "Periksa kembali. Akar 0,25 adalah 0,5. Persentase luas bukan persentase panjang."
+        ],
+        [
+          "0,5",
+          ""
+        ],
+        [
+          "0,75",
+          "Cocokkan dengan definisi. Akar 0,25 adalah 0,5. Persentase luas bukan persentase panjang."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kasus6",
+      "q": "Apa sifat pusat dilatasi dengan faktor 4?",
+      "a": "C",
+      "e": "Vektor pusat terhadap dirinya nol sehingga tetap nol.",
+      "o": [
+        [
+          "Wajib di titik asal",
+          "Cocokkan dengan definisi. Vektor pusat terhadap dirinya nol sehingga tetap nol."
+        ],
+        [
+          "Selalu bergeser empat satuan",
+          "Periksa kembali. Vektor pusat terhadap dirinya nol sehingga tetap nol."
+        ],
+        [
+          "Posisinya tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus7",
+      "q": "Dilatasi faktor dua lalu tiga dari pusat sama dibanding satu dilatasi faktor lima. Apa perbedaannya?",
+      "a": "C",
+      "e": "Faktor panjang gabungan 2 × 3 = 6 dan faktor luas 36.",
+      "o": [
+        [
+          "Keduanya setara",
+          "Periksa kembali. Faktor panjang gabungan 2 × 3 = 6 dan faktor luas 36."
+        ],
+        [
+          "Yang pertama memberi luas enam kali",
+          "Cocokkan dengan definisi. Faktor panjang gabungan 2 × 3 = 6 dan faktor luas 36."
+        ],
+        [
+          "Yang pertama memberi panjang enam kali",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus8",
+      "q": "Jarak titik ke pusat setelah dilatasi faktor 5 adalah 35 cm. Berapa jarak semula?",
+      "a": "C",
+      "e": "Bagi jarak akhir dengan lima.",
+      "o": [
+        [
+          "175 cm",
+          "Cocokkan dengan definisi. Bagi jarak akhir dengan lima."
+        ],
+        [
+          "30 cm",
+          "Periksa kembali. Bagi jarak akhir dengan lima."
+        ],
+        [
+          "7 cm",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus9",
+      "q": "P titik tetap, Q dipetakan ke Q′. Syarat untuk dilatasi positif berpusat P dengan Q berbeda dari P adalah ...",
+      "a": "C",
+      "e": "Skala positif mempertahankan arah sinar. Pengecilan tetap dimungkinkan.",
+      "o": [
+        [
+          "PQ′ wajib tegak lurus PQ",
+          "Cocokkan dengan definisi. Skala positif mempertahankan arah sinar. Pengecilan tetap dimungkinkan."
+        ],
+        [
+          "Q′ harus lebih jauh daripada Q",
+          "Periksa kembali. Skala positif mempertahankan arah sinar. Pengecilan tetap dimungkinkan."
+        ],
+        [
+          "Q′ pada sinar PQ dan bukan P",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-analisis0",
+      "q": "Foto diperbesar dengan faktor 3. Pilih dua perubahan benar.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Panjang berubah linear dan luas kuadratik terhadap faktor skala.",
+      "o": [
+        [
+          "Sudut menjadi tiga kali",
+          "Periksa kembali. Panjang berubah linear dan luas kuadratik terhadap faktor skala."
+        ],
+        [
+          "Luas menjadi sembilan kali",
+          ""
+        ],
+        [
+          "Keliling menjadi sembilan kali",
+          "Cocokkan dengan definisi. Panjang berubah linear dan luas kuadratik terhadap faktor skala."
+        ],
+        [
+          "Diagonal menjadi tiga kali",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis1",
+      "q": "Peta memiliki skala 1 : 200. Pilih dua konversi tepat.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Satu sentimeter mewakili dua meter. Untuk luas kuadratkan faktor panjang.",
+      "o": [
+        [
+          "3 cm mewakili 6 m",
+          ""
+        ],
+        [
+          "1 cm² mewakili 2 m²",
+          "Cocokkan dengan definisi. Satu sentimeter mewakili dua meter. Untuk luas kuadratkan faktor panjang."
+        ],
+        [
+          "1 cm² mewakili 4 m²",
+          ""
+        ],
+        [
+          "3 cm mewakili 600 m",
+          "Periksa kembali. Satu sentimeter mewakili dua meter. Untuk luas kuadratkan faktor panjang."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis2",
+      "q": "Pusat dilatasi P(2, 3), faktor 2. Pilih dua koordinat hasil yang benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Kurangi koordinat pusat, kalikan dua, lalu kembalikan pusat.",
+      "o": [
+        [
+          "(5, 3) menjadi (8, 3)",
+          ""
+        ],
+        [
+          "(2, 4) menjadi (4, 8)",
+          "Periksa kembali. Kurangi koordinat pusat, kalikan dua, lalu kembalikan pusat."
+        ],
+        [
+          "(0, 0) tetap",
+          "Cocokkan dengan definisi. Kurangi koordinat pusat, kalikan dua, lalu kembalikan pusat."
+        ],
+        [
+          "P tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis3",
+      "q": "Denah diperkecil setengah kemudian diperbesar dua kali dari pusat sama. Pilih dua kesimpulan.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Faktor skala berurutan dikalikan, bukan dijumlahkan.",
+      "o": [
+        [
+          "Semua panjang akhir menjadi 2,5 kali",
+          "Periksa kembali. Faktor skala berurutan dikalikan, bukan dijumlahkan."
+        ],
+        [
+          "Skala gabungan satu",
+          ""
+        ],
+        [
+          "Pusat ikut berpindah",
+          "Cocokkan dengan definisi. Faktor skala berurutan dikalikan, bukan dijumlahkan."
+        ],
+        [
+          "Luas kembali seperti semula",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim0",
+      "q": "Faktor dilatasi positif mempertahankan besar sudut.",
+      "a": "B",
+      "e": "Sudut bersesuaian pada bentuk sebangun sama besar."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim1",
+      "q": "Ketika faktor dilatasi 0,2 maka luas hasil menjadi 20% dari semula.",
+      "a": "S",
+      "e": "Faktor luas 0,2² = 0,04 atau empat persen."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim2",
+      "q": "Dilatasi berpusat di luar segitiga selalu mengubah panjang sisi.",
+      "a": "S",
+      "e": "Faktor satu mempertahankan seluruh titik."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim3",
+      "q": "Semua lingkaran dapat diperoleh dengan dilatasi positif dan translasi dari satu lingkaran berjari-jari positif.",
+      "a": "B",
+      "e": "Sesuaikan jari-jari melalui rasio panjang lalu pindahkan pusatnya."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi0",
+      "q": "Foto 12 cm × 8 cm diperbesar seragam hingga lebar 8 cm menjadi 20 cm. Tentukan panjang baru dalam cm.",
+      "a": {
+        "accepted": [
+          "30"
+        ],
+        "numeric": 30.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kalikan 12 dengan 20/8."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi1",
+      "q": "Luas denah berubah dari 18 menjadi 162 cm². Berapa faktor dilatasi positifnya?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Ambil akar positif rasio luas 162/18."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi2",
+      "q": "Kebun berbentuk persegi dengan sisi 4 m. Panjang sisi dikalikan 1,5. Berapa tambahan panjang pagar keliling dalam m?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "Keliling akhir 24 m dikurangi 16 m."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi3",
+      "q": "Dilatasi berpusat di (2, 1) dengan faktor 3 mengenai (5, 2). Berapa absis hasilnya?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.0001
+      },
+      "e": "Vektor dari pusat memiliki komponen x sebesar 3. Kembalikan pusat setelah menskalakan, 2 + 3 × 3."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-rancang0",
+      "q": "Pengembang menawarkan taman sebangun seluas dua kali semula dengan menggandakan semua sisi. Audit proposal dan berikan skala yang sesuai.",
+      "a": {
+        "model_answer": "Menggandakan kedua dimensi memberi faktor empat. Agar luas dua kali, pilih k positif dengan k² = 2. Jadi k = √2 dan perkalian dua sisi menghasilkan faktor dua.",
+        "rubric": [
+          "Mengenali kesebangunan",
+          "Menghitung luas penawaran",
+          "Menentukan skala positif",
+          "Memverifikasi luas"
+        ]
+      },
+      "e": "Menggandakan kedua dimensi memberi faktor empat. Agar luas dua kali, pilih k positif dengan k² = 2. Jadi k = √2 dan perkalian dua sisi menghasilkan faktor dua."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-rancang1",
+      "q": "Peta memiliki titik gerbang G(1, 2), sudut A(3, 4), B(5, 2). Rancang pembesaran faktor dua tanpa memindahkan gerbang dan periksa panjang GB.",
+      "a": {
+        "model_answer": "Pusat G tetap. Gandakan selisih terhadap G lalu tambahkan G kembali. A′(5, 6), B′(9, 2). GB semula 4 dan menjadi 8.",
+        "rubric": [
+          "Menetapkan pusat",
+          "Menentukan A baru",
+          "Menentukan B baru",
+          "Menguji perubahan panjang"
+        ]
+      },
+      "e": "Pusat G tetap. Gandakan selisih terhadap G lalu tambahkan G kembali. A′(5, 6), B′(9, 2). GB semula 4 dan menjadi 8."
+    }
+  ]
+}

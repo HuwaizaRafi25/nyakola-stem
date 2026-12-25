@@ -1,0 +1,1427 @@
+{
+  "module": "M11-06",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-kasus0",
+      "q": "Saat mencari median, prosedur awal yang tepat ...",
+      "a": "B",
+      "e": "Posisi tengah baru bermakna sesudah pengurutan.",
+      "o": [
+        [
+          "Menghapus nilai maksimum",
+          "Periksa kembali. Posisi tengah baru bermakna sesudah pengurutan."
+        ],
+        [
+          "Mengurutkan pengamatan",
+          ""
+        ],
+        [
+          "Mengalikan nilai",
+          "Cocokkan dengan definisi. Posisi tengah baru bermakna sesudah pengurutan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus1",
+      "q": "Berapa modus data 2, 4, 2, 5, 3, 2, 4?",
+      "a": "C",
+      "e": "Dua muncul tiga kali, empat hanya dua kali.",
+      "o": [
+        [
+          "3",
+          "Periksa kembali. Dua muncul tiga kali, empat hanya dua kali."
+        ],
+        [
+          "4",
+          "Cocokkan dengan definisi. Dua muncul tiga kali, empat hanya dua kali."
+        ],
+        [
+          "2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus2",
+      "q": "Rerata enam nilai adalah 7. Setelah satu nilai dihapus reratanya 8. Berapa nilai yang dihapus?",
+      "a": "B",
+      "e": "Total semula 42, tersisa 40. Selisihnya dua.",
+      "o": [
+        [
+          "1",
+          "Periksa kembali. Total semula 42, tersisa 40. Selisihnya dua."
+        ],
+        [
+          "2",
+          ""
+        ],
+        [
+          "6",
+          "Cocokkan dengan definisi. Total semula 42, tersisa 40. Selisihnya dua."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus3",
+      "q": "Data pendapatan memiliki satu nilai seratus kali lebih besar dari nilai lain yang berdekatan. Mana paling tahan sebagai pusat?",
+      "a": "A",
+      "e": "Nilai ekstrem mudah menarik rerata tetapi posisi tengah lebih stabil.",
+      "o": [
+        [
+          "Median",
+          ""
+        ],
+        [
+          "Maksimum",
+          "Cocokkan dengan definisi. Nilai ekstrem mudah menarik rerata tetapi posisi tengah lebih stabil."
+        ],
+        [
+          "Rerata",
+          "Periksa kembali. Nilai ekstrem mudah menarik rerata tetapi posisi tengah lebih stabil."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus4",
+      "q": "Tiga siswa meminjam 2 buku dan dua siswa meminjam 7 buku. Hitung rerata per siswa.",
+      "a": "B",
+      "e": "Total 20 dibagi lima siswa.",
+      "o": [
+        [
+          "4,5",
+          "Periksa kembali. Total 20 dibagi lima siswa."
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "5",
+          "Cocokkan dengan definisi. Total 20 dibagi lima siswa."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus5",
+      "q": "Manakah yang dapat mengubah rerata tanpa mengubah median data 1, 3, 5, 7, 9?",
+      "a": "C",
+      "e": "Posisi tengah tetap 5 dan jumlah naik enam. Menukar urutan tak mengubah jumlah.",
+      "o": [
+        [
+          "Menambah semua nilai dengan dua",
+          "Cocokkan dengan definisi. Posisi tengah tetap 5 dan jumlah naik enam. Menukar urutan tak mengubah jumlah."
+        ],
+        [
+          "Menukar urutan 1 dan 9",
+          "Periksa kembali. Posisi tengah tetap 5 dan jumlah naik enam. Menukar urutan tak mengubah jumlah."
+        ],
+        [
+          "Mengganti 9 menjadi 15",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus6",
+      "q": "Rerata tujuh hari 12 buku. Tentukan jumlah pinjaman seminggu.",
+      "a": "B",
+      "e": "Kalikan rerata dengan jumlah hari.",
+      "o": [
+        [
+          "19",
+          "Cocokkan dengan definisi. Kalikan rerata dengan jumlah hari."
+        ],
+        [
+          "84",
+          ""
+        ],
+        [
+          "72",
+          "Periksa kembali. Kalikan rerata dengan jumlah hari."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus7",
+      "q": "Kelas kecil berisi 5 siswa dengan nilai 90, kelas besar 45 siswa dengan nilai 70. Apakah rerata gabungan lebih dekat ke 90 atau 70?",
+      "a": "A",
+      "e": "Rerata tertimbang 72 karena kelas besar memberi bobot sembilan kali lebih tinggi.",
+      "o": [
+        [
+          "Ke 70",
+          ""
+        ],
+        [
+          "Ke 90",
+          "Periksa kembali. Rerata tertimbang 72 karena kelas besar memberi bobot sembilan kali lebih tinggi."
+        ],
+        [
+          "Sama dekat",
+          "Cocokkan dengan definisi. Rerata tertimbang 72 karena kelas besar memberi bobot sembilan kali lebih tinggi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus8",
+      "q": "Rata-rata 10 siswa dicatat 82. Satu skor 74 salah ditulis 47. Berapa rerata sebenarnya?",
+      "a": "C",
+      "e": "Tambahkan selisih 27 pada total lalu bagi sepuluh.",
+      "o": [
+        [
+          "82,7",
+          "Cocokkan dengan definisi. Tambahkan selisih 27 pada total lalu bagi sepuluh."
+        ],
+        [
+          "79,3",
+          "Periksa kembali. Tambahkan selisih 27 pada total lalu bagi sepuluh."
+        ],
+        [
+          "84,7",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus9",
+      "q": "Jika semua data identik dan jumlahnya positif, apa hubungan median dan rerata?",
+      "a": "A",
+      "e": "Setiap nilai sama dengan nilai pusat dan tidak ada variasi.",
+      "o": [
+        [
+          "Sama",
+          ""
+        ],
+        [
+          "Median lebih besar",
+          "Periksa kembali. Setiap nilai sama dengan nilai pusat dan tidak ada variasi."
+        ],
+        [
+          "Rerata lebih besar",
+          "Cocokkan dengan definisi. Setiap nilai sama dengan nilai pusat dan tidak ada variasi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-analisis0",
+      "q": "Data 2, 2, 4, 8, 9. Pilih dua ukuran yang tepat.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Jumlah data 25 dan posisi ketiga bernilai empat. Modus dua dan rentang tujuh.",
+      "o": [
+        [
+          "Modus 8",
+          "Periksa kembali. Jumlah data 25 dan posisi ketiga bernilai empat. Modus dua dan rentang tujuh."
+        ],
+        [
+          "Rerata 5",
+          ""
+        ],
+        [
+          "Jangkauan 9",
+          "Cocokkan dengan definisi. Jumlah data 25 dan posisi ketiga bernilai empat. Modus dua dan rentang tujuh."
+        ],
+        [
+          "Median 4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis1",
+      "q": "Kelompok A terdiri atas 8 siswa dengan rerata 7, B terdiri atas 12 siswa dengan rerata 5. Pilih dua kesimpulan.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Jumlah kedua kelompok 56 dan 60. Bagi total 116 dengan 20.",
+      "o": [
+        [
+          "Rerata gabungan 6",
+          "Periksa kembali. Jumlah kedua kelompok 56 dan 60. Bagi total 116 dengan 20."
+        ],
+        [
+          "Jumlah nilai B lebih besar",
+          ""
+        ],
+        [
+          "Rerata gabungan 5,8",
+          ""
+        ],
+        [
+          "Jumlah nilai A lebih besar",
+          "Cocokkan dengan definisi. Jumlah kedua kelompok 56 dan 60. Bagi total 116 dengan 20."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis2",
+      "q": "Pengamatan 100 diganti 500 pada data 1, 2, 3, 4, 100. Pilih dua dampak.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Kenaikan 400 tersebar dalam lima nilai saat menghitung rerata. Posisi tengah tidak berubah.",
+      "o": [
+        [
+          "Rerata naik 80",
+          ""
+        ],
+        [
+          "Rerata naik 400",
+          "Periksa kembali. Kenaikan 400 tersebar dalam lima nilai saat menghitung rerata. Posisi tengah tidak berubah."
+        ],
+        [
+          "Median tetap",
+          ""
+        ],
+        [
+          "Jangkauan tetap",
+          "Cocokkan dengan definisi. Kenaikan 400 tersebar dalam lima nilai saat menghitung rerata. Posisi tengah tidak berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis3",
+      "q": "Nilai 4, 5, 9, 10 semuanya ditambah 3. Pilih dua perubahan.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Penambahan seragam menggeser pusat dan mempertahankan selisih.",
+      "o": [
+        [
+          "Rerata naik 3",
+          ""
+        ],
+        [
+          "Jangkauan naik 3",
+          "Periksa kembali. Penambahan seragam menggeser pusat dan mempertahankan selisih."
+        ],
+        [
+          "Rerata menjadi tiga kali",
+          "Cocokkan dengan definisi. Penambahan seragam menggeser pusat dan mempertahankan selisih."
+        ],
+        [
+          "Median naik 3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim0",
+      "q": "Rerata dua kelompok dengan jumlah anggota sama dapat dirata-ratakan langsung untuk mendapatkan rerata gabungan.",
+      "a": "B",
+      "e": "Bobot kedua kelompok sama."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim1",
+      "q": "Median selalu merupakan salah satu nilai yang diamati.",
+      "a": "S",
+      "e": "Untuk data 1 dan 3 median adalah 2."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim2",
+      "q": "Mengurutkan ulang data tanpa mengubah nilainya mempertahankan rerata.",
+      "a": "B",
+      "e": "Jumlah dan banyak pengamatan tetap."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi0",
+      "q": "Rerata lima hari 8 buku. Hari keenam dipinjam 14 buku. Hitung rerata baru.",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.0001
+      },
+      "e": "Jumlah baru 5 × 8 + 14 = 54 lalu bagi enam."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi1",
+      "q": "Dua kelas berisi 10 dan 20 siswa. Rerata pinjaman masing-masing 2 dan 5 buku. Berapa rerata gabungan?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.0001
+      },
+      "e": "Jumlah 20 + 100 dibagi 30 siswa."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi2",
+      "q": "Rerata empat data 12. Salah satu nilai 17 ternyata seharusnya 9. Berapa rerata terkoreksi?",
+      "a": {
+        "accepted": [
+          "10"
+        ],
+        "numeric": 10.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kurangi total dengan 8, lalu bagi empat."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi3",
+      "q": "Empat data ialah 1, 2, 3 dan 34. Berapa selisih rerata dikurangi median?",
+      "a": {
+        "accepted": [
+          "7.5"
+        ],
+        "numeric": 7.5,
+        "tolerance": 0.0001
+      },
+      "e": "Rerata sepuluh dikurangi median 2,5."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-rancang0",
+      "q": "Data peminjaman harian 3, 4, 5, 6, 32. Pilih ukuran untuk menggambarkan hari biasa dan jelaskan cara menangani angka 32.",
+      "a": {
+        "model_answer": "Jumlah 50 menghasilkan rerata 10, median 5. Median lebih mewakili hari biasa karena satu hari sangat tinggi. Periksa apakah 32 berasal dari kegiatan khusus atau kesalahan sebelum memutuskan perlakuannya.",
+        "rubric": [
+          "Menghitung rerata",
+          "Menghitung median",
+          "Memberi alasan pemilihan",
+          "Menjelaskan verifikasi data"
+        ]
+      },
+      "e": "Jumlah 50 menghasilkan rerata 10, median 5. Median lebih mewakili hari biasa karena satu hari sangat tinggi. Periksa apakah 32 berasal dari kegiatan khusus atau kesalahan sebelum memutuskan perlakuannya."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-rancang1",
+      "q": "Dua kelas memiliki 15 siswa dengan rerata 4 buku dan 25 siswa dengan rerata 8 buku. Apakah angka 6 layak sebagai rerata gabungan? Tunjukkan perhitungan berbobot.",
+      "a": {
+        "model_answer": "Jumlah buku 60 dan 200. Sebanyak 40 siswa meminjam 260 buku sehingga rerata 6,5. Angka 6 memberi bobot sama pada dua kelas berbeda ukuran.",
+        "rubric": [
+          "Menghitung dua jumlah",
+          "Menggabungkan ukuran kelompok",
+          "Menghitung rerata",
+          "Menjelaskan kelemahan 6"
+        ]
+      },
+      "e": "Jumlah buku 60 dan 200. Sebanyak 40 siswa meminjam 260 buku sehingga rerata 6,5. Angka 6 memberi bobot sama pada dua kelas berbeda ukuran."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-kasus0",
+      "q": "Satuan simpangan baku untuk data tinggi dalam cm ialah ...",
+      "a": "A",
+      "e": "Akar varians mengembalikan satuan asal.",
+      "o": [
+        [
+          "cm",
+          ""
+        ],
+        [
+          "cm²",
+          "Periksa kembali. Akar varians mengembalikan satuan asal."
+        ],
+        [
+          "Tanpa satuan",
+          "Cocokkan dengan definisi. Akar varians mengembalikan satuan asal."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus1",
+      "q": "Tentukan jangkauan data −4, 5, 2, −7, 8.",
+      "a": "C",
+      "e": "Kurangi minimum −7 dari maksimum delapan.",
+      "o": [
+        [
+          "12",
+          "Periksa kembali. Kurangi minimum −7 dari maksimum delapan."
+        ],
+        [
+          "1",
+          "Cocokkan dengan definisi. Kurangi minimum −7 dari maksimum delapan."
+        ],
+        [
+          "15",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus2",
+      "q": "Skor dua tim memiliki rerata sama. Simpangan baku tim A 2 dan B 6. Pilih kesimpulan.",
+      "a": "B",
+      "e": "Simpangan baku menyatakan ukuran keragaman terhadap rerata, bukan peringkat hasil individu.",
+      "o": [
+        [
+          "Median keduanya pasti sama",
+          "Cocokkan dengan definisi. Simpangan baku menyatakan ukuran keragaman terhadap rerata, bukan peringkat hasil individu."
+        ],
+        [
+          "Skor A lebih terkonsentrasi menurut simpangan baku",
+          ""
+        ],
+        [
+          "Semua skor A pasti lebih tinggi",
+          "Periksa kembali. Simpangan baku menyatakan ukuran keragaman terhadap rerata, bukan peringkat hasil individu."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus3",
+      "q": "Data populasi terdiri dari 2 dan 6. Tentukan varians populasi.",
+      "a": "C",
+      "e": "Rerata empat. Jumlah kuadrat simpangan delapan dibagi dua.",
+      "o": [
+        [
+          "2",
+          "Cocokkan dengan definisi. Rerata empat. Jumlah kuadrat simpangan delapan dibagi dua."
+        ],
+        [
+          "8",
+          "Periksa kembali. Rerata empat. Jumlah kuadrat simpangan delapan dibagi dua."
+        ],
+        [
+          "4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus4",
+      "q": "Data 1, 3, 4, 5, 7 berubah menjadi 1, 1, 4, 7, 7. Apa yang terjadi?",
+      "a": "A",
+      "e": "Ekstrem dan rerata tetap, tetapi dua titik berpindah lebih jauh dari rerata.",
+      "o": [
+        [
+          "Jangkauan sama, varians naik",
+          ""
+        ],
+        [
+          "Keduanya tetap",
+          "Cocokkan dengan definisi. Ekstrem dan rerata tetap, tetapi dua titik berpindah lebih jauh dari rerata."
+        ],
+        [
+          "Jangkauan naik, varians turun",
+          "Periksa kembali. Ekstrem dan rerata tetap, tetapi dua titik berpindah lebih jauh dari rerata."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus5",
+      "q": "Skor dikonversi menjadi 3x + 10. Varians awal 4. Tentukan varians akhir.",
+      "a": "A",
+      "e": "Geseran tidak memengaruhi varians. Pengali tiga membuat varians menjadi sembilan kali.",
+      "o": [
+        [
+          "36",
+          ""
+        ],
+        [
+          "12",
+          "Periksa kembali. Geseran tidak memengaruhi varians. Pengali tiga membuat varians menjadi sembilan kali."
+        ],
+        [
+          "46",
+          "Cocokkan dengan definisi. Geseran tidak memengaruhi varians. Pengali tiga membuat varians menjadi sembilan kali."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-kasus6",
+      "q": "Jika simpangan baku nol, apa kesimpulannya?",
+      "a": "C",
+      "e": "Semua kuadrat simpangan harus nol, sehingga setiap nilai sama dengan rerata.",
+      "o": [
+        [
+          "Data simetris dengan nilai berbeda",
+          "Cocokkan dengan definisi. Semua kuadrat simpangan harus nol, sehingga setiap nilai sama dengan rerata."
+        ],
+        [
+          "Semua data bernilai nol",
+          "Periksa kembali. Semua kuadrat simpangan harus nol, sehingga setiap nilai sama dengan rerata."
+        ],
+        [
+          "Semua data sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus7",
+      "q": "Tersedia Q₁ = 5, Q₃ = 9. Berdasarkan pagar atas Q₃ + 1,5 kali jangkauan antarkuartil, apakah 16 melewati pagar?",
+      "a": "A",
+      "e": "Jangkauan antarkuartil empat memberi pagar 9 + 6 = 15.",
+      "o": [
+        [
+          "Ya, pagar 15",
+          ""
+        ],
+        [
+          "Tidak, pagar 18",
+          "Periksa kembali. Jangkauan antarkuartil empat memberi pagar 9 + 6 = 15."
+        ],
+        [
+          "Tidak, pagar 20",
+          "Cocokkan dengan definisi. Jangkauan antarkuartil empat memberi pagar 9 + 6 = 15."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus8",
+      "q": "Satu catatan tertinggi yang ekstrem dicurigai salah input. Langkah paling bertanggung jawab?",
+      "a": "C",
+      "e": "Nilai ekstrem dapat sah. Perlu memverifikasi sumber dan mencatat koreksi.",
+      "o": [
+        [
+          "Ganti dengan rerata tanpa catatan",
+          "Cocokkan dengan definisi. Nilai ekstrem dapat sah. Perlu memverifikasi sumber dan mencatat koreksi."
+        ],
+        [
+          "Hapus langsung",
+          "Periksa kembali. Nilai ekstrem dapat sah. Perlu memverifikasi sumber dan mencatat koreksi."
+        ],
+        [
+          "Bandingkan dengan dokumen pencatatan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus9",
+      "q": "Varians populasi 49 cm². Berapa simpangan bakunya?",
+      "a": "B",
+      "e": "Ambil akar nonnegatif 49.",
+      "o": [
+        [
+          "2.401 cm",
+          "Cocokkan dengan definisi. Ambil akar nonnegatif 49."
+        ],
+        [
+          "7 cm",
+          ""
+        ],
+        [
+          "24,5 cm",
+          "Periksa kembali. Ambil akar nonnegatif 49."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-analisis0",
+      "q": "Data suhu 2, 4, 6, 8. Pilih dua ukuran yang tepat.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Ekstrem berselisih enam. Rerata dan median lima. Jumlah kuadrat simpangan 20 dibagi empat untuk varians populasi.",
+      "o": [
+        [
+          "Varians populasi 20",
+          "Periksa kembali. Ekstrem berselisih enam. Rerata dan median lima. Jumlah kuadrat simpangan 20 dibagi empat untuk varians populasi."
+        ],
+        [
+          "Jangkauan 6",
+          ""
+        ],
+        [
+          "Rerata 4",
+          "Cocokkan dengan definisi. Ekstrem berselisih enam. Rerata dan median lima. Jumlah kuadrat simpangan 20 dibagi empat untuk varians populasi."
+        ],
+        [
+          "Median 5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis1",
+      "q": "Dua kelompok memiliki median 12. A memiliki Q₁ = 8 dan Q₃ = 15. B memiliki Q₁ = 10 dan Q₃ = 14. Pilih dua kesimpulan.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Selisih kuartil A tujuh dan B empat. Rerata dan rentang penuh belum diketahui.",
+      "o": [
+        [
+          "Jangkauan penuh A pasti lebih besar",
+          "Cocokkan dengan definisi. Selisih kuartil A tujuh dan B empat. Rerata dan rentang penuh belum diketahui."
+        ],
+        [
+          "Jangkauan antarkuartil A lebih besar",
+          ""
+        ],
+        [
+          "Rerata pasti sama",
+          "Periksa kembali. Selisih kuartil A tujuh dan B empat. Rerata dan rentang penuh belum diketahui."
+        ],
+        [
+          "Jangkauan antarkuartil B empat",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis2",
+      "q": "Semua skor dikalikan −2. Pilih dua dampak pada kelompok dengan skor berbeda.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Besar selisih dikalikan dua, urutan berbalik dan varians menjadi empat kali.",
+      "o": [
+        [
+          "Jangkauan menjadi dua kali",
+          ""
+        ],
+        [
+          "Urutan besar nilai berbalik",
+          ""
+        ],
+        [
+          "Simpangan baku negatif",
+          "Cocokkan dengan definisi. Besar selisih dikalikan dua, urutan berbalik dan varians menjadi empat kali."
+        ],
+        [
+          "Varians tetap",
+          "Periksa kembali. Besar selisih dikalikan dua, urutan berbalik dan varians menjadi empat kali."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis3",
+      "q": "Pilih dua kelompok dengan jangkauan sama dengan enam.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Kurangi nilai minimum dari maksimum untuk setiap kelompok.",
+      "o": [
+        [
+          "0, 3, 7",
+          "Periksa kembali. Kurangi nilai minimum dari maksimum untuk setiap kelompok."
+        ],
+        [
+          "1, 1, 7",
+          ""
+        ],
+        [
+          "−2, 0, 2",
+          "Cocokkan dengan definisi. Kurangi nilai minimum dari maksimum untuk setiap kelompok."
+        ],
+        [
+          "4, 6, 8, 10",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim0",
+      "q": "Penambahan konstanta pada semua pengamatan mempertahankan jangkauan antarkuartil.",
+      "a": "B",
+      "e": "Kedua kuartil bergeser sama."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim1",
+      "q": "Simpangan baku populasi dapat negatif bila reratanya negatif.",
+      "a": "S",
+      "e": "Akar kuadrat rerata kuadrat simpangan selalu nonnegatif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim2",
+      "q": "Dua kelompok dengan jangkauan sama pasti memiliki simpangan baku sama.",
+      "a": "S",
+      "e": "Sebaran titik di antara ekstrem juga memengaruhi simpangan baku."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi0",
+      "q": "Nilai 9, 6, 7, 3, 20 diurutkan. Berapa mediannya?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "Urutannya 3, 6, 7, 9, 20 sehingga posisi ketiga bernilai 7."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi1",
+      "q": "Skor terendah 6, tertinggi 18. Semua skor dikalikan dua lalu ditambah tiga. Berapa jangkauan baru?",
+      "a": {
+        "accepted": [
+          "24"
+        ],
+        "numeric": 24.0,
+        "tolerance": 0.0001
+      },
+      "e": "Pengali menggandakan jangkauan 12. Pergeseran tiga tidak mengubahnya."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi2",
+      "q": "Kumpulan skor 3, 5, 7, 9. Berapa median setelah nilai 9 dikeluarkan?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Data tersisa memiliki nilai tengah 5."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi3",
+      "q": "Diberikan kuartil pertama 6 dan kuartil ketiga 15. Hitung jangkauan antarkuartil.",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.0001
+      },
+      "e": "Selisih kuartil ketiga dan pertama ialah 15 − 6."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-rancang0",
+      "q": "Buat dua himpunan lima skor dengan rerata dan median sama-sama 10 tetapi jangkauan berbeda. Tafsirkan untuk pelatih.",
+      "a": {
+        "model_answer": "A terdiri atas 8,9,10,11,12. B terdiri atas 4,9,10,11,16. Keduanya berjumlah 50 dengan tengah 10. A memiliki jangkauan 4 dibanding B 12 sehingga nilai ekstrem A lebih berdekatan.",
+        "rubric": [
+          "Menyusun dua kelompok",
+          "Memeriksa rerata",
+          "Memeriksa median",
+          "Menafsirkan jangkauan"
+        ]
+      },
+      "e": "A terdiri atas 8,9,10,11,12. B terdiri atas 4,9,10,11,16. Keduanya berjumlah 50 dengan tengah 10. A memiliki jangkauan 4 dibanding B 12 sehingga nilai ekstrem A lebih berdekatan."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-rancang1",
+      "q": "Kelompok A memiliki kuartil 7,10,13 dan kelompok B 5,10,15. Guru menyatakan sebaran sama karena median sama. Uji dan jelaskan batas kesimpulan.",
+      "a": {
+        "model_answer": "Median sama 10. Jangkauan antarkuartil A ialah 6 dan B 10. Separuh tengah B lebih tersebar. Klaim tidak didukung dan jangkauan penuh belum diketahui karena tidak ada nilai ekstrem.",
+        "rubric": [
+          "Membaca median",
+          "Menghitung dua jangkauan antarkuartil",
+          "Menilai klaim",
+          "Menyebut keterbatasan"
+        ]
+      },
+      "e": "Median sama 10. Jangkauan antarkuartil A ialah 6 dan B 10. Separuh tengah B lebih tersebar. Klaim tidak didukung dan jangkauan penuh belum diketahui karena tidak ada nilai ekstrem."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kasus0",
+      "q": "Apa arti gradien 2,4 cm per hari pada model tinggi linear?",
+      "a": "A",
+      "e": "Gradien menyatakan perubahan prediksi per satuan masukan.",
+      "o": [
+        [
+          "Prediksi naik 2,4 cm setiap tambahan satu hari",
+          ""
+        ],
+        [
+          "Setiap pengukuran tepat 2,4 cm",
+          "Cocokkan dengan definisi. Gradien menyatakan perubahan prediksi per satuan masukan."
+        ],
+        [
+          "Tinggi awal pasti 2,4 cm",
+          "Periksa kembali. Gradien menyatakan perubahan prediksi per satuan masukan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus1",
+      "q": "Garis ŷ = 3 + 2x memprediksi berapa saat x = 7?",
+      "a": "A",
+      "e": "Kalikan tujuh dengan dua lalu tambahkan tiga.",
+      "o": [
+        [
+          "17",
+          ""
+        ],
+        [
+          "21",
+          "Periksa kembali. Kalikan tujuh dengan dua lalu tambahkan tiga."
+        ],
+        [
+          "14",
+          "Cocokkan dengan definisi. Kalikan tujuh dengan dua lalu tambahkan tiga."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus2",
+      "q": "Seluruh masukan x sama dengan 4, sedangkan y berbeda. Apa masalah menentukan gradien kuadrat terkecil?",
+      "a": "C",
+      "e": "Tidak ada variasi x sehingga pembagi gradien nol.",
+      "o": [
+        [
+          "Semua residu selalu nol",
+          "Periksa kembali. Tidak ada variasi x sehingga pembagi gradien nol."
+        ],
+        [
+          "Gradien pasti satu",
+          "Cocokkan dengan definisi. Tidak ada variasi x sehingga pembagi gradien nol."
+        ],
+        [
+          "Jumlah kuadrat simpangan x nol",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus3",
+      "q": "Pola residu positif di kedua ujung dan negatif di tengah mengindikasikan apa?",
+      "a": "A",
+      "e": "Struktur sistematis pada residu dapat menunjukkan ketidaksesuaian garis lurus.",
+      "o": [
+        [
+          "Perlu meninjau kemungkinan kurva",
+          ""
+        ],
+        [
+          "Model linear pasti sempurna",
+          "Periksa kembali. Struktur sistematis pada residu dapat menunjukkan ketidaksesuaian garis lurus."
+        ],
+        [
+          "Tidak ada hubungan",
+          "Cocokkan dengan definisi. Struktur sistematis pada residu dapat menunjukkan ketidaksesuaian garis lurus."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus4",
+      "q": "Nilai aktual 14, prediksi 17. Hitung residu.",
+      "a": "B",
+      "e": "Kurangi prediksi dari aktual.",
+      "o": [
+        [
+          "31",
+          "Cocokkan dengan definisi. Kurangi prediksi dari aktual."
+        ],
+        [
+          "−3",
+          ""
+        ],
+        [
+          "3",
+          "Periksa kembali. Kurangi prediksi dari aktual."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus5",
+      "q": "Grafik memperlihatkan hubungan penjualan payung dan jumlah orang mengenakan jas hujan. Apa penjelasan yang perlu diperiksa?",
+      "a": "A",
+      "e": "Faktor perancu seperti hujan dapat memengaruhi kedua variabel.",
+      "o": [
+        [
+          "Hujan memengaruhi keduanya",
+          ""
+        ],
+        [
+          "Payung pasti menyebabkan orang memakai jas hujan",
+          "Periksa kembali. Faktor perancu seperti hujan dapat memengaruhi kedua variabel."
+        ],
+        [
+          "Hubungan otomatis membuktikan sebab",
+          "Cocokkan dengan definisi. Faktor perancu seperti hujan dapat memengaruhi kedua variabel."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus6",
+      "q": "Model A dan B memberi jumlah kuadrat residu 10 dan 15 pada data latih yang sama. Apa simpulan yang didukung?",
+      "a": "C",
+      "e": "Kriteria kuadrat terkecil memilih galat kuadrat lebih kecil pada data yang dibandingkan.",
+      "o": [
+        [
+          "B tanpa galat",
+          "Cocokkan dengan definisi. Kriteria kuadrat terkecil memilih galat kuadrat lebih kecil pada data yang dibandingkan."
+        ],
+        [
+          "A pasti lebih baik pada semua data baru",
+          "Periksa kembali. Kriteria kuadrat terkecil memilih galat kuadrat lebih kecil pada data yang dibandingkan."
+        ],
+        [
+          "A lebih cocok menurut ukuran tersebut pada data latih",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus7",
+      "q": "Rerata x = 4, rerata y = 11. Garis regresi dengan intersep memiliki gradien 2. Berapa intersep?",
+      "a": "C",
+      "e": "Garis melalui titik rerata sehingga 11 − 2 × 4 = 3.",
+      "o": [
+        [
+          "7",
+          "Periksa kembali. Garis melalui titik rerata sehingga 11 − 2 × 4 = 3."
+        ],
+        [
+          "19",
+          "Cocokkan dengan definisi. Garis melalui titik rerata sehingga 11 − 2 × 4 = 3."
+        ],
+        [
+          "3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus8",
+      "q": "Prediksi dibuat pada hari kedelapan dari data hari 1–5. Bagaimana melaporkannya?",
+      "a": "A",
+      "e": "Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi.",
+      "o": [
+        [
+          "Ekstrapolasi dengan catatan ketidakpastian",
+          ""
+        ],
+        [
+          "Interpolasi tanpa galat",
+          "Cocokkan dengan definisi. Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi."
+        ],
+        [
+          "Pengamatan langsung",
+          "Periksa kembali. Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus9",
+      "q": "Siswa mengubah masukan dari hari menjadi jam. Jika gradien awal 2,4 cm per hari, berapa gradien baru?",
+      "a": "C",
+      "e": "Kenaikan satu hari dibagi 24 jam untuk mendapatkan laju per jam.",
+      "o": [
+        [
+          "2,4 cm per jam",
+          "Cocokkan dengan definisi. Kenaikan satu hari dibagi 24 jam untuk mendapatkan laju per jam."
+        ],
+        [
+          "57,6 cm per jam",
+          "Periksa kembali. Kenaikan satu hari dibagi 24 jam untuk mendapatkan laju per jam."
+        ],
+        [
+          "0,1 cm per jam",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-analisis0",
+      "q": "Garis ŷ = 2x + 4 diperoleh dari x = 0 hingga 10. Pilih dua kesimpulan.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Intersep empat dan gradien dua. Prediksi di luar rentang merupakan ekstrapolasi.",
+      "o": [
+        [
+          "Prediksi x = 14 merupakan ekstrapolasi",
+          ""
+        ],
+        [
+          "Intersep 2",
+          "Periksa kembali. Intersep empat dan gradien dua. Prediksi di luar rentang merupakan ekstrapolasi."
+        ],
+        [
+          "Prediksi x = 3 adalah 10",
+          ""
+        ],
+        [
+          "Semua titik pasti pada garis",
+          "Cocokkan dengan definisi. Intersep empat dan gradien dua. Prediksi di luar rentang merupakan ekstrapolasi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis1",
+      "q": "Titik (4, 12) diamati saat model memberi ŷ = 3x − 1. Pilih dua pernyataan.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Prediksi sebelas dan aktual dua belas. Selisih aktual dikurangi prediksi positif.",
+      "o": [
+        [
+          "Prediksi 13",
+          "Cocokkan dengan definisi. Prediksi sebelas dan aktual dua belas. Selisih aktual dikurangi prediksi positif."
+        ],
+        [
+          "Residu +1",
+          ""
+        ],
+        [
+          "Residu −1",
+          "Periksa kembali. Prediksi sebelas dan aktual dua belas. Selisih aktual dikurangi prediksi positif."
+        ],
+        [
+          "Model meremehkan nilai aktual",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis2",
+      "q": "Data pemakaian air dan suhu berkorelasi positif. Pilih dua langkah sebelum membuat klaim sebab akibat.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Hubungan statistik dapat dipengaruhi faktor lain dan pencilan.",
+      "o": [
+        [
+          "Periksa pola dan pencilan diagram pencar",
+          ""
+        ],
+        [
+          "Langsung simpulkan suhu satu-satunya penyebab",
+          "Cocokkan dengan definisi. Hubungan statistik dapat dipengaruhi faktor lain dan pencilan."
+        ],
+        [
+          "Abaikan semua titik yang menyimpang",
+          "Periksa kembali. Hubungan statistik dapat dipengaruhi faktor lain dan pencilan."
+        ],
+        [
+          "Periksa kemungkinan faktor musim",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis3",
+      "q": "Pilih dua alasan meninjau ulang model garis lurus.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Struktur yang tersisa dalam residu atau kesalahan prediksi baru menunjukkan keterbatasan model.",
+      "o": [
+        [
+          "Gradien berupa pecahan",
+          "Cocokkan dengan definisi. Struktur yang tersisa dalam residu atau kesalahan prediksi baru menunjukkan keterbatasan model."
+        ],
+        [
+          "Residu membentuk lengkung yang jelas",
+          ""
+        ],
+        [
+          "Sumbu menggunakan satuan berbeda",
+          "Periksa kembali. Struktur yang tersisa dalam residu atau kesalahan prediksi baru menunjukkan keterbatasan model."
+        ],
+        [
+          "Prediksi gagal pada data baru",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim0",
+      "q": "Residu negatif berarti prediksi lebih besar dari nilai aktual.",
+      "a": "B",
+      "e": "Residu adalah aktual dikurangi prediksi."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim1",
+      "q": "Koefisien korelasi nol selalu berarti tidak terdapat hubungan apa pun.",
+      "a": "S",
+      "e": "Pola kuadratik simetris bisa memiliki korelasi linear nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim2",
+      "q": "Garis regresi kuadrat terkecil dengan intersep melalui titik pasangan rerata jika variasi x positif.",
+      "a": "B",
+      "e": "Intersep dipilih menjadi rerata y dikurangi gradien kali rerata x."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim3",
+      "q": "Prediksi dalam rentang data pasti sama dengan pengamatan.",
+      "a": "S",
+      "e": "Interpolasi model regresi tetap dapat memiliki residu."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi0",
+      "q": "Tinggi aktual bibit 15 cm. Prediksi 13,8 cm. Berapa residu dalam cm?",
+      "a": {
+        "accepted": [
+          "1.2"
+        ],
+        "numeric": 1.2,
+        "tolerance": 0.0001
+      },
+      "e": "Residu adalah aktual dikurangi prediksi."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi1",
+      "q": "Garis regresi melalui rerata (3, 9). Gradien 2,4. Tentukan intersepnya.",
+      "a": {
+        "accepted": [
+          "1.8"
+        ],
+        "numeric": 1.8,
+        "tolerance": 0.0001
+      },
+      "e": "Kurangi 9 dengan hasil 2,4 × 3."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi2",
+      "q": "Prediksi tinggi bibit mengikuti ŷ = 2,4t + 1,8. Berapa pertambahan prediksi dalam cm antara hari ke-2 dan ke-5?",
+      "a": {
+        "accepted": [
+          "7.2"
+        ],
+        "numeric": 7.2,
+        "tolerance": 0.0001
+      },
+      "e": "Tiga selang waktu masing-masing 2,4 cm."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi3",
+      "q": "Residu empat pengamatan adalah −1, 2, 0, −1 cm. Berapa jumlah kuadrat residu dalam cm²?",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kuadratkan sebelum menjumlahkan sehingga 1 + 4 + 0 + 1."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-rancang0",
+      "q": "Model tinggi ŷ = 2,4t + 1,8 dipasang dari hari 1 sampai 5. Bandingkan penggunaan untuk hari ketiga dan hari ke-30. Jelaskan cara memvalidasi prediksi jauh.",
+      "a": {
+        "model_answer": "Hari ketiga 9 cm di dalam data. Hari ke-30 memberi 73,8 cm di luar data dan pola pertumbuhan mungkin berubah. Kumpulkan data hari lanjutan, hitung residu, lalu nilai pola sebelum memakai prediksi jauh.",
+        "rubric": [
+          "Menghitung dua prediksi",
+          "Membedakan interpolasi dan ekstrapolasi",
+          "Menyebut risiko",
+          "Merancang pemeriksaan"
+        ]
+      },
+      "e": "Hari ketiga 9 cm di dalam data. Hari ke-30 memberi 73,8 cm di luar data dan pola pertumbuhan mungkin berubah. Kumpulkan data hari lanjutan, hitung residu, lalu nilai pola sebelum memakai prediksi jauh."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-rancang1",
+      "q": "Dua model memiliki residu A = (−1, 2, −1) dan B = (0, 3, −3). Tim memilih keduanya karena jumlah residu nol. Nilai dengan kuadrat terkecil dan sebut batasnya.",
+      "a": {
+        "model_answer": "Keduanya memiliki jumlah nol sebab tanda berlawanan saling meniadakan. Jumlah kuadrat A = 6 dan B = 18. A lebih cocok pada data ini, tetapi perlu data uji lain untuk membandingkan daya prediksi.",
+        "rubric": [
+          "Memeriksa jumlah",
+          "Menghitung dua jumlah kuadrat",
+          "Memilih model",
+          "Membedakan kecocokan dan prediksi"
+        ]
+      },
+      "e": "Keduanya memiliki jumlah nol sebab tanda berlawanan saling meniadakan. Jumlah kuadrat A = 6 dan B = 18. A lebih cocok pada data ini, tetapi perlu data uji lain untuk membandingkan daya prediksi."
+    }
+  ]
+}

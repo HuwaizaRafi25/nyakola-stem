@@ -1,0 +1,1427 @@
+{
+  "module": "M11-02",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-nol",
+      "q": "Matriks nol harus memiliki apa?",
+      "a": "C",
+      "e": "Setiap posisi nol.",
+      "o": [
+        [
+          "Total nol saja",
+          "Nilai dapat berlawanan."
+        ],
+        [
+          "Ordo persegi",
+          "Ukuran bebas."
+        ],
+        [
+          "Semua entri nol",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-seletak",
+      "q": "a₁₂=−2 dan b₁₂=5. Nilai (A−B)₁₂?",
+      "a": "C",
+      "e": "−2−5=−7.",
+      "o": [
+        [
+          "3",
+          "Itu jumlah."
+        ],
+        [
+          "7",
+          "Urutan terbalik."
+        ],
+        [
+          "-7",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-diag",
+      "q": "Posisi diagonal utama?",
+      "a": "A",
+      "e": "i=j.",
+      "o": [
+        [
+          "a₃₃",
+          ""
+        ],
+        [
+          "a₂₃",
+          "Indeks berbeda."
+        ],
+        [
+          "a₃₁",
+          "Indeks berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-sim",
+      "q": "[[1,x],[7,4]] simetris jika apa?",
+      "a": "B",
+      "e": "A=Aᵀ memberi x=7.",
+      "o": [
+        [
+          "x=1",
+          "Diagonal tidak menentukan."
+        ],
+        [
+          "x=7",
+          ""
+        ],
+        [
+          "x=4",
+          "Lihat posisi cermin."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-skala",
+      "q": "Kolom [2,−1] dikali −3. Entri kedua?",
+      "a": "A",
+      "e": "−3×−1=3.",
+      "o": [
+        [
+          "3",
+          ""
+        ],
+        [
+          "−6",
+          "Entri pertama."
+        ],
+        [
+          "−3",
+          "Dua tanda negatif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-baris",
+      "q": "Matriks 2×3 menyimpan kelas sebagai baris. Rata-rata kelas pertama diperoleh bagaimana?",
+      "a": "C",
+      "e": "Rata-rata memakai banyak nilai sebaris.",
+      "o": [
+        [
+          "Jumlah kolom pertama",
+          "Mencampur kelas."
+        ],
+        [
+          "Bagi dua",
+          "Ada tiga nilai."
+        ],
+        [
+          "Jumlah baris pertama dibagi tiga",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-ordo2",
+      "q": "Dua matriks dapat dijumlahkan jika apa?",
+      "a": "C",
+      "e": "Penjumlahan seletak.",
+      "o": [
+        [
+          "Keduanya persegi saja",
+          "Ukuran bisa berbeda."
+        ],
+        [
+          "Jumlah entri sama saja",
+          "Bentuk bisa berbeda."
+        ],
+        [
+          "Ordo sama",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-variabel",
+      "q": "[2a,5]=[8,b]. Pasangan a,b?",
+      "a": "C",
+      "e": "2a=8 dan b=5.",
+      "o": [
+        [
+          "8 dan 5",
+          "Bagi dua."
+        ],
+        [
+          "4 dan 8",
+          "b di kanan."
+        ],
+        [
+          "4 dan 5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-timbang",
+      "q": "Mengapa rata-rata dua baris bisa menyesatkan jika dipakai mewakili dua kelas berbeda jumlah siswa?",
+      "a": "C",
+      "e": "Gunakan jumlah siswa sebagai bobot rata-rata kelas.",
+      "o": [
+        [
+          "Matriks tak boleh berisi rata-rata",
+          "Boleh."
+        ],
+        [
+          "Baris selalu salah",
+          "Masalah ada pada bobot."
+        ],
+        [
+          "Bobot kelas berbeda",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-lapor",
+      "q": "Entri hilang dicatat nol pada laporan. Apa risikonya?",
+      "a": "C",
+      "e": "Nol menyatakan stok terukur kosong.",
+      "o": [
+        [
+          "Ordo berubah",
+          "Posisi tetap."
+        ],
+        [
+          "Selalu akurat",
+          "Tidak diketahui."
+        ],
+        [
+          "Hilang dianggap kosong",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-posisi",
+      "q": "A berordo 2×3. Pilih indeks sah.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Baris 1–2 dan kolom 1–3.",
+      "o": [
+        [
+          "(0,1)",
+          "Mulai satu."
+        ],
+        [
+          "(1,3)",
+          ""
+        ],
+        [
+          "(3,1)",
+          "Baris ketiga tidak ada."
+        ],
+        [
+          "(2,2)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-trans",
+      "q": "Pilih hal yang tetap setelah transpos.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Hanya posisi yang dipetakan ulang.",
+      "o": [
+        [
+          "Jumlah entri",
+          ""
+        ],
+        [
+          "Banyak baris selalu sama",
+          "Bisa berubah."
+        ],
+        [
+          "Semua posisi selalu sama",
+          "Indeks bertukar."
+        ],
+        [
+          "Jumlah seluruh nilai",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-sifat",
+      "q": "Pilih matriks simetris.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Kedua elemen luar diagonal cocok.",
+      "o": [
+        [
+          "[[1,2],[2,4]]",
+          ""
+        ],
+        [
+          "[[1,2],[3,1]]",
+          "2 berbeda 3."
+        ],
+        [
+          "[[0,1],[0,0]]",
+          "1 berbeda 0."
+        ],
+        [
+          "[[0,0],[0,1]]",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-ubah",
+      "q": "Nilai x di [[x,4],[3,x]] naik dua. Pilih akibat.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tiap baris punya satu x.",
+      "o": [
+        [
+          "Total naik empat",
+          ""
+        ],
+        [
+          "Setiap baris naik dua",
+          ""
+        ],
+        [
+          "Entri kanan atas naik",
+          "Tetap empat."
+        ],
+        [
+          "Kolom pertama tetap",
+          "x berubah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-netral",
+      "q": "Menambah matriks nol seordo mempertahankan nilai.",
+      "a": "B",
+      "e": "Setiap entri ditambah nol."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-tanda",
+      "q": "Matriks boleh memuat pecahan.",
+      "a": "B",
+      "e": "Entri real mencakup pecahan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T1-urut",
+      "q": "Selisih A−B selalu sama dengan B−A untuk data real seordo.",
+      "a": "S",
+      "e": "Contoh [1]−[2]=[−1] berbeda dari [1]."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-jumlah",
+      "q": "Jumlah entri baris kedua [[1,2],[4,7]]?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.0001
+      },
+      "e": "4+7=11."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-dimensi",
+      "q": "Matriks 24 entri dengan tiga baris memiliki berapa kolom?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "24/3=8."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-naik",
+      "q": "Entri lama −3 berubah menjadi 8. Berapa perubahan bertanda?",
+      "a": {
+        "accepted": [
+          "11"
+        ],
+        "numeric": 11.0,
+        "tolerance": 0.0001
+      },
+      "e": "8−(−3)=11."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-total",
+      "q": "Total nilai A adalah 7. Total nilai −2A?",
+      "a": {
+        "accepted": [
+          "-14"
+        ],
+        "numeric": -14.0,
+        "tolerance": 0.0001
+      },
+      "e": "Semua suku dikali −2."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-teliti",
+      "q": "Dua tabel stok sama total. Beri contoh selisih yang tersembunyi dan cara audit.",
+      "a": {
+        "model_answer": "[2,4] dan [3,3] sama-sama enam. Setelah label disamakan, kurangi seletak sehingga tampak −1 dan +1.",
+        "rubric": [
+          "Contoh",
+          "Total",
+          "Selisih",
+          "Audit"
+        ]
+      },
+      "e": "[2,4] dan [3,3] sama-sama enam. Setelah label disamakan, kurangi seletak sehingga tampak −1 dan +1."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-buat",
+      "q": "Rancang tabel dua cabang dan tiga jenis barang, lalu jelaskan cara menghitung stok jenis kedua.",
+      "a": {
+        "model_answer": "Baris utara dan selatan, kolom buku, pena, map. [[2,4,6],[1,3,5]] memberi pena 4+3=7.",
+        "rubric": [
+          "Ukuran",
+          "Label",
+          "Isi",
+          "Total"
+        ]
+      },
+      "e": "Baris utara dan selatan, kolom buku, pena, map. [[2,4,6],[1,3,5]] memberi pena 4+3=7."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-unit",
+      "q": "Tiga buku harga 5 dan dua pena harga 2. Total?",
+      "a": "C",
+      "e": "15+4=19.",
+      "o": [
+        [
+          "9",
+          "Kuantitas terabaikan."
+        ],
+        [
+          "25",
+          "Harga berbeda."
+        ],
+        [
+          "19",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-ordo2",
+      "q": "Hasil baris 1×4 kali kolom 4×1?",
+      "a": "B",
+      "e": "Satu hasil kali titik.",
+      "o": [
+        [
+          "4×4",
+          "Itu urutan balik."
+        ],
+        [
+          "1×1",
+          ""
+        ],
+        [
+          "1×4",
+          "Kolom kanan satu."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-baris",
+      "q": "Baris kedua A nol. Apa yang pasti pada AB?",
+      "a": "A",
+      "e": "Setiap suku dari baris itu nol.",
+      "o": [
+        [
+          "Baris kedua nol",
+          ""
+        ],
+        [
+          "Kolom kedua nol",
+          "Yang dipilih baris."
+        ],
+        [
+          "Semua nol",
+          "Baris lain bebas."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-pilih",
+      "q": "[0,1] kali kolom [7,9]?",
+      "a": "A",
+      "e": "0+9=9.",
+      "o": [
+        [
+          "9",
+          ""
+        ],
+        [
+          "16",
+          "Koefisien pertama nol."
+        ],
+        [
+          "7",
+          "Memilih kedua."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kalkulasi",
+      "q": "Kolom pertama B dilipat dua. Apa akibat pada AB?",
+      "a": "A",
+      "e": "Setiap suku kolom itu berlipat.",
+      "o": [
+        [
+          "Kolom pertama dilipat dua",
+          ""
+        ],
+        [
+          "Semua kolom berlipat",
+          "Kolom lain tetap."
+        ],
+        [
+          "Baris pertama berubah saja",
+          "Semua baris bertemu kolom itu."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-negatif",
+      "q": "[−1,−3] kali kolom [2,−2]?",
+      "a": "B",
+      "e": "−2+6=4.",
+      "o": [
+        [
+          "−8",
+          "Negatif kali negatif positif."
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "8",
+          "Suku awal negatif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-skalar",
+      "q": "Operasi 3A berarti apa?",
+      "a": "A",
+      "e": "Perkalian skalar.",
+      "o": [
+        [
+          "Kalikan tiap entri tiga",
+          ""
+        ],
+        [
+          "Pangkat tiga",
+          "Tidak ada eksponen."
+        ],
+        [
+          "Tambah tiga",
+          "Ini faktor."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-produksi",
+      "q": "Tabel 5 toko × 3 produk dikali 3 produk × 2 harga musiman menghasilkan apa?",
+      "a": "A",
+      "e": "Ukuran 5×2.",
+      "o": [
+        [
+          "Biaya per toko per musim",
+          ""
+        ],
+        [
+          "Produk per harga",
+          "Produk dijumlahkan."
+        ],
+        [
+          "Total satu angka",
+          "Ada sepuluh hasil."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kuadrat",
+      "q": "A diagonal dengan diagonal 2,3. Diagonal A²?",
+      "a": "A",
+      "e": "Kuadratkan tiap unsur diagonal matriks diagonal.",
+      "o": [
+        [
+          "4 dan 9",
+          ""
+        ],
+        [
+          "4 dan 6",
+          "Itu 2A."
+        ],
+        [
+          "2 dan 3",
+          "Bukan identitas."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji",
+      "q": "Menguji AB=BA hanya dengan I dan A. Apa kekurangan?",
+      "a": "C",
+      "e": "Identitas berkomutasi dengan semua matriks seordo.",
+      "o": [
+        [
+          "I tidak bisa dikalikan",
+          "Bisa jika ukuran sesuai."
+        ],
+        [
+          "Selalu cukup",
+          "Belum mencakup pasangan lain."
+        ],
+        [
+          "I khusus karena netral",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-pasangan",
+      "q": "Pilih pasangan ukuran sah.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Ukuran dalam sama.",
+      "o": [
+        [
+          "(2×3)(2×3)",
+          "Tiga berbeda dua."
+        ],
+        [
+          "(1×2)(1×2)",
+          "Dua berbeda satu."
+        ],
+        [
+          "(3×3)(3×1)",
+          ""
+        ],
+        [
+          "(2×1)(1×4)",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-hasil",
+      "q": "Pilih baris yang jika dikali kolom [1,2] memberi 5.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Jumlahkan entri pertama dan dua kali entri kedua.",
+      "o": [
+        [
+          "[1,2]",
+          ""
+        ],
+        [
+          "[2,1]",
+          "Empat."
+        ],
+        [
+          "[1,3]",
+          "Tujuh."
+        ],
+        [
+          "[3,1]",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-linear",
+      "q": "Pilih persamaan umum untuk ukuran sesuai.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Distributif dan asosiatif berlaku.",
+      "o": [
+        [
+          "A(B+C)=AB+AC",
+          ""
+        ],
+        [
+          "A²=2A",
+          "Contoh I gagal."
+        ],
+        [
+          "(AB)C=A(BC)",
+          ""
+        ],
+        [
+          "AB=BA",
+          "Urutan penting."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-stok",
+      "q": "Pilih cara menaikkan 3x−2y sebanyak enam.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Perhatikan tanda koefisien.",
+      "o": [
+        [
+          "Naikkan x dua",
+          ""
+        ],
+        [
+          "Turunkan y tiga",
+          ""
+        ],
+        [
+          "Naikkan y tiga",
+          "Turun enam."
+        ],
+        [
+          "Turunkan x dua",
+          "Turun enam."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-kuat",
+      "q": "Semua matriks persegi dapat dikuadratkan.",
+      "a": "B",
+      "e": "Ukuran dalam cocok."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T2-sim",
+      "q": "Jika AB sah maka BA selalu sah.",
+      "a": "S",
+      "e": "2×3 dan 3×4 hanya sah urutan awal."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-netral",
+      "q": "Identitas memiliki satu pada semua posisi.",
+      "a": "S",
+      "e": "Di luar diagonal nol untuk ukuran di atas satu."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-produk",
+      "q": "[2,0,−1] kali kolom [5,8,6]?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.0001
+      },
+      "e": "10−6=4."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-faktor",
+      "q": "Jika 3x−4=11 tentukan harga x.",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "15 dibagi tiga."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-lebar",
+      "q": "AB berordo 7×6. Berapa banyak kolom B?",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6.0,
+        "tolerance": 0.0001
+      },
+      "e": "Ukuran kolom diwarisi B."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-panjang",
+      "q": "Berapa perkalian skalar untuk satu entri (2×5)(5×3) dengan cara langsung?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Setiap pasangan sepanjang lima dikalikan."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-cek2",
+      "q": "Bantah klaim AB nol berarti salah satu faktor nol dengan baris dan kolom tak nol.",
+      "a": {
+        "model_answer": "Baris [2,1] dan kolom [1,−2] cocok dan tak nol. Produk 2−2=0 membantah klaim.",
+        "rubric": [
+          "Dimensi",
+          "Contoh",
+          "Hitungan",
+          "Kesimpulan"
+        ]
+      },
+      "e": "Baris [2,1] dan kolom [1,−2] cocok dan tak nol. Produk 2−2=0 membantah klaim."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-rancang",
+      "q": "Rancang dua nota untuk dua jenis barang dengan biaya sama dan kuantitas berbeda. Buktikan dengan matriks.",
+      "a": {
+        "model_answer": "Harga kolom [2,3] ribu dan nota [[3,1],[0,3]] menghasilkan kolom [9,9] karena 6+3=9 dan 0+9=9.",
+        "rubric": [
+          "Harga",
+          "Nota",
+          "Perkalian",
+          "Interpretasi"
+        ]
+      },
+      "e": "Harga kolom [2,3] ribu dan nota [[3,1],[0,3]] menghasilkan kolom [9,9] karena 6+3=9 dan 0+9=9."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-identitas",
+      "q": "Determinan I₂?",
+      "a": "B",
+      "e": "1×1−0=1.",
+      "o": [
+        [
+          "0",
+          "Dua entri satu."
+        ],
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          "Itu jumlah diagonal."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-luas",
+      "q": "Luas bayangan persegi satuan jika determinan −8?",
+      "a": "B",
+      "e": "Ambil nilai mutlak.",
+      "o": [
+        [
+          "−8",
+          "Luas nonnegatif."
+        ],
+        [
+          "8",
+          ""
+        ],
+        [
+          "64",
+          "Tidak dikuadratkan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-baris",
+      "q": "Menukar dua baris 2×2 mengubah determinan bagaimana?",
+      "a": "A",
+      "e": "ad−bc menjadi bc−ad.",
+      "o": [
+        [
+          "Berganti tanda",
+          ""
+        ],
+        [
+          "Selalu tetap",
+          "Suku silang bertukar."
+        ],
+        [
+          "Menjadi nol",
+          "Baris belum tentu sama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-segitiga",
+      "q": "Determinan [[3,9],[0,4]]?",
+      "a": "B",
+      "e": "12−0=12.",
+      "o": [
+        [
+          "21",
+          "Angka sembilan dikali nol."
+        ],
+        [
+          "12",
+          ""
+        ],
+        [
+          "−12",
+          "Urutan salah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-sejajar",
+      "q": "Kedua kolom sebanding. Bentuk bayangan persegi?",
+      "a": "B",
+      "e": "Bayangan hanya garis atau titik.",
+      "o": [
+        [
+          "Luas satu",
+          "Dua arah tidak bebas."
+        ],
+        [
+          "Luas nol",
+          ""
+        ],
+        [
+          "Selalu segitiga",
+          "Arah sejajar."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-skala",
+      "q": "det A=3 untuk 2×2. det(2A)?",
+      "a": "C",
+      "e": "Setiap hasil kali mendapat faktor empat.",
+      "o": [
+        [
+          "6",
+          "Dua baris dikali dua."
+        ],
+        [
+          "3",
+          "Skala berubah."
+        ],
+        [
+          "12",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-pembagi",
+      "q": "Pembagi adjoin dalam rumus invers?",
+      "a": "C",
+      "e": "A kali adjoin memberi det A kali I.",
+      "o": [
+        [
+          "Ordo",
+          "Hanya ukuran."
+        ],
+        [
+          "Jumlah entri",
+          "Bukan faktor identitas."
+        ],
+        [
+          "Determinan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-terbalik",
+      "q": "Jika AB=I untuk matriks persegi real, mungkinkah A singular?",
+      "a": "C",
+      "e": "det A kali det B harus satu.",
+      "o": [
+        [
+          "Selalu",
+          "Produk identitas invertibel."
+        ],
+        [
+          "Ya bila B nol",
+          "Produk akan nol."
+        ],
+        [
+          "Tidak",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-trans",
+      "q": "Jika det A=−3 berapa det Aᵀ?",
+      "a": "A",
+      "e": "Dua entri silang bertukar tetapi produknya sama.",
+      "o": [
+        [
+          "−3",
+          ""
+        ],
+        [
+          "1/3",
+          "Bukan invers."
+        ],
+        [
+          "3",
+          "Transpos tidak membalik tanda."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-saksi",
+      "q": "Mengapa dua nota dengan resep sebanding tak cukup menentukan dua harga real unik?",
+      "a": "A",
+      "e": "Determinan koefisien nol.",
+      "o": [
+        [
+          "Persamaan bergantung",
+          ""
+        ],
+        [
+          "Ada dua baris",
+          "Dua baris boleh independen."
+        ],
+        [
+          "Ada dua harga",
+          "Bisa dipecahkan bila bebas."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-nonsing",
+      "q": "Pilih determinan yang memungkinkan invers.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Keduanya tak nol.",
+      "o": [
+        [
+          "−1",
+          ""
+        ],
+        [
+          "0",
+          "Singular."
+        ],
+        [
+          "2−2",
+          "Nol."
+        ],
+        [
+          "0,01",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-mat",
+      "q": "Pilih matriks tanpa invers.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Ada baris sebanding atau nol.",
+      "o": [
+        [
+          "[[0,0],[2,1]]",
+          ""
+        ],
+        [
+          "[[1,0],[0,1]]",
+          "Determinan satu."
+        ],
+        [
+          "[[1,2],[3,6]]",
+          ""
+        ],
+        [
+          "[[0,2],[1,0]]",
+          "Determinan −2."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-setara",
+      "q": "Pilih operasi yang mempertahankan determinan 2×2.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Transpos dan penambahan baris lain menjaga selisih silang.",
+      "o": [
+        [
+          "Transpos",
+          ""
+        ],
+        [
+          "Tambah baris kedua ke baris pertama",
+          ""
+        ],
+        [
+          "Tukar dua baris",
+          "Tanda berubah."
+        ],
+        [
+          "Kali satu baris dengan tiga",
+          "Nilai ikut dikali tiga."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-periksa",
+      "q": "Pilih ciri produk matriks dengan inversnya.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Hasil identitas.",
+      "o": [
+        [
+          "Luar diagonal nol",
+          ""
+        ],
+        [
+          "Determinan nol",
+          "Identitas invertibel."
+        ],
+        [
+          "Semua entri satu",
+          "Identitas punya nol."
+        ],
+        [
+          "Diagonal utama satu",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-nol",
+      "q": "Matriks nol 2×2 mempunyai invers.",
+      "a": "S",
+      "e": "Perkalian dengan matriks nol memberi nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-sendiri",
+      "q": "Invers identitas adalah identitas.",
+      "a": "B",
+      "e": "I kali I memberi I."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T3-klaim",
+      "q": "Dua matriks berdeterminan sama pasti identik.",
+      "a": "S",
+      "e": "Diagonal 2,3 dan 1,6 sama-sama berdeterminan enam."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T3-luas2",
+      "q": "Determinan 1 menjamin luas terjaga tetapi bentuk bisa berubah.",
+      "a": "B",
+      "e": "Diagonal 2 dan 0,5 mengubah persegi menjadi persegi panjang."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-cari",
+      "q": "det [[2,3],[2,x]]=8. Tentukan x.",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "2x−6=8 memberi 7."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-pecahan",
+      "q": "Jika det A=4 maka berapa det inversnya?",
+      "a": {
+        "accepted": [
+          "0.25"
+        ],
+        "numeric": 0.25,
+        "tolerance": 0.0001
+      },
+      "e": "Produk determinan satu."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-bayang",
+      "q": "Luas awal 12 dan determinan −3. Luas akhir?",
+      "a": {
+        "accepted": [
+          "36"
+        ],
+        "numeric": 36.0,
+        "tolerance": 0.0001
+      },
+      "e": "12×3=36."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-entri",
+      "q": "Entri kiri atas invers [[1,2],[1,3]]?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Determinan satu sehingga pembilang tiga langsung dipakai."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-cek3",
+      "q": "Nilai klaim bahwa semua entri positif menjamin invers. Berikan bukti.",
+      "a": {
+        "model_answer": "Klaim salah. [[1,2],[2,4]] positif seluruhnya namun 4−4=0 sehingga singular.",
+        "rubric": [
+          "Klaim",
+          "Contoh",
+          "Hitungan",
+          "Kesimpulan"
+        ]
+      },
+      "e": "Klaim salah. [[1,2],[2,4]] positif seluruhnya namun 4−4=0 sehingga singular."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-desain",
+      "q": "Rancang dua resep berbeda berisi dua barang dengan determinan satu. Berikan invers dan cek produk.",
+      "a": {
+        "model_answer": "Pilih [[2,1],[1,1]]. Determinan 2−1=1. Invers [[1,−1],[−1,2]]. Produk memberi [[2−1,−2+2],[1−1,−1+2]]=I.",
+        "rubric": [
+          "Resep",
+          "Determinan",
+          "Invers",
+          "Produk"
+        ]
+      },
+      "e": "Pilih [[2,1],[1,1]]. Determinan 2−1=1. Invers [[1,−1],[−1,2]]. Produk memberi [[2−1,−2+2],[1−1,−1+2]]=I."
+    }
+  ]
+}

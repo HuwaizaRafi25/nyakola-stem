@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "life": "Sensor cahaya pada perangkat bisa memberi tegangan berbeda sesuai penerangan. Rangkaian menentukan apakah tegangan naik atau turun ketika cahaya bertambah.",
+      "sections": [
+        {
+          "h": "Tiga bagian dalam satu chip",
+          "p": [
+            "Pemroses mengikuti instruksi. Memori menyimpan program dan data. Jalur masukan dan keluaran menghubungkan mikrokontroler dengan lingkungan. ADC adalah salah satu periferal yang dapat memudahkan pembacaan sensor analog."
+          ]
+        },
+        {
+          "h": "Menghitung banyak kode",
+          "p": [
+            "Setiap bit menggandakan pilihan. Empat bit memberi 16 kemungkinan dari 0 sampai 15. Dengan delapan bit terdapat 256 kombinasi. Dua nilai ujung menyisakan 255 interval antarkode."
+          ]
+        },
+        {
+          "h": "Kuantisasi",
+          "p": [
+            "Pada pemetaan studio, jarak antartegangan wakil sebesar 5/255 V atau sekitar 19,6 mV. Dua masukan yang sangat dekat dapat diberi kode sama. Selisih antara tegangan awal dan wakilnya disebut galat kuantisasi."
+          ]
+        },
+        {
+          "h": "Resolusi dan akurasi",
+          "p": [
+            "Jumlah bit lebih besar memperkecil jarak antarkode bila rentang sama. Bias dan gangguan tetap mungkin. Periksa acuan dan bandingkan hasil dengan alat pembanding sebelum mempercayai digit tambahan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Berapa kode pada 2,5 V?",
+          "steps": [
+            "255 × 2,5/5 = 127,5.",
+            "Bulatkan ke atas untuk kasus setengah."
+          ],
+          "ans": "Kode 128."
+        },
+        {
+          "q": "Berapa tegangan wakil kode 153?",
+          "steps": [
+            "Gunakan persamaan balik V = 5N/255.",
+            "5 × 153/255 = 3."
+          ],
+          "ans": "Tegangan wakil 3 V."
+        }
+      ]
+    },
+    {
+      "life": "Papan jumlah pengunjung dapat tertinggal bila program jarang membaca tombol. Catat kebutuhan waktu tanggap sebelum menentukan selang.",
+      "sections": [
+        {
+          "h": "Inisialisasi",
+          "p": [
+            "Siapkan arah jalur dan nilai variabel sebelum pengulangan. Jika penghitung selalu diatur ke nol di awal tiap putaran, hitungannya tidak dapat terakumulasi."
+          ]
+        },
+        {
+          "h": "Periode nyata",
+          "p": [
+            "Dalam program yang menunggu sesudah pekerjaan selesai, durasi membaca dan mengolah ikut memperpanjang periode. Bila kerja 15 ms dan jeda 85 ms, jarak awal dua pekerjaan berurutan ialah 100 ms."
+          ]
+        },
+        {
+          "h": "Jadwal tanpa menahan alur",
+          "p": [
+            "Simpan waktu pembacaan terakhir. Pada setiap putaran, baca jam dan bandingkan selisih dengan periode. Saat belum waktunya, tugas lain dapat dilayani. Perhatikan satuan yang sama pada jam dan ambang."
+          ]
+        },
+        {
+          "h": "Mengukur keberhasilan",
+          "p": [
+            "Gunakan beberapa cap waktu, hitung selisih berurutan dan cari penyimpangan. Untuk enam cap terdapat lima selang. Jeda yang tidak seragam membuat frekuensi rata-rata saja kurang menjelaskan perilaku."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Cap waktu 20, 220, 420 ms. Berapa periode rata-rata?",
+          "steps": [
+            "Rentang 420 − 20 = 400 ms.",
+            "Dua selang, bagi dua."
+          ],
+          "ans": "Periode 200 ms."
+        },
+        {
+          "q": "Berapa jeda untuk periode 250 ms jika pemrosesan 30 ms?",
+          "steps": [
+            "Total = kerja + jeda.",
+            "250 − 30 = 220."
+          ],
+          "ans": "Jeda 220 ms."
+        }
+      ]
+    },
+    {
+      "life": "Tombol penambah skor pada lomba kelas seharusnya memberi satu poin per tekanan, meski jari menahan tombol selama beberapa putaran program.",
+      "sections": [
+        {
+          "h": "Memori lintas putaran",
+          "p": [
+            "Simpan penghitung saat inisialisasi. Pada tiap putaran, baca masukan, bandingkan dengan keadaan lama, lalu simpan keadaan baru. Menyimpan sebelum membandingkan menghapus bukti peralihan."
+          ]
+        },
+        {
+          "h": "Pantulan kontak",
+          "p": [
+            "Tombol mekanis nyata bisa menghasilkan beberapa perubahan cepat saat ditekan sekali. Syarat stabil selama jangka tertentu dapat menyaring pantulan. Jangka terlalu panjang bisa melewatkan tekanan yang memang singkat."
+          ]
+        },
+        {
+          "h": "Servo dan sasaran",
+          "p": [
+            "Pengendali memilih posisi tujuan. Waktu mencapai sudut bergantung perangkat dan beban. Sudut perintah tidak membuktikan posisi tercapai sehingga diperlukan pengukuran jika posisi aktual penting."
+          ]
+        },
+        {
+          "h": "Pengujian berurutan",
+          "p": [
+            "Susun kasus tanpa tekanan, tekanan panjang, beberapa tekanan terpisah dan pengaturan ulang. Periksa penghitung dan keluaran setelah setiap kejadian agar letak kesalahan diketahui."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Hitungan awal dua, tombol lama nol dan data 1,1,0. Apa sudut akhir?",
+          "steps": [
+            "Peralihan pertama menambah satu.",
+            "Hitungan akhir tiga."
+          ],
+          "ans": "Target 90°."
+        },
+        {
+          "q": "Awalnya tombol dilepas. Data 1,0,1,0,1. Berapa tepi turun?",
+          "steps": [
+            "Periksa perubahan dari 1 ke 0.",
+            "Terjadi di posisi kedua dan keempat."
+          ],
+          "ans": "Dua tepi turun."
+        }
+      ]
+    }
+  ]
+}

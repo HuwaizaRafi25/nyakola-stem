@@ -1,0 +1,1427 @@
+{
+  "module": "T11-04",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji10",
+      "q": "Komponen yang meneruskan laporan jaringan lokal disebut apa?",
+      "a": "B",
+      "e": "Gerbang menjembatani jaringan.",
+      "o": [
+        [
+          "Termometer",
+          "Membaca suhu."
+        ],
+        [
+          "Gerbang",
+          ""
+        ],
+        [
+          "Aktuator",
+          "Menjalankan aksi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji11",
+      "q": "Waktu pengambilan diperlukan untuk apa?",
+      "a": "B",
+      "e": "Kirim dapat tertunda.",
+      "o": [
+        [
+          "Menambah presisi sensor",
+          "Jam tidak mengubah resolusi."
+        ],
+        [
+          "Menempatkan data pada waktu kejadian",
+          ""
+        ],
+        [
+          "Mengecilkan byte otomatis",
+          "Tidak ada jaminan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji12",
+      "q": "Lima stasiun masing-masing 300 byte per menit. Berapa total muatan per menit?",
+      "a": "B",
+      "e": "5 × 300.",
+      "o": [
+        [
+          "305 byte",
+          "Satuan berbeda."
+        ],
+        [
+          "1500 byte",
+          ""
+        ],
+        [
+          "60 byte",
+          "Harus dijumlahkan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji13",
+      "q": "Ada 30 pesan tetapi isi wajib hanya hujan maksimum per menit. Apa pilihan hemat?",
+      "a": "B",
+      "e": "Memenuhi tujuan dengan lebih sedikit laporan.",
+      "o": [
+        [
+          "Kirim nilai terakhir saja",
+          "Belum tentu maksimum."
+        ],
+        [
+          "Hitung maksimum lokal dan kirim ringkasan",
+          ""
+        ],
+        [
+          "Hapus pengukuran",
+          "Maksimum hilang."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji14",
+      "q": "Periode 0,5 s. Berapa frekuensi nominal?",
+      "a": "B",
+      "e": "1/0,5.",
+      "o": [
+        [
+          "5 Hz",
+          "Bukan kebalikan."
+        ],
+        [
+          "2 Hz",
+          ""
+        ],
+        [
+          "0,5 Hz",
+          "Itu periode."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji15",
+      "q": "Setiap pesan diberi identitas stasiun. Apa manfaat utama saat dua alat berbagi penerima?",
+      "a": "C",
+      "e": "Menghindari pencampuran data.",
+      "o": [
+        [
+          "Menghapus latensi",
+          "Identitas tidak mempercepat."
+        ],
+        [
+          "Menambah akurasi fisik",
+          "Tidak mengubah sensor."
+        ],
+        [
+          "Membedakan sumber",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji16",
+      "q": "Pengiriman tiap 3 s mulai t=0. Mana waktu pengiriman yang sah?",
+      "a": "A",
+      "e": "Kelipatan tiga.",
+      "o": [
+        [
+          "21 s",
+          ""
+        ],
+        [
+          "20 s",
+          "Tidak habis dibagi tiga."
+        ],
+        [
+          "22 s",
+          "Bukan kelipatan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji17",
+      "q": "Laporan digabung menjadi satu paket per menit. Apa konsekuensi pada bacaan pertama?",
+      "a": "B",
+      "e": "Harus menunggu penggabungan.",
+      "o": [
+        [
+          "Selalu lebih segar",
+          "Ada waktu tunggu."
+        ],
+        [
+          "Menunggu pengiriman lebih lama",
+          ""
+        ],
+        [
+          "Selalu hilang",
+          "Dapat disimpan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji18",
+      "q": "Mana lebih besar, 1 kB desimal atau 900 byte?",
+      "a": "C",
+      "e": "1000 byte melebihi 900.",
+      "o": [
+        [
+          "Sama",
+          "Selisih 100."
+        ],
+        [
+          "900 byte",
+          "Abaikan awalan."
+        ],
+        [
+          "1 kB",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji19",
+      "q": "Jadwal tiap 6 s, penerima mencatat 8 dari 10 laporan. Apa kesimpulan aman?",
+      "a": "C",
+      "e": "Belum tahu penyebabnya.",
+      "o": [
+        [
+          "Semua hilang",
+          "Delapan diterima."
+        ],
+        [
+          "Dua sensor rusak",
+          "Hanya satu stasiun pun bisa terjadi."
+        ],
+        [
+          "Dua laporan belum tercatat",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji20",
+      "q": "Dua laporan suhu dari satu stasiun berisi angka 30 dan 24 tanpa keterangan, tiba dalam urutan yang mungkin tertukar. Pilih dua kolom yang dibutuhkan untuk menafsirkan tren.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Keduanya memberi konteks.",
+      "o": [
+        [
+          "Warna logo",
+          "Bukan data ukur."
+        ],
+        [
+          "Harga casing",
+          "Tidak relevan."
+        ],
+        [
+          "Cap waktu",
+          ""
+        ],
+        [
+          "Satuan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji21",
+      "q": "Apa yang dapat memperbesar lalu lintas walau muatan utama tetap?",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Keduanya menambah byte.",
+      "o": [
+        [
+          "Kecerahan layar",
+          "Tidak otomatis menambah pesan."
+        ],
+        [
+          "Pengantar tambahan",
+          ""
+        ],
+        [
+          "Mengubah warna tombol lokal",
+          "Hanya UI."
+        ],
+        [
+          "Pesan ulang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji22",
+      "q": "Pilih dua jadwal dengan maksimal 15 pesan per menit, interval membagi semenit.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "15 dan 10 pesan.",
+      "o": [
+        [
+          "3 s",
+          "20 pesan."
+        ],
+        [
+          "2 s",
+          "30 pesan."
+        ],
+        [
+          "4 s",
+          ""
+        ],
+        [
+          "6 s",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji23",
+      "q": "Pilih dua data relevan untuk menilai biaya muatan berkala per jam.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Jumlah dan ukuran menentukan total.",
+      "o": [
+        [
+          "Selang kirim",
+          ""
+        ],
+        [
+          "Tinggi meja",
+          "Tidak terkait."
+        ],
+        [
+          "Ukuran laporan",
+          ""
+        ],
+        [
+          "Warna sensor",
+          "Tidak menentukan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji24",
+      "q": "Menggandakan interval selalu menggandakan jumlah laporan per jam.",
+      "a": "S",
+      "e": "Frekuensi justru turun."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji25",
+      "q": "Muatan 10 byte berisi 80 bit.",
+      "a": "B",
+      "e": "Sepuluh kali delapan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji26",
+      "q": "Pembacaan dan pengiriman boleh mempunyai jadwal berbeda.",
+      "a": "B",
+      "e": "Data lokal dapat diringkas."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji27",
+      "q": "Berapa pesan tiap jam untuk interval 30 sekon?",
+      "a": {
+        "accepted": [
+          "120"
+        ],
+        "numeric": 120.0,
+        "tolerance": 0.0001
+      },
+      "e": "3600/30."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji28",
+      "q": "Dalam 30 laporan terdapat 900 byte muatan. Berapa byte per laporan seragam?",
+      "a": {
+        "accepted": [
+          "30"
+        ],
+        "numeric": 30.0,
+        "tolerance": 0.0001
+      },
+      "e": "900/30."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji29",
+      "q": "Satu laporan tiap 5 s dengan 4 byte pengantar. Berapa byte pengantar per menit?",
+      "a": {
+        "accepted": [
+          "48"
+        ],
+        "numeric": 48.0,
+        "tolerance": 0.0001
+      },
+      "e": "12 × 4."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji30",
+      "q": "Anggaran 200 byte per menit dengan 20 byte tiap pesan. Berapa interval minimum seragam dalam sekon untuk laju rata-rata itu?",
+      "a": {
+        "accepted": [
+          "6"
+        ],
+        "numeric": 6.0,
+        "tolerance": 0.0001
+      },
+      "e": "Sepuluh pesan per menit memberi 6 s."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji31",
+      "q": "Bandingkan dua strategi untuk mendeteksi suhu tertinggi saat bandwidth terbatas. Bacaan tiap sekon, laporan tiap menit.",
+      "a": {
+        "model_answer": "Mengirim nilai terakhir mudah tetapi bisa kehilangan puncak. Simpan maksimum dari 60 bacaan dan waktunya lalu kirim. Puncak di antara sampel tetap dapat terlewat.",
+        "rubric": [
+          "Dua strategi",
+          "Risiko sampel akhir",
+          "Maksimum lokal",
+          "Keterbatasan"
+        ]
+      },
+      "e": "Mengirim nilai terakhir mudah tetapi bisa kehilangan puncak. Simpan maksimum dari 60 bacaan dan waktunya lalu kirim. Puncak di antara sampel tetap dapat terlewat."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji32",
+      "q": "Nilai kelayakan jadwal 4 s dengan batas 400 byte per menit. Tiap laporan 20 byte ditambah pengantar 10. Beri alternatif.",
+      "a": {
+        "model_answer": "Ada 15 pesan × 30 = 450 byte. Batas terlampaui. Jadwal 5 s memberi 12 × 30 = 360 byte per menit sebelum pengulangan.",
+        "rubric": [
+          "Jumlah pesan",
+          "Total byte",
+          "Evaluasi batas",
+          "Alternatif"
+        ]
+      },
+      "e": "Ada 15 pesan × 30 = 450 byte. Batas terlampaui. Jadwal 5 s memberi 12 × 30 = 360 byte per menit sebelum pengulangan."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji10",
+      "q": "Mana syarat penolakan dalam model studio?",
+      "a": "A",
+      "e": "Masih muat jika sama.",
+      "o": [
+        [
+          "N lebih dari 4",
+          ""
+        ],
+        [
+          "N minimal 4",
+          "Empat masih muat."
+        ],
+        [
+          "N kurang dari 4",
+          "Masih kosong."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji11",
+      "q": "Antrean memuat tiga pesan. Satu diambil dan dua diterima. Berapa isi akhir?",
+      "a": "B",
+      "e": "3 − 1 + 2.",
+      "o": [
+        [
+          "6",
+          "Menghitung keluar sebagai masuk."
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "2",
+          "Lupa tambahan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji12",
+      "q": "Enam pesan ditolak dari 30. Persentase penolakan?",
+      "a": "B",
+      "e": "6/30 dikali 100.",
+      "o": [
+        [
+          "6%",
+          "Jumlah bukan persen."
+        ],
+        [
+          "20%",
+          ""
+        ],
+        [
+          "80%",
+          "Itu penerimaan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji13",
+      "q": "Mengapa urutan penerimaan dapat berbeda dari waktu pengukuran?",
+      "a": "B",
+      "e": "Pesan belakangan dapat mendahului.",
+      "o": [
+        [
+          "FIFO mengubah waktu ukur",
+          "Hanya mengatur layanan."
+        ],
+        [
+          "Lama perjalanan berbeda",
+          ""
+        ],
+        [
+          "Sensor selalu rusak",
+          "Tidak perlu kerusakan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji14",
+      "q": "Setiap pesan memakai 12 byte. Kapasitas empat pesan membutuhkan muatan maksimum berapa?",
+      "a": "A",
+      "e": "12 × 4.",
+      "o": [
+        [
+          "48 byte",
+          ""
+        ],
+        [
+          "3 byte",
+          "Harus dikali."
+        ],
+        [
+          "16 byte",
+          "Beda satuan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji15",
+      "q": "Laju 7 pesan per sekon dan layanan 5 per sekon terus berlangsung. Apa dampak jangka panjang pada ruang terbatas?",
+      "a": "C",
+      "e": "Masuk melebihi keluar.",
+      "o": [
+        [
+          "Selalu kosong",
+          "Layanan tertinggal."
+        ],
+        [
+          "Semua langsung hilang",
+          "Ada ruang awal."
+        ],
+        [
+          "Antrean akhirnya penuh",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji16",
+      "q": "Antrean awal kosong. Tiga pesan per sekon selama 2 sekon tanpa layanan. Kapasitas minimum agar semua muat?",
+      "a": "C",
+      "e": "3 × 2.",
+      "o": [
+        [
+          "3",
+          "Hanya satu sekon."
+        ],
+        [
+          "5",
+          "Kurang satu."
+        ],
+        [
+          "6",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji17",
+      "q": "Empat pesan diterima di studio. Dapatkah kita memastikan tidak ada yang ditolak?",
+      "a": "A",
+      "e": "Empat atau lebih memberi hasil sama.",
+      "o": [
+        [
+          "Belum, perlu jumlah tiba",
+          ""
+        ],
+        [
+          "Ya karena penuh",
+          "Bisa ada tambahan."
+        ],
+        [
+          "Pasti ditolak dua",
+          "N belum diketahui."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji18",
+      "q": "Pesan bernomor 1 hingga 5 masuk berurutan ke antrean kosong dua tempat tanpa layanan. Mana dipertahankan?",
+      "a": "C",
+      "e": "Kedatangan akhir ditolak.",
+      "o": [
+        [
+          "1 dan 5",
+          "Tidak mengikuti kebijakan."
+        ],
+        [
+          "4 dan 5",
+          "Itu mengganti terlama."
+        ],
+        [
+          "1 dan 2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji19",
+      "q": "Dua alat mencatat hitungan diterima sama. Apa lagi yang dibutuhkan untuk membandingkan proporsi keberhasilan?",
+      "a": "A",
+      "e": "Pembagi bisa berbeda.",
+      "o": [
+        [
+          "Jumlah tiba masing-masing",
+          ""
+        ],
+        [
+          "Warna ikon",
+          "Tidak relevan."
+        ],
+        [
+          "Nama petugas",
+          "Tidak menunjukkan proporsi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji20",
+      "q": "Pilih dua kelompok yang muat tanpa penolakan pada gerbang kosong studio.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Keduanya paling banyak empat.",
+      "o": [
+        [
+          "7 pesan",
+          "Tiga ditolak."
+        ],
+        [
+          "4 pesan",
+          ""
+        ],
+        [
+          "3 pesan",
+          ""
+        ],
+        [
+          "5 pesan",
+          "Satu ditolak."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji21",
+      "q": "Enam pesan datang sekaligus di studio. Pilih hasil tepat.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Empat slot diisi.",
+      "o": [
+        [
+          "Enam ditampilkan pasti",
+          "Belum dilayani."
+        ],
+        [
+          "Empat tersimpan",
+          ""
+        ],
+        [
+          "Dua ditolak",
+          ""
+        ],
+        [
+          "Dua tempat tersisa",
+          "Sudah penuh."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji22",
+      "q": "Pilih dua langkah menghadapi lonjakan berkala.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Keduanya membantu lonjakan terbatas.",
+      "o": [
+        [
+          "Gandakan kiriman serentak",
+          "Lonjakan membesar."
+        ],
+        [
+          "Matikan layanan permanen",
+          "Antrean menumpuk."
+        ],
+        [
+          "Sebar jadwal kirim",
+          ""
+        ],
+        [
+          "Tambah kapasitas yang memadai",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji23",
+      "q": "Gerbang menolak pesan baru meski kapasitas total melebihi ukuran kelompok. Data apa yang harus dibandingkan untuk memeriksa apakah sisa ruang penyebabnya?",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Kurangi isi dari kapasitas.",
+      "o": [
+        [
+          "Kapasitas total",
+          ""
+        ],
+        [
+          "Waktu pembuatan casing",
+          "Tidak berkaitan."
+        ],
+        [
+          "Isi antrean saat ini",
+          ""
+        ],
+        [
+          "ID pengguna",
+          "Tidak menentukan sisa."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji24",
+      "q": "Gerbang dengan empat tempat selalu menolak pesan keempat sejak kondisi kosong.",
+      "a": "S",
+      "e": "Pesan keempat masih muat jika belum ada layanan."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji25",
+      "q": "Jumlah diterima tidak dapat melebihi jumlah tiba untuk satu kelompok.",
+      "a": "B",
+      "e": "Penerimaan bagian dari kedatangan."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji26",
+      "q": "Dua alat dengan laju kirim sama pasti selalu menghasilkan lonjakan yang sama.",
+      "a": "S",
+      "e": "Fase kirim berpengaruh."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji27",
+      "q": "Sepuluh pesan tiba, tiga ditolak. Berapa diterima?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "10 − 3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji28",
+      "q": "Antrean berisi 15 pesan dan dibaca 3 per sekon tanpa kiriman baru. Berapa sekon untuk kosong?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "15/3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji29",
+      "q": "Kapasitas 12, terisi 9. Berapa persen yang kosong?",
+      "a": {
+        "accepted": [
+          "25"
+        ],
+        "numeric": 25.0,
+        "tolerance": 0.0001
+      },
+      "e": "3 dari 12."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji30",
+      "q": "Layanan 4 pesan per putaran untuk 18 pesan. Berapa putaran minimum?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Empat putaran hanya 16."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji31",
+      "q": "Rancang jadwal dua kelompok untuk delapan laporan di studio tanpa penolakan. Beri syarat dan risiko.",
+      "a": {
+        "model_answer": "Kirim empat lalu tunggu semua empat diambil sebelum empat sisanya. Keduanya masuk ke empat slot kosong. Bila hanya tiga diambil maka satu laporan kedua ditolak.",
+        "rubric": [
+          "Ukuran kelompok",
+          "Saat layanan",
+          "Bukti muat",
+          "Risiko"
+        ]
+      },
+      "e": "Kirim empat lalu tunggu semua empat diambil sebelum empat sisanya. Keduanya masuk ke empat slot kosong. Bila hanya tiga diambil maka satu laporan kedua ditolak."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji32",
+      "q": "Dua kebijakan saat penuh diuji pada A,B,C,D,E dengan kapasitas tiga. Bandingkan bila tujuan memantau keadaan terkini.",
+      "a": {
+        "model_answer": "Menolak baru menyisakan A,B,C. Mengganti terlama menyisakan C,D,E. Pilihan kedua mempertahankan data lebih baru bila urutan waktu sama tetapi menghapus sejarah awal.",
+        "rubric": [
+          "Hasil tolak baru",
+          "Hasil ganti lama",
+          "Pilihan",
+          "Kerugian"
+        ]
+      },
+      "e": "Menolak baru menyisakan A,B,C. Mengganti terlama menyisakan C,D,E. Pilihan kedua mempertahankan data lebih baru bila urutan waktu sama tetapi menghapus sejarah awal."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji10",
+      "q": "Jika U = 5 s pada model, berapa L?",
+      "a": "C",
+      "e": "5 − 2.",
+      "o": [
+        [
+          "7 s",
+          "Arah balik salah."
+        ],
+        [
+          "5 s",
+          "Abaikan tunggu."
+        ],
+        [
+          "3 s",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji11",
+      "q": "Dua menit sejak pengukuran setara berapa sekon?",
+      "a": "A",
+      "e": "2 × 60.",
+      "o": [
+        [
+          "120",
+          ""
+        ],
+        [
+          "60",
+          "Satu menit."
+        ],
+        [
+          "200",
+          "Menit bukan 100 s."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji12",
+      "q": "Jam pengirim tertinggal 3 s. Jika selisih tampak 10 s, berapa umur sebenarnya?",
+      "a": "C",
+      "e": "Waktu ukur sebenarnya tiga sekon lebih maju.",
+      "o": [
+        [
+          "10 s",
+          "Belum dikoreksi."
+        ],
+        [
+          "13 s",
+          "Tanda koreksi salah."
+        ],
+        [
+          "7 s",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji13",
+      "q": "Pesan paling segar dari tiga umur 8, 6, 4 s mana?",
+      "a": "B",
+      "e": "Umur paling kecil.",
+      "o": [
+        [
+          "8 s",
+          "Terlama."
+        ],
+        [
+          "4 s",
+          ""
+        ],
+        [
+          "6 s",
+          "Itu batas."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji14",
+      "q": "Jam diperiksa 15 s sesudah data pertama tampil dengan umur 4 s. Tanpa pembaruan berapa umur sekarang?",
+      "a": "A",
+      "e": "Umur bertambah sesuai waktu.",
+      "o": [
+        [
+          "19 s",
+          ""
+        ],
+        [
+          "11 s",
+          "Umur tidak dikurangi."
+        ],
+        [
+          "4 s",
+          "Menganggap berhenti."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji15",
+      "q": "Mengapa data segar belum tentu akurat?",
+      "a": "B",
+      "e": "Umur hanya menilai waktu.",
+      "o": [
+        [
+          "Data selalu lama",
+          "Bertentangan syarat."
+        ],
+        [
+          "Sensor masih bisa bias",
+          ""
+        ],
+        [
+          "Pasti akurat",
+          "Abaikan kalibrasi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji16",
+      "q": "Perjalanan 4 s dan tunggu 3 s. Agar umur maksimal 6 s, berapa pengurangan minimum?",
+      "a": "A",
+      "e": "7 − 6.",
+      "o": [
+        [
+          "1 s",
+          ""
+        ],
+        [
+          "3 s",
+          "Bukan minimum."
+        ],
+        [
+          "0 s",
+          "Saat ini lewat batas."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji17",
+      "q": "A menyimpan suhu rata-rata kelas per jam, B menyimpan suhu dan nama setiap siswa. Untuk memantau suhu ruang per jam mana lebih sesuai?",
+      "a": "A",
+      "e": "Cukup memenuhi tujuan tanpa identitas.",
+      "o": [
+        [
+          "A",
+          ""
+        ],
+        [
+          "B selalu lebih baik",
+          "Data pribadi berlebih."
+        ],
+        [
+          "Keduanya harus memuat alamat",
+          "Tidak dibutuhkan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji18",
+      "q": "Sepuluh pesan, tiga melampaui batas. Persentase segar?",
+      "a": "B",
+      "e": "Tujuh dari sepuluh.",
+      "o": [
+        [
+          "7%",
+          "Tujuh adalah jumlah."
+        ],
+        [
+          "70%",
+          ""
+        ],
+        [
+          "30%",
+          "Itu lama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji19",
+      "q": "Internet putus dan angka terakhir tetap. Perubahan antarmuka paling tepat?",
+      "a": "B",
+      "e": "Mencegah salah tafsir.",
+      "o": [
+        [
+          "Perbesar angka saja",
+          "Tidak memberi konteks."
+        ],
+        [
+          "Tampilkan status koneksi dan umur",
+          ""
+        ],
+        [
+          "Reset waktu setiap detik",
+          "Menutupi data lama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-uji20",
+      "q": "Pilih kondisi yang memenuhi batas studio.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Umur 4 dan 6 s.",
+      "o": [
+        [
+          "Perjalanan 2 s",
+          ""
+        ],
+        [
+          "Perjalanan 5 s",
+          "Umur 7 s."
+        ],
+        [
+          "Perjalanan 6 s",
+          "Umur 8 s."
+        ],
+        [
+          "Perjalanan 4 s",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji21",
+      "q": "Apa yang dapat memperbesar umur sebelum angka terlihat?",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Keduanya menambah penantian.",
+      "o": [
+        [
+          "Mengubah warna tanpa jeda",
+          "Tidak menambah waktu."
+        ],
+        [
+          "Tampilan lambat diperbarui",
+          ""
+        ],
+        [
+          "Mengganti satuan seketika",
+          "Tanpa durasi tambahan."
+        ],
+        [
+          "Antrean panjang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji22",
+      "q": "Pilih langkah untuk menjaga privasi saat mencatat suhu sekolah.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Kurangi paparan tak perlu.",
+      "o": [
+        [
+          "Simpan identitas selamanya",
+          "Tidak sesuai kebutuhan."
+        ],
+        [
+          "Terbitkan kontak pribadi",
+          "Tidak relevan."
+        ],
+        [
+          "Batasi akses data rinci",
+          ""
+        ],
+        [
+          "Gunakan kode stasiun tanpa identitas siswa",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji23",
+      "q": "Dua stasiun menunjukkan angka berbeda untuk peristiwa yang diklaim serentak. Pilih dua pemeriksaan sebelum menganggap salah satu alat rusak.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Penting agar data sebanding.",
+      "o": [
+        [
+          "Samakan dasar waktu",
+          ""
+        ],
+        [
+          "Periksa satuan ukur",
+          ""
+        ],
+        [
+          "Abaikan lokasi",
+          "Kondisi lokasi bisa berbeda."
+        ],
+        [
+          "Pilih sensor yang mahal saja",
+          "Harga bukan validasi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji24",
+      "q": "Waktu tampilan sama selalu berarti waktu ukur sama.",
+      "a": "S",
+      "e": "Latensi dapat berbeda."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji25",
+      "q": "Pesan yang tidak datang perlu dibedakan dari hasil ukur nol.",
+      "a": "B",
+      "e": "Tidak ada pengamatan bukan nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji26",
+      "q": "Informasi lama dapat tetap berguna untuk melihat riwayat.",
+      "a": "B",
+      "e": "Tujuan analisis berbeda dari pemantauan langsung."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji27",
+      "q": "Satu batas umur harus selalu cocok untuk semua layanan.",
+      "a": "S",
+      "e": "Kebutuhan pengguna berbeda."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji28",
+      "q": "Waktu ukur 14.59.57, tampil 15.00.05. Berapa sekon umurnya?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "Tiga ditambah lima sekon."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji29",
+      "q": "Batas umur 12 s dan waktu tunggu 4 s. Berapa latensi maksimal dalam sekon?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "12 − 4."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji30",
+      "q": "Perjalanan 350 ms lalu menunggu 150 ms. Berapa umur dalam sekon?",
+      "a": {
+        "accepted": [
+          "0.5"
+        ],
+        "numeric": 0.5,
+        "tolerance": 0.0001
+      },
+      "e": "500 ms sama dengan 0,5 s."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji31",
+      "q": "Dari 25 laporan ada 20 segar. Berapa persen laporan lama?",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.0001
+      },
+      "e": "Lima dari 25."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji32",
+      "q": "Laporan A diukur detik 10 tiba 19. B diukur 14 tiba 17. Pada detik 20 pilih untuk layar batas 6 s dan jelaskan.",
+      "a": {
+        "model_answer": "A berumur 10 s dan B 6 s. B masih segar pada batas sementara A sudah lama meski datang belakangan. Pilih B.",
+        "rubric": [
+          "Hitung umur A",
+          "Hitung umur B",
+          "Bandingkan batas",
+          "Pilih data"
+        ]
+      },
+      "e": "A berumur 10 s dan B 6 s. B masih segar pada batas sementara A sudah lama meski datang belakangan. Pilih B."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji33",
+      "q": "Rancang papan cuaca publik yang tetap jujur ketika koneksi hilang dan tidak mengungkap identitas siswa.",
+      "a": {
+        "model_answer": "Tampilkan kode stasiun, suhu, satuan dan waktu ukur. Tandai lama setelah batas. Saat terputus, tampilkan umur terakhir atau tanda kosong bila belum ada data. Jangan tampilkan nama siswa.",
+        "rubric": [
+          "Isi pokok",
+          "Aturan umur",
+          "Data kosong",
+          "Privasi"
+        ]
+      },
+      "e": "Tampilkan kode stasiun, suhu, satuan dan waktu ukur. Tandai lama setelah batas. Saat terputus, tampilkan umur terakhir atau tanda kosong bila belum ada data. Jangan tampilkan nama siswa."
+    }
+  ]
+}

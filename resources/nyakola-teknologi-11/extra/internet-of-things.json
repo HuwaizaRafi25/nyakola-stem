@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "life": "Papan cuaca sekolah cukup memperbarui angka sesuai kebutuhan pembaca. Pengukuran hujan mendadak mungkin perlu dicatat lokal lebih sering.",
+      "sections": [
+        {
+          "h": "Peran perangkat",
+          "p": [
+            "Sensor membaca besaran fisik. Pengolah lokal memberi satuan dan waktu. Gerbang jaringan meneruskan laporan menuju layanan. Dashboard menyajikan data yang telah diterima."
+          ]
+        },
+        {
+          "h": "Membaca atau mengirim",
+          "p": [
+            "Jika sensor dibaca tiap sekon dan dikirim tiap lima sekon, ada lima bacaan per interval pengiriman. Memilih nilai terakhir dapat menghilangkan puncak. Menyimpan nilai maksimum lokal membantu menjawab pertanyaan tentang kejadian ekstrem."
+          ]
+        },
+        {
+          "h": "Ukuran data",
+          "p": [
+            "Muatan membawa isi seperti waktu dan suhu. Protokol dapat menambah alamat serta informasi kendali. Perkirakan keduanya secara terpisah agar kuota jaringan tidak diremehkan."
+          ]
+        },
+        {
+          "h": "Memilih interval",
+          "p": [
+            "Tentukan batas keterlambatan yang dapat diterima. Hitung muatan pada beberapa pilihan lalu ukur jaringan nyata. Tambahkan cadangan untuk pesan ulang dan kondisi ramai."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Laporan tiap 6 s selama 2 menit. Berapa byte muatan?",
+          "steps": [
+            "120/6 = 20 pesan.",
+            "20 × 20 byte."
+          ],
+          "ans": "400 byte."
+        },
+        {
+          "q": "Setiap pesan berisi 20 byte ditambah pengantar 12 byte. Berapa total untuk 5 pesan?",
+          "steps": [
+            "Gabungkan 20 + 12 = 32.",
+            "5 × 32."
+          ],
+          "ans": "160 byte."
+        }
+      ]
+    },
+    {
+      "life": "Antrean laporan menyerupai rak pengumpulan tugas yang hanya dapat menampung beberapa map sampai petugas mengambilnya.",
+      "sections": [
+        {
+          "h": "Masuk dan keluar",
+          "p": [
+            "Gerbang menampung pesan saat penerima belum sempat membaca. Dalam antrean FIFO, pesan pertama yang diterima diambil dahulu. Urutan kedatangan tidak selalu sama dengan waktu pengukuran."
+          ]
+        },
+        {
+          "h": "Menghitung sisa",
+          "p": [
+            "Jika dua dari empat tempat sudah terisi maka kelompok baru hanya memperoleh dua tempat. Gunakan sisa C − isi lama sebagai kapasitas efektif. Jumlah yang ditolak tidak boleh negatif."
+          ]
+        },
+        {
+          "h": "Kebijakan saat penuh",
+          "p": [
+            "Menolak pesan baru mempertahankan catatan lama. Mengganti pesan terlama menjaga laporan terbaru namun menghilangkan sejarah. Pilihan bergantung tujuan pencatatan dan harus diketahui saat menafsirkan data."
+          ]
+        },
+        {
+          "h": "Laju dan lonjakan",
+          "p": [
+            "Kapasitas besar membantu menampung lonjakan sementara. Jika rata-rata pesan masuk terus melebihi layanan, ruang tambahan hanya menunda kepenuhan. Catat laju dan jumlah pesan ditolak per periode."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Dua tempat dari enam terisi, lalu lima pesan tiba. Berapa yang ditolak?",
+          "steps": [
+            "Sisa 6 − 2 = 4.",
+            "Terima empat dari lima."
+          ],
+          "ans": "Satu ditolak."
+        },
+        {
+          "q": "Pesan A, B, C tiba berurutan. Satu diambil lalu D masuk. Apa urutannya?",
+          "steps": [
+            "FIFO mengambil A.",
+            "Tambahkan D di belakang."
+          ],
+          "ans": "B, C, D."
+        }
+      ]
+    },
+    {
+      "life": "Sebelum membaca papan cuaca di gerbang sekolah, cari waktu pengukuran terakhir. Tampilan yang terus menyala belum menjamin data masih diperbarui.",
+      "sections": [
+        {
+          "h": "Tiga cap waktu",
+          "p": [
+            "Catat waktu ukur, penerimaan dan waktu tampil. Selisih dua cap terakhir menggambarkan waktu tunggu setelah data diterima. Umur keseluruhan dihitung dari waktu ukur hingga saat dilihat."
+          ]
+        },
+        {
+          "h": "Jam yang tidak selaras",
+          "p": [
+            "Jam pengirim yang terlalu maju dapat membuat data tampak berasal dari masa depan. Periksa zona waktu, satuan dan sinkronisasi jam sebelum menghitung keterlambatan."
+          ]
+        },
+        {
+          "h": "Makna data kosong",
+          "p": [
+            "Tanda kosong berarti tidak ada pengamatan yang dapat dipakai. Curah hujan nol berarti alat melaporkan tidak ada hujan. Mengganti semua data kosong dengan nol dapat merendahkan perkiraan curah hujan."
+          ]
+        },
+        {
+          "h": "Menghormati privasi",
+          "p": [
+            "Untuk ringkasan cuaca cukup gunakan kode stasiun, waktu, satuan dan hasil ukur. Hindari nama siswa. Batasi akses sesuai peran dan tentukan kapan data rinci tidak lagi perlu disimpan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Laporan diukur 08.00.58 dan tampil 08.01.04. Berapa umur?",
+          "steps": [
+            "Dua sekon sampai menit berikut.",
+            "Tambahkan empat sekon."
+          ],
+          "ans": "Enam sekon, masih segar."
+        },
+        {
+          "q": "Jam sensor lebih maju 5 s. Cap menunjukkan detik 25 dan jam tampilan benar menunjukkan 28. Berapa umur sebenarnya?",
+          "steps": [
+            "Waktu sebenarnya 25 − 5 = 20.",
+            "28 − 20 = 8."
+          ],
+          "ans": "Delapan sekon."
+        }
+      ]
+    }
+  ]
+}

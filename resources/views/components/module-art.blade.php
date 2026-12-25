@@ -15,6 +15,9 @@
     $cloud = [
         'surya' => [168, 26], 'angin' => [166, 24], 'baterai' => [24, 30], 'trigono' => [26, 28], 'tuas' => [176, 26],
         'siklus' => [182, 30], 'dadu' => [24, 28], 'statistik' => [24, 26], 'tumbuh' => [26, 26],
+        'komposisi' => [24, 26], 'matriks' => [182, 26], 'transformasi' => [22, 28], 'sudutrangkap' => [180, 24],
+        'barisan' => [26, 24], 'regresi' => [24, 26], 'fungsi' => [180, 24], 'sensor' => [176, 24],
+        'mikrokontroler' => [24, 26], 'iot' => [24, 24], 'visualisasi' => [180, 24],
     ][$scene] ?? [178, 26];
     $F = '#123F30';
 @endphp
@@ -404,6 +407,254 @@
             </g>
             @foreach([1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1] as $i => $n)
                 <rect x="{{ 140 + $i * 6 }}" y="{{ 102 - $n * 9 }}" width="5" height="{{ $n * 9 }}" rx="1.4" fill="{{ $n === 6 ? '#FED13A' : '#398B60' }}" stroke="{{ $F }}" stroke-width="1.1" class="ma-bar" style="animation-delay: {{ $i * .08 }}s"/>
+            @endforeach
+            @break
+
+        @case('komposisi')
+            {{-- M11-01 Komposisi dan Invers Fungsi: tiga kios mesin berantai (x → ×2 → +3) dan panah balik invers. --}}
+            <rect x="44" y="96" width="152" height="10" rx="4" fill="#68AC7B" class="o"/>
+            <path d="M84 72H100M140 72H156" stroke="{{ $F }}" stroke-width="3" stroke-linecap="round"/>
+            <path d="M84 72H100M140 72H156" stroke="#FED13A" stroke-width="2" stroke-dasharray="3 4" class="ma-flow"/>
+            {{-- Kios 1: masukan buku --}}
+            <rect x="48" y="48" width="38" height="48" rx="6" fill="#3B8EC9" class="o"/>
+            <rect x="52" y="42" width="30" height="8" rx="2" fill="#FED13A" class="o1"/>
+            <rect x="54" y="56" width="26" height="22" rx="3" fill="{{ $F }}"/>
+            <text x="67" y="72" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="13" fill="#FFFDF8">x</text>
+            <circle cx="77" cy="87" r="3" fill="#FED13A" class="o1"/>
+            {{-- Kios 2: kali dua --}}
+            <rect x="101" y="48" width="38" height="48" rx="6" fill="#398B60" class="o"/>
+            <rect x="105" y="42" width="30" height="8" rx="2" fill="#FED13A" class="o1"/>
+            <rect x="107" y="56" width="26" height="22" rx="3" fill="{{ $F }}"/>
+            <text x="120" y="71" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#FFFDF8">×2</text>
+            <circle cx="130" cy="87" r="3" fill="#FFFDF8" class="o1"/>
+            {{-- Kios 3: tambah tiga --}}
+            <rect x="154" y="48" width="38" height="48" rx="6" fill="#E66858" class="o"/>
+            <rect x="158" y="42" width="30" height="8" rx="2" fill="#FED13A" class="o1"/>
+            <rect x="160" y="56" width="26" height="22" rx="3" fill="{{ $F }}"/>
+            <text x="173" y="71" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#FFFDF8">+3</text>
+            <circle cx="183" cy="87" r="3" fill="#FED13A" class="o1 ma-glow"/>
+            {{-- Panah balik invers melengkung di atas --}}
+            <path d="M174 36C150 18 92 18 68 36" fill="none" stroke="{{ $F }}" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" class="ma-draw" style="--ma-len:120"/>
+            <path d="M75 30l-8 7 10 2" fill="none" stroke="{{ $F }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="120" cy="22" r="4" fill="#FED13A" class="o1 ma-pop"/>
+            @break
+
+        @case('matriks')
+            {{-- M11-02 Matriks: rak gudang koperasi 2×2 dalam kurung siku besar. --}}
+            <rect x="52" y="96" width="136" height="9" rx="4" fill="#68AC7B" class="o"/>
+            {{-- Kurung siku matriks --}}
+            <path d="M62 24H50V94H62M178 24H190V94H178" fill="none" stroke="{{ $F }}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            {{-- 4 petak rak 2×2 --}}
+            @foreach([[64, 28, '#3B8EC9', '5', 0], [124, 28, '#68AC7B', '4', 1], [64, 62, '#398B60', '3', 2], [124, 62, '#E66858', '5', 3]] as [$mx, $my, $mc, $mv, $mi])
+                <rect x="{{ $mx }}" y="{{ $my }}" width="52" height="30" rx="5" fill="{{ $mc }}" class="o"/>
+                {{-- Tumpukan buku mini --}}
+                @for($b = 0; $b < 3; $b++)
+                    <rect x="{{ $mx + 6 + $b * 4 }}" y="{{ $my + 7 }}" width="3" height="16" rx="1" fill="#FFFDF8" stroke="{{ $F }}" stroke-width=".9"/>
+                @endfor
+                <rect x="{{ $mx + 22 }}" y="{{ $my + 6 }}" width="18" height="18" rx="3" fill="{{ $F }}"/>
+                <text x="{{ $mx + 31 }}" y="{{ $my + 20 }}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#FFFDF8">{{ $mv }}</text>
+                <circle cx="{{ $mx + 46 }}" cy="{{ $my + 15 }}" r="2.8" fill="#FED13A" class="o1{{ $mi === 0 || $mi === 3 ? ' ma-glow' : '' }}"/>
+            @endforeach
+            @break
+
+        @case('transformasi')
+            {{-- M11-03 Geometri dan Transformasi: papan koordinat dengan motif batik bergeser & bercermin. --}}
+            <path d="M74 96v10M166 96v10" class="o" stroke-width="3"/>
+            <rect x="46" y="18" width="148" height="80" rx="7" fill="#FFFDF8" class="o"/>
+            <g stroke="#68AC7B" stroke-opacity=".45" stroke-width="1">
+                @for($i = 1; $i < 9; $i++)<line x1="{{ 46 + $i * 16.4 }}" y1="20" x2="{{ 46 + $i * 16.4 }}" y2="96"/>@endfor
+                @for($j = 1; $j < 5; $j++)<line x1="48" y1="{{ 18 + $j * 16 }}" x2="192" y2="{{ 18 + $j * 16 }}"/>@endfor
+            </g>
+            {{-- Sumbu cermin tengah --}}
+            <line x1="120" y1="20" x2="120" y2="96" stroke="{{ $F }}" stroke-width="2" stroke-dasharray="4 3"/>
+            {{-- Motif awal (kiri, biru) --}}
+            <g>
+                <rect x="74" y="46" width="24" height="24" rx="3" fill="#3B8EC9" class="o" transform="rotate(45 86 58)"/>
+                <circle cx="86" cy="52" r="2.2" fill="#FFFDF8"/><circle cx="86" cy="64" r="2.2" fill="#FFFDF8"/>
+                <circle cx="80" cy="58" r="2.2" fill="#FFFDF8"/><circle cx="92" cy="58" r="2.2" fill="#FFFDF8"/>
+            </g>
+            {{-- Vektor geser --}}
+            <path d="M104 58H136" stroke="{{ $F }}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="32" class="ma-draw" style="--ma-len:32"/>
+            <path d="M131 53l6 5-6 5" fill="none" stroke="{{ $F }}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            {{-- Motif hasil (kanan, koral) --}}
+            <g class="ma-bob">
+                <rect x="142" y="46" width="24" height="24" rx="3" fill="#E66858" class="o" transform="rotate(45 154 58)"/>
+                <circle cx="154" cy="52" r="2.2" fill="#FED13A"/><circle cx="154" cy="64" r="2.2" fill="#FED13A"/>
+                <circle cx="148" cy="58" r="2.2" fill="#FED13A"/><circle cx="160" cy="58" r="2.2" fill="#FED13A"/>
+            </g>
+            @break
+
+        @case('sudutrangkap')
+            {{-- M11-04 Trigonometri Lanjutan: dua roda bersabuk terbuka (diameter 2:1 → sudut rangkap). --}}
+            <rect x="46" y="96" width="148" height="9" rx="4" fill="#68AC7B" class="o"/>
+            <rect x="52" y="20" width="136" height="76" rx="6" fill="#E9F2DF" class="o"/>
+            <g stroke="#68AC7B" stroke-opacity=".35" stroke-width="1">
+                @for($i = 1; $i < 8; $i++)<line x1="{{ 52 + $i * 17 }}" y1="22" x2="{{ 52 + $i * 17 }}" y2="94"/>@endfor
+                @for($j = 1; $j < 4; $j++)<line x1="54" y1="{{ 20 + $j * 19 }}" x2="186" y2="{{ 20 + $j * 19 }}"/>@endfor
+            </g>
+            {{-- Sabuk penghubung --}}
+            <path d="M90 30L156 44M90 86L156 72" stroke="{{ $F }}" stroke-width="2.6" stroke-linecap="round"/>
+            {{-- Roda besar (sudut t) --}}
+            <circle cx="90" cy="58" r="28" fill="#FFFDF8" class="o"/>
+            <circle cx="90" cy="58" r="22" fill="none" stroke="#68AC7B" stroke-width="1.6"/>
+            <g class="ma-spin-slow" style="transform-origin: 90px 58px">
+                <line x1="90" y1="58" x2="112" y2="58" stroke="#E66858" stroke-width="3.6" stroke-linecap="round"/>
+                <circle cx="112" cy="58" r="4" fill="#FED13A" class="o1"/>
+            </g>
+            <circle cx="90" cy="58" r="4" fill="{{ $F }}"/>
+            {{-- Roda kecil (sudut 2t) --}}
+            <circle cx="156" cy="58" r="14" fill="#FFFDF8" class="o"/>
+            <g class="ma-spin" style="transform-origin: 156px 58px">
+                <line x1="156" y1="58" x2="167" y2="58" stroke="#E66858" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="167" cy="58" r="3.4" fill="#FED13A" class="o1"/>
+            </g>
+            <circle cx="156" cy="58" r="3" fill="{{ $F }}"/>
+            @break
+
+        @case('barisan')
+            {{-- M11-05 Barisan dan Deret: tribun sekolah bertingkat (4 → 6 → 8 → 10 kursi). --}}
+            <rect x="44" y="98" width="152" height="8" rx="4" fill="#68AC7B" class="o"/>
+            @foreach([[0, 10, 26], [1, 8, 46], [2, 6, 66], [3, 4, 84]] as [$row, $seats, $ry])
+                <rect x="{{ 48 + $row * 4 }}" y="{{ $ry + 10 }}" width="{{ 144 - $row * 8 }}" height="6" rx="2.5" fill="{{ $F }}"/>
+                @php $startX = 120 - ($seats * 12) / 2; @endphp
+                @for($s = 0; $s < $seats; $s++)
+                    <rect x="{{ $startX + $s * 12 + 1 }}" y="{{ $ry }}" width="10" height="10" rx="2.4" fill="{{ $s % 2 === 0 ? '#3B8EC9' : '#E66858' }}" stroke="{{ $F }}" stroke-width="1.2"/>
+                @endfor
+            @endforeach
+            <circle cx="182" cy="20" r="4.5" fill="#FED13A" class="o1 ma-glow"/>
+            @break
+
+        @case('regresi')
+            {{-- M11-06 Analisis Data dan Statistika: batang pinjaman dengan garis tren regresi & prediksi. --}}
+            <path d="M74 96v10M166 96v10" class="o" stroke-width="3"/>
+            <rect x="46" y="18" width="148" height="80" rx="7" fill="#FFFDF8" class="o"/>
+            <g stroke="#68AC7B" stroke-opacity=".35" stroke-width="1">
+                @for($i = 1; $i < 8; $i++)<line x1="{{ 46 + $i * 18.5 }}" y1="20" x2="{{ 46 + $i * 18.5 }}" y2="96"/>@endfor
+                @for($j = 1; $j < 5; $j++)<line x1="48" y1="{{ 18 + $j * 16 }}" x2="192" y2="{{ 18 + $j * 16 }}"/>@endfor
+            </g>
+            @foreach([[60, 18], [82, 26], [104, 36], [126, 42], [148, 56]] as [$bx, $bh])
+                <rect x="{{ $bx }}" y="{{ 92 - $bh }}" width="14" height="{{ $bh }}" rx="2.5" fill="#3B8EC9" class="o"/>
+            @endforeach
+            {{-- Garis regresi linear & titik prediksi hari berikutnya --}}
+            <path d="M56 76L176 34" stroke="#E66858" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="176" cy="34" r="6" fill="#FED13A" class="o ma-glow"/>
+            @break
+
+        @case('fungsi')
+            {{-- T11-01 Pemrograman Lanjutan: alur fungsi berantai dengan keypad masukan & struk keluaran. --}}
+            <rect x="44" y="96" width="152" height="9" rx="4" fill="#68AC7B" class="o"/>
+            {{-- Blok 1: masukan + keypad --}}
+            <rect x="48" y="42" width="38" height="40" rx="6" fill="#3B8EC9" class="o"/>
+            <rect x="54" y="50" width="26" height="18" rx="3" fill="{{ $F }}"/>
+            <text x="67" y="63" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#FFFDF8">5</text>
+            <polygon points="44,82 88,82 84,96 40,96" fill="#E9F2DF" class="o1"/>
+            @foreach([49, 58, 67, 76] as $kx)<rect x="{{ $kx }}" y="85" width="6" height="4" rx="1" fill="{{ $kx === 58 ? '#FED13A' : '#FFFDF8' }}" stroke="{{ $F }}" stroke-width=".8"/>@endforeach
+            {{-- Konektor --}}
+            <path d="M86 62H101M139 62H154" stroke="{{ $F }}" stroke-width="3"/>
+            <path d="M86 62H101M139 62H154" stroke="#FED13A" stroke-width="2" stroke-dasharray="3 3" class="ma-flow"/>
+            {{-- Blok 2: fungsi ×3 --}}
+            <rect x="101" y="42" width="38" height="40" rx="6" fill="#398B60" class="o"/>
+            <rect x="107" y="50" width="26" height="18" rx="3" fill="{{ $F }}"/>
+            <text x="120" y="63" text-anchor="middle" font-family="monospace" font-weight="700" font-size="10" fill="#FFFDF8">f(x)</text>
+            <rect x="108" y="34" width="24" height="7" rx="2" fill="#FED13A" class="o1"/>
+            {{-- Blok 3: nilai balik + struk --}}
+            <rect x="154" y="42" width="38" height="40" rx="6" fill="#E66858" class="o"/>
+            <rect x="160" y="50" width="26" height="18" rx="3" fill="{{ $F }}"/>
+            <text x="173" y="63" text-anchor="middle" font-family="monospace" font-weight="700" font-size="11" fill="#FFFDF8">17</text>
+            <g class="ma-bob">
+                <rect x="159" y="80" width="28" height="18" rx="2" fill="#FFFDF8" class="o1"/>
+                <line x1="163" y1="85" x2="183" y2="85" stroke="#398B60" stroke-width="2"/>
+                <line x1="163" y1="90" x2="179" y2="90" stroke="{{ $F }}" stroke-width="1.6"/>
+            </g>
+            @break
+
+        @case('sensor')
+            {{-- T11-02 Sensor dan Aktuator: sensor suhu, chip kalibrasi, dan pompa air kebun. --}}
+            <rect x="44" y="96" width="152" height="9" rx="4" fill="#68AC7B" class="o"/>
+            {{-- Kiri: tabung suhu (koral) --}}
+            <rect x="48" y="74" width="40" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            <rect x="61" y="34" width="14" height="36" rx="7" fill="#FFFDF8" class="o"/>
+            <rect x="64" y="46" width="8" height="22" rx="4" fill="#E66858" class="ma-bar"/>
+            <circle cx="68" cy="70" r="8" fill="#E66858" class="o1"/>
+            {{-- Garis skala --}}
+            @foreach([40, 48, 56] as $sy)<line x1="53" y1="{{ $sy }}" x2="58" y2="{{ $sy }}" stroke="{{ $F }}" stroke-width="1.8"/>@endforeach
+            {{-- Tengah: papan sensor hijau --}}
+            <rect x="102" y="46" width="36" height="30" rx="5" fill="#398B60" class="o"/>
+            <rect x="110" y="54" width="20" height="14" rx="2" fill="{{ $F }}"/>
+            <circle cx="120" cy="61" r="3" fill="#FED13A" class="ma-glow"/>
+            <rect x="100" y="74" width="40" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            {{-- Kanan: pompa biru + pancaran air --}}
+            <rect x="152" y="74" width="40" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            <rect x="158" y="46" width="26" height="28" rx="6" fill="#3B8EC9" class="o"/>
+            <path d="M184 54h10v6h-10Z" fill="{{ $F }}"/>
+            <circle cx="194" cy="70" r="3.2" fill="#3B8EC9" class="o1 ma-pulse-down"/>
+            {{-- Sinyal penghubung --}}
+            <path d="M88 61H102M138 61H158" stroke="#FED13A" stroke-width="2.4" stroke-dasharray="3 3" class="ma-flow"/>
+            @break
+
+        @case('mikrokontroler')
+            {{-- T11-03 Mikrokontroler: dial tegangan, chip IC berkaki banyak, dan kubah LED kuning. --}}
+            <rect x="44" y="96" width="152" height="9" rx="4" fill="#68AC7B" class="o"/>
+            {{-- Kiri: sumber tegangan kuning --}}
+            <rect x="48" y="74" width="38" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            <rect x="57" y="46" width="20" height="28" rx="5" fill="#FED13A" class="o"/>
+            <rect x="57" y="70" width="20" height="6" rx="2" fill="#FFFDF8" class="o1"/>
+            {{-- Tengah: chip IC pada PCB --}}
+            <rect x="96" y="34" width="48" height="42" rx="5" fill="#398B60" class="o"/>
+            @foreach([42, 49, 56, 63, 70] as $py)
+                <line x1="99" y1="{{ $py }}" x2="108" y2="{{ $py }}" stroke="#FFFDF8" stroke-width="2.2"/>
+                <line x1="132" y1="{{ $py }}" x2="141" y2="{{ $py }}" stroke="#FFFDF8" stroke-width="2.2"/>
+            @endforeach
+            <rect x="108" y="42" width="24" height="26" rx="3" fill="{{ $F }}"/>
+            <text x="120" y="59" text-anchor="middle" font-family="monospace" font-weight="800" font-size="9" fill="#FED13A">MCU</text>
+            <rect x="96" y="74" width="48" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            {{-- Kanan: LED kubah kuning menyala --}}
+            <rect x="154" y="74" width="38" height="22" rx="4" fill="{{ $F }}" class="o"/>
+            <path d="M167 74V62M179 74V62" stroke="{{ $F }}" stroke-width="2.6"/>
+            <circle cx="173" cy="50" r="18" fill="#FED13A" fill-opacity=".28" class="ma-glow"/>
+            <path d="M161 58a12 12 0 1 1 24 0v6h-24Z" fill="#FED13A" class="o ma-glow"/>
+            <rect x="159" y="61" width="28" height="5" rx="2" fill="#398B60" class="o1"/>
+            @break
+
+        @case('iot')
+            {{-- T11-04 Internet of Things: dua stasiun antena nirkabel, gelombang radio, dan paket telemetri. --}}
+            <rect x="44" y="96" width="152" height="9" rx="4" fill="#68AC7B" class="o"/>
+            {{-- Node pengirim 1 (kiri) --}}
+            <rect x="50" y="56" width="38" height="24" rx="5" fill="#3B8EC9" class="o"/>
+            <line x1="80" y1="56" x2="80" y2="30" stroke="{{ $F }}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="80" cy="28" r="3.4" fill="#FED13A" class="o1 ma-glow"/>
+            @foreach([58, 69, 80] as $lx)<circle cx="{{ $lx }}" cy="68" r="2.6" fill="#FED13A" class="ma-blink" style="animation-delay:{{ ($lx - 58) * 0.03 }}s"/>@endforeach
+            <rect x="48" y="80" width="42" height="16" rx="3" fill="{{ $F }}" class="o"/>
+            {{-- Gelombang radio melengkung --}}
+            <g fill="none" stroke="#E66858" stroke-width="2.4" stroke-linecap="round">
+                <path d="M90 36a14 14 0 0 1 0 16" class="ma-glow"/>
+                <path d="M96 30a22 22 0 0 1 0 28" class="ma-glow" style="animation-delay:.3s"/>
+                <path d="M138 36a14 14 0 0 0 0 16" class="ma-glow" style="animation-delay:.6s"/>
+            </g>
+            {{-- Paket telemetri kuning melintas --}}
+            <g class="ma-belt">
+                <rect x="110" y="42" width="16" height="14" rx="3" fill="#FED13A" class="o1"/>
+                <line x1="118" y1="42" x2="118" y2="56" stroke="{{ $F }}" stroke-width="1.5"/>
+            </g>
+            {{-- Gerbang penerima & papan cuaca (kanan) --}}
+            <rect x="148" y="40" width="42" height="32" rx="5" fill="{{ $F }}" class="o"/>
+            <text x="169" y="55" text-anchor="middle" font-family="monospace" font-weight="800" font-size="9" fill="#E9F2DF">IoT</text>
+            <line x1="156" y1="63" x2="182" y2="63" stroke="#68AC7B" stroke-width="2.6" stroke-linecap="round"/>
+            <rect x="146" y="74" width="46" height="22" rx="4" fill="#3B8EC9" class="o"/>
+            <circle cx="158" cy="85" r="3" fill="#FED13A"/><circle cx="169" cy="85" r="3" fill="#FED13A"/><circle cx="180" cy="85" r="3" fill="#FFFDF8"/>
+            @break
+
+        @case('visualisasi')
+            {{-- T11-05 Pengolahan dan Visualisasi Data: deretan kartu papan klip dengan deduplikasi. --}}
+            <rect x="44" y="96" width="152" height="9" rx="4" fill="#68AC7B" class="o"/>
+            @foreach([[50, 38, 'A', '4', false], [80, 38, 'B', '6', false], [110, 56, 'A', '4', true], [140, 38, 'C', '3', false], [170, 32, 'D', '8', false]] as [$cx, $cy, $cid, $cval, $dup])
+                <g class="{{ $dup ? 'ma-pulse-down' : ($cid === 'D' ? 'ma-bob' : '') }}">
+                    <rect x="{{ $cx }}" y="{{ $cy }}" width="24" height="{{ 96 - $cy }}" rx="4" fill="{{ $dup ? '#E66858' : '#FFFDF8' }}" class="o"/>
+                    <rect x="{{ $cx + 5 }}" y="{{ $cy - 3 }}" width="14" height="6" rx="2" fill="#FED13A" class="o1"/>
+                    <rect x="{{ $cx + 4 }}" y="{{ $cy + 8 }}" width="16" height="12" rx="2" fill="{{ $F }}"/>
+                    <text x="{{ $cx + 12 }}" y="{{ $cy + 17 }}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#FFFDF8">{{ $cid }}</text>
+                    <text x="{{ $cx + 12 }}" y="{{ $cy + 34 }}" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="{{ $dup ? '#FFFDF8' : $F }}">{{ $cval }}</text>
+                </g>
             @endforeach
             @break
 

@@ -1,0 +1,36 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "LabMat",
+  "topics": [
+    {
+      "control": {
+        "min": 0,
+        "max": 20,
+        "step": 1
+      },
+      "passes": [
+        15
+      ]
+    },
+    {
+      "control": {
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      "passes": [
+        6
+      ]
+    },
+    {
+      "control": {
+        "min": 1,
+        "max": 8,
+        "step": 1
+      },
+      "passes": [
+        5
+      ]
+    }
+  ]
+}

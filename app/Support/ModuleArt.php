@@ -34,6 +34,17 @@ class ModuleArt
         'trigono' => 'Trigonometri (mengukur tinggi)',
         'statistik' => 'Statistika (diagram batang)',
         'dadu' => 'Peluang (dua dadu)',
+        'komposisi' => 'Komposisi dan invers (tiga kios fungsi)',
+        'matriks' => 'Matriks (rak gudang 2×2)',
+        'transformasi' => 'Geometri dan transformasi (pola batik)',
+        'sudutrangkap' => 'Trigonometri lanjutan (roda bersabuk)',
+        'barisan' => 'Barisan dan deret (tribun bertingkat)',
+        'regresi' => 'Analisis data (garis tren regresi)',
+        'fungsi' => 'Pemrograman lanjutan (alur fungsi)',
+        'sensor' => 'Sensor dan aktuator (suhu & pompa)',
+        'mikrokontroler' => 'Mikrokontroler (chip & LED)',
+        'iot' => 'Internet of Things (stasiun telemetri)',
+        'visualisasi' => 'Pengolahan data (kartu & pembersihan)',
     ];
 
     /**
@@ -56,6 +67,10 @@ class ModuleArt
         'E11-05' => 'surya', 'E12-01' => 'baterai',
         'M10-01' => 'tumbuh', 'M10-02' => 'timbangan', 'M10-03' => 'matematika', 'M10-04' => 'trigono',
         'M10-05' => 'statistik', 'M10-06' => 'dadu',
+        'M11-01' => 'komposisi', 'M11-02' => 'matriks', 'M11-03' => 'transformasi',
+        'M11-04' => 'sudutrangkap', 'M11-05' => 'barisan', 'M11-06' => 'regresi',
+        'T11-01' => 'fungsi', 'T11-02' => 'sensor', 'T11-03' => 'mikrokontroler',
+        'T11-04' => 'iot', 'T11-05' => 'visualisasi',
     ];
 
     private const KEYWORDS = [
@@ -94,6 +109,10 @@ class ModuleArt
         'surya' => 'engineering', 'baterai' => 'engineering',
         'tumbuh' => 'mathematics', 'timbangan' => 'mathematics', 'matematika' => 'mathematics', 'trigono' => 'mathematics',
         'statistik' => 'mathematics', 'dadu' => 'mathematics',
+        'komposisi' => 'mathematics', 'matriks' => 'mathematics', 'transformasi' => 'mathematics',
+        'sudutrangkap' => 'mathematics', 'barisan' => 'mathematics', 'regresi' => 'mathematics',
+        'fungsi' => 'technology', 'sensor' => 'technology', 'mikrokontroler' => 'technology',
+        'iot' => 'technology', 'visualisasi' => 'technology',
     ];
 
     public const SKY = '#FDF4E3';

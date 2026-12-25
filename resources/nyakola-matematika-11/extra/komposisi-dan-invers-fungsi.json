@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "life": "Bandingkan tarif jasa cetak dengan biaya jilid per pesanan.",
+      "sections": [
+        {
+          "h": "Satu keluaran",
+          "p": [
+            "Jika dua kasir memberi harga berbeda untuk jumlah sama karena jenis buku berbeda, jumlah saja belum cukup menentukan biaya. Tetapkan jenis buku dahulu."
+          ]
+        },
+        {
+          "h": "Daerah asal",
+          "p": [
+            "Rumus bisa dihitung pada 2,5 tetapi setengah buku tidak dijual. Kebijakan kios membatasi domain."
+          ]
+        },
+        {
+          "h": "Daerah hasil",
+          "p": [
+            "Dengan kodomain seluruh bilangan bulat positif, range hanya 5,7,…,23. Uji setiap calon hasil dengan mengembalikannya ke masukan yang sah."
+          ]
+        },
+        {
+          "h": "Grafik diskret",
+          "p": [
+            "Tandai banyak buku pada sumbu mendatar dan biaya pada sumbu tegak. Hubungan terlihat lurus, tetapi ruas antartitik akan mengizinkan pecahan buku."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Bisakah membayar 19 ribu?",
+          "steps": [
+            "Kurangi 3 untuk kemasan.",
+            "Bagi 16 dengan 2."
+          ],
+          "ans": "Ya, delapan buku."
+        },
+        {
+          "q": "Dua nota masing-masing tiga buku atau satu nota enam buku?",
+          "steps": [
+            "Dua nota memberi 2 × 9 = 18.",
+            "Satu nota memberi 12 + 3 = 15."
+          ],
+          "ans": "Satu nota menghemat tiga ribu."
+        }
+      ]
+    },
+    {
+      "life": "Periksa apakah kupon toko berlaku untuk ongkir.",
+      "sections": [
+        {
+          "h": "Baca dari dalam",
+          "p": [
+            "Pada g(f(x)), tanda kurung dalam harus diselesaikan sebelum g memiliki masukan. Menulis hasil antara membantu mendeteksi urutan keliru."
+          ]
+        },
+        {
+          "h": "Domain gabungan",
+          "p": [
+            "Untuk g(t)=√t dan f(x)=x−2, masukan awal harus memenuhi x≥2. Domain f sendiri belum menjamin mesin kedua berjalan."
+          ]
+        },
+        {
+          "h": "Urutan khusus",
+          "p": [
+            "Dua penambahan dapat ditukar karena x+a+b=x+b+a. Satu contoh ini belum cukup untuk menjamin semua fungsi dapat ditukar."
+          ]
+        },
+        {
+          "h": "Tiga tahap",
+          "p": [
+            "Untuk tiga mesin, catat hasil tiap tahap. Pengelompokan fungsi dapat berubah selama urutan dan syarat domain tetap sama."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Jika f(x)=x+4 dan g(x)=x², hitung g(f(−3)).",
+          "steps": [
+            "Tambahkan 4 menjadi 1.",
+            "Kuadratkan 1."
+          ],
+          "ans": "Hasil 1."
+        },
+        {
+          "q": "Berapa selisih ongkir 10 dengan diskon 30 persen bila urutan ditukar?",
+          "steps": [
+            "Setelah diskon biaya menjadi 0,7x+10.",
+            "Sebelum diskon biaya menjadi 0,7x+7."
+          ],
+          "ans": "Selisih 3 dalam satuan uang yang sama."
+        }
+      ]
+    },
+    {
+      "life": "Label paket harus mengarah ke satu pesanan agar tidak tertukar.",
+      "sections": [
+        {
+          "h": "Injektivitas",
+          "p": [
+            "Jika dua input menghasilkan kode sama, pembalikan akan memiliki dua jawaban. Satu pasangan seperti itu cukup membantah adanya fungsi invers pada domain tersebut."
+          ]
+        },
+        {
+          "h": "Surjektivitas",
+          "p": [
+            "Kode yang tidak tercapai tidak punya prapeta. Membatasi kodomain menjadi range menyelesaikan persoalan ini tetapi tidak memisahkan input yang bertabrakan."
+          ]
+        },
+        {
+          "h": "Kuadrat",
+          "p": [
+            "Pada semua real, 2 dan −2 menghasilkan 4. Batasi x≥0 agar akar utama memulihkan x. Bila x≤0, gunakan negatif akar utama. Dalam keduanya kodomain harus [0,∞)."
+          ]
+        },
+        {
+          "h": "Pencerminan",
+          "p": [
+            "Jika (a,b) ada pada grafik fungsi, (b,a) berada pada relasi balik. Ini adalah pencerminan terhadap garis y=x. Uji garis horizontal pada grafik awal untuk memeriksa keunikan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Balik y=5x−10 pada real.",
+          "steps": [
+            "Tambahkan sepuluh ke kedua ruas.",
+            "Bagi lima."
+          ],
+          "ans": "x=(y+10)/5."
+        },
+        {
+          "q": "Apakah kode 20 sah di kios?",
+          "steps": [
+            "20−6=14.",
+            "14/3 bukan bilangan bulat."
+          ],
+          "ans": "Tidak sah meski rumus real dapat dihitung."
+        }
+      ]
+    }
+  ]
+}

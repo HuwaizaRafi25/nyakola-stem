@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "life": "Bandingkan dua termometer di wadah air yang sama setelah keduanya mencapai kondisi stabil. Jangan menyimpulkan alat benar hanya karena angkanya tidak berkedip.",
+      "sections": [
+        {
+          "h": "Dari panas ke data",
+          "p": [
+            "Suhu bukan tegangan. Rangkaian menerjemahkan perubahan fisik ke tegangan, lalu pengolah memakai persamaan kalibrasi untuk mengembalikannya ke satuan suhu. Label satuan menjaga agar 300 mV tidak dibaca sebagai 300 °C."
+          ]
+        },
+        {
+          "h": "Menaksir kemiringan",
+          "p": [
+            "Ambil dua titik acuan. Bagi selisih tegangan dengan selisih suhu. Jika 100 dan 300 mV diperoleh pada 10 dan 30 °C, kemiringannya 200/20 = 10 mV per °C. Selisih menghilangkan tambahan tetap pada tegangan."
+          ]
+        },
+        {
+          "h": "Membedakan kesalahan",
+          "p": [
+            "Bacaan 21, 20 dan 22 pada acuan 19 °C memiliki rata-rata 21. Sebaran menunjukkan variasi, sedangkan selisih rata-rata dengan acuan mengisyaratkan bias. Lebih banyak sampel membantu mengurangi pengaruh variasi acak."
+          ]
+        },
+        {
+          "h": "Menjaga mutu uji",
+          "p": [
+            "Letakkan probe berdekatan tanpa mengenai sumber panas. Tunggu hingga stabil, lalu catat acuan, tegangan dan layar secara bersamaan. Sisakan satu titik yang tidak dipakai menyusun koreksi untuk menguji hasil."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Acuan 8 °C memberi layar 11 °C. Jika bias sama, berapa suhu saat layar 25 °C?",
+          "steps": [
+            "Bias 11 − 8 = 3 °C.",
+            "Kurangi 3 dari 25."
+          ],
+          "ans": "Suhu terkoreksi 22 °C."
+        },
+        {
+          "q": "Sensor lain menghasilkan 20 mV pada 0 °C dan 220 mV pada 25 °C. Berapa kepekaannya?",
+          "steps": [
+            "Hitung selisih 220 − 20 = 200 mV.",
+            "Bagi dengan 25 °C."
+          ],
+          "ans": "Kepekaan 8 mV per °C."
+        }
+      ]
+    },
+    {
+      "life": "Peredup lampu sepeda dapat mengatur waktu aktif LED. Amati representasi grafik alih-alih menatap lampu yang berkedip.",
+      "sections": [
+        {
+          "h": "Dua keadaan",
+          "p": [
+            "Keluaran digital ideal hanya mengenal tinggi atau rendah. Beban aktif tinggi merespons keadaan tinggi. Untuk beban aktif rendah interpretasi lebar pulsa harus dibalik."
+          ]
+        },
+        {
+          "h": "Rata-rata per siklus",
+          "p": [
+            "Jika sinyal 5 V saat aktif dan 0 V saat padam, nilai rata-rata sama dengan 5 dikali fraksi aktif. Bentuk gelombang sesaat tetap terdiri dari dua tingkat."
+          ]
+        },
+        {
+          "h": "Periode dan frekuensi",
+          "p": [
+            "Periode adalah waktu kembali ke posisi yang sama pada siklus berikut. Konversi milisekon menjadi sekon sebelum mengambil kebalikan. Periode 10 ms berarti 100 siklus per sekon."
+          ]
+        },
+        {
+          "h": "Batas penerapan",
+          "p": [
+            "Perintah kendali berbeda dari pasokan energi. Lampu dan motor memiliki kebutuhan daya berbeda sehingga model ideal ini tidak menentukan rangkaian penggerak perangkat nyata."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Berapa rata-rata sinyal 5 V aktif 40% dan sisanya 0 V?",
+          "steps": [
+            "Bagian aktif 0,4 × 5.",
+            "Bagian padam 0,6 × 0."
+          ],
+          "ans": "Jumlah 2 V."
+        },
+        {
+          "q": "Pada 200 Hz dengan D 20%, berapa lama aktif?",
+          "steps": [
+            "T = 1/200 s = 5 ms.",
+            "0,2 × 5 ms."
+          ],
+          "ans": "Nyala 1 ms."
+        }
+      ]
+    },
+    {
+      "life": "Penyiraman taman sekolah dapat memakai sensor dan jadwal sekaligus. Jadwal menentukan kapan memeriksa, sensor membantu memilih tindakan.",
+      "sections": [
+        {
+          "h": "Dari tegangan ke keputusan",
+          "p": [
+            "Kadar berasal dari hasil kalibrasi, bukan persentase mentah tegangan. Bahan media tanam dapat mengubah hubungan sinyal dan kadar. Tetapkan skala sebelum memilih batas."
+          ]
+        },
+        {
+          "h": "Kasus kesamaan",
+          "p": [
+            "Untuk ambang 40, dua aturan kurang dari dan kurang dari atau sama dengan berbeda hasil tepat di 40. Susun data uji yang menyertakan titik ini agar kekeliruan operator terdeteksi."
+          ]
+        },
+        {
+          "h": "Menghindari peralihan cepat",
+          "p": [
+            "Angka yang berosilasi di sekitar batas dapat memicu pergantian perintah berulang. Histeresis memakai dua ambang, misalnya aktif di bawah 35 dan padam mulai 45. Di antaranya pertahankan kondisi sebelumnya."
+          ]
+        },
+        {
+          "h": "Menutup lingkar kendali",
+          "p": [
+            "Perintah pompa mengubah kadar setelah air meresap. Sistem dengan umpan balik mengukur ulang kondisi itu. Catat juga kualitas sinyal karena data hilang tidak sama dengan kadar nol."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Urutan kadar 39, 40, 41. Apa urutan P?",
+          "steps": [
+            "39 memenuhi syarat ketat.",
+            "40 dan 41 tidak memenuhinya."
+          ],
+          "ans": "Urutan 1, 0, 0."
+        },
+        {
+          "q": "Pompa awalnya aktif. Dengan histeresis 35 dan 45, apa hasil di 42 lalu 46?",
+          "steps": [
+            "42 berada di antara batas sehingga keadaan bertahan.",
+            "46 melampaui batas padam."
+          ],
+          "ans": "Tetap aktif lalu padam."
+        }
+      ]
+    }
+  ]
+}

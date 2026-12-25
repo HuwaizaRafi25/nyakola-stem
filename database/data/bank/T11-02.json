@@ -1,0 +1,1427 @@
+{
+  "module": "T11-02",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji10",
+      "q": "Probe memberi 0,24 V. Dalam mV berapa?",
+      "a": "C",
+      "e": "1 V setara 1000 mV.",
+      "o": [
+        [
+          "2400",
+          "Faktor sepuluh lebih."
+        ],
+        [
+          "24",
+          "Faktor sepuluh kurang."
+        ],
+        [
+          "240",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji11",
+      "q": "Layar beresolusi 0,5 °C. Mana pasangan dengan beda satu langkah?",
+      "a": "B",
+      "e": "Selisih setengah derajat.",
+      "o": [
+        [
+          "18 dan 18,1",
+          "Di bawah resolusi."
+        ],
+        [
+          "18 dan 18,5",
+          ""
+        ],
+        [
+          "18 dan 19",
+          "Dua langkah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji12",
+      "q": "Acuan 5 dan 15 °C menghasilkan 50 dan 170 mV. Kepekaan rata-rata?",
+      "a": "A",
+      "e": "120 dibagi 10.",
+      "o": [
+        [
+          "12 mV per °C",
+          ""
+        ],
+        [
+          "10 mV per °C",
+          "Hanya titik pertama."
+        ],
+        [
+          "17 mV per °C",
+          "Penyebut bukan 10 pada rasio kedua."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji13",
+      "q": "Pada suhu tetap, bacaan naik turun tak teratur. Apa yang sebaiknya dihitung untuk melihat penyebaran sederhana?",
+      "a": "C",
+      "e": "Maksimum dikurangi minimum mengukur lebar variasi.",
+      "o": [
+        [
+          "Nomor alat",
+          "Identitas tidak menunjukkan variasi."
+        ],
+        [
+          "Tegangan satu sampel",
+          "Sebaran memerlukan beberapa sampel."
+        ],
+        [
+          "Rentang bacaan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji14",
+      "q": "Dari bacaan 21, 24 dan 21 °C diperoleh rata-rata berapa?",
+      "a": "C",
+      "e": "66 dibagi 3.",
+      "o": [
+        [
+          "24 °C",
+          "Itu maksimum."
+        ],
+        [
+          "21 °C",
+          "Itu modus."
+        ],
+        [
+          "22 °C",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji15",
+      "q": "Setelah suhu tiba-tiba naik, probe lambat mencapai nilai baru. Kapan kalibrasi keadaan tunak dilakukan?",
+      "a": "B",
+      "e": "Respons transien dapat disangka bias.",
+      "o": [
+        [
+          "Saat perubahan mulai",
+          "Probe masih tertinggal."
+        ],
+        [
+          "Sesudah stabil",
+          ""
+        ],
+        [
+          "Saat selisih maksimum",
+          "Kondisi belum setimbang."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji16",
+      "q": "V = 5T + 20 mV. Pada 0 °C berapa V?",
+      "a": "C",
+      "e": "Bagian proporsional nol.",
+      "o": [
+        [
+          "5 mV",
+          "Itu koefisien."
+        ],
+        [
+          "0 mV",
+          "Offset terlewat."
+        ],
+        [
+          "20 mV",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji17",
+      "q": "Seorang siswa memakai model studio untuk 95 °C. Apa kelemahannya?",
+      "a": "A",
+      "e": "Model diuji sampai 50 °C.",
+      "o": [
+        [
+          "Di luar rentang validasi",
+          ""
+        ],
+        [
+          "Bias pasti nol",
+          "Tidak ada dasar."
+        ],
+        [
+          "Tidak bisa mengukur suhu positif",
+          "Contoh memakai suhu positif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji18",
+      "q": "Agar alarm bekerja mulai 30 °C aktual, berapa ambang layar studio?",
+      "a": "C",
+      "e": "Layar lebih tinggi dua derajat.",
+      "o": [
+        [
+          "28 °C",
+          "Tanda koreksi terbalik."
+        ],
+        [
+          "30 °C",
+          "Aktif terlalu awal."
+        ],
+        [
+          "32 °C",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji19",
+      "q": "Dua titik cocok sempurna setelah pemasangan garis. Apa uji tambahan terbaik?",
+      "a": "C",
+      "e": "Mengungkap kemungkinan lengkungan.",
+      "o": [
+        [
+          "Ulangi perhitungan yang sama",
+          "Data sama belum independen."
+        ],
+        [
+          "Hilangkan satuan",
+          "Interpretasi rusak."
+        ],
+        [
+          "Titik acuan baru di tengah",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji20",
+      "q": "Pilih catatan yang dibutuhkan untuk menghitung bias.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Bandingkan besaran sejenis.",
+      "o": [
+        [
+          "Harga alat",
+          "Harga tidak masuk selisih."
+        ],
+        [
+          "Nilai layar",
+          ""
+        ],
+        [
+          "Jumlah kabel",
+          "Kabel bukan acuan."
+        ],
+        [
+          "Nilai acuan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji21",
+      "q": "Apa yang konsisten dengan offset positif konstan?",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Offset menambah setiap hasil sama banyak.",
+      "o": [
+        [
+          "Selisih tidak bergantung suhu",
+          ""
+        ],
+        [
+          "Layar selalu nol",
+          "Tidak mengikuti acuan."
+        ],
+        [
+          "Galat membesar dua kali",
+          "Bertentangan dengan konstan."
+        ],
+        [
+          "Layar selalu lebih tinggi",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji22",
+      "q": "Dua tim mendapat koreksi berbeda saat menguji probe di sisi wadah yang berlainan segera setelah air panas dituang. Pilih dua perubahan metode untuk menekan pengaruh lingkungan.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Keduanya menekan perbedaan lingkungan.",
+      "o": [
+        [
+          "Uji di ruangan berbeda",
+          "Menambah variabel."
+        ],
+        [
+          "Tunggu stabil",
+          ""
+        ],
+        [
+          "Abaikan waktu",
+          "Bisa membandingkan saat berbeda."
+        ],
+        [
+          "Samakan kondisi probe",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji23",
+      "q": "Pilih ciri dua alat dengan kemiringan sama tetapi offset berbeda.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Suku linier saling menghapus saat dikurangi.",
+      "o": [
+        [
+          "Grafik berpotongan tepat sekali",
+          "Gradien sama."
+        ],
+        [
+          "Hasil selalu sama",
+          "Offset berbeda."
+        ],
+        [
+          "Grafik sejajar",
+          ""
+        ],
+        [
+          "Selisih tetap",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji24",
+      "q": "Merata-ratakan bacaan yang semuanya bias +3 °C pasti menghilangkan bias.",
+      "a": "S",
+      "e": "Tambahan tetap masih ada pada rata-rata."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji25",
+      "q": "Alat berulang kali memberi hasil sama namun bisa tetap salah terhadap acuan.",
+      "a": "B",
+      "e": "Presisi tinggi dapat disertai bias."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji26",
+      "q": "Perubahan 1 °C pada model studio menghasilkan perubahan layar 10 °C.",
+      "a": "S",
+      "e": "Tegangan berubah 10 mV tetapi layar berubah satu derajat."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji27",
+      "q": "Layar studio menunjukkan 21 °C. Berapa tegangan sensor dalam mV?",
+      "a": {
+        "accepted": [
+          "190"
+        ],
+        "numeric": 190.0,
+        "tolerance": 0.0001
+      },
+      "e": "Suhu 19 °C dikali 10."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji28",
+      "q": "Keluaran meningkat 90 mV selama suhu naik 6 °C. Kepekaan dalam mV per °C?",
+      "a": {
+        "accepted": [
+          "15"
+        ],
+        "numeric": 15.0,
+        "tolerance": 0.0001
+      },
+      "e": "90/6 = 15."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji29",
+      "q": "Rentang suhu 5 hingga 15 °C dibagi langkah 0,5 °C. Ada berapa interval?",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.0001
+      },
+      "e": "Lebar 10 dibagi 0,5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji30",
+      "q": "Rata-rata bacaan 29 °C, acuan 30 °C. Berapa koreksi bertanda yang ditambahkan dalam °C?",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1.0,
+        "tolerance": 0.0001
+      },
+      "e": "30 − 29 = +1."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji31",
+      "q": "Rancang uji untuk membedakan bias tetap dan galat skala pada termometer kelas.",
+      "a": {
+        "model_answer": "Tempatkan kedua probe bersama, tunggu stabil pada 10, 20 dan 30 °C. Hitung layar dikurangi acuan. Selisih seragam mendukung bias tetap, perubahan teratur memerlukan pemeriksaan skala.",
+        "rubric": [
+          "Kondisi seragam",
+          "Minimal dua titik",
+          "Hitung selisih",
+          "Kriteria keputusan"
+        ]
+      },
+      "e": "Tempatkan kedua probe bersama, tunggu stabil pada 10, 20 dan 30 °C. Hitung layar dikurangi acuan. Selisih seragam mendukung bias tetap, perubahan teratur memerlukan pemeriksaan skala."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji32",
+      "q": "Acuan 10, 20, 30 °C menunjukkan layar 12, 22, 34. Nilai klaim bahwa koreksi −2 °C selalu cukup.",
+      "a": {
+        "model_answer": "Selisih 2, 2, 4. Koreksi memberi 10, 20, 32. Titik terakhir masih meleset dua derajat, jadi uji ulang titik tinggi dalam kondisi stabil sebelum memilih model.",
+        "rubric": [
+          "Hitung tiga selisih",
+          "Uji koreksi",
+          "Nilai klaim",
+          "Usulan tindak lanjut"
+        ]
+      },
+      "e": "Selisih 2, 2, 4. Koreksi memberi 10, 20, 32. Titik terakhir masih meleset dua derajat, jadi uji ulang titik tinggi dalam kondisi stabil sebelum memilih model."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji10",
+      "q": "Sinyal 3 V aktif sepertiga waktu, sisanya 0. Nilai rata-rata?",
+      "a": "C",
+      "e": "3/3 = 1.",
+      "o": [
+        [
+          "3 V",
+          "Hanya puncak."
+        ],
+        [
+          "2 V",
+          "Dua pertiga aktif."
+        ],
+        [
+          "1 V",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji11",
+      "q": "Berapa frekuensi saat periode 2 ms?",
+      "a": "B",
+      "e": "1/0,002.",
+      "o": [
+        [
+          "0,5 Hz",
+          "Belum konversi ms."
+        ],
+        [
+          "500 Hz",
+          ""
+        ],
+        [
+          "2 Hz",
+          "Angka periode."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji12",
+      "q": "Satu siklus terdiri atas 7 ms aktif dan 3 ms padam. D?",
+      "a": "A",
+      "e": "7 dari 10.",
+      "o": [
+        [
+          "70%",
+          ""
+        ],
+        [
+          "30%",
+          "Fraksi padam."
+        ],
+        [
+          "233%",
+          "Membagi dengan waktu padam."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji13",
+      "q": "D naik dua kali dari 40%. Kesimpulan tentang terang yang dirasakan?",
+      "a": "B",
+      "e": "Persepsi dapat nonlinier.",
+      "o": [
+        [
+          "Pasti dua kali",
+          "Menyamakan persepsi dengan durasi."
+        ],
+        [
+          "Belum pasti dua kali",
+          ""
+        ],
+        [
+          "Pasti nol",
+          "Masih aktif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji14",
+      "q": "Sinyal tinggi selama 3 dari 12 ms mengendalikan LED aktif rendah. Lama LED nyala?",
+      "a": "B",
+      "e": "LED menyala pada keadaan rendah.",
+      "o": [
+        [
+          "3 ms",
+          "Salah polaritas."
+        ],
+        [
+          "9 ms",
+          ""
+        ],
+        [
+          "12 ms",
+          "Mengabaikan keadaan tinggi."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji15",
+      "q": "Dua LED berbeda pada D sama menghasilkan terang berbeda. Penjelasan paling masuk akal?",
+      "a": "B",
+      "e": "D bukan satu-satunya faktor.",
+      "o": [
+        [
+          "Salah satu pasti mati",
+          "Terang berbeda tidak berarti nol."
+        ],
+        [
+          "Respons perangkat berbeda",
+          ""
+        ],
+        [
+          "D sama memaksa terang identik",
+          "Karakteristik berbeda."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji16",
+      "q": "Berapa total waktu aktif selama 2 s pada 25% dan siklus utuh?",
+      "a": "C",
+      "e": "2 × 0,25.",
+      "o": [
+        [
+          "8 s",
+          "Lebih dari pengamatan."
+        ],
+        [
+          "1,5 s",
+          "Waktu padam."
+        ],
+        [
+          "0,5 s",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji17",
+      "q": "Sinyal 0 dan 4 V memiliki rata-rata 3 V. Dominan keadaan apa?",
+      "a": "A",
+      "e": "Fraksi 3/4.",
+      "o": [
+        [
+          "Tinggi",
+          ""
+        ],
+        [
+          "Sama lama",
+          "Rata-rata seharusnya 2 V."
+        ],
+        [
+          "Rendah",
+          "Fraksi rendah 1/4."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji18",
+      "q": "Jika frekuensi tiga kali, berapa periode baru dibanding semula?",
+      "a": "A",
+      "e": "Frekuensi berbanding terbalik dengan periode.",
+      "o": [
+        [
+          "Sepertiga",
+          ""
+        ],
+        [
+          "Tiga kali",
+          "Hubungan terbalik."
+        ],
+        [
+          "Tetap",
+          "Frekuensi berubah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji19",
+      "q": "Uji pengaruh D pada LED. Apa yang perlu dijaga?",
+      "a": "A",
+      "e": "Mengisolasi pengaruh D.",
+      "o": [
+        [
+          "Jenis LED dan periode",
+          ""
+        ],
+        [
+          "Semua besaran diubah",
+          "Sebab sulit dilacak."
+        ],
+        [
+          "D saja",
+          "Justru D harus diubah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji20",
+      "q": "Pilih dua pasangan nyala dan padam dengan D 60%.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Rasionya tiga per lima.",
+      "o": [
+        [
+          "3 dan 2 ms",
+          ""
+        ],
+        [
+          "2 dan 3 ms",
+          "40%."
+        ],
+        [
+          "6 dan 6 ms",
+          "50%."
+        ],
+        [
+          "6 dan 4 ms",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji21",
+      "q": "Dua grafik LED aktif tinggi mempunyai jarak antarawal pulsa sama tetapi grafik kedua memiliki D lebih kecil. Pilih dua perubahan yang menjelaskan perbedaan itu.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Jumlah durasinya tetap.",
+      "o": [
+        [
+          "Tegangan puncak harus turun",
+          "Tidak diatur oleh D."
+        ],
+        [
+          "Frekuensi naik",
+          "Periode tetap."
+        ],
+        [
+          "Durasi aktif turun",
+          ""
+        ],
+        [
+          "Durasi padam naik",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji22",
+      "q": "Dua sinyal mempunyai frekuensi sama tetapi tegangan rata-rata berbeda. Pilih dua aspek gelombang dua tingkat yang dapat menjelaskan selisih itu.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Gunakan rata-rata berbobot waktu.",
+      "o": [
+        [
+          "Warna kabel",
+          "Tidak berperan."
+        ],
+        [
+          "Nilai kedua tingkat",
+          ""
+        ],
+        [
+          "Umur pengguna",
+          "Di luar model."
+        ],
+        [
+          "Fraksi waktu tinggi",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji23",
+      "q": "Sinyal tinggi 5 ms setiap 20 ms. Pilih hasil benar.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "1/0,02 dan 20−5.",
+      "o": [
+        [
+          "Frekuensi 50 Hz",
+          ""
+        ],
+        [
+          "D 75%",
+          "Itu fraksi rendah."
+        ],
+        [
+          "Frekuensi 200 Hz",
+          "Hanya memakai waktu tinggi."
+        ],
+        [
+          "Padam 15 ms",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji24",
+      "q": "D 100% berarti selalu aktif untuk LED aktif tinggi.",
+      "a": "B",
+      "e": "Seluruh periode aktif."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji25",
+      "q": "Nilai rata-rata gelombang selalu sama dengan nilai puncaknya.",
+      "a": "S",
+      "e": "Bila ada waktu rendah, rata-rata bisa lebih kecil."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji26",
+      "q": "D tetap saat durasi nyala dan padam sama-sama dikali tiga.",
+      "a": "B",
+      "e": "Rasio tidak berubah."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji27",
+      "q": "Pada D 35% dan T 20 ms, berapa durasi aktif dalam ms?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "0,35 × 20."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji28",
+      "q": "Dari 120 siklus utuh dalam 3 s, tentukan frekuensi dalam Hz.",
+      "a": {
+        "accepted": [
+          "40"
+        ],
+        "numeric": 40.0,
+        "tolerance": 0.0001
+      },
+      "e": "120/3."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji29",
+      "q": "Berapa persen waktu rendah bila sinyal 0 dan 10 V rata-rata 6 V?",
+      "a": {
+        "accepted": [
+          "40"
+        ],
+        "numeric": 40.0,
+        "tolerance": 0.0001
+      },
+      "e": "Tinggi 60% sehingga rendah 40%."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji30",
+      "q": "Frekuensi 250 Hz. Jika aktif 1 ms, berapa D dalam persen?",
+      "a": {
+        "accepted": [
+          "25"
+        ],
+        "numeric": 25.0,
+        "tolerance": 0.0001
+      },
+      "e": "T = 4 ms, jadi 1/4."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji31",
+      "q": "Rancang dua pulsa dengan rata-rata identik tetapi frekuensi berbeda untuk sinyal 0 dan 5 V.",
+      "a": {
+        "model_answer": "Pilih periode 10 dan 20 ms dengan aktif 5 dan 10 ms. D 50% memberi 2,5 V pada keduanya. Frekuensi 100 dan 50 Hz.",
+        "rubric": [
+          "Dua periode",
+          "Fraksi sama",
+          "Hitung rata-rata",
+          "Bandingkan frekuensi"
+        ]
+      },
+      "e": "Pilih periode 10 dan 20 ms dengan aktif 5 dan 10 ms. D 50% memberi 2,5 V pada keduanya. Frekuensi 100 dan 50 Hz."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji32",
+      "q": "Tinjau klaim bahwa D 50% selalu memberi 2,5 V rata-rata. Gunakan dua contoh.",
+      "a": {
+        "model_answer": "Rata-rata setengah jumlah kedua tingkat. Tingkat 0 dan 5 V memberi 2,5 V. Tingkat 0 dan 4 V memberi 2 V. Klaim hanya berlaku untuk pasangan dengan jumlah 5 V.",
+        "rubric": [
+          "Definisi rata-rata",
+          "Contoh pendukung",
+          "Contoh penyangkal",
+          "Kesimpulan"
+        ]
+      },
+      "e": "Rata-rata setengah jumlah kedua tingkat. Tingkat 0 dan 5 V memberi 2,5 V. Tingkat 0 dan 4 V memberi 2 V. Klaim hanya berlaku untuk pasangan dengan jumlah 5 V."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji10",
+      "q": "Kadar 42 dengan batas 45. Selisih terhadap batas berapa poin persentase?",
+      "a": "C",
+      "e": "45 − 42.",
+      "o": [
+        [
+          "87",
+          "Itu jumlah."
+        ],
+        [
+          "7",
+          "Salah selisih."
+        ],
+        [
+          "3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji11",
+      "q": "Dalam sepuluh pembacaan, empat di bawah batas. Berapa fraksi aktif?",
+      "a": "B",
+      "e": "Empat dibagi sepuluh.",
+      "o": [
+        [
+          "4",
+          "Itu jumlah."
+        ],
+        [
+          "0,4",
+          ""
+        ],
+        [
+          "0,6",
+          "Fraksi padam."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji12",
+      "q": "Aturan aktif jika suhu melebihi 30. Apakah sama arah dengan pompa Studio?",
+      "a": "B",
+      "e": "Operator lebih besar membalik arah.",
+      "o": [
+        [
+          "Ya karena ambang",
+          "Arah berbeda."
+        ],
+        [
+          "Tidak, aktif di atas",
+          ""
+        ],
+        [
+          "Tidak dapat dinilai",
+          "Kedua aturan diketahui."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji13",
+      "q": "Pemberian air berbasis waktu tanpa pengukuran ulang termasuk apa?",
+      "a": "B",
+      "e": "Hasil tidak dipakai kembali.",
+      "o": [
+        [
+          "Umpan balik",
+          "Tak ada ukur ulang."
+        ],
+        [
+          "Kendali terbuka",
+          ""
+        ],
+        [
+          "Histeresis",
+          "Tak ada dua batas."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji14",
+      "q": "Kadar 33 dan 36. Ambang ketat mana hanya mengaktifkan 33?",
+      "a": "A",
+      "e": "33 < 35 dan 36 ≥ 35.",
+      "o": [
+        [
+          "35",
+          ""
+        ],
+        [
+          "40",
+          "Keduanya aktif."
+        ],
+        [
+          "30",
+          "Keduanya padam."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji15",
+      "q": "Penempatan probe dekat tetesan membuat petak lain tetap kering. Apa perbaikan?",
+      "a": "C",
+      "e": "Satu titik bisa tidak mewakili.",
+      "o": [
+        [
+          "Hilangkan probe",
+          "Kehilangan data."
+        ],
+        [
+          "Perbesar digit",
+          "Lokasi tetap bias."
+        ],
+        [
+          "Ukur beberapa lokasi",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji16",
+      "q": "Histeresis aktif di bawah 30, padam mulai 50. Saat awal padam, K 42 menghasilkan apa?",
+      "a": "C",
+      "e": "Pertahankan keadaan.",
+      "o": [
+        [
+          "Aktif",
+          "Tidak di bawah 30."
+        ],
+        [
+          "Keduanya",
+          "Keadaan tunggal."
+        ],
+        [
+          "Padam",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji17",
+      "q": "Dua pengendali pada K 38 menghasilkan perintah berbeda meski batas histeresisnya sama. Mengapa mungkin?",
+      "a": "C",
+      "e": "Dalam pita, keadaan sebelumnya menentukan.",
+      "o": [
+        [
+          "Kadar pasti nol",
+          "Data menyatakan 38."
+        ],
+        [
+          "Pasti salah satu rusak",
+          "Riwayat perlu dilihat."
+        ],
+        [
+          "Riwayat berbeda",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji18",
+      "q": "Batas aktif ketat 0% dengan masukan sah 0 sampai 100. Apa akibatnya?",
+      "a": "B",
+      "e": "Tidak ada nilai negatif.",
+      "o": [
+        [
+          "Hanya aktif di nol",
+          "Kesamaan gagal."
+        ],
+        [
+          "Tak pernah aktif",
+          ""
+        ],
+        [
+          "Selalu aktif",
+          "Semua nilai minimal nol."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji19",
+      "q": "Laporan menyimpulkan taman lebih sehat hanya dari jumlah pompa aktif. Apa kelemahannya?",
+      "a": "A",
+      "e": "Aktivasi adalah tindakan.",
+      "o": [
+        [
+          "Tidak mengukur hasil tanaman",
+          ""
+        ],
+        [
+          "Pompa pasti gagal",
+          "Belum diketahui."
+        ],
+        [
+          "Jumlah selalu cukup",
+          "Hubungan belum diuji."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-uji20",
+      "q": "Pilih dua nilai yang menghasilkan P sama dengan K 5.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Semuanya di bawah batas.",
+      "o": [
+        [
+          "90%",
+          "Terlalu tinggi."
+        ],
+        [
+          "38%",
+          ""
+        ],
+        [
+          "0%",
+          ""
+        ],
+        [
+          "40%",
+          "Kesamaan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji21",
+      "q": "Tim mengklaim pompa menaikkan indeks kelembapan. Pilih dua data yang perlu dibandingkan pada lokasi sama dalam satu siklus penyiraman.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Diperlukan perbandingan.",
+      "o": [
+        [
+          "Warna tangki",
+          "Tidak mengukur kadar."
+        ],
+        [
+          "Kadar setelah resapan",
+          ""
+        ],
+        [
+          "Kadar sebelum",
+          ""
+        ],
+        [
+          "Nama aplikasi",
+          "Tidak mengukur hasil."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji22",
+      "q": "Pilih dua penyebab pembacaan kelembapan sulit dibandingkan.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Keduanya memengaruhi hubungan sinyal.",
+      "o": [
+        [
+          "Media berbeda",
+          ""
+        ],
+        [
+          "Kalibrasi berbeda",
+          ""
+        ],
+        [
+          "Judul sama",
+          "Tidak relevan."
+        ],
+        [
+          "Ukuran huruf",
+          "Hanya tampilan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-uji23",
+      "q": "Pilih dua ciri pengendali histeresis.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Dalam pita, keputusan bergantung riwayat.",
+      "o": [
+        [
+          "Memakai dua ambang",
+          ""
+        ],
+        [
+          "Mengingat keadaan sebelumnya",
+          ""
+        ],
+        [
+          "Tanpa sensor",
+          "Tetap perlu data."
+        ],
+        [
+          "Selalu aktif",
+          "Ada batas padam."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji24",
+      "q": "Kenaikan K dari 12 ke 32 pasti mengubah P.",
+      "a": "S",
+      "e": "Keduanya masih di bawah 40."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji25",
+      "q": "Keluaran biner memiliki dua kemungkinan keadaan.",
+      "a": "B",
+      "e": "Aktif atau padam."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji26",
+      "q": "Kesalahan kalibrasi dapat memengaruhi keputusan meski kode benar.",
+      "a": "B",
+      "e": "Nilai masukan dapat melewati batas yang salah."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji27",
+      "q": "Histeresis selalu membutuhkan rata-rata sepuluh sampel.",
+      "a": "S",
+      "e": "Yang diperlukan ialah dua ambang dan keadaan sebelumnya."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji28",
+      "q": "Berapa banyak nilai bulat 0 hingga 100 yang mengaktifkan pompa Studio?",
+      "a": {
+        "accepted": [
+          "40"
+        ],
+        "numeric": 40.0,
+        "tolerance": 0.0001
+      },
+      "e": "0 sampai 39 termasuk kedua ujung."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji29",
+      "q": "Berapa lebar pita histeresis antara 28 dan 46 dalam poin persentase?",
+      "a": {
+        "accepted": [
+          "18"
+        ],
+        "numeric": 18.0,
+        "tolerance": 0.0001
+      },
+      "e": "46 dikurangi 28."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji30",
+      "q": "Urutan 45, 30, 35, 53, 23. Berapa kali P berubah di antara sampel?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "0 ke 1, tetap 1, ke 0, ke 1."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji31",
+      "q": "Indeks 37% memiliki bias +4 poin. Berapa indeks terkoreksi dalam persen?",
+      "a": {
+        "accepted": [
+          "33"
+        ],
+        "numeric": 33.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kurangi empat poin."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji32",
+      "q": "Bandingkan aturan Studio dan histeresis 35–45 untuk K 39, 41, 39 dengan awal padam. Mana lebih stabil?",
+      "a": {
+        "model_answer": "Aturan Studio menghasilkan 1,0,1 dengan dua perubahan antarbacaan. Histeresis menghasilkan 0,0,0 karena semua dalam pita. Histeresis lebih stabil pada data ini.",
+        "rubric": [
+          "Urutan biasa",
+          "Urutan histeresis",
+          "Hitung perubahan",
+          "Nilai stabilitas"
+        ]
+      },
+      "e": "Aturan Studio menghasilkan 1,0,1 dengan dua perubahan antarbacaan. Histeresis menghasilkan 0,0,0 karena semua dalam pita. Histeresis lebih stabil pada data ini."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji33",
+      "q": "Rancang uji untuk membedakan sensor macet dan pompa tidak mengalir saat kadar terus 20%.",
+      "a": {
+        "model_answer": "Bandingkan kadar dengan probe acuan dan catat aliran setelah perintah. Bila aliran ada serta acuan naik tetapi probe tetap, curigai probe. Bila keduanya rendah dan aliran nol, periksa penyaluran air.",
+        "rubric": [
+          "Hipotesis",
+          "Pembanding independen",
+          "Uji aliran",
+          "Interpretasi"
+        ]
+      },
+      "e": "Bandingkan kadar dengan probe acuan dan catat aliran setelah perintah. Bila aliran ada serta acuan naik tetapi probe tetap, curigai probe. Bila keduanya rendah dan aliran nol, periksa penyaluran air."
+    }
+  ]
+}
