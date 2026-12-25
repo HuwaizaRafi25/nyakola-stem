@@ -10,42 +10,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Menggabungkan dan membalik geseran",
           "p": [
-            "Untuk vektor (a, b), koordinat (x, y) menjadi (x + a, y + b). Gerak baliknya memakai (−a, −b). Susunan beberapa translasi dapat diganti dengan penjumlahan komponennya."
+            "Vektor (a, b) mengubah (x, y) menjadi (x + a, y + b). Gerak baliknya (−a, −b), karena jumlah kedua vektor harus nol.",
+            "Dua geseran berurutan cukup diganti satu geseran. Geser (3, −2) lalu (−1, 4) sama dengan geser (2, 2). Urutannya boleh ditukar karena penjumlahan bilangan juga boleh ditukar."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa ukuran tidak berubah?",
           "p": [
-            "Seorang teman berkata, “Geseran mengubah ukuran.” Panjang sisi tidak dipengaruhi penambahan vektor yang sama pada tiap titik.",
-            "x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+            "Ambil A(1, 1) dan B(4, 5). Selisihnya (3, 4), jadi panjang AB = √(9 + 16) = 5.",
+            "Geser keduanya dengan (10, −2). A′(11, −1) dan B′(14, 3) masih berselisih (3, 4), jadi panjangnya tetap 5. Tambahan yang sama hilang saat dikurangkan. Ini berlaku untuk vektor apa pun, bukan hanya contoh ini."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Panjang jalan dan jarak lurus",
           "p": [
-            "Dua perpindahan tegak lurus tidak memberi jarak lurus sebesar jumlah langkah. Pada kisi, jarak lurus diperoleh dari akar jumlah kuadrat setiap komponen.",
-            "Pada ujung rentang, t = 1 memberi -2 dan t = 8 memberi 5. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Cap yang bergerak tiga petak ke kanan lalu empat petak ke atas menempuh lintasan tujuh petak. Jarak lurusnya hanya √(3² + 4²) = 5 petak.",
+            "Pakai lintasan bila yang ditanya jarak tempuh alat. Pakai jarak lurus bila yang ditanya seberapa jauh posisi akhir dari posisi awal. Keduanya hanya sama bila geraknya satu arah."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan koordinat x bayangan untuk t = 4.",
+          "q": "Titik P(−3, 1) digeser menjadi P′(1, −2). Ke mana Q(2, 5) berpindah bila geserannya sama?",
           "steps": [
-            "Pilih aturan x′ = −3 + t.",
-            "Ganti t dengan 4."
+            "Cari vektor dari P ke P′: (1 − (−3), −2 − 1) = (4, −3).",
+            "Tambahkan vektor itu ke Q: (2 + 4, 5 − 3).",
+            "Periksa: selisih P ke Q sebelum dan sesudah sama, yaitu (5, 4)."
           ],
-          "ans": "Hasilnya 1."
+          "ans": "Q′(6, 2)."
         },
         {
-          "q": "Berapa perubahan bertanda dari 3 ke 7?",
+          "q": "Operator menggeser cap (5, 2), lalu ternyata posisi yang benar adalah geseran (2, 6) dari awal. Geseran perbaikan apa yang diperlukan?",
           "steps": [
-            "Nilai awal 0.",
-            "Nilai akhir 4."
+            "Geseran total yang diinginkan (2, 6).",
+            "Geseran yang sudah dilakukan (5, 2).",
+            "Selisihnya (2 − 5, 6 − 2)."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 4."
+          "ans": "Geser (−3, 4): tiga petak ke kiri dan empat petak ke atas."
         }
       ]
     },
@@ -59,42 +62,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Cermin mendatar",
           "p": [
-            "Untuk garis y = c, lakukan prosedur yang sama pada ordinat sehingga y′ = 2c − y. Absis tidak berubah karena gerak bayangan tegak lurus garis cermin."
+            "Untuk cermin y = c, yang berubah adalah ordinatnya: y′ = 2c − y. Absisnya tetap karena titik bergerak tegak lurus cermin.",
+            "Contohnya titik (3, 1) dan cermin y = 4. Titik itu tiga satuan di bawah cermin, jadi bayangannya tiga satuan di atasnya: (3, 7). Rumusnya memberi hasil yang sama: 2 × 4 − 1 = 7."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa rumusnya 2t − x?",
           "p": [
-            "Seorang teman berkata, “Bayangan selalu di x negatif.” Tanda bergantung pada letak cermin terhadap titik asal.",
-            "x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4."
+            "Cermin selalu berada tepat di tengah titik dan bayangannya. Jadi (x + x′)/2 = t. Kalikan dua lalu pindahkan x, diperoleh x′ = 2t − x.",
+            "Rumus ini juga menjelaskan mengapa bayangan tidak selalu di sisi negatif. Titik x = 1 dengan cermin t = 5 mempunyai bayangan di 9. Tanda negatif hanya muncul bila cerminnya cukup ke kiri."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Dua cermin sejajar menjadi geseran",
           "p": [
-            "Pencerminan dua kali pada garis yang sama mengembalikan titik awal. Pada dua garis vertikal berbeda a lalu b, koordinat akhir x + 2(b − a). Urutan terbalik mengubah arah geser.",
-            "Pada ujung rentang, t = 0 memberi -2 dan t = 5 memberi 8. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Cerminkan x pada garis x = a, hasilnya 2a − x. Cerminkan lagi pada x = b, hasilnya 2b − (2a − x) = x + 2(b − a).",
+            "Dua pencerminan sejajar sama dengan geseran sejauh dua kali jarak antarcermin, dari cermin pertama ke cermin kedua. Bila urutannya dibalik, arah gesernya juga terbalik. Bila kedua cerminnya sama, titik kembali ke tempat semula."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan absis bayangan untuk t = 3.",
+          "q": "Lampu di (1, 4) dan bayangannya di (9, 4). Di mana cermin tegaknya, dan ke mana lampu lain di (3, 0) dipantulkan?",
           "steps": [
-            "Pilih aturan x′ = 2t − 2.",
-            "Ganti t dengan 3."
+            "Cermin ada di tengah: (1 + 9)/2 = 5, jadi x = 5.",
+            "Untuk titik kedua, x′ = 2 × 5 − 3 = 7.",
+            "Ordinatnya tetap 0."
           ],
-          "ans": "Hasilnya 4."
+          "ans": "Cerminnya x = 5 dan bayangan lampu kedua di (7, 0)."
         },
         {
-          "q": "Berapa perubahan bertanda dari 2 ke 4?",
+          "q": "Sebuah titik di x = 2 dicerminkan pada x = 1, lalu pada x = 4. Di mana posisi akhirnya? Bagaimana bila urutannya dibalik?",
           "steps": [
-            "Nilai awal 2.",
-            "Nilai akhir 6."
+            "Cermin x = 1: 2 × 1 − 2 = 0. Cermin x = 4: 2 × 4 − 0 = 8.",
+            "Urutan dibalik: 2 × 4 − 2 = 6, lalu 2 × 1 − 6 = −4.",
+            "Bandingkan dengan geseran 2 × (4 − 1) = 6 ke kanan atau ke kiri."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 4."
+          "ans": "Posisi akhirnya 8. Bila urutannya dibalik, posisi akhirnya −4."
         }
       ]
     },
@@ -108,42 +114,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Panjang, luas, dan faktor skala",
           "p": [
-            "Untuk t positif, keliling menjadi t kali karena setiap sisi dikalikan t. Luas menjadi t² kali. Jika luas menjadi sembilan kali, sisi menjadi tiga kali."
+            "Setiap panjang dikalikan t, jadi keliling juga dikalikan t. Luas dikalikan t² karena panjang dan lebarnya sama-sama berubah.",
+            "Hubungan ini bisa dibaca terbalik. Bila luas menjadi sembilan kali, sisinya menjadi √9 = 3 kali. Bila luasnya dua kali, sisinya √2 kali, sekitar 1,41, bukan dua kali."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa luas memakai kuadrat?",
           "p": [
-            "Seorang teman berkata, “Luas cukup dikali skala sekali.” Lebar dan panjang sama-sama berubah.",
-            "L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8."
+            "Bayangkan taman 2 m × 1 m dibagi menjadi ubin 1 m × 1 m. Ada dua ubin. Dengan faktor 3, tamannya 6 m × 3 m dan memuat 18 ubin.",
+            "Setiap ubin lama menjadi kotak 3 × 3 yang berisi sembilan ubin. Karena itu luasnya 2 × 3² = 18 m². Mengalikan luas dengan 3 saja hanya memperhitungkan satu arah."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Skala denah",
           "p": [
-            "Dalam denah cetak, ubah semua besaran ke satuan sejenis dahulu. Perbandingan 1 cm di gambar terhadap 1 m nyata adalah 1 banding 100 untuk panjang dan 1 banding 10.000 untuk luas.",
-            "Pada ujung rentang, t = 1 memberi 2 dan t = 5 memberi 50. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Samakan satuan sebelum menghitung skala. 1 cm di denah untuk 1 m di lapangan berarti 1 banding 100, karena 1 m = 100 cm.",
+            "Untuk luas, skalanya dikuadratkan: 1 cm² mewakili 100 × 100 = 10.000 cm², yaitu 1 m². Petak 6 cm² di denah itu berarti 6 m² di lapangan."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan luas taman untuk t = 2.",
+          "q": "Pusat dilatasi C(2, 1) dan faktor 3. Tentukan bayangan P(4, 2).",
           "steps": [
-            "Pilih aturan L′ = 2t².",
-            "Ganti t dengan 2."
+            "Selisih P terhadap pusat: (4 − 2, 2 − 1) = (2, 1).",
+            "Kalikan dengan 3: (6, 3).",
+            "Tambahkan kembali pusatnya: (6 + 2, 3 + 1)."
           ],
-          "ans": "Hasilnya 8."
+          "ans": "P′(8, 4). Bila langsung dikalikan 3, hasilnya (12, 6), dan itu salah karena pusatnya bukan titik asal."
         },
         {
-          "q": "Berapa perubahan bertanda dari 1 ke 3?",
+          "q": "Taman seluas 8 m² akan diperluas menjadi 50 m² tanpa mengubah bentuknya. Kelilingnya semula 12 m. Berapa keliling barunya?",
           "steps": [
-            "Nilai awal 2.",
-            "Nilai akhir 18."
+            "Rasio luasnya 50/8 = 6,25.",
+            "Faktor panjangnya √6,25 = 2,5.",
+            "Kelilingnya 12 × 2,5."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 16."
+          "ans": "Keliling barunya 30 m."
         }
       ]
     }

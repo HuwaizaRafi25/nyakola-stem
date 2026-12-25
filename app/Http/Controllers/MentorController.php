@@ -167,6 +167,9 @@ class MentorController extends Controller
         if (! $user || (! $user->isAdmin() && $module->author_id !== $user->id)) {
             abort(403, 'Kamu hanya bisa mengelola modul yang kamu susun sendiri.');
         }
+        if (! request()->isMethod('GET') && ($why = $module->editBlock($user))) {
+            abort(403, $why);
+        }
     }
 
     protected function sanitizeCsvCell(?string $value): string
@@ -223,6 +226,9 @@ class MentorController extends Controller
     public function manageModule(Module $module)
     {
         $this->authorizeModuleOwnership($module);
+        if ($why = $module->editBlock(Auth::user())) {
+            return redirect()->route('mentor.studio.show', $module)->with('status', $why);
+        }
         $module->load([
             'chapters' => fn ($q) => $q->orderBy('order_index'),
             'diagnosticQuestions' => fn ($q) => $q->orderBy('order_index'),

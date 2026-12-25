@@ -11,12 +11,14 @@ use App\Models\UserModuleProgress;
 use App\Models\UserQuestionAttempt;
 use App\Services\AdaptiveMasteryService;
 use App\Services\Gamification;
+use App\Services\PackageProgressService;
 use App\Services\TopicFlow;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
 use App\Support\Confidence;
 use App\Support\DiagnosticGate;
 use App\Support\PackageContent;
+use App\Support\SafeText;
 use App\Support\PackageScene;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -77,7 +79,7 @@ class LearningController extends Controller
                 $quiz = $flow->quizItems($module, $chapter->order_index - 1);
                 $checked = $quiz->filter(fn ($q) => ! empty(((array) ($t['quizChecked'] ?? []))[$q->external_id]))->count();
                 $topicStatus[$chapter->order_index] = [
-                    'done' => ! empty($t['learnDone']) && ! empty($t['missionPassed']) && ! empty($t['refChecked']) && $quiz->isNotEmpty() && $checked === $quiz->count(),
+                    'done' => ! empty($t['learnDone']) && ! empty($t['missionPassed']) && ! empty($t['refChecked']) && $quiz->isNotEmpty() && PackageProgressService::quizComplete($t, $quiz->pluck('external_id')),
                     'note' => collect([
                         ! empty($t['learnDone']) ? 'Materi ✓' : 'Materi',
                         ! empty($t['missionPassed']) ? 'Misi ✓' : 'Misi',
@@ -771,7 +773,11 @@ class LearningController extends Controller
             'simulation_state' => ['nullable', 'array'],
         ]);
 
-        $userMessage = trim(strip_tags($data['message']));
+        // Tanda matematika seperti "x<3" dipertahankan; hasilnya tetap tidak bisa dibaca peramban sebagai tag.
+        $userMessage = SafeText::inline($data['message'], []);
+        if ($userMessage === '') {
+            return response()->json(['status' => 'empty', 'message' => 'Pertanyaanmu belum terbaca. Tulis dengan kalimat biasa, lalu kirim lagi.'], 422);
+        }
         $simState = $data['simulation_state'] ?? [];
         $isPreviewMode = $user->isStaff();
 
@@ -1041,7 +1047,7 @@ class LearningController extends Controller
         $chapter = $chapters[$k - 1];
         $content = $chapter->content();
         $plain = fn ($value) => is_string($value) ? trim(PackageContent::plain($value)) : '';
-        $said = fn ($value) => is_string($value) ? mb_substr(trim(strip_tags($value)), 0, 160) : '';
+        $said = fn ($value) => is_string($value) ? mb_substr(SafeText::inline($value, []), 0, 160) : '';
 
         return [
             'roman' => ['I', 'II', 'III', 'IV', 'V', 'VI'][$k - 1] ?? (string) $k,

@@ -176,7 +176,7 @@ const DIAGNOSTIC_Q = [
       "Hanya dua suku yang dihitung.",
       "Ini satu suku pada posisi enam."
     ],
-    "exp": "S₆ memuat U₁ sampai U₆."
+    "exp": "S₆ adalah jumlah U₁ sampai U₆. Suku keenam saja ditulis U₆."
   },
   {
     "id": "TL511",
@@ -196,7 +196,7 @@ const DIAGNOSTIC_Q = [
       "Rak terakhir berisi enam.",
       "Selisihnya dua."
     ],
-    "exp": "Jumlah parsial 2 + 4 + 6 = 12."
+    "exp": "2 + 4 + 6 = 12 adalah isi ketiga rak bersama-sama, bukan isi satu rak."
   },
   {
     "id": "TL520",
@@ -308,19 +308,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Baris pertama berisi 4 kursi. Setiap baris berikutnya bertambah dua kursi. Hitung kursi baris terakhir untuk t = 2.",
         "opts": [
-          "9",
+          "8",
           "4",
           "6",
-          "7"
+          "2"
         ],
         "ans": 2,
         "why": [
-          "Gunakan asumsi soal. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10.",
-          "Cocokkan dengan definisi. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10.",
+          "Beda ditambahkan dua kali: 4 + 2 × 2. Ke baris kedua hanya ada satu kenaikan.",
+          "Empat adalah isi baris pertama, sebelum ada kenaikan.",
           "",
-          "Periksa kembali. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+          "Dua adalah besar kenaikannya, belum ditambahkan ke baris pertama."
         ],
-        "exp": "Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+        "exp": "Dari baris 1 ke baris 2 ada satu kenaikan: 4 + 2 × (2 − 1) = 6."
       },
       {
         "id": "TL503",
@@ -340,7 +340,7 @@ const LESSONS = [
           "Enam penambahan terlalu banyak.",
           "Baru baris kedua."
         ],
-        "exp": "Ada lima penambahan dari baris pertama."
+        "exp": "Dari baris 1 ke baris 6 ada lima kenaikan: 12 + 5 × 3 = 27."
       },
       {
         "id": "TL504",
@@ -360,7 +360,7 @@ const LESSONS = [
           "Pembagi enam mengabaikan awal.",
           "Itu banyak interval."
         ],
-        "exp": "Selisih 12 terbagi empat interval."
+        "exp": "Dari menit ke-2 ke menit ke-6 ada empat selang. Bedanya (23 − 11)/4 = 3."
       },
       {
         "id": "TL505",
@@ -400,7 +400,7 @@ const LESSONS = [
           "Satu langkah berlebih.",
           "Beda negatif."
         ],
-        "exp": "20−6×3=2."
+        "exp": "Bedanya −3 dan ada enam langkah: 20 − 6 × 3 = 2."
       }
     ]
   },
@@ -493,18 +493,18 @@ const LESSONS = [
         "q": "Rak pertama menampung dua kotak. Rak berikutnya masing-masing bertambah dua kotak. Hitung total kotak untuk t = 2.",
         "opts": [
           "4",
-          "7",
+          "8",
           "6",
-          "9"
+          "2"
         ],
         "ans": 2,
         "why": [
-          "Cocokkan dengan definisi. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12.",
-          "Periksa kembali. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12.",
+          "Empat adalah isi rak kedua saja. Totalnya juga memuat rak pertama.",
+          "Delapan menganggap kedua rak berisi empat. Rak pertama hanya berisi dua.",
           "",
-          "Gunakan asumsi soal. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+          "Dua adalah isi rak pertama saja."
         ],
-        "exp": "Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+        "exp": "Rak pertama 2 dan rak kedua 4, jadi totalnya 2 + 4 = 6. Rumusnya t(t + 1) = 2 × 3."
       },
       {
         "id": "TL513",
@@ -524,7 +524,7 @@ const LESSONS = [
           "Rumus belum dibagi dua.",
           ""
         ],
-        "exp": "Lima kali rerata 2 dan 10."
+        "exp": "Suku kelimanya 10. Jumlahnya 5 × (2 + 10)/2 = 30."
       },
       {
         "id": "TL514",
@@ -544,7 +544,7 @@ const LESSONS = [
           "Akhir juga menentukan.",
           "Hari awal juga berpengaruh."
         ],
-        "exp": "Keduanya memiliki rerata harian 11."
+        "exp": "Rerata A (2 + 20)/2 = 11 dan rerata B (5 + 17)/2 = 11. Harinya sama banyak, jadi totalnya sama."
       },
       {
         "id": "TL515",
@@ -584,7 +584,7 @@ const LESSONS = [
           "",
           "Itu rerata enam hari."
         ],
-        "exp": "Selisih dua total berturutan."
+        "exp": "Setoran hari keenam adalah tambahan dari hari kelima: 84 − 65 = 19."
       }
     ]
   },
@@ -696,19 +696,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Panel tingkat pertama satu buah dan setiap tingkat berikutnya memiliki dua kali panel sebelumnya. Hitung panel terakhir untuk t = 3.",
         "opts": [
-          "2",
+          "3",
           "7",
-          "5",
+          "8",
           "4"
         ],
         "ans": 3,
         "why": [
-          "Cocokkan dengan definisi. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8.",
-          "Gunakan asumsi soal. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8.",
-          "Periksa kembali. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8.",
+          "Tiga menganggap panel bertambah satu tiap tingkat. Polanya dikali dua.",
+          "Tujuh adalah total tiga tingkat, 1 + 2 + 4. Soal menanyakan tingkat terakhir.",
+          "Delapan adalah 2³. Pangkatnya t − 1, karena tingkat pertama belum digandakan.",
           ""
         ],
-        "exp": "Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8."
+        "exp": "U₃ = 2³⁻¹ = 4. Panelnya 1, 2, 4."
       },
       {
         "id": "TL523",
@@ -728,7 +728,7 @@ const LESSONS = [
           "",
           "Baru tiga pekan."
         ],
-        "exp": "3×2⁴=48."
+        "exp": "Empat pekan berarti empat kali digandakan: 3 × 2⁴ = 48 pot."
       },
       {
         "id": "TL524",
@@ -748,7 +748,7 @@ const LESSONS = [
           "Urutan terbalik.",
           "Rasio diabaikan."
         ],
-        "exp": "Tambahkan 4 atau kalikan 3."
+        "exp": "Aritmetika: 6 + 4 = 10. Geometri: 6 × 3 = 18. Dua suku awal belum menentukan jenis polanya."
       },
       {
         "id": "TL525",
@@ -768,7 +768,7 @@ const LESSONS = [
           "Jumlah lima tingkat 31.",
           "Tingkat keenam sendiri memuat 32."
         ],
-        "exp": "S₆ = 2⁶ − 1 = 63. U₆ = 2⁵ = 32."
+        "exp": "63 = 2⁶ − 1 adalah jumlah enam tingkat. Tingkat keenam saja berisi 2⁵ = 32 panel."
       }
     ]
   }
@@ -787,12 +787,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Gunakan asumsi soal. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10.",
+      "Baris kedua memang ada, jadi t = 2 sah.",
       "",
-      "Cocokkan dengan definisi. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10.",
-      "Periksa kembali. Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+      "Hasilnya sudah dalam kursi. Yang keliru adalah banyak kenaikannya.",
+      "Sepuluh adalah isi baris keempat. Baris kedua baru naik satu kali."
     ],
-    "exp": "Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+    "exp": "U₂ = 4 + 2 × 1 = 6. Angka 10 adalah isi baris keempat."
   },
   {
     "id": "TL508",
@@ -812,7 +812,7 @@ const POST_Q = [
       "Selisih terakhir 6.",
       "Catatan ketiga terverifikasi."
     ],
-    "exp": "Dua selisih awal 5 sehingga berikutnya 14+5."
+    "exp": "Selisih awalnya 5 dan 5. Suku berikutnya seharusnya 14 + 5 = 19."
   },
   {
     "id": "TL509",
@@ -832,7 +832,7 @@ const POST_Q = [
       "Beda sudah ditetapkan 4.",
       ""
     ],
-    "exp": "Stok selalu bersisa 3 jika dibagi 4."
+    "exp": "Stoknya 7, 11, 15, dan seterusnya. 50 − 7 = 43 tidak habis dibagi 4, jadi 50 terlewati."
   },
   {
     "id": "TL517",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Periksa kembali. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12.",
+      "Dua belas adalah total tiga rak. Untuk dua rak, hitung 2 + 4.",
       "",
-      "Gunakan asumsi soal. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12.",
-      "Cocokkan dengan definisi. Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+      "Dua rak adalah jumlah yang wajar, jadi masukannya sah.",
+      "Semua angka sudah dalam kotak, tidak ada satuan yang tertukar."
     ],
-    "exp": "Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+    "exp": "S₂ = 2 + 4 = 6. Angka 12 adalah total untuk tiga rak."
   },
   {
     "id": "TL518",
@@ -872,7 +872,7 @@ const POST_Q = [
       "",
       "Jumlah tiap baris berbeda."
     ],
-    "exp": "Total benar 5×12=60, taksiran 80."
+    "exp": "Reratanya 12, karena barisnya 8, 10, 12, 14, 16. Totalnya 60, sedangkan 5 × 16 = 80, jadi lebih 20."
   },
   {
     "id": "TL519",
@@ -892,7 +892,7 @@ const POST_Q = [
       "40 belum sama dengan 45.",
       "Lima muncul sekali."
     ],
-    "exp": "Empat pasangan mencakup delapan suku."
+    "exp": "Pasangannya 1+9, 2+8, 3+7, dan 4+6. Angka 5 tidak punya pasangan dan harus ditambahkan sendiri."
   },
   {
     "id": "TL526",
@@ -912,7 +912,7 @@ const POST_Q = [
       "Dua pembagian.",
       "Empat pembagian."
     ],
-    "exp": "64×(1/2)³=8."
+    "exp": "Setiap potongan menyisakan setengah: 64 × (1/2)³ = 64/8 = 8 cm."
   },
   {
     "id": "TL527",
@@ -928,11 +928,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Periksa kembali. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8.",
-      "Cocokkan dengan definisi. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8.",
-      "Gunakan asumsi soal. Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8."
+      "Delapan adalah isi tingkat keempat. Tingkat ketiga baru digandakan dua kali.",
+      "Hasilnya sudah dalam panel. Yang keliru adalah pangkatnya.",
+      "Tingkat ketiga ada pada pola, jadi t = 3 sah."
     ],
-    "exp": "Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8."
+    "exp": "U₃ = 2² = 4. Angka 8 adalah isi tingkat keempat."
   },
   {
     "id": "TL528",
@@ -952,7 +952,7 @@ const POST_Q = [
       "Tahap akhir juga perlu dibangun.",
       "Delapan hanya tahap akhir."
     ],
-    "exp": "Total 15 dikurangi 8."
+    "exp": "Seluruh tahap memerlukan 1 + 2 + 4 + 8 = 15 panel. Delapan panel hanya cukup untuk tahap terakhir."
   },
   {
     "id": "TL529",
@@ -972,7 +972,7 @@ const POST_Q = [
       "",
       "Tarif tetap."
     ],
-    "exp": "1,1 × 1,1 = 1,21."
+    "exp": "1,1 × 1,1 = 1,21. Kenaikan kedua dihitung dari saldo yang sudah bertambah, jadi totalnya lebih dari 20%."
   }
 ];
 const ARU_SCRIPTS = [

@@ -131,12 +131,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Jam mengukur waktu.",
+      "Waktu dicatat oleh jam. Probe ini bereaksi terhadap panas dingin di sekitarnya.",
       "",
-      "Biaya tidak diukur.",
-      "Debit terkait aliran."
+      "Harga bukan besaran fisik yang bisa dirasakan probe. Pikirkan apa yang berubah saat ujungnya dicelupkan ke air hangat.",
+      "Debit menyatakan volume aliran tiap waktu. Alat ukurnya harus bertemu aliran, bukan panas."
     ],
-    "exp": "Suhu menjadi masukan fisik."
+    "exp": "Probe merasakan suhu. Tegangan adalah keluarannya, bukan besaran yang diukur."
   },
   {
     "id": "TL201",
@@ -151,10 +151,10 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Hanya keluaran.",
+      "mV hanya menyebut besar keluaran. Kepekaan membandingkan perubahan keluaran dengan perubahan masukannya.",
       "",
-      "Rasio terbalik.",
-      "Hanya masukan."
+      "Pembilang dan penyebutnya tertukar. Tanyakan: berapa mV perubahan untuk tiap derajat?",
+      "Derajat adalah masukannya saja. Kepekaan butuh dua besaran yang dibandingkan."
     ],
     "exp": "Bagi perubahan keluaran dengan perubahan masukan."
   },
@@ -171,12 +171,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Menyimpan data.",
-      "Membaca suhu.",
+      "Memori menyimpan angka, tidak memancarkan apa pun. Cari komponen yang mengubah energi listrik menjadi bentuk lain.",
+      "Termometer membawa informasi masuk ke sistem. Yang dicari menghasilkan aksi keluar.",
       "",
-      "Mencatat waktu."
+      "Jam memberi waktu acuan. Ia tidak menghasilkan cahaya saat diperintah."
     ],
-    "exp": "LED mengubah energi menjadi cahaya."
+    "exp": "LED mengubah energi listrik menjadi cahaya, jadi termasuk aktuator, bukan sensor."
   },
   {
     "id": "TL211",
@@ -191,12 +191,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Bukan rasio waktu.",
-      "Banyak siklus per sekon.",
-      "Galat sistematis.",
+      "Energi bergantung pada daya dan lama menyala. Istilah ini hanya membandingkan lama tinggi dengan satu periode.",
+      "Frekuensi menghitung banyak siklus tiap detik. Dua sinyal berfrekuensi sama bisa punya lama tinggi berbeda.",
+      "Bias adalah galat tetap pada pengukuran. Yang ditanyakan adalah pembagian waktu dalam satu siklus.",
       ""
     ],
-    "exp": "Ini rasio durasi aktif."
+    "exp": "Siklus kerja adalah waktu aktif dibagi satu periode, biasanya ditulis dalam persen."
   },
   {
     "id": "TL220",
@@ -211,12 +211,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Ilustrasi perintah.",
+      "Tetes air menggambarkan akibat dari perintah. Masukan harus tersedia sebelum keputusan dibuat.",
       "",
-      "Teks antarmuka.",
-      "Keluaran."
+      "Judul hanya teks di layar. Pengendali membaca hasil pengukuran.",
+      "Sinyal pompa adalah hasil keputusan pengendali. Telusuri arah panahnya dari awal."
     ],
-    "exp": "Masukan menentukan keputusan."
+    "exp": "Pengendali membaca indeks kelembapan, lalu memutuskan apakah pompa dinyalakan."
   }
 ];
 const LESSONS = [
@@ -314,12 +314,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Itu bacaan layar.",
-          "Bias bukan pada tegangan.",
-          "Tegangan perlu dikonversi.",
+          "Itu angka layar yang sudah memuat bias. Tegangan sensor langsung mewakili suhu acuannya.",
+          "Dua derajat kamu kurangkan dari suhu acuan. Bias di studio hanya ada pada layar, bukan pada tegangan.",
+          "Milivolt kamu baca langsung sebagai derajat. Bagi dulu dengan kepekaannya.",
           ""
         ],
-        "exp": "180 dibagi 10."
+        "exp": "Sensor Studio menghasilkan 10 mV untuk setiap °C, jadi 180 : 10 = 18 °C."
       },
       {
         "id": "TL203",
@@ -334,12 +334,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Urutan terbalik.",
-          "Jumlah tidak diperlukan.",
+          "Besarnya tepat, tetapi urutannya terbalik. Bias adalah bacaan dikurangi acuan.",
+          "Kedua angka kamu jumlahkan. Bias menyatakan selisih, jadi nilainya kecil bila alat hampir tepat.",
           "",
-          "Itu bacaan."
+          "Itu bacaan layarnya. Bandingkan dulu dengan acuan."
         ],
-        "exp": "Bacaan dikurangi acuan."
+        "exp": "Bias = layar − acuan = 10 − 12 = −2 °C. Tanda minus berarti layar terlalu rendah."
       },
       {
         "id": "TL204",
@@ -354,12 +354,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Kepekaan diabaikan.",
-          "Bias tidak mengubah kepekaan.",
-          "Itu nilai akhir.",
+          "Kamu berhenti di selisih suhunya. Setiap derajat bernilai 10 mV di studio.",
+          "Bias 2 °C kamu kira memengaruhi perubahan tegangan. Offset tetap tidak ikut berubah saat suhu naik.",
+          "Itu tegangan pada suhu akhir. Soal meminta perubahannya, jadi kurangkan tegangan awalnya.",
           ""
         ],
-        "exp": "Selisih 3 dikali 10."
+        "exp": "Suhu naik 3 °C dan kepekaannya 10 mV per °C, jadi tegangannya naik 30 mV."
       },
       {
         "id": "TL205",
@@ -374,12 +374,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Itu koreksi skala.",
-          "Bias bersifat aditif.",
+          "Membagi mengubah skala seluruh bacaan. Kesalahan tetap sebesar 4 °C diatasi dengan operasi aditif.",
+          "Mengalikan membuat galat berbeda di tiap suhu. Bias ini sama besar di semua titik.",
           "",
-          "Kesalahan bertambah."
+          "Layar sudah terlalu rendah. Dikurangi lagi, galatnya menjadi 8 °C."
         ],
-        "exp": "Kurangi bias negatif."
+        "exp": "Layar terlalu rendah 4 °C. Koreksinya kebalikan dari bias, yaitu ditambah 4 °C."
       },
       {
         "id": "TL206",
@@ -394,12 +394,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Resolusi berbeda dari akurasi.",
-          "Suhu dapat pecahan.",
+          "Digit di belakang koma menunjukkan kehalusan tampilan. Kedekatan dengan acuan adalah hal lain.",
+          "Suhu boleh bernilai pecahan. Alasan ini tidak menyentuh selisih dengan acuan.",
           "",
-          "Kestabilan bukan kedekatan."
+          "Bacaan bisa stabil di angka yang salah. Bandingkan 17,0 dengan 15,0."
         ],
-        "exp": "Digit menyatakan ketelitian tampilan."
+        "exp": "Bacaannya masih meleset 2 °C dari acuan. Digit desimal hanya menunjukkan kehalusan tampilan."
       }
     ]
   },
@@ -498,11 +498,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Itu padam.",
-          "Durasi belum dibagi periode.",
-          "Rasio terbalik."
+          "Itu bagian saat padam. Hitung bagian saat sinyal aktif.",
+          "Angka milidetik kamu jadikan persen. Bandingkan dulu dengan panjang satu periode.",
+          "Kamu membagi 20 dengan 5. Pembagiannya terbalik."
         ],
-        "exp": "5/20 = 0,25."
+        "exp": "Siklus kerja = waktu aktif : periode = 5 : 20 = 0,25 atau 25%."
       },
       {
         "id": "TL213",
@@ -517,12 +517,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Belum aktif penuh.",
-          "Melebihi periode.",
-          "Itu nyala.",
+          "Pada 80% masih ada sisa waktu dalam satu periode. Nol hanya terjadi pada 100%.",
+          "Waktu padam tidak mungkin lebih lama dari satu periode. Periode studio 10 ms.",
+          "Itu lama menyala. Kurangkan dari satu periode.",
           ""
         ],
-        "exp": "Sisa 20% dari 10 ms."
+        "exp": "LED menyala 8 ms dari 10 ms, jadi sisanya 2 ms padam."
       },
       {
         "id": "TL214",
@@ -537,12 +537,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Setara 2 Hz.",
+          "500 ms berarti dua siklus tiap detik. Kamu perlu 50 siklus dalam 1.000 ms.",
           "",
-          "Salah konversi.",
-          "Frekuensi bukan durasi."
+          "Hitungannya meleset sepuluh kali. Bagi 1.000 ms dengan 50 dan periksa lagi.",
+          "Angka 50 menyatakan banyak siklus, bukan lama satu siklus. Keduanya berbanding terbalik."
         ],
-        "exp": "1/50 s = 0,02 s."
+        "exp": "T = 1/f = 1/50 s = 0,02 s = 20 ms."
       },
       {
         "id": "TL215",
@@ -557,12 +557,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Masih setengah nyala.",
-          "Durasi aktif belum diketahui.",
-          "Terus nyala.",
+          "Pada 50%, LED menyala separuh waktu. \"Selalu padam\" berarti tidak ada waktu aktif.",
+          "Panjang periode tidak memberi tahu lama aktifnya. LED bisa menyala sebentar, lama, atau tidak sama sekali.",
+          "Itu kebalikannya, LED aktif sepanjang periode. Polaritasnya aktif tinggi.",
           ""
         ],
-        "exp": "Tidak ada selang tinggi."
+        "exp": "Pada D 0% tidak ada waktu tinggi, jadi LED aktif tinggi tidak pernah menyala."
       },
       {
         "id": "TL216",
@@ -577,12 +577,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Periode berbeda.",
+          "Dalam satu detik, A berulang 250 kali dan B 100 kali. Periodenya tidak sama.",
           "",
-          "2 berbeda dari 5.",
-          "Ini frekuensi."
+          "Lama pulsanya 2 ms dan 5 ms. Coba bandingkan setelah dibagi periodenya.",
+          "Banyak siklus tiap detik adalah frekuensi, dan itu bergantung pada periode. Periode A dan B berbeda."
         ],
-        "exp": "Keduanya separuh."
+        "exp": "2/4 dan 5/10 sama-sama setengah. Periodenya berbeda, tetapi fraksi aktifnya sama."
       }
     ]
   },
@@ -680,12 +680,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Tidak mengukur kelembapan.",
+          "Sensor membawa informasi dari lingkungan ke sistem. Pompa bergerak ke arah sebaliknya.",
           "",
-          "Tidak merekam data.",
-          "Itu fungsi pengendali."
+          "Pompa tidak menyimpan catatan. Ia mengubah perintah menjadi aksi nyata.",
+          "Membandingkan kadar dengan ambang dilakukan pengendali. Pompa hanya menjalankan hasilnya."
         ],
-        "exp": "Pompa menjalankan perintah fisik."
+        "exp": "Pompa mengubah perintah listrik menjadi gerakan air, jadi pompa adalah aktuator."
       },
       {
         "id": "TL222",
@@ -700,12 +700,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Keluaran biner.",
+          "Perintah pompa hanya punya dua kemungkinan. Tidak ada keadaan ketiga.",
           "",
-          "Nilai masukan.",
-          "Kesamaan tidak cukup."
+          "Itu kadar yang masuk ke aturan. Keluaran aturan bukan persen.",
+          "Aturan studio memakai \"kurang dari\". Uji apakah 40 < 40."
         ],
-        "exp": "Syarat ketat gagal."
+        "exp": "Aturannya aktif bila K < 40. Nilai tepat 40 tidak memenuhi, jadi P = 0."
       },
       {
         "id": "TL223",
@@ -721,11 +721,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Satu keputusan saja.",
-          "Keduanya diketahui.",
-          "Menggunakan batas lama."
+          "Satu kadar menghasilkan satu keputusan. Bergantian hanya terjadi bila kadarnya naik turun.",
+          "Kadar dan batas sudah diketahui, jadi aturan bisa dijalankan. Bandingkan 50 dengan 55.",
+          "Kamu masih memakai batas lama, 40. Gunakan batas yang baru."
         ],
-        "exp": "50 di bawah 55."
+        "exp": "Dengan batas 55, kadar 50 sudah termasuk kering karena 50 < 55. Pompa aktif."
       },
       {
         "id": "TL224",
@@ -740,12 +740,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Kesamaan gagal.",
-          "Di atas batas.",
+          "Aturannya ketat, sehingga kadar yang sama dengan batas tidak ikut. Mundur satu langkah bulat.",
+          "Nilai ini sudah melewati batas. Pompa hanya aktif di bawahnya.",
           "",
-          "Terendah."
+          "Nol memang mengaktifkan pompa, tetapi itu yang terendah. Soal meminta yang tertinggi."
         ],
-        "exp": "Satu langkah di bawah batas."
+        "exp": "Syaratnya K < 40, jadi bilangan bulat terbesar yang memenuhi adalah 39."
       },
       {
         "id": "TL225",
@@ -760,12 +760,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "60 terlalu tinggi.",
-          "Ada dua kadar rendah.",
-          "Mengabaikan satu kadar rendah.",
+          "Ketiganya kamu hitung aktif. Bandingkan 60 dengan ambang 40.",
+          "Kadar 10 jelas berada di bawah ambang. Periksa setiap nilai, bukan rata-ratanya.",
+          "Satu kadar rendah terlewat. Lihat lagi nilai pertama dan terakhir.",
           ""
         ],
-        "exp": "10 dan 20 di bawah 40."
+        "exp": "10 dan 20 berada di bawah 40, sedangkan 60 tidak. Jadi ada dua perintah aktif."
       }
     ]
   }
@@ -784,12 +784,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Titik kedua gagal.",
-      "Besarnya berbeda.",
+      "Mengurangi 1 memang memperbaiki titik pertama. Di titik kedua masih tersisa galat 2.",
+      "Tanda yang sama belum berarti besar yang sama. Galatnya tumbuh bersama suhu.",
       "",
-      "Menambah memperbesar galat."
+      "Menambah membuat bacaan yang sudah terlalu tinggi makin jauh. Arah koreksinya terbalik."
     ],
-    "exp": "Sisa kesalahan kedua masih +2."
+    "exp": "Mengurangi 1 memperbaiki titik pertama, tetapi titik kedua masih meleset +2. Biasnya berubah menurut suhu."
   },
   {
     "id": "TL208",
@@ -804,12 +804,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Lokasi tetap berbeda.",
-      "Belum ada bukti acuan rusak.",
+      "Mengubah satuan tidak memindahkan alat. Kedua alat masih mengukur udara yang berbeda.",
+      "Belum ada tanda bahwa acuannya rusak. Perbedaan tempat saja sudah cukup menjelaskan selisih itu.",
       "",
-      "Penyebab belum jelas."
+      "Selisihnya mungkin berasal dari sinar matahari di jendela. Mengoreksinya sekarang berarti menghapus perbedaan yang nyata."
     ],
-    "exp": "Kondisi termal mungkin berbeda."
+    "exp": "Suhu dekat jendela bisa berbeda dari suhu di tengah ruang. Samakan lokasinya dulu sebelum menyalahkan alat."
   },
   {
     "id": "TL209",
@@ -824,12 +824,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Keduanya bisa bias.",
-      "Perlu titik lain.",
+      "Dua alat bisa meleset ke arah yang sama. Kecocokan di antara keduanya tidak menggantikan acuan.",
+      "Kamu memperluas satu titik ke semua suhu. Kepekaannya bisa saja berbeda di titik lain.",
       "",
-      "Satu titik tidak cukup."
+      "Satu kecocokan tidak membuktikan kesempurnaan. Batasi kesimpulan pada apa yang diuji."
     ],
-    "exp": "Kemiringan belum diuji."
+    "exp": "Satu titik cocok tidak membuktikan alat cocok di suhu lain. Perlu titik uji tambahan."
   },
   {
     "id": "TL217",
@@ -844,12 +844,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Fungsinya tetap.",
+      "LED tetap memancarkan cahaya. Peran komponen tidak berganti karena nilai rata-rata berubah.",
       "",
-      "Bukan faktor model.",
-      "Puncak tetap."
+      "Massa tidak ada dalam model sinyal ini. Cari yang berubah pada pembagian waktunya.",
+      "Soal menyebut sinyalnya tetap 0 dan 5 V, jadi puncaknya sama. Rata-rata masih bisa berubah lewat cara lain."
     ],
-    "exp": "Rata-rata mempertimbangkan durasi."
+    "exp": "Rata-rata dihitung dari berapa lama sinyal tinggi. Bila waktu tingginya lebih lama, rata-ratanya naik."
   },
   {
     "id": "TL218",
@@ -864,10 +864,10 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Warna bukan skala waktu.",
-      "Durasi animasi berbeda.",
+      "Dua warna hanya membedakan tinggi dan rendah. Itu tidak membuktikan kecepatannya sesuai kenyataan.",
+      "Gerakan di layar sengaja diperlambat agar terlihat. Bandingkan durasi animasi dengan periode dalam milidetik.",
       "",
-      "Nilai sesaat digital."
+      "PWM berpindah di antara dua tingkat, jadi bukan sinyal analog. Kesimpulanmu mendekati, tetapi alasannya keliru."
     ],
     "exp": "Animasi menjelaskan durasi secara diperlambat."
   },
@@ -885,11 +885,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "8 kurang dari 10.",
-      "Tidak diwajibkan.",
-      "Periode bervariasi."
+      "8 ms masih lebih pendek daripada 10 ms. Periksa apa yang terjadi bila lama padam ditambahkan.",
+      "Waktu padam boleh ada selama D kurang dari 100%. Cek jumlah kedua bagiannya.",
+      "Periode bisa bernilai berapa saja. Yang wajib adalah kecocokan antara bagian dan totalnya."
     ],
-    "exp": "Durasi tidak sesuai periode."
+    "exp": "Waktu aktif dan padam harus berjumlah satu periode. 8 + 5 = 13 ms, bukan 10 ms."
   },
   {
     "id": "TL226",
@@ -904,12 +904,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Tidak mengubah keputusan.",
+      "Warna LED hanya menampilkan keputusan. Pengendalinya tetap berganti di sekitar 40.",
       "",
-      "Resolusi bukan penyebab utama.",
-      "Masalah bertahan."
+      "Digit tambahan membuat bacaan lebih halus, tetapi 39 dan 41 tetap berada di dua sisi batas.",
+      "Satu ambang di 40 adalah sumber masalahnya. Bacaan yang naik turun tetap melewati batas itu."
     ],
-    "exp": "Kedua nilai berada dalam pita tahan."
+    "exp": "Pita 35–45 membuat keputusan lama dipertahankan saat kadarnya 39 atau 41, jadi pompa tidak berganti terus."
   },
   {
     "id": "TL227",
@@ -924,12 +924,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Keduanya padam.",
-      "Keduanya aktif.",
+      "Pada 41, kedua aturan sama-sama memadamkan pompa. Tidak ada beda yang terlihat.",
+      "39 memenuhi kedua aturan. Cari nilai yang diterima oleh satu aturan saja.",
       "",
-      "Keduanya aktif."
+      "10 jauh di bawah batas, sehingga kedua aturan sepakat. Uji lebih dekat ke batasnya."
     ],
-    "exp": "Hanya kesamaan berbeda."
+    "exp": "K ≤ 40 mengaktifkan pompa pada 40, sedangkan aturan Studio tidak. Nilai lain memberi hasil yang sama."
   },
   {
     "id": "TL228",
@@ -945,11 +945,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Kondisi tidak diketahui.",
-      "Nol memenuhi syarat.",
-      "Aturan masih ada."
+      "Tanpa data, keadaan tanah tidak diketahui. Menganggapnya nol tetap memicu tindakan.",
+      "Nol berada di bawah ambang. Telusuri keputusan apa yang dibuat aturan itu.",
+      "Ambang tidak ikut hilang saat sensor terlepas. Aturan tetap membandingkan angka yang masuk."
     ],
-    "exp": "Nol adalah nilai rendah yang sah."
+    "exp": "Nol terbaca sebagai sangat kering, sehingga pompa menyala. Data kosong harus diperlakukan sebagai galat."
   },
   {
     "id": "TL229",
@@ -964,12 +964,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Tidak menunjukkan aliran.",
-      "Hanya aturan.",
-      "Hanya tampilan.",
+      "Program yang panjang pun bisa gagal mengalirkan air. Cari bukti dari selangnya, bukan dari kodenya.",
+      "Ambang hanya menjelaskan kapan perintah dibuat. Yang diragukan adalah apakah air benar-benar sampai.",
+      "Tombol menampilkan perintah. Perintah aktif belum membuktikan air mengalir.",
       ""
     ],
-    "exp": "Menguji hasil fisik."
+    "exp": "Perintah aktif belum berarti air mengalir. Aliran yang terukur menunjukkan apa yang benar-benar terjadi."
   }
 ];
 const ARU_SCRIPTS = [

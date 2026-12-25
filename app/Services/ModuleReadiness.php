@@ -9,7 +9,8 @@ use App\Support\PackageContent;
 
 /**
  * Daftar periksa yang sama untuk mentor (sebelum mengajukan) dan admin (sebelum menerbitkan).
- * "Wajib" menentukan modul boleh diajukan; "Standar" adalah mutu yang dituju setiap modul NYAKOLA.
+ * "Wajib" menentukan modul boleh diajukan dan diterbitkan. Untuk modul mentor, ukuran bank soal dan materi pendalaman
+ * termasuk wajib, sama seperti BERKAS PENDAMPING WAJIB di kit modul. Modul resmi diperiksa saat seeder berjalan.
  */
 class ModuleReadiness
 {
@@ -32,9 +33,10 @@ class ModuleReadiness
             $checks[] = compact('key', 'label', 'ok', 'required', 'detail');
         };
 
+        $mentor = ! $module->isFlagship();
         $goals = array_filter((array) ($module->learning_goals_json ?? []));
         $identityMissing = array_keys(array_filter([
-            'kode kurikulum' => ! Curriculum::parseCode((string) $module->code),
+            'kode kurikulum' => ! Curriculum::parseCode($module->curriculumCode()),
             'subjudul' => blank($module->subtitle),
             'pertanyaan pembuka' => blank($module->mystery_hook),
             'ringkasan' => blank($module->summary),
@@ -64,24 +66,48 @@ class ModuleReadiness
         $add('topic_cover', 'Setiap topik punya minimal 5 soal', $topics > 0 && $bank['weakest_topic'] >= 5, true,
             $topics ? 'Topik tersedikit: '.$bank['weakest_topic'].' soal.' : 'Menunggu paket.');
 
-        $add('bank_target', 'Bank soal mencapai '.self::BANK_TARGET.' soal', $bank['verified'] >= self::BANK_TARGET, false,
+        $add('bank_target', 'Bank soal mencapai '.self::BANK_TARGET.' soal', $bank['verified'] >= self::BANK_TARGET, $mentor,
             $bank['verified'].' dari '.self::BANK_TARGET.'. Semakin banyak, semakin sulit soal ujian dihafal.');
         $hotsPct = $bank['verified'] ? (int) round($bank['hots'] / $bank['verified'] * 100) : 0;
-        $add('hots', 'Minimal '.self::HOTS_TARGET_PCT.'% soal HOTS (C4–C6)', $hotsPct >= self::HOTS_TARGET_PCT, false, $bank['hots'].' soal HOTS ('.$hotsPct.'%).');
-        $add('essay', 'Minimal '.self::ESSAY_TARGET.' soal uraian', $bank['types']['essay'] >= self::ESSAY_TARGET, false, $bank['types']['essay'].' soal uraian dengan rubrik.');
+        $add('hots', 'Minimal '.self::HOTS_TARGET_PCT.'% soal HOTS (C4–C6)', $hotsPct >= self::HOTS_TARGET_PCT, $mentor, $bank['hots'].' soal HOTS ('.$hotsPct.'%).');
+        $add('essay', 'Minimal '.self::ESSAY_TARGET.' soal uraian', $bank['types']['essay'] >= self::ESSAY_TARGET, $mentor, $bank['types']['essay'].' soal uraian dengan rubrik.');
         $variety = count(array_filter($bank['types']));
-        $add('variety', 'Minimal 3 bentuk soal', $variety >= 3, false, $variety.' bentuk: '.implode(', ', array_map(fn ($t) => mb_strtolower(QuestionItem::TYPE_LABELS[$t] ?? $t), array_keys(array_filter($bank['types'])))).'.');
+        $add('variety', 'Minimal 3 bentuk soal', $variety >= 3, $mentor, $variety.' bentuk: '.implode(', ', array_map(fn ($t) => mb_strtolower(QuestionItem::TYPE_LABELS[$t] ?? $t), array_keys(array_filter($bank['types'])))).'.');
         $add('review', 'Tidak ada soal yang menunggu ditinjau', $bank['unreviewed'] === 0, false,
             $bank['unreviewed'] ? $bank['unreviewed'].' soal (biasanya buatan AI) belum ditinjau dan tidak dipakai di ujian.' : 'Semua soal sudah ditinjau.');
 
         $extra = $this->extra->status($module);
-        $add('extra', 'Materi pendalaman tiap topik', $extra['complete'], false,
+        $add('extra', 'Materi pendalaman tiap topik', $extra['complete'], $mentor,
             ! $extra['exists'] ? 'Belum ada. Per topik: minimal '.ExtraMaterial::MIN_SECTIONS.' bagian bacaan, '.ExtraMaterial::MIN_EXAMPLES.' contoh soal berlangkah, dan 1 kaitan sehari-hari.'
                 : implode(' · ', array_map(fn ($t, $k) => 'Topik '.($k + 1).': '.$t['sections'].' bagian, '.$t['examples'].' contoh'.($t['life'] ? '' : ', tanpa kaitan sehari-hari'), $extra['topics'], array_keys($extra['topics']))).'.');
 
         $ready = collect($checks)->where('required', true)->every(fn ($c) => $c['ok']);
 
         return ['checks' => $checks, 'ready' => $ready, 'bank' => $bank, 'report' => $report];
+    }
+
+    /**
+     * Semua yang menghalangi modul diterbitkan. Kosong berarti boleh terbit setelah admin meninjau isinya.
+     *
+     * @return list<string>
+     */
+    public function gaps(Module $module): array
+    {
+        if ($module->isArchived()) {
+            return ['Modul ini arsip. Kembalikan dulu ke slotnya'];
+        }
+        if ($module->isPackage()) {
+            return collect($this->check($module)['checks'])->where('required', true)->where('ok', false)->pluck('label')->values()->all();
+        }
+        // Modul bab tidak punya paket yang bisa diperiksa. Hanya dua modul bab resmi yang boleh terbit.
+        if (! $module->isFlagship()) {
+            return ['Paket interaktif dari Studio Modul (modul bab buatan mentor tidak bisa diterbitkan)'];
+        }
+
+        return array_keys(array_filter([
+            'Bab materi' => ! $module->chapters()->exists(),
+            'Bank soal cukup untuk Ujian Ketuntasan' => $this->bank($module)['verified'] < AssessmentService::MIN_MASTERY_BANK,
+        ]));
     }
 
     /**

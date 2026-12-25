@@ -1,82 +1,145 @@
-# Panduan Menjalankan NYAKOLA dengan Docker
+# Panduan pengelola server
 
-Panduan ini disiapkan agar seluruh tim dapat melakukan `git pull` dan menjalankan **NYAKOLA** di mesin mana pun (Windows, macOS, atau Linux) tanpa perlu menginstal PHP 8.5, Composer, MySQL, atau Node.js di host lokal.
+Untuk siapa pun yang memasang, memperbarui, atau mencadangkan server NYAKOLA. Panduan menulis kode dan modul ada di [CONTRIBUTING.md](CONTRIBUTING.md).
 
----
+Semua perintah dijalankan dari folder repo dan berlaku sama di PowerShell dan Bash, kecuali ditulis lain.
 
-## Prasyarat
-- **Docker Desktop** (Windows/macOS) atau **Docker Engine + Docker Compose v2** (Linux) sudah berjalan.
-- **Git** terpasang.
+## Data yang wajib dijaga
 
-> Tidak perlu menyamakan versi PHP lokal (mis. Laragon PHP 8.6.0) atau Composer (`2.10.3`) di komputer masing-masing, karena `Dockerfile` sudah memakai **PHP 8.5 (`php:8.5-cli`)**, **Composer 2**, **Node 22 (`vite build`)**, dan **MySQL 8.0** yang kompatibel penuh dengan `composer.lock` (Laravel 13 & Symfony 8.2, yang mensyaratkan `php >= 8.4.1`).
+| Data | Tempat di kontainer | Volume | Bila hilang |
+| --- | --- | --- | --- |
+| Akun, progres siswa, soal, status modul, riwayat penyusun | MySQL | `nyakola_mysql_data` | Semua akun dan progres hilang |
+| Paket unggahan mentor, materi pendalamannya, dan arsip versi (`_versi/`) | `/app/storage/app/modules` | `nyakola_module_files` | Studio dan materi modul mentor tidak bisa dibuka |
 
----
+Cadangkan keduanya bersamaan. Database menyimpan letak berkas, jadi database hari ini dengan berkas minggu lalu bisa tidak cocok. Modul resmi ikut di dalam image dan tidak perlu dicadangkan.
 
-## Cara 1 (Direkomendasikan): Docker Compose (Aplikasi + MySQL 8.0)
+> **Jangan jalankan `docker compose down -v` di server.** Opsi `-v` menghapus kedua volume. Perintah `docker compose down` tanpa `-v` aman. `migrate:fresh` juga mengosongkan database dan hanya untuk komputer pengembang.
 
-### 1. Clone atau Pull Terbaru
+## Memasang pertama kali
+
+Butuh Docker Desktop, atau Docker Engine dengan Compose v2.
+
+1. Buat berkas `.env` di folder repo. Compose membacanya, dan berkas ini tidak di-commit.
+
+   ```bash
+   APP_KEY=base64:...               # kunci sendiri, lihat perintah di bawah
+   NYAKOLA_ADMIN_EMAIL=...          # admin pertama
+   NYAKOLA_ADMIN_PASSWORD=...
+   NYAKOLA_DEMO_LOGIN=false
+   GEMINI_API_KEY=                  # boleh kosong, Bara memakai tutor lokal
+   ```
+
+   Membuat `APP_KEY`:
+
+   ```bash
+   docker run --rm php:8.4-cli php -r "echo 'base64:'.base64_encode(random_bytes(32));"
+   ```
+
+   Simpan `APP_KEY` di tempat aman dan jangan diganti di server yang sudah berjalan, karena semua sesi masuk akan gugur. Tanpa `APP_KEY`, Compose memakai kunci bawaan yang tertulis di repo dan diketahui umum.
+
+2. Di `compose.yaml`, ganti `nyakola_secret` dan `root_secret` (masing-masing muncul di dua tempat) serta `APP_URL`. Lakukan sebelum pertama kali dijalankan: MySQL hanya membaca kata sandi itu saat volumenya masih kosong.
+
+3. Jalankan, lalu ikuti lognya sampai server menyala.
+
+   ```bash
+   docker compose up -d --build
+   docker compose logs -f app
+   ```
+
+Alamat bawaannya `http://localhost:18080`. Untuk port lain, ubah angka kiri pada `"18080:8080"`. Akun contoh tidak dibuat di server. Bila admin belum diisi saat pemasangan pertama, isi `.env`, jalankan `docker compose up -d`, lalu `docker compose exec app php artisan db:seed --force`.
+
+## Pertama kali memakai volume berkas modul
+
+Bagian ini hanya untuk server yang sudah berjalan **sebelum** `nyakola_module_files` ada. Di server itu, unggahan mentor masih berada di dalam kontainer lama dan akan hilang bila kontainer langsung dibuat ulang. Salin dulu, selagi kontainer lama masih ada:
+
 ```bash
-git pull origin develop
+docker compose cp app:/app/storage/app/modules ./cadangan-modules
 ```
 
-### 2. *(Opsional)* Isi API Key Gemini
-Jika ingin mengaktifkan AI tutor dengan API Gemini asli (bukan fallback lokal), buat file `.env` atau set variabel lingkungan sebelum menjalankan Compose:
-```bash
-# PowerShell (Windows)
-$env:GEMINI_API_KEY="AIzaSy..."
+Periksa isi `cadangan-modules`. Pesan bahwa foldernya tidak ditemukan berarti belum ada unggahan. Setelah itu:
 
-# Bash (Linux/macOS)
-export GEMINI_API_KEY="AIzaSy..."
-```
-
-### 3. Build & Jalankan Container
 ```bash
 docker compose up -d --build
-```
-Proses awal akan otomatis:
-1. Mem-build CSS produksi Tailwind v4 lewat `npm ci && npm run build` (tanpa Tailwind CDN).
-2. Menginstal dependensi PHP produksi via `composer install --no-dev --optimize-autoloader`.
-3. Menunggu container `db` (MySQL 8.0) siap, lalu menjalankan `php artisan migrate --force` dan `db:seed --force` (saat tabel modul masih kosong).
-4. Mengaktifkan `config:cache`, `route:cache`, `view:cache`, dan menjalankan server pada port `8080`.
-
-### 4. Buka di Browser
-Akses:
-- **http://localhost:8080**
-
-Gunakan tombol **Mode Penguji** di pojok kiri bawah atau buka `/login` untuk masuk cepat ke akun demo (`siswa.baru@nyakola.id`, `siswa.aktif@nyakola.id`, `mentor.ebt@nyakola.id`, `admin@nyakola.id`, password: `nyakola2026`).
-
-### 5. Cek Log & Hentikan Container
-```bash
-# Lihat log aplikasi (memastikan migrasi & seeder selesai)
-docker compose logs -f app
-
-# Menghentikan container (data database tetap aman di volume)
-docker compose down
-
-# Menghentikan & mereset database ke kondisi awal
-docker compose down -v
+docker compose cp ./cadangan-modules/. app:/app/storage/app/modules
 ```
 
----
+Buka satu modul mentor sampai studionya tampil. Simpan folder cadangannya sampai Anda yakin.
 
-## Cara 2: Standalone (`docker build` + `docker run` Tanpa MySQL)
-Jika ingin menjalankan satu container saja memakai SQLite bawaan:
+## Mencadangkan
 
 ```bash
-docker build -t nyakola-app .
-docker run -d --name nyakola-standalone -p 8080:8080 nyakola-app
+# 1. Tutup sementara supaya database dan berkas sejalan
+docker compose exec app php artisan down
+
+# 2. Database
+docker compose exec db sh -c 'mysqldump --single-transaction --no-tablespaces -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" > /tmp/nyakola.sql'
+docker compose cp db:/tmp/nyakola.sql ./cadangan/nyakola.sql
+
+# 3. Berkas modul
+docker compose cp app:/app/storage/app/modules ./cadangan/modules
+
+# 4. Buka lagi
+docker compose exec app php artisan up
 ```
-Container akan otomatis menyalin `.env.example`, membuat `database/database.sqlite`, menghasilkan `APP_KEY`, menjalankan migrasi + seeder, dan melayani di **http://localhost:8080**.
 
----
+Buat folder `cadangan` baru untuk setiap tanggal, dan simpan salinannya di luar server. Isinya data pribadi siswa, jadi batasi siapa yang bisa membukanya dan jangan di-commit. Simpan juga `.env`.
 
-## Troubleshooting Singkat
-- **Port `8080` sudah dipakai aplikasi lain (mis. Laragon/Nginx):**
-  Ubah mapping port di `compose.yaml` bagian `app.ports` dari `"8080:8080"` menjadi misalnya `"8081:8080"`, lalu jalankan `docker compose up -d`.
-- **Baru `git pull` perubahan CSS/Blade/JS:**
-  Jalankan ulang `docker compose up -d --build` agar `public/build` dan cache Laravel ikut diperbarui.
-- **Perlu menjalankan ulang seeder dari nol:**
-  Jalankan:
-  ```bash
-  docker compose exec app php artisan migrate:fresh --seed --force
-  ```
+Cadangkan setiap minggu dan setiap kali akan deploy. Coba pulihkan di komputer lain sesekali: cadangan yang belum pernah dicoba belum bisa diandalkan.
+
+## Memulihkan
+
+Memulihkan **menimpa** database yang ada. Cadangkan keadaan sekarang lebih dulu, walau sedang rusak.
+
+```bash
+# 1. Database. Aplikasi dihentikan supaya tidak menulis di tengah pemulihan
+docker compose stop app
+docker compose cp ./cadangan/nyakola.sql db:/tmp/nyakola.sql
+docker compose exec db sh -c 'mysql -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE" < /tmp/nyakola.sql'
+
+# 2. Berkas modul
+docker compose start app
+docker compose cp ./cadangan/modules/. app:/app/storage/app/modules
+
+# 3. Periksa
+docker compose exec app php artisan nyakola:slot-check
+```
+
+Berkas yang ada di server tetapi tidak ada di cadangan tidak ikut terhapus. Setelah itu, buka satu modul mentor sebagai siswa sampai studionya tampil.
+
+### Mengembalikan satu versi modul mentor
+
+Setiap revisi yang terbit menyimpan versi sebelumnya di `storage/app/modules/_versi/<id modul>/versi-<n>`: paket, materi pendalaman, dan `modul.json` (identitas, bab, dan soal). Mengembalikannya belum punya tombol. Mintalah penyusun membuat revisi baru dari berkas itu, supaya tetap melalui tinjauan admin.
+
+## Deploy versi baru
+
+1. Baca perubahan pada `compose.yaml` dan `.env.example`.
+2. Cadangkan (lihat di atas).
+3. Bangun image baru tanpa mengganti aplikasi yang sedang berjalan, lalu periksa slot dengan kode baru terhadap database server:
+
+   ```bash
+   git pull
+   docker compose build app
+   docker compose run --rm --no-deps --entrypoint php app artisan nyakola:slot-check
+   ```
+
+   Lanjutkan hanya bila tidak ada `TAHAN`. Arti hasilnya ada di [database/data/README.md](database/data/README.md).
+4. Jalankan `docker compose up -d`. Kontainer menjalankan migrasi dan `CurriculumSeeder` sendiri setiap kali menyala.
+5. Periksa log, jalankan `docker compose exec app php artisan nyakola:slot-check` (jumlah slot harus 72), lalu buka satu modul resmi dan satu modul mentor.
+
+Bila gagal, kembali ke commit sebelumnya, pulihkan cadangan, lalu `docker compose up -d --build`.
+
+## Railway atau layanan lain tanpa Compose
+
+`railway.toml` memakai `Dockerfile` yang sama, tetapi **volume di `compose.yaml` tidak berlaku di sana**. Tambahkan volume permanen dengan titik pasang `/app/storage/app/modules` lewat pengaturan layanannya, dan isi variabel lingkungan yang sama. Bila server sudah berjalan tanpa volume itu, salin unggahan mentor lebih dulu.
+
+Menjalankan satu kontainer lewat `docker run` tanpa volume hanya untuk mencoba: database SQLite dan unggahannya hilang bersama kontainernya.
+
+## Masalah yang sering muncul
+
+| Gejala | Tindakan |
+| --- | --- |
+| Aplikasi terus menyala ulang | `docker compose logs app`. Pesan dari `CurriculumSeeder` berarti ada slot bermasalah; jalankan slot-check. |
+| Port sudah dipakai | Ubah angka kiri pada `ports` di `compose.yaml`. |
+| Tampilan lama setelah `git pull` | `docker compose up -d --build`. |
+| Studio modul mentor kosong setelah deploy | Berkasnya tidak ada di volume. Pulihkan folder `modules` dari cadangan. |
+| `docker compose build` berhenti di tengah | Periksa ruang disk. Image yang dibangun saat disk penuh bisa rusak tanpa pesan galat. |

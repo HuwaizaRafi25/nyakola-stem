@@ -22,15 +22,26 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 ### Mentor
 
 - Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis: struktur, fungsi jembatan, dan langkah studio tiap topik) → materi pendalaman → bank soal (bisa impor JSON) → ajukan.
+- Mengubah modul yang sudah terbit lewat revisi. Siswa tetap memakai versi terbit sampai admin menyetujui revisinya.
 - Meninjau soal buatan AI sebelum dipakai di ujian, dan menambah soal sendiri ke bank modulnya.
 
 ### Admin
 
-- Menerbitkan modul yang memenuhi syarat wajib, mengelola pengguna, memoderasi Balai Karsa dan laporan Ruang Bersama.
+- Menerbitkan modul dan revisi yang memenuhi syarat wajib setelah meninjau isinya, atau mengembalikannya dengan catatan. Draf yang tidak dilanjutkan diarsipkan, bukan dihapus.
+- Mengalihkan kepemilikan modul mentor dengan alasan yang tercatat di riwayat modul.
+- Mengelola pengguna, memoderasi Balai Karsa dan laporan Ruang Bersama.
 
 ## Isi saat ini
 
-Kelas 10 lengkap untuk keempat rumpun (18 modul topik), ditambah dua modul bab untuk kelas 11 dan 12. Ke-20 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
+Targetnya 72 modul untuk seluruh peta kurikulum. Sekarang 32 sudah terbit:
+
+| Kelas | Slot | Terbit | Belum diproduksi |
+| --- | --- | --- | --- |
+| 10 | 18 | 18 | 0 |
+| 11 | 27 | 13 (Matematika dan Teknologi lengkap, S11-01, E11-05) | 14 |
+| 12 | 27 | 1 (E12-01) | 26 |
+
+Terdiri dari 30 modul topik dan dua modul bab. Ke-32 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
 
 | Modul | Kode | Rumpun | Bentuk | Bank soal |
 | --- | --- | --- | --- | --- |
@@ -52,10 +63,22 @@ Kelas 10 lengkap untuk keempat rumpun (18 modul topik), ditambah dua modul bab u
 | Trigonometri Dasar | M10-04 | Matematika | paket 3 topik + studio 3D | 100 |
 | Statistika Dasar | M10-05 | Matematika | paket 3 topik + studio 3D | 100 |
 | Probabilitas Dasar | M10-06 | Matematika | paket 3 topik + studio 3D | 100 |
+| Momentum dan Impuls | S11-01 | Sains | paket 3 topik + studio 3D | 100 |
+| Pemrograman Lanjutan | T11-01 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Sensor dan Aktuator | T11-02 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Mikrokontroler | T11-03 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Internet of Things (IoT) | T11-04 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Pengolahan dan Visualisasi Data | T11-05 | Teknologi | paket 3 topik + studio 3D | 100 |
+| Komposisi dan Invers Fungsi | M11-01 | Matematika | paket 3 topik + studio 3D | 100 |
+| Matriks | M11-02 | Matematika | paket 3 topik + studio 3D | 100 |
+| Geometri dan Transformasi | M11-03 | Matematika | paket 3 topik + studio 3D | 100 |
+| Trigonometri Lanjutan | M11-04 | Matematika | paket 3 topik + studio 3D | 100 |
+| Barisan dan Deret | M11-05 | Matematika | paket 3 topik + studio 3D | 100 |
+| Analisis Data dan Statistika | M11-06 | Matematika | paket 3 topik + studio 3D | 100 |
 | Solar Cell | E11-05 | Rekayasa | 5 bab + studio 3D + video pengiring | 100 |
 | Battery Energy Storage System | E12-01 | Rekayasa | 5 bab + studio 3D + video pengiring | 101 |
 
-Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul.
+Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul. E11-06, E11-07, dan E12-02 disiapkan untuk modul resmi, jadi tidak bisa diklaim.
 
 ## Menjalankan
 
@@ -65,7 +88,7 @@ Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`)
 docker compose up -d --build
 ```
 
-Buka `http://localhost:18080`. Container menjalankan migrasi dan seeder secara otomatis. Atur admin pertama lewat `NYAKOLA_ADMIN_EMAIL` dan `NYAKOLA_ADMIN_PASSWORD`. Lihat [DOCKER.md](DOCKER.md).
+Buka `http://localhost:18080`. Container menjalankan migrasi dan seeder secara otomatis. Atur admin pertama lewat `NYAKOLA_ADMIN_EMAIL` dan `NYAKOLA_ADMIN_PASSWORD`. Kunci aplikasi, cadangan, pemulihan, dan urutan deploy dijelaskan di [DOCKER.md](DOCKER.md).
 
 ### Lokal
 
@@ -84,15 +107,26 @@ Fitur AI (Bara, soal latihan AI, penilaian uraian) aktif bila `GEMINI_API_KEY` d
 ### Tes
 
 ```bash
-php artisan test                 # ±15 detik
+php artisan test                 # ±3 menit
 php artisan nyakola:bank-check
+php artisan nyakola:quality-check      # gerbang mutu isi modul, lihat database/data/quality/README.md
+php artisan nyakola:slot-check         # 72 slot kurikulum, jalankan sebelum deploy; lihat database/data/README.md
 node tools/browser_check.mjs langkah.json   # buka halaman sebagai peran tertentu dan potret layar
 ```
 
-## Untuk kontributor
+## Dokumentasi
 
+**Pengelola server**
+
+- [DOCKER.md](DOCKER.md): pemasangan, penyimpanan permanen, cadangan, pemulihan, dan deploy.
+
+**Kontributor**
+
+- [CONTRIBUTING.md](CONTRIBUTING.md): standar pengembangan, alur tinjauan, pengujian, dan aturan produksi modul. Mulai dari sini.
 - [AGENTS.md](AGENTS.md): peta kode, aturan yang tidak boleh dilanggar, alur menambah modul.
 - [DESIGN.md](DESIGN.md): prinsip desain, kosakata baku, palet, komponen, gamifikasi, dan suara teks.
+- [database/data/README.md](database/data/README.md): slot kurikulum, arsip, dan pemeriksaan sebelum deploy.
+- [database/data/quality/README.md](database/data/quality/README.md): gerbang mutu isi modul.
 - [database/data/bank/README.md](database/data/bank/README.md): format dan standar bank soal.
 - `resources/module-kit/`: master prompt untuk menyusun paket modul.
 - `.claude/skills/`: skill tim yang bisa dibaca agen AI mana pun. `nyakola-arah` (menimbang permintaan dan bukti sebelum klaim), `nyakola-ui`, `nyakola-modul`, dan `nyakola-studio`.

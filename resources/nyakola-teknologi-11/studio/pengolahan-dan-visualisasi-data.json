@@ -4,12 +4,19 @@
   "topics": [
     {
       "control": {
-        "min": 0,
-        "max": 1,
-        "step": 1
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
       },
       "passes": [
-        1
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          2
+        ]
       ]
     },
     {

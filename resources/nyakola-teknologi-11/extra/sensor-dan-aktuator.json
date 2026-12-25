@@ -26,6 +26,13 @@
           "p": [
             "Letakkan probe berdekatan tanpa mengenai sumber panas. Tunggu hingga stabil, lalu catat acuan, tegangan dan layar secara bersamaan. Sisakan satu titik yang tidak dipakai menyusun koreksi untuk menguji hasil."
           ]
+        },
+        {
+          "h": "Mengapa satu titik kalibrasi tidak cukup?",
+          "p": [
+            "Termometer A selalu lebih tinggi 2 °C. Termometer B membaca 1,1 kali suhu sebenarnya. Pada 20 °C keduanya menunjukkan 22 °C, jadi tampak sama.",
+            "Pada 40 °C, A menunjukkan 42 °C dan B 44 °C. Baru di titik kedua terlihat bahwa A cukup dikurangi 2, sedangkan B harus dibagi 1,1."
+          ]
         }
       ],
       "examples": [
@@ -44,6 +51,15 @@
             "Bagi dengan 25 °C."
           ],
           "ans": "Kepekaan 8 mV per °C."
+        },
+        {
+          "q": "Sensor memberi 150 mV pada 10 °C dan 350 mV pada 30 °C. Berapa suhu saat tegangannya 270 mV?",
+          "steps": [
+            "Kepekaannya (350 − 150)/(30 − 10) = 10 mV per °C.",
+            "Pada 0 °C tegangannya 150 − 10 × 10 = 50 mV, jadi V = 10T + 50.",
+            "270 = 10T + 50, jadi 10T = 220."
+          ],
+          "ans": "Suhunya 22 °C. Nilai ini di antara kedua titik kalibrasi, jadi masih layak dipercaya."
         }
       ]
     },
@@ -73,6 +89,13 @@
           "p": [
             "Perintah kendali berbeda dari pasokan energi. Lampu dan motor memiliki kebutuhan daya berbeda sehingga model ideal ini tidak menentukan rangkaian penggerak perangkat nyata."
           ]
+        },
+        {
+          "h": "Mengapa LED tampak redup, bukan berkedip?",
+          "p": [
+            "Pada periode 10 ms, LED menyala dan padam 100 kali tiap sekon. Mata tidak sempat mengikuti pergantian itu, sehingga yang terasa hanya terang rata-ratanya.",
+            "Bila periodenya 500 ms, siklus kerjanya bisa tetap 50% tetapi kedipannya terlihat jelas. Jadi siklus kerja mengatur terang, sedangkan frekuensi menentukan apakah kedipannya terlihat."
+          ]
         }
       ],
       "examples": [
@@ -91,6 +114,15 @@
             "0,2 × 5 ms."
           ],
           "ans": "Nyala 1 ms."
+        },
+        {
+          "q": "Sinyal 0 dan 5 V berperiode 8 ms harus mempunyai rata-rata 3 V. Berapa lama sinyal tinggi dan rendah dalam satu periode?",
+          "steps": [
+            "Fraksi waktu tingginya 3/5 = 0,6.",
+            "Waktu tinggi 0,6 × 8 = 4,8 ms.",
+            "Waktu rendah 8 − 4,8 = 3,2 ms."
+          ],
+          "ans": "Tinggi 4,8 ms dan rendah 3,2 ms."
         }
       ]
     },
@@ -120,6 +152,13 @@
           "p": [
             "Perintah pompa mengubah kadar setelah air meresap. Sistem dengan umpan balik mengukur ulang kondisi itu. Catat juga kualitas sinyal karena data hilang tidak sama dengan kadar nol."
           ]
+        },
+        {
+          "h": "Mengapa dua batas lebih tenang dari satu batas?",
+          "p": [
+            "Kadar tanah yang bergerak 39, 41, 39, 41 membuat aturan \"di bawah 40\" menyalakan dan mematikan pompa berulang-ulang. Pompa cepat aus dan air keluar sedikit-sedikit.",
+            "Dengan histeresis, pompa menyala di bawah 35 dan baru padam mulai 45. Perubahan kecil di sekitar 40 tidak lagi mengubah keputusan. Imbalannya, kadar tanah bergerak dalam rentang yang lebih lebar."
+          ]
         }
       ],
       "examples": [
@@ -138,6 +177,16 @@
             "46 melampaui batas padam."
           ],
           "ans": "Tetap aktif lalu padam."
+        },
+        {
+          "q": "Kadar tanah berturut-turut 50, 38, 34, 40, 44, 46, 41. Pompa awalnya padam. Kapan pompa aktif dengan histeresis 35 dan 45?",
+          "steps": [
+            "50 dan 38: belum di bawah 35, pompa tetap padam.",
+            "34: di bawah 35, pompa menyala.",
+            "40 dan 44: di dalam pita, pompa tetap menyala.",
+            "46: sudah mencapai batas 45, pompa padam. 41: di dalam pita, tetap padam."
+          ],
+          "ans": "Pompa aktif pada pembacaan 34, 40, dan 44. Perintahnya berubah hanya dua kali."
         }
       ]
     }

@@ -67,16 +67,14 @@ final class PackageContent
         if (! is_string($value) && ! is_int($value) && ! is_float($value)) {
             return '';
         }
-        $allowed = implode('', array_map(fn ($t) => '<'.$t.'>', self::INLINE_TAGS));
-        $text = strip_tags(trim((string) $value), $allowed);
 
-        return trim((string) preg_replace('/<('.implode('|', self::INLINE_TAGS).')\b[^>]*>/i', '<$1>', $text));
+        return SafeText::inline($value, self::INLINE_TAGS);
     }
 
     /** Teks polos untuk judul dan label. */
     public static function plain(mixed $value): string
     {
-        return trim(html_entity_decode(strip_tags(self::text($value)), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        return SafeText::plain($value);
     }
 
     /** Diagram alur templat Teknologi (`<div class="ctflow"><b>Langkah</b>…`) menjadi urutan langkah. */

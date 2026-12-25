@@ -12,7 +12,7 @@
       "o": [
         [
           "Menghapus nilai maksimum",
-          "Periksa kembali. Posisi tengah baru bermakna sesudah pengurutan."
+          "Semua nilai dipakai untuk menentukan posisi tengah. Menghapus nilai besar menggeser median."
         ],
         [
           "Mengurutkan pengamatan",
@@ -20,7 +20,7 @@
         ],
         [
           "Mengalikan nilai",
-          "Cocokkan dengan definisi. Posisi tengah baru bermakna sesudah pengurutan."
+          "Perkalian mengubah skala data dan tidak menunjukkan posisi tengahnya."
         ]
       ]
     },
@@ -35,11 +35,11 @@
       "o": [
         [
           "3",
-          "Periksa kembali. Dua muncul tiga kali, empat hanya dua kali."
+          "3 adalah median data setelah diurutkan. Modus dicari dari frekuensinya."
         ],
         [
           "4",
-          "Cocokkan dengan definisi. Dua muncul tiga kali, empat hanya dua kali."
+          "4 muncul dua kali, masih kalah dari 2 yang muncul tiga kali."
         ],
         [
           "2",
@@ -58,7 +58,7 @@
       "o": [
         [
           "1",
-          "Periksa kembali. Total semula 42, tersisa 40. Selisihnya dua."
+          "1 adalah selisih kedua rerata, 8 − 7. Bandingkan totalnya, bukan reratanya."
         ],
         [
           "2",
@@ -66,7 +66,7 @@
         ],
         [
           "6",
-          "Cocokkan dengan definisi. Total semula 42, tersisa 40. Selisihnya dua."
+          "6 adalah banyak data semula, bukan nilai yang dihapus."
         ]
       ]
     },
@@ -85,11 +85,11 @@
         ],
         [
           "Maksimum",
-          "Cocokkan dengan definisi. Nilai ekstrem mudah menarik rerata tetapi posisi tengah lebih stabil."
+          "Maksimum justru sama dengan nilai ekstrem itu sendiri."
         ],
         [
           "Rerata",
-          "Periksa kembali. Nilai ekstrem mudah menarik rerata tetapi posisi tengah lebih stabil."
+          "Rerata memakai jumlah seluruh nilai, jadi ikut tertarik oleh nilai ekstrem."
         ]
       ]
     },
@@ -100,11 +100,11 @@
       "c": "T1-kasus4",
       "q": "Tiga siswa meminjam 2 buku dan dua siswa meminjam 7 buku. Hitung rerata per siswa.",
       "a": "B",
-      "e": "Total 20 dibagi lima siswa.",
+      "e": "Totalnya 3 × 2 + 2 × 7 = 20 buku. Reratanya 20/5 = 4 buku per siswa.",
       "o": [
         [
           "4,5",
-          "Periksa kembali. Total 20 dibagi lima siswa."
+          "4,5 adalah rerata dari 2 dan 7. Banyak siswanya berbeda, jadi bobotnya tidak sama."
         ],
         [
           "4",
@@ -112,7 +112,7 @@
         ],
         [
           "5",
-          "Cocokkan dengan definisi. Total 20 dibagi lima siswa."
+          "5 adalah banyak siswa, bukan rerata bukunya."
         ]
       ]
     },
@@ -127,11 +127,11 @@
       "o": [
         [
           "Menambah semua nilai dengan dua",
-          "Cocokkan dengan definisi. Posisi tengah tetap 5 dan jumlah naik enam. Menukar urutan tak mengubah jumlah."
+          "Menambah semua nilai dengan dua menggeser rerata sekaligus median."
         ],
         [
           "Menukar urutan 1 dan 9",
-          "Periksa kembali. Posisi tengah tetap 5 dan jumlah naik enam. Menukar urutan tak mengubah jumlah."
+          "Menukar urutan tidak mengubah nilai datanya, jadi rerata dan median tetap."
         ],
         [
           "Mengganti 9 menjadi 15",
@@ -146,11 +146,11 @@
       "c": "T1-kasus6",
       "q": "Rerata tujuh hari 12 buku. Tentukan jumlah pinjaman seminggu.",
       "a": "B",
-      "e": "Kalikan rerata dengan jumlah hari.",
+      "e": "Total = rerata × banyak hari = 12 × 7 = 84 buku.",
       "o": [
         [
           "19",
-          "Cocokkan dengan definisi. Kalikan rerata dengan jumlah hari."
+          "19 adalah 12 + 7. Total dicari dengan perkalian."
         ],
         [
           "84",
@@ -158,7 +158,7 @@
         ],
         [
           "72",
-          "Periksa kembali. Kalikan rerata dengan jumlah hari."
+          "72 adalah 12 × 6. Seminggu ada tujuh hari."
         ]
       ]
     },
@@ -177,11 +177,11 @@
         ],
         [
           "Ke 90",
-          "Periksa kembali. Rerata tertimbang 72 karena kelas besar memberi bobot sembilan kali lebih tinggi."
+          "Nilai kelas kecil memang tinggi, tetapi hanya mewakili 5 dari 50 siswa."
         ],
         [
           "Sama dekat",
-          "Cocokkan dengan definisi. Rerata tertimbang 72 karena kelas besar memberi bobot sembilan kali lebih tinggi."
+          "Sama dekat berarti bobot kedua kelas dianggap sama. Kelas besar jauh lebih banyak."
         ]
       ]
     },
@@ -196,11 +196,11 @@
       "o": [
         [
           "82,7",
-          "Cocokkan dengan definisi. Tambahkan selisih 27 pada total lalu bagi sepuluh."
+          "82,7 berasal dari 82 + 0,7. Selisihnya 27, jadi reratanya bertambah 2,7."
         ],
         [
           "79,3",
-          "Periksa kembali. Tambahkan selisih 27 pada total lalu bagi sepuluh."
+          "Selisihnya dikurangkan. Skor yang benar lebih besar, jadi rerata harus naik."
         ],
         [
           "84,7",
@@ -223,11 +223,11 @@
         ],
         [
           "Median lebih besar",
-          "Periksa kembali. Setiap nilai sama dengan nilai pusat dan tidak ada variasi."
+          "Bila semua nilai sama, nilai tengahnya juga sama dengan reratanya."
         ],
         [
           "Rerata lebih besar",
-          "Cocokkan dengan definisi. Setiap nilai sama dengan nilai pusat dan tidak ada variasi."
+          "Rerata melebihi median bila ada nilai besar yang menariknya. Di sini tidak ada variasi."
         ]
       ]
     },
@@ -245,7 +245,7 @@
       "o": [
         [
           "Modus 8",
-          "Periksa kembali. Jumlah data 25 dan posisi ketiga bernilai empat. Modus dua dan rentang tujuh."
+          "8 hanya muncul sekali. Nilai yang paling sering muncul adalah 2."
         ],
         [
           "Rerata 5",
@@ -253,7 +253,7 @@
         ],
         [
           "Jangkauan 9",
-          "Cocokkan dengan definisi. Jumlah data 25 dan posisi ketiga bernilai empat. Modus dua dan rentang tujuh."
+          "9 adalah nilai maksimumnya. Jangkauannya 9 − 2 = 7."
         ],
         [
           "Median 4",
@@ -275,7 +275,7 @@
       "o": [
         [
           "Rerata gabungan 6",
-          "Periksa kembali. Jumlah kedua kelompok 56 dan 60. Bagi total 116 dengan 20."
+          "6 adalah rerata dari 7 dan 5 tanpa bobot. Kelompok B berisi lebih banyak siswa."
         ],
         [
           "Jumlah nilai B lebih besar",
@@ -287,7 +287,7 @@
         ],
         [
           "Jumlah nilai A lebih besar",
-          "Cocokkan dengan definisi. Jumlah kedua kelompok 56 dan 60. Bagi total 116 dengan 20."
+          "Rerata A lebih tinggi, tetapi jumlah nilainya 56, lebih kecil dari 60."
         ]
       ]
     },
@@ -309,7 +309,7 @@
         ],
         [
           "Rerata naik 400",
-          "Periksa kembali. Kenaikan 400 tersebar dalam lima nilai saat menghitung rerata. Posisi tengah tidak berubah."
+          "400 adalah kenaikan jumlahnya. Reratanya naik 400/5 = 80."
         ],
         [
           "Median tetap",
@@ -317,7 +317,7 @@
         ],
         [
           "Jangkauan tetap",
-          "Cocokkan dengan definisi. Kenaikan 400 tersebar dalam lima nilai saat menghitung rerata. Posisi tengah tidak berubah."
+          "Jangkauannya berubah dari 99 menjadi 499 karena nilai maksimumnya naik."
         ]
       ]
     },
@@ -339,11 +339,11 @@
         ],
         [
           "Jangkauan naik 3",
-          "Periksa kembali. Penambahan seragam menggeser pusat dan mempertahankan selisih."
+          "Kedua ujungnya naik sama, jadi selisihnya tetap 6."
         ],
         [
           "Rerata menjadi tiga kali",
-          "Cocokkan dengan definisi. Penambahan seragam menggeser pusat dan mempertahankan selisih."
+          "Menambah 3 bukan mengalikan 3. Reratanya dari 7 menjadi 10."
         ],
         [
           "Median naik 3",
@@ -358,7 +358,7 @@
       "c": "T1-klaim0",
       "q": "Rerata dua kelompok dengan jumlah anggota sama dapat dirata-ratakan langsung untuk mendapatkan rerata gabungan.",
       "a": "B",
-      "e": "Bobot kedua kelompok sama."
+      "e": "Bila banyak anggotanya sama, bobot kedua kelompok sama. Rerata kedua rerata pun sama dengan total dibagi seluruh anggota."
     },
     {
       "t": 0,
@@ -367,7 +367,7 @@
       "c": "T1-klaim1",
       "q": "Median selalu merupakan salah satu nilai yang diamati.",
       "a": "S",
-      "e": "Untuk data 1 dan 3 median adalah 2."
+      "e": "Bila banyak data genap, median adalah rerata dua nilai tengah. Untuk 1 dan 3, mediannya 2."
     },
     {
       "t": 0,
@@ -376,7 +376,7 @@
       "c": "T1-klaim2",
       "q": "Mengurutkan ulang data tanpa mengubah nilainya mempertahankan rerata.",
       "a": "B",
-      "e": "Jumlah dan banyak pengamatan tetap."
+      "e": "Rerata hanya bergantung pada jumlah dan banyak data. Mengurutkan ulang tidak mengubah keduanya."
     },
     {
       "t": 0,
@@ -391,7 +391,7 @@
         "numeric": 9.0,
         "tolerance": 0.0001
       },
-      "e": "Jumlah baru 5 × 8 + 14 = 54 lalu bagi enam."
+      "e": "Total baru 5 × 8 + 14 = 54 buku. Reratanya 54/6 = 9."
     },
     {
       "t": 0,
@@ -406,7 +406,7 @@
         "numeric": 4.0,
         "tolerance": 0.0001
       },
-      "e": "Jumlah 20 + 100 dibagi 30 siswa."
+      "e": "Total bukunya 10 × 2 + 20 × 5 = 120. Reratanya 120/30 = 4 buku per siswa."
     },
     {
       "t": 0,
@@ -421,7 +421,7 @@
         "numeric": 10.0,
         "tolerance": 0.0001
       },
-      "e": "Kurangi total dengan 8, lalu bagi empat."
+      "e": "Total semula 4 × 12 = 48. Koreksinya 17 − 9 = 8, jadi reratanya 40/4 = 10."
     },
     {
       "t": 0,
@@ -436,7 +436,7 @@
         "numeric": 7.5,
         "tolerance": 0.0001
       },
-      "e": "Rerata sepuluh dikurangi median 2,5."
+      "e": "Reratanya 40/4 = 10 dan mediannya (2 + 3)/2 = 2,5. Selisihnya 7,5."
     },
     {
       "t": 0,
@@ -447,13 +447,13 @@
       "a": {
         "model_answer": "Jumlah 50 menghasilkan rerata 10, median 5. Median lebih mewakili hari biasa karena satu hari sangat tinggi. Periksa apakah 32 berasal dari kegiatan khusus atau kesalahan sebelum memutuskan perlakuannya.",
         "rubric": [
-          "Menghitung rerata",
-          "Menghitung median",
-          "Memberi alasan pemilihan",
-          "Menjelaskan verifikasi data"
+          "Menghitung rerata 10 dari jumlah 50",
+          "Menentukan median 5 dari data terurut",
+          "Memilih median dan menyebut pengaruh angka 32 pada rerata",
+          "Menjelaskan bahwa 32 diperiksa sumbernya dulu, tidak langsung dihapus"
         ]
       },
-      "e": "Jumlah 50 menghasilkan rerata 10, median 5. Median lebih mewakili hari biasa karena satu hari sangat tinggi. Periksa apakah 32 berasal dari kegiatan khusus atau kesalahan sebelum memutuskan perlakuannya."
+      "e": "Satu hari yang sangat ramai menggeser rerata, tetapi hampir tidak menggeser median."
     },
     {
       "t": 0,
@@ -464,13 +464,13 @@
       "a": {
         "model_answer": "Jumlah buku 60 dan 200. Sebanyak 40 siswa meminjam 260 buku sehingga rerata 6,5. Angka 6 memberi bobot sama pada dua kelas berbeda ukuran.",
         "rubric": [
-          "Menghitung dua jumlah",
-          "Menggabungkan ukuran kelompok",
-          "Menghitung rerata",
-          "Menjelaskan kelemahan 6"
+          "Menghitung jumlah buku tiap kelas, yaitu 60 dan 200",
+          "Menjumlahkan 40 siswa dan 260 buku",
+          "Menghitung rerata gabungan 6,5",
+          "Menjelaskan bahwa angka 6 menyamakan bobot kelas yang banyak siswanya berbeda"
         ]
       },
-      "e": "Jumlah buku 60 dan 200. Sebanyak 40 siswa meminjam 260 buku sehingga rerata 6,5. Angka 6 memberi bobot sama pada dua kelas berbeda ukuran."
+      "e": "Rerata gabungan condong ke kelompok yang anggotanya lebih banyak."
     },
     {
       "t": 1,
@@ -479,7 +479,7 @@
       "c": "T2-kasus0",
       "q": "Satuan simpangan baku untuk data tinggi dalam cm ialah ...",
       "a": "A",
-      "e": "Akar varians mengembalikan satuan asal.",
+      "e": "Varians bersatuan cm². Simpangan baku adalah akarnya, sehingga kembali ke cm.",
       "o": [
         [
           "cm",
@@ -487,11 +487,11 @@
         ],
         [
           "cm²",
-          "Periksa kembali. Akar varians mengembalikan satuan asal."
+          "cm² adalah satuan varians. Simpangan baku adalah akarnya."
         ],
         [
           "Tanpa satuan",
-          "Cocokkan dengan definisi. Akar varians mengembalikan satuan asal."
+          "Simpangan baku adalah jarak khas dari rerata, jadi satuannya sama dengan data."
         ]
       ]
     },
@@ -506,11 +506,11 @@
       "o": [
         [
           "12",
-          "Periksa kembali. Kurangi minimum −7 dari maksimum delapan."
+          "12 berasal dari 8 − (−4). Data terkecilnya −7, bukan −4."
         ],
         [
           "1",
-          "Cocokkan dengan definisi. Kurangi minimum −7 dari maksimum delapan."
+          "1 berasal dari 8 − 7. Tanda minus pada −7 terlewat."
         ],
         [
           "15",
@@ -529,7 +529,7 @@
       "o": [
         [
           "Median keduanya pasti sama",
-          "Cocokkan dengan definisi. Simpangan baku menyatakan ukuran keragaman terhadap rerata, bukan peringkat hasil individu."
+          "Rerata yang sama tidak menjamin median yang sama. Median bergantung pada letak nilai tengahnya."
         ],
         [
           "Skor A lebih terkonsentrasi menurut simpangan baku",
@@ -537,7 +537,7 @@
         ],
         [
           "Semua skor A pasti lebih tinggi",
-          "Periksa kembali. Simpangan baku menyatakan ukuran keragaman terhadap rerata, bukan peringkat hasil individu."
+          "Simpangan baku mengukur sebaran, bukan tinggi skornya."
         ]
       ]
     },
@@ -552,11 +552,11 @@
       "o": [
         [
           "2",
-          "Cocokkan dengan definisi. Rerata empat. Jumlah kuadrat simpangan delapan dibagi dua."
+          "2 adalah simpangan bakunya, akar dari varians."
         ],
         [
           "8",
-          "Periksa kembali. Rerata empat. Jumlah kuadrat simpangan delapan dibagi dua."
+          "8 adalah jumlah kuadrat simpangan. Masih dibagi banyak data, yaitu 2."
         ],
         [
           "4",
@@ -579,11 +579,11 @@
         ],
         [
           "Keduanya tetap",
-          "Cocokkan dengan definisi. Ekstrem dan rerata tetap, tetapi dua titik berpindah lebih jauh dari rerata."
+          "Jangkauannya memang tetap, tetapi 3 dan 5 pindah ke 1 dan 7 sehingga lebih jauh dari rerata."
         ],
         [
           "Jangkauan naik, varians turun",
-          "Periksa kembali. Ekstrem dan rerata tetap, tetapi dua titik berpindah lebih jauh dari rerata."
+          "Minimum dan maksimumnya masih 1 dan 7, jadi jangkauannya tetap."
         ]
       ]
     },
@@ -602,11 +602,11 @@
         ],
         [
           "12",
-          "Periksa kembali. Geseran tidak memengaruhi varians. Pengali tiga membuat varians menjadi sembilan kali."
+          "12 adalah 4 × 3. Varians dikalikan kuadrat pengalinya, yaitu 9."
         ],
         [
           "46",
-          "Cocokkan dengan definisi. Geseran tidak memengaruhi varians. Pengali tiga membuat varians menjadi sembilan kali."
+          "46 adalah 36 + 10. Menambah 10 menggeser semua data dan tidak mengubah sebaran."
         ]
       ]
     },
@@ -621,11 +621,11 @@
       "o": [
         [
           "Data simetris dengan nilai berbeda",
-          "Cocokkan dengan definisi. Semua kuadrat simpangan harus nol, sehingga setiap nilai sama dengan rerata."
+          "Bila ada nilai yang berbeda, kuadrat simpangannya positif, jadi simpangan bakunya tidak nol."
         ],
         [
           "Semua data bernilai nol",
-          "Periksa kembali. Semua kuadrat simpangan harus nol, sehingga setiap nilai sama dengan rerata."
+          "Data 5, 5, 5 juga bersimpangan baku nol. Nilainya tidak harus nol."
         ],
         [
           "Semua data sama",
@@ -648,11 +648,11 @@
         ],
         [
           "Tidak, pagar 18",
-          "Periksa kembali. Jangkauan antarkuartil empat memberi pagar 9 + 6 = 15."
+          "18 adalah dua kali Q₃. Tambahannya 1,5 × jangkauan antarkuartil, bukan Q₃ lagi."
         ],
         [
           "Tidak, pagar 20",
-          "Cocokkan dengan definisi. Jangkauan antarkuartil empat memberi pagar 9 + 6 = 15."
+          "20 terlalu jauh. Jangkauan antarkuartilnya 9 − 5 = 4, jadi pagarnya 9 + 1,5 × 4 = 15."
         ]
       ]
     },
@@ -667,11 +667,11 @@
       "o": [
         [
           "Ganti dengan rerata tanpa catatan",
-          "Cocokkan dengan definisi. Nilai ekstrem dapat sah. Perlu memverifikasi sumber dan mencatat koreksi."
+          "Mengganti nilai tanpa catatan membuat data tidak bisa ditelusuri lagi."
         ],
         [
           "Hapus langsung",
-          "Periksa kembali. Nilai ekstrem dapat sah. Perlu memverifikasi sumber dan mencatat koreksi."
+          "Nilai ekstrem bisa saja benar. Menghapusnya sebelum dicek dapat membuang informasi penting."
         ],
         [
           "Bandingkan dengan dokumen pencatatan",
@@ -686,11 +686,11 @@
       "c": "T2-kasus9",
       "q": "Varians populasi 49 cm². Berapa simpangan bakunya?",
       "a": "B",
-      "e": "Ambil akar nonnegatif 49.",
+      "e": "Simpangan baku adalah akar varians: √49 = 7, dengan satuan cm.",
       "o": [
         [
           "2.401 cm",
-          "Cocokkan dengan definisi. Ambil akar nonnegatif 49."
+          "2.401 adalah 49². Simpangan baku dicari dengan akar, bukan kuadrat."
         ],
         [
           "7 cm",
@@ -698,7 +698,7 @@
         ],
         [
           "24,5 cm",
-          "Periksa kembali. Ambil akar nonnegatif 49."
+          "24,5 adalah 49/2. Akar tidak sama dengan membagi dua."
         ]
       ]
     },
@@ -716,7 +716,7 @@
       "o": [
         [
           "Varians populasi 20",
-          "Periksa kembali. Ekstrem berselisih enam. Rerata dan median lima. Jumlah kuadrat simpangan 20 dibagi empat untuk varians populasi."
+          "20 adalah jumlah kuadrat simpangan. Varians populasinya 20/4 = 5."
         ],
         [
           "Jangkauan 6",
@@ -724,7 +724,7 @@
         ],
         [
           "Rerata 4",
-          "Cocokkan dengan definisi. Ekstrem berselisih enam. Rerata dan median lima. Jumlah kuadrat simpangan 20 dibagi empat untuk varians populasi."
+          "4 adalah banyak datanya. Reratanya 20/4 = 5."
         ],
         [
           "Median 5",
@@ -746,7 +746,7 @@
       "o": [
         [
           "Jangkauan penuh A pasti lebih besar",
-          "Cocokkan dengan definisi. Selisih kuartil A tujuh dan B empat. Rerata dan rentang penuh belum diketahui."
+          "Kuartil tidak memberi tahu nilai minimum dan maksimum, jadi jangkauan penuhnya belum diketahui."
         ],
         [
           "Jangkauan antarkuartil A lebih besar",
@@ -754,7 +754,7 @@
         ],
         [
           "Rerata pasti sama",
-          "Periksa kembali. Selisih kuartil A tujuh dan B empat. Rerata dan rentang penuh belum diketahui."
+          "Median yang sama tidak menjamin rerata yang sama."
         ],
         [
           "Jangkauan antarkuartil B empat",
@@ -784,11 +784,11 @@
         ],
         [
           "Simpangan baku negatif",
-          "Cocokkan dengan definisi. Besar selisih dikalikan dua, urutan berbalik dan varians menjadi empat kali."
+          "Simpangan baku adalah akar varians, jadi tidak pernah negatif. Nilainya menjadi dua kali."
         ],
         [
           "Varians tetap",
-          "Periksa kembali. Besar selisih dikalikan dua, urutan berbalik dan varians menjadi empat kali."
+          "Varians dikalikan (−2)² = 4. Variansnya tetap hanya bila data digeser."
         ]
       ]
     },
@@ -806,7 +806,7 @@
       "o": [
         [
           "0, 3, 7",
-          "Periksa kembali. Kurangi nilai minimum dari maksimum untuk setiap kelompok."
+          "Jangkauannya 7 − 0 = 7, bukan 6."
         ],
         [
           "1, 1, 7",
@@ -814,7 +814,7 @@
         ],
         [
           "−2, 0, 2",
-          "Cocokkan dengan definisi. Kurangi nilai minimum dari maksimum untuk setiap kelompok."
+          "Jangkauannya 2 − (−2) = 4. Tanda minusnya perlu diperhatikan."
         ],
         [
           "4, 6, 8, 10",
@@ -829,7 +829,7 @@
       "c": "T2-klaim0",
       "q": "Penambahan konstanta pada semua pengamatan mempertahankan jangkauan antarkuartil.",
       "a": "B",
-      "e": "Kedua kuartil bergeser sama."
+      "e": "Q₁ dan Q₃ naik sama besar, sehingga selisih Q₃ − Q₁ tidak berubah."
     },
     {
       "t": 1,
@@ -892,7 +892,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "Data tersisa memiliki nilai tengah 5."
+      "e": "Tanpa 9, datanya 3, 5, 7. Nilai di posisi tengah adalah 5."
     },
     {
       "t": 1,
@@ -918,13 +918,13 @@
       "a": {
         "model_answer": "A terdiri atas 8,9,10,11,12. B terdiri atas 4,9,10,11,16. Keduanya berjumlah 50 dengan tengah 10. A memiliki jangkauan 4 dibanding B 12 sehingga nilai ekstrem A lebih berdekatan.",
         "rubric": [
-          "Menyusun dua kelompok",
-          "Memeriksa rerata",
-          "Memeriksa median",
-          "Menafsirkan jangkauan"
+          "Menulis dua kelompok berisi lima skor",
+          "Menunjukkan jumlah keduanya 50, sehingga reratanya 10",
+          "Menunjukkan skor ketiga setelah diurutkan adalah 10",
+          "Membandingkan kedua jangkauan dan menjelaskan artinya bagi pelatih"
         ]
       },
-      "e": "A terdiri atas 8,9,10,11,12. B terdiri atas 4,9,10,11,16. Keduanya berjumlah 50 dengan tengah 10. A memiliki jangkauan 4 dibanding B 12 sehingga nilai ekstrem A lebih berdekatan."
+      "e": "Pusat yang sama tidak berarti kemampuan tim sama meratanya."
     },
     {
       "t": 1,
@@ -935,13 +935,13 @@
       "a": {
         "model_answer": "Median sama 10. Jangkauan antarkuartil A ialah 6 dan B 10. Separuh tengah B lebih tersebar. Klaim tidak didukung dan jangkauan penuh belum diketahui karena tidak ada nilai ekstrem.",
         "rubric": [
-          "Membaca median",
-          "Menghitung dua jangkauan antarkuartil",
-          "Menilai klaim",
-          "Menyebut keterbatasan"
+          "Membaca median kedua kelompok, yaitu 10",
+          "Menghitung jangkauan antarkuartil 6 dan 10",
+          "Menyatakan klaim guru salah karena separuh tengah B lebih tersebar",
+          "Menyebut bahwa jangkauan penuh belum diketahui tanpa nilai minimum dan maksimum"
         ]
       },
-      "e": "Median sama 10. Jangkauan antarkuartil A ialah 6 dan B 10. Separuh tengah B lebih tersebar. Klaim tidak didukung dan jangkauan penuh belum diketahui karena tidak ada nilai ekstrem."
+      "e": "Median menjelaskan pusat, sedangkan kuartil menjelaskan sebaran separuh data di tengah."
     },
     {
       "t": 2,
@@ -958,11 +958,11 @@
         ],
         [
           "Setiap pengukuran tepat 2,4 cm",
-          "Cocokkan dengan definisi. Gradien menyatakan perubahan prediksi per satuan masukan."
+          "Gradien adalah kenaikan per hari, bukan tinggi hasil pengukuran."
         ],
         [
           "Tinggi awal pasti 2,4 cm",
-          "Periksa kembali. Gradien menyatakan perubahan prediksi per satuan masukan."
+          "Tinggi awal ditunjukkan intersep, yaitu nilai saat harinya nol."
         ]
       ]
     },
@@ -973,7 +973,7 @@
       "c": "T3-kasus1",
       "q": "Garis ŷ = 3 + 2x memprediksi berapa saat x = 7?",
       "a": "A",
-      "e": "Kalikan tujuh dengan dua lalu tambahkan tiga.",
+      "e": "ŷ = 3 + 2 × 7 = 17. Kalikan gradiennya dulu, lalu tambahkan intersep.",
       "o": [
         [
           "17",
@@ -981,11 +981,11 @@
         ],
         [
           "21",
-          "Periksa kembali. Kalikan tujuh dengan dua lalu tambahkan tiga."
+          "21 adalah 3 × 7. Angka 3 adalah intersep, bukan pengali x."
         ],
         [
           "14",
-          "Cocokkan dengan definisi. Kalikan tujuh dengan dua lalu tambahkan tiga."
+          "14 adalah 2 × 7. Intersep 3 belum ditambahkan."
         ]
       ]
     },
@@ -1000,11 +1000,11 @@
       "o": [
         [
           "Semua residu selalu nol",
-          "Periksa kembali. Tidak ada variasi x sehingga pembagi gradien nol."
+          "Nilai y berbeda-beda, jadi satu prediksi untuk x = 4 pasti meninggalkan residu."
         ],
         [
           "Gradien pasti satu",
-          "Cocokkan dengan definisi. Tidak ada variasi x sehingga pembagi gradien nol."
+          "Tanpa variasi x tidak ada bukti kemiringan sama sekali, termasuk kemiringan satu."
         ],
         [
           "Jumlah kuadrat simpangan x nol",
@@ -1027,11 +1027,11 @@
         ],
         [
           "Model linear pasti sempurna",
-          "Periksa kembali. Struktur sistematis pada residu dapat menunjukkan ketidaksesuaian garis lurus."
+          "Pada garis yang cocok, residunya tersebar acak di sekitar nol, tidak berpola."
         ],
         [
           "Tidak ada hubungan",
-          "Cocokkan dengan definisi. Struktur sistematis pada residu dapat menunjukkan ketidaksesuaian garis lurus."
+          "Hubungannya bisa ada tetapi melengkung. Pola residunya justru petunjuk hubungan itu."
         ]
       ]
     },
@@ -1042,11 +1042,11 @@
       "c": "T3-kasus4",
       "q": "Nilai aktual 14, prediksi 17. Hitung residu.",
       "a": "B",
-      "e": "Kurangi prediksi dari aktual.",
+      "e": "Residu = aktual − prediksi = 14 − 17 = −3. Prediksinya terlalu tinggi.",
       "o": [
         [
           "31",
-          "Cocokkan dengan definisi. Kurangi prediksi dari aktual."
+          "31 menjumlahkan keduanya. Residu adalah selisih."
         ],
         [
           "−3",
@@ -1054,7 +1054,7 @@
         ],
         [
           "3",
-          "Periksa kembali. Kurangi prediksi dari aktual."
+          "Urutannya terbalik. Residu = aktual − prediksi = 14 − 17."
         ]
       ]
     },
@@ -1073,11 +1073,11 @@
         ],
         [
           "Payung pasti menyebabkan orang memakai jas hujan",
-          "Periksa kembali. Faktor perancu seperti hujan dapat memengaruhi kedua variabel."
+          "Keduanya naik bersama karena sebab yang sama, belum tentu saling menyebabkan."
         ],
         [
           "Hubungan otomatis membuktikan sebab",
-          "Cocokkan dengan definisi. Faktor perancu seperti hujan dapat memengaruhi kedua variabel."
+          "Korelasi hanya menunjukkan pola bersama. Sebab perlu bukti lain."
         ]
       ]
     },
@@ -1092,11 +1092,11 @@
       "o": [
         [
           "B tanpa galat",
-          "Cocokkan dengan definisi. Kriteria kuadrat terkecil memilih galat kuadrat lebih kecil pada data yang dibandingkan."
+          "Jumlah kuadrat residu B adalah 15, jadi B masih punya galat."
         ],
         [
           "A pasti lebih baik pada semua data baru",
-          "Periksa kembali. Kriteria kuadrat terkecil memilih galat kuadrat lebih kecil pada data yang dibandingkan."
+          "Cocok pada data latih belum menjamin cocok pada data baru."
         ],
         [
           "A lebih cocok menurut ukuran tersebut pada data latih",
@@ -1115,11 +1115,11 @@
       "o": [
         [
           "7",
-          "Periksa kembali. Garis melalui titik rerata sehingga 11 − 2 × 4 = 3."
+          "7 adalah 11 − 4. Gradien 2 belum dikalikan dengan rerata x."
         ],
         [
           "19",
-          "Cocokkan dengan definisi. Garis melalui titik rerata sehingga 11 − 2 × 4 = 3."
+          "19 adalah 11 + 8. Hasil 2 × 4 seharusnya dikurangkan."
         ],
         [
           "3",
@@ -1142,11 +1142,11 @@
         ],
         [
           "Interpolasi tanpa galat",
-          "Cocokkan dengan definisi. Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi."
+          "Interpolasi berada di dalam rentang data hari 1–5. Hari ke-8 sudah di luarnya."
         ],
         [
           "Pengamatan langsung",
-          "Periksa kembali. Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi."
+          "Nilainya dihitung dari model, bukan diukur di lapangan."
         ]
       ]
     },
@@ -1161,11 +1161,11 @@
       "o": [
         [
           "2,4 cm per jam",
-          "Cocokkan dengan definisi. Kenaikan satu hari dibagi 24 jam untuk mendapatkan laju per jam."
+          "Dalam satu jam bibit tidak tumbuh sebanyak dalam sehari. Nilainya perlu diubah."
         ],
         [
           "57,6 cm per jam",
-          "Periksa kembali. Kenaikan satu hari dibagi 24 jam untuk mendapatkan laju per jam."
+          "Dikalikan 24. Satu jam lebih pendek dari sehari, jadi gradiennya dibagi 24."
         ],
         [
           "0,1 cm per jam",
@@ -1191,7 +1191,7 @@
         ],
         [
           "Intersep 2",
-          "Periksa kembali. Intersep empat dan gradien dua. Prediksi di luar rentang merupakan ekstrapolasi."
+          "2 adalah gradiennya. Intersepnya 4, yaitu nilai saat x = 0."
         ],
         [
           "Prediksi x = 3 adalah 10",
@@ -1199,7 +1199,7 @@
         ],
         [
           "Semua titik pasti pada garis",
-          "Cocokkan dengan definisi. Intersep empat dan gradien dua. Prediksi di luar rentang merupakan ekstrapolasi."
+          "Garis regresi merangkum kecenderungan. Titik datanya boleh meleset."
         ]
       ]
     },
@@ -1217,7 +1217,7 @@
       "o": [
         [
           "Prediksi 13",
-          "Cocokkan dengan definisi. Prediksi sebelas dan aktual dua belas. Selisih aktual dikurangi prediksi positif."
+          "13 berasal dari 12 + 1. Rumusnya dikurangi satu: 3 × 4 − 1 = 11."
         ],
         [
           "Residu +1",
@@ -1225,7 +1225,7 @@
         ],
         [
           "Residu −1",
-          "Periksa kembali. Prediksi sebelas dan aktual dua belas. Selisih aktual dikurangi prediksi positif."
+          "Urutannya terbalik. Aktual 12 dikurangi prediksi 11 hasilnya positif."
         ],
         [
           "Model meremehkan nilai aktual",
@@ -1251,11 +1251,11 @@
         ],
         [
           "Langsung simpulkan suhu satu-satunya penyebab",
-          "Cocokkan dengan definisi. Hubungan statistik dapat dipengaruhi faktor lain dan pencilan."
+          "Musim, jumlah pengunjung, atau kebocoran juga bisa memengaruhi pemakaian air."
         ],
         [
           "Abaikan semua titik yang menyimpang",
-          "Periksa kembali. Hubungan statistik dapat dipengaruhi faktor lain dan pencilan."
+          "Titik yang menyimpang perlu diperiksa sebabnya, bukan diabaikan."
         ],
         [
           "Periksa kemungkinan faktor musim",
@@ -1277,7 +1277,7 @@
       "o": [
         [
           "Gradien berupa pecahan",
-          "Cocokkan dengan definisi. Struktur yang tersisa dalam residu atau kesalahan prediksi baru menunjukkan keterbatasan model."
+          "Gradien pecahan wajar, misalnya 2,4 cm per hari."
         ],
         [
           "Residu membentuk lengkung yang jelas",
@@ -1285,7 +1285,7 @@
         ],
         [
           "Sumbu menggunakan satuan berbeda",
-          "Periksa kembali. Struktur yang tersisa dalam residu atau kesalahan prediksi baru menunjukkan keterbatasan model."
+          "Sumbu x dan y memang biasanya berbeda satuan, misalnya hari dan cm."
         ],
         [
           "Prediksi gagal pada data baru",
@@ -1300,7 +1300,7 @@
       "c": "T3-klaim0",
       "q": "Residu negatif berarti prediksi lebih besar dari nilai aktual.",
       "a": "B",
-      "e": "Residu adalah aktual dikurangi prediksi."
+      "e": "Residu = aktual − prediksi. Nilainya negatif bila prediksi lebih besar dari aktual."
     },
     {
       "t": 2,
@@ -1342,7 +1342,7 @@
         "numeric": 1.2,
         "tolerance": 0.0001
       },
-      "e": "Residu adalah aktual dikurangi prediksi."
+      "e": "Residu = aktual − prediksi = 15 − 13,8 = 1,2 cm."
     },
     {
       "t": 2,
@@ -1357,7 +1357,7 @@
         "numeric": 1.8,
         "tolerance": 0.0001
       },
-      "e": "Kurangi 9 dengan hasil 2,4 × 3."
+      "e": "Garis regresi melalui titik rerata, jadi intersepnya 9 − 2,4 × 3 = 1,8."
     },
     {
       "t": 2,
@@ -1372,7 +1372,7 @@
         "numeric": 7.2,
         "tolerance": 0.0001
       },
-      "e": "Tiga selang waktu masing-masing 2,4 cm."
+      "e": "Dari hari ke-2 ke hari ke-5 ada tiga hari. Pertambahannya 3 × 2,4 = 7,2 cm."
     },
     {
       "t": 2,
@@ -1398,13 +1398,13 @@
       "a": {
         "model_answer": "Hari ketiga 9 cm di dalam data. Hari ke-30 memberi 73,8 cm di luar data dan pola pertumbuhan mungkin berubah. Kumpulkan data hari lanjutan, hitung residu, lalu nilai pola sebelum memakai prediksi jauh.",
         "rubric": [
-          "Menghitung dua prediksi",
-          "Membedakan interpolasi dan ekstrapolasi",
-          "Menyebut risiko",
-          "Merancang pemeriksaan"
+          "Menghitung prediksi 9 cm dan 73,8 cm",
+          "Menyebut hari ke-3 interpolasi dan hari ke-30 ekstrapolasi",
+          "Menjelaskan mengapa pertumbuhan bibit bisa tidak lagi linear",
+          "Merancang pengukuran hari lanjutan dan membandingkannya dengan prediksi lewat residu"
         ]
       },
-      "e": "Hari ketiga 9 cm di dalam data. Hari ke-30 memberi 73,8 cm di luar data dan pola pertumbuhan mungkin berubah. Kumpulkan data hari lanjutan, hitung residu, lalu nilai pola sebelum memakai prediksi jauh."
+      "e": "Rumus tetap menghasilkan angka di luar rentang data, tetapi datanya belum mendukung angka itu."
     },
     {
       "t": 2,
@@ -1415,13 +1415,13 @@
       "a": {
         "model_answer": "Keduanya memiliki jumlah nol sebab tanda berlawanan saling meniadakan. Jumlah kuadrat A = 6 dan B = 18. A lebih cocok pada data ini, tetapi perlu data uji lain untuk membandingkan daya prediksi.",
         "rubric": [
-          "Memeriksa jumlah",
-          "Menghitung dua jumlah kuadrat",
-          "Memilih model",
-          "Membedakan kecocokan dan prediksi"
+          "Menunjukkan jumlah residu kedua model nol",
+          "Menghitung jumlah kuadrat 6 dan 18",
+          "Memilih model A dan menyebut alasannya",
+          "Menyebut bahwa cocok pada data ini belum menjamin prediksi data baru"
         ]
       },
-      "e": "Keduanya memiliki jumlah nol sebab tanda berlawanan saling meniadakan. Jumlah kuadrat A = 6 dan B = 18. A lebih cocok pada data ini, tetapi perlu data uji lain untuk membandingkan daya prediksi."
+      "e": "Residu dikuadratkan supaya galat positif dan negatif tidak saling meniadakan."
     }
   ]
 }

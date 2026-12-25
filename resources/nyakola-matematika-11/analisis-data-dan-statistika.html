@@ -176,7 +176,7 @@ const DIAGNOSTIC_Q = [
       "Varians memakai kuadrat simpangan.",
       ""
     ],
-    "exp": "Jangkauan memakai kedua nilai ekstrem."
+    "exp": "Jangkauan = nilai terbesar − nilai terkecil. Ukuran ini hanya memakai dua nilai ujung."
   },
   {
     "id": "TL611",
@@ -308,19 +308,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Jumlah buku yang dipinjam selama lima hari adalah 3, 4, 6, 7, t. Hitung rerata pinjaman untuk t = 5.",
         "opts": [
-          "3",
-          "8",
-          "6",
+          "4",
+          "25",
+          "6,25",
           "5"
         ],
         "ans": 3,
         "why": [
-          "Cocokkan dengan definisi. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6.",
-          "Gunakan asumsi soal. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6.",
-          "Periksa kembali. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6.",
+          "4 adalah 20/5. Pinjaman hari kelima belum ikut dijumlahkan.",
+          "25 adalah totalnya. Rerata masih harus dibagi lima hari.",
+          "6,25 adalah 25/4. Hari kelima juga dihitung, jadi pembaginya 5.",
           ""
         ],
-        "exp": "x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6."
+        "exp": "Totalnya 3 + 4 + 6 + 7 + 5 = 25. Reratanya 25/5 = 5."
       },
       {
         "id": "TL603",
@@ -340,7 +340,7 @@ const LESSONS = [
           "Itu banyak hari.",
           "Itu rentang."
         ],
-        "exp": "20 dibagi 4."
+        "exp": "Jumlahnya 2 + 4 + 6 + 8 = 20. Dibagi empat hari, reratanya 5."
       },
       {
         "id": "TL604",
@@ -360,7 +360,7 @@ const LESSONS = [
           "Maksimum langsung memengaruhi rentang.",
           "Justru memilih hari ekstrem."
         ],
-        "exp": "Nilai tengah 6 tetap bila 80 naik lagi."
+        "exp": "Nilai tengahnya 6 dan tetap 6 berapa pun besarnya angka festival. Reratanya ikut naik."
       },
       {
         "id": "TL605",
@@ -400,7 +400,7 @@ const LESSONS = [
           "Rerata belum tentu data terakhir.",
           ""
         ],
-        "exp": "5×6−23=7."
+        "exp": "Total lima hari 5 × 6 = 30. Hari kelima 30 − 23 = 7 buku."
       }
     ]
   },
@@ -494,17 +494,17 @@ const LESSONS = [
         "opts": [
           "2",
           "4",
-          "7",
-          "5"
+          "12",
+          "8"
         ],
         "ans": 1,
         "why": [
-          "Cocokkan dengan definisi. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8.",
+          "2 hanya jarak dari pusat ke satu ujung. Jangkauan mengukur dari ujung ke ujung.",
           "",
-          "Gunakan asumsi soal. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8.",
-          "Periksa kembali. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8."
+          "12 adalah skor tertingginya. Kurangi dengan skor terendah.",
+          "8 adalah skor terendahnya, 10 − 2."
         ],
-        "exp": "R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8."
+        "exp": "Skor terendahnya 8 dan tertingginya 12, jadi jangkauannya 12 − 8 = 4."
       },
       {
         "id": "TL613",
@@ -524,7 +524,7 @@ const LESSONS = [
           "",
           "Itu banyak catatan."
         ],
-        "exp": "7−(−2)=9."
+        "exp": "Jangkauan = 7 − (−2) = 9 °C. Mengurangi bilangan negatif sama dengan menambah."
       },
       {
         "id": "TL614",
@@ -696,19 +696,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Data tinggi bibit dalam cm pada hari 1 sampai 5 adalah 5, 6, 9, 10, 15. Model tren linear kuadrat terkecil digunakan untuk memprediksi hari t. Hitung prediksi tinggi untuk t = 2.",
         "opts": [
-          "7,6",
-          "9,6",
+          "4,8",
+          "6",
           "6,6",
-          "4,6"
+          "4,2"
         ],
         "ans": 2,
         "why": [
-          "Periksa kembali. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4.",
-          "Gunakan asumsi soal. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4.",
+          "4,8 adalah 2,4 × 2. Intersep 1,8 belum ditambahkan.",
+          "6 adalah data nyata hari ke-2. Soal menanyakan prediksi garisnya.",
           "",
-          "Cocokkan dengan definisi. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4."
+          "4,2 adalah 2,4 + 1,8, yaitu prediksi hari ke-1."
         ],
-        "exp": "ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4."
+        "exp": "ŷ = 2,4 × 2 + 1,8 = 6,6 cm. Data nyata hari ke-2 adalah 6 cm, jadi residunya −0,6 cm."
       },
       {
         "id": "TL623",
@@ -728,7 +728,7 @@ const LESSONS = [
           "Intersep dikurangi.",
           ""
         ],
-        "exp": "2×4+1=9."
+        "exp": "ŷ = 2 × 4 + 1 = 9 cm. Gradien dikalikan harinya, lalu ditambah intersep."
       },
       {
         "id": "TL624",
@@ -748,7 +748,7 @@ const LESSONS = [
           "Urutan pengurangan terbalik.",
           "Model melebihi pengamatan."
         ],
-        "exp": "11−14=−3."
+        "exp": "Residu = 11 − 14 = −3 cm. Tanda minus berarti tinggi nyatanya di bawah prediksi."
       },
       {
         "id": "TL625",
@@ -787,12 +787,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Cocokkan dengan definisi. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6.",
-      "Gunakan asumsi soal. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6.",
+      "Datanya sudah dalam buku. Yang keliru adalah hasil pembagiannya.",
+      "Lima buku dalam sehari adalah catatan yang wajar.",
       "",
-      "Periksa kembali. x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6."
+      "Rerata 6 terjadi bila t = 10. Untuk t = 5, totalnya baru 25."
     ],
-    "exp": "x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6."
+    "exp": "Totalnya 25 dan dibagi 5 hari, jadi reratanya 5. Angka 6 adalah hasil untuk t = 10."
   },
   {
     "id": "TL608",
@@ -812,7 +812,7 @@ const POST_Q = [
       "",
       "Total masih positif."
     ],
-    "exp": "Total tetap tetapi pembagi naik."
+    "exp": "Nol tidak menambah jumlah, tetapi banyak harinya bertambah. Akibatnya reratanya turun."
   },
   {
     "id": "TL609",
@@ -832,7 +832,7 @@ const POST_Q = [
       "Bobot sesuai banyak siswa.",
       "Rerata tetap dapat dihitung."
     ],
-    "exp": "Total 2600 dibagi 40 menghasilkan 65."
+    "exp": "Totalnya 10 × 80 + 30 × 60 = 2600. Dibagi 40 siswa, reratanya 65, bukan 70."
   },
   {
     "id": "TL617",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Gunakan asumsi soal. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8.",
+      "Dengan t = 2, skornya 8 sampai 12, jadi masih wajar.",
       "",
-      "Periksa kembali. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8.",
-      "Cocokkan dengan definisi. R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8."
+      "Jangkauan 8 terjadi pada t = 4. Untuk t = 2, hitung 12 − 8.",
+      "Semua angka adalah skor, tidak ada satuan yang tertukar."
     ],
-    "exp": "R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8."
+    "exp": "Jangkauannya 12 − 8 = 4. Angka 8 adalah hasil untuk t = 4."
   },
   {
     "id": "TL618",
@@ -872,7 +872,7 @@ const POST_Q = [
       "Masing-masing empat.",
       ""
     ],
-    "exp": "Pada kelompok pertama dua simpangan nol."
+    "exp": "Kelompok pertama punya dua nilai tepat di rerata 5. Pada kelompok kedua semua nilainya berjarak 5."
   },
   {
     "id": "TL619",
@@ -892,7 +892,7 @@ const POST_Q = [
       "Rentang awal harus nol.",
       ""
     ],
-    "exp": "Perubahan terjadi di dalam interval."
+    "exp": "Jangkauan hanya memakai nilai terkecil dan terbesar. 12 dan 15 berada di antara 0 dan 20."
   },
   {
     "id": "TL626",
@@ -912,7 +912,7 @@ const POST_Q = [
       "Hari dijumlahkan.",
       "Mulai dari hari nol."
     ],
-    "exp": "1,5×(6−2)=6."
+    "exp": "Selisihnya empat hari, jadi prediksinya naik 1,5 × 4 = 6 cm."
   },
   {
     "id": "TL627",
@@ -927,12 +927,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Periksa kembali. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4.",
-      "Gunakan asumsi soal. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4.",
+      "11,4 adalah prediksi hari ke-4. Untuk hari ke-2, hitung ulang 2,4 × 2 + 1,8.",
+      "Hari ke-2 berada di dalam rentang data, jadi masukannya sah.",
       "",
-      "Cocokkan dengan definisi. ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4."
+      "Tingginya sudah dalam cm dan waktunya dalam hari, sesuai modelnya."
     ],
-    "exp": "ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4."
+    "exp": "ŷ = 2,4 × 2 + 1,8 = 6,6 cm. Angka 11,4 adalah prediksi untuk hari ke-4."
   },
   {
     "id": "TL628",

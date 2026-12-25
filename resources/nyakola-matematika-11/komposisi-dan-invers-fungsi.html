@@ -131,12 +131,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Representasi.",
+      "Grafik hanya menggambarkan pasangan masukan dan hasil. Yang dicari adalah nama himpunan masukannya sendiri.",
       "",
-      "Target keluaran.",
-      "Hasil nyata."
+      "Kodomain ada di sisi tujuan panah. Tanyakan himpunan mana yang menjadi pangkal panah.",
+      "Range baru terbentuk setelah masukan diolah. Pertanyaannya tentang nilai sebelum diolah."
     ],
-    "exp": "Domain memuat seluruh masukan sah."
+    "exp": "Domain adalah kumpulan semua masukan yang boleh dipakai. Kumpulan hasilnya disebut range."
   },
   {
     "id": "MF101",
@@ -152,11 +152,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Ada aturan tunggal.",
-      "Hasil ambigu.",
-      "Harus terpasang."
+      "Kalau jumlah hasilnya bebas, f(a) tidak lagi menunjuk satu nilai. Definisi fungsi justru membatasi hal ini.",
+      "Dua hasil untuk satu masukan membuat aturan bercabang. Yang boleh berulang adalah masukan berbeda dengan hasil sama.",
+      "Masukan tanpa hasil berarti ada anggota domain yang tidak dipetakan. Fungsi menuntut semua anggota domain terpakai."
     ],
-    "exp": "Keunikan berlaku per masukan."
+    "exp": "Setiap masukan mempunyai tepat satu keluaran. Dua masukan berbeda boleh berbagi keluaran yang sama."
   },
   {
     "id": "MF110",
@@ -171,12 +171,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Butuh hasil antara.",
-      "Terluar terakhir.",
-      "Ada dua tahap.",
+      "Kedua fungsi tidak bisa bekerja bersamaan, sebab yang satu menunggu hasil yang lain. Cari fungsi yang langsung menerima x.",
+      "Kamu membaca dari kiri seperti kalimat. Pada komposisi, kerjakan dulu yang berada di dalam kurung.",
+      "Notasi ini memuat dua tahap yang berurutan. Telusuri ke mana x masuk pertama kali.",
       ""
     ],
-    "exp": "g menerima x."
+    "exp": "Bagian dalam dikerjakan lebih dahulu: g menerima x, lalu f menerima hasil g(x)."
   },
   {
     "id": "MF111",
@@ -192,11 +192,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Memakai ×.",
-      "Memakai +.",
-      "Memakai −."
+      "Bulatan kecil bukan tanda kali. Pada perkalian kedua fungsi menerima x yang sama, sedangkan di sini hasil yang satu masuk ke yang lain.",
+      "Penjumlahan menggabungkan dua hasil yang dihitung terpisah. Lambang ini menyambung dua proses.",
+      "Selisih membandingkan dua hasil. Lambang ini tidak membandingkan, tetapi meneruskan hasil."
     ],
-    "exp": "Keluaran f masuk ke g."
+    "exp": "g∘f berarti hasil f dimasukkan ke g, ditulis g(f(x)). Tanda ∘ bukan perkalian."
   },
   {
     "id": "MF120",
@@ -212,11 +212,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Membalik perkalian.",
-      "Tidak menghapus penambahan.",
-      "Operasi sama."
+      "Membagi lima membatalkan perkalian lima. Cocokkan jenis operasinya dengan operasi yang ingin dibatalkan.",
+      "Mengalikan mengubah skala, sedangkan tadi nilainya digeser. Coba uji dengan masukan 1.",
+      "Mengulang operasi yang sama membuat nilai makin jauh dari asalnya. Invers harus membawa pulang ke nilai awal."
     ],
-    "exp": "x+5−5=x."
+    "exp": "Invers membatalkan prosesnya: (x + 5) − 5 = x, jadi lawannya mengurangi lima."
   }
 ];
 const LESSONS = [
@@ -315,12 +315,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Kemasan terlewat.",
-          "Kemasan dihitung berulang.",
-          "Kemasan ganda.",
+          "Kamu baru menghitung biaya kelima bukunya. Masih ada suku tetap yang ditambahkan sekali.",
+          "Ini hasil 5 × (2 + 3), seolah biaya kemasan dibayar untuk tiap buku. Hanya suku yang memuat x yang ikut dikalikan.",
+          "Suku tetapnya kamu tambahkan dua kali. Cek berapa kali angka 3 muncul di rumus.",
           ""
         ],
-        "exp": "2×5+3=13."
+        "exp": "Ganti x dengan 5: C(5) = 2 × 5 + 3 = 13."
       },
       {
         "id": "MF103",
@@ -335,12 +335,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Harus utuh.",
+          "Rumusnya memang bisa menghitung 1,5, tetapi konteksnya buku utuh. Domain mengikuti situasi, bukan hanya rumus.",
           "",
-          "Minimal satu.",
-          "Melebihi batas."
+          "Nol pesanan terdengar wajar, tetapi rentang kios dimulai dari satu. Periksa batas bawahnya.",
+          "Rumus tetap memberi angka untuk 11, padahal kios membatasi pesanan. Periksa batas atasnya."
         ],
-        "exp": "Batas atas termasuk domain."
+        "exp": "Domainnya bilangan bulat 1 sampai 10. Kedua batasnya termasuk, jadi 10 buku sah."
       },
       {
         "id": "MF104",
@@ -355,12 +355,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Nol juga masuk.",
-          "Kuadrat tidak negatif.",
-          "Satu kuadrat satu.",
+          "Kamu menghitung kuadrat dari 1 dan −1, tetapi melewatkan masukan yang di tengah. Kuadratkan ketiganya.",
+          "Itu daftar masukannya. Range berisi hasil setelah dikuadratkan, dan kuadrat bilangan real tidak pernah negatif.",
+          "Angka 2 muncul bila 1 dan 1 dijumlahkan. Dua masukan dengan hasil sama tetap ditulis sebagai satu anggota.",
           ""
         ],
-        "exp": "Kedua tanda satu memberi hasil sama."
+        "exp": "(−1)² = 1, 0² = 0, dan 1² = 1. Hasil yang berbeda hanya 0 dan 1."
       },
       {
         "id": "MF105",
@@ -375,12 +375,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "a hilang.",
+          "Anggota a belum punya pasangan. Fungsi menuntut setiap anggota domain dipetakan.",
           "",
-          "b hilang.",
-          "a ambigu."
+          "Pemetaan ini berhenti di a, sehingga nilai fungsi di b tidak ada. Periksa kelengkapan domainnya.",
+          "Di sini a menunjuk dua hasil sekaligus. Dua masukan boleh berbagi hasil, tetapi satu masukan tidak boleh bercabang."
         ],
-        "exp": "Kedua masukan boleh berbagi hasil."
+        "exp": "Setiap masukan punya tepat satu hasil. Hasil yang sama, yaitu 2, boleh dipakai berdua."
       },
       {
         "id": "MF106",
@@ -396,11 +396,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Sumbu terbalik.",
-          "Butuh perubahan.",
-          "Absis tiga."
+          "Urutan koordinat terbalik. Angka pertama selalu dibaca dari sumbu mendatar.",
+          "Kemiringan butuh dua titik untuk melihat perubahan. Satu titik hanya memberi pasangan masukan dan hasil.",
+          "Nilai di x = 0 dibaca pada sumbu tegak. Titik ini berada tiga satuan di kanannya."
         ],
-        "exp": "Absis menyatakan masukan."
+        "exp": "Pada titik (3, 8), angka pertama adalah masukan dan angka kedua hasilnya, jadi f(3) = 8."
       }
     ]
   },
@@ -499,12 +499,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Bukan jumlah.",
+          "Kedua hasil dijumlahkan, padahal hasil f seharusnya menjadi masukan g. Telusuri angkanya satu per satu.",
           "",
-          "Masukan.",
-          "Nilai antara."
+          "Kamu kembali ke masukan awal. Ikuti nilainya sampai melewati kedua fungsi.",
+          "Kamu berhenti setelah fungsi pertama. Nilai ini masih harus masuk ke g."
         ],
-        "exp": "Ganti f(2) dengan 5."
+        "exp": "f(2) = 5, lalu 5 menjadi masukan g. Jadi g(f(2)) = g(5) = 7."
       },
       {
         "id": "MF113",
@@ -519,12 +519,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Urutan balik.",
+          "Ini hasil bila x ditambah satu dulu, lalu dikali tiga. Perhatikan fungsi mana yang berada di dalam.",
           "",
-          "Jumlah fungsi.",
-          "Perkalian."
+          "Kedua rumus dijumlahkan. Pada komposisi, x di rumus luar diganti seluruhnya oleh rumus dalam.",
+          "Kedua rumus dikalikan. Lambang f(g(x)) berarti mengganti masukan, bukan mengalikan hasil."
         ],
-        "exp": "Tambahkan satu pada 3x."
+        "exp": "g(x) = 3x menjadi masukan f, lalu f menambahkan satu: f(3x) = 3x + 1."
       },
       {
         "id": "MF114",
@@ -539,12 +539,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Akar membatasi.",
+          "Hasil 1 − x bisa negatif untuk x yang besar, lalu akarnya bukan bilangan real. Periksa syarat fungsi kedua.",
           "",
-          "Tanda terbalik.",
-          "Nol boleh."
+          "Coba x = 5, maka isi akarnya −4. Arah pertidaksamaan berubah saat dikali bilangan negatif.",
+          "Batasnya kamu keluarkan, padahal √0 masih punya nilai. Uji x = 1 secara langsung."
         ],
-        "exp": "1−x≥0."
+        "exp": "g(f(x)) = √(1 − x). Isi akar tidak boleh negatif: 1 − x ≥ 0, jadi x ≤ 1."
       },
       {
         "id": "MF115",
@@ -559,12 +559,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Bukan jumlah.",
-          "Bukan dua kali masukan.",
-          "Baru sekali.",
+          "Hasil pertama digandakan, bukan dimasukkan lagi ke fungsi. Terapkan kuadrat pada hasil kuadrat.",
+          "Pangkat dua terbaca sebagai kali dua. Hitung dulu 3 × 3, lalu lanjutkan ke tahap berikutnya.",
+          "Fungsinya baru bekerja satu kali. Kurung luar meminta hasil ini diolah lagi.",
           ""
         ],
-        "exp": "9²=81."
+        "exp": "f(3) = 3² = 9, lalu f(9) = 9² = 81. Fungsinya dipakai dua kali."
       },
       {
         "id": "MF116",
@@ -579,12 +579,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Itu hasil kali potongan.",
-          "Basis berubah.",
+          "0,2 × 0,1 menghitung potongan dari potongan. Kalikan bagian harga yang masih dibayar.",
+          "Potongan kedua dihitung dari harga yang sudah turun, bukan dari harga awal. Karena itu persennya tidak bisa langsung dijumlah.",
           "",
-          "Itu sisa."
+          "Itu bagian harga yang masih dibayar. Pertanyaannya tentang besar potongannya."
         ],
-        "exp": "Sisa 0,8×0,9=0,72."
+        "exp": "Sisa harganya 0,8 × 0,9 = 0,72 dari semula. Jadi total potongannya 28%, bukan 30%."
       }
     ]
   },
@@ -683,12 +683,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Itu resiprok.",
+          "Pangkat −1 pada f⁻¹ bukan berarti satu per f. Cari operasi yang mengembalikan 4x menjadi x.",
           "",
-          "Bukan penjumlahan.",
-          "Rasio terbalik."
+          "Mengurangi empat membatalkan penambahan empat. Fungsi ini mengalikan.",
+          "Coba masukan 2: f memberi 8, lalu 4/8 bukan 2. Letak x pada pecahanmu terbalik."
         ],
-        "exp": "Pembagian membatalkan kali empat."
+        "exp": "Dari y = 4x diperoleh x = y/4. Membagi empat membatalkan perkalian empat."
       },
       {
         "id": "MF122",
@@ -703,12 +703,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Salah tanda.",
-          "Bagi terlalu awal.",
+          "Enam kamu tambahkan ke 24, padahal arah baliknya harus menghapus tambahan itu. Perhatikan tandanya.",
+          "24 dibagi tiga lebih dulu, baru dikurangi enam. Operasi terakhir pada rumus harus dibatalkan paling awal.",
           "",
-          "Belum mengurangi enam."
+          "Kamu langsung membagi tiga. Bagian + 6 pada kode belum dihapus."
         ],
-        "exp": "18/3=6."
+        "exp": "Balik urutannya: 24 − 6 = 18, lalu 18 : 3 = 6."
       },
       {
         "id": "MF123",
@@ -723,12 +723,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Koordinat belum ditukar.",
-          "Refleksi sumbu y.",
+          "Titiknya belum berubah. Pada invers, hasil dan masukan bertukar peran.",
+          "Mengganti tanda x adalah pencerminan terhadap sumbu y. Pencerminan invers memakai garis yang miring.",
           "",
-          "Refleksi sumbu x."
+          "Ini pencerminan terhadap sumbu x. Invers tidak mengubah tanda, tetapi menukar peran koordinat."
         ],
-        "exp": "Peran koordinat bertukar."
+        "exp": "Invers menukar masukan dan hasil. Karena f(3) = 7, maka f⁻¹(7) = 3 dan titiknya (7, 3)."
       },
       {
         "id": "MF124",
@@ -744,11 +744,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Kurva bisa injektif.",
-          "Itu soal range.",
-          "Itu sah."
+          "Bentuk lengkung tidak menentukan. Grafik x³ juga melengkung, tetapi tidak ada dua masukan dengan hasil sama.",
+          "Itu keterangan tentang nilai yang bisa dicapai. Injektif berbicara tentang apakah hasil yang sama berasal dari satu masukan.",
+          "Nol dipetakan ke nol dan itu tidak melanggar apa pun. Cari dua masukan berbeda yang bertabrakan."
         ],
-        "exp": "Ada dua prapeta."
+        "exp": "1 dan −1 sama-sama menghasilkan 1. Dari hasil 1, masukan asalnya tidak bisa dipastikan."
       },
       {
         "id": "MF125",
@@ -763,12 +763,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Positif.",
+          "Hasilnya jatuh di sisi positif, padahal domain awal berisi x ≤ 0. Invers harus kembali ke domain itu.",
           "",
-          "Tidak unik.",
-          "Kuadrat lagi."
+          "Dua tanda memberi dua hasil untuk satu masukan, jadi bukan fungsi. Pembatasan domain sudah menentukan salah satunya.",
+          "Kuadrat dikuadratkan lagi, bukan dibatalkan. Operasi balik dari kuadrat adalah akar."
         ],
-        "exp": "Pilih akar nonpositif."
+        "exp": "Dari y = x² diperoleh x = ±√y. Karena x ≤ 0, dipilih akar yang tidak positif, yaitu −√y."
       }
     ]
   }
@@ -788,11 +788,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Pesanan pecahan mustahil.",
-      "Tiga ditambah.",
-      "Hasil kali lima."
+      "Perhitungannya memang benar, tetapi 2,5 buku tidak bisa dipesan. Periksa kelayakan masukan, bukan hanya hasil.",
+      "Cek ulang: 2 × 2,5 = 5, lalu hasilnya 8. Suku tetap sudah ikut terhitung.",
+      "2 × 2,5 memang 5, jadi mesin menghitung dengan benar. Masalahnya muncul sebelum perhitungan dimulai."
     ],
-    "exp": "Perhitungan benar namun masukan tidak sah."
+    "exp": "2 × 2,5 + 3 = 8, jadi hitungannya benar. Yang terlewat adalah pemeriksaan bahwa buku harus utuh."
   },
   {
     "id": "MF108",
@@ -807,12 +807,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Pada tiga hanya 13.",
-      "Kenaikan delapan untuk dua barang.",
+      "Untuk satu barang cocok, tetapi untuk tiga barang rumus ini memberi 13. Uji rumus pada kedua data.",
+      "Selisih 8 terjadi untuk dua barang tambahan. Bagi dulu dengan banyak barangnya.",
       "",
-      "Pada tiga menjadi 21."
+      "Harga satu barang dianggap berlaku tanpa biaya tetap. Tiga barang akan menjadi 21, bukan 15."
     ],
-    "exp": "Kemiringan 8/2=4 dan konstanta 3."
+    "exp": "Kemiringannya (15 − 7)/(3 − 1) = 4. Dari 4 × 1 + b = 7 diperoleh b = 3."
   },
   {
     "id": "MF109",
@@ -827,12 +827,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Biaya 21.",
-      "Biaya 23.",
-      "Delapan masih cukup.",
+      "Sembilan buku membutuhkan 21 ribu, jadi uangnya kurang seribu. Masukkan calon jawabanmu ke rumus.",
+      "Kamu memakai batas kios. Di sini uang habis lebih dulu daripada batas pesanan.",
+      "Pilihan ini terjangkau, tetapi masih ada sisa uang untuk menambah buku. Soal meminta yang terbanyak.",
       ""
     ],
-    "exp": "x≤8,5 dan harus bulat."
+    "exp": "2x + 3 ≤ 20 memberi x ≤ 8,5. Buku harus utuh, jadi paling banyak 8."
   },
   {
     "id": "MF117",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Basis berbeda.",
-      "Produk kurang satu.",
-      "Kenaikan diabaikan.",
+      "Sepuluh persen yang kedua dihitung dari harga yang sudah naik. Karena dasarnya berbeda, keduanya tidak saling hapus.",
+      "Kalikan 1,1 dengan 0,9 dan bandingkan dengan 1. Arah perubahannya akan terlihat.",
+      "Kenaikan di awal kamu lewatkan. Penurunan terjadi pada harga yang sudah dinaikkan.",
       ""
     ],
-    "exp": "1,1×0,9=0,99."
+    "exp": "Faktornya 1,1 × 0,9 = 0,99. Penurunan 10% dihitung dari harga yang sudah naik, jadi harganya turun 1%."
   },
   {
     "id": "MF118",
@@ -868,11 +868,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "9 dan 12.",
-      "3 dan 6.",
-      "Konstanta berbeda."
+      "Masukkan x = 3 ke kedua urutan. Hasilnya 9 dan 12, jadi belum sama.",
+      "Nol terasa netral, tetapi urutan pertama memberi 3 dan urutan kedua memberi 6. Uji keduanya.",
+      "Bagian 2x memang sama, tetapi konstantanya berbeda. Uraikan 2(x + 3) dengan lengkap."
     ],
-    "exp": "Selisih selalu tiga."
+    "exp": "g(f(x)) = 2x + 3 dan f(g(x)) = 2x + 6. Selisihnya selalu tiga, jadi tidak pernah sama."
   },
   {
     "id": "MF119",
@@ -887,12 +887,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Kurang pengali.",
-      "Menghasilkan 8x+7.",
-      "Konstanta berlebih.",
+      "Ganti t dengan 2x, maka hasilnya 2x + 7. Koefisien x-nya belum sampai 4.",
+      "Pengali 4 sudah memuat pengali 2 dari f. Bila g mengalikan 4 lagi, hasilnya menjadi 8x.",
+      "Konstanta ikut kamu gandakan. Konstanta pada g langsung menjadi konstanta hasil akhir.",
       ""
     ],
-    "exp": "Gunakan t=2x."
+    "exp": "Misalkan t = 2x. Maka 4x + 7 = 2t + 7, sehingga g(t) = 2t + 7."
   },
   {
     "id": "MF126",
@@ -907,12 +907,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Pangkat tiga.",
+      "Fungsi berpangkat tiga bukan garis lurus. Lagi pula, kelurusan bukan syarat adanya invers.",
       "",
-      "Negatif juga ada.",
-      "Tak berbatas."
+      "Coba x = −2, hasilnya −8. Yang perlu dicek adalah keunikan dan ketercapaian hasil.",
+      "Nilai x³ bisa sebesar atau sekecil apa pun. Kalau hasilnya terbatas, justru ada bilangan real yang tak tercapai."
     ],
-    "exp": "Setiap real punya satu akar kubik real."
+    "exp": "Naik ketat berarti tidak ada hasil kembar. Semua bilangan real juga tercapai, jadi setiap hasil punya satu asal."
   },
   {
     "id": "MF127",
@@ -927,12 +927,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Hasilnya 4.",
-      "Hasil maju 8.",
-      "Nol sah.",
+      "Hitungan ini sendiri keliru, sebab 8 : 2 = 4. Uji yang sah harus menelusuri kedua rumus dengan benar.",
+      "Untuk masukan 0, langkah maju memberi 8, bukan 0. Mulailah dari hasil langkah maju.",
+      "Rumus invers selalu bisa diuji dengan satu masukan. Jalankan maju, lalu balik, dan lihat apakah kembali.",
       ""
     ],
-    "exp": "Pulih seharusnya nol."
+    "exp": "Masukan 0 menjadi 8, lalu 8/2 − 8 = −4, padahal seharusnya kembali ke 0. Yang benar (x − 8)/2."
   },
   {
     "id": "MF128",
@@ -947,12 +947,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Bisa kehilangan keunikan.",
+      "Menggabungkan dua hasil dapat membuat dua masukan bertemu di nilai yang sama. Sifat satu-satu bisa rusak.",
       "",
-      "Hasil makin sedikit.",
-      "Invers tak total."
+      "Membuang masukan malah menambah anggota B yang tidak terpakai. Yang kurang ada di sisi tujuan.",
+      "Anggota yang tersisa tidak punya jalan pulang, jadi invers tidak terdefinisi di sana. Sesuaikan himpunan tujuannya."
     ],
-    "exp": "Setiap hasil aktual punya satu prapeta."
+    "exp": "Bila anggota yang tak terpakai dikeluarkan dari kodomain, setiap hasil punya tepat satu asal. Inversnya pun ada."
   },
   {
     "id": "MF129",
@@ -967,12 +967,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Operasi belum dibalik.",
+      "Urutannya sudah kamu balik, tetapi kedua operasinya belum dibatalkan. Keduanya masih bergerak maju.",
       "",
-      "Urutan belum dibalik.",
-      "Belum tentu membatalkan diri."
+      "Bayangkan memakai kaus kaki lalu sepatu. Yang dipakai terakhir harus dilepas lebih dulu.",
+      "Mengulang komposisi yang sama belum tentu mengembalikan masukan. Coba dengan f(x) = x + 1 dan g(x) = 2x."
     ],
-    "exp": "Batalkan g dahulu."
+    "exp": "Proses terakhir dibatalkan lebih dahulu. g dikerjakan terakhir, jadi g⁻¹ dipakai dulu, baru f⁻¹."
   }
 ];
 const ARU_SCRIPTS = [

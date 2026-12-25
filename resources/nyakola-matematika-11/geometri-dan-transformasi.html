@@ -136,7 +136,7 @@ const DIAGNOSTIC_Q = [
       "Absis adalah komponen pertama.",
       "Skala menyatakan perbandingan ukuran."
     ],
-    "exp": "Pada pasangan (x, y), ordinat adalah y."
+    "exp": "Pada pasangan (x, y), bilangan pertama disebut absis dan bilangan kedua disebut ordinat."
   },
   {
     "id": "TL301",
@@ -308,19 +308,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Motif mula-mula di (−3, 1) digeser sejajar sumbu x sejauh t petak ke kanan. Hitung koordinat x bayangan untuk t = 3.",
         "opts": [
-          "-2",
+          "−6",
           "0",
           "1",
           "3"
         ],
         "ans": 1,
         "why": [
-          "Cocokkan dengan definisi. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1.",
+          "Tanda geserannya terbalik: −3 − 3. Bergerak ke kanan berarti menambah absis.",
           "",
-          "Periksa kembali. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1.",
-          "Gunakan asumsi soal. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+          "Satu adalah ordinat motif. Soal menanyakan absisnya.",
+          "Tiga adalah besar geserannya. Tambahkan dulu ke absis awal −3."
         ],
-        "exp": "x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+        "exp": "Geseran ke kanan menambah absis: x′ = −3 + 3 = 0."
       },
       {
         "id": "TL303",
@@ -340,7 +340,7 @@ const LESSONS = [
           "Ini perpindahan.",
           ""
         ],
-        "exp": "Tambahkan komponen sejenis."
+        "exp": "Tambahkan komponen yang sejenis: 1 + (−4) = −3 dan −2 + 3 = 1."
       },
       {
         "id": "TL304",
@@ -360,7 +360,7 @@ const LESSONS = [
           "Translasi menjaga jarak.",
           ""
         ],
-        "exp": "Semua titik mendapat vektor sama. 2−1=1."
+        "exp": "Semua titik mendapat vektor yang sama. Ordinat B seharusnya 2 + (−1) = 1, bukan 3."
       },
       {
         "id": "TL305",
@@ -400,7 +400,7 @@ const LESSONS = [
           "Pertahankan tanda negatif.",
           "Komponen tidak dikalikan."
         ],
-        "exp": "Jumlahkan 3−1 dan −2+4."
+        "exp": "Dua geseran digabung dengan menjumlahkan komponennya: 3 − 1 = 2 dan −2 + 4 = 2."
       }
     ]
   },
@@ -493,18 +493,18 @@ const LESSONS = [
         "q": "Lampu pada (2, 1) dicerminkan terhadap garis x = t. Hitung absis bayangan untuk t = 2.",
         "opts": [
           "3",
-          "5",
+          "−2",
           "0",
           "2"
         ],
         "ans": 3,
         "why": [
-          "Periksa kembali. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4.",
-          "Gunakan asumsi soal. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4.",
-          "Cocokkan dengan definisi. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4.",
+          "Tiga berasal dari 2t − 1, yaitu memakai ordinat lampu. Cermin tegak memakai absisnya.",
+          "Tanda absis dibalik seperti pada cermin sumbu y. Cermin di sini x = 2.",
+          "Nol adalah jarak lampu ke cermin, bukan absis bayangannya.",
           ""
         ],
-        "exp": "x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4."
+        "exp": "x′ = 2t − 2 = 2 × 2 − 2 = 2. Lampu tepat berada di cermin, jadi bayangannya berimpit dengannya."
       },
       {
         "id": "TL313",
@@ -524,7 +524,7 @@ const LESSONS = [
           "Kedua tanda terbalik.",
           ""
         ],
-        "exp": "Balik tanda absis saja."
+        "exp": "Cermin sumbu y membalik tanda absis dan mempertahankan ordinat: (−3, 2) menjadi (3, 2)."
       },
       {
         "id": "TL314",
@@ -544,7 +544,7 @@ const LESSONS = [
           "Ini setengah selisih.",
           "Garis itu horizontal."
         ],
-        "exp": "Cermin vertikal hanya mengubah absis."
+        "exp": "Cermin tegak hanya mengubah absis. Ordinatnya berubah dari 4 ke 5, jadi tidak ada cermin tegak yang cocok."
       },
       {
         "id": "TL315",
@@ -584,7 +584,7 @@ const LESSONS = [
           "Cermin sumbu x.",
           ""
         ],
-        "exp": "Tukar posisi dua komponen."
+        "exp": "Cermin y = x menukar absis dan ordinat: (−2, 5) menjadi (5, −2). Tandanya ikut angkanya."
       }
     ]
   },
@@ -697,18 +697,18 @@ const LESSONS = [
         "q": "Petak taman berukuran 2 m × 1 m diperbesar dari sudut asal dengan faktor t. Hitung luas taman untuk t = 1.",
         "opts": [
           "3",
-          "0",
-          "5",
+          "1",
+          "4",
           "2"
         ],
         "ans": 3,
         "why": [
-          "Periksa kembali. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8.",
-          "Cocokkan dengan definisi. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8.",
-          "Gunakan asumsi soal. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8.",
+          "Tiga adalah 2 + 1, jumlah panjang dan lebar. Luas dihitung dengan perkalian.",
+          "Satu adalah faktor skalanya, belum dikalikan luas awal.",
+          "Empat berasal dari 2t + 2, seolah faktor menambah luas. Faktor skala mengalikan.",
           ""
         ],
-        "exp": "L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8."
+        "exp": "L′ = 2t² = 2 × 1² = 2 m². Faktor satu mempertahankan ukuran taman."
       },
       {
         "id": "TL323",
@@ -728,7 +728,7 @@ const LESSONS = [
           "Faktor kuadrat untuk luas.",
           ""
         ],
-        "exp": "Panjang dikali 3."
+        "exp": "Keliling adalah ukuran panjang, jadi dikalikan 3: 8 × 3 = 24 cm. Yang dikali 9 adalah luas."
       },
       {
         "id": "TL324",
@@ -748,7 +748,7 @@ const LESSONS = [
           "Sudut saja belum cukup.",
           ""
         ],
-        "exp": "Satu faktor harus berlaku di semua arah."
+        "exp": "Dilatasi memakai satu faktor untuk semua arah. Di sini satu sisi dikali dua dan sisi lain dikali tiga."
       },
       {
         "id": "TL325",
@@ -787,12 +787,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Gunakan asumsi soal. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1.",
-      "Cocokkan dengan definisi. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1.",
+      "Nilai t = 3 berarti geseran tiga petak ke kanan, jadi masukannya sah.",
+      "Semua besaran memakai petak. Yang keliru adalah angkanya, bukan satuannya.",
       "",
-      "Periksa kembali. x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+      "Nilai 1 baru muncul pada t = 4. Untuk t = 3, hitung ulang −3 + 3."
     ],
-    "exp": "x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+    "exp": "x′ = −3 + 3 = 0. Angka 1 adalah hasil untuk t = 4, jadi pencatat memakai baris yang salah."
   },
   {
     "id": "TL308",
@@ -812,7 +812,7 @@ const POST_Q = [
       "",
       "Besar sudut tetap."
     ],
-    "exp": "Translasi menjaga vektor setiap sisi."
+    "exp": "Translasi hanya memindahkan, tidak memutar. Bila arah sisinya berubah, ada rotasi di sana."
   },
   {
     "id": "TL309",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Periksa kembali. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4.",
-      "Cocokkan dengan definisi. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4.",
+      "Nilai 4 baru muncul pada t = 3. Untuk t = 2, hitung ulang 2 × 2 − 2.",
+      "Absis lampu dan cermin memakai satuan yang sama, jadi tidak ada yang perlu ditukar.",
       "",
-      "Gunakan asumsi soal. x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4."
+      "Cermin boleh berada tepat di posisi lampu. Bayangannya berimpit dengan lampu."
     ],
-    "exp": "x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4."
+    "exp": "x′ = 2 × 2 − 2 = 2. Angka 4 adalah hasil untuk cermin di t = 3."
   },
   {
     "id": "TL318",
@@ -872,7 +872,7 @@ const POST_Q = [
       "Jarak ke garis tetap.",
       "Hanya titik awal pada garis yang tetap di sana."
     ],
-    "exp": "Refleksi kedua membalik perpindahan pertama."
+    "exp": "Refleksi kedua membawa titik kembali menyeberangi cermin yang sama, sehingga kembali ke tempat semula."
   },
   {
     "id": "TL319",
@@ -892,7 +892,7 @@ const POST_Q = [
       "Ada banyak titik tetap pada sumbu.",
       ""
     ],
-    "exp": "Hanya titik pada sumbu yang tetap."
+    "exp": "Titik yang tidak berpindah pasti berada di cermin. Dua titik seperti itu menentukan satu garis."
   },
   {
     "id": "TL326",
@@ -912,7 +912,7 @@ const POST_Q = [
       "Pusat belum ditambahkan.",
       "Ini selisih awal."
     ],
-    "exp": "Gandakan selisih (2,1), lalu tambahkan pusat."
+    "exp": "Selisih terhadap pusat (2, 1) menjadi (4, 2). Tambahkan pusat (1, 1), hasilnya (5, 3)."
   },
   {
     "id": "TL327",
@@ -927,12 +927,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Cocokkan dengan definisi. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8.",
-      "Gunakan asumsi soal. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8.",
+      "Luas sudah dalam m². Mengganti satuan tidak mengubah 8 m² menjadi luas yang benar.",
+      "Faktor satu sah dan berarti ukuran tetap.",
       "",
-      "Periksa kembali. L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8."
+      "Luas 8 m² terjadi pada faktor 2. Faktor 1 tidak mengubah taman 2 m × 1 m."
     ],
-    "exp": "L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8."
+    "exp": "L′ = 2 × 1² = 2 m². Angka 8 adalah luas untuk faktor 2."
   },
   {
     "id": "TL328",
@@ -952,7 +952,7 @@ const POST_Q = [
       "",
       "Rasio terbalik."
     ],
-    "exp": "Akar dari 75/12 = 2,5."
+    "exp": "Rasio luasnya 75/12 = 6,25. Faktor panjang adalah akarnya, yaitu 2,5."
   },
   {
     "id": "TL329",
@@ -972,7 +972,7 @@ const POST_Q = [
       "Hasil kali di bawah satu.",
       "Tahap kedua memperbesar."
     ],
-    "exp": "Kalikan 0,8 dan 1,2."
+    "exp": "Faktornya dikalikan: 0,8 × 1,2 = 0,96. Naik 20% dihitung dari ukuran yang sudah mengecil."
   }
 ];
 const ARU_SCRIPTS = [

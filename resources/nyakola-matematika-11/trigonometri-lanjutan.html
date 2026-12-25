@@ -176,7 +176,7 @@ const DIAGNOSTIC_Q = [
       "Amplitudo mengukur tinggi simpangan.",
       "Fase menyatakan posisi dalam siklus."
     ],
-    "exp": "Periode diukur sepanjang sumbu masukan."
+    "exp": "Periode adalah jarak mendatar terpendek sampai seluruh bentuk gelombang berulang."
   },
   {
     "id": "TL411",
@@ -196,7 +196,7 @@ const DIAGNOSTIC_Q = [
       "Faktor luar tetap satu.",
       "Koefisien t tidak berubah."
     ],
-    "exp": "Argumen 90° kini dicapai saat t = 60°."
+    "exp": "Puncak terjadi saat argumennya 90°. Kini t + 30° = 90° tercapai di t = 60°, bukan 90°."
   },
   {
     "id": "TL420",
@@ -216,7 +216,7 @@ const DIAGNOSTIC_Q = [
       "Sisi ini memuat titik A.",
       "Garis tinggi umumnya berada di dalam atau di luar segitiga."
     ],
-    "exp": "Sisi BC menghubungkan dua titik sudut lain."
+    "exp": "Sisi di depan A adalah sisi yang tidak menyentuh A, yaitu ruas antara B dan C."
   }
 ];
 const LESSONS = [
@@ -308,19 +308,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Roda kedua berputar dua kali sudut t melalui sabuk terbuka tanpa selip dan diameter setengah. Sudut diukur dari arah kanan. Hitung sudut ujung untuk t = 30.",
         "opts": [
-          "58",
-          "63",
+          "30",
+          "15",
           "60",
-          "61"
+          "90"
         ],
         "ans": 2,
         "why": [
-          "Cocokkan dengan definisi. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90.",
-          "Gunakan asumsi soal. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90.",
+          "30 adalah sudut masukan. Roda kedua berputar dua kali lebih jauh.",
+          "Sudutnya dibagi dua. Roda yang lebih kecil justru berputar lebih banyak.",
           "",
-          "Periksa kembali. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+          "90 berasal dari 30 + 60. Sudut masukan tidak ditambahkan lagi pada hasilnya."
         ],
-        "exp": "θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+        "exp": "Roda kedua berputar dua kali sudut masukan: θ = 2 × 30° = 60°."
       },
       {
         "id": "TL403",
@@ -340,7 +340,7 @@ const LESSONS = [
           "Itu cos 2x.",
           ""
         ],
-        "exp": "Gunakan 2 sin x cos x."
+        "exp": "sin 2x = 2 sin x cos x = 2 × 0,6 × 0,8 = 0,96."
       },
       {
         "id": "TL404",
@@ -400,7 +400,7 @@ const LESSONS = [
           "Kuadrat terlewat.",
           "Belum dikurangi satu."
         ],
-        "exp": "2(1/3)²−1 = −7/9."
+        "exp": "cos 2x = 2 cos² x − 1 = 2/9 − 1 = −7/9."
       }
     ]
   },
@@ -492,19 +492,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Penanda gelombang naik mengikuti sin(t + 30°), dengan t dalam derajat. Bandingkan fase pada dua masukan. Hitung fase akhir untuk t = 0.",
         "opts": [
-          "33",
-          "28",
+          "0",
+          "90",
           "30",
-          "31"
+          "60"
         ],
         "ans": 2,
         "why": [
-          "Gunakan asumsi soal. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60.",
-          "Cocokkan dengan definisi. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60.",
+          "Nol adalah masukannya. Fase akhir masih ditambah 30°.",
+          "90 adalah fase saat gelombang memuncak, bukan fase pada t = 0.",
           "",
-          "Periksa kembali. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+          "Geseran 30° dihitung dua kali. Geserannya hanya ditambahkan sekali."
         ],
-        "exp": "θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+        "exp": "Fase akhir adalah t + 30° = 0° + 30° = 30°."
       },
       {
         "id": "TL413",
@@ -524,7 +524,7 @@ const LESSONS = [
           "Itu sin 270°.",
           "Sin 90° bukan nol."
         ],
-        "exp": "Fase total 90°."
+        "exp": "Fasenya 60° + 30° = 90°, dan sin 90° = 1."
       },
       {
         "id": "TL414",
@@ -544,7 +544,7 @@ const LESSONS = [
           "",
           "Koefisien x tetap."
         ],
-        "exp": "Puncak pada 60° dan 90°."
+        "exp": "sin(x + 30°) memuncak di x = 60°, sedangkan sin x di x = 90°. Selisihnya 30°."
       },
       {
         "id": "TL415",
@@ -696,19 +696,19 @@ const LESSONS = [
         "level": "C3",
         "q": "Dua pengamat melihat tiang. Sudut kiri 40° tetap, sudut kanan t. Panjang alas 10 m. Hitung sudut puncak untuk t = 40.",
         "opts": [
-          "101",
-          "98",
-          "103",
+          "80",
+          "50",
+          "140",
           "100"
         ],
         "ans": 3,
         "why": [
-          "Periksa kembali. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
-          "Cocokkan dengan definisi. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
-          "Gunakan asumsi soal. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
+          "80 adalah jumlah kedua sudut alas. Sudut puncak adalah sisanya dari 180°.",
+          "50 berasal dari 90 − 40. Jumlah ketiga sudut segitiga 180°, bukan 90°.",
+          "Baru satu sudut yang dikurangkan dari 180°. Sudut kanan 40° belum dihitung.",
           ""
         ],
-        "exp": "θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80."
+        "exp": "Jumlah sudut segitiga 180°, jadi θ = 180° − 40° − 40° = 100°."
       },
       {
         "id": "TL423",
@@ -728,7 +728,7 @@ const LESSONS = [
           "Itu jumlah dua sudut.",
           "Tidak ada syarat siku-siku."
         ],
-        "exp": "Kurangi 180° dengan 100°."
+        "exp": "Jumlah sudut segitiga 180°, jadi sisanya 180° − 35° − 65° = 80°."
       },
       {
         "id": "TL424",
@@ -748,7 +748,7 @@ const LESSONS = [
           "",
           "Masih ada 80°."
         ],
-        "exp": "Puncak 80° merupakan sudut terbesar."
+        "exp": "Sudut puncaknya 180° − 40° − 60° = 80°. Sudut terbesar menghadap sisi terpanjang."
       },
       {
         "id": "TL425",
@@ -787,12 +787,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Gunakan asumsi soal. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90.",
-      "Cocokkan dengan definisi. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90.",
+      "Sudut 30° berada di dalam rentang putaran roda, jadi masukannya sah.",
+      "Masukan dan hasil sama-sama dalam derajat.",
       "",
-      "Periksa kembali. θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+      "Hasil 90 baru muncul saat t = 45. Untuk t = 30, hitung ulang 2 × 30."
     ],
-    "exp": "θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+    "exp": "θ = 2 × 30° = 60°. Angka 90 adalah hasil untuk t = 45°."
   },
   {
     "id": "TL408",
@@ -812,7 +812,7 @@ const POST_Q = [
       "Sin 90° bernilai satu.",
       ""
     ],
-    "exp": "2x dapat bernilai 0°, 180°, 360°."
+    "exp": "2x bergerak dari 0° sampai 360°. Sinusnya nol pada 0°, 180°, dan 360°, jadi x = 0°, 90°, dan 180°."
   },
   {
     "id": "TL409",
@@ -832,7 +832,7 @@ const POST_Q = [
       "Penyebut bisa berbeda tanda.",
       ""
     ],
-    "exp": "1−2 sin²x tidak membutuhkan tanda cos x."
+    "exp": "cos 2x = 1 − 2 sin² x hanya memakai sin x. Yang lain memerlukan tanda cos x."
   },
   {
     "id": "TL417",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Periksa kembali. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60.",
-      "Cocokkan dengan definisi. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60.",
+      "Fase 60 terjadi pada t = 30. Pada t = 0, fasenya sama dengan geserannya.",
+      "Fase dan t sama-sama dalam derajat, jadi menukar satuan tidak memperbaiki angkanya.",
       "",
-      "Gunakan asumsi soal. θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+      "t = 0 adalah awal pengamatan dan boleh dipakai."
     ],
-    "exp": "θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+    "exp": "Fase akhir 0° + 30° = 30°. Angka 60 adalah hasil untuk t = 30°."
   },
   {
     "id": "TL418",
@@ -892,7 +892,7 @@ const POST_Q = [
       "Mengulang fase awal.",
       "Keduanya −0,5."
     ],
-    "exp": "Sin 120° dan sin 240° berlawanan tanda."
+    "exp": "Pada x = 90°, sin 120° positif dan sin 240° negatif. Kedua modelnya berbeda jelas di titik itu."
   },
   {
     "id": "TL426",
@@ -912,7 +912,7 @@ const POST_Q = [
       "Sudut berbeda.",
       ""
     ],
-    "exp": "Rasio sisi terhadap sinus adalah 4/0,5."
+    "exp": "Rasionya 4/sin 30° = 8. Karena sin 90° = 1, sisi di depan 90° adalah 8 m."
   },
   {
     "id": "TL427",
@@ -927,12 +927,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Cocokkan dengan definisi. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
-      "Gunakan asumsi soal. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
-      "Periksa kembali. θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80.",
+      "Semua sudut dalam derajat. Yang keliru adalah hasil pengurangannya.",
+      "Sudut 40° dan 40° menyisakan 100°, jadi segitiganya sah.",
+      "80 adalah sudut puncak untuk t = 60. Untuk t = 40, jumlah sudutnya baru 160°.",
       ""
     ],
-    "exp": "θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80."
+    "exp": "θ = 140° − 40° = 100°. Angka 80 adalah hasil untuk t = 60°."
   },
   {
     "id": "TL428",

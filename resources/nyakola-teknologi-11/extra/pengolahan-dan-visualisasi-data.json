@@ -30,6 +30,13 @@
             "Simpan versi mentah dan catatan keputusan. Bandingkan jumlah baris dan total sebelum serta sesudah pembersihan. Jelaskan setiap selisih.",
             "Untuk publikasi, sajikan agregat seperlunya. Hindari memublikasikan nama peminjam atau kelompok kecil yang memungkinkan identifikasi."
           ]
+        },
+        {
+          "h": "Mengapa kunci ditentukan sebelum menghapus salinan?",
+          "p": [
+            "Tabel berisi Sari, 2 buku, 3 Mei sebanyak dua baris. Bisa jadi itu struk yang tercatat dua kali. Bisa juga Sari memang meminjam dua kali hari itu.",
+            "Bila ada nomor transaksi, jawabannya jelas. Nomor yang sama berarti salinan, sedangkan nomor yang berbeda berarti dua kejadian. Tanpa kunci, menghapus baris kembar bisa membuang transaksi yang sah."
+          ]
         }
       ],
       "examples": [
@@ -48,6 +55,15 @@
             "Jumlah 8 dibagi 2."
           ],
           "ans": "Empat kunjungan per hari tercatat. Data belum cukup untuk rerata tiga hari."
+        },
+        {
+          "q": "Struk berisi A1:5, A2:3, A1:5, A3:kosong, A4:4 buku. Setelah dibersihkan, berapa total buku yang bisa dilaporkan, dan catatan apa yang harus ikut ditulis?",
+          "steps": [
+            "A1 muncul dua kali dengan ID yang sama, jadi disimpan satu.",
+            "Yang terisi: 5 + 3 + 4 = 12 buku dari tiga transaksi.",
+            "A3 kosong, jadi tidak boleh dianggap nol."
+          ],
+          "ans": "Laporkan 12 buku dari 3 transaksi, dengan catatan satu salinan dihapus dan satu transaksi belum terisi."
         }
       ]
     },
@@ -81,6 +97,13 @@
             "Dua antrean dapat punya rerata sama meski satu sangat tidak merata. Rentang memperlihatkan jarak kedua ujung tetapi mengabaikan pola di antaranya.",
             "Ambil data beberapa hari dan jam berbeda. Dokumentasikan kapan data dikumpulkan agar perbandingan adil."
           ]
+        },
+        {
+          "h": "Mengapa rerata tertarik oleh satu nilai?",
+          "p": [
+            "Waktu tunggu 2, 4, 5, 6, dan 13 menit mempunyai rerata 6. Bila orang terakhir menunggu 33 menit, reratanya menjadi 10. Mediannya tetap 5.",
+            "Rerata membagi rata seluruh waktu tunggu, jadi kelebihan satu orang dibebankan ke semua orang. Median hanya melihat siapa yang berada di tengah urutan. Itu sebabnya keduanya menjawab pertanyaan yang berbeda."
+          ]
         }
       ],
       "examples": [
@@ -99,6 +122,15 @@
             "Rentang pertama nol dan kedua 8."
           ],
           "ans": "Pusat sama tetapi kelompok kedua lebih beragam."
+        },
+        {
+          "q": "Data waktu tunggu 2, 4, 5, 6, t menit. Berapa t agar reratanya 7, dan berapa median serta rentangnya?",
+          "steps": [
+            "Total yang diperlukan 5 × 7 = 35.",
+            "t = 35 − 17 = 18.",
+            "Data terurutnya 2, 4, 5, 6, 18. Nilai tengahnya 5 dan rentangnya 18 − 2."
+          ],
+          "ans": "t = 18 menit, median 5 menit, dan rentang 16 menit."
         }
       ]
     },
@@ -132,6 +164,13 @@
             "Gunakan judul yang menyebut ukuran dan periode, tampilkan sumber serta nilai pada diagram. Sertakan ringkasan teks agar makna tidak bergantung warna.",
             "Jika peminjaman naik selama promosi, periksa pula kalender tugas. Dua peristiwa yang beriringan belum membuktikan dampak promosi."
           ]
+        },
+        {
+          "h": "Mengapa dasar batang harus nol?",
+          "p": [
+            "Mata membandingkan panjang batang, bukan angka di sumbunya. Penjualan 90 dan 100 buku hanya berbeda sekitar 11%. Bila sumbunya mulai dari 80, panjang batangnya 10 dan 20, sehingga tampak dua kali lipat.",
+            "Titik pada grafik garis dibaca dari letaknya, jadi sumbu boleh tidak mulai dari nol asalkan ditulis jelas. Pada batang, bagian bawah yang dipotong membuat perbandingannya salah."
+          ]
         }
       ],
       "examples": [
@@ -150,6 +189,15 @@
             "Bagi 14 dengan 2."
           ],
           "ans": "Nilai tetap 14 buku, tinggi baru 7 petak."
+        },
+        {
+          "q": "Peminjaman tiga jenis buku: novel 24, komik 18, sains 6. Sumbu tersedia 8 petak dari nol. Pilih skala bulat terkecil yang muat, lalu tentukan tinggi setiap batang.",
+          "steps": [
+            "Nilai terbesarnya 24. Skala terkecilnya 24/8 = 3 buku per petak.",
+            "Novel 24/3 = 8 petak.",
+            "Komik 18/3 = 6 petak dan sains 6/3 = 2 petak."
+          ],
+          "ans": "Skala 3 buku per petak, dengan tinggi 8, 6, dan 2 petak. Batang novel empat kali batang sains, sesuai datanya."
         }
       ]
     }

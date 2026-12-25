@@ -68,13 +68,14 @@
 
                 <div class="space-y-4">
                     @forelse($myModules as $mod)
-                        @php $canManageMod = $user->isAdmin() || $mod->author_id === $user->id; @endphp
+                        @php $canManageMod = ! $mod->isArchived() && ($user->isAdmin() || $mod->author_id === $user->id); @endphp
                         <div class="p-5 rounded-2xl bg-nyakola-cream/75 border {{ $mod->status === 'pending_review' ? 'border-nyakola-yellow border-2' : 'border-nyakola-forest/10' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4 hc-panel">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }}</span>
+                                    <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->curriculumCode() }}</span>
+                                    @if($mod->isRevision())<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-nyakola-forest text-nyakola-cream hc-panel">Revisi</span>@endif
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $mod->status === 'published' ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-nyakola-yellow text-nyakola-forest' }}">
-                                        {{ $mod->status === 'published' ? 'Terbit' : ($mod->status === 'pending_review' ? 'Menunggu kurasi admin' : 'Draf') }}
+                                        {{ $mod->isArchived() ? 'Arsip' : ($mod->status === 'published' ? 'Terbit' : ($mod->status === 'pending_review' ? 'Menunggu kurasi admin' : 'Draf')) }}
                                     </span>
                                     <span class="text-[11px] text-nyakola-forest/60 hc-muted">{{ $mod->placementLabel() }} · {{ $mod->isPackage() ? 'Paket interaktif' : $mod->chapters_count.' bab · format lama' }}</span>
                                 </div>
@@ -85,7 +86,7 @@
                                     Pratinjau
                                 </a>
                                 @if($canManageMod)
-                                    @if($mod->isPackage() || $mod->status === 'draft')
+                                    @if($mod->isPackage() || $mod->status === 'draft' || $mod->editBlock($user))
                                         <a href="{{ route('mentor.studio.show', $mod) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Buka di Studio</a>
                                     @else
                                         <a href="{{ route('mentor.modules.manage', $mod->id) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Kelola bab &amp; soal</a>

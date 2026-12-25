@@ -10,42 +10,46 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Dari mana rumus sudut rangkap?",
           "p": [
-            "Identitas penjumlahan sin(a + b) = sin a cos b + cos a sin b memberi sin 2t dengan a = b = t. Rumus ini menjelaskan mengapa komponen vertikal tidak naik terus selama sudut bertambah."
+            "Mulai dari sin(a + b) = sin a cos b + cos a sin b. Ganti a dan b dengan t. Kedua sukunya sama, jadi sin 2t = 2 sin t cos t.",
+            "Faktor cos t inilah yang membuat tinggi ujung roda tidak naik terus. Saat t mendekati 90°, cos t mendekati nol sehingga sin 2t kembali turun ke nol."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa sin 2t bukan 2 sin t?",
           "p": [
-            "Seorang teman berkata, “Sinus sudut rangkap selalu dua kali sinus sudut semula.” Pada 90° nilai sinus satu sedangkan sin 180° nol.",
-            "θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+            "Coba t = 90°. Nilai 2 sin 90° = 2, padahal sinus tidak pernah lebih dari 1. Nilai yang benar sin 180° = 0.",
+            "Untuk sudut yang sangat kecil, cos t hampir 1 sehingga keduanya hampir sama. Itu sebabnya kekeliruan ini bisa tidak terlihat bila hanya diuji pada sudut kecil."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Memilih bentuk cos 2t",
           "p": [
-            "Gunakan cos 2t = cos² t − sin² t. Karena cos² t + sin² t = 1, bentuk lain adalah 1 − 2 sin² t atau 2 cos² t − 1. Pilih bentuk yang memakai data tersedia.",
-            "Pada ujung rentang, t = 0 memberi 0 dan t = 90 memberi 180. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "cos 2t = cos² t − sin² t. Dengan cos² t + sin² t = 1, bentuk ini bisa ditulis 1 − 2 sin² t atau 2 cos² t − 1.",
+            "Pilih bentuk yang memakai data yang kamu punya. Bila hanya sin t yang diketahui, pakai 1 − 2 sin² t. Kamu tidak perlu mencari tanda cos t lebih dahulu."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan sudut ujung untuk t = 45.",
+          "q": "Diketahui sin t = 5/13 dan t sudut lancip. Hitung sin 2t dan cos 2t.",
           "steps": [
-            "Pilih aturan θ = 2t, sin θ = 2 sin t cos t.",
-            "Ganti t dengan 45."
+            "cos t = √(1 − 25/169) = 12/13. Tandanya positif karena t lancip.",
+            "sin 2t = 2 × 5/13 × 12/13 = 120/169.",
+            "cos 2t = 1 − 2 × 25/169 = 119/169.",
+            "Periksa: 120² + 119² = 28.561 = 169²."
           ],
-          "ans": "Hasilnya 90."
+          "ans": "sin 2t = 120/169 dan cos 2t = 119/169."
         },
         {
-          "q": "Berapa perubahan bertanda dari 30 ke 60?",
+          "q": "Roda besar berputar 20 putaran tiap menit dan roda kecil berdiameter setengahnya. Berapa derajat roda kecil berputar dalam 3 sekon?",
           "steps": [
-            "Nilai awal 60.",
-            "Nilai akhir 120."
+            "Roda kecil berputar 2 × 20 = 40 putaran tiap menit.",
+            "Dalam 3 sekon: 40 × 3/60 = 2 putaran.",
+            "Satu putaran 360°."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 60."
+          "ans": "Roda kecil berputar 720°."
         }
       ]
     },
@@ -59,42 +63,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Rumus selisih",
           "p": [
-            "Untuk sin(t − a), gunakan sin t cos a − cos t sin a. Tanda berubah karena sinus fungsi ganjil dan kosinus fungsi genap."
+            "sin(t − a) = sin t cos a − cos t sin a. Rumus ini diperoleh dari rumus jumlah dengan mengganti a menjadi −a.",
+            "Tandanya berubah hanya pada suku kedua, karena cos(−a) = cos a tetapi sin(−a) = −sin a."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa sinus tidak bisa dibagi-bagi?",
           "p": [
-            "Seorang teman berkata, “Sinus penjumlahan sama dengan jumlah sinus.” Gunakan t = 90° untuk melihat jumlah sinus melebihi satu.",
-            "θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+            "Banyak siswa menulis sin(t + 30°) = sin t + sin 30°. Uji pada t = 90°. Ruas kanan 1 + 0,5 = 1,5, melebihi nilai terbesar sinus. Ruas kiri sin 120°, sekitar 0,87.",
+            "Sinus bukan perkalian dengan bilangan tetap, jadi tidak bisa disebarkan ke dalam kurung. Rumus jumlah menunjukkan bahwa kosinus kedua sudut juga ikut menentukan."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Satu tinggi, dua posisi",
           "p": [
-            "Sudut 30° dan 150° memiliki sinus sama. Nilai tinggi gelombang saja belum membedakan sisi naik dan sisi turun. Perhatikan arah gerak penanda atau posisi horizontalnya.",
-            "Pada ujung rentang, t = 0 memberi 30 dan t = 150 memberi 180. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "sin 30° dan sin 150° sama-sama 0,5. Mengetahui tinggi gelombang saja belum cukup untuk mengetahui fasenya.",
+            "Lihat juga arahnya. Pada 30° gelombang sedang naik, sedangkan pada 150° sedang turun. Tanda kosinusnya menunjukkan hal yang sama: positif pada 30° dan negatif pada 150°."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan fase akhir untuk t = 30.",
+          "q": "Hitung sin 75° tanpa kalkulator.",
           "steps": [
-            "Pilih aturan θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°.",
-            "Ganti t dengan 30."
+            "Tulis 75° = 45° + 30°.",
+            "sin 75° = sin 45° cos 30° + cos 45° sin 30°.",
+            "= (√2/2)(√3/2) + (√2/2)(1/2)."
           ],
-          "ans": "Hasilnya 60."
+          "ans": "sin 75° = (√6 + √2)/4, sekitar 0,97."
         },
         {
-          "q": "Berapa perubahan bertanda dari 0 ke 60?",
+          "q": "Lampu mengikuti y = 4 sin(2t + 60°). Tentukan nilai terbesar, periode, dan t positif pertama saat lampu paling terang.",
           "steps": [
-            "Nilai awal 30.",
-            "Nilai akhir 90."
+            "Nilai terbesarnya sama dengan amplitudo, yaitu 4.",
+            "Periodenya 360°/2 = 180°.",
+            "Puncak terjadi saat 2t + 60° = 90°, jadi 2t = 30°."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 60."
+          "ans": "Nilai terbesar 4, periode 180°, dan puncak pertama pada t = 15°."
         }
       ]
     },
@@ -108,42 +115,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Aturan kosinus",
           "p": [
-            "Untuk mencari sisi c di hadapan sudut C yang diapit sisi a dan b, gunakan c² = a² + b² − 2ab cos C. Jika C siku-siku, hubungan itu menjadi teorema Pythagoras."
+            "Bila yang diketahui dua sisi dan sudut di antaranya, pakai c² = a² + b² − 2ab cos C.",
+            "Bila C = 90°, cos C = 0 dan rumusnya menjadi teorema Pythagoras. Bila C tumpul, cos C negatif, sehingga c lebih panjang daripada hasil Pythagoras."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Sisi terpanjang menghadap sudut terbesar",
           "p": [
-            "Seorang teman berkata, “Alas selalu sisi terpanjang.” Jika t melebihi kedua sudut lain maka sisi di depan t lebih panjang.",
-            "θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80."
+            "Alas yang diukur di lapangan belum tentu sisi terpanjang. Dengan sudut 40°, 80°, dan 60°, sisi terpanjang ada di depan sudut 80°.",
+            "Alasannya terlihat dari aturan sinus. Semua sisi dibagi sinus sudut di depannya memberi angka yang sama. Pakai urutan ini untuk memeriksa apakah hasil hitunganmu masuk akal."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Mengapa sudut puncak yang sempit berbahaya?",
           "p": [
-            "Pengukuran hampir sejajar membuat sin sudut puncak sangat kecil. Galat kecil pada sudut dapat menyebabkan perbedaan panjang yang besar. Pilih titik pengamatan yang membentuk segitiga cukup lebar.",
-            "Pada ujung rentang, t = 30 memberi 110 dan t = 90 memberi 50. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Panjang garis pandang dihitung dengan membagi sin θ. Bila θ = 2°, sin θ sekitar 0,035. Bila terukur 3°, nilainya sekitar 0,052. Salah satu derajat membuat hasilnya berubah sekitar sepertiga.",
+            "Bila θ = 60° terukur 61°, hasilnya hanya berubah sekitar satu persen. Karena itu pilih dua titik pengamatan yang cukup berjauhan."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan sudut puncak untuk t = 60.",
+          "q": "Alas 12 m dengan sudut kiri 45° dan sudut kanan 75°. Berapa panjang sisi di depan sudut kiri?",
           "steps": [
-            "Pilih aturan θ = 140° − t, sisi di depan t = 10 sin t / sin θ.",
-            "Ganti t dengan 60."
+            "Sudut puncaknya 180° − 45° − 75° = 60°.",
+            "Aturan sinus: sisi/sin 45° = 12/sin 60°.",
+            "Sisi = 12 × (√2/2) : (√3/2) = 12√2/√3."
           ],
-          "ans": "Hasilnya 80."
+          "ans": "Panjangnya 4√6 m, sekitar 9,8 m. Lebih pendek dari alas, sesuai karena 45° lebih kecil dari 60°."
         },
         {
-          "q": "Berapa perubahan bertanda dari 40 ke 70?",
+          "q": "Dua pos berjarak 6 m dan 10 m dari tiang, dan sudut di antara kedua garis pandang dari tiang 120°. Berapa jarak kedua pos?",
           "steps": [
-            "Nilai awal 100.",
-            "Nilai akhir 70."
+            "Diketahui dua sisi dan sudut apit, jadi pakai aturan kosinus.",
+            "c² = 36 + 100 − 2 × 6 × 10 × cos 120°.",
+            "cos 120° = −0,5, jadi c² = 136 + 60 = 196."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah -30."
+          "ans": "Jarak kedua pos 14 m."
         }
       ]
     }

@@ -30,6 +30,13 @@
             "Untuk satu buku, hasil seharusnya 5. Uji juga dua buku untuk memeriksa kenaikan 3. Uji nilai nol secara terpisah sesuai kebijakan transaksi.",
             "Tentukan hasil harapan tanpa memanggil fungsi yang sedang diuji. Cara ini mencegah kesalahan yang sama muncul di kedua sisi perbandingan."
           ]
+        },
+        {
+          "h": "Mengapa rumus ditaruh dalam fungsi?",
+          "p": [
+            "Bayangkan rumus 3n + 2 ditulis di halaman kasir, halaman nota, dan laporan bulanan. Saat tarif naik, tiga tempat harus diubah. Satu saja terlewat, nota dan laporan akan berbeda.",
+            "Dengan satu fungsi biaya(n), perubahan dilakukan sekali. Fungsi juga bisa diuji sendiri tanpa membuka ketiga halaman itu."
+          ]
         }
       ],
       "examples": [
@@ -48,6 +55,15 @@
             "Masukkan 3 ke biaya sehingga diperoleh 9 + 2."
           ],
           "ans": "Harga Rp11.000."
+        },
+        {
+          "q": "Fungsi biaya(n) mengembalikan 3 × n + 2 untuk n bulat 1 sampai 12. Rancang uji untuk n = 0, 1, 12, dan 13.",
+          "steps": [
+            "n = 1 dan n = 12 adalah batas yang masih sah. Hasilnya 5 dan 38.",
+            "n = 0 dan n = 13 berada tepat di luar batas, jadi harus ditolak.",
+            "Tulis hasil harapan sebelum menjalankan fungsinya."
+          ],
+          "ans": "Empat uji: 0 ditolak, 1 menghasilkan 5, 12 menghasilkan 38, dan 13 ditolak."
         }
       ]
     },
@@ -81,6 +97,13 @@
             "Buat daftar hasil baru. Menghapus elemen dari daftar yang sedang ditelusuri dapat menggeser posisi elemen yang belum dilihat.",
             "Simpan kemunculan berulang bila tiap baris mewakili orang berbeda. Menjadikan data sebagai himpunan dapat mengubah jumlah peserta."
           ]
+        },
+        {
+          "h": "Mengapa hasil filter ditaruh di daftar baru?",
+          "p": [
+            "Misalnya data [3, 4, 8] dan kamu menghapus nilai di bawah 5 sambil menelusurinya. Setelah 3 dihapus, 4 bergeser ke indeks 0, padahal pemeriksaan pindah ke indeks 1.",
+            "Angka 4 tidak pernah diperiksa dan tetap tertinggal. Dengan daftar baru, data sumber tidak bergeser dan setiap nilai pasti diperiksa sekali."
+          ]
         }
       ],
       "examples": [
@@ -99,6 +122,17 @@
             "Ambang tidak boleh melebihi 6."
           ],
           "ans": "Ambang 5 atau 6."
+        },
+        {
+          "q": "Telusuri filter minimal 6 pada [4, 6, 9, 6, 2]. Tulis isi daftar hasil setelah setiap pemeriksaan.",
+          "steps": [
+            "4 gagal: [].",
+            "6 lolos: [6].",
+            "9 lolos: [6, 9].",
+            "6 lolos: [6, 9, 6].",
+            "2 gagal: tetap [6, 9, 6]."
+          ],
+          "ans": "Hasilnya [6, 9, 6] setelah lima pemeriksaan. Urutan dan nilai kembarnya terjaga."
         }
       ]
     },
@@ -132,6 +166,13 @@
             "Untuk n kartu, jumlah perbandingan paling banyak n. Jika n digandakan, batas terburuk ikut dua kali. Ini disebut pertumbuhan linear.",
             "Animasi bisa berhenti sejenak agar mudah dilihat. Waktu layar bukan pengukuran performa program."
           ]
+        },
+        {
+          "h": "Kapan boleh melompati kartu?",
+          "p": [
+            "Pencarian linear memeriksa satu per satu karena daftarnya tidak terurut. Bila kartunya terurut, kamu bisa membuka kartu tengah lalu membuang separuh yang pasti salah.",
+            "Untuk 1.000 kartu, cara linear bisa memerlukan 1.000 perbandingan. Cara membagi dua hanya sekitar 10, karena 2¹⁰ = 1.024. Syaratnya data harus terurut, dan mengurutkan juga perlu biaya."
+          ]
         }
       ],
       "examples": [
@@ -150,6 +191,15 @@
             "Tidak ada kecocokan sampai habis."
           ],
           "ans": "Hasil −1, dengan tiga perbandingan."
+        },
+        {
+          "q": "Daftar [12, 7, 30, 7, 18] dicari dari kiri. Berapa indeks dan banyak perbandingan untuk target 7, 18, dan 5?",
+          "steps": [
+            "Target 7 cocok di kartu kedua: indeks 1 dan dua perbandingan.",
+            "Target 18 ada di kartu terakhir: indeks 4 dan lima perbandingan.",
+            "Target 5 tidak ada: semua kartu diperiksa, hasilnya −1."
+          ],
+          "ans": "Target 7: indeks 1, biaya 2. Target 18: indeks 4, biaya 5. Target 5: −1, biaya 5."
         }
       ]
     }

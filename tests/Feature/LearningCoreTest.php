@@ -91,7 +91,7 @@ class LearningCoreTest extends TestCase
         $slots = Module::whereNotNull('grade')->pluck('code');
         $this->assertCount(72, $slots);
         $this->assertCount(72, $slots->unique());
-        // 30 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; 3 slot lama (E11-06, E11-07, E12-02) dipetakan terpisah.
+        // 30 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; E11-06 dan E12-02 memakai baris lama; draf Mikrohidro di luar peta.
         $published = Module::whereNotNull('grade')->where('status', 'published')->count();
         $nonComingSoon = Module::whereNotNull('grade')->where('status', '!=', 'coming_soon')->count();
         $this->assertSame(32, $published);
@@ -517,10 +517,21 @@ class LearningCoreTest extends TestCase
         ])->assertRedirect();
         $this->assertTrue(QuestionItem::where('module_id', $module->id)->where('type', 'essay')->where('is_hots', true)->exists());
 
+        // Paket saja belum cukup: bank soal dan materi pendalaman wajib untuk modul mentor.
+        $this->post(route('mentor.studio.submit', $module))->assertRedirect();
+        $this->assertSame('draft', $module->fresh()->status);
+        $bank = UploadedFile::fake()->createWithContent('bank.json', File::get(database_path('data/bank/S10-04.json')));
+        $this->post(route('mentor.studio.questions.import', $module), ['bank' => $bank])->assertRedirect()->assertSessionHas('import_report.ok', true);
+        $extra = UploadedFile::fake()->createWithContent('materi.json', File::get(resource_path('nyakola-sains-10/extra/hukum-newton.json')));
+        $this->post(route('mentor.studio.extra', $module), ['extra' => $extra])->assertRedirect()->assertSessionHas('extra_report.ok', true);
+
         $this->post(route('mentor.studio.submit', $module))->assertRedirect();
         $this->assertSame('pending_review', $module->fresh()->status);
 
-        $this->actingAs($admin)->post(route('admin.modules.approve', $module))->assertRedirect();
+        // Admin wajib menyatakan sudah meninjau isinya.
+        $this->actingAs($admin)->post(route('admin.modules.approve', $module))->assertSessionHasErrors('tinjauan');
+        $this->assertSame('pending_review', $module->fresh()->status);
+        $this->post(route('admin.modules.approve', $module), ['tinjauan' => '1', 'pengajuan' => $module->fresh()->internal('pengajuan')['nomor']])->assertRedirect();
         $this->assertSame('published', $module->fresh()->status);
     }
 
@@ -538,7 +549,7 @@ class LearningCoreTest extends TestCase
         $intruder = User::create(['name' => 'Mentor Lain', 'email' => 'lain@nyakola.id', 'password' => 'rahasia123', 'role' => 'mentor']);
         $this->actingAs($intruder)->get(route('mentor.studio.show', $module))->assertForbidden();
 
-        $this->actingAs(User::where('role', 'admin')->first())->post(route('admin.modules.approve', $module->fresh()));
+        $this->actingAs(User::where('role', 'admin')->first())->post(route('admin.modules.approve', $module->fresh()), ['tinjauan' => '1'])->assertStatus(422);
         $this->assertNotSame('published', $module->fresh()->status);
     }
 

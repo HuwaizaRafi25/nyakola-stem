@@ -51,12 +51,16 @@ fieldset{border:1px solid #398b60;border-radius:16px;margin:14px 0;min-width:0}
 #modes{grid-template-columns:repeat(4,1fr)}
 #overview{display:block}header div button{font-size:12px;min-height:44px}#overview img{float:right;margin-left:8px}}
 nav button{white-space:nowrap}
+/* Mode adegan memasang display:flex pada #panelCT; topik tanpa pilihan baris tetap menyembunyikannya. */
+html body #panelCT[hidden][hidden]{display:none!important}
+#panelCT:not([hidden]){display:flex;flex-wrap:wrap;gap:4px 12px;padding:8px 12px;border-top:1px solid #123f3025}
+#panelCT label{flex:1 1 150px;min-width:30%;padding:4px 0;font-size:13px;font-weight:650}#panelCT select{display:block;width:100%;margin-top:3px}
 #legend{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);text-align:center;font-weight:650;font-size:13px;padding:6px 12px;border-radius:16px;background:#fffdf8e8;color:#123f30;width:max-content;max-width:97%;pointer-events:none}
 #legend em{color:#123f30;font-style:normal;font-weight:800}
 #guide .guide{max-height:145px;overflow:auto}
 #panel{line-height:1.65}
 #panel p{max-width:75ch}
-@media(max-width:600px){.scene{height:345px}main{padding:8px}h1{font-size:22px}article{padding:14px}button{padding:6px 10px}nav{margin:6px 0}header{font-size:13px}h1{margin-bottom:0}#statsRow span{font-size:12px}}
+@media(max-width:600px){.scene{height:345px}#panelCT label{min-width:42%}main{padding:8px}h1{font-size:22px}article{padding:14px}button{padding:6px 10px}nav{margin:6px 0}header{font-size:13px}h1{margin-bottom:0}#statsRow span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -70,6 +74,7 @@ nav button{white-space:nowrap}
 <div class="scene" id="stage" aria-label="Laboratorium Pengolahan dan Visualisasi Data"></div>
 <div id="statsRow" aria-label="Data percobaan"></div>
 <div class="tools"><button id="light" onclick="manual2d=true;switchView()">Mode ringan</button></div>
+<div id="panelCT" hidden></div>
 <div id="guide"></div>
 </section>
 </div>
@@ -131,12 +136,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Transaksi dapat berisi beberapa buku.",
-      "Itu cakupan tabel.",
-      "Kolom mewakili atribut.",
+      "Satu peminjam bisa membawa beberapa judul sekaligus. Kalau satu baris satu judul, satuannya bukan lagi transaksi.",
+      "Satu periode memuat banyak kejadian, jadi butuh banyak baris. Itu cakupan seluruh tabel.",
+      "Kolom menyimpan satu sifat dari semua catatan, misalnya tanggal. Baris berjalan ke arah lain.",
       ""
     ],
-    "exp": "Unit pengamatan ditentukan sebelum analisis."
+    "exp": "Setiap baris mencatat satu kejadian. Di tabel ini kejadiannya adalah satu transaksi, bukan satu siswa."
   },
   {
     "id": "TL501",
@@ -151,10 +156,10 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Periode berbeda.",
+      "Peserta hari ini belum tentu sebanyak kemarin. Menyalinnya membuat dugaan tampak seperti data.",
       "",
-      "Belum tahu ada peserta atau tidak.",
-      "Ini mengarang data."
+      "Nol berarti sudah dihitung dan tidak ada yang datang. Formulirnya sendiri belum sampai.",
+      "Nilai maksimum tidak punya sumber. Rekap akan membesar karena angka karangan."
     ],
     "exp": "Nilai hilang berbeda dari hasil pengamatan nol."
   },
@@ -171,12 +176,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Itu titik tengah urutan.",
-      "Itu selisih ujung.",
+      "Median dicari dari letak tengah setelah data diurutkan. Tidak ada penjumlahan di sana.",
+      "Rentang mengurangkan nilai terkecil dari yang terbesar. Data di tengah tidak ikut dipakai.",
       "",
-      "Itu nilai terbesar."
+      "Maksimum cukup dipilih, tidak perlu dihitung. Ukuran yang dicari melibatkan semua nilai."
     ],
-    "exp": "Setiap nilai masuk ke jumlah."
+    "exp": "Rerata = jumlah semua nilai dibagi banyak data, jadi setiap nilai ikut memengaruhinya."
   },
   {
     "id": "TL511",
@@ -191,12 +196,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Posisi belum terjamin.",
-      "Mengubah data.",
-      "Itu awal rerata.",
+      "Baris acak tidak menjamin setengah data ada di bawahnya. Letak tengah baru bermakna setelah datanya tersusun.",
+      "Membuang nilai mengubah banyak data dan titik tengahnya. Nilai besar tetap harus ikut.",
+      "Jumlah dipakai untuk rata-rata. Untuk median, yang penting letaknya.",
       ""
     ],
-    "exp": "Posisi ditentukan oleh besar nilai."
+    "exp": "Posisi tengah baru berarti nilai tengah bila datanya sudah terurut dari kecil ke besar."
   },
   {
     "id": "TL520",
@@ -212,11 +217,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Tidak ada dua besaran berpasangan.",
-      "Jenis bukan urutan waktu.",
-      "Lokasi tidak digunakan."
+      "Diagram pencar butuh dua angka untuk setiap titik. Di sini tiap jenis hanya punya satu jumlah.",
+      "Garis menyiratkan perubahan yang bersambung. Novel dan komik bukan urutan waktu.",
+      "Peta berguna bila lokasinya penting. Data ini tidak menyebut tempat."
     ],
-    "exp": "Panjang batang membandingkan kategori."
+    "exp": "Jenis buku adalah kategori. Panjang batang membuat jumlahnya mudah dibandingkan satu sama lain."
   }
 ];
 const LESSONS = [
@@ -283,15 +288,19 @@ const LESSONS = [
     ],
     "mission": {
       "title": "Audit laporan pustaka",
-      "task": "Pilih 0 untuk semua baris atau 1 untuk satu salinan per ID. Cocokkan total dengan catatan petugas sebanyak 27 buku.",
-      "hint": "Periksa dua struk A.",
-      "success": "Lima transaksi unik cocok dengan catatan petugas.",
-      "min": 0,
-      "max": 1,
-      "step": 1,
-      "start": 0,
-      "label": "Periksa ID",
-      "unit": "mode",
+      "task": "Pemindai mengirim enam struk baru. Untuk setiap struk, putuskan: hitung, tandai salinan, atau tahan untuk diverifikasi. Bila isinya identik, simpan kemunculan pertama. Laporan hanya boleh memuat buku yang sudah pasti.",
+      "hint": "Kelompokkan struk yang ID-nya sama. Di tiap kelompok, periksa apakah jumlah bukunya juga sama.",
+      "success": "Yang sudah pasti 11 buku dari tiga transaksi. Dua catatan ber-ID D menunggu bukti asli.",
+      "rows": [
+        ["A", 5],
+        ["B", 3],
+        ["D", 7],
+        ["A", 5],
+        ["C", 3],
+        ["D", 2]
+      ],
+      "choices": ["Hitung", "Salinan", "Tahan"],
+      "start": [0, 0, 0, 0, 0, 0],
       "refQ": "Jika dua catatan ber-ID sama memuat jumlah berbeda, apa langkah yang aman?",
       "refOpts": [
         "Bandingkan dengan bukti asli",
@@ -316,9 +325,9 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Kode bukan waktu.",
-          "Nol awal bisa hilang.",
-          "Hanya dua keadaan."
+          "Kode rak tidak menyatakan hari atau bulan. Pilih tipe yang mempertahankan setiap karakternya.",
+          "Sebagai bilangan, 007 dan 7 sama nilainya. Dua nol di depannya tidak akan tersimpan.",
+          "Boolean hanya menyimpan benar atau salah. Kode rak punya jauh lebih banyak kemungkinan."
         ],
         "exp": "Kode adalah pengenal, bukan besaran untuk dihitung."
       },
@@ -335,12 +344,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Rekap terpecah.",
-          "Data sah dapat hilang.",
-          "Teks bukan besaran.",
+          "Komputer membedakan spasi, sehingga satu kelas akan terhitung sebagai dua. Rekapnya terpecah.",
+          "Baris itu mungkin berisi data siswa yang sah. Yang salah penulisannya, bukan isinya.",
+          "Nama kelas adalah kategori dan tidak bisa dijumlahkan. Rapikan dulu penulisannya.",
           ""
         ],
-        "exp": "Perubahan format perlu aturan yang jelas."
+        "exp": "Spasi di akhir membuat komputer menganggapnya dua kelas berbeda. Cocokkan dengan daftar resmi, lalu samakan penulisannya."
       },
       {
         "id": "TL504",
@@ -355,12 +364,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Batas bawah sah.",
+          "Satu buku adalah peminjaman terkecil yang diizinkan. Cari nilai di luar rentang.",
           "",
-          "Batas atas sah.",
-          "Dalam rentang."
+          "Lima tepat di batas atas dan masih diterima. Batasnya ikut termasuk.",
+          "Tiga berada di tengah rentang. Tidak ada alasan untuk menandainya."
         ],
-        "exp": "Nol di luar batas transaksi yang ditetapkan."
+        "exp": "Nilai yang sah 1 sampai 5. Transaksi dengan 0 buku melanggar aturan itu dan perlu diperiksa."
       },
       {
         "id": "TL505",
@@ -375,12 +384,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Banyak siswa tiap hari.",
-          "Kehadiran hari lain hilang.",
-          "Nama dapat sama.",
+          "Pada satu tanggal ada banyak siswa hadir. Tanggal saja tidak membedakan mereka.",
+          "Kehadiran hari kedua akan dianggap salinan. Kuncinya harus mengizinkan siswa yang sama di hari lain.",
+          "Dua siswa bisa bernama sama. Nama juga tidak membedakan harinya.",
           ""
         ],
-        "exp": "Pasangan mengidentifikasi satu kejadian."
+        "exp": "ID saja muncul dua kali karena ada dua hari. Gabungan ID dan tanggal unik untuk setiap presensi."
       },
       {
         "id": "TL506",
@@ -395,12 +404,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tetap perlu diperiksa.",
-          "Salinan bukan sampel baru.",
+          "Salinan membawa kesalahan yang sama dengan aslinya. Pemeriksaan tetap harus dilakukan.",
+          "Menyalin tabel tidak mendatangkan pengamatan baru. Sampelnya tetap sebanyak semula.",
           "",
-          "Isi sama."
+          "Isi salinan sama persis, jadi tidak ada nilai yang naik. Pikirkan apa yang terjadi bila kamu salah menghapus."
         ],
-        "exp": "Versi mentah memungkinkan pelacakan ulang."
+        "exp": "Bila aturan pembersihan ternyata keliru, data asli memungkinkan prosesnya diulang dari awal."
       }
     ]
   },
@@ -500,11 +509,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Belum dibagi dua.",
-          "Hanya satu tengah.",
-          "Perlu tengah bawah juga."
+          "Kedua nilai tengah sudah kamu jumlahkan. Masih ada satu langkah untuk mendapat titik tengahnya.",
+          "Data genap punya dua nilai tengah. Kamu baru memakai yang bawah.",
+          "Kamu memakai nilai tengah yang atas saja. Pasangkan dengan nilai tengah di bawahnya."
         ],
-        "exp": "Urutkan 1,4,6,9. Tengah 4 dan 6."
+        "exp": "Data terurutnya 1, 4, 6, 9. Karena banyaknya genap, mediannya (4 + 6)/2 = 5."
       },
       {
         "id": "TL513",
@@ -519,12 +528,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Ini maksimum.",
+          "Itu nilai terbesar. Rentang masih memerlukan nilai terkecil.",
           "",
-          "Itu total.",
-          "Ini minimum."
+          "Semua waktu kamu jumlahkan. Rentang hanya memakai dua nilai di ujung.",
+          "Itu nilai terkecil. Bandingkan dengan nilai terbesarnya."
         ],
-        "exp": "Lima belas dikurangi enam."
+        "exp": "Rentang = nilai terbesar − nilai terkecil = 15 − 6 = 9 menit."
       },
       {
         "id": "TL514",
@@ -539,12 +548,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Naik dua.",
-          "Maksimum naik.",
+          "Tambahan 10 dibagi ke lima data, jadi rata-ratanya ikut naik. Cari ukuran yang hanya melihat letak.",
+          "Rentang dihitung dari maksimum. Ujung atasnya bergeser, jadi rentangnya melebar.",
           "",
-          "Naik sepuluh."
+          "Total memuat semua nilai, termasuk yang dinaikkan. Perubahannya langsung masuk."
         ],
-        "exp": "Urutan tengah tak bergeser."
+        "exp": "Nilai terbesar tetap berada di urutan terakhir, jadi nilai di posisi tengah tidak berubah."
       },
       {
         "id": "TL515",
@@ -559,12 +568,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Belum dibagi.",
-          "Itu total awal.",
-          "Ada tiga nilai.",
+          "Itu jumlah ketiga nilai. Lanjutkan dengan membaginya.",
+          "Itu jumlah dua data awal. Data barunya belum masuk.",
+          "Pembaginya masih dua, padahal sekarang ada tiga pengamatan.",
           ""
         ],
-        "exp": "Jumlah 15 dibagi tiga."
+        "exp": "Jumlahnya 3 + 7 + 5 = 15 dengan tiga data, jadi reratanya 5."
       },
       {
         "id": "TL516",
@@ -579,12 +588,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Tidak diketahui.",
-          "Sampel berbeda dapat berbeda.",
-          "Jam sepi tidak tercakup.",
+          "Median waktu ramai tetap bisa bernilai berapa saja. Masalahnya ada pada waktu pengambilan data.",
+          "Waktu yang berbeda bisa memberi rata-rata berbeda. Tidak ada jaminan keduanya sama.",
+          "Jam sepi tidak pernah teramati. Kesimpulan hanya kuat untuk keadaan yang tercakup.",
           ""
         ],
-        "exp": "Waktu pengambilan menentukan keterwakilan."
+        "exp": "Jam istirahat biasanya paling ramai. Jam lain belum diamati, jadi kesimpulannya hanya untuk waktu istirahat."
       }
     ]
   },
@@ -683,12 +692,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Bukan pengurangan.",
-          "Skala dikalikan.",
+          "Skala kamu kurangkan dari tinggi. Setiap petak mewakili sejumlah buku.",
+          "Tinggi dan skala kamu jumlahkan. Hitung tiga buku untuk setiap petak.",
           "",
-          "Itu tinggi."
+          "Itu banyak petaknya. Satu petak tidak sama dengan satu buku di sini."
         ],
-        "exp": "Lima kali tiga."
+        "exp": "Nilai batang = banyak petak × skala = 5 × 3 = 15 buku."
       },
       {
         "id": "TL522",
@@ -703,12 +712,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Variasi bulanan hilang.",
-          "Menghilangkan waktu.",
-          "Tidak meringkas tren.",
+          "Satu angka tidak memperlihatkan naik turunnya. Tren butuh nilai untuk tiap bulan.",
+          "Urutan acak memutus alur waktunya. Pembaca tidak bisa melihat arah perubahan.",
+          "Daftar nama tidak menunjukkan jumlah per bulan. Nama peminjam juga data pribadi.",
           ""
         ],
-        "exp": "Sumbu waktu mempertahankan urutan."
+        "exp": "Bulan mempunyai urutan. Garis yang menghubungkan titiknya memperlihatkan naik dan turun dari waktu ke waktu."
       },
       {
         "id": "TL523",
@@ -724,9 +733,9 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Panjang menjadi pengkodean utama.",
-          "Tampilan dapat bermasalah meski angka benar.",
-          "10 tidak sama dengan 18."
+          "Pada batang, mata membandingkan panjangnya. Karena itu titik awal sumbu sangat berpengaruh.",
+          "Angka 9 dan 10 bisa saja benar. Yang menyesatkan adalah cara menggambarnya.",
+          "Dua kali 9 adalah 18. Kesan dua kali itu muncul dari sumbu yang terpotong."
         ],
         "exp": "Panjang terlihat 1 dan 2 meski rasio data 10/9."
       },
@@ -743,12 +752,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Pembagian terbalik.",
-          "Itu total mentah.",
-          "Itu jumlah mentah.",
+          "40 dibagi 10 memberi 4, dan itu bukan persen. Bagian yang ditanya menjadi pembilang.",
+          "Itu banyak seluruh buku. Persentase butuh perbandingan bagian dengan keseluruhan.",
+          "Itu banyak komiknya. Angka ini hanya sama dengan persen bila totalnya 100.",
           ""
         ],
-        "exp": "Sepuluh dibagi empat puluh dikali seratus."
+        "exp": "Persentase = 10/40 × 100 = 25%."
       },
       {
         "id": "TL525",
@@ -763,12 +772,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Tidak menjelaskan generalisasi.",
+          "Mengubah ukuran huruf tidak menambah bukti. Tanyakan siapa saja yang didata.",
           "",
-          "Tidak ada bukti.",
-          "Data mungkin benar untuk kelas."
+          "Data ini juga tidak mendukung penurunan. Kota belum terwakili, jadi arahnya belum diketahui.",
+          "Data kelas bisa benar untuk kelas itu. Masalah muncul saat kesimpulannya melebar."
         ],
-        "exp": "Sampel perlu mewakili populasi tujuan."
+        "exp": "Satu kelas belum mewakili seluruh kota. Klaimnya harus dibatasi pada kelas yang didata."
       }
     ]
   }
@@ -787,10 +796,10 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Tidak mewakili transaksi pasti.",
-      "Menggandakan transaksi.",
+      "Rata-rata menghasilkan nilai yang tidak pernah dicatat siapa pun. Satu pesanan hanya punya satu nilai yang benar.",
+      "ID yang sama menunjuk pesanan yang sama. Menyimpannya sebagai dua pesanan membuat totalnya berlebih.",
       "",
-      "Menimbulkan bias."
+      "Nilai terbesar belum tentu yang benar. Memilih menurut besar akan selalu menaikkan total."
     ],
     "exp": "Identitas sama tidak cukup untuk menentukan versi benar."
   },
@@ -808,9 +817,9 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Seharusnya 27.",
-      "Penyebab belum diketahui.",
-      "Selisih harus dilacak."
+      "31 dikurangi 4 seharusnya 27, bukan 21. Bandingkan harapan dengan hasilnya.",
+      "Salah ketik memang mungkin, tetapi baru dugaan. Telusuri dulu sumber selisihnya.",
+      "Selisih yang dibiarkan membuat laporan tidak bisa dipercaya. Setiap perubahan harus punya penjelasan."
     ],
     "exp": "Total turun 10 padahal penurunan terjelaskan 4."
   },
@@ -828,11 +837,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Tidak relevan.",
-      "Terlalu rinci.",
-      "Tidak diperlukan."
+      "Nomor telepon tidak menjawab \"berapa peminjam tiap bulan\". Terbitkan hanya yang dibutuhkan.",
+      "Riwayat tiap siswa membuka kebiasaan pribadi mereka. Majalah hanya memerlukan jumlahnya.",
+      "Identitas tidak menambah informasi tentang jumlah. Ringkas dulu sebelum diterbitkan."
     ],
-    "exp": "Sesuaikan rincian dengan tujuan publikasi."
+    "exp": "Kebutuhannya hanya jumlah per bulan. Nama peminjam tidak diperlukan dan sebaiknya tidak diterbitkan."
   },
   {
     "id": "TL517",
@@ -848,11 +857,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Tak terkait data.",
-      "Tak mengukur variasi.",
-      "Tidak mengubah sebaran."
+      "Nama kelas tidak menunjukkan nilainya. Konsistensi terlihat dari seberapa rapat nilainya berkumpul.",
+      "Nama wali tidak mengukur apa pun. Kamu perlu tahu jarak nilai siswa dari pusatnya.",
+      "Warna hanya tampilan. Dua kelas bisa punya pusat sama dengan nilai yang tersebar berbeda."
     ],
-    "exp": "Nilai dapat berkumpul rapat atau berjauhan."
+    "exp": "Kelas dengan nilai 7, 7, 7 dan 4, 7, 10 punya rerata sama, tetapi konsistensinya berbeda."
   },
   {
     "id": "TL518",
@@ -867,10 +876,10 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Mengabaikan ukuran kelompok.",
+      "Kedua rata-rata kamu anggap berbobot sama. Kelas B punya tiga kali lebih banyak siswa.",
       "",
-      "Membuang kelompok A.",
-      "Menjumlah rerata."
+      "Kelas A ikut menjadi bagian dari gabungan. Sepuluh siswanya menurunkan rata-rata.",
+      "Rata-rata gabungan tidak mungkin melebihi 6. Kamu menjumlahkan dua rata-rata."
     ],
     "exp": "Empat menit memberi setiap kelas bobot sama. Untuk membobot tiap siswa sama, bagi total 10 × 2 + 30 × 6 = 200 menit dengan 40 siswa."
   },
@@ -887,9 +896,9 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Nilai lain bebas.",
-      "Ujung data memengaruhi rerata.",
-      "Bisa ada nilai kembar.",
+      "Median hanya menetapkan nilai tengahnya. Nilai lain boleh lebih kecil atau lebih besar.",
+      "Rata-rata ikut ditarik nilai di ujung, sedangkan median tidak. Keduanya bisa berbeda.",
+      "Beberapa catatan bisa sama-sama bernilai 5. Maka yang benar-benar di bawah 5 bisa kurang dari empat.",
       ""
     ],
     "exp": "Posisi kelima dan semua sebelumnya paling tinggi lima."
@@ -907,12 +916,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Nilai A hanya 12.",
-      "Skala diketahui.",
-      "Kalikan setiap tinggi dengan skala.",
+      "Tinggi hanya bisa dibandingkan langsung bila skalanya sama. Hitung nilai tiap batang.",
+      "Skala tiap grafik sudah tertulis. Kalikan dengan tingginya.",
+      "Perbandingan nilai memakai perkalian, bukan selisih tinggi dan skala. Hitung keduanya terpisah.",
       ""
     ],
-    "exp": "Enam kali dua kurang dari empat kali empat."
+    "exp": "A = 6 × 2 = 12 dan B = 4 × 4 = 16. Tinggi petak baru berarti setelah dikalikan skalanya."
   },
   {
     "id": "TL527",
@@ -927,12 +936,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "A mencapai 80%.",
-      "Penyebut berbeda.",
-      "Delapan kurang dari dua belas.",
+      "60% hanya milik B. Hitung bagian A dari sepuluh siswa.",
+      "12 memang lebih banyak, tetapi kelompoknya juga lebih besar. Bandingkan bagiannya, bukan jumlahnya.",
+      "Banyak peserta A adalah 8, sedangkan B 12. Klaim jumlah dan klaim persentase harus dibedakan.",
       ""
     ],
-    "exp": "Bandingkan 80% dengan 60%."
+    "exp": "A 8/10 = 80% dan B 12/20 = 60%. Pesertanya lebih sedikit, tetapi proporsinya lebih besar."
   },
   {
     "id": "TL528",
@@ -947,12 +956,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Arah sebab belum diketahui.",
-      "Hubungan belum diuji.",
+      "Dua hal yang naik bersama tidak menunjukkan mana yang lebih dulu. Arah sebab belum teruji.",
+      "Hubungannya belum diketahui, tetapi juga belum terbantah. Kata \"pasti\" terlalu kuat.",
       "",
-      "Belum menguji faktor lain."
+      "Hari libur atau tugas sekolah bisa ikut berperan. Data ini belum memisahkan pengaruhnya."
     ],
-    "exp": "Pola beriringan perlu penyelidikan tambahan."
+    "exp": "Datanya hanya menunjukkan keduanya naik bersama. Penyebabnya bisa hal lain, misalnya musim ujian."
   },
   {
     "id": "TL529",
@@ -967,12 +976,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Tidak mengidentifikasi seri.",
-      "Identitas makin kabur.",
+      "Bayangan membuat gambar lebih ramai, tetapi tidak menamai apa pun. Cari penanda yang tidak bergantung warna.",
+      "Tanpa legenda, pembaca kehilangan petunjuk. Penjelasannya justru perlu didekatkan ke datanya.",
       "",
-      "Tetap bergantung warna."
+      "Dua merah yang mirip lebih sulit dibedakan. Pembedanya masih warna."
     ],
-    "exp": "Label dan pola menyediakan petunjuk lain."
+    "exp": "Label dan pola tetap terbaca oleh pembaca yang sulit membedakan merah dan hijau."
   }
 ];
 const ARU_SCRIPTS = [
@@ -1045,6 +1054,8 @@ try{const old=JSON.parse(localStorage.getItem(STORE_KEY)); if(old?.topics?.lengt
   s=old;
   // Paket lama selalu menyimpan muted=true tanpa menyediakan pilihan suara.
   if(!s.a11y.voiceChosen)s.a11y.muted=false;
+  // Misi topik I dulu berupa angka 0/1. Simpanan lama dikembalikan ke keputusan awal.
+  if(!Array.isArray(s.topics[0].missionVal))s.topics[0].missionVal=LESSONS[0].mission.start;
 }}catch{}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(s))}catch{}}
 function resetLocal(){
@@ -1074,12 +1085,24 @@ function masterySummary(){
 const LabTek = {
   valid(k,value){
     const m=LESSONS[k]?.mission;
+    if(m?.rows)return Array.isArray(value)&&value.length===m.rows.length&&value.every(x=>Number.isInteger(x)&&x>=0&&x<m.choices.length);
     if(!m||!Number.isFinite(value)||value<m.min||value>m.max)return false;
     const i=(value-m.min)/m.step;
     return Math.abs(i-Math.round(i))<1e-8;
   },
+  // Keputusan audit diturunkan dari data: 0 hitung, 1 salinan identik, 2 tahan karena ID sama berisi berbeda.
+  audit(rows){
+    return rows.map(([id,n],j)=>rows.some(x=>x[0]===id&&x[1]!==n)?2:+(rows.findIndex(x=>x[0]===id)<j));
+  },
   frame(k,mode,value,u){
     if(mode==='mission'&&!this.valid(k,value))throw new RangeError('Di luar rentang');
+    const rows=mode==='mission'&&LESSONS[k].mission.rows;
+    if(rows){
+      const data=rows.map(x=>x[1]),i=Math.min(data.length-1,Math.floor(u*data.length));
+      const lit=data.map((x,j)=>j<=i&&value[j]===0),held=data.map((x,j)=>j<=i&&value[j]===2);
+      return {v:1,u,data,i,lit,held,ids:rows.map(x=>x[0]),title:'Keputusanmu untuk tiap struk',
+        metrics:[['Total sementara',data.reduce((a,x,j)=>a+(lit[j]?x:0),0),'buku'],['Dihitung',lit.filter(Boolean).length,'struk'],['Ditahan',held.filter(Boolean).length,'struk']]};
+    }
     const v=mode==='mission'?value:[[0,1],[8,28],[2,5]][k][+(mode==='B')];
     const data=[[4,6,4,3,6,8],[2,4,5,6,v],[8,4,6]][k];
     const i=Math.min(data.length-1,Math.floor(u*data.length));
@@ -1094,9 +1117,19 @@ const LabTek = {
   },
   evaluateMission(k,value){
     if(!this.valid(k,value))return {ok:false,msg:'Di luar rentang.'};
-    const r=this.frame(k,'mission',value,1);
-    const ok=[r.metrics[2][1]===27,r.metrics[1][1]===6,r.metrics[1][1]===4][k];
-    return {ok,msg:ok?LESSONS[k].mission.success:['Cari ID yang berulang.','Jumlahkan empat waktu pertama.','Bagilah nilai terbesar dengan skala.'][k],metrics:r.metrics};
+    const r=this.frame(k,'mission',value,1),rows=LESSONS[k].mission.rows;
+    if(rows){
+      const want=this.audit(rows),wrong=want.map((x,j)=>value[j]!==x);
+      const swapped=rows.some((x,j)=>want[j]===1&&value[j]===0&&value[rows.findIndex(y=>y[0]===x[0])]===1);
+      const msg=!wrong.includes(true)?'Tiga struk dihitung, satu salinan disisihkan, dua struk ditahan.':
+        want.some((x,j)=>x===2&&wrong[j])?'Ada ID yang jumlah bukunya tidak sepakat. Cukupkah data di meja untuk memilih salah satunya?':
+        swapped?'Salinan dan catatan aslinya tertukar. Perhatikan mana yang lebih dulu muncul.':
+        want.some((x,j)=>x===1&&wrong[j])?'Ada transaksi yang isinya identik, tetapi belum ditandai sebagai salinan.':
+        'Ada transaksi sah yang ikut tersisih. Jumlah buku yang sama belum berarti transaksinya sama.';
+      return {ok:!wrong.includes(true),msg,metrics:r.metrics};
+    }
+    const ok=[false,r.metrics[1][1]===6,r.metrics[1][1]===4][k];
+    return {ok,msg:ok?LESSONS[k].mission.success:['','Jumlahkan empat waktu pertama.','Bagilah nilai terbesar dengan skala.'][k],metrics:r.metrics};
   }
 };
 let world,manual2d=false,raf=0,progress=0,demoMode=null,guideIndex=0;
@@ -1281,8 +1314,10 @@ function makeWorld(k){
       box(slip,ink,0,1.06,0,1.48,2.1,.28);
       box(slip,paper,0,1,.15,1.38,1.91,.08);
       box(slip,sun,0,2,.18,.76,.26,.16);
+      const hold=box(slip,coral,0,2,.2,.96,.34,.2);
       const id=print(slip,'',0,1.49,.2,.92,.62),qty=print(slip,'',0,.67,.21,1.22,.78);
-      updates.push(r=>{id(r.ids[j]);qty(r.data[j]);slip.rotation.x=j<=r.i&&!r.lit[j]?-1.15:0;slip.position.y=r.i===j?.94:.42});
+      updates.push(r=>{id(r.ids[j]);qty(r.data[j]);slip.rotation.x=j<=r.i&&!r.lit[j]&&!r.held?.[j]?-1.15:0;slip.position.y=r.i===j?.94:.42;
+        hold.visible=!!r.held?.[j];slip.position.z=hold.visible?.75:0});
     }
     badge(scene,'ID pinjam',-2.15,3.51,0);badge(scene,'Jumlah',2.15,3.51,0);
   }else if(k===1){
@@ -1380,7 +1415,7 @@ function flatScene(r){
   const dx=344/r.data.length;
   return '<svg class="flat-scene" viewBox="0 0 360 210" role="img" aria-label="'+r.title+'">'+r.data.map((n,j)=>{
     const x=8+j*dx,h=r.ids&&s.k===2?n/r.v*14:48;
-    return '<rect x="'+x+'" y="'+(137-h)+'" width="'+(dx-6)+'" height="'+h+'" rx="5" fill="'+(r.lit[j]?'#398b60':'#ddd')+'" stroke="'+(r.i===j?'#e66858':'#123f30')+'" stroke-width="3"/><text text-anchor="middle" x="'+(x+dx/2-3)+'" y="'+(125-h)+'">'+n+'</text><text text-anchor="middle" x="'+(x+dx/2-3)+'" y="162">'+(r.ids?(s.k===0?r.ids[j]:s.k===2?['Novel','Komik','Sains'][j]:j+1):s.k===0?['n','× 3','+ 2'][j]:j)+'</text>';
+    return '<rect x="'+x+'" y="'+(137-h)+'" width="'+(dx-6)+'" height="'+h+'" rx="5" fill="'+(r.held?.[j]?'#e66858':r.lit[j]?'#398b60':'#ddd')+'" stroke="'+(r.i===j?'#e66858':'#123f30')+'" stroke-width="3"/><text text-anchor="middle" x="'+(x+dx/2-3)+'" y="'+(125-h)+'">'+n+'</text><text text-anchor="middle" x="'+(x+dx/2-3)+'" y="162">'+(r.ids?(s.k===0?r.ids[j]:s.k===2?['Novel','Komik','Sains'][j]:j+1):s.k===0?['n','× 3','+ 2'][j]:j)+'</text>';
   }).join('')+'</svg>';
 }
 function paintStage(){
@@ -1406,6 +1441,7 @@ function stopAllMotion(){
   cancelAnimationFrame(raf);raf=0;demoMode=null;
   if($('run'))$('run').disabled=false;
   if($('slider'))$('slider').disabled=false;
+  $('panelCT').querySelectorAll('select').forEach(x=>x.disabled=false);
 }
 function animate(done){
   animationStart=performance.now();paused=false;
@@ -1427,6 +1463,18 @@ function onMissionSlide(value){
   if($('feedback'))$('feedback').textContent='';
   save();return true;
 }
+function chooseRow(j,x){
+  const t=s.topics[s.k],v=t.missionVal.slice();
+  v[j]=x;
+  if(raf||!LabTek.valid(s.k,v))return;
+  t.missionVal=v;t.missionLast=null;progress=1;paintStage();
+  if($('feedback'))$('feedback').textContent='';
+  save();
+}
+function rowControls(m,v){
+  return m.rows.map(([id,n],j)=>'<label>Struk '+(j+1)+' · ID '+id+' · '+n+' buku<select onchange="chooseRow('+j+',+this.value)">'+
+    m.choices.map((c,x)=>'<option value="'+x+'"'+(v[j]===x?' selected':'')+'>'+c+'</option>').join('')+'</select></label>').join('');
+}
 function runStudentTrial(){
   if(raf)return;
   const {k,topicMode:mode}=s,t=s.topics[k];
@@ -1434,6 +1482,7 @@ function runStudentTrial(){
   demoMode=null;
   if($('run'))$('run').disabled=true;
   if($('slider'))$('slider').disabled=true;
+  $('panelCT').querySelectorAll('select').forEach(x=>x.disabled=true);
   animate(()=>{
     if(mode==='mission'){
       t.missionLast=LabTek.evaluateMission(k,t.missionVal);
@@ -1518,11 +1567,13 @@ function render(){
   }else if(mode==='compare'){
     html+=t.trialA&&t.trialB?'<p>A · '+l.testA.result+'</p><p>B · '+l.testB.result+'</p>'+choices(l.cmpQ,l.cmpOpts,'cmp',l.cmpAns,l.cmpExp,l.cmpWhy)+(t.cmpChecked?step(5):''):'Jalankan kedua uji terlebih dahulu. '+step(t.trialA?3:2);
   }else if(mode==='mission'){
-    html+='<h3>'+m.title+'</h3><p>'+m.task+'</p><label>'+m.label+' <b id="val">'+fmt(t.missionVal)+' '+m.unit+'</b><br><input type="range" id="slider" min="'+m.min+'" max="'+m.max+'" step="'+m.step+'" value="'+t.missionVal+'" oninput="onMissionSlide(this.value)"></label>'+
+    html+='<h3>'+m.title+'</h3><p>'+m.task+'</p>'+(m.rows?'':'<label>'+m.label+' <b id="val">'+fmt(t.missionVal)+' '+m.unit+'</b><br><input type="range" id="slider" min="'+m.min+'" max="'+m.max+'" step="'+m.step+'" value="'+t.missionVal+'" oninput="onMissionSlide(this.value)"></label>')+
     '<button id="run" class="primary" onclick="runStudentTrial()">Uji pilihanku</button><p id="feedback" role="status">'+(t.missionLast?.msg||'')+(t.missionTries>=2&&!t.missionPassed?' '+m.hint:'')+'</p>';
     if(t.missionPassed)html+=choices(m.refQ,m.refOpts,'ref',m.refAns,m.refExp)+(t.refChecked?button('Ke latihan',"openTopic(s.k,'quiz')"):'');
   }else html=assessment(mode);
   $('panel').innerHTML=html;
+  $('panelCT').hidden=!(mode==='mission'&&m.rows);
+  $('panelCT').innerHTML=$('panelCT').hidden?'':rowControls(m,t.missionVal);
 }
 function assessment(mode){
   const k=s.k,key=mode==='quiz'?'quiz'+k:mode,qs=mode==='diag'?DIAGNOSTIC_Q:mode==='post'?POST_Q:LESSONS[k].quiz;

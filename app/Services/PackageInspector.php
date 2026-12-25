@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\JsLiteral;
+use App\Support\SafeText;
 use Throwable;
 
 /**
@@ -186,8 +187,8 @@ class PackageInspector
         foreach (array_values($q['opts']) as $i => $text) {
             $options[] = [
                 'key' => $keys[$i] ?? (string) $i,
-                'text' => trim(strip_tags((string) $text)),
-                'why' => trim(strip_tags((string) ($why[$i] ?? ''))),
+                'text' => SafeText::plain($text),
+                'why' => SafeText::plain($why[$i] ?? ''),
             ];
         }
 
@@ -200,10 +201,10 @@ class PackageInspector
             'external_id' => (string) ($q['id'] ?? ''),
             'phase' => $phase,
             'topic_index' => $topicIndex ?? $this->guessTopic((string) ($q['concept'] ?? '')),
-            'stem' => trim(strip_tags((string) $q['q'])),
+            'stem' => SafeText::plain($q['q']),
             'options' => $options,
             'answer' => $options[$answerIndex]['key'],
-            'explanation' => trim(strip_tags((string) ($q['exp'] ?? ''))),
+            'explanation' => SafeText::plain($q['exp'] ?? ''),
             'concept' => isset($q['concept']) ? (string) $q['concept'] : null,
             // Opsional: level kognitif per soal (C1–C6). C4 ke atas dihitung sebagai HOTS.
             'level' => preg_match('/^C[1-6]$/', strtoupper((string) ($q['level'] ?? ''))) ? strtoupper((string) $q['level']) : null,

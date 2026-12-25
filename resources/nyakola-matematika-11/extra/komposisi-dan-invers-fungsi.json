@@ -26,6 +26,20 @@
           "p": [
             "Tandai banyak buku pada sumbu mendatar dan biaya pada sumbu tegak. Hubungan terlihat lurus, tetapi ruas antartitik akan mengizinkan pecahan buku."
           ]
+        },
+        {
+          "h": "Mengapa satu masukan hanya boleh punya satu hasil?",
+          "p": [
+            "Kasir memakai C(x) = 2x + 3 untuk menagih. Bila tiga buku kadang ditagih 9 ribu dan kadang 10 ribu, pembeli tidak bisa memeriksa notanya. Aturan satu hasil membuat fungsi bisa diperkirakan.",
+            "Sebaliknya, dua masukan boleh berbagi hasil. Tarif parkir rata 2 ribu tetap sebuah fungsi, walau motor yang datang pagi dan siang membayar sama."
+          ]
+        },
+        {
+          "h": "Membaca angka pada rumus",
+          "p": [
+            "Pada C(x) = 2x + 3, angka 2 adalah tambahan biaya setiap satu buku. Angka 3 dibayar satu kali untuk setiap nota.",
+            "Karena ada biaya tetap, menggandakan buku tidak menggandakan biaya. Lima buku 13 ribu, sedangkan sepuluh buku 23 ribu, bukan 26 ribu."
+          ]
         }
       ],
       "examples": [
@@ -44,6 +58,15 @@
             "Satu nota memberi 12 + 3 = 15."
           ],
           "ans": "Satu nota menghemat tiga ribu."
+        },
+        {
+          "q": "Biaya cetak 4 lembar 11 ribu dan 10 lembar 23 ribu. Tentukan rumus linearnya, lalu hitung lembar terbanyak dengan uang 30 ribu.",
+          "steps": [
+            "Tambahan tiap lembar (23 − 11)/(10 − 4) = 2 ribu.",
+            "Biaya tetapnya 11 − 2 × 4 = 3 ribu, jadi C(x) = 2x + 3.",
+            "2x + 3 ≤ 30 memberi x ≤ 13,5."
+          ],
+          "ans": "C(x) = 2x + 3 dan paling banyak 13 lembar, karena lembar harus utuh."
         }
       ]
     },
@@ -73,6 +96,20 @@
           "p": [
             "Untuk tiga mesin, catat hasil tiap tahap. Pengelompokan fungsi dapat berubah selama urutan dan syarat domain tetap sama."
           ]
+        },
+        {
+          "h": "Mengapa urutannya penting?",
+          "p": [
+            "Harga 100 ribu, diskon 20%, dan ongkir 10 ribu. Bila diskon dulu, hasilnya 80 + 10 = 90 ribu. Bila ongkir ditambahkan dulu, hasilnya 110 × 0,8 = 88 ribu.",
+            "Selisih 2 ribu berasal dari ongkir yang ikut didiskon 20%. Setiap kali perkalian bertemu penjumlahan, tanyakan bagian mana yang ikut dikalikan."
+          ]
+        },
+        {
+          "h": "Menyusun rumus gabungan",
+          "p": [
+            "Untuk f(x) = 0,8x dan g(x) = x + 10, tulis g(f(x)) = 0,8x + 10. Untuk urutan sebaliknya, f(g(x)) = 0,8(x + 10) = 0,8x + 8.",
+            "Rumus gabungan memperlihatkan perbedaannya untuk semua harga sekaligus. Suku konstantanya 10 dan 8, jadi selisihnya selalu 2 ribu berapa pun harga barangnya."
+          ]
         }
       ],
       "examples": [
@@ -91,6 +128,16 @@
             "Sebelum diskon biaya menjadi 0,7x+7."
           ],
           "ans": "Selisih 3 dalam satuan uang yang sama."
+        },
+        {
+          "q": "f(x) = 2x − 1 dan g(x) = x² + 1. Tentukan rumus g(f(x)), lalu cari x agar g(f(x)) = 10.",
+          "steps": [
+            "g(f(x)) = (2x − 1)² + 1.",
+            "(2x − 1)² = 9, jadi 2x − 1 = 3 atau 2x − 1 = −3.",
+            "x = 2 atau x = −1.",
+            "Periksa: f(2) = 3 dan f(−1) = −3, keduanya memberi 9 + 1 = 10."
+          ],
+          "ans": "x = 2 atau x = −1."
         }
       ]
     },
@@ -120,6 +167,20 @@
           "p": [
             "Jika (a,b) ada pada grafik fungsi, (b,a) berada pada relasi balik. Ini adalah pencerminan terhadap garis y=x. Uji garis horizontal pada grafik awal untuk memeriksa keunikan."
           ]
+        },
+        {
+          "h": "Mengapa langkahnya dibalik?",
+          "p": [
+            "Kode pesanan y = 3x + 6 dibuat dengan mengalikan 3 lalu menambah 6. Untuk memulihkannya, batalkan langkah terakhir dulu: kurangi 6, baru bagi 3.",
+            "Ini seperti melepas kaus kaki dan sepatu. Yang dipakai terakhir harus dilepas lebih dahulu. Bila dibagi 3 dulu lalu dikurangi 6, kode 24 menjadi 2, padahal nomor aslinya 6."
+          ]
+        },
+        {
+          "h": "Memeriksa invers dan kode asing",
+          "p": [
+            "Uji invers dengan memasukkan hasilnya kembali. Untuk g(y) = (y − 6)/3, diperoleh g(3x + 6) = 3x/3 = x. Bila hasilnya selalu x, inversnya benar.",
+            "Kode 25 memberi 19/3, bukan bilangan bulat. Kode 60 memberi 18, di luar nomor 1 sampai 10. Rumusnya bisa dihitung, tetapi kedua kode itu tidak pernah dibuat oleh kios."
+          ]
         }
       ],
       "examples": [
@@ -138,6 +199,15 @@
             "14/3 bukan bilangan bulat."
           ],
           "ans": "Tidak sah meski rumus real dapat dihitung."
+        },
+        {
+          "q": "Tentukan invers f(x) = (2x + 1)/3 dan periksa hasilnya dengan x = 4.",
+          "steps": [
+            "Tulis y = (2x + 1)/3, lalu kalikan 3: 3y = 2x + 1.",
+            "Kurangi 1 dan bagi 2: x = (3y − 1)/2.",
+            "f(4) = 9/3 = 3. Masukkan 3 ke invers: (9 − 1)/2 = 4."
+          ],
+          "ans": "f⁻¹(x) = (3x − 1)/2, dan pemeriksaannya kembali ke 4."
         }
       ]
     }

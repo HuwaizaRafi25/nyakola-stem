@@ -131,12 +131,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Bentuk berbeda.",
-      "Ukuran tidak dijumlah.",
-      "Urutan salah.",
+      "Hasil kali 12 adalah banyak entri, bukan bentuk susunannya. Ordo menyebut baris dan kolom secara terpisah.",
+      "Baris dan kolom kamu jumlahkan. Ordo tidak menggabungkan kedua ukuran itu.",
+      "Kolom kamu sebut lebih dulu. Kesepakatannya dimulai dari ukuran yang mendatar.",
       ""
     ],
-    "exp": "Baris ditulis dahulu."
+    "exp": "Ordo ditulis baris × kolom. Tiga baris dan empat kolom menjadi 3 × 4."
   },
   {
     "id": "MF201",
@@ -152,11 +152,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Baris kedua.",
-      "Kolom ketiga.",
-      "Indeks terbalik."
+      "Angka kolomnya cocok, tetapi barisnya belum. Lihat indeks pertama.",
+      "Barisnya cocok, tetapi kolomnya bergeser satu. Lihat indeks kedua.",
+      "Kedua indeks kamu tukar. Indeks dibaca dengan urutan yang sama seperti ordo."
     ],
-    "exp": "Indeks pertama untuk baris."
+    "exp": "Pada a₂₃, angka pertama menunjuk baris dan angka kedua menunjuk kolom."
   },
   {
     "id": "MF210",
@@ -171,12 +171,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Indeks keluaran tertukar.",
-      "Bukan perkalian standar.",
+      "Peran kedua matriks tertukar. Coba dengan A berordo 1×2 dan B berordo 2×1, lalu lihat arah pembacaannya.",
+      "Mengalikan entri seletak adalah operasi lain. Pada perkalian matriks, satu entri hasil merangkum beberapa hasil kali.",
       "",
-      "Baca B vertikal."
+      "Kedua matriks kamu baca mendatar. Salah satunya harus dibaca tegak agar pasangannya cocok."
     ],
-    "exp": "Setiap hasil memakai satu baris dan kolom."
+    "exp": "Setiap entri hasil berasal dari satu baris A dan satu kolom B yang dikalikan berpasangan lalu dijumlahkan."
   },
   {
     "id": "MF211",
@@ -191,12 +191,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Ukuran tidak dikalikan.",
-      "Ukuran dalam.",
+      "Ukuran kedua matriks kamu kalikan. Ordo hasil hanya diambil dari ukuran, bukan dihitung.",
+      "Itu dua ukuran dalam yang dipakai untuk memeriksa kecocokan. Setelah cocok, keduanya tidak muncul di hasil.",
       "",
-      "Terbalik."
+      "Kedua ukuran luarnya benar, tetapi urutannya tertukar. Baris mengikuti matriks kiri."
     ],
-    "exp": "Ambil ukuran luar."
+    "exp": "Ukuran dalam sama, yaitu 3, jadi perkaliannya sah. Ordo hasilnya diambil dari ukuran luar: 2 × 5."
   },
   {
     "id": "MF220",
@@ -211,12 +211,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Singular.",
-      "Tidak cukup.",
-      "Bisa baris sama.",
+      "Determinan nol berarti bidang diratakan menjadi garis atau titik. Bentuk yang sudah rata tidak bisa dikembalikan.",
+      "Matriks [[1,1],[1,1]] punya diagonal sama, tetapi barisnya kembar. Kesamaan diagonal tidak menjamin apa pun.",
+      "Matriks [[1,1],[1,1]] semua entrinya positif, tetapi tidak bisa dibalik. Tanda entri bukan syaratnya.",
       ""
     ],
-    "exp": "Invers memerlukan determinan tak nol."
+    "exp": "Rumus invers membagi dengan determinan. Bila determinannya nol, pembagian itu tidak bisa dilakukan."
   }
 ];
 const LESSONS = [
@@ -315,12 +315,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Kolom kedua.",
-          "Itu a₁₂.",
+          "Barisnya sudah tepat, tetapi kamu mengambil kolom kedua. Indeks keduanya 1.",
+          "Indeksnya terbalik: kamu membaca baris 1 kolom 2. Baris disebut lebih dulu.",
           "",
-          "Baris pertama."
+          "Kamu mengambil pojok kiri atas. Turun dulu sesuai indeks barisnya."
         ],
-        "exp": "Kiri bawah bernilai sembilan."
+        "exp": "a₂₁ ada di baris 2 kolom 1, yaitu kiri bawah. Nilainya 9."
       },
       {
         "id": "MF203",
@@ -336,11 +336,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Matriks kolom.",
-          "Lebar bebas.",
-          "Nilai bebas."
+          "Susunan dengan satu kolom punya nama lain. Perhatikan arah entri berjajar.",
+          "Banyak kolomnya bebas, bisa dua, tiga, atau lebih. Yang tetap adalah ukuran lainnya.",
+          "Isi entri tidak memengaruhi nama bentuknya. Yang dinilai susunannya."
         ],
-        "exp": "Bentuk 1×n."
+        "exp": "Matriks baris berordo 1 × n: satu baris dengan banyak kolom yang boleh berapa saja."
       },
       {
         "id": "MF204",
@@ -355,12 +355,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Kolom dua.",
-          "Kalikan ukuran.",
-          "Selisih keliru.",
+          "Lima kamu kalikan dengan lima. Kedua ukurannya berbeda, jadi pakai keduanya.",
+          "Kedua ukuran kamu jumlahkan. Bayangkan lima baris yang masing-masing berisi dua entri.",
+          "Selisih baris dan kolom tidak menghitung apa pun. Hitung isi satu baris, lalu ulangi untuk semua baris.",
           ""
         ],
-        "exp": "Lima kelompok dua."
+        "exp": "Banyak entri = baris × kolom = 5 × 2 = 10."
       },
       {
         "id": "MF205",
@@ -375,12 +375,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Informasi sama.",
-          "Entri lain bisa berbeda.",
-          "Sudah sama.",
+          "Total yang sama bisa muncul dari isi yang berbeda, misalnya [1,3] dan [2,2]. Mengulangnya tidak menambah informasi.",
+          "Entri di tengah atau pojok lain masih bisa berbeda. Kesamaan matriks tidak bisa diwakili sebagian entri.",
+          "Banyak baris sudah pasti sama karena ordonya sama. Yang belum dicek adalah isinya.",
           ""
         ],
-        "exp": "Nilai seletak harus cocok."
+        "exp": "Total bisa sama walau isinya tertukar tempat. Kesamaan matriks diperiksa entri demi entri."
       },
       {
         "id": "MF206",
@@ -395,12 +395,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tidak diratakan.",
-          "Tukar ukuran.",
+          "Transpos tidak membariskan semua entri menjadi satu kolom. Susunannya diputar, bukan diratakan.",
+          "Ordo ini belum berubah. Pada transpos, setiap baris berpindah peran.",
           "",
-          "Jumlah berubah."
+          "Banyak entri akan menjadi 25, padahal transpos tidak menambah data. Jumlah entrinya harus tetap 10."
         ],
-        "exp": "Kolom menjadi baris."
+        "exp": "Transpos menukar baris dengan kolom, jadi 2 × 5 menjadi 5 × 2."
       }
     ]
   },
@@ -499,12 +499,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Itu jumlah semua angka.",
-          "Periksa pasangan.",
-          "Suku awal hilang.",
+          "Keempat angka kamu jumlahkan. Pasangkan dulu entri seurut, lalu kalikan.",
+          "Angka 2 kamu kalikan dengan kedua entri kolom. Tiap entri baris hanya bertemu satu pasangan yang seurut.",
+          "Hanya pasangan kedua yang terhitung. Masih ada hasil kali pasangan pertama.",
           ""
         ],
-        "exp": "3+8=11."
+        "exp": "1 × 3 + 2 × 4 = 3 + 8 = 11. Kalikan yang sepasang, lalu jumlahkan."
       },
       {
         "id": "MF213",
@@ -519,12 +519,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Lima baris.",
-          "Empat baris.",
+          "Matriks ini punya lima baris, sedangkan setiap baris A hanya berisi dua entri. Pasangannya tidak habis.",
+          "Ordo yang sama diperlukan untuk penjumlahan. Untuk perkalian, bandingkan kolom A dengan baris B.",
           "",
-          "Satu baris."
+          "Satu baris tidak cukup untuk dua entri pada setiap baris A. Cocokkan ukuran dalamnya."
         ],
-        "exp": "B harus dua baris."
+        "exp": "A mempunyai dua kolom, jadi B harus mempunyai dua baris. Hanya 2 × 5 yang memenuhi."
       },
       {
         "id": "MF214",
@@ -540,11 +540,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Tidak digandakan.",
-          "Tidak bertukar.",
-          "Bukan matriks nol."
+          "Identitas berperan seperti angka 1, bukan angka 2. Hitung satu entri untuk memastikan.",
+          "Identitas tidak menukar baris dan kolom. Diagonal satunya mengambil setiap entri di tempat semula.",
+          "Kamu menukarnya dengan matriks nol. Pada identitas masih ada angka 1 di diagonal."
         ],
-        "exp": "Identitas menjaga setiap posisi."
+        "exp": "Identitas berperan seperti angka 1 pada perkalian, jadi A tidak berubah."
       },
       {
         "id": "MF215",
@@ -560,11 +560,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Tanda salah.",
-          "Retur terlewat.",
-          "Retur mengurangi."
+          "Selisihnya benar, tetapi arah pengurangannya terbalik. Kerjakan 3 − 4.",
+          "Kamu berhenti di 3x. Suku berikutnya masih mengurangi.",
+          "Suku kedua kamu tambahkan. Tanda di depan 4 menunjukkan pengurangan."
         ],
-        "exp": "3−4=−1."
+        "exp": "Ganti x dengan 1: 3 × 1 − 4 = −1. Saldo negatif berarti retur lebih besar."
       },
       {
         "id": "MF216",
@@ -579,12 +579,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Jumlah sudah cocok.",
-          "Pasangan tetap salah.",
+          "Kedua daftar sudah berisi dua jenis barang. Yang tidak cocok adalah urutannya, bukan banyaknya.",
+          "Hasil dari pasangan yang salah tetap salah walaupun ditulis ulang bentuknya. Perbaiki sebelum mengalikan.",
           "",
-          "Nilai sah."
+          "Harganya benar, hanya menempel pada barang yang keliru. Jangan ubah nilai datanya."
         ],
-        "exp": "Urutan menentukan pasangan."
+        "exp": "Entri pertama baris dikalikan entri pertama kolom. Urutan barang di keduanya harus sama."
       }
     ]
   },
@@ -683,12 +683,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Suku kedua hilang.",
+          "Kamu baru menghitung diagonal utama. Hasil kali diagonal lainnya masih harus dikurangkan.",
           "",
-          "Tanda terbalik.",
-          "Harus dikurang."
+          "Urutan pengurangannya terbalik. Mulai dari hasil kali diagonal utama.",
+          "Kedua hasil kali kamu jumlahkan. Determinan mengukur selisihnya."
         ],
-        "exp": "10−12=−2."
+        "exp": "ad − bc = 2 × 5 − 3 × 4 = 10 − 12 = −2."
       },
       {
         "id": "MF222",
@@ -704,11 +704,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Identitas punya invers.",
-          "Belum cukup.",
-          "Bisa tidak nol."
+          "Identitas justru selalu bisa dibalik, bahkan inversnya dirinya sendiri. Ingat arti determinan nol.",
+          "Bentuk persegi baru syarat awal. Banyak matriks persegi tetap bisa dibalik.",
+          "Matriks nol memang singular, tetapi [[1,2],[2,4]] juga singular. Jadi semua entri tidak harus nol."
         ],
-        "exp": "Determinan nol pada matriks singular persegi."
+        "exp": "Singular berarti determinannya nol. Matriks seperti itu tidak punya invers."
       },
       {
         "id": "MF223",
@@ -724,11 +724,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Kiri bawah.",
-          "Diagonal ditukar.",
-          "Kanan atas."
+          "Entri itu berada di kiri bawah setelah tandanya dibalik. Diagonal utama diperlakukan berbeda.",
+          "Kamu mempertahankan posisi semula. Pada rumus invers, dua entri diagonal utama saling bertukar.",
+          "Perubahan tanda berlaku untuk entri di luar diagonal utama. Posisi kiri atas termasuk diagonal utama."
         ],
-        "exp": "Gunakan adjoin dua kali dua."
+        "exp": "Pada invers 2 × 2, a dan d bertukar tempat, jadi kiri atas diisi d. Entri b dan c berganti tanda."
       },
       {
         "id": "MF224",
@@ -743,12 +743,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Bukan nol.",
-          "Besar lima.",
+          "Singular terjadi bila determinannya nol. Di sini bidang masih punya luas.",
+          "Kamu hanya melihat tandanya. Besar angkanya juga bermakna, yaitu perbandingan luas.",
           "",
-          "Gunakan mutlak."
+          "Luas tidak pernah negatif. Tanda minus membawa informasi lain tentang arah putarannya."
         ],
-        "exp": "Tanda menyatakan orientasi."
+        "exp": "Nilai mutlaknya 5, jadi luas menjadi lima kali. Tanda minus berarti orientasinya terbalik."
       },
       {
         "id": "MF225",
@@ -763,12 +763,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Itu jumlah.",
-          "Yang nol hanya silang kedua.",
-          "Tanda salah.",
+          "Kedua entri diagonal kamu jumlahkan. Determinan memakai hasil kali.",
+          "Hasil kali diagonal lain memang nol, tetapi diagonal utamanya tidak. Kurangkan nol dari hasil kali utama.",
+          "Tanda minus pada −2 terlewat. Kalikan satu bilangan negatif dengan satu positif.",
           ""
         ],
-        "exp": "−2×3=−6."
+        "exp": "Untuk matriks diagonal, b dan c nol. Determinannya (−2) × 3 = −6."
       }
     ]
   }
@@ -788,11 +788,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Ada dua x.",
-      "Total 17.",
-      "Total 19."
+      "Nilai x muncul di dua tempat, jadi 11 terhitung dua kali. Tulis persamaannya sebagai 2x + 7 = 18.",
+      "Dengan x = 5 totalnya 17, masih kurang satu. Periksa apakah bilangan bulat berikutnya pas.",
+      "Dengan x = 6 totalnya 19, sudah lewat satu. Lihat apa yang ada di antara 5 dan 6."
     ],
-    "exp": "2x=11 memberi pecahan."
+    "exp": "2x + 7 = 18 memberi x = 5,5. Stok utuh tidak boleh pecahan, jadi tidak ada x yang sah."
   },
   {
     "id": "MF208",
@@ -807,12 +807,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Satuan berbeda.",
+      "Dua lusin ditambah tiga buah tidak menjadi lima buah. Samakan dulu arti angkanya.",
       "",
-      "A yang perlu dikonversi.",
-      "Tidak mengubah satuan."
+      "B sudah dihitung dalam buah. Matriks yang memakai satuan lebih besarlah yang dikonversi.",
+      "Transpos hanya menukar letak data. Arti satuannya tidak berubah."
     ],
-    "exp": "Satu lusin dua belas buah."
+    "exp": "Penjumlahan hanya bermakna bila satuannya sama. Kalikan stok A dengan 12 dulu."
   },
   {
     "id": "MF209",
@@ -828,11 +828,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Baris masih berbeda makna.",
-      "Kehilangan informasi.",
-      "Bukan masalah skala."
+      "Menukar dua kolom hanya mengubah urutan cabang di B. Cabang tetap berada di kolom, belum di baris.",
+      "Jumlah diagonal mencampur cabang dan barang yang berbeda. Perbandingan butuh semua entri pada posisi yang setara.",
+      "Skalanya sudah benar. Yang berbeda adalah letak cabang dan barang."
     ],
-    "exp": "Samakan orientasi."
+    "exp": "Transpos menukar baris dan kolom, sehingga posisi cabang pada B sejajar dengan A."
   },
   {
     "id": "MF217",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "AB 2×2 dan BA 3×3.",
-      "Dua cocok.",
-      "Tiga cocok.",
+      "Hitung ordonya: yang satu 2×2 dan yang lain 3×3. Dua matriks berbeda ordo tidak mungkin sama.",
+      "Untuk BA, B punya dua kolom dan A punya dua baris. Syarat ukurannya terpenuhi.",
+      "Untuk AB, A punya tiga kolom dan B punya tiga baris. Perkalian ini bisa dilakukan.",
       ""
     ],
-    "exp": "Ukuran luar tertukar."
+    "exp": "AB berordo 2 × 2 dan BA berordo 3 × 3. Ukurannya berbeda, jadi keduanya tidak mungkin sama."
   },
   {
     "id": "MF218",
@@ -867,12 +867,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Dimensi cocok.",
-      "Nilai bukan nol.",
+      "Baris berisi dua entri bertemu kolom berisi dua entri. Ukurannya cocok, jadi hitung hasilnya.",
+      "Entri 1, 2, dan −2 bukan nol. Hasil nol muncul dari penjumlahan, bukan dari isinya.",
       "",
-      "Tidak ada."
+      "Tidak satu pun dari keduanya matriks nol. Pada matriks, hasil nol bisa muncul dari faktor yang bukan nol."
     ],
-    "exp": "2−2=0."
+    "exp": "1 × 2 + 1 × (−2) = 0. Kedua suku saling meniadakan, padahal tidak ada faktor yang nol."
   },
   {
     "id": "MF219",
@@ -887,12 +887,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Kalikan dua.",
-      "Koefisien negatif.",
+      "Koefisiennya sudah benar, tetapi perubahan harganya dua satuan. Kalikan keduanya.",
+      "Besarnya tepat, tetapi tandanya hilang. Koefisien harga kedua negatif, jadi saldo bergerak berlawanan.",
       "",
-      "Koefisien pertama."
+      "Kamu memakai koefisien harga pertama. Yang berubah adalah harga kedua."
     ],
-    "exp": "−2×2=−4."
+    "exp": "Koefisien harga kedua −2. Harga naik dua, jadi saldonya berubah −2 × 2 = −4."
   },
   {
     "id": "MF226",
@@ -907,10 +907,10 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Persamaan bertentangan.",
-      "Total berbeda.",
+      "Dua persamaan ini menuntut hasil berbeda dari ruas kiri yang sama. Tidak ada pasangan harga yang memenuhi keduanya.",
+      "Banyak solusi muncul bila kedua nota sebanding termasuk totalnya. Di sini totalnya berbeda.",
       "",
-      "Tidak menjelaskan perbedaan."
+      "Harga nol akan membuat kedua total nol. Itu tidak menjelaskan mengapa totalnya berbeda."
     ],
     "exp": "Ruas kiri sama tidak bisa memberi dua nilai berbeda."
   },
@@ -927,12 +927,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Baris sama.",
-      "Kolom nol.",
-      "Baris sebanding.",
+      "Kedua barisnya kembar, jadi determinannya nol. Informasi dari baris kedua tidak menambah apa pun.",
+      "Kolom pertamanya nol seluruhnya, sehingga satu arah hilang. Hitung determinannya.",
+      "Baris kedua adalah dua kali baris pertama. Baris yang sebanding membuat determinan nol.",
       ""
     ],
-    "exp": "Determinan −1."
+    "exp": "Determinannya 0 × 0 − 1 × 1 = −1. Karena tidak nol, inversnya ada."
   },
   {
     "id": "MF228",
@@ -947,12 +947,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Produk ikut memuat A.",
+      "Mengurangi calon dengan I juga mengurangi hasil kalinya dengan A, bukan dengan I. Yang keliru hanya skalanya.",
       "",
-      "Target I.",
-      "Menjadi 4I."
+      "Hasil kali yang diminta tepat I. Calonmu masih menghasilkan kelipatannya.",
+      "Menggandakan calon membuat hasilnya semakin jauh. Arah skalanya terbalik."
     ],
-    "exp": "Linearitas mengubah produk menjadi I."
+    "exp": "Bila AB = 2I, maka A(B/2) = I. Jadi calonnya cukup dibagi dua."
   },
   {
     "id": "MF229",
@@ -968,11 +968,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Sisi salah.",
-      "A tidak dibatalkan.",
-      "Bukan penjumlahan."
+      "A berada di kiri X, jadi pembatalnya juga harus dari kiri. Urutan perkalian matriks tidak bisa ditukar.",
+      "Perkalian dengan A lagi tidak membatalkan apa pun. Cari matriks yang menghasilkan I bila bertemu A.",
+      "Pengurangan membatalkan penjumlahan. Hubungan A dan X di sini adalah perkalian."
     ],
-    "exp": "Kalikan dari kiri."
+    "exp": "Kalikan A⁻¹ dari kiri pada kedua ruas: A⁻¹AX = X, jadi X = A⁻¹B. Urutannya tidak boleh ditukar."
   }
 ];
 const ARU_SCRIPTS = [

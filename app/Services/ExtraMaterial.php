@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Module;
+use App\Support\SafeText;
 
 /**
  * Materi pendalaman ("Baca lebih dalam", contoh soal berlangkah, kaitan sehari-hari) untuk modul paket.
@@ -141,13 +142,6 @@ class ExtraMaterial
     /** Teks boleh memuat sedikit penekanan (tebal, miring, subskrip). Tag lain dan semua atribut dibuang. */
     private function text(mixed $value): string
     {
-        if (! is_string($value) && ! is_numeric($value)) {
-            return '';
-        }
-        $allowed = implode('', array_map(fn ($t) => '<'.$t.'>', self::ALLOWED_TAGS));
-        $text = strip_tags((string) $value, $allowed);
-        $text = preg_replace('/<(\/?)('.implode('|', self::ALLOWED_TAGS).')\b[^>]*>/i', '<$1$2>', $text);
-
-        return trim(mb_substr((string) $text, 0, 4000));
+        return trim(mb_substr(SafeText::inline($value, self::ALLOWED_TAGS), 0, 4000));
     }
 }

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Panduan untuk siapa pun yang mengerjakan repo ini, manusia maupun agen AI (Claude, Codex, Cursor, Gemini). Baca bersama [DESIGN.md](DESIGN.md).
+Panduan untuk siapa pun yang mengerjakan repo ini, manusia maupun agen AI (Claude, Codex, Cursor, Gemini). Baca bersama [DESIGN.md](DESIGN.md). Alur tinjauan dan pengujian untuk manusia ada di [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Apa itu NYAKOLA
 
@@ -35,8 +35,10 @@ composer setup                        # pemasangan pertama
 php artisan migrate:fresh --seed      # isi ulang database lokal: modul resmi, bank soal, akun contoh
 composer dev                          # server + vite
 npm run build                         # setelah menambah kelas Tailwind baru di Blade
-php artisan test                      # ±15 detik; wajib lolos sebelum commit
+php artisan test                      # ±3 menit; wajib lolos sebelum commit. Lebih cepat bila kelas tes dijalankan paralel lewat --filter
 php artisan nyakola:bank-check        # periksa bank soal di database/data/bank
+php artisan nyakola:quality-check     # gerbang mutu isi modul; cara membaca: database/data/quality/README.md
+php artisan nyakola:slot-check        # 72 slot kurikulum dan akibat seeder pada tiap slot; hanya membaca. Lihat database/data/README.md
 python tools/normalize_packages.py resources/nyakola-sains-10   # samakan istilah paket modul
 node tools/studio_pass_sets.mjs       # nilai lulus misi; jalankan ulang bila rumus atau rentang misi paket berubah
 ```
@@ -49,9 +51,11 @@ Akun contoh (hanya bila `NYAKOLA_SEED_SAMPLES=true`, sandi `nyakola2026`): `sisw
 
 Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul → Cek awal → topik atau bab (materi, *Baca lebih dalam*, Studio, 5 soal latihan) → Evaluasi → Ujian Ketuntasan → uji ingatan.
 
-- **Modul topik** (`delivery = package`): 18 modul kelas 10 dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
+- **Modul topik** (`delivery = package`): 30 modul resmi (18 kelas 10 dan 12 kelas 11) dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
 - **Modul bab** (`delivery = native`): E11-05 Solar Cell dan E12-01 Battery Energy Storage. Bab dan studio lengkapnya ada di `learn/simulation.blade.php` dan `public/js/nyakola-studio-3d.js`. Keduanya tetap modul bab.
-- **Modul unggulan** (`is_flagship`): 20 modul resmi tim. Adegannya khusus, nilai lulus misinya diperiksa server, dan ada video pengiring atau Panduan Aru. **Disusun mentor**: modul biasa dari Studio Modul. Keduanya memakai mesin dan tampilan yang sama; bedanya ada di penanda `<x-module-tier>` dan di pemeriksaan misi.
+- **Modul unggulan** (`is_flagship`): 32 modul resmi tim (30 modul topik dan 2 modul bab). Adegannya khusus, nilai lulus misinya diperiksa server, dan ada video pengiring atau Panduan Aru. **Disusun mentor**: modul biasa dari Studio Modul. Keduanya memakai mesin dan tampilan yang sama; bedanya ada di penanda `<x-module-tier>` dan di pemeriksaan misi.
+
+Targetnya 72 modul sesuai peta kurikulum; 40 belum diproduksi (kelas 11: S11-02–09, E11-01–04, E11-06, E11-07; kelas 12: semua kecuali E12-01).
 
 ## Peta kode
 
@@ -67,13 +71,18 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 | Langkah berikutnya | `app/Services/LearningJourney.php` (satu-satunya sumber) |
 | Progres | `app/Services/PackageProgressService.php` (modul topik), `user_module_progress` |
 | Bank soal dan ujian | `database/data/bank/*.json` + `README.md`, `BankImporter.php`, `AssessmentService.php`, `EssayGrader.php`, `QuestionGenerator.php`, `resources/views/assess/*` |
+| Gerbang mutu isi | `app/Services/Quality/*`, garis dasar `database/data/quality/baseline.json`, `tests/Feature/QualityGateTest.php` |
 | Penguasaan per topik | `AdaptiveMasteryService.php` (satu-satunya penulis `user_topic_masteries`), `app/Support/TopicMap.php`, `app/Support/Confidence.php` |
 | Gamifikasi | `Gamification.php`, `TetesEvent`, `UserBadge`, `LearningDay` |
 | Profil, Papan Pekan, pendamping | `ProfileController.php`, `resources/views/profile/*` |
 | Privasi | `resources/views/privasi.blade.php`, `users.privacy_consent_at`, `ProfileController::{exportData,destroy}`. Tabel baru berisi data per siswa masuk ke `ProfileController::PERSONAL_TABLES` dan diberi `cascadeOnDelete` ke `users` |
 | Ruang Bersama | `StudySessionController.php`, `resources/views/sessions/*`, `config/nyakola.php` (`meet_domain`) |
 | Balai Karsa | `ForumController.php`, `resources/views/forum/*` |
-| Panel admin | `AdminController.php`, `resources/views/admin/dashboard.blade.php` (terbit hanya lewat `approveModule` + `ModuleReadiness`) |
+| Panel admin | `AdminController.php`, `resources/views/admin/dashboard.blade.php` (terbit hanya lewat `approveModule` + `ModuleReadiness::gaps` + pernyataan tinjauan admin) |
+| Slot dan arsip | `CurriculumSeeder::slotConflict`, `SlotAudit.php` (`nyakola:slot-check`), `ModuleArchive.php` (arsipkan dan kembalikan draf), `Module::isArchived`, slot yang dicadangkan `CurriculumSeeder::RESERVED`, `database/data/README.md` |
+| Revisi dan kepemilikan modul mentor | `ModuleRevision.php` (salinan, beda, terbit, batal), `ModuleHistory.php` (riwayat, penyusun asal, alih kepemilikan), `Module::{isRevision,editBlock,internal}`, `mentor/partials/{revision-changes,module-history}.blade.php` |
+| Server | `DOCKER.md`, `compose.yaml` (volume `nyakola_module_files` untuk `storage/app/modules`), `docker/entrypoint.sh` |
+| Teks aman | `app/Support/SafeText.php` (`plain` untuk `{{ }}`/`x-text`, `inline` untuk HTML mentah dan pesan siswa) |
 | Studio Modul (mentor) | `ModuleStudioController.php`, `ModuleReadiness.php`, `ExtraMaterial.php`, `resources/views/mentor/studio*.blade.php`, `resources/module-kit/` |
 | Halaman galat | `resources/views/errors/*` (403/404/419/429 memakai `errors/partials/body`; 500/503 berdiri sendiri) |
 | Personalisasi | `app/Support/LearnerProfile.php`, `OnboardingController.php` |
@@ -97,11 +106,18 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 1. Mentor memilih slot kurikulum di **Studio Modul** (`/mentor/studio/baru`), mengisi identitas, dan memilih ilustrasi.
 2. Paket HTML disusun dengan `resources/module-kit/MASTER_PROMPT_NYAKOLA.txt` (bagian *STANDAR PLATFORM*), lalu diunggah. `PackageInspector` memeriksa struktur dan fungsi jembatan; `PackageImporter` menulis satu bab per topik dan soal paket.
 3. Materi pendalaman (langkah 2) dan bank soal (langkah 3, *Impor banyak soal*, ≥70 soal tambahan, ≥30% HOTS, ≥5 uraian) diunggah di Studio Modul. Untuk modul resmi, berkasnya ditaruh di `extra/<berkas>.json` dan `database/data/bank/<KODE>.json`, lalu diperiksa dengan `php artisan nyakola:bank-check <KODE>`.
-4. Ajukan. Admin hanya bisa menerbitkan bila semua syarat wajib `ModuleReadiness` terpenuhi, termasuk *Studio tiap topik lengkap*.
+4. Ajukan. Untuk modul mentor, bank ≥100 soal, ≥30% HOTS, ≥5 uraian, ≥3 bentuk soal, materi pendalaman, dan studio tiap topik semuanya wajib. Admin menerbitkan setelah semua terpenuhi **dan** menyatakan sudah meninjau isinya. Modul bab buatan mentor tidak bisa terbit. Sesudah terbit, mentor hanya bisa mengubahnya lewat **revisi** yang ditinjau admin; versi terbit dan progres siswa tidak berubah sebelum disetujui.
 5. Untuk modul resmi yang ikut repo: daftarkan di `CurriculumSeeder::PACKAGES`, jalankan `node tools/studio_pass_sets.mjs resources/<folder>`, lalu `php artisan test --filter=TopicMissionTest`. Langkah adegan, label, dan video ada di skill [`nyakola-studio`](.claude/skills/nyakola-studio/SKILL.md).
 
 ## Jebakan yang sudah pernah terjadi
 
+- `strip_tags()` memotong teks sesudah `<=` atau `<3`. Pakai `SafeText` untuk soal, materi, dan pesan siswa.
+- Relasi ke `modules` memakai `cascadeOnDelete`, jadi menghapus baris modul ikut menghapus bab, soal, dan progres siswa. Draf disingkirkan lewat `ModuleArchive`; modul terbit diubah lewat `ModuleRevision`.
+- Data pengelolaan modul (arsip, revisi, riwayat, penyusun asal, pengajuan) ada di `simulation_config_json`. Buang kunci `Module::INTERNAL_CONFIG` sebelum mengirim kolom itu ke browser, dan jangan menimpa kolomnya utuh.
+- `User::where(...)->delete()` dan SQL langsung melewati pencatatan penyusun modul. Hapus akun lewat `$user->delete()`.
+- `docker compose down -v` menghapus database dan unggahan mentor.
+- Galat di `CurriculumSeeder` membuat server gagal menyala saat deploy. Jalankan `nyakola:slot-check` terhadap database tujuan lebih dulu.
+- Draf Mikrohidro (EBT-03) adalah arsip rujukan. Modul resmi E11-07 memakai baris sendiri, dan slotnya ada di `RESERVED` sampai paketnya terdaftar di `PACKAGES`.
 - Layout membaca `$title` untuk judul tab. Judul halaman dikirim controller sebagai data `title`; `@section('title')` tidak dibaca. Variabel loop di view bernama lain (`$topicName`), karena `@foreach(... as $title)` menimpa judul tab.
 - Blade: pakai blok `@php ... @endphp`. Direktif yang menempel pada kata (`misi@if`) tidak dikenali; beri spasi sebelum `@`.
 - Tailwind: `hidden` bersama `inline-flex` saling menimpa. Untuk elemen yang ditampilkan lewat JS, pakai `style="display:none"`. Kelas baru tidak muncul sebelum `npm run build`.

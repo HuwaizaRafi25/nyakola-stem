@@ -131,12 +131,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Itu aksi motor.",
+      "Memutar poros butuh motor. ADC bekerja pada sinyal, jauh sebelum ada gerakan.",
       "",
-      "Itu fungsi memori.",
-      "Konversi data bukan pasokan daya."
+      "Memori menyimpan data yang sudah berbentuk angka. ADC bekerja satu langkah sebelumnya.",
+      "Energi datang dari catu daya. Mengubah bentuk informasi tidak menambah energi."
     ],
-    "exp": "Keluaran berupa bilangan."
+    "exp": "ADC membaca tegangan yang berubah halus, lalu menuliskannya sebagai bilangan bulat."
   },
   {
     "id": "TL301",
@@ -152,11 +152,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Menghubungkan jalur.",
-      "Menunjukkan keadaan.",
-      "Membaca kondisi."
+      "Konektor hanya menghubungkan jalur listrik. Ia tidak menafsirkan perintah.",
+      "LED menampilkan hasil keputusan. Keputusannya sendiri dibuat di bagian lain.",
+      "Sensor mengirim keadaan lingkungan ke papan. Instruksi program dijalankan setelah data itu masuk."
     ],
-    "exp": "Pemroses mengeksekusi instruksi."
+    "exp": "Pemroses membaca instruksi program satu per satu lalu menjalankannya. Memori hanya menyimpannya."
   },
   {
     "id": "TL310",
@@ -171,12 +171,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Berulang.",
+      "Bagian ini dijalankan berkali-kali, sehingga nilai awal akan terus ditimpa. Cari bagian yang berjalan sekali.",
       "",
-      "Terlambat.",
-      "Tidak menyiapkan nilai."
+      "Saat hasil akhir muncul, nilai awal sudah telanjur dipakai. Penyiapan harus terjadi lebih dulu.",
+      "Jeda hanya menunggu. Ia tidak mengisi variabel dengan nilai awal."
     ],
-    "exp": "Dilakukan sebelum pengulangan."
+    "exp": "Keadaan awal cukup diatur sekali sebelum pengulangan. Bila ditaruh di dalamnya, nilainya terus kembali ke awal."
   },
   {
     "id": "TL311",
@@ -191,12 +191,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Tegangan.",
+      "Volt mengukur tegangan. Hertz berkaitan dengan pengulangan dalam waktu.",
       "",
-      "Itu durasi.",
-      "Informasi."
+      "Milidetik menyatakan lama kejadian. Hertz menghitung berapa kali kejadian berulang.",
+      "Bit adalah satuan informasi. Hertz tidak menyebut isi data, hanya kekerapannya."
     ],
-    "exp": "Satuan frekuensi."
+    "exp": "Hertz menghitung banyak siklus dalam satu sekon. Satu hertz berarti satu siklus tiap sekon."
   },
   {
     "id": "TL320",
@@ -211,12 +211,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Ditahan.",
-      "Tepi turun.",
-      "Dilepas.",
+      "Sinyal tinggi yang bertahan berarti tombol sedang ditahan. Tepi hanya ada saat nilainya berubah.",
+      "Memang ada perubahan, tetapi arahnya turun. Bayangkan grafiknya bergerak ke atas.",
+      "Tidak ada yang berubah di antara dua sampel ini. Tombol masih dilepas.",
       ""
     ],
-    "exp": "Perubahan ke keadaan tinggi."
+    "exp": "Tepi naik adalah saat masukan berubah dari rendah ke tinggi, bukan selama masukannya tinggi."
   }
 ];
 const LESSONS = [
@@ -314,12 +314,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Kode maksimum.",
-          "Dua pangkat empat.",
+          "Itu kode terbesarnya. Karena kode dimulai dari 0, banyaknya lebih satu.",
+          "16 cukup untuk empat bit. Setiap tambahan bit menggandakan jumlahnya.",
           "",
-          "Banyak bit."
+          "Itu banyak bitnya. Tiap bit punya dua kemungkinan, jadi hitung hasil kali kemungkinannya."
         ],
-        "exp": "Dua pangkat delapan."
+        "exp": "Setiap bit punya dua kemungkinan, jadi delapan bit punya 2⁸ = 256 kombinasi."
       },
       {
         "id": "TL303",
@@ -334,12 +334,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Jumlah kode.",
+          "Itu banyak kodenya. Kode pertama adalah 0, jadi kode terakhir mundur satu.",
           "",
-          "Dua pangkat tiga.",
-          "Banyak bit."
+          "8 adalah banyak kode untuk tiga bit. Hitung untuk empat bit, lalu mundur satu.",
+          "Itu banyak bitnya. Tuliskan keempat bit bernilai 1, lalu ubah ke desimal."
         ],
-        "exp": "16 kode mulai nol."
+        "exp": "Empat bit memberi 16 kode. Karena mulai dari 0, kode terbesarnya 15."
       },
       {
         "id": "TL304",
@@ -354,12 +354,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Batas bawah.",
-          "Di luar kode.",
+          "Kode nol muncul saat masukannya 0 V. Di sini masukan berada di ujung lainnya.",
+          "Ada 256 kode, tetapi penomorannya mulai dari 0. Kode terakhir tidak sampai angka itu.",
           "",
-          "Itu tegangan."
+          "5 adalah tegangannya. Konverter mengeluarkan kode, bukan volt."
         ],
-        "exp": "Masukan tepat acuan."
+        "exp": "Masukan 5 V sama dengan acuannya, jadi konverter memberi kode tertinggi, yaitu 255."
       },
       {
         "id": "TL305",
@@ -374,12 +374,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tidak ada perintah berkedip.",
-          "Kode sah.",
+          "Tidak ada perintah berkedip pada aturan ini. Keluarannya hanya nyala atau padam.",
+          "152 masih berada di rentang kode 0 sampai 255. Bandingkan saja dengan ambang.",
           "",
-          "Belum mencapai batas."
+          "Ambang studio 153, dan kode ini kurang satu. Hampir sampai tetap belum memenuhi syarat."
         ],
-        "exp": "152 kurang dari 153."
+        "exp": "Lampu menyala mulai kode 153. Kode 152 masih kurang satu, jadi lampunya padam."
       },
       {
         "id": "TL306",
@@ -394,12 +394,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "LED setelah konversi.",
-          "Tidak menjelaskan pemetaan.",
-          "Tidak harus.",
+          "LED bekerja setelah kode terbentuk. Kerusakannya tidak bisa membuat dua kode sama.",
+          "Memori menyimpan hasil konversi. Penyebabnya ada saat tegangan dipetakan ke kode.",
+          "Soal menyebut tegangannya berdekatan, bukan sama. Ingat bahwa satu kode mewakili satu rentang tegangan.",
           ""
         ],
-        "exp": "Pembulatan menyatukan nilai berdekatan."
+        "exp": "Satu kode mewakili rentang tegangan yang sempit. Dua tegangan di rentang yang sama mendapat kode yang sama."
       }
     ]
   },
@@ -497,12 +497,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Belum dikonversi.",
-          "Satu tik 100.",
+          "Tiga adalah banyak tiknya. Kalikan dengan lama satu tik di studio.",
+          "Satu tik kamu anggap 10 ms. Cek kembali lama satu tik.",
           "",
-          "Satu tik bukan sekon."
+          "Satu tik kamu anggap satu detik. Tik studio sepuluh kali lebih singkat."
         ],
-        "exp": "3 × 100."
+        "exp": "Satu tik Studio 100 ms, jadi tiga tik 300 ms."
       },
       {
         "id": "TL313",
@@ -517,12 +517,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Itu angka durasi.",
-          "Faktor sepuluh.",
-          "Belum konversi.",
+          "Itu angka periodenya dalam milidetik. Hitung berapa periode yang muat dalam 1.000 ms.",
+          "Hasilnya sepuluh kali terlalu besar. Periksa letak koma saat mengubah ms ke sekon.",
+          "1 dibagi 125 dihitung tanpa mengubah satuan. Ubah 125 ms ke sekon dulu.",
           ""
         ],
-        "exp": "1000/125."
+        "exp": "f = 1/T = 1000 ms : 125 ms = 8 siklus tiap sekon."
       },
       {
         "id": "TL314",
@@ -537,12 +537,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Baru satu.",
-          "Salah membagi.",
+          "Itu baru satu periode. Ada dua belas yang berurutan.",
+          "Kamu membagi 12 dengan 0,5. Tiap periode menyumbang setengah sekon, jadi hasilnya lebih kecil dari 12.",
           "",
-          "Periode bukan satu."
+          "Tiap periode kamu anggap satu sekon. Perhatikan lama yang tertulis."
         ],
-        "exp": "12 × 0,5."
+        "exp": "Waktu total = banyak periode × lama satu periode = 12 × 0,5 = 6 s."
       },
       {
         "id": "TL315",
@@ -558,11 +558,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Lebih dari cap.",
-          "Menggandakan.",
-          "Cap pertama belum membentuk selang."
+          "Selang selalu berada di antara dua cap. Jumlahnya tidak mungkin melebihi banyak cap.",
+          "Setiap cap kamu anggap punya dua selang sendiri. Satu selang dipakai bersama oleh dua cap yang bersebelahan.",
+          "Cap pertama belum punya pendahulu, jadi belum membentuk selang. Gambarlah tujuh titik dan hitung jaraknya."
         ],
-        "exp": "Pasangan berurutan berjumlah n−1."
+        "exp": "Selang terletak di antara dua cap waktu. Tujuh cap mempunyai enam celah."
       },
       {
         "id": "TL316",
@@ -577,12 +577,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Sinyal bisa berubah.",
-          "Sampel terbatas.",
-          "Data tidak membuktikan.",
+          "Sinyal bisa naik dan turun di antara dua pembacaan. Jeda 100 ms cukup panjang untuk itu.",
+          "Sampel hanya memotret dua saat. Apa yang terjadi di antaranya tidak terekam.",
+          "Tidak ada sampel tinggi yang menjadi bukti. Mungkin terjadi berbeda dengan pasti terjadi.",
           ""
         ],
-        "exp": "Tidak ada pengukuran di tengah."
+        "exp": "Program hanya melihat keadaan pada 0 dan 100 ms. Pulsa 20–40 ms terjadi saat tidak ada pembacaan."
       }
     ]
   },
@@ -680,12 +680,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Penyimpan.",
-          "Variabel.",
-          "Masukan.",
+          "Memori hanya menyimpan nilai targetnya. Untuk bergerak dibutuhkan komponen yang mengubah perintah menjadi putaran.",
+          "Penghitung adalah variabel dalam program. Ia menentukan keputusan, tetapi tidak menggerakkan palang.",
+          "Tombol memberi masukan kepada program. Gerakan muncul di sisi keluaran.",
           ""
         ],
-        "exp": "Servo bertugas mengatur posisi."
+        "exp": "Servo menerima perintah sudut lalu memutar porosnya ke posisi itu."
       },
       {
         "id": "TL322",
@@ -700,12 +700,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Jumlah bukan sudut.",
-          "Sudut tidak sebanding tekanan.",
+          "Empat adalah banyak tekanannya. Program membandingkannya dengan syarat, lalu memilih sudut.",
+          "Tiap tekanan kamu anggap menambah 30°. Target studio hanya punya dua keadaan.",
           "",
-          "Hitungan melewati dua."
+          "Target ini berlaku saat hitungan belum mencapai syarat. Bandingkan empat dengan tiga."
         ],
-        "exp": "Ambang telah tercapai."
+        "exp": "Palang terbuka mulai tiga tekanan. Empat sudah melewati batas itu, jadi targetnya 90°."
       },
       {
         "id": "TL323",
@@ -720,12 +720,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Nilai awal diabaikan.",
+          "Itu hanya tambahan barunya. Nilai yang sudah tersimpan ikut dihitung.",
           "",
-          "Hitungan berlebih.",
-          "Tidak diperbarui."
+          "Ada satu hitungan lebih. Mulai dari 1, lalu naik sekali untuk tiap tekanan.",
+          "Itu nilai sebelum tombol ditekan. Setiap tekanan bersih menambahnya."
         ],
-        "exp": "Tambah dua kejadian."
+        "exp": "Hitungan awal 1 ditambah dua tekanan menjadi 3. Hitungan awal tidak dihapus."
       },
       {
         "id": "TL324",
@@ -740,12 +740,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Itu tingkat, bukan tepi.",
+          "Satu adalah tingkat sinyal saat ini. Tepi menanyakan apakah sinyal baru saja berubah.",
           "",
-          "Bukan pengurangan.",
-          "Jumlah dua sampel."
+          "Tidak ada nilai negatif di sini. e hanya menandai ada atau tidaknya tepi naik.",
+          "Kedua sampel kamu jumlahkan. Tepi membandingkan yang lama dengan yang baru."
         ],
-        "exp": "Tidak ada perubahan."
+        "exp": "Tepi naik memerlukan perubahan dari 0 ke 1. Di sini kedua sampelnya sama."
       },
       {
         "id": "TL325",
@@ -760,12 +760,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Mengabaikan reset.",
+          "Itu target sebelum diatur ulang. Setelah reset, hitungannya kembali ke awal.",
           "",
-          "Di luar model.",
-          "Percobaan baru."
+          "Studio tidak memakai sudut ini. Targetnya hanya tegak atau mendatar.",
+          "Lama menahan tombol tidak dihitung, hanya tepinya. Lagi pula, reset memulai percobaan dari awal."
         ],
-        "exp": "Penghitung kembali nol."
+        "exp": "Atur ulang mengembalikan hitungan ke nol. Karena kurang dari tiga, targetnya kembali 0°."
       }
     ]
   }
@@ -784,12 +784,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Acuan tidak dibagi dua.",
-      "Mengabaikan acuan.",
+      "Kode menjadi dua kali bila acuannya dibagi dua. Dari 5 ke 4 V perubahannya lebih kecil.",
+      "102 adalah kode untuk acuan 5 V. Pembaginya sekarang berbeda, jadi hitung ulang.",
       "",
-      "Penyebut lebih kecil."
+      "Acuan berada di penyebut. Penyebut yang mengecil membuat hasil baginya bergerak ke arah lain."
     ],
-    "exp": "Fraksi masukan terhadap acuan naik."
+    "exp": "Kode bergantung pada masukan dibagi acuan. 2/4 lebih besar dari 2/5, jadi kodenya naik."
   },
   {
     "id": "TL308",
@@ -805,11 +805,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Perubahan teratur mengarah ke batas.",
-      "Seharusnya aktif juga di 153.",
-      "154 tak aktif."
+      "Lampu berubah teratur tepat di antara dua kode. Itu tanda ada perbandingan yang bekerja.",
+      "Dengan syarat ini, kode 153 seharusnya sudah menyala. Padahal lampunya masih padam.",
+      "Dengan syarat ini, lampu menyala pada kode kecil dan padam pada 154. Pengamatannya sebaliknya."
     ],
-    "exp": "Kesamaan terabaikan."
+    "exp": "Syarat \"lebih dari 153\" menolak 153 itu sendiri. Seharusnya dipakai \"minimal 153\"."
   },
   {
     "id": "TL309",
@@ -824,12 +824,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Bit tidak menghapus bias.",
+      "Langkah yang lebih halus tidak menghapus bias atau derau. Kedekatan dengan acuan harus diukur.",
       "",
-      "Bit menentukan kode.",
-      "Bisa saja lebih akurat."
+      "Banyak bit menentukan banyaknya kode, jadi berkaitan langsung dengan resolusi. Yang belum tentu adalah hal lain.",
+      "Alat 12 bit bisa saja memang lebih akurat. Klaimnya belum terbukti, bukan pasti keliru."
     ],
-    "exp": "Bias masih mungkin."
+    "exp": "Bit tambahan membuat langkahnya lebih halus. Bias sensor atau acuan yang keliru tetap bisa membuat hasilnya salah."
   },
   {
     "id": "TL317",
@@ -845,11 +845,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Justru menambah.",
-      "Jeda disebutkan.",
-      "Tidak ada data tegangan."
+      "Waktu membaca ikut menambah panjang satu putaran. Jumlahkan 40 dan 60 ms.",
+      "Jeda 60 ms disebut berjalan. Cari bagian waktu lain yang belum terhitung.",
+      "Tidak ada data tegangan di soal. Penjelasannya sudah tersedia pada durasi pekerjaannya."
     ],
-    "exp": "Total periode 100 ms."
+    "exp": "Satu putaran memakan 40 + 60 = 100 ms, jadi lajunya 10 Hz, bukan 1000/60 Hz."
   },
   {
     "id": "TL318",
@@ -864,12 +864,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Respons melambat.",
+      "Jeda yang lebih panjang membuat tombol makin lama tidak dibaca. Yang diinginkan adalah tidak menahan program.",
       "",
-      "Tujuan gagal.",
-      "Tombol terlewat."
+      "Tanpa pembacaan tombol, permintaannya sendiri tidak terpenuhi. Kedua tugas harus tetap hidup.",
+      "Saat semua tugas berhenti, tekanan tombol ikut terlewat. Cari cara menunggu tanpa berhenti."
     ],
-    "exp": "Tidak menahan alur."
+    "exp": "Jeda yang menahan program membuat tombol terlewat. Dengan memeriksa jam, kedua tugas bisa bergantian."
   },
   {
     "id": "TL319",
@@ -884,12 +884,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Selang kedua 200.",
-      "Cap tersedia.",
-      "Hanya satu selang.",
+      "Dari 100 ke 300 ms jaraknya bukan 100. Hitung ketiga selang satu per satu.",
+      "Cap waktunya sudah tersedia. Kurangkan cap yang berurutan.",
+      "Hanya satu selang yang bernilai 200 ms. Periksa dua selang lainnya.",
       ""
     ],
-    "exp": "100, 200, 100."
+    "exp": "Selangnya 100, 200, dan 100 ms. Selang tengah dua kali lebih lama dari yang lain."
   },
   {
     "id": "TL326",
@@ -904,12 +904,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Hitungan terpisah dari ambang.",
+      "Hitungannya nol, jadi ambang apa pun belum sempat diuji. Masalahnya terjadi sebelum itu.",
       "",
-      "Keluaran tidak menentukan masukan.",
-      "Kesalahan urutan tetap ada."
+      "Sudut servo adalah keluaran. Ia tidak memengaruhi cara program membaca tombol.",
+      "Menahan lebih singkat pun tidak menolong. Lihat nilai lama tepat saat perbandingan dilakukan."
     ],
-    "exp": "Perubahan kehilangan acuan."
+    "exp": "Setelah disalin, nilai lama selalu sama dengan nilai baru. Tepi harus diperiksa sebelum nilai lama diperbarui."
   },
   {
     "id": "TL327",
@@ -924,12 +924,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Pola cepat justru terbaca.",
+      "Jeda yang sangat panjang justru melewatkan perubahan cepat. Di sini perubahan cepatnya terekam.",
       "",
-      "Tidak menjelaskan pola.",
-      "Tidak membentuk tepi."
+      "Beban servo berada di sisi keluaran. Pola ini muncul di masukan.",
+      "Ambang hanya membandingkan hitungan. Ia tidak menghasilkan urutan 0 dan 1 pada tombol."
     ],
-    "exp": "Ada dua tepi naik."
+    "exp": "Pola itu mempunyai dua perubahan 0 ke 1. Kontak tombol memantul sebelum benar-benar menempel."
   },
   {
     "id": "TL328",
@@ -944,12 +944,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Tidak mengukur hasil.",
-      "Tidak relevan.",
-      "Tidak terkait.",
+      "Nama tombol tidak memberi tahu posisi palang. Cari data dari sisi penggeraknya.",
+      "Warna kotak tidak memengaruhi gerakan. Kamu perlu membandingkan perintah dengan keadaan nyata.",
+      "Data ini tidak berhubungan dengan alat. Cari pengukuran yang menunjukkan di mana gerakan terhenti.",
       ""
     ],
-    "exp": "Bandingkan perintah dengan respons fisik."
+    "exp": "Perintah 90° belum menunjukkan palang sudah bergerak. Bandingkan dengan sudut yang benar-benar terukur."
   },
   {
     "id": "TL329",
@@ -964,12 +964,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Jadwal sudah menjelaskan.",
-      "Sampel rendah.",
+      "Penghitung hanya bekerja bila ada tepi yang terbaca. Jadwal pembacaan sudah cukup menjelaskan kejadian ini.",
+      "Kedua pembacaan bernilai rendah. Kalau tombol selalu aktif, pembacaannya akan tinggi.",
       "",
-      "Tidak ada perubahan teramati."
+      "Tepi turun butuh sampel tinggi sebelumnya. Yang terbaca hanya rendah dan rendah."
     ],
-    "exp": "Peralihan tak terlihat."
+    "exp": "Program hanya melihat saat sampel diambil. Bila kedua sampelnya rendah, tekanan di antaranya tidak terlihat."
   }
 ];
 const ARU_SCRIPTS = [

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
+use App\Support\SafeText;
 use Illuminate\Support\Str;
 
 /**
@@ -105,7 +106,7 @@ class QuestionGenerator
     public function validate(array $q): ?array
     {
         $type = (string) ($q['type'] ?? '');
-        $stem = trim(strip_tags((string) ($q['stem'] ?? '')));
+        $stem = SafeText::plain($q['stem'] ?? '');
         if (! isset(self::TYPE_SPEC[$type]) || mb_strlen($stem) < 12) {
             return null;
         }
@@ -119,8 +120,8 @@ class QuestionGenerator
                 }
                 $options[] = [
                     'key' => (string) ($o['key'] ?? ''),
-                    'text' => trim(strip_tags((string) $o['text'])),
-                    'why' => trim(strip_tags((string) ($o['why'] ?? ''))),
+                    'text' => SafeText::plain($o['text']),
+                    'why' => SafeText::plain($o['why'] ?? ''),
                 ];
             }
             $keys = array_column($options, 'key');
@@ -168,7 +169,7 @@ class QuestionGenerator
             'stem' => $stem,
             'options_json' => $options ?: null,
             'answer_json' => $answer,
-            'explanation' => trim(strip_tags((string) ($q['explanation'] ?? ''))),
+            'explanation' => SafeText::plain($q['explanation'] ?? ''),
             'concept_tag' => Str::limit(trim((string) ($q['concept'] ?? '')), 78, '') ?: null,
             'cognitive_level' => preg_match('/^C[1-6]$/', $level) ? $level : null,
             'is_hots' => (bool) ($q['hots'] ?? in_array($level, ['C4', 'C5', 'C6'], true)),

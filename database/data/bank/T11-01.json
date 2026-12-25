@@ -12,11 +12,11 @@
       "o": [
         [
           "Isi layar",
-          "Cetakan tak otomatis dikirim."
+          "Teks di layar berasal dari print. Pemanggil hanya menerima apa yang dikirim oleh return."
         ],
         [
           "Selalu 0",
-          "Nol harus dikembalikan eksplisit."
+          "Nol adalah angka yang harus dikirim secara tertulis. Tanpa return, Python memakai penanda khusus untuk \"tidak ada nilai\"."
         ],
         [
           "None",
@@ -31,11 +31,11 @@
       "c": "T1-duanota",
       "q": "Harga pesanan mengikuti 3n+2 ribu. Berapa total dua nota untuk satu dan empat buku?",
       "a": "B",
-      "e": "5 + 14 = 19 ribu.",
+      "e": "Nota pertama 3 × 1 + 2 = 5 dan nota kedua 3 × 4 + 2 = 14. Totalnya 19 ribu.",
       "o": [
         [
           "15 ribu",
-          "Kedua biaya tetap terlewat."
+          "Lima buku kamu kalikan tiga, tetapi biaya tetapnya hilang. Ada dua nota, jadi hitung tiap nota lengkap."
         ],
         [
           "19 ribu",
@@ -43,7 +43,7 @@
         ],
         [
           "17 ribu",
-          "Ini harga satu nota gabungan."
+          "Ini harga bila kelima buku ada dalam satu nota. Dua nota menanggung biaya tetap dua kali."
         ]
       ]
     },
@@ -54,15 +54,15 @@
       "c": "T1-tetap",
       "q": "Fungsi linier biaya memberi 11 untuk tiga barang dan 17 untuk lima. Tentukan komponen tetap.",
       "a": "C",
-      "e": "Laju 6/2 = 3, sisa 11 − 9 = 2.",
+      "e": "Tarif per barang (17 − 11)/2 = 3. Komponen tetapnya 11 − 3 × 3 = 2.",
       "o": [
         [
           "3",
-          "Ini laju per barang."
+          "Ini tambahan biaya per barang, yaitu 6 dibagi 2. Kurangkan bagian itu dari salah satu tagihan."
         ],
         [
           "6",
-          "Ini beda dua tagihan."
+          "Ini selisih kedua tagihan untuk dua barang tambahan. Cari dulu biaya per barang."
         ],
         [
           "2",
@@ -81,7 +81,7 @@
       "o": [
         [
           "Mengembalikan jumlah",
-          "Itu hasil langsung."
+          "Mengirim nilai lewat return adalah tugas utama fungsi. Efek samping mengubah sesuatu di luar fungsi."
         ],
         [
           "Menambahkan baris ke berkas",
@@ -89,7 +89,7 @@
         ],
         [
           "Membaca parameter lokal",
-          "Tidak mengubah lingkungan."
+          "Membaca masukan tidak meninggalkan jejak apa pun di luar. Cari tindakan yang mengubah keadaan luar."
         ]
       ]
     },
@@ -100,11 +100,11 @@
       "c": "T1-urutan",
       "q": "Fungsi selisih(a,b) memberi a−b. Pilih pemanggilan yang menghasilkan −3.",
       "a": "B",
-      "e": "Argumen pertama dikurangi kedua.",
+      "e": "Argumen pertama dikurangi argumen kedua: 4 − 7 = −3. Urutan argumen menentukan tandanya.",
       "o": [
         [
           "selisih(7,4)",
-          "Urutan memberi positif."
+          "Argumen pertama menjadi a. Dengan urutan ini hasilnya positif tiga."
         ],
         [
           "selisih(4,7)",
@@ -112,7 +112,7 @@
         ],
         [
           "selisih(3,3)",
-          "Kedua argumen sama."
+          "Dua argumen yang sama selalu berselisih nol. Kamu butuh b yang lebih besar daripada a."
         ]
       ]
     },
@@ -123,7 +123,7 @@
       "c": "T1-cakupan",
       "q": "Fungsi ongkir membaca tarif global yang berubah. Pengujian paling mudah diulang jika apa dilakukan?",
       "a": "A",
-      "e": "Ketergantungan menjadi masukan eksplisit.",
+      "e": "Bila tarif menjadi parameter, setiap tes menentukan sendiri nilainya dan hasilnya bisa diulang.",
       "o": [
         [
           "Berikan tarif sebagai parameter",
@@ -131,11 +131,11 @@
         ],
         [
           "Uji hanya malam hari",
-          "Waktu tidak menjamin tarif sama."
+          "Tarif global bisa berubah kapan saja, juga pada malam hari. Tes yang bisa diulang harus mengendalikan sendiri masukannya."
         ],
         [
           "Tambahkan print",
-          "Tidak mengendalikan tarif."
+          "print membantu melihat tarif, tetapi tidak menetapkannya. Hasil tes tetap bergantung pada nilai luar."
         ]
       ]
     },
@@ -146,11 +146,11 @@
       "c": "T1-rantai",
       "q": "Jika diskon(x) memberi 0,8x dan kirim(x) memberi x+5, berapa kirim(diskon(50))?",
       "a": "B",
-      "e": "Diskon menghasilkan 40 kemudian tambah 5.",
+      "e": "diskon(50) = 40, lalu kirim(40) = 40 + 5 = 45.",
       "o": [
         [
           "44",
-          "Ongkir terkena diskon jika urutan dibalik."
+          "Ongkir kamu tambahkan sebelum diskon, sehingga ikut terpotong. Lihat fungsi mana yang ada di dalam kurung."
         ],
         [
           "45",
@@ -158,7 +158,7 @@
         ],
         [
           "40",
-          "Ongkir belum masuk."
+          "Diskonnya sudah benar, tetapi kirim belum dikenakan. Hasil diskon masih harus diteruskan."
         ]
       ]
     },
@@ -177,11 +177,11 @@
         ],
         [
           "Kurang banyak warna",
-          "Warna tak memengaruhi tes."
+          "Warna laporan tidak ikut membandingkan nilai. Pikirkan dari mana angka harapannya berasal."
         ],
         [
           "Masukan pasti nol",
-          "Masukan bebas."
+          "Masukan apa pun akan lolos, bukan hanya nol. Kedua sisi perbandingan memakai sumber yang sama."
         ]
       ]
     },
@@ -192,11 +192,11 @@
       "c": "T1-namaarg",
       "q": "Saat memanggil biaya(jumlah), apakah parameter definisi harus bernama jumlah untuk argumen posisi?",
       "a": "B",
-      "e": "Argumen posisi mengikuti urutan.",
+      "e": "Argumen posisi dicocokkan menurut urutan, bukan menurut nama variabel di pemanggilnya.",
       "o": [
         [
           "Ya, nama harus identik",
-          "Nama lokal bisa berbeda."
+          "Nama di dalam fungsi berlaku lokal. Pemanggil boleh memakai nama lain, bahkan angka langsung."
         ],
         [
           "Tidak, nilai dipasangkan menurut posisi",
@@ -204,7 +204,7 @@
         ],
         [
           "Tidak boleh memakai variabel",
-          "Ekspresi bernilai sah."
+          "Variabel boleh menjadi argumen, sebab yang dikirim adalah nilainya. Perhatikan urutan penempatannya."
         ]
       ]
     },
@@ -215,11 +215,11 @@
       "c": "T1-jaga",
       "q": "Fungsi rasio(a,b) menghitung a/b. Pemeriksaan mana harus mendahului pembagian?",
       "a": "B",
-      "e": "Pembagi nol tidak didefinisikan.",
+      "e": "Pembagian dengan nol tidak terdefinisi, jadi b = 0 harus ditolak sebelum a/b dihitung.",
       "o": [
         [
           "Tolak a=b",
-          "Rasio satu sah."
+          "Bila a = b, hasilnya 1 dan itu sah. Cari keadaan yang membuat pembagian tidak terdefinisi."
         ],
         [
           "Tolak b=0",
@@ -227,7 +227,7 @@
         ],
         [
           "Tolak a=0",
-          "Pembilang nol sah untuk b tak nol."
+          "Nol dibagi bilangan lain tetap sah. Bahayanya ada di posisi yang berbeda."
         ]
       ]
     },
@@ -249,11 +249,11 @@
         ],
         [
           "Ambil tarif acak",
-          "Hasil sulit diulang."
+          "Tarif acak membuat hasil berubah tiap kali dijalankan. Tes butuh hasil yang bisa diperkirakan."
         ],
         [
           "Cetak saja",
-          "Pemanggil tidak menerima angka."
+          "Teks di layar sulit dibandingkan oleh tes. Fungsi perlu mengirim nilainya kepada pemanggil."
         ],
         [
           "Pisahkan input keyboard",
@@ -271,7 +271,7 @@
         "A",
         "C"
       ],
-      "e": "Periksa jenis nilai dan rentang.",
+      "e": "13 melewati batas 12, dan 1,5 bukan bilangan bulat. Rentang dan jenis nilai harus diperiksa keduanya.",
       "o": [
         [
           "13",
@@ -279,7 +279,7 @@
         ],
         [
           "12",
-          "Batas atas termasuk."
+          "Kata \"sampai 12\" berarti 12 ikut diterima. Cari yang melewatinya."
         ],
         [
           "1,5",
@@ -287,7 +287,7 @@
         ],
         [
           "1",
-          "Batas bawah termasuk."
+          "Satu adalah batas terkecil yang masih diizinkan. Uji nilai di luar batas atau yang tidak utuh."
         ]
       ]
     },
@@ -301,7 +301,7 @@
         "A",
         "B"
       ],
-      "e": "Gunakan sifat distributif.",
+      "e": "2(x + 1) = 2x + 2, sama dengan x + x + 2. Menulis 2x + 1 berarti lupa mengalikan angka satunya.",
       "o": [
         [
           "2x+2",
@@ -313,11 +313,11 @@
         ],
         [
           "2x+1",
-          "Konstanta harus ikut dikali."
+          "Untuk x = 1, bentuk soal bernilai 4, sedangkan ini 3. Pengali 2 mengenai kedua suku."
         ],
         [
           "x+2",
-          "Koefisien x salah."
+          "Untuk x = 1 hasilnya 3, bukan 4. Suku x juga harus ikut berlipat."
         ]
       ]
     },
@@ -339,11 +339,11 @@
         ],
         [
           "Keduanya dijumlah",
-          "Tidak ada operasi tambah."
+          "Tidak ada operasi yang menggabungkan 4 dan 9. return langsung mengakhiri fungsi."
         ],
         [
           "Hasil akhir 9",
-          "Eksekusi sudah keluar."
+          "Baris setelah return tidak pernah dijalankan. Nilai yang dikirim sudah ditentukan sebelumnya."
         ],
         [
           "Pemanggil menerima 4",
@@ -367,7 +367,7 @@
       "c": "T1-harga",
       "q": "Biaya tetap per nota harus dikalikan banyak buku di nota itu.",
       "a": "S",
-      "e": "Komponen tetap dihitung satu kali per nota."
+      "e": "Biaya tetap dibayar satu kali per nota, berapa pun banyak bukunya."
     },
     {
       "t": 0,
@@ -391,7 +391,7 @@
         "numeric": 12.0,
         "tolerance": 0.0001
       },
-      "e": "Konstanta saling meniadakan dan 4 × 3 = 12."
+      "e": "Yang berubah hanya bagian 4n. Kenaikannya 4 × 3 = 12, sedangkan angka 7 tetap."
     },
     {
       "t": 0,
@@ -406,7 +406,7 @@
         "numeric": 7.0,
         "tolerance": 0.0001
       },
-      "e": "Tambahkan 2 lalu bagi 5."
+      "e": "5x − 2 = 33, jadi 5x = 35 dan x = 7."
     },
     {
       "t": 0,
@@ -421,7 +421,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "Selisih 15 dibagi kenaikan 3."
+      "e": "Setiap pemanggilan menambah 3. Dari 2 ke 17 naik 15, jadi perlu 15/3 = 5 pemanggilan."
     },
     {
       "t": 0,
@@ -436,7 +436,7 @@
         "numeric": 3.0,
         "tolerance": 0.0001
       },
-      "e": "Panggilan dalam memberi 3, lalu 6 − 3 = 3."
+      "e": "h(2, 1) = 4 − 1 = 3. Lalu h(3, 3) = 6 − 3 = 3."
     },
     {
       "t": 0,
@@ -447,13 +447,13 @@
       "a": {
         "model_answer": "Rumus benar 3n+2 memberi 8. Kode memberi 12 karena biaya tetap ikut dikalikan tiga. Uji satu buku harus memberi 5.",
         "rubric": [
-          "Menulis rumus benar",
-          "Menghitung dua hasil",
-          "Menjelaskan kesalahan",
-          "Memberi tes"
+          "Menulis rumus benar 3n + 2",
+          "Menghitung kedua rumus untuk dua buku, yaitu 8 dan 12",
+          "Menjelaskan bahwa tanda kurung membuat biaya nota ikut dikalikan tiga",
+          "Memberi satu tes dengan masukan dan hasil yang diharapkan, misalnya n = 1 menghasilkan 5"
         ]
       },
-      "e": "Rumus benar 3n+2 memberi 8. Kode memberi 12 karena biaya tetap ikut dikalikan tiga. Uji satu buku harus memberi 5."
+      "e": "Tes regresi menyimpan kasus yang pernah gagal supaya kesalahan yang sama ketahuan lagi."
     },
     {
       "t": 0,
@@ -464,13 +464,13 @@
       "a": {
         "model_answer": "Terima jam bulat positif j, tolak lainnya. Kembalikan 5+2j dalam satuan biaya yang sama. Untuk j=1 hasil 7, untuk j=0 tolak.",
         "rubric": [
-          "Masukan dan domain",
-          "Nilai balik",
-          "Kasus sah",
-          "Penolakan"
+          "Menyebut masukan berupa bilangan bulat jam, minimal 1",
+          "Menulis nilai balik 5 + 2j beserta satuannya",
+          "Memberi satu uji sah lengkap dengan hasilnya",
+          "Memberi satu uji yang harus ditolak beserta alasannya"
         ]
       },
-      "e": "Terima jam bulat positif j, tolak lainnya. Kembalikan 5+2j dalam satuan biaya yang sama. Untuk j=1 hasil 7, untuk j=0 tolak."
+      "e": "Kontrak yang jelas menyebut masukan yang diterima, hasilnya, dan apa yang terjadi pada masukan yang salah."
     },
     {
       "t": 1,
@@ -479,15 +479,15 @@
       "c": "T2-panjang",
       "q": "Apa arti len([0,0,0])?",
       "a": "C",
-      "e": "Ada tiga elemen.",
+      "e": "len menghitung banyak elemen, bukan menjumlahkan isinya. Ada tiga elemen, jadi hasilnya 3.",
       "o": [
         [
           "2",
-          "Itu indeks terakhir."
+          "2 adalah indeks terakhir. Panjang menghitung elemen, sehingga lebih besar satu daripada indeks terakhir."
         ],
         [
           "0",
-          "Itu jumlah nilainya."
+          "Nol adalah isi atau jumlah nilainya. len tidak melihat nilai, hanya menghitung banyak elemen."
         ],
         [
           "3",
@@ -502,11 +502,11 @@
       "c": "T2-akses",
       "q": "Pada daftar panjang 4, akses indeks tak negatif berapa yang gagal?",
       "a": "B",
-      "e": "Indeks terbesar 3.",
+      "e": "Daftar berisi 4 elemen mempunyai indeks 0 sampai 3. Indeks 4 sudah di luar daftar.",
       "o": [
         [
           "0",
-          "Posisi pertama."
+          "Indeks 0 menunjuk elemen pertama dan selalu ada pada daftar berisi. Cari alamat yang melewati ujung."
         ],
         [
           "4",
@@ -514,7 +514,7 @@
         ],
         [
           "3",
-          "Masih sah."
+          "Empat elemen beralamat 0 sampai 3, jadi ini justru elemen terakhir. Maju satu langkah lagi."
         ]
       ]
     },
@@ -525,11 +525,11 @@
       "c": "T2-balik",
       "q": "Daftar dibalik sebelum disaring berdasarkan nilai. Apa yang pasti tetap?",
       "a": "B",
-      "e": "Keputusan per nilai sama.",
+      "e": "Setiap nilai dinilai dengan syarat yang sama. Yang berubah hanya urutannya, bukan banyak yang lolos.",
       "o": [
         [
           "Indeks setiap nilai",
-          "Posisi dapat bergeser."
+          "Elemen depan berpindah ke belakang, jadi alamatnya ikut berubah. Cari sifat yang tidak bergantung pada urutan."
         ],
         [
           "Jumlah lolos",
@@ -537,7 +537,7 @@
         ],
         [
           "Urutan nilai lolos",
-          "Bisa terbalik."
+          "Filter mengikuti urutan sumber. Bila sumber dibalik, hasilnya juga terbalik."
         ]
       ]
     },
@@ -548,7 +548,7 @@
       "c": "T2-ganjil",
       "q": "Predikat sisa bagi dua sama dengan satu memilih apa dari [0,1,2]?",
       "a": "A",
-      "e": "Satu bersisa satu.",
+      "e": "0 dan 2 bersisa nol bila dibagi dua. Hanya 1 yang bersisa satu.",
       "o": [
         [
           "[1]",
@@ -556,11 +556,11 @@
         ],
         [
           "[0,2]",
-          "Itu genap."
+          "Bilangan-bilangan ini habis dibagi dua, jadi sisanya nol. Syaratnya meminta sisa satu."
         ],
         [
           "[2]",
-          "Dua habis dibagi dua."
+          "2 dibagi 2 tidak bersisa. Hitung sisa setiap bilangan satu per satu."
         ]
       ]
     },
@@ -571,11 +571,11 @@
       "c": "T2-pendek",
       "q": "Filter berhenti sesudah satu kecocokan. Mengapa hasil mungkin kurang?",
       "a": "B",
-      "e": "Filter lengkap perlu menuntaskan penelusuran.",
+      "e": "Kartu setelah kecocokan pertama belum diperiksa, padahal sebagian mungkin juga memenuhi syarat.",
       "o": [
         [
           "Nilai pertama berubah",
-          "Berhenti tidak mengubahnya."
+          "Menghentikan penelusuran tidak mengubah nilai apa pun. Pikirkan elemen yang belum sempat dilihat."
         ],
         [
           "Kecocokan berikutnya belum diperiksa",
@@ -583,7 +583,7 @@
         ],
         [
           "Indeks nol salah",
-          "Itu indeks sah."
+          "Elemen di indeks nol sah dan sudah diperiksa. Yang hilang ada setelah kecocokan pertama."
         ]
       ]
     },
@@ -594,15 +594,15 @@
       "c": "T2-baru",
       "q": "Bagaimana menampung hasil tanpa mengubah daftar sumber?",
       "a": "C",
-      "e": "Daftar baru memisahkan perubahan.",
+      "e": "Hasil ditulis ke daftar baru, sehingga daftar sumber tetap utuh dan bisa dipakai lagi.",
       "o": [
         [
           "Hapus dari sumber",
-          "Sumber ikut berubah."
+          "Menghapus dari sumber mengubah data aslinya, dan elemen bisa terlewat saat ditelusuri. Pisahkan hasil dari sumber."
         ],
         [
           "Gunakan nama lain untuk objek yang sama lalu hapus",
-          "Objek masih sama."
+          "Dua nama bisa menunjuk daftar yang sama. Menghapus lewat salah satunya terlihat dari keduanya."
         ],
         [
           "Tambahkan ke daftar baru",
@@ -617,7 +617,7 @@
       "c": "T2-negatif",
       "q": "Filter suhu di bawah nol dari [−1,0,2]. Apa hasilnya?",
       "a": "A",
-      "e": "Syarat kurang dari nol ketat.",
+      "e": "Syaratnya kurang dari nol. Angka 0 tidak lolos karena sama dengan batasnya.",
       "o": [
         [
           "[−1]",
@@ -625,11 +625,11 @@
         ],
         [
           "[−1,0]",
-          "Nol bukan negatif."
+          "Nol tidak berada di bawah nol. Bandingkan setiap nilai dengan tanda <, bukan ≤."
         ],
         [
           "[2]",
-          "Dua positif."
+          "Arah syaratnya terbalik. Suhu di bawah nol bertanda negatif."
         ]
       ]
     },
@@ -644,11 +644,11 @@
       "o": [
         [
           "Urutan dibalik",
-          "Jumlah lolos tetap."
+          "Membalik urutan tidak menambah elemen. Cari sebab yang membuat hasil lama ikut terbawa."
         ],
         [
           "Ambang sama",
-          "Eksekusi mandiri harus identik."
+          "Ambang yang sama memang seharusnya memberi hasil yang sama. Penggandaan berasal dari wadah hasilnya."
         ],
         [
           "Hasil lama belum dikosongkan",
@@ -663,7 +663,7 @@
       "c": "T2-gabung",
       "q": "Pilih nilai dalam rentang tertutup 3 sampai 7 dari [2,3,8].",
       "a": "A",
-      "e": "Kedua syarat batas harus terpenuhi.",
+      "e": "Nilainya harus ≥ 3 dan ≤ 7. Angka 2 terlalu kecil dan 8 terlalu besar.",
       "o": [
         [
           "[3]",
@@ -671,11 +671,11 @@
         ],
         [
           "[]",
-          "Tiga termasuk."
+          "Kata \"tertutup\" berarti kedua batas ikut diterima. Periksa lagi nilai yang tepat di batas bawah."
         ],
         [
           "[2,8]",
-          "Ini di luar."
+          "2 berada di bawah batas dan 8 di atasnya. Kamu mengambil yang justru di luar rentang."
         ]
       ]
     },
@@ -686,15 +686,15 @@
       "c": "T2-selalu",
       "q": "Semua nilai berada antara 2 dan 8. Filter minimal 9 memberi apa?",
       "a": "C",
-      "e": "Maksimum pun tidak memenuhi.",
+      "e": "Nilai terbesarnya 8, masih di bawah 9. Tidak ada yang lolos, jadi hasilnya daftar kosong.",
       "o": [
         [
           "Satu nilai 8",
-          "Masih kurang."
+          "8 memang terbesar, tetapi masih kurang dari 9. Nilai terbesar tidak otomatis lolos."
         ],
         [
           "Seluruh data",
-          "Ambang melebihi maksimum."
+          "Ambang ini lebih tinggi daripada semua nilai. Uji nilai terbesarnya, lalu simpulkan sisanya."
         ],
         [
           "Daftar kosong",
@@ -716,7 +716,7 @@
       "o": [
         [
           "3",
-          "Sudah gagal sejak awal."
+          "3 sudah gagal pada ambang 4, jadi statusnya tidak berubah. Cari nilai di antara kedua ambang."
         ],
         [
           "5",
@@ -728,7 +728,7 @@
         ],
         [
           "6",
-          "Tetap lolos."
+          "6 memenuhi ambang baru, jadi tetap lolos. Batasnya bersifat inklusif."
         ]
       ]
     },
@@ -746,11 +746,11 @@
       "o": [
         [
           "Satu nilai di batas inklusif",
-          "Nilai itu lolos."
+          "Nilai yang tepat di batas inklusif akan lolos. Hasilnya berisi satu, bukan kosong."
         ],
         [
           "Semua di atas ambang dan daftar berisi",
-          "Ada hasil."
+          "Semua elemen lolos sehingga hasilnya penuh. Kamu butuh keadaan tanpa satu pun yang lolos."
         ],
         [
           "Daftar kosong",
@@ -772,7 +772,7 @@
         "A",
         "B"
       ],
-      "e": "Sah dari 0 sampai 4.",
+      "e": "Untuk lima elemen, indeksnya 0 sampai 4. Indeks 5 sudah di luar daftar.",
       "o": [
         [
           "0",
@@ -784,11 +784,11 @@
         ],
         [
           "5",
-          "Tepat sesudah elemen terakhir."
+          "Indeks terakhir selalu satu kurang dari panjang. Alamat ini tepat satu langkah di luar."
         ],
         [
           "6",
-          "Melewati batas."
+          "Alamat ini dua langkah melewati elemen terakhir. Mulailah menghitung dari 0."
         ]
       ]
     },
@@ -802,11 +802,11 @@
         "B",
         "D"
       ],
-      "e": "Hanya elemen sumber yang lolos disalin.",
+      "e": "Filter hanya menyalin elemen yang memenuhi syarat, jadi hasilnya tidak mungkin lebih panjang dari sumber.",
       "o": [
         [
           "Selalu naik",
-          "Tak ada sortir."
+          "Hasil mengikuti urutan sumber, yang belum tentu naik. Filter tidak memindahkan elemen."
         ],
         [
           "Setiap nilai memenuhi syarat",
@@ -814,7 +814,7 @@
         ],
         [
           "Selalu unik",
-          "Duplikat sah."
+          "Dua elemen kembar yang memenuhi syarat sama-sama lolos. Filter tidak membuang salinan."
         ],
         [
           "Panjang tidak melebihi sumber",
@@ -838,7 +838,7 @@
       "c": "T2-setara",
       "q": "Filter minimum 0 selalu menerima semua bilangan bulat.",
       "a": "S",
-      "e": "Bilangan negatif ditolak."
+      "e": "Bilangan negatif seperti −3 lebih kecil dari nol, jadi ditolak."
     },
     {
       "t": 1,
@@ -862,7 +862,7 @@
         "numeric": 8.0,
         "tolerance": 0.0001
       },
-      "e": "Lima ditambah tiga."
+      "e": "Nilai positifnya 5 dan 3, jumlahnya 8. Nol tidak termasuk bilangan positif."
     },
     {
       "t": 1,
@@ -877,7 +877,7 @@
         "numeric": 18.0,
         "tolerance": 0.0001
       },
-      "e": "Hitung posisi nol sampai 17."
+      "e": "Indeks 0 sampai 17 berjumlah 18 posisi, jadi panjang daftarnya 18."
     },
     {
       "t": 1,
@@ -892,7 +892,7 @@
         "numeric": 12.0,
         "tolerance": 0.0001
       },
-      "e": "Termasuk tujuh kartu yang gagal."
+      "e": "Setiap kartu harus diperiksa untuk tahu lolos atau tidak, jadi ada 12 pemeriksaan."
     },
     {
       "t": 1,
@@ -907,7 +907,7 @@
         "numeric": 62.5,
         "tolerance": 0.0001
       },
-      "e": "Lima dibagi delapan dikali seratus."
+      "e": "Yang lolos 8 − 3 = 5 kartu. Persentasenya 5/8 × 100 = 62,5%."
     },
     {
       "t": 1,
@@ -918,13 +918,13 @@
       "a": {
         "model_answer": "A mendapat 9 dan B mendapat 4. Mengurutkan nilai saja menjadi 4,9 dapat membuat B lolos batas 8. Simpan dan filter pasangan nama serta nilai.",
         "rubric": [
-          "Pasangan awal",
-          "Contoh salah",
-          "Dampak",
-          "Solusi"
+          "Menulis pasangan nama dan nilai yang benar sebelum diurutkan",
+          "Memberi contoh urutan yang membuat nilai berpindah pemilik",
+          "Menyebut akibatnya, yaitu siswa yang salah lolos seleksi",
+          "Mengusulkan nama dan nilai disimpan serta diurutkan sebagai satu data"
         ]
       },
-      "e": "A mendapat 9 dan B mendapat 4. Mengurutkan nilai saja menjadi 4,9 dapat membuat B lolos batas 8. Simpan dan filter pasangan nama serta nilai."
+      "e": "Data yang saling terkait harus bergerak bersama saat diurutkan atau disaring."
     },
     {
       "t": 1,
@@ -935,13 +935,13 @@
       "a": {
         "model_answer": "Gunakan [8,6,3,6]. Harapkan [8,6,6]. Syarat ketat membuang dua 6, penghapusan kembar menyisakan satu, pengurutan menaik memindahkan 8.",
         "rubric": [
-          "Memuat batas",
-          "Mengulang nilai",
-          "Urutan dapat diperiksa",
-          "Hasil benar"
+          "Memuat nilai tepat 6 untuk menguji batas",
+          "Memuat nilai kembar yang lolos",
+          "Memakai urutan awal yang tidak menaik supaya perubahan urutan terlihat",
+          "Menulis hasil yang diharapkan, misalnya [8, 6, 6]"
         ]
       },
-      "e": "Gunakan [8,6,3,6]. Harapkan [8,6,6]. Syarat ketat membuang dua 6, penghapusan kembar menyisakan satu, pengurutan menaik memindahkan 8."
+      "e": "Satu data uji yang dipilih baik bisa menangkap beberapa jenis kesalahan sekaligus."
     },
     {
       "t": 2,
@@ -950,11 +950,11 @@
       "c": "T3-kosong",
       "q": "Berapa perbandingan kesamaan pada daftar kosong?",
       "a": "B",
-      "e": "Tak ada pasangan untuk diuji.",
+      "e": "Tidak ada kartu yang bisa dibandingkan, jadi biayanya nol dan hasilnya −1.",
       "o": [
         [
           "1",
-          "Tidak ada elemen."
+          "Untuk membandingkan, harus ada elemen yang dibaca. Daftar kosong tidak menyediakan satu pun."
         ],
         [
           "0",
@@ -962,7 +962,7 @@
         ],
         [
           "−1",
-          "Ini kode hasil."
+          "−1 adalah tanda hasil \"tidak ditemukan\". Biaya menghitung perbandingan, jadi tidak mungkin negatif."
         ]
       ]
     },
@@ -973,11 +973,11 @@
       "c": "T3-kembar",
       "q": "Apa hasil pencarian pertama 5 pada [1,5,2,5]?",
       "a": "B",
-      "e": "Indeks terkecil dipilih.",
+      "e": "Angka 5 ada di indeks 1 dan 3. Pencarian pertama memilih indeks yang lebih kecil.",
       "o": [
         [
           "3",
-          "Itu kecocokan kedua."
+          "Di sana memang ada 5, tetapi bukan yang pertama. Telusuri dari kiri dan berhenti saat cocok."
         ],
         [
           "1",
@@ -985,7 +985,7 @@
         ],
         [
           "2",
-          "Itu banyak perbandingan."
+          "Dua kartu memang diperiksa, tetapi yang diminta alamatnya. Alamat dihitung dari nol."
         ]
       ]
     },
@@ -1000,7 +1000,7 @@
       "o": [
         [
           "Cari 7 pada [1,2]",
-          "Memang absen."
+          "7 memang tidak ada di daftar, jadi jawaban gagalnya benar. Cari kasus ketika target ada tetapi terlewat."
         ],
         [
           "Cari 3 pada [8,3]",
@@ -1008,7 +1008,7 @@
         ],
         [
           "Cari 3 pada [3,8]",
-          "Sudah cocok."
+          "3 langsung cocok pada elemen pertama. Aturan berhentinya belum sempat berbuat salah."
         ]
       ]
     },
@@ -1019,7 +1019,7 @@
       "c": "T3-beberapa",
       "q": "Cari 4 dan 7 secara terpisah dari awal daftar [4,2,7]. Total biaya?",
       "a": "A",
-      "e": "Satu ditambah tiga.",
+      "e": "Angka 4 ditemukan setelah satu perbandingan dan 7 setelah tiga. Totalnya 4.",
       "o": [
         [
           "4",
@@ -1027,11 +1027,11 @@
         ],
         [
           "2",
-          "Jumlah permintaan berbeda dari biaya."
+          "Ada dua permintaan, tetapi tiap permintaan bisa butuh beberapa perbandingan. Hitung satu per satu."
         ],
         [
           "3",
-          "Pencarian pertama juga berbiaya."
+          "Kamu baru menghitung pencarian 7. Pencarian 4 juga memakai perbandingan."
         ]
       ]
     },
@@ -1046,7 +1046,7 @@
       "o": [
         [
           "n dan n",
-          "Dapat berhenti lebih awal."
+          "Target bisa berada di kartu pertama. Pencarian boleh berhenti sebelum kartu terakhir."
         ],
         [
           "1 dan n",
@@ -1054,7 +1054,7 @@
         ],
         [
           "0 dan n",
-          "Harus melihat satu elemen."
+          "Tanpa melihat satu kartu pun, program tidak tahu ada kecocokan. Karena itu biaya terbaiknya bukan nol."
         ]
       ]
     },
@@ -1065,15 +1065,15 @@
       "c": "T3-sort",
       "q": "Apakah pencarian linear memerlukan data terurut?",
       "a": "C",
-      "e": "Semua posisi dapat dikunjungi.",
+      "e": "Pencarian linear memeriksa kartu satu per satu, jadi urutan nilainya tidak berpengaruh.",
       "o": [
         [
           "Ya, naik",
-          "Cukup bandingkan tiap elemen."
+          "Urutan naik dibutuhkan oleh pencarian biner. Pencarian ini memeriksa kartu satu demi satu."
         ],
         [
           "Ya, turun",
-          "Urutan turun juga tidak wajib."
+          "Urutan turun pun tidak dimanfaatkan di sini. Setiap kartu hanya diuji sama atau tidak."
         ],
         [
           "Tidak",
@@ -1096,11 +1096,11 @@
         ],
         [
           "Menghapus nilai awal",
-          "Merusak data."
+          "Kemunculan pertama justru jawaban yang diminta. Menghapusnya membuat hasil semakin salah."
         ],
         [
           "Mengurutkan daftar",
-          "Posisi asli berubah."
+          "Setelah diurutkan, alamat aslinya hilang. Perhatikan apa yang terjadi setelah kecocokan pertama."
         ]
       ]
     },
@@ -1111,7 +1111,7 @@
       "c": "T3-akhir",
       "q": "Target unik berada di indeks 9. Berapa kartu gagal sebelumnya?",
       "a": "A",
-      "e": "Indeks nol sampai delapan telah gagal.",
+      "e": "Indeks 0 sampai 8 berisi sembilan kartu. Semuanya diperiksa dan gagal sebelum target ditemukan.",
       "o": [
         [
           "9",
@@ -1119,11 +1119,11 @@
         ],
         [
           "8",
-          "Mulai dari nol."
+          "Indeks 9 berarti sudah ada kartu di alamat 0 sampai 8. Hitung banyak alamat itu dengan teliti."
         ],
         [
           "10",
-          "Termasuk kartu cocok."
+          "Sepuluh sudah memasukkan kartu yang cocok. Yang ditanyakan hanya kartu gagal sebelumnya."
         ]
       ]
     },
@@ -1134,7 +1134,7 @@
       "c": "T3-terakhir",
       "q": "Ingin indeks terakhir dengan menelusuri dari kiri. Apa strategi tepat?",
       "a": "A",
-      "e": "Kecocokan lebih baru menggantikan sebelumnya.",
+      "e": "Setiap kecocokan baru menggantikan yang lama. Setelah daftar habis, yang tersimpan adalah indeks terakhir.",
       "o": [
         [
           "Simpan indeks setiap cocok sampai akhir",
@@ -1142,11 +1142,11 @@
         ],
         [
           "Jumlahkan semua indeks",
-          "Jumlah bukan posisi terakhir."
+          "Bila target ada di indeks 1 dan 3, jumlahnya 4, padahal target tidak ada di sana. Simpan satu alamat saja."
         ],
         [
           "Berhenti saat cocok",
-          "Itu indeks pertama."
+          "Berhenti saat cocok memberi kemunculan paling awal. Untuk yang terakhir, penelusuran harus berlanjut."
         ]
       ]
     },
@@ -1157,15 +1157,15 @@
       "c": "T3-nilai",
       "q": "Jika cari([6,2,4],2) memberi 1, apa makna 1?",
       "a": "C",
-      "e": "Target berada di urutan kedua.",
+      "e": "Hasil 1 adalah indeks, dan indeks mulai dari nol. Jadi target ada di urutan kedua.",
       "o": [
         [
           "ID di posisi pertama",
-          "ID pertama 6."
+          "ID di posisi pertama adalah 6. Angka 1 menunjuk alamat target, bukan isi kartu."
         ],
         [
           "Nilai terbesar",
-          "Terbesar 6."
+          "Nilai terbesarnya 6. Fungsi ini mencari kesamaan, bukan nilai maksimum."
         ],
         [
           "Posisi berbasis nol",
@@ -1191,11 +1191,11 @@
         ],
         [
           "[2,0]",
-          "Target ditemukan pada indeks satu, sehingga jalur gagal tidak diuji."
+          "Target ditemukan di indeks 1, jadi jalur gagalnya tidak dijalankan. Bug ini hanya muncul saat target tidak ada."
         ],
         [
           "[0]",
-          "Indeks nol memang benar di sini."
+          "Di sini 0 memang alamat yang benar. Tes akan lolos walaupun bug-nya masih ada."
         ],
         [
           "[]",
@@ -1213,7 +1213,7 @@
         "A",
         "D"
       ],
-      "e": "Target pertama tetap di posisi kedua.",
+      "e": "Biayanya ditentukan posisi target pertama. Selama 3 tetap di posisi kedua, pencarian memakai dua perbandingan.",
       "o": [
         [
           "Ganti 2 dengan 5",
@@ -1221,11 +1221,11 @@
         ],
         [
           "Sisipkan 3 di depan",
-          "Langsung cocok."
+          "Target langsung ditemukan di kartu pertama, jadi biayanya turun. Cari perubahan yang tidak menggeser target."
         ],
         [
           "Hapus 2",
-          "Posisi bergeser."
+          "Target maju satu posisi. Satu pemeriksaan sebelumnya hilang."
         ],
         [
           "Tambah 3 di belakang",
@@ -1243,11 +1243,11 @@
         "B",
         "D"
       ],
-      "e": "Awalan yang diuji berindeks 0 sampai 2.",
+      "e": "Tiga perbandingan memeriksa indeks 0, 1, dan 2. Indeks 3 sampai 5 belum disentuh.",
       "o": [
         [
           "Indeks 3 sudah gagal",
-          "Itu pemeriksaan keempat."
+          "Tiga pemeriksaan mencakup indeks 0, 1, dan 2. Indeks 3 baru dibuka pada langkah berikutnya."
         ],
         [
           "Tiga posisi belum diperiksa",
@@ -1255,7 +1255,7 @@
         ],
         [
           "Target pasti tidak ada",
-          "Masih ada posisi lain."
+          "Separuh rak masih tertutup. Target bisa saja ada di sana."
         ],
         [
           "Indeks 2 sudah diperiksa",
@@ -1281,7 +1281,7 @@
         ],
         [
           "Daftar berisi enam kartu",
-          "Panjang saja tidak membuktikan."
+          "Banyak kartu tidak menunjukkan letak target. Bukti harus menyangkut isi kartu."
         ],
         [
           "Semua indeks sebelumnya berbeda",
@@ -1289,7 +1289,7 @@
         ],
         [
           "Nilai terakhir terbesar",
-          "Tak terkait."
+          "Pencarian tidak memakai nilai terbesar. Yang perlu dibuktikan adalah kecocokan dan apa yang terjadi sebelumnya."
         ]
       ]
     },
@@ -1300,7 +1300,7 @@
       "c": "T3-hasil",
       "q": "Menemukan target di awal selalu menghasilkan indeks satu dalam Python.",
       "a": "S",
-      "e": "Indeks awal nol."
+      "e": "Elemen pertama berindeks 0. Hasil 1 berarti target ada di urutan kedua."
     },
     {
       "t": 2,
@@ -1318,7 +1318,7 @@
       "c": "T3-semua",
       "q": "Untuk menghitung semua kecocokan pada daftar umum, pemeriksaan perlu dilanjutkan setelah kecocokan pertama.",
       "a": "B",
-      "e": "Masih mungkin ada kemunculan lain."
+      "e": "Kemunculan lain bisa ada di belakang. Berhenti di kecocokan pertama membuat hitungannya kurang."
     },
     {
       "t": 2,
@@ -1342,7 +1342,7 @@
         "numeric": 32.0,
         "tolerance": 0.0001
       },
-      "e": "Empat kali delapan."
+      "e": "Pencarian gagal memeriksa seluruh 8 kartu. Empat pencarian membutuhkan 4 × 8 = 32 perbandingan."
     },
     {
       "t": 2,
@@ -1357,7 +1357,7 @@
         "numeric": 8.0,
         "tolerance": 0.0001
       },
-      "e": "Dua belas dikurangi empat."
+      "e": "Indeks 0 sampai 3 berarti 4 kartu diperiksa. Sisanya 12 − 4 = 8."
     },
     {
       "t": 2,
@@ -1372,7 +1372,7 @@
         "numeric": 4.0,
         "tolerance": 0.0001
       },
-      "e": "Jumlah 12 dibagi tiga."
+      "e": "Reratanya (1 + 4 + 7)/3 = 12/3 = 4 perbandingan."
     },
     {
       "t": 2,
@@ -1387,7 +1387,7 @@
         "numeric": 9.0,
         "tolerance": 0.0001
       },
-      "e": "Sembilan kartu lama mendahuluinya."
+      "e": "Sembilan kartu lama menempati indeks 0 sampai 8, jadi kartu baru berada di indeks 9."
     },
     {
       "t": 2,
@@ -1398,13 +1398,13 @@
       "a": {
         "model_answer": "Pencarian 5 di [5] menghasilkan 0, sama seperti gagal menurut usulan. Gunakan −1 untuk gagal dan uji hasil != −1 sebelum mengakses daftar.",
         "rubric": [
-          "Konflik",
-          "Contoh",
-          "Alternatif",
-          "Cara memeriksa"
+          "Menjelaskan bahwa indeks 0 adalah hasil sukses yang sah",
+          "Memberi contoh target yang ditemukan di posisi pertama",
+          "Mengusulkan tanda gagal yang bukan indeks sah, misalnya −1",
+          "Menulis pemeriksaan tanda gagal sebelum membaca daftar"
         ]
       },
-      "e": "Pencarian 5 di [5] menghasilkan 0, sama seperti gagal menurut usulan. Gunakan −1 untuk gagal dan uji hasil != −1 sebelum mengakses daftar."
+      "e": "Tanda gagal harus berada di luar semua kemungkinan hasil sukses."
     },
     {
       "t": 2,
@@ -1415,13 +1415,13 @@
       "a": {
         "model_answer": "Cari 7 di [] memberi −1 dan nol perbandingan. Di [7,7] hasil 0 dengan satu uji. Di [1,7] hasil 1 dengan dua uji. Ini memeriksa penghentian dan batas.",
         "rubric": [
-          "Kosong",
-          "Kembar",
-          "Akhir",
-          "Biaya"
+          "Menguji daftar kosong: indeks −1 dan nol perbandingan",
+          "Menguji target kembar: indeks kemunculan pertama dan satu perbandingan",
+          "Menguji target di posisi akhir beserta indeksnya",
+          "Menyebut banyak perbandingan pada ketiga uji"
         ]
       },
-      "e": "Cari 7 di [] memberi −1 dan nol perbandingan. Di [7,7] hasil 0 dengan satu uji. Di [1,7] hasil 1 dengan dua uji. Ini memeriksa penghentian dan batas."
+      "e": "Kasus kosong, kembar, dan paling akhir adalah tempat kesalahan pencarian paling sering bersembunyi."
     }
   ]
 }

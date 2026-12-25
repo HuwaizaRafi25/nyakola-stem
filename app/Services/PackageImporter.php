@@ -54,7 +54,7 @@ class PackageImporter
                 $item = QuestionItem::updateOrCreate(
                     ['module_id' => $module->id, 'external_id' => $q['external_id']],
                     [
-                        'topic_index' => $q['topic_index'] ?? TopicMap::forPackage($module->code, $q['external_id'], $q['concept']),
+                        'topic_index' => $q['topic_index'] ?? TopicMap::forPackage($module->curriculumCode(), $q['external_id'], $q['concept']),
                         'origin_phase' => $q['phase'],
                         'type' => 'mcq',
                         'stem' => $q['stem'],

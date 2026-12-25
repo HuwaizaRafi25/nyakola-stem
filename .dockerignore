@@ -13,3 +13,7 @@
 /storage/framework/views/*
 .phpunit.result.cache
 *.rar
+# Data komputer pengembang tidak ikut ke dalam image
+/database/*.sqlite*
+/storage/app/modules
+/storage/app/laporan

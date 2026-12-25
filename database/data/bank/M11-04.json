@@ -12,7 +12,7 @@
       "o": [
         [
           "−1",
-          "Cocokkan dengan definisi. Dua kali 45° adalah 90°, posisi vertikal berkoordinat horizontal nol."
+          "Nilai −1 terjadi saat sudut keluarannya 180°. Di sini 2t baru 90°."
         ],
         [
           "0",
@@ -20,7 +20,7 @@
         ],
         [
           "1",
-          "Periksa kembali. Dua kali 45° adalah 90°, posisi vertikal berkoordinat horizontal nol."
+          "Nilai 1 terjadi saat sudutnya 0°. Ini juga bisa muncul bila cos² dan sin² dijumlahkan."
         ]
       ]
     },
@@ -35,11 +35,11 @@
       "o": [
         [
           "Nilai harus negatif",
-          "Periksa kembali. Sinus berada di antara −1 dan 1 untuk semua sudut real."
+          "Untuk t lancip, 2t berada antara 0° dan 180°, jadi sinusnya positif."
         ],
         [
           "Sudut lancip tidak bisa digandakan",
-          "Cocokkan dengan definisi. Sinus berada di antara −1 dan 1 untuk semua sudut real."
+          "Setiap sudut boleh digandakan. Yang mustahil adalah nilai 1,2."
         ],
         [
           "Nilai melampaui batas sinus",
@@ -54,7 +54,7 @@
       "c": "T1-kasus2",
       "q": "Tentukan 2 sin 15° cos 15°.",
       "a": "A",
-      "e": "Bentuk tersebut setara sin 30°.",
+      "e": "2 sin t cos t = sin 2t, jadi nilainya sin 30° = 0,5.",
       "o": [
         [
           "0,5",
@@ -62,11 +62,11 @@
         ],
         [
           "0,25",
-          "Cocokkan dengan definisi. Bentuk tersebut setara sin 30°."
+          "0,25 adalah sin 15° cos 15°. Faktor dua di depannya belum dikalikan."
         ],
         [
           "1",
-          "Periksa kembali. Bentuk tersebut setara sin 30°."
+          "Nilai 1 berasal dari sin² + cos². Di sini sinus dan kosinus dikalikan."
         ]
       ]
     },
@@ -85,11 +85,11 @@
         ],
         [
           "Nilai akhir dua kali lebih besar",
-          "Periksa kembali. Sudut keluaran 60° dan 120° saling berpelurus sehingga sinusnya sama."
+          "Masukan menjadi dua kali tidak membuat sinusnya dua kali. Sinus bukan fungsi linear."
         ],
         [
           "Nilai akhir negatif",
-          "Cocokkan dengan definisi. Sudut keluaran 60° dan 120° saling berpelurus sehingga sinusnya sama."
+          "Sudut keluaran 120° masih di kuadran II, tempat sinus bernilai positif."
         ]
       ]
     },
@@ -108,11 +108,11 @@
         ],
         [
           "45°",
-          "Cocokkan dengan definisi. Sudut keluaran harus berada di kuadran II. Hanya 140° memenuhi."
+          "Dua kali 45° adalah 90°. Kosinusnya nol, belum negatif."
         ],
         [
           "20°",
-          "Periksa kembali. Sudut keluaran harus berada di kuadran II. Hanya 140° memenuhi."
+          "Dua kali 20° adalah 40°, masih di kuadran I sehingga kosinusnya positif."
         ]
       ]
     },
@@ -127,11 +127,11 @@
       "o": [
         [
           "360°",
-          "Periksa kembali. Pertambahan t sebesar 180° membuat argumen bertambah satu putaran."
+          "360° adalah periode sin t. Pengali dua di dalam membuat pola berulang dua kali lebih cepat."
         ],
         [
           "90°",
-          "Cocokkan dengan definisi. Pertambahan t sebesar 180° membuat argumen bertambah satu putaran."
+          "Pada t = 90° sudut dalamnya baru 180°, yaitu setengah putaran."
         ],
         [
           "180°",
@@ -154,11 +154,11 @@
         ],
         [
           "Kuadran t secara unik",
-          "Cocokkan dengan definisi. Gunakan 1 − 2 sin² t. Tanda kosinus diperlukan untuk menentukan tanda sinus rangkap."
+          "Sinus positif terjadi di kuadran I dan II, jadi kuadrannya belum tunggal."
         ],
         [
           "Tanda sin 2t",
-          "Periksa kembali. Gunakan 1 − 2 sin² t. Tanda kosinus diperlukan untuk menentukan tanda sinus rangkap."
+          "sin 2t = 2 sin t cos t. Tandanya bergantung pada cos t yang belum diketahui."
         ]
       ]
     },
@@ -173,7 +173,7 @@
       "o": [
         [
           "10π cm",
-          "Periksa kembali. Panjang busur adalah jari-jari dikali sudut dalam radian."
+          "Jari-jari dikalikan π, bukan π/2. 10π cm adalah busur setengah putaran."
         ],
         [
           "5π cm",
@@ -181,7 +181,7 @@
         ],
         [
           "20π cm",
-          "Cocokkan dengan definisi. Panjang busur adalah jari-jari dikali sudut dalam radian."
+          "20π cm adalah keliling penuh, yaitu untuk sudut 2π radian."
         ]
       ]
     },
@@ -196,7 +196,7 @@
       "o": [
         [
           "180°",
-          "Cocokkan dengan definisi. Arah kiri pertama dicapai pada keluaran 180°. Bagi dua untuk masukan."
+          "Pada masukan 180°, keluaran sudah berputar 360° dan kembali menunjuk ke kanan."
         ],
         [
           "90°",
@@ -204,7 +204,7 @@
         ],
         [
           "45°",
-          "Periksa kembali. Arah kiri pertama dicapai pada keluaran 180°. Bagi dua untuk masukan."
+          "Pada masukan 45°, keluaran baru 90° dan menunjuk ke atas."
         ]
       ]
     },
@@ -223,11 +223,11 @@
         ],
         [
           "0°",
-          "Periksa kembali. Ruas kanan selalu satu. Pada 45° ruas kiri nol."
+          "Pada 0° kedua ruas bernilai 1, jadi kesalahannya tidak terlihat."
         ],
         [
           "180°",
-          "Cocokkan dengan definisi. Ruas kanan selalu satu. Pada 45° ruas kiri nol."
+          "Pada 180°, cos 360° = 1. Kedua ruas kebetulan sama lagi."
         ]
       ]
     },
@@ -249,11 +249,11 @@
         ],
         [
           "cos² t + sin² t",
-          "Periksa kembali. Gunakan cos² t − sin² t dan identitas Pythagoras."
+          "Bentuk ini selalu bernilai 1. Tandanya seharusnya minus: cos² t − sin² t."
         ],
         [
           "2 sin t cos t",
-          "Cocokkan dengan definisi. Gunakan cos² t − sin² t dan identitas Pythagoras."
+          "Ini rumus sin 2t, bukan cos 2t."
         ],
         [
           "2 cos² t − 1",
@@ -279,7 +279,7 @@
         ],
         [
           "cos 2t = −7/25",
-          "Cocokkan dengan definisi. Kosinus positif 4/5, sehingga dua kali hasil kali 24/25 dan selisih kuadrat 7/25."
+          "Urutan pengurangannya terbalik. cos 2t = 16/25 − 9/25, hasilnya positif."
         ],
         [
           "cos 2t = 7/25",
@@ -287,7 +287,7 @@
         ],
         [
           "sin 2t = 6/5",
-          "Periksa kembali. Kosinus positif 4/5, sehingga dua kali hasil kali 24/25 dan selisih kuadrat 7/25."
+          "Sinus dikalikan dua begitu saja. Nilai 6/5 melewati batas 1, jadi mustahil."
         ]
       ]
     },
@@ -305,11 +305,11 @@
       "o": [
         [
           "135°",
-          "Cocokkan dengan definisi. Sudut 2t harus sama dengan 90° ditambah kelipatan 360°."
+          "Dua kali 135° adalah 270°, dan sinusnya −1."
         ],
         [
           "90°",
-          "Periksa kembali. Sudut 2t harus sama dengan 90° ditambah kelipatan 360°."
+          "Dua kali 90° adalah 180°, dan sinusnya 0."
         ],
         [
           "225°",
@@ -335,11 +335,11 @@
       "o": [
         [
           "60°",
-          "Periksa kembali. Kosinus sudut keluaran nol pada 90° dan 270°."
+          "Dua kali 60° adalah 120°. Penandanya miring, belum tegak."
         ],
         [
           "180°",
-          "Cocokkan dengan definisi. Kosinus sudut keluaran nol pada 90° dan 270°."
+          "Dua kali 180° adalah 360°. Penandanya kembali mendatar."
         ],
         [
           "45°",
@@ -376,7 +376,7 @@
       "c": "T1-klaim2",
       "q": "Jika sudut masukan bertambah 90°, sinus sudut rangkap berubah menjadi negatif dari nilai semula.",
       "a": "B",
-      "e": "Argumen sinus bertambah 180°."
+      "e": "Argumennya bertambah 2 × 90° = 180°, dan sin(θ + 180°) = −sin θ."
     },
     {
       "t": 0,
@@ -391,7 +391,7 @@
         "numeric": 0.96,
         "tolerance": 0.0001
       },
-      "e": "Kalikan dua kali 0,6 dengan 0,8."
+      "e": "sin 2t = 2 sin t cos t = 2 × 0,6 × 0,8 = 0,96."
     },
     {
       "t": 0,
@@ -406,7 +406,7 @@
         "numeric": 0.5,
         "tolerance": 0.0001
       },
-      "e": "Pakai cos 2t = 1 − 2 sin² t."
+      "e": "cos 2t = 1 − 2 sin² t = 1 − 2 × 0,25 = 0,5."
     },
     {
       "t": 0,
@@ -421,7 +421,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "Perbandingan jumlah putaran 2 banding 1."
+      "e": "Tanpa selip, roda kecil berputar dua kali setiap satu putaran roda besar: 2 × 2,5 = 5 putaran."
     },
     {
       "t": 0,
@@ -436,7 +436,7 @@
         "numeric": -0.5,
         "tolerance": 0.0001
       },
-      "e": "Gunakan 2 cos² 60° − 1."
+      "e": "cos 120° = 2 cos² 60° − 1 = 2 × 0,25 − 1 = −0,5."
     },
     {
       "t": 0,
@@ -447,13 +447,13 @@
       "a": {
         "model_answer": "sin(t + t) = 2 sin t cos t. Untuk 30°, hasilnya √3/2, sedangkan 2 sin 30° = 1. Klaim tidak berlaku umum karena kehilangan faktor kosinus.",
         "rubric": [
-          "Memakai identitas penjumlahan",
-          "Menurunkan rumus rangkap",
-          "Menghitung kedua nilai",
-          "Menilai klaim"
+          "Menulis sin 2t sebagai sin(t + t)",
+          "Menurunkan bentuk 2 sin t cos t",
+          "Menghitung kedua ruas untuk t = 30°, yaitu √3/2 dan 1",
+          "Menyimpulkan klaim salah dan menyebut faktor cos t yang hilang"
         ]
       },
-      "e": "sin(t + t) = 2 sin t cos t. Untuk 30°, hasilnya √3/2, sedangkan 2 sin 30° = 1. Klaim tidak berlaku umum karena kehilangan faktor kosinus."
+      "e": "Kedua ruas hanya sama bila sin t = 0 atau cos t = 1."
     },
     {
       "t": 0,
@@ -464,13 +464,13 @@
       "a": {
         "model_answer": "Roda kecil berputar dua kali sudut roda besar. Pilih 15° dan 75° agar sudut kecil 30° dan 150°. Keduanya setinggi 5 cm di atas pusat. Kosinus berlawanan tanda sehingga sisi berbeda.",
         "rubric": [
-          "Menentukan perbandingan",
-          "Memilih dua masukan",
-          "Menguji komponen vertikal",
-          "Menafsirkan tanda horizontal"
+          "Menyatakan roda kecil berputar dua kali sudut roda besar",
+          "Memilih dua sudut roda besar antara 0° dan 90° yang jumlahnya 90°",
+          "Menghitung tinggi ujung roda kecil dan menunjukkan keduanya sama",
+          "Memakai tanda kosinus untuk menjelaskan posisi kanan dan kiri"
         ]
       },
-      "e": "Roda kecil berputar dua kali sudut roda besar. Pilih 15° dan 75° agar sudut kecil 30° dan 150°. Keduanya setinggi 5 cm di atas pusat. Kosinus berlawanan tanda sehingga sisi berbeda."
+      "e": "Dua sudut yang berpelurus mempunyai sinus sama dan kosinus berlawanan tanda."
     },
     {
       "t": 1,
@@ -479,7 +479,7 @@
       "c": "T2-kasus0",
       "q": "Apa yang berubah dari y = sin t ke y = sin(t + 40°)?",
       "a": "A",
-      "e": "Penambahan argumen menggeser pola ke kiri.",
+      "e": "Tambahan 40° di dalam argumen memajukan pola: puncaknya kini di t = 50°, bukan 90°.",
       "o": [
         [
           "Posisi puncak",
@@ -487,11 +487,11 @@
         ],
         [
           "Periode",
-          "Cocokkan dengan definisi. Penambahan argumen menggeser pola ke kiri."
+          "Periode ditentukan pengali t. Di kedua rumus pengalinya satu, jadi periodenya tetap 360°."
         ],
         [
           "Tinggi puncak",
-          "Periksa kembali. Penambahan argumen menggeser pola ke kiri."
+          "Tinggi puncak ditentukan pengali di luar sinus. Pengali itu tidak berubah."
         ]
       ]
     },
@@ -506,7 +506,7 @@
       "o": [
         [
           "(√6 + √2)/4",
-          "Periksa kembali. Gunakan sin 45° cos 30° − cos 45° sin 30°."
+          "Tandanya plus. Itu nilai sin(45° + 30°) = sin 75°."
         ],
         [
           "(√6 − √2)/4",
@@ -514,7 +514,7 @@
         ],
         [
           "1/2",
-          "Cocokkan dengan definisi. Gunakan sin 45° cos 30° − cos 45° sin 30°."
+          "Ini sin 30°. Selisih sudutnya 15°, bukan 30°."
         ]
       ]
     },
@@ -529,11 +529,11 @@
       "o": [
         [
           "Dua kali sin t",
-          "Periksa kembali. Pergeseran setengah siklus membalik tanda sehingga keduanya saling menghapus."
+          "Dua kali sin t terjadi bila keduanya sefase. Di sini fasenya berlawanan."
         ],
         [
           "Satu setiap saat",
-          "Cocokkan dengan definisi. Pergeseran setengah siklus membalik tanda sehingga keduanya saling menghapus."
+          "Yang selalu satu adalah sin² t + cos² t, bukan jumlah dua sinus."
         ],
         [
           "Nol setiap saat",
@@ -556,11 +556,11 @@
         ],
         [
           "20°",
-          "Periksa kembali. Saat puncak, 20° + c = 90° untuk rentang ini."
+          "20° adalah posisi puncaknya. Fase c adalah tambahan agar argumennya menjadi 90°."
         ],
         [
           "110°",
-          "Cocokkan dengan definisi. Saat puncak, 20° + c = 90° untuk rentang ini."
+          "20° ditambahkan ke 90°. Seharusnya dikurangkan: c = 90° − 20°."
         ]
       ]
     },
@@ -579,11 +579,11 @@
         ],
         [
           "−5",
-          "Periksa kembali. Amplitudo adalah nilai mutlak pengali di luar sinus."
+          "Tanda minus membalik grafik. Amplitudo adalah jarak, jadi selalu positif."
         ],
         [
           "3",
-          "Cocokkan dengan definisi. Amplitudo adalah nilai mutlak pengali di luar sinus."
+          "Tiga adalah pengali t yang mengatur periode, bukan tinggi gelombang."
         ]
       ]
     },
@@ -594,7 +594,7 @@
       "c": "T2-kasus5",
       "q": "Grafik y = sin(2t + 60°) ditafsirkan bergeser 60° ke kiri dari sin 2t. Apa koreksinya?",
       "a": "A",
-      "e": "Faktorkan menjadi sin(2(t + 30°)).",
+      "e": "Faktorkan argumennya: 2t + 60° = 2(t + 30°). Jadi grafik sin 2t bergeser 30° ke kiri, bukan 60°.",
       "o": [
         [
           "Bergeser 30° ke kiri",
@@ -602,11 +602,11 @@
         ],
         [
           "Bergeser 30° ke kanan",
-          "Periksa kembali. Faktorkan menjadi sin(2(t + 30°))."
+          "Besarnya sudah benar, tetapi tanda plus menggeser grafik ke kiri."
         ],
         [
           "Hanya amplitudo berubah",
-          "Cocokkan dengan definisi. Faktorkan menjadi sin(2(t + 30°))."
+          "Amplitudonya tetap 1. Angka 60° berada di dalam argumen, bukan di luar."
         ]
       ]
     },
@@ -617,11 +617,11 @@
       "c": "T2-kasus6",
       "q": "Untuk t = 120°, berapa sin(t + 30°)?",
       "a": "B",
-      "e": "Sinus 150° sama dengan sinus 30°.",
+      "e": "Fasenya 120° + 30° = 150°, dan sin 150° = sin 30° = 0,5.",
       "o": [
         [
           "−0,5",
-          "Periksa kembali. Sinus 150° sama dengan sinus 30°."
+          "Tandanya terbalik. Sudut 150° ada di kuadran II, tempat sinus positif."
         ],
         [
           "0,5",
@@ -629,7 +629,7 @@
         ],
         [
           "1",
-          "Cocokkan dengan definisi. Sinus 150° sama dengan sinus 30°."
+          "Nilai 1 terjadi saat fasenya 90°. Di sini fasenya 150°."
         ]
       ]
     },
@@ -648,11 +648,11 @@
         ],
         [
           "Selalu sama",
-          "Periksa kembali. Rumus selisih memberi sin t × 0 − cos t × 1."
+          "Coba t = 0°: sin(−90°) = −1, sedangkan cos 0° = 1. Tandanya berlawanan."
         ],
         [
           "Selisih tetap satu",
-          "Cocokkan dengan definisi. Rumus selisih memberi sin t × 0 − cos t × 1."
+          "Pada t = 0° selisihnya 2 dan pada t = 90° selisihnya 0, jadi tidak tetap."
         ]
       ]
     },
@@ -671,11 +671,11 @@
         ],
         [
           "2 sin(t − 15°)",
-          "Cocokkan dengan definisi. Pengali luar mengubah amplitudo. Penjumlahan argumen memajukan puncak."
+          "Tingginya benar, tetapi t − 15° membuat puncak datang lebih lambat."
         ],
         [
           "sin(2t + 15°)",
-          "Periksa kembali. Pengali luar mengubah amplitudo. Penjumlahan argumen memajukan puncak."
+          "Angka dua di dalam mengubah periode, bukan tinggi puncak."
         ]
       ]
     },
@@ -690,11 +690,11 @@
       "o": [
         [
           "0,5",
-          "Periksa kembali. Sudut t adalah 150°. Kosinus 120° bernilai −0,5."
+          "Tandanya terlewat. Sudut 120° ada di kuadran II, tempat kosinus negatif."
         ],
         [
           "0",
-          "Cocokkan dengan definisi. Sudut t adalah 150°. Kosinus 120° bernilai −0,5."
+          "Nol muncul bila t − 30° dianggap 90°. Sebenarnya 150° − 30° = 120°."
         ],
         [
           "−0,5",
@@ -720,7 +720,7 @@
         ],
         [
           "Nilai maksimum 60",
-          "Cocokkan dengan definisi. Pengali di luar mengatur amplitudo. Pergeseran tidak memengaruhi periode."
+          "60° adalah geseran fase. Nilai maksimumnya sama dengan amplitudo, yaitu 2."
         ],
         [
           "Amplitudo 2",
@@ -728,7 +728,7 @@
         ],
         [
           "Periode 180°",
-          "Periksa kembali. Pengali di luar mengatur amplitudo. Pergeseran tidak memengaruhi periode."
+          "Pengali t adalah satu, jadi periodenya tetap 360°."
         ]
       ]
     },
@@ -754,11 +754,11 @@
         ],
         [
           "cos 75°",
-          "Cocokkan dengan definisi. Gunakan penjumlahan 45° dan 30° serta komplemen 15°."
+          "cos 75° = sin 15°. Komplemen dari 75° adalah 15°, jadi yang benar cos 15°."
         ],
         [
           "sin 45° + sin 30°",
-          "Periksa kembali. Gunakan penjumlahan 45° dan 30° serta komplemen 15°."
+          "Sinus jumlah bukan jumlah sinus. Hasilnya sekitar 1,21, melewati batas 1."
         ]
       ]
     },
@@ -772,7 +772,7 @@
         "A",
         "B"
       ],
-      "e": "Sinus 30° dan 150° sama dengan setengah.",
+      "e": "y = 0,5 saat fasenya 30° atau 150°. Kurangi 30°, sehingga t = 0° atau 120°.",
       "o": [
         [
           "0°",
@@ -784,11 +784,11 @@
         ],
         [
           "150°",
-          "Cocokkan dengan definisi. Sinus 30° dan 150° sama dengan setengah."
+          "Fasenya 180°, sehingga y = 0. Angka 150° adalah fase, bukan t."
         ],
         [
           "30°",
-          "Periksa kembali. Sinus 30° dan 150° sama dengan setengah."
+          "Fasenya 60°, sehingga y sekitar 0,87."
         ]
       ]
     },
@@ -810,7 +810,7 @@
         ],
         [
           "Puncak saat 90°",
-          "Periksa kembali. Sudut dalam naik dari nol ke 360°. Puncak dan lembah ketika sudut dalam 90° dan 270°."
+          "Pada t = 90°, sudut dalamnya 180° dan nilainya nol."
         ],
         [
           "Lembah saat 135°",
@@ -818,7 +818,7 @@
         ],
         [
           "Tidak pernah negatif",
-          "Cocokkan dengan definisi. Sudut dalam naik dari nol ke 360°. Puncak dan lembah ketika sudut dalam 90° dan 270°."
+          "Antara 90° dan 180°, sudut dalamnya 180° sampai 360°, sehingga nilainya negatif."
         ]
       ]
     },
@@ -838,7 +838,7 @@
       "c": "T2-klaim1",
       "q": "Grafik sin t dan cos t mempunyai periode dasar yang sama.",
       "a": "B",
-      "e": "Kedua fungsi mengulang setiap 360°."
+      "e": "Keduanya mengulang setiap 360°. Grafik kosinus hanya sinus yang bergeser 90°, sedangkan periodenya tetap."
     },
     {
       "t": 1,
@@ -862,7 +862,7 @@
         "numeric": 60.0,
         "tolerance": 0.0001
       },
-      "e": "Selesaikan t + 30° = 90°."
+      "e": "Nilai satu tercapai saat t + 30° = 90°, jadi t = 60°."
     },
     {
       "t": 1,
@@ -877,7 +877,7 @@
         "numeric": 0.5,
         "tolerance": 0.0001
       },
-      "e": "Kurangi sin 30° dari sin 90°."
+      "e": "sin 90° − sin 30° = 1 − 0,5 = 0,5."
     },
     {
       "t": 1,
@@ -892,7 +892,7 @@
         "numeric": 2.0,
         "tolerance": 0.0001
       },
-      "e": "Kalikan 4 dengan sin 30°."
+      "e": "y = 4 sin(0° + 30°) = 4 × 0,5 = 2."
     },
     {
       "t": 1,
@@ -918,13 +918,13 @@
       "a": {
         "model_answer": "Pada 0° keduanya 0,5. Pada 90° ruas kiri √3/2, ruas kanan 1,5. Identitas benar sin t cos 30° + cos t sin 30°. Kecocokan di satu titik tidak membuktikan identitas.",
         "rubric": [
-          "Menemukan titik cocok",
-          "Memberi contoh tandingan",
-          "Menuliskan identitas",
-          "Menyimpulkan"
+          "Menemukan titik cocok t = 0°, tempat kedua ruas bernilai 0,5",
+          "Menghitung satu titik yang tidak cocok, misalnya t = 90°",
+          "Menulis bentuk benar sin t cos 30° + cos t sin 30°",
+          "Menyimpulkan bahwa satu titik cocok tidak membuktikan identitas"
         ]
       },
-      "e": "Pada 0° keduanya 0,5. Pada 90° ruas kiri √3/2, ruas kanan 1,5. Identitas benar sin t cos 30° + cos t sin 30°. Kecocokan di satu titik tidak membuktikan identitas."
+      "e": "Identitas harus benar untuk semua sudut, sedangkan satu contoh gagal sudah cukup membantahnya."
     },
     {
       "t": 1,
@@ -935,13 +935,13 @@
       "a": {
         "model_answer": "Pilih y = 3 sin(2t + 30°). Faktor 3 mengatur amplitudo. Pengali 2 memberi periode 360°/2. Ketika t = 30°, argumen 90° memberi puncak 3. Puncak sebelumnya pada −150°.",
         "rubric": [
-          "Memilih amplitudo",
-          "Menentukan pengali sudut",
-          "Menentukan fase",
-          "Memverifikasi puncak"
+          "Menulis pengali luar 3 untuk amplitudo",
+          "Menentukan pengali sudut 2 dari 360°/180°",
+          "Menghitung fase 30° dari syarat 2 × 30° + c = 90°",
+          "Memeriksa bahwa y = 3 saat t = 30° dan tidak ada puncak antara 0° dan 30°"
         ]
       },
-      "e": "Pilih y = 3 sin(2t + 30°). Faktor 3 mengatur amplitudo. Pengali 2 memberi periode 360°/2. Ketika t = 30°, argumen 90° memberi puncak 3. Puncak sebelumnya pada −150°."
+      "e": "Tentukan amplitudo dan periode dulu, baru fase dari letak puncaknya."
     },
     {
       "t": 2,
@@ -950,15 +950,15 @@
       "c": "T3-kasus0",
       "q": "Dua sudut alas 45° dan 75°. Tentukan sudut puncak.",
       "a": "C",
-      "e": "Kurangi jumlah sudut alas dari 180°.",
+      "e": "Jumlah sudut segitiga 180°, jadi sudut puncaknya 180° − 45° − 75° = 60°.",
       "o": [
         [
           "120°",
-          "Periksa kembali. Kurangi jumlah sudut alas dari 180°."
+          "120° adalah jumlah kedua sudut alas. Sudut puncak adalah sisanya dari 180°."
         ],
         [
           "90°",
-          "Cocokkan dengan definisi. Kurangi jumlah sudut alas dari 180°."
+          "Sudut puncak tidak selalu siku-siku. Hitung sisanya dari 180°."
         ],
         [
           "60°",
@@ -977,11 +977,11 @@
       "o": [
         [
           "Sama panjang",
-          "Cocokkan dengan definisi. Cos 120° negatif sehingga kuadrat sisi ketiga melebihi 49 + 81."
+          "√130 berlaku bila sudut apitnya 90°, sesuai teorema Pythagoras."
         ],
         [
           "Lebih pendek",
-          "Periksa kembali. Cos 120° negatif sehingga kuadrat sisi ketiga melebihi 49 + 81."
+          "Sudut tumpul membuka kedua sisi lebih lebar, jadi sisi ketiganya lebih panjang."
         ],
         [
           "Lebih panjang",
@@ -1000,11 +1000,11 @@
       "o": [
         [
           "Tetap membentuk segitiga lancip",
-          "Periksa kembali. Jumlah 183° tidak menyisakan sudut ketiga positif."
+          "Sudut 95° sudah tumpul, dan sudut ketiganya akan bernilai negatif."
         ],
         [
           "Segitiga pasti sama kaki",
-          "Cocokkan dengan definisi. Jumlah 183° tidak menyisakan sudut ketiga positif."
+          "Kedua sudut alas berbeda, dan segitiganya sendiri tidak terbentuk."
         ],
         [
           "Tidak mungkin karena jumlah sudah lebih dari 180°",
@@ -1027,11 +1027,11 @@
         ],
         [
           "10 m",
-          "Periksa kembali. Kuadratnya 25 + 25 − 50 × 0,5 = 25."
+          "Kedua sisi dijumlahkan. Itu hanya terjadi bila sudutnya 180°."
         ],
         [
           "5√2 m",
-          "Cocokkan dengan definisi. Kuadratnya 25 + 25 − 50 × 0,5 = 25."
+          "5√2 berlaku untuk sudut apit 90°, bukan 60°."
         ]
       ]
     },
@@ -1046,7 +1046,7 @@
       "o": [
         [
           "Sisi dan sembarang sudut yang mengapitnya",
-          "Cocokkan dengan definisi. Sisi harus dipasangkan dengan sudut yang tidak menyentuhnya."
+          "Sudut yang menempel pada sisi itu bukan pasangannya. Pasangannya ada di seberang."
         ],
         [
           "Sisi dan sudut di depannya",
@@ -1054,7 +1054,7 @@
         ],
         [
           "Dua sudut tanpa sisi",
-          "Periksa kembali. Sisi harus dipasangkan dengan sudut yang tidak menyentuhnya."
+          "Dua sudut hanya menentukan bentuk. Aturan sinus memerlukan panjang sisi."
         ]
       ]
     },
@@ -1069,7 +1069,7 @@
       "o": [
         [
           "Tepat 12 m",
-          "Periksa kembali. Sisi di depan sudut lebih kecil juga lebih pendek."
+          "Sama panjang hanya bila sudut di depannya sama besar."
         ],
         [
           "Kurang dari 12 m",
@@ -1077,7 +1077,7 @@
         ],
         [
           "Lebih dari 12 m",
-          "Cocokkan dengan definisi. Sisi di depan sudut lebih kecil juga lebih pendek."
+          "Sudut 40° lebih kecil dari 60°, jadi sisi di depannya lebih pendek."
         ]
       ]
     },
@@ -1092,11 +1092,11 @@
       "o": [
         [
           "Sudut A harus tumpul",
-          "Periksa kembali. sin B = 10 sin 30°/4 = 1,25, di luar jangkauan."
+          "Sudut A sudah diberikan 30°. Masalahnya ada pada perbandingan sisinya."
         ],
         [
           "Sisi a harus selalu terbesar",
-          "Cocokkan dengan definisi. sin B = 10 sin 30°/4 = 1,25, di luar jangkauan."
+          "Sisi a tidak harus terbesar. Dengan b = 6 misalnya, segitiganya masih mungkin."
         ],
         [
           "Aturan sinus menuntut sin B lebih dari satu",
@@ -1115,7 +1115,7 @@
       "o": [
         [
           "24 m",
-          "Cocokkan dengan definisi. Rasio sinus kedua sudut sama dengan satu."
+          "Dua kali lipat tidak punya dasar. Sudut yang sama menghasilkan sisi yang sama."
         ],
         [
           "12 m",
@@ -1123,7 +1123,7 @@
         ],
         [
           "6 m",
-          "Periksa kembali. Rasio sinus kedua sudut sama dengan satu."
+          "Setengahnya akan memerlukan sudut yang lebih kecil."
         ]
       ]
     },
@@ -1138,11 +1138,11 @@
       "o": [
         [
           "Arah utara tanpa arah pandang",
-          "Cocokkan dengan definisi. Dua sisi dan sudut apit menentukan sisi ketiga."
+          "Arah utara belum memberi sudut di antara kedua arah pandang."
         ],
         [
           "Waktu pengukuran",
-          "Periksa kembali. Dua sisi dan sudut apit menentukan sisi ketiga."
+          "Waktu tidak masuk ke aturan kosinus. Yang diperlukan adalah sudut apit."
         ],
         [
           "Sudut antara kedua arah pandang",
@@ -1161,11 +1161,11 @@
       "o": [
         [
           "Alas pasti menjadi nol",
-          "Cocokkan dengan definisi. Pada aturan sinus pembagian dengan bilangan mendekati nol memperbesar dampak perubahan sudut."
+          "Alasnya diukur langsung dan tidak bergantung pada sudut puncak."
         ],
         [
           "Sinus selalu lebih dari satu",
-          "Periksa kembali. Pada aturan sinus pembagian dengan bilangan mendekati nol memperbesar dampak perubahan sudut."
+          "Sinus tidak pernah lebih dari satu. Untuk sudut hampir nol, nilainya justru mendekati nol."
         ],
         [
           "Pembagi sinus sudut puncak sangat kecil",
@@ -1191,7 +1191,7 @@
         ],
         [
           "Sisi di depan 35° lebih panjang dari sisi di depan 55°",
-          "Cocokkan dengan definisi. Jumlah sudut 180° dan urutan sisi mengikuti urutan sudut di depannya."
+          "Sudut lebih kecil menghadap sisi lebih pendek, jadi hubungannya terbalik."
         ],
         [
           "Sisi di depan sudut ketiga terpanjang",
@@ -1199,7 +1199,7 @@
         ],
         [
           "Segitiga sama kaki",
-          "Periksa kembali. Jumlah sudut 180° dan urutan sisi mengikuti urutan sudut di depannya."
+          "Ketiga sudutnya 35°, 55°, dan 90°. Tidak ada yang sama."
         ]
       ]
     },
@@ -1221,7 +1221,7 @@
         ],
         [
           "Satu panjang sisi saja",
-          "Cocokkan dengan definisi. Kasus sudut-sisi-sudut dan sisi-sudut-sisi menentukan bentuk sekaligus skala."
+          "Satu sisi saja masih memungkinkan banyak bentuk segitiga."
         ],
         [
           "Dua panjang sisi dan sudut apit",
@@ -1229,7 +1229,7 @@
         ],
         [
           "Tiga sudut saja",
-          "Periksa kembali. Kasus sudut-sisi-sudut dan sisi-sudut-sisi menentukan bentuk sekaligus skala."
+          "Tiga sudut menentukan bentuk, tetapi ukurannya bisa diperbesar bebas."
         ]
       ]
     },
@@ -1251,7 +1251,7 @@
         ],
         [
           "Luas 48 cm²",
-          "Cocokkan dengan definisi. Kuadrat sisi 6 dan 8 berjumlah 100. Hipotenusa 10 dan luas 24."
+          "48 adalah 6 × 8. Luas segitiga siku-siku masih dibagi dua, yaitu 24 cm²."
         ],
         [
           "Sinus sudut di depan sisi 6 cm sama dengan 0,6",
@@ -1259,7 +1259,7 @@
         ],
         [
           "Sudut terbesar di depan sisi 8 cm",
-          "Periksa kembali. Kuadrat sisi 6 dan 8 berjumlah 100. Hipotenusa 10 dan luas 24."
+          "Sudut terbesar menghadap sisi terpanjang, yaitu 10 cm."
         ]
       ]
     },
@@ -1277,7 +1277,7 @@
       "o": [
         [
           "3 m",
-          "Periksa kembali. Panjang sisi ketiga harus lebih besar dari selisih dan lebih kecil dari jumlah."
+          "3 m hanya tercapai bila sudutnya 0°, yaitu 7 − 4. Batas ini tidak termasuk."
         ],
         [
           "4 m",
@@ -1285,7 +1285,7 @@
         ],
         [
           "11 m",
-          "Cocokkan dengan definisi. Panjang sisi ketiga harus lebih besar dari selisih dan lebih kecil dari jumlah."
+          "11 m hanya tercapai bila sudutnya 180°, yaitu 7 + 4. Batas ini tidak termasuk."
         ],
         [
           "10 m",
@@ -1342,7 +1342,7 @@
         "numeric": 14.0,
         "tolerance": 0.0001
       },
-      "e": "Hitung 7 sin 90° dibagi sin 30°."
+      "e": "Rasionya 7/sin 30° = 14, dan sin 90° = 1. Jadi sisi di depan 90° adalah 14 m."
     },
     {
       "t": 2,
@@ -1357,7 +1357,7 @@
         "numeric": 90.0,
         "tolerance": 0.0001
       },
-      "e": "Sudut dalam berjumlah 180°."
+      "e": "Jumlah sudut segitiga 180°, jadi sudut puncaknya 180° − 30° − 60° = 90°."
     },
     {
       "t": 2,
@@ -1387,7 +1387,7 @@
         "numeric": 20.0,
         "tolerance": 0.0001
       },
-      "e": "Aturan sinus menghasilkan 10 dibagi 0,5."
+      "e": "sin 30° = 0,5, jadi rasionya 10 : 0,5 = 20 cm."
     },
     {
       "t": 2,
@@ -1398,13 +1398,13 @@
       "a": {
         "model_answer": "Sudut ketiga 90°. Alas 20 m menjadi sisi terpanjang. Sisi di depan 30° adalah 20 sin 30°/sin 90° = 10 m. Angka 40 m melampaui hipotenusa sehingga tidak mungkin.",
         "rubric": [
-          "Menentukan sudut ketiga",
-          "Memilih pasangan",
-          "Menghitung sisi",
-          "Menguji urutan panjang"
+          "Menghitung sudut ketiga sebesar 90°",
+          "Memasangkan alas 20 m dengan sudut 90° dan sisi yang dicari dengan sudut 30°",
+          "Menghitung sisi di depan 30° sepanjang 10 m",
+          "Menolak 40 m karena melebihi sisi terpanjang segitiga"
         ]
       },
-      "e": "Sudut ketiga 90°. Alas 20 m menjadi sisi terpanjang. Sisi di depan 30° adalah 20 sin 30°/sin 90° = 10 m. Angka 40 m melampaui hipotenusa sehingga tidak mungkin."
+      "e": "Urutan panjang sisi mengikuti urutan sudut di depannya. Ini cara cepat memeriksa hasil."
     },
     {
       "t": 2,
@@ -1415,13 +1415,13 @@
       "a": {
         "model_answer": "Gunakan c² = 25 + 64 − 80 cos C. Pada 60° hasil 49 sehingga c = 7 m. Pada 90° hasil 89 sehingga c = √89 m, lebih besar karena sudut apit melebar.",
         "rubric": [
-          "Memilih aturan kosinus",
-          "Menghitung kuadrat jarak pertama",
-          "Menghitung kuadrat kedua",
-          "Membandingkan"
+          "Memilih aturan kosinus karena diketahui dua sisi dan sudut apit",
+          "Menghitung jarak 7 m untuk sudut 60°",
+          "Menghitung jarak √89 m untuk sudut 90°",
+          "Menjelaskan bahwa jarak membesar saat sudut apit melebar"
         ]
       },
-      "e": "Gunakan c² = 25 + 64 − 80 cos C. Pada 60° hasil 49 sehingga c = 7 m. Pada 90° hasil 89 sehingga c = √89 m, lebih besar karena sudut apit melebar."
+      "e": "Pada 90°, suku kosinusnya nol dan aturan ini menjadi teorema Pythagoras."
     }
   ]
 }

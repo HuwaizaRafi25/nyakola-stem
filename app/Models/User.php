@@ -93,6 +93,12 @@ class User extends Authenticatable
         return $this->mentor_request_status === 'pending' && $this->role === 'student';
     }
 
+    /** Semua jalur hapus akun lewat sini, jadi nama penyusun modul tidak pernah hilang bersama akunnya. */
+    protected static function booted(): void
+    {
+        static::deleting(fn (User $user) => app(\App\Services\ModuleHistory::class)->keepOwner($user));
+    }
+
     public function authoredModules()
     {
         return $this->hasMany(Module::class, 'author_id');

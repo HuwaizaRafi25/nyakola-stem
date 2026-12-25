@@ -10,42 +10,45 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Suku tengah adalah rerata",
           "p": [
-            "Dua suku yang sama jauh dari indeks tengah memiliki selisih berlawanan terhadap suku tengah. Rerata kedua suku itu sama dengan suku tengah dan berlaku pula untuk jumlah suku ganjil."
+            "Pada barisan aritmetika, dua suku yang sama jauh dari suku tengah berselisih sama dengannya: satu lebih kecil dan satu lebih besar. Rerata keduanya sama dengan suku tengah.",
+            "Contohnya 4, 6, 8, 10, 12. Rerata 4 dan 12 adalah 8, begitu juga rerata 6 dan 10. Cara ini cepat untuk memperbaiki satu catatan yang hilang di antara dua catatan yang benar."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa dikalikan n − 1?",
           "p": [
-            "Seorang teman berkata, “Nomor baris sama dengan banyak penambahan.” Suku pertama belum mendapat tambahan.",
-            "Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+            "Baris pertama belum mendapat tambahan. Baris kedua mendapat satu tambahan, dan baris ketiga dua. Banyak tambahan selalu satu kurangnya dari nomor baris.",
+            "Bila kamu menulis 4 + 2n, baris pertamanya menjadi 6, padahal seharusnya 4. Memeriksa n = 1 adalah cara cepat untuk menemukan kesalahan ini."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Menentukan baris minimum",
           "p": [
-            "Saat mencari banyak baris minimum, selesaikan pertidaksamaan lalu pilih indeks bulat yang memenuhi syarat. Periksa juga indeks sebelumnya agar syarat minimum terbukti.",
-            "Pada ujung rentang, t = 1 memberi 4 dan t = 7 memberi 16. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Berapa baris paling awal yang berisi minimal 15 kursi bila Uₙ = 4 + 2(n − 1)? Selesaikan 4 + 2(n − 1) ≥ 15, diperoleh n ≥ 6,5.",
+            "Nomor baris harus bulat, jadi jawabannya baris ketujuh dengan 16 kursi. Periksa juga baris keenam: isinya 14, masih kurang. Dengan begitu terbukti baris ketujuh yang pertama."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan kursi baris terakhir untuk t = 4.",
+          "q": "Baris ke-3 berisi 14 kursi dan baris ke-8 berisi 29 kursi. Berapa isi baris pertama dan baris ke-12?",
           "steps": [
-            "Pilih aturan Uₜ = 4 + 2(t − 1).",
-            "Ganti t dengan 4."
+            "Dari baris 3 ke baris 8 ada lima kenaikan, jadi bedanya (29 − 14)/5 = 3.",
+            "Baris pertama: 14 − 2 × 3 = 8.",
+            "Baris ke-12: 8 + 11 × 3."
           ],
-          "ans": "Hasilnya 10."
+          "ans": "Baris pertama 8 kursi dan baris ke-12 berisi 41 kursi."
         },
         {
-          "q": "Berapa perubahan bertanda dari 2 ke 5?",
+          "q": "Mungkinkah ada baris berisi 50 kursi bila baris pertama 7 dan setiap baris bertambah 4?",
           "steps": [
-            "Nilai awal 6.",
-            "Nilai akhir 12."
+            "Tulis 7 + 4(n − 1) = 50.",
+            "Diperoleh 4(n − 1) = 43.",
+            "43 tidak habis dibagi 4, jadi n bukan bilangan bulat."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 6."
+          "ans": "Tidak mungkin. Baris yang paling dekat berisi 47 dan 51 kursi."
         }
       ]
     },
@@ -59,42 +62,46 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Dari total ke isi satu rak",
           "p": [
-            "Jika data yang tersedia adalah catatan kumulatif, cari isi rak ke-n melalui Sₙ − Sₙ₋₁. Semua rak terdahulu muncul dua kali dengan tanda berbeda dan hilang."
+            "Bila yang tercatat hanya totalnya, isi rak ke-n adalah Sₙ − Sₙ₋₁. Semua rak sebelumnya ada di kedua total, jadi hilang saat dikurangkan.",
+            "Misalnya S₄ = 20 dan S₅ = 30. Isi rak kelima 10 kotak. Angka 30 bukan isi rak kelima, melainkan isi lima rak bersama-sama."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Mengapa jumlahnya n kali rerata ujung?",
           "p": [
-            "Seorang teman berkata, “Total sama dengan isi rak akhir.” Semua rak ikut menyumbang jumlah.",
-            "Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+            "Tulis 2 + 4 + 6 + 8 + 10, lalu tulis lagi dari belakang: 10 + 8 + 6 + 4 + 2. Setiap pasangan atas dan bawah berjumlah 12.",
+            "Ada lima pasangan, jadi dua kali jumlahnya 60 dan jumlahnya 30. Dari sinilah rumus Sₙ = n(U₁ + Uₙ)/2. Cara ini berhasil karena kenaikan di depan selalu sama dengan penurunan di belakang."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Menjumlahkan sebagian rak",
           "p": [
-            "Untuk menjumlahkan hanya rak keempat sampai kedelapan, hitung S₈ − S₃. Jangan mengurangi S₄ karena rak keempat harus tetap dihitung.",
-            "Pada ujung rentang, t = 1 memberi 2 dan t = 7 memberi 56. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Untuk rak keempat sampai kedelapan, hitung S₈ − S₃. Yang dibuang hanya rak 1 sampai 3.",
+            "Bila yang dikurangkan S₄, rak keempat ikut terbuang. Periksa dengan menghitung banyak raknya: dari 4 sampai 8 ada lima rak, sama dengan 8 − 3."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan total kotak untuk t = 3.",
+          "q": "Rak pertama berisi 5 kotak dan setiap rak bertambah 3 kotak. Berapa total 10 rak?",
           "steps": [
-            "Pilih aturan Sₜ = t(2 + 2t)/2 = t(t + 1).",
-            "Ganti t dengan 3."
+            "Rak ke-10 berisi 5 + 9 × 3 = 32 kotak.",
+            "Rerata kedua ujungnya (5 + 32)/2 = 18,5.",
+            "Kalikan dengan 10 rak."
           ],
-          "ans": "Hasilnya 12."
+          "ans": "Totalnya 185 kotak."
         },
         {
-          "q": "Berapa perubahan bertanda dari 2 ke 5?",
+          "q": "Total sampai rak ke-n adalah Sₙ = n(n + 1). Berapa isi rak ke-6 saja, dan berapa isi rak ke-4 sampai ke-6?",
           "steps": [
-            "Nilai awal 6.",
-            "Nilai akhir 30."
+            "S₆ = 42 dan S₅ = 30, jadi rak ke-6 berisi 12 kotak.",
+            "Untuk rak 4 sampai 6, hitung S₆ − S₃.",
+            "S₃ = 12, jadi 42 − 12 = 30.",
+            "Periksa: 8 + 10 + 12 = 30."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 24."
+          "ans": "Rak ke-6 berisi 12 kotak, dan rak ke-4 sampai ke-6 berisi 30 kotak."
         }
       ]
     },
@@ -108,42 +115,46 @@
           ]
         },
         {
-          "h": "Hubungan lain",
+          "h": "Menurunkan rumus jumlah",
           "p": [
-            "Untuk r berbeda dari satu, Sₙ = a(1 − rⁿ)/(1 − r). Jika r satu, setiap suku bernilai a sehingga jumlahnya na. Membagi dengan 1 − r pada kasus itu tidak sah."
+            "Tulis S = 1 + 2 + 4 + 8. Kalikan dengan rasionya: 2S = 2 + 4 + 8 + 16. Kurangkan, hampir semua suku hilang dan tersisa S = 16 − 1 = 15.",
+            "Cara yang sama memberi Sₙ = a(rⁿ − 1)/(r − 1). Bila r = 1, penyebutnya nol sehingga rumus ini tidak bisa dipakai. Jumlahnya langsung n × a karena semua sukunya sama."
           ]
         },
         {
-          "h": "Periksa klaim",
+          "h": "Menambah dua atau mengalikan dua?",
           "p": [
-            "Seorang teman berkata, “Penggandaan berarti menambah dua.” Menggandakan empat menghasilkan delapan, bukan enam.",
-            "Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8."
+            "Barisan 2, 4, 6, 8 bertambah dua. Barisan 2, 4, 8, 16 dikali dua. Dua suku awalnya sama, jadi dua data belum cukup untuk membedakannya.",
+            "Periksa suku ketiga. Bila selisihnya tetap, polanya aritmetika. Bila hasil baginya tetap, polanya geometri. Pada suku ke-10, keduanya sudah jauh berbeda: 20 dan 1.024."
           ]
         },
         {
-          "h": "Kapan perlu berhati-hati?",
+          "h": "Kapan jumlahnya berhenti membesar?",
           "p": [
-            "Untuk nilai mutlak r kurang dari satu, pangkat rⁿ mendekati nol dan jumlah mendekati a/(1 − r). Contoh 1 + 1/2 + 1/4 mendekati 2 saat diteruskan. Pola panel berasio dua tidak memiliki jumlah hingga bila diteruskan tanpa batas.",
-            "Pada ujung rentang, t = 1 memberi 1 dan t = 6 memberi 32. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+            "Jumlahkan 1 + 1/2 + 1/4 + 1/8 dan seterusnya. Hasilnya 1; 1,5; 1,75; 1,875. Sisanya menuju 2 selalu menjadi setengahnya, jadi jumlahnya mendekati 2 tanpa melewatinya.",
+            "Bila −1 < r < 1, rⁿ mendekati nol dan jumlahnya mendekati a/(1 − r). Panel yang selalu digandakan mempunyai r = 2, jadi jumlahnya terus membesar dan rumus ini tidak berlaku."
           ]
         }
       ],
       "examples": [
         {
-          "q": "Tentukan panel terakhir untuk t = 4.",
+          "q": "Barisan geometri positif mempunyai U₂ = 6 dan U₄ = 54. Tentukan U₁ dan jumlah lima suku pertama.",
           "steps": [
-            "Pilih aturan Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1.",
-            "Ganti t dengan 4."
+            "Dari U₂ ke U₄ ada dua perkalian: r² = 54/6 = 9, jadi r = 3.",
+            "U₁ = 6/3 = 2.",
+            "S₅ = 2(3⁵ − 1)/(3 − 1) = 242.",
+            "Periksa: 2 + 6 + 18 + 54 + 162 = 242."
           ],
-          "ans": "Hasilnya 8."
+          "ans": "U₁ = 2 dan jumlah lima suku pertama 242."
         },
         {
-          "q": "Berapa perubahan bertanda dari 3 ke 5?",
+          "q": "Bola memantul setinggi 60% dari ketinggian sebelumnya. Bola dijatuhkan dari 5 m. Berapa tinggi pantulan ketiga?",
           "steps": [
-            "Nilai awal 4.",
-            "Nilai akhir 16."
+            "Setiap pantulan dikalikan 0,6.",
+            "Pantulan pertama 5 × 0,6 = 3 m.",
+            "Pantulan ketiga 5 × 0,6³ = 5 × 0,216."
           ],
-          "ans": "Selisih akhir dikurangi awal adalah 12."
+          "ans": "Tinggi pantulan ketiga 1,08 m."
         }
       ]
     }

@@ -8,11 +8,13 @@ use App\Models\User;
 use App\Services\BankImporter;
 use App\Services\ExtraMaterial;
 use App\Services\ModuleReadiness;
+use App\Services\ModuleRevision;
 use App\Services\NyakolaSystemService;
 use App\Services\PackageImporter;
 use App\Services\PackageInspector;
 use App\Services\QuestionGenerator;
 use App\Support\Curriculum;
+use Database\Seeders\CurriculumSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
@@ -32,14 +34,17 @@ class ModuleStudioController extends Controller
         private QuestionGenerator $generator,
         private ExtraMaterial $extra,
         private BankImporter $bankImporter,
+        private ModuleRevision $revisions,
     ) {}
 
     /** Pilih slot kurikulum yang akan disusun. */
     public function create(Request $request)
     {
         $slots = Module::where('status', 'coming_soon')->whereNull('author_id')
+            ->whereNotIn('code', array_keys(CurriculumSeeder::RESERVED))
             ->whereNotNull('grade')->orderBy('grade')->orderBy('code')
-            ->get(['id', 'code', 'title', 'grade', 'strand', 'roadmap_votes']);
+            ->get(['id', 'code', 'title', 'grade', 'strand', 'roadmap_votes', 'author_id', 'simulation_config_json'])
+            ->filter->neverOwned()->values();
 
         return view('mentor.studio-create', [
             'slots' => $slots,
@@ -81,8 +86,13 @@ class ModuleStudioController extends Controller
         $code = strtoupper($data['code']);
         [$strand, $grade] = Curriculum::parseCode($code);
 
+        // Berlaku juga bila baris slotnya belum ada, dan juga untuk admin: modul resmi masuk lewat repo, bukan Studio Modul.
+        if (isset(CurriculumSeeder::RESERVED[$code])) {
+            return back()->withInput()->withErrors(['code' => "Slot {$code} dicadangkan untuk modul resmi NYAKOLA. Pilih slot lain."]);
+        }
+
         $existing = Module::where('code', $code)->first();
-        if ($existing && ! ($existing->status === 'coming_soon' && $existing->author_id === null)) {
+        if ($existing && ! ($existing->status === 'coming_soon' && $existing->neverOwned())) {
             return back()->withInput()->withErrors(['code' => "Kode {$code} sudah dipakai modul \"{$existing->title}\". Pilih slot lain atau hubungi admin."]);
         }
 
@@ -120,6 +130,7 @@ class ModuleStudioController extends Controller
 
         $status = $request->query('soal', 'semua');
         $items = QuestionItem::where('module_id', $module->id)
+            ->where(fn ($q) => $q->whereNull('external_id')->orWhere('external_id', 'not like', ModuleRevision::RETIRED.'%'))
             ->when($status === 'tinjau', fn ($q) => $q->where('review_status', 'unreviewed'))
             ->when($status === 'aktif', fn ($q) => $q->where('review_status', 'verified'))
             ->orderByRaw("case when review_status = 'unreviewed' then 0 else 1 end")
@@ -137,7 +148,11 @@ class ModuleStudioController extends Controller
             'importReport' => session('import_report'),
             'extraStatus' => $this->extra->status($module),
             'extraWritable' => $this->extra->writable($module),
-            'title' => $module->code.' · Studio Modul',
+            'editBlock' => $module->editBlock($request->user()),
+            'revision' => $module->revision(),
+            'changes' => $module->isRevision() && $module->revisionTarget() ? $this->revisions->diff($module) : null,
+            'mentors' => $request->user()->isAdmin() ? User::where('role', 'mentor')->orderBy('name')->get(['id', 'name', 'institution']) : collect(),
+            'title' => $module->curriculumCode().' · Studio Modul',
         ]);
     }
 
@@ -229,7 +244,7 @@ class ModuleStudioController extends Controller
 
         return redirect()->to($back)
             ->with('extra_report', ['ok' => $report['ok'], 'errors' => $report['errors'], 'warnings' => $report['warnings']])
-            ->with('status', $report['ok'] ? 'Materi pendalaman tersimpan dan langsung tampil di halaman materi tiap topik.' : 'Materi pendalaman belum bisa dipakai. Perbaiki masalah yang tercantum lalu unggah ulang.');
+            ->with('status', $report['ok'] ? 'Materi pendalaman tersimpan. Lihat hasilnya lewat pratinjau.' : 'Materi pendalaman belum bisa dipakai. Perbaiki masalah yang tercantum lalu unggah ulang.');
     }
 
     /** Impor soal dari berkas JSON berformat bank soal NYAKOLA. */
@@ -345,7 +360,7 @@ class ModuleStudioController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
-        return redirect()->to(route('mentor.studio.show', $module).'#langkah-3')->with('status', 'Soal ditambahkan ke bank dan langsung dapat dipakai di ujian.');
+        return redirect()->to(route('mentor.studio.show', $module).'#langkah-3')->with('status', 'Soal ditambahkan ke bank modul ini.');
     }
 
     public function reviewQuestion(Request $request, Module $module, QuestionItem $item)
@@ -377,23 +392,85 @@ class ModuleStudioController extends Controller
     {
         $this->authorizeStudio($request, $module);
 
+        abort_unless($module->status === 'draft', 422, 'Hanya draf yang bisa diajukan.');
         $check = $this->readiness->check($module);
         if (! $check['ready']) {
             return back()->with('status', 'Masih ada syarat wajib yang belum terpenuhi. Lihat tanda merah pada daftar periksa.');
         }
 
-        $module->update(['status' => 'pending_review']);
+        if ($module->isRevision() && ! $this->revisions->diff($module)['any']) {
+            return back()->with('status', 'Revisi ini masih sama dengan versi terbit. Ubah isinya dulu sebelum mengajukan.');
+        }
+
+        // Nomor pengajuan membuat admin tidak bisa menyetujui halaman lama setelah kiriman ditarik dan diubah.
+        $config = (array) $module->simulation_config_json;
+        $config['pengajuan'] = ['nomor' => Str::random(20), 'pada' => now()->toIso8601String()];
+        $module->update(['status' => 'pending_review', 'simulation_config_json' => $config]);
         Cache::forget('nyakola_landing_stats');
 
-        NyakolaSystemService::logActivity($request->user(), 'module.submitted', "Modul {$module->code} ({$module->title}) diajukan untuk kurasi.", 'Module', $module->id);
+        $what = $module->isRevision() ? 'Revisi modul '.$module->curriculumCode() : "Modul {$module->code}";
+        NyakolaSystemService::logActivity($request->user(), 'module.submitted', "{$what} ({$module->title}) diajukan untuk kurasi.", 'Module', $module->id);
 
-        return back()->with('status', 'Modul diajukan. Admin akan meninjau dengan daftar periksa yang sama.');
+        return back()->with('status', $module->isRevision()
+            ? 'Revisi diajukan. Siswa tetap memakai versi terbit sampai admin menyetujui.'
+            : 'Modul diajukan. Admin akan meninjau dengan daftar periksa yang sama.');
     }
 
-    private function authorizeStudio(Request $request, Module $module): void
+    /** Menarik kiriman yang belum diputuskan supaya bisa diubah lagi. */
+    public function withdraw(Request $request, Module $module)
+    {
+        $this->authorizeOwner($request, $module);
+        abort_unless($module->status === 'pending_review', 422, 'Modul ini tidak sedang menunggu kurasi.');
+
+        $module->update(['status' => 'draft']);
+        NyakolaSystemService::logActivity($request->user(), 'module.withdrawn', 'Kiriman '.$module->curriculumCode()." ({$module->title}) ditarik penyusunnya untuk diubah.", 'Module', $module->id);
+
+        return back()->with('status', 'Kiriman ditarik. Ubah isinya, lalu ajukan lagi.');
+    }
+
+    /** Membuka revisi untuk modul yang sudah terbit. Siswa tetap memakai versi terbit. */
+    public function startRevision(Request $request, Module $module)
+    {
+        $this->authorizeOwner($request, $module);
+        $existed = $module->revision() !== null;
+        try {
+            $revision = $this->revisions->start($module, $request->user());
+        } catch (\RuntimeException $e) {
+            return back()->with('status', $e->getMessage());
+        }
+        if (! $existed) {
+            NyakolaSystemService::logActivity($request->user(), 'module.revision_started', "Revisi modul {$module->code} dibuka.", 'Module', $module->id);
+        }
+
+        return redirect()->route('mentor.studio.show', $revision)->with('status', $existed
+            ? 'Ini revisi yang sedang berjalan.'
+            : 'Revisi dibuat dari versi terbit. Ubah isinya di sini; siswa belum melihat perubahannya.');
+    }
+
+    public function cancelRevision(Request $request, Module $module)
+    {
+        $this->authorizeOwner($request, $module);
+        abort_unless($module->isRevision(), 422, 'Modul ini bukan revisi.');
+        abort_if($module->status === 'pending_review' && ! $request->user()->isAdmin(), 403, 'Kiriman ini sedang ditinjau admin. Tarik kirimannya dulu.');
+
+        $live = $this->revisions->cancel($module, $request->user());
+        NyakolaSystemService::logActivity($request->user(), 'module.revision_cancelled', "Revisi modul {$live->code} dibatalkan. Versi terbit tidak berubah.", 'Module', $live->id);
+
+        return redirect()->route('mentor.studio.show', $live)->with('status', 'Revisi dibatalkan. Versi terbit tidak berubah.');
+    }
+
+    private function authorizeOwner(Request $request, Module $module): void
     {
         /** @var User $user */
         $user = $request->user();
         abort_unless($user->isAdmin() || $module->author_id === $user->id, 403, 'Kamu hanya dapat mengelola modul yang kamu susun sendiri.');
+    }
+
+    private function authorizeStudio(Request $request, Module $module): void
+    {
+        $this->authorizeOwner($request, $module);
+        if (! $request->isMethod('GET') && ($why = $module->editBlock($request->user()))) {
+            abort(403, $why);
+        }
     }
 }

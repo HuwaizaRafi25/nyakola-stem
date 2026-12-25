@@ -131,12 +131,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Meneruskan.",
-      "Mencatat waktu.",
+      "Jaringan memindahkan laporan yang sudah jadi. Pengukuran terjadi sebelum itu.",
+      "Jam memberi cap waktu pada hasil ukur. Ia tidak merasakan air hujan.",
       "",
-      "Menyajikan angka."
+      "Papan menampilkan angka di ujung alur. Telusuri dari mana angka itu berasal."
     ],
-    "exp": "Masukan fisik dibaca sensor."
+    "exp": "Sensor mengubah hujan menjadi sinyal. Gerbang dan layar hanya meneruskan atau menampilkannya."
   },
   {
     "id": "TL401",
@@ -151,12 +151,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 3,
     "why": [
-      "Pemeliharaan.",
-      "Bukan pengiriman.",
-      "Konversi.",
+      "Mengganti alat adalah pemeliharaan. Kata \"tele\" berarti jauh, dan \"metri\" berarti ukur.",
+      "Menghapus tidak mengirim apa pun. Telemetri memindahkan hasil ukur ke tempat lain.",
+      "Mengubah satuan hanya mengolah angkanya. Tidak ada perpindahan data dari jauh.",
       ""
     ],
-    "exp": "Data berjalan dari alat ke penerima."
+    "exp": "Telemetri adalah pengiriman hasil ukur dari alat di lapangan ke penerima yang berjauhan."
   },
   {
     "id": "TL410",
@@ -171,12 +171,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 2,
     "why": [
-      "Pekerjaan sensor.",
-      "Perlu sumber energi.",
+      "Mengukur suhu adalah tugas sensor. Antrean bekerja pada pesan yang sudah terbentuk.",
+      "Pesan yang menunggu tidak menghasilkan listrik. Antrean mengatur giliran, bukan energi.",
       "",
-      "Bukan fungsi data."
+      "Cuaca adalah hal yang diukur. Antrean hanya menampung laporannya."
     ],
-    "exp": "Pesan menunggu layanan."
+    "exp": "Antrean menahan pesan yang belum sempat dilayani, sehingga pesan tidak langsung hilang."
   },
   {
     "id": "TL411",
@@ -192,11 +192,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Tidak mengikuti urutan.",
-      "Bukan berdasarkan ukuran.",
-      "Itu tumpukan."
+      "Urutan acak tidak punya aturan giliran. Bayangkan antre di loket: siapa yang dilayani?",
+      "Ukuran pesan tidak dipertimbangkan. FIFO hanya melihat waktu kedatangannya.",
+      "Itu cara tumpukan bekerja, seperti piring yang diambil dari atas. FIFO kebalikannya."
     ],
-    "exp": "Urutan dijaga."
+    "exp": "FIFO berarti first in, first out: pesan yang masuk pertama juga keluar pertama."
   },
   {
     "id": "TL420",
@@ -211,12 +211,12 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Dalam byte.",
+      "Ukuran data dinyatakan dalam byte. Latensi berkaitan dengan lama perjalanan.",
       "",
-      "Bukan perjalanan pesan.",
-      "Besaran fisik."
+      "Umur alat dihitung dalam bulan atau tahun pemakaian. Latensi melekat pada satu pengiriman.",
+      "Suhu adalah isi laporannya. Latensi tidak bergantung pada besaran yang dilaporkan."
     ],
-    "exp": "Ini durasi perjalanan."
+    "exp": "Latensi kirim dihitung sejak pesan dikirim sampai diterima. Waktu tunggu di layar belum termasuk."
   }
 ];
 const LESSONS = [
@@ -314,12 +314,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Arah konversi terbalik.",
+          "Kamu membagi dengan delapan. Bit lebih kecil daripada byte, jadi banyaknya harus lebih besar.",
           "",
-          "Salah faktor.",
-          "Itu byte."
+          "Tiap byte kamu anggap empat bit. Cek lagi berapa bit dalam satu byte.",
+          "Angkanya belum diubah. Satu byte tersusun dari beberapa bit."
         ],
-        "exp": "20 × 8."
+        "exp": "Satu byte berisi 8 bit, jadi 20 × 8 = 160 bit."
       },
       {
         "id": "TL403",
@@ -334,12 +334,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Detik 60 tidak dihitung.",
+          "Detik ke-60 ikut kamu hitung, padahal akhir interval dikecualikan. Tuliskan waktu kirimnya satu per satu.",
           "",
-          "Belum dibagi.",
-          "Itu interval."
+          "Itu banyak detiknya. Laporan hanya keluar tiap sepuluh detik.",
+          "Sepuluh adalah jarak antarlaporan. Berapa jarak seperti itu yang muat dalam satu menit?"
         ],
-        "exp": "0 hingga 50 tiap sepuluh."
+        "exp": "Laporan dikirim pada detik 0, 10, 20, 30, 40, dan 50. Detik 60 sudah masuk menit berikutnya."
       },
       {
         "id": "TL404",
@@ -354,12 +354,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Jumlah laporan.",
-          "Itu selisih.",
-          "Tidak dijumlahkan.",
+          "Itu banyak laporannya. Setiap laporan masih punya ukuran.",
+          "Kamu mengurangkan 12 dari 15. Tiap laporan menyumbang 15 byte, dan ada dua belas.",
+          "Banyak laporan dan ukuran kamu jumlahkan. Keduanya punya satuan berbeda.",
           ""
         ],
-        "exp": "12 × 15."
+        "exp": "Total muatan = banyak laporan × ukuran = 12 × 15 = 180 byte."
       },
       {
         "id": "TL405",
@@ -374,12 +374,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Ukuran satu pesan.",
+          "Itu ukuran satu laporan studio. Berapa kali ukuran itu masuk ke 600?",
           "",
-          "Salah kali.",
-          "Angka durasi."
+          "Kamu mengalikan 600 dengan 20. Total sudah mencakup semua laporan, jadi perlu dibagi.",
+          "60 adalah lama pengamatan dalam sekon. Yang dicari banyak laporannya."
         ],
-        "exp": "600/20."
+        "exp": "Satu laporan di Studio berukuran 20 byte, jadi 600 : 20 = 30 laporan."
       },
       {
         "id": "TL406",
@@ -394,12 +394,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Hanya terakhir.",
-          "Jadwal terpisah.",
+          "Tiga bacaan sebelum nilai terakhir tidak ikut dikirim. Pikirkan apa yang bisa hilang bersama mereka.",
+          "Pembacaan dan pengiriman punya jadwal sendiri. Sensor tetap membaca tiap sekon.",
           "",
-          "Isi tetap satu nilai."
+          "Laporan tetap memuat satu nilai. Selang kirim tidak mengubah isinya menjadi empat nilai."
         ],
-        "exp": "Tidak semua bacaan dikirim."
+        "exp": "Dari empat bacaan hanya yang terakhir dikirim. Puncak yang terjadi di tiga bacaan lain tidak ikut."
       }
     ]
   },
@@ -498,11 +498,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Kapasitas awal.",
-          "Belum penuh.",
-          "Harus dikurang."
+          "Itu kapasitas saat kosong. Dua tempat sudah terpakai.",
+          "Gerbang belum penuh setelah dua pesan. Bandingkan yang terisi dengan kapasitasnya.",
+          "Pesan kamu tambahkan ke kapasitas. Pesan menghabiskan tempat, bukan menambahnya."
         ],
-        "exp": "4 − 2."
+        "exp": "Kapasitas 4 dikurangi 2 pesan yang sudah masuk, tersisa 2 tempat."
       },
       {
         "id": "TL413",
@@ -517,12 +517,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Empat tempat kosong.",
-          "Jumlah tiba.",
-          "Bukan penjumlahan.",
+          "Gerbang kosong masih bisa menampung. Penolakan baru terjadi setelah penuh.",
+          "Itu jumlah yang datang. Gerbang studio punya batas tempat.",
+          "Kapasitas dan kedatangan kamu jumlahkan. Yang diterima tidak mungkin lebih banyak daripada yang datang.",
           ""
         ],
-        "exp": "Kapasitas maksimum empat."
+        "exp": "Gerbang Studio hanya punya empat tempat. Dari delapan laporan, empat diterima dan empat ditolak."
       },
       {
         "id": "TL414",
@@ -537,12 +537,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Isi awal diabaikan.",
-          "Tidak semuanya gagal.",
-          "Itu diterima.",
+          "Kamu menganggap gerbangnya kosong. Empat tempat sudah terisi sebelumnya.",
+          "Masih ada dua tempat kosong. Sebagian pesan tetap bisa masuk.",
+          "Itu banyak pesan yang masih muat. Yang ditanya adalah sisanya.",
           ""
         ],
-        "exp": "Sisa dua untuk tiga laporan."
+        "exp": "Sisa tempatnya 6 − 4 = 2. Tiga laporan tiba, jadi satu ditolak."
       },
       {
         "id": "TL415",
@@ -557,12 +557,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Sudah keluar.",
-          "Sudah keluar.",
+          "D keluar pada pengambilan kedua. Coret dua pesan dari depan.",
+          "B berada paling depan, jadi ia keluar pertama kali. Lihat ujung belakang antrean.",
           "",
-          "Awalnya tiga."
+          "Tiga pesan dikurangi dua pengambilan masih menyisakan satu. Antrean belum kosong."
         ],
-        "exp": "B dan D keluar dahulu."
+        "exp": "Pesan keluar dari depan: B, lalu D. Yang tertinggal hanya A."
       },
       {
         "id": "TL416",
@@ -577,12 +577,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tidak menjelaskan penumpukan.",
-          "Model berhingga.",
+          "Kalau semua pesan langsung dilayani, antrean tidak menumpuk. Cari penyebab yang membuatnya penuh sebentar.",
+          "Antrean yang bisa penuh pasti berkapasitas terbatas. Penjelasan ini berlawanan dengan gejalanya.",
           "",
-          "Maka antrean kosong."
+          "Tanpa pesan, antrean akan kosong. Perhatikan bahwa rata-rata harian dapat menyembunyikan jam sibuk."
         ],
-        "exp": "Rata-rata menyembunyikan puncak."
+        "exp": "Rata-rata sehari bisa rendah walau banyak pesan datang pada detik yang sama. Lonjakan itu yang memenuhi antrean."
       }
     ]
   },
@@ -680,12 +680,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Tidak menentukan umur.",
+          "Harga alat tidak menunjukkan kapan data diambil. Umur butuh titik awal waktu.",
           "",
-          "Bukan waktu.",
-          "Tidak relevan."
+          "Warna sensor tidak menyimpan waktu. Cari catatan yang dibuat saat pengukuran.",
+          "Nama pengamat tidak menunjukkan umur data. Lagi pula, itu data pribadi."
         ],
-        "exp": "Kurangi dari waktu sekarang."
+        "exp": "Umur = waktu sekarang − waktu ukur. Tanpa waktu ukur, umurnya tidak bisa dihitung."
       },
       {
         "id": "TL422",
@@ -701,11 +701,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Lupa waktu tunggu.",
-          "Bukan perkalian.",
-          "Harus ditambahkan."
+          "Itu baru lama perjalanannya. Model studio masih menambahkan waktu tunggu tampilan.",
+          "Latensi kamu kalikan dua. Waktu tunggu ditambahkan, bukan dikalikan.",
+          "Waktu tunggu kamu kurangkan. Menunggu membuat data semakin tua."
         ],
-        "exp": "Tambah 2 s."
+        "exp": "Umur di Studio = latensi + 2 s waktu tunggu = 5 + 2 = 7 s."
       },
       {
         "id": "TL423",
@@ -720,12 +720,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Usia tidak menentukan kerusakan.",
-          "Baru jika lebih dari enam.",
+          "Umur data tidak menunjukkan kerusakan alat. Statusnya hanya tentang waktu.",
+          "Enam memang batasnya. Baca apakah aturannya \"sampai enam\" atau \"kurang dari enam\".",
           "",
-          "Ada laporan."
+          "Laporannya ada dan bisa dibaca. Kosong berarti belum ada data sama sekali."
         ],
-        "exp": "Syarat mencakup kesamaan."
+        "exp": "Batasnya paling lama enam sekon, jadi umur tepat enam masih termasuk segar."
       },
       {
         "id": "TL424",
@@ -741,11 +741,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Itu cap awal.",
-          "Bukan jumlah.",
-          "Itu cap akhir."
+          "Itu detik saat diukur. Umur adalah jarak dari titik itu sampai sekarang.",
+          "Kedua cap waktu kamu jumlahkan. Umur dihitung dari selisihnya.",
+          "Itu detik saat tampil. Data sudah mulai menua sejak diukur, bukan sejak detik nol."
         ],
-        "exp": "19 dikurangi 14."
+        "exp": "Umur saat tampil = waktu tampil − waktu ukur = 19 − 14 = 5 s."
       },
       {
         "id": "TL425",
@@ -760,12 +760,12 @@ const LESSONS = [
         ],
         "ans": 3,
         "why": [
-          "Bukan menggandakan.",
-          "Umur mencakup tunggu.",
-          "Arah salah.",
+          "Kamu menggandakan tambahan itu. Tunggu hanya dihitung satu kali.",
+          "Umur mencakup waktu menunggu, bukan hanya perjalanan. Tambahannya tetap terasa.",
+          "Menunggu lebih lama tidak membuat data lebih muda. Balik arah perubahannya.",
           ""
         ],
-        "exp": "Perubahan suku tunggu saja."
+        "exp": "Umur = perjalanan + tunggu. Bila hanya waktu tunggu naik 1 s, umurnya juga naik 1 s."
       }
     ]
   }
@@ -784,12 +784,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Satuan belum jelas.",
-      "Belum ada bukti.",
+      "Angka 20 bisa berarti 20 mm atau 20 °C. Angka yang sama belum tentu bermakna sama.",
+      "Bacaannya mungkin benar. Yang hilang adalah keterangan, bukan kemampuan sensornya.",
       "",
-      "Bilangan bulat sah."
+      "Bilangan bulat adalah hasil ukur yang sah. Masalahnya bukan pada koma."
     ],
-    "exp": "20 mm berbeda dari 20 °C."
+    "exp": "Angka 20 bisa berarti 20 mm hujan atau 20 °C. Tanpa satuan, keduanya tidak bisa dibandingkan."
   },
   {
     "id": "TL408",
@@ -804,12 +804,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Bukan satu-satunya sebab.",
-      "Byte tetap 8 bit.",
+      "Jam yang salah mengubah cap waktu, bukan banyaknya data. Pikirkan apa lagi yang dikirim bersama muatan.",
+      "Satu byte selalu delapan bit. Ukurannya tidak bertambah di perjalanan.",
       "",
-      "Tidak menjelaskan lalu lintas."
+      "Kecerahan layar memakai daya, bukan kuota. Cari tambahan data pada tiap pengiriman."
     ],
-    "exp": "Ukuran jaringan mencakup bagian lain."
+    "exp": "Setiap pesan juga membawa alamat dan data pengantar. Bagian itu tidak termasuk muatan utama."
   },
   {
     "id": "TL409",
@@ -824,12 +824,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Lebih jarang.",
+      "Pesan B memang dua kali lebih besar, tetapi frekuensinya separuh. Hitung total per menit.",
       "",
-      "Pesan lebih kecil.",
-      "Data cukup."
+      "A memang dua kali lebih sering, tetapi pesannya separuh. Kalikan jumlah dan ukurannya.",
+      "Ukuran dan selangnya sudah diketahui. Itu cukup untuk menghitung total per menit."
     ],
-    "exp": "Keduanya 300 byte."
+    "exp": "A: 30 × 10 = 300 byte. B: 15 × 20 = 300 byte. Jadwalnya berbeda, muatan per menitnya sama."
   },
   {
     "id": "TL417",
@@ -844,12 +844,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Catatan awal hilang.",
-      "Tidak menyimpan riwayat.",
-      "Belum mengatur kapasitas.",
+      "Dengan cara ini, laporan pertama akan terhapus lebih dulu. Padahal itu yang harus dijaga.",
+      "Menghapus semua ikut membuang empat laporan awal. Tujuannya tidak tercapai.",
+      "Membalik urutan tidak menambah tempat. Laporan kelima tetap butuh keputusan.",
       ""
     ],
-    "exp": "Catatan awal tetap."
+    "exp": "Bila pesan lama diganti, catatan awal hilang. Agar empat laporan pertama tetap ada, yang baru ditolak."
   },
   {
     "id": "TL418",
@@ -865,11 +865,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Beda tahapan.",
-      "Masih tersimpan.",
-      "Kapasitas belum diketahui."
+      "Tampilan dan antrean mencatat tahap yang berbeda. Beda angka belum berarti ada kesalahan.",
+      "Ketiganya masih tersimpan dan menunggu giliran. Hilang berarti tidak ada di mana pun.",
+      "Untuk menyebutnya penuh, kapasitasnya harus diketahui. Soal tidak menyebutkannya."
     ],
-    "exp": "Pesan masih menunggu."
+    "exp": "Layar hanya menampilkan satu pesan. Pesan lain masih menunggu di antrean dan belum terlihat."
   },
   {
     "id": "TL419",
@@ -884,12 +884,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Antrean tersedia.",
-      "Menganggap tiba serentak.",
-      "Mengabaikan pengosongan.",
+      "Tiap kelompok hanya tiga pesan, sedangkan gerbang punya empat tempat. Tidak mungkin semuanya gagal.",
+      "Kamu menganggap keenam pesan tiba bersamaan. Perhatikan apa yang terjadi di antara dua kelompok.",
+      "Kelompok kedua kamu anggap bertemu gerbang yang masih terisi. Pembaca sudah mengosongkannya.",
       ""
     ],
-    "exp": "Setiap kelompok muat."
+    "exp": "Tiga pesan muat di empat tempat. Karena gerbang dikosongkan dulu, tiga berikutnya juga muat."
   },
   {
     "id": "TL426",
@@ -904,12 +904,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Itu datang terakhir.",
-      "Ukuran tidak menentukan.",
+      "Pesan yang tiba terakhir belum tentu diukur terakhir. Bandingkan cap ukurnya, bukan waktu tibanya.",
+      "Ukuran pesan tidak menyimpan informasi waktu. Pakai cap ukurnya.",
       "",
-      "Ada beda tiga sekon."
+      "Cap keduanya berbeda tiga detik. Jam sudah selaras, jadi selisih itu bermakna."
     ],
-    "exp": "Bandingkan waktu ukur."
+    "exp": "Yang menunjukkan keadaan terbaru adalah waktu ukur, bukan waktu tiba. Detik 23 lebih baru dari 20."
   },
   {
     "id": "TL427",
@@ -924,12 +924,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Hujan bisa nol.",
-      "Belum diketahui.",
-      "Tidak menyelesaikan penyebab.",
+      "Nol adalah hasil ukur yang mungkin saat tidak hujan. Justru karena itu angka ini membingungkan.",
+      "Sensor yang diam tidak memberi tahu apakah hujan turun. Keadaannya belum diketahui.",
+      "Menampilkan nol tidak mempercepat data. Pikirkan apa yang disimpulkan pembaca papan.",
       ""
     ],
-    "exp": "Keduanya berbeda makna."
+    "exp": "0 mm berarti sensor mengukur dan memang tidak ada hujan. Data hilang berarti kita tidak tahu."
   },
   {
     "id": "TL428",
@@ -945,11 +945,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Tidak memengaruhi cap.",
-      "Konteks hilang.",
-      "Tidak perlu."
+      "Letak papan tidak mengubah jam. Cap di masa depan berasal dari cara waktu dicatat.",
+      "Tanpa tanggal, keanehannya hanya tersembunyi. Penyebabnya tetap belum ditemukan.",
+      "Nama penjaga tidak menjelaskan selisih waktu. Periksa sumber kedua waktu yang dibandingkan."
     ],
-    "exp": "Selisih negatif patut diperiksa."
+    "exp": "Data tidak mungkin diukur di masa depan. Selisih negatif biasanya berasal dari jam atau satuan yang tidak selaras."
   },
   {
     "id": "TL429",
@@ -964,12 +964,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Perlu untuk menafsirkan.",
+      "Tanpa satuan, pembaca tidak tahu arti angkanya. Kolom ini perlu dipertahankan.",
       "",
-      "Perlu untuk kesegaran.",
-      "Informasi utama."
+      "Cap ukur membantu pembaca menilai apakah data masih baru. Kolom ini berguna.",
+      "Suhu adalah tujuan utama papan. Cari kolom yang tidak dibutuhkan pembaca umum."
     ],
-    "exp": "Tidak diperlukan untuk menilai cuaca."
+    "exp": "Nama siswa tidak diperlukan untuk membaca suhu dan bisa mengungkap identitas pengamat."
   }
 ];
 const ARU_SCRIPTS = [

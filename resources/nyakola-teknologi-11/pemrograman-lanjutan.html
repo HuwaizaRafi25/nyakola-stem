@@ -131,10 +131,10 @@ const DIAGNOSTIC_Q = [
     ],
     "ans": 1,
     "why": [
-      "Namanya luas.",
+      "Nama fungsi dipakai untuk memanggil dan letaknya sebelum kurung. sisi berada di dalam kurung.",
       "",
-      "Hasil dikirim oleh return.",
-      "Nama ini mewakili masukan."
+      "Nilai balik baru ada setelah fungsi selesai bekerja. sisi sudah tersedia sejak fungsi dimulai.",
+      "Operator seperti * mengolah nilai. sisi justru menampung nilai yang akan diolah."
     ],
     "exp": "Parameter menampung argumen saat fungsi dipanggil."
   },
@@ -152,11 +152,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Salinan dapat berbeda saat direvisi.",
-      "Tarif tetap perlu dihitung.",
-      "Ongkir bergantung masukan."
+      "Saat tarif berubah, kamu harus ingat memperbaiki setiap salinan. Satu yang terlewat membuat dua halaman berbeda.",
+      "Tanpa rumus, kedua halaman tidak bisa menghitung ongkir. Cari cara agar aturannya tetap satu.",
+      "Ongkir berubah menurut pesanan, jadi satu angka tetap akan salah untuk pesanan lain."
     ],
-    "exp": "Satu definisi memusatkan pembaruan."
+    "exp": "Bila tarif berubah, cukup satu fungsi yang diperbaiki dan kedua halaman ikut benar."
   },
   {
     "id": "TL110",
@@ -172,11 +172,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Itu posisi ketiga.",
-      "Itu urutan manusia.",
-      "Itu di luar batas."
+      "Indeks 2 sudah melewati dua elemen. Indeks menyatakan jarak dari awal daftar.",
+      "Manusia menghitung mulai dari satu, tetapi indeks Python menghitung berapa elemen yang dilewati. Untuk elemen pertama belum ada yang dilewati.",
+      "Daftar berisi tiga elemen tidak punya elemen di indeks 3. Panjang selalu satu lebih besar daripada indeks terakhir."
     ],
-    "exp": "Penomoran dimulai dari nol."
+    "exp": "Python menghitung posisi dari nol, jadi elemen pertama berindeks 0."
   },
   {
     "id": "TL111",
@@ -192,11 +192,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Itu perubahan urutan.",
-      "Itu tugas sortir.",
-      "Itu agregasi."
+      "Membalik mengubah urutan tanpa membuang elemen. Filter bisa menghasilkan daftar yang lebih pendek.",
+      "Mengurutkan memindahkan semua elemen, tetapi tidak menyeleksi. Filter menanyai tiap elemen: ikut atau tidak?",
+      "Penjumlahan meringkas daftar menjadi satu angka. Hasil filter masih berupa daftar."
     ],
-    "exp": "Satu predikat menentukan keanggotaan."
+    "exp": "Filter memeriksa setiap elemen dengan satu syarat, lalu menyimpan yang memenuhi."
   },
   {
     "id": "TL120",
@@ -212,11 +212,11 @@ const DIAGNOSTIC_Q = [
     "ans": 0,
     "why": [
       "",
-      "Itu panjang.",
-      "Itu maksimum.",
-      "Itu pencarian seluruh kecocokan."
+      "Panjang daftar bisa diketahui tanpa membandingkan target. Pencarian menanyakan letak, bukan banyaknya.",
+      "Nilai terbesar dicari dengan membandingkan antarelemen. Di sini setiap elemen dibandingkan dengan target.",
+      "Untuk semua lokasi, penelusuran harus terus sampai akhir. Kata \"pertama\" berarti boleh berhenti lebih cepat."
     ],
-    "exp": "Kembalikan indeks terkecil yang cocok."
+    "exp": "Pencarian pertama mengembalikan indeks terkecil yang isinya cocok, walau ada kecocokan lain di belakang."
   }
 ];
 const LESSONS = [
@@ -315,12 +315,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Itu efek atau hasil.",
-          "Itu nama fungsi.",
+          "Yang tampil di layar adalah akibat dari pemanggilan. Argumen dikirim sebelum fungsi bekerja.",
+          "cetak menunjuk fungsi mana yang dijalankan. Argumen adalah nilai yang dititipkan kepadanya.",
           "",
-          "Itu tanda pemanggilan."
+          "Tanda kurung hanya menandai pemanggilan. Lihat apa yang ada di dalamnya."
         ],
-        "exp": "Angka tujuh diberikan saat memanggil."
+        "exp": "Argumen adalah nilai yang diberikan saat memanggil. Di sini nilainya 7."
       },
       {
         "id": "TL103",
@@ -335,12 +335,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Pengali bukan penambah.",
-          "Belum ditambah satu.",
+          "Angka 2 kamu tambahkan ke 3, padahal fungsinya mengalikan. Setelah itu masih ada tambahan satu.",
+          "Nilai balik fungsinya sudah benar. Ungkapan di luar pemanggilan belum kamu selesaikan.",
           "",
-          "Tambahan di luar fungsi."
+          "Tambahan satu kamu masukkan sebelum pengali. Fungsi menerima 3, bukan 4."
         ],
-        "exp": "Dua kali tiga lalu tambah satu."
+        "exp": "lipat(3) mengembalikan 6. Setelah itu baru ditambah satu, jadi 7."
       },
       {
         "id": "TL104",
@@ -356,11 +356,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Variabel luar tetap ada.",
-          "Nilai lokal terpisah.",
-          "Tidak ada penjumlahan."
+          "Selesainya fungsi tidak menghapus variabel di luar. Yang hilang hanya variabel lokalnya.",
+          "Nilai 3 hidup di dalam fungsi saja. Nama yang sama tidak membuat keduanya satu variabel.",
+          "Tidak ada perintah yang menjumlahkan keduanya. Tanyakan apakah x luar pernah ditugasi nilai baru."
         ],
-        "exp": "Parameter membentuk ikatan nama baru."
+        "exp": "Parameter x di dalam fungsi adalah nama lokal. Nilainya tidak mengubah x di luar, yang tetap 8."
       },
       {
         "id": "TL105",
@@ -375,12 +375,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Panjang nama tak menentukan hasil.",
-          "Paritas jumlah panggilan tak terkait.",
+          "Nama pendek mungkin sulit dibaca, tetapi tidak mengubah hasil. Bedakan menampilkan nilai dan mengirimkannya.",
+          "Dipanggil sekali atau seratus kali, fungsi ini tetap memberi None. Periksa isi fungsinya.",
           "",
-          "Tidak menentukan nilai balik."
+          "Warna hanya memengaruhi tampilan. Pemanggil menerima nilai lewat jalur lain, bukan lewat layar."
         ],
-        "exp": "Efek tampilan berbeda dari nilai balik."
+        "exp": "print hanya menampilkan nilai di layar. Tanpa return, Python mengembalikan None."
       },
       {
         "id": "TL106",
@@ -395,12 +395,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Kuadrat bukan dua kali.",
+          "Kuadrat kamu baca sebagai kali dua. Fungsi itu mengalikan nilai dengan dirinya sendiri.",
           "",
-          "Urutan terbalik.",
-          "Masukan belum ditambah."
+          "Kamu menguadratkan 3 dulu lalu menambah 2. Fungsi yang berada di dalam kurung bekerja lebih dulu.",
+          "Langsung ke kuadrat berarti plus(3) terlewat. Hitung dulu nilai yang diterima kuadrat."
         ],
-        "exp": "Masukan fungsi luar adalah lima."
+        "exp": "plus(3) = 5, lalu kuadrat(5) = 25. Fungsi di dalam dikerjakan dulu."
       }
     ]
   },
@@ -499,12 +499,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Itu indeks.",
-          "Indeks satu.",
+          "Angka 2 adalah alamat yang kamu pakai. Yang diminta adalah isi di alamat itu.",
+          "Kamu menghitung posisi mulai dari satu. Elemen pertama berada di indeks 0.",
           "",
-          "Indeks nol."
+          "Itu elemen paling depan. Geser dua langkah dari sana."
         ],
-        "exp": "Posisi ketiga bernilai 9."
+        "exp": "Indeks 0 berisi 7, indeks 1 berisi 1, dan indeks 2 berisi 9."
       },
       {
         "id": "TL113",
@@ -519,12 +519,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Itu indeks.",
+          "Angka 1 adalah letak elemen yang lolos, bukan nilainya. Filter menyimpan nilai.",
           "",
-          "Arah salah.",
-          "Enam tidak lebih besar."
+          "Tanda > kamu baca terbalik. Ujilah apakah 3 lebih besar dari 6.",
+          "Nilai yang tepat sama dengan 6 perlu diuji lagi. Tanda > tidak memuat kesamaan."
         ],
-        "exp": "Hanya 7 melewati ambang."
+        "exp": "Syaratnya lebih dari 6. Angka 6 tidak lolos karena sama dengan batasnya."
       },
       {
         "id": "TL114",
@@ -539,12 +539,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tidak ada sortir.",
-          "Itu indeks.",
+          "Isinya benar, tetapi urutannya berubah. Filter mengambil elemen sesuai urutan bertemu.",
+          "Angka 0 dan 2 adalah letak bilangan yang lolos. Ambil isinya, bukan alamatnya.",
           "",
-          "Itu ganjil."
+          "Syaratnya terbalik. Bagi dengan dua, lalu ambil yang tanpa sisa."
         ],
-        "exp": "Delapan ditemukan sebelum dua."
+        "exp": "Filter menyimpan elemen menurut urutan ditemukan: 8 lebih dulu, lalu 2."
       },
       {
         "id": "TL115",
@@ -559,12 +559,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Hasil tetap daftar.",
+          "None berarti tidak ada nilai sama sekali. Filter tetap mengembalikan wadah, walau isinya tidak ada.",
           "",
-          "Ini satu nilai.",
-          "Boolean bukan hasil filter ini."
+          "Daftar ini berisi satu elemen bernilai nol. Panjangnya 1, padahal tidak ada yang lolos.",
+          "False adalah jawaban uji untuk satu elemen. Filter tidak menyimpan jawaban uji, melainkan elemen yang lolos."
         ],
-        "exp": "Daftar awal hasil tetap kosong."
+        "exp": "Daftar hasil dimulai kosong dan tidak pernah ditambah, jadi tetap []."
       },
       {
         "id": "TL116",
@@ -580,9 +580,9 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Tidak membuang peserta.",
-          "Jumlah tetap.",
-          "Semua lolos."
+          "Indeks mulai nol hanya cara menomori. Banyak peserta yang lolos tidak berubah karenanya.",
+          "Membalik daftar menukar posisi tanpa mengurangi isinya. Seharusnya masih ada dua peserta bernilai 9.",
+          "Bila ambangnya nol, ketiga peserta akan lolos. Hasilnya justru terlalu sedikit."
         ],
         "exp": "Dua kemunculan bernilai sama harus dipertahankan."
       }
@@ -683,12 +683,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "Itu panjang.",
+          "Empat adalah banyak elemen. Letak 8 dihitung dari awal, bukan dari panjang daftar.",
           "",
-          "Itu target.",
-          "Itu urutan kartu."
+          "Kamu menuliskan target yang dicari. Yang diminta adalah alamat tempat ia ditemukan.",
+          "Kamu menghitung kartu mulai dari satu. Kartu pertama beralamat 0."
         ],
-        "exp": "Dua kartu mendahului target."
+        "exp": "Isi daftar berindeks 0, 1, 2. Angka 8 ada di urutan ketiga, jadi indeksnya 2."
       },
       {
         "id": "TL122",
@@ -704,11 +704,11 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Kontrak memilih tanda lain.",
-          "Indeks pertama sah.",
-          "Ini nilai target."
+          "Beberapa bahasa memang memakai panjang daftar sebagai tanda. Studio ini memakai tanda lain, baca lagi kontraknya.",
+          "Nol berarti target ada di posisi pertama. Tanda gagal harus berbeda dari alamat yang sah.",
+          "Mengembalikan target tidak memberi tahu apakah ia ditemukan. Hasil pencarian selalu berupa posisi atau tanda gagal."
         ],
-        "exp": "−1 disepakati sebagai tanda gagal."
+        "exp": "Indeks sah tidak pernah negatif di Studio, jadi −1 aman dipakai sebagai tanda tidak ditemukan."
       },
       {
         "id": "TL123",
@@ -724,9 +724,9 @@ const LESSONS = [
         "ans": 0,
         "why": [
           "",
-          "Daftar sudah menaik.",
-          "Posisi pertama sah.",
-          "Paritas bukan syarat."
+          "2 lalu 9 sudah menaik, dan pencarian linear tidak menuntut urutan. Periksa kapan fungsi memutuskan gagal.",
+          "Indeks nol sudah dibaca, buktinya nilai 2 terlihat. Masalahnya, penelusuran tidak berlanjut ke elemen berikutnya.",
+          "Pencarian hanya membandingkan kesamaan. Genap atau ganjil tidak ikut diuji."
         ],
         "exp": "Kegagalan lokal belum membuktikan target absen."
       },
@@ -743,12 +743,12 @@ const LESSONS = [
         ],
         "ans": 1,
         "why": [
-          "ID dibandingkan sebagai nilai.",
+          "ID dibandingkan sebagai satu nilai utuh, bukan per angka. ID panjang pun terhitung satu kali.",
           "",
-          "Itu daya.",
-          "Durasi tampilan diatur."
+          "Watt mengukur daya listrik. Biaya algoritma dihitung dari langkah kerjanya.",
+          "Lama animasi bisa diatur sesuka hati. Banyak langkah algoritmanya tetap sama."
         ],
-        "exp": "Hitung setiap pemeriksaan kesamaan."
+        "exp": "Yang dihitung adalah berapa kali ID kartu dibandingkan dengan target, bukan waktu dalam detik."
       },
       {
         "id": "TL125",
@@ -763,12 +763,12 @@ const LESSONS = [
         ],
         "ans": 2,
         "why": [
-          "Tidak mencari semua.",
-          "Berhenti pada posisi awal.",
+          "Kamu memeriksa seluruh daftar. Tugasnya selesai saat kecocokan pertama ditemukan.",
+          "Dua adalah nilai targetnya atau banyak kemunculannya. Hitung berapa kartu yang dibuka sebelum berhenti.",
           "",
-          "Kecocokan harus diperiksa."
+          "Target memang ada di depan, tetapi program belum tahu sebelum membandingkannya."
         ],
-        "exp": "Kartu pertama cocok."
+        "exp": "Kartu pertama sudah cocok, jadi pencarian berhenti setelah satu perbandingan."
       }
     ]
   }
@@ -787,10 +787,10 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Jauh dari batas.",
-      "Keduanya sah.",
+      "Keduanya jauh di dalam daerah sah. Kesalahan tanda batas tidak akan terlihat dari sana.",
+      "Kedua nilai ini sama-sama diterima. Sisi yang seharusnya ditolak belum diuji.",
       "",
-      "Keduanya ditolak."
+      "Keduanya sama-sama ditolak. Kamu belum tahu apakah nilai sah terkecil benar-benar diterima."
     ],
     "exp": "Pasangan ini membedakan syarat positif dan tak negatif."
   },
@@ -807,10 +807,10 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Nilainya tetap salah.",
-      "Biaya tetap tak ikut dikonversi.",
+      "Nama baru tidak mengubah angka yang dikirim. Pembayaran masih membaca 11 ribu sebagai 11 rupiah.",
+      "Mengalikan jumlah buku membuat biaya tetapnya tidak ikut berubah satuan. Konversi harus mengenai seluruh hasil.",
       "",
-      "Arah konversi terbalik."
+      "Dibagi 1.000 membuat angkanya makin kecil. Satu ribuan rupiah berisi berapa rupiah?"
     ],
     "exp": "Konversi dilakukan atas seluruh harga di batas antarsistem."
   },
@@ -828,11 +828,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Kedua rumus sama dan nol di luar kontrak.",
-      "Biaya tetap hilang.",
-      "Masih tarif lama."
+      "Saat n = 0, kedua rumus memberi 2, jadi perubahan tarif tidak terlihat. Nol pesanan juga tidak sah.",
+      "Dengan tarif baru, satu buku berharga 6, bukan 4. Biaya tetapnya terlewat di harapanmu.",
+      "Angka 8 berasal dari tarif lama. Tes ini akan lulus justru saat perubahan belum diterapkan."
     ],
-    "exp": "Rumus baru memberi 4 × 2 + 2 = 10."
+    "exp": "Untuk n = 2, aturan lama memberi 8 dan aturan baru 10. Perbedaan hasil itu yang membuat tesnya berguna."
   },
   {
     "id": "TL117",
@@ -847,12 +847,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Keduanya lolos.",
-      "Tidak ada keputusan.",
-      "Tidak menyentuh batas.",
+      "9 dan 7 lolos di kedua aturan, sehingga hasilnya identik. Cari nilai yang diperlakukan berbeda.",
+      "Daftar kosong tidak memaksa program membuat keputusan. Tanda ≥ dan > belum sempat dibandingkan.",
+      "4 gagal dan 6 lolos di kedua aturan. Bedanya hanya muncul tepat di batas.",
       ""
     ],
-    "exp": "Hanya nilai tepat lima diperlakukan berbeda."
+    "exp": "Kedua syarat hanya berbeda pada nilai tepat 5: x ≥ 5 menerimanya, x > 5 menolaknya."
   },
   {
     "id": "TL118",
@@ -868,11 +868,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Semua lolos.",
-      "Satu lolos.",
-      "Tiga lolos."
+      "Dengan batas 4, semua peserta masuk. Hitung ulang siapa saja yang nilainya paling sedikit 4.",
+      "Dengan batas 8, tinggal satu peserta. Angka 7 sudah gugur bersama-sama.",
+      "Kedua peserta bernilai 7 ikut masuk bersama peserta bernilai 8. Hitung berapa jumlahnya."
     ],
-    "exp": "Jumlah melompat dari tiga ke satu."
+    "exp": "Dengan minimum 7 lolos tiga kartu, dan dengan minimum 8 lolos satu. Kedua angka 7 selalu lolos atau gugur bersama."
   },
   {
     "id": "TL119",
@@ -887,12 +887,12 @@ const POST_Q = [
     ],
     "ans": 2,
     "why": [
-      "Indeks berubah.",
-      "Isi berupa indeks.",
+      "Indeks berjalan 0, 1, 2, dan seterusnya. Hanya elemen pertama yang memberi nol.",
+      "Hasilnya memang bisa tampak menaik, tetapi itu bukan nilai yang diurutkan. Perhatikan apa yang disimpan.",
       "",
-      "Elemen tetap ditambahkan."
+      "Setiap elemen yang lolos tetap menambah satu isi. Yang keliru adalah jenis isinya."
     ],
-    "exp": "Posisi dan isi dapat berbeda."
+    "exp": "i adalah posisi, sedangkan data[i] adalah isinya. Hasilnya jadi berisi nomor posisi kartu."
   },
   {
     "id": "TL126",
@@ -907,12 +907,12 @@ const POST_Q = [
     ],
     "ans": 3,
     "why": [
-      "Indeks pertama 0.",
-      "Akses tidak menghapus.",
-      "Indeks negatif sah.",
+      "Elemen pertama beralamat 0, bukan −1. Python membaca indeks negatif dari arah lain.",
+      "Membaca elemen tidak menghapus apa pun. Risikonya ada pada data yang salah dilaporkan.",
+      "Di beberapa bahasa memang galat, tetapi Python menerima indeks negatif. Karena itu kesalahannya tidak kelihatan.",
       ""
     ],
-    "exp": "Periksa penanda sebelum memakai indeks."
+    "exp": "Di Python, indeks −1 menunjuk elemen terakhir. Program tidak galat, tetapi kartu yang dilaporkan salah."
   },
   {
     "id": "TL127",
@@ -927,10 +927,10 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Indeks 1.",
+      "2 ditemukan di indeks 1, sehingga aplikasi menganggapnya berhasil. Bug-nya tidak muncul.",
       "",
-      "Tidak ada.",
-      "Memang gagal."
+      "Angka 1 memang tidak ada. Hasil gagal di sini benar, jadi tidak membedakan apa pun.",
+      "Daftar kosong memang seharusnya gagal. Cari kasus berhasil yang disangka gagal."
     ],
     "exp": "Kecocokan pertama harus melaporkan nol sebagai hasil sah."
   },
@@ -947,12 +947,12 @@ const POST_Q = [
     ],
     "ans": 1,
     "why": [
-      "Menambah pemeriksaan.",
+      "Kartu kosong di depan menambah pemeriksaan untuk setiap pencarian. Yang diinginkan justru sebaliknya.",
       "",
-      "Biaya operasi tetap.",
-      "Nilai kecil belum tentu di depan."
+      "Memperlambat tampilan tidak mengurangi banyak perbandingan. Pikirkan letak ID yang sering dicari.",
+      "Pencarian berjalan menurut posisi, bukan besar ID. ID kecil di ujung tetap ditemukan terakhir."
     ],
-    "exp": "Biaya bergantung posisi pertama."
+    "exp": "Pencarian berhenti saat cocok. ID di posisi pertama hanya perlu satu perbandingan."
   },
   {
     "id": "TL129",
@@ -968,11 +968,11 @@ const POST_Q = [
     "ans": 0,
     "why": [
       "",
-      "Target bisa absen.",
-      "Posisi akhir juga diperiksa.",
-      "Posisi awal cukup satu uji pada rak panjang."
+      "Memeriksa semua kartu juga terjadi saat target tidak ada. Dua hasil berbeda bisa berbiaya sama.",
+      "Target di kartu terakhir juga butuh pemeriksaan sampai habis. Biaya besar belum berarti gagal.",
+      "Target di indeks nol ditemukan pada pemeriksaan pertama. Pada rak panjang, itu tidak memeriksa semua kartu."
     ],
-    "exp": "Biaya identik tidak menjamin hasil sama."
+    "exp": "Target di kartu terakhir dan target yang tidak ada sama-sama membuat semua kartu diperiksa."
   }
 ];
 const ARU_SCRIPTS = [

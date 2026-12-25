@@ -3,7 +3,7 @@
 
 @section('content')
 @php
-    $simConfig = is_array($module->simulation_config_json) ? $module->simulation_config_json : [];
+    $simConfig = array_diff_key((array) $module->simulation_config_json, array_flip(\App\Models\Module::INTERNAL_CONFIG));
     $isBattery = $module->engine_type === 'battery_ess_3d';
     $isDiagram = $module->engine_type === 'interactive_diagram';
     $isSolar = !$isBattery && !$isDiagram;

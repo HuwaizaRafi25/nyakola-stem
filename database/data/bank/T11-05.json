@@ -8,7 +8,7 @@
       "c": "T1-kolom",
       "q": "Apa isi satu kolom tanggal kunjungan?",
       "a": "A",
-      "e": "Kolom mewakili jenis informasi.",
+      "e": "Kolom memuat satu jenis keterangan untuk semua baris. Kolom tanggal berisi waktu kunjungan setiap baris.",
       "o": [
         [
           "Atribut waktu setiap baris",
@@ -16,11 +16,11 @@
         ],
         [
           "Seluruh atribut satu orang",
-          "Itu baris."
+          "Semua keterangan tentang satu kunjungan tersusun mendatar. Kolom tersusun tegak dan berisi satu jenis keterangan."
         ],
         [
           "Judul laporan",
-          "Itu metadata."
+          "Judul menjelaskan keseluruhan laporan. Ia tidak diisi berulang untuk tiap baris."
         ]
       ]
     },
@@ -31,15 +31,15 @@
       "c": "T1-bulat",
       "q": "Data banyak kursi utuh. Nilai mana melanggar tipe hitungan?",
       "a": "C",
-      "e": "Hitungan unit utuh tak pecahan.",
+      "e": "Kursi dihitung utuh, jadi nilainya bilangan bulat. Angka 2,5 menandakan salah catat atau salah tipe.",
       "o": [
         [
           "12",
-          "Bilangan bulat."
+          "Dua belas kursi bisa dihitung satu per satu. Cari nilai yang tidak mungkin muncul dari menghitung benda utuh."
         ],
         [
           "0",
-          "Ruang dapat kosong."
+          "Nol berarti ruang tidak punya kursi, dan itu mungkin. Hitungan boleh dimulai dari nol."
         ],
         [
           "2,5",
@@ -54,7 +54,7 @@
       "c": "T1-satuan",
       "q": "Dua kelas mengirim jarak dalam km dan m. Bagaimana menjumlahkannya?",
       "a": "A",
-      "e": "Satu kilometer sama dengan seribu meter.",
+      "e": "1 km = 1000 m. Menjumlahkan 2 km dan 500 m sebagai 502 akan salah.",
       "o": [
         [
           "Samakan satuan lebih dahulu",
@@ -62,11 +62,11 @@
         ],
         [
           "Jumlahkan angka mentah",
-          "Skala berbeda."
+          "2 km dan 300 m akan menjadi 302 tanpa makna. Ukurannya harus setara dulu."
         ],
         [
           "Buang data km",
-          "Bisa dikonversi."
+          "Data km tetap sah dan bisa dikonversi. Membuangnya menghilangkan satu kelas."
         ]
       ]
     },
@@ -77,15 +77,15 @@
       "c": "T1-kamus",
       "q": "Di mana aturan bahwa status H berarti hadir perlu dicatat?",
       "a": "C",
-      "e": "Definisi kode membantu pembaca lain.",
+      "e": "Kamus data menjelaskan arti kode seperti H, sehingga orang lain tidak perlu menebaknya.",
       "o": [
         [
           "Sumbu vertikal",
-          "Menunjukkan skala grafik."
+          "Sumbu menunjukkan ukuran pada grafik. Arti kode perlu dicatat dekat datanya."
         ],
         [
           "Rata-rata",
-          "Tidak menjelaskan kode."
+          "Rata-rata mengolah angka. Kode H adalah singkatan yang butuh penjelasan."
         ],
         [
           "Kamus data",
@@ -100,15 +100,15 @@
       "c": "T1-absen",
       "q": "Sensor mati setiap jam sibuk. Apa risiko menghapus semua jam tanpa rekaman?",
       "a": "C",
-      "e": "Bagian yang hilang cenderung lebih ramai.",
+      "e": "Data yang hilang justru dari jam ramai. Yang tersisa kebanyakan jam sepi, sehingga perkiraannya terlalu rendah.",
       "o": [
         [
           "Semua jam menjadi sama",
-          "Penghapusan tak mengubah nilai lain."
+          "Menghapus baris tidak mengubah jam lain. Yang berubah adalah gambaran keseluruhannya."
         ],
         [
           "Pasti tak ada bias",
-          "Kehilangan terkait keramaian."
+          "Data hilang justru pada jam ramai, bukan secara acak. Pola itu menggeser hasil."
         ],
         [
           "Perkiraan keramaian terlalu rendah",
@@ -123,15 +123,15 @@
       "c": "T1-format",
       "q": "Tanggal 03/04/2026 tanpa aturan format menyisakan masalah apa?",
       "a": "C",
-      "e": "Konfirmasi format sumber dahulu.",
+      "e": "Bisa berarti 3 April atau 4 Maret. Tanyakan format yang dipakai sumbernya sebelum mengolah.",
       "o": [
         [
           "Tahun tak tercatat",
-          "2026 tersedia."
+          "Tahunnya tertulis jelas, 2026. Lihat dua angka sebelumnya."
         ],
         [
           "Pasti tanggal tidak sah",
-          "Kedua penafsiran mungkin."
+          "Tanggal itu sah dibaca dengan dua cara. Karena keduanya mungkin, kesalahannya sulit terlihat."
         ],
         [
           "Bulan dan hari bisa tertukar",
@@ -146,11 +146,11 @@
       "c": "T1-periksa",
       "q": "Jumlah pengunjung satu hari sepuluh kali biasanya. Apa langkah tepat?",
       "a": "B",
-      "e": "Nilai ekstrem adalah sinyal untuk diperiksa.",
+      "e": "Lonjakan bisa benar, misalnya ada acara, bisa juga salah ketik. Cari buktinya sebelum mengubah data.",
       "o": [
         [
           "Langsung hapus",
-          "Lonjakan mungkin nyata."
+          "Bisa jadi hari itu ada acara besar. Menghapus tanpa memeriksa dapat membuang kejadian nyata."
         ],
         [
           "Cek bukti acara dan pencatatan",
@@ -158,7 +158,7 @@
         ],
         [
           "Ganti median",
-          "Mengubah bukti sebelum verifikasi."
+          "Mengganti nilai mengubah data sebelum alasannya diketahui. Cari buktinya lebih dulu."
         ]
       ]
     },
@@ -169,15 +169,15 @@
       "c": "T1-duakode",
       "q": "Dua cabang memakai nomor nota 12 pada hari yang sama. Nomor unik hanya di tiap cabang per hari. Apa kunci rekap tahunan?",
       "a": "C",
-      "e": "Tiga bagian mencegah penggabungan keliru.",
+      "e": "Nomor 12 berulang di setiap cabang dan setiap hari. Ketiga bagian itu bersama-sama baru unik.",
       "o": [
         [
           "Nomor saja",
-          "Cabang berbeda bisa sama."
+          "Setiap cabang punya nota 12 sendiri. Nomor saja akan bertabrakan."
         ],
         [
           "Tanggal dan nomor",
-          "Belum membedakan cabang."
+          "Dua cabang bisa memakai nomor sama pada hari yang sama. Masih ada satu pembeda yang kurang."
         ],
         [
           "Cabang, tanggal dan nomor",
@@ -192,15 +192,15 @@
       "c": "T1-urutan",
       "q": "Mengurutkan hanya kolom nama pada daftar nilai merusak apa?",
       "a": "C",
-      "e": "Sortir seluruh baris secara serempak.",
+      "e": "Nama berpindah tempat, tetapi nilainya tetap di baris lama. Nilai siswa jadi tertukar.",
       "o": [
         [
           "Nilai maksimum",
-          "Angka tidak berubah."
+          "Angka terbesar tetap ada di kolomnya. Yang bergeser adalah siapa pemiliknya."
         ],
         [
           "Banyak baris",
-          "Jumlah tetap."
+          "Tidak ada baris yang ditambah atau dihapus. Periksa apakah nama dan nilainya masih sejajar."
         ],
         [
           "Pasangan nama dan nilai",
@@ -215,11 +215,11 @@
       "c": "T1-audit",
       "q": "Apa contoh jejak perubahan yang berguna?",
       "a": "B",
-      "e": "Pemeriksa perlu menelusuri perubahan.",
+      "e": "Catatan ini menunjukkan baris mana yang diubah, mengapa, dan bagaimana, jadi bisa diperiksa ulang.",
       "o": [
         [
           "Nama file akhir saja",
-          "Tidak menerangkan keputusan."
+          "Nama berkas hanya menunjukkan hasil akhir. Orang lain tidak tahu apa yang diubah dan mengapa."
         ],
         [
           "ID baris, alasan dan tindakan",
@@ -227,7 +227,7 @@
         ],
         [
           "Warna sel saja",
-          "Makna warna belum diketahui."
+          "Warna tanpa keterangan bisa ditafsirkan macam-macam. Jejak harus bisa dibaca orang lain."
         ]
       ]
     },
@@ -241,7 +241,7 @@
         "A",
         "D"
       ],
-      "e": "Skala dan waktu perlu sesuai.",
+      "e": "Suhu dalam °C dan °F tidak bisa digabung langsung. Waktu yang berbeda juga membuat baris salah berpasangan.",
       "o": [
         [
           "Waktu pengamatan",
@@ -249,11 +249,11 @@
         ],
         [
           "Warna ikon",
-          "Tidak menentukan kesetaraan."
+          "Warna ikon tidak mengubah arti angka. Cari dua hal yang membuat suhu bisa dibandingkan."
         ],
         [
           "Huruf judul tebal",
-          "Hanya tampilan."
+          "Huruf tebal hanya tampilan. Tabel yang rapi pun bisa berisi ukuran berbeda."
         ],
         [
           "Satuan suhu",
@@ -275,7 +275,7 @@
       "o": [
         [
           "100 persen",
-          "Semua dapat hadir."
+          "Semua siswa bisa hadir pada satu hari. Batas atas ini masih mungkin."
         ],
         [
           "−1 persen",
@@ -287,7 +287,7 @@
         ],
         [
           "0 persen",
-          "Semua dapat absen."
+          "Seluruh kelas bisa saja absen, misalnya saat libur. Batas bawah ini masih mungkin."
         ]
       ]
     },
@@ -301,11 +301,11 @@
         "B",
         "C"
       ],
-      "e": "Reproduksi membutuhkan sumber dan prosedur.",
+      "e": "Sumber asli dan aturan tertulis memungkinkan orang lain memperoleh hasil yang sama.",
       "o": [
         [
           "Timpa sumber",
-          "Versi mentah hilang."
+          "Versi mentahnya hilang, jadi langkahnya tidak bisa diulang dari awal. Kerjakan pada salinan."
         ],
         [
           "Tulis aturan transformasi",
@@ -317,7 +317,7 @@
         ],
         [
           "Buang log",
-          "Keputusan tak terlacak."
+          "Tanpa catatan, keputusan pembersihan tidak bisa ditelusuri. Orang lain tidak dapat mengulanginya."
         ]
       ]
     },
@@ -335,7 +335,7 @@
       "o": [
         [
           "Pembelian positif hilang",
-          "Menurunkan total."
+          "Penjualan yang hilang membuat total lebih kecil. Cari yang menambah angka semu."
         ],
         [
           "Nilai kosong diisi maksimum melebihi nilai nyata",
@@ -347,7 +347,7 @@
         ],
         [
           "Urutan dibalik",
-          "Jumlah tetap."
+          "Menjumlahkan dari atas atau dari bawah hasilnya sama. Urutan tidak mengubah total."
         ]
       ]
     },
@@ -358,7 +358,7 @@
       "c": "T1-nama",
       "q": "Dua orang dengan nama sama wajib digabungkan menjadi satu orang.",
       "a": "S",
-      "e": "Periksa pengenal sah karena nama bisa sama."
+      "e": "Nama bisa sama untuk dua orang. Periksa ID atau keterangan lain sebelum menggabungkannya."
     },
     {
       "t": 0,
@@ -367,7 +367,7 @@
       "c": "T1-jenis",
       "q": "Kode pos yang seluruh karakternya angka dapat disimpan sebagai teks.",
       "a": "B",
-      "e": "Kode pos berfungsi sebagai pengenal."
+      "e": "Kode pos tidak pernah dijumlahkan. Sebagai angka, nol di depannya bahkan bisa hilang."
     },
     {
       "t": 0,
@@ -406,7 +406,7 @@
         "numeric": 15.0,
         "tolerance": 0.0001
       },
-      "e": "12 dibagi 80 dikali 100."
+      "e": "Bagian yang tidak lengkap 12/80 = 0,15, yaitu 15%."
     },
     {
       "t": 0,
@@ -421,7 +421,7 @@
         "numeric": 1550.0,
         "tolerance": 0.0001
       },
-      "e": "Ubah menjadi 1200 lalu tambahkan 350."
+      "e": "1,2 km = 1200 m, lalu 1200 + 350 = 1550 m."
     },
     {
       "t": 0,
@@ -436,7 +436,7 @@
         "numeric": 47.0,
         "tolerance": 0.0001
       },
-      "e": "Kurangi selisih 10."
+      "e": "Baris itu kelebihan 23 − 13 = 10, jadi totalnya 57 − 10 = 47."
     },
     {
       "t": 0,
@@ -447,13 +447,13 @@
       "a": {
         "model_answer": "Dua siswa bernama Rini dari kelas berbeda dapat hilang. Pakai ID peserta resmi per acara, periksa konflik, simpan data asal serta log penggabungan.",
         "rubric": [
-          "Risiko",
-          "Contoh",
-          "Kunci",
-          "Audit"
+          "Menjelaskan risiko dua orang berbeda bernama sama ikut terhapus",
+          "Memberi contoh, misalnya dua siswa bernama Rini dari kelas berbeda",
+          "Mengusulkan ID peserta sebagai kunci, bukan nama",
+          "Menyimpan data asal dan mencatat setiap penggabungan"
         ]
       },
-      "e": "Dua siswa bernama Rini dari kelas berbeda dapat hilang. Pakai ID peserta resmi per acara, periksa konflik, simpan data asal serta log penggabungan."
+      "e": "Nama adalah keterangan, bukan pengenal. Pengenal harus berbeda untuk setiap orang."
     },
     {
       "t": 0,
@@ -464,13 +464,13 @@
       "a": {
         "model_answer": "Bandingkan dengan kalender buka. Tandai hitungan negatif dan konfirmasi kedua masalah ke petugas. Laporkan hanya hari sah beserta jumlah hari yang digunakan dan data yang belum tersedia.",
         "rubric": [
-          "Kalender",
-          "Rentang",
-          "Verifikasi",
-          "Cakupan"
+          "Membandingkan tanggal pada tabel dengan kalender buka",
+          "Menandai nilai negatif sebagai data yang tidak sah",
+          "Meminta petugas memeriksa kedua masalah, tidak menebak isinya",
+          "Melaporkan banyak hari yang dipakai dan data yang belum tersedia"
         ]
       },
-      "e": "Bandingkan dengan kalender buka. Tandai hitungan negatif dan konfirmasi kedua masalah ke petugas. Laporkan hanya hari sah beserta jumlah hari yang digunakan dan data yang belum tersedia."
+      "e": "Laporan sementara tetap berguna bila cakupannya ditulis jujur."
     },
     {
       "t": 1,
@@ -479,15 +479,15 @@
       "c": "T2-satu",
       "q": "Jika hanya ada satu pengamatan sah, berapa rentangnya?",
       "a": "C",
-      "e": "Selisih dua ujung nol.",
+      "e": "Nilai terbesar dan terkecilnya sama, jadi selisihnya nol.",
       "o": [
         [
           "Selalu nilai pengamatan",
-          "Maksimum sama dengan minimum."
+          "Dengan satu data, nilai terbesar dan terkecil adalah angka yang sama. Kurangkan keduanya."
         ],
         [
           "1",
-          "Itu banyak data."
+          "Satu adalah banyak datanya. Rentang mengukur jarak, bukan jumlah."
         ],
         [
           "0",
@@ -502,7 +502,7 @@
       "c": "T2-balik",
       "q": "Lima pengamatan memiliki rerata 7. Berapa totalnya?",
       "a": "A",
-      "e": "Lima kali tujuh.",
+      "e": "Total = rerata × banyak data = 7 × 5 = 35.",
       "o": [
         [
           "35",
@@ -510,11 +510,11 @@
         ],
         [
           "1,4",
-          "Pembagian terbalik."
+          "7 kamu bagi lima. Rata-rata sudah merupakan hasil pembagian, jadi langkah baliknya berbeda."
         ],
         [
           "12",
-          "Perlu perkalian."
+          "Rata-rata dan banyak data kamu jumlahkan. Setiap data mewakili 7, dan ada lima."
         ]
       ]
     },
@@ -525,7 +525,7 @@
       "c": "T2-sebar",
       "q": "Kelompok mana lebih lebar menurut rentang?",
       "a": "A",
-      "e": "Rentang enam paling besar.",
+      "e": "Rentang [1, 4, 7] adalah 7 − 1 = 6, lebih besar dari kelompok lainnya.",
       "o": [
         [
           "[1,4,7]",
@@ -533,11 +533,11 @@
         ],
         [
           "[4,4,4]",
-          "Rentang nol."
+          "Semua nilainya sama, jadi tidak ada jarak sama sekali. Ini kelompok yang paling sempit."
         ],
         [
           "[3,4,5]",
-          "Rentang dua."
+          "Jarak ujungnya hanya dua. Hitung juga jarak pada kelompok lain."
         ]
       ]
     },
@@ -548,7 +548,7 @@
       "c": "T2-ubah",
       "q": "Semua waktu tunggu berkurang 2 menit. Apa dampak pada median?",
       "a": "A",
-      "e": "Kedua posisi tengah juga bergeser dua menit.",
+      "e": "Urutan datanya tidak berubah dan setiap nilai turun 2, jadi nilai tengahnya juga turun 2 menit.",
       "o": [
         [
           "Turun 2 menit",
@@ -556,11 +556,11 @@
         ],
         [
           "Tetap",
-          "Semua nilai ikut turun."
+          "Nilai tengahnya juga berkurang karena setiap data berkurang. Urutannya saja yang tidak berubah."
         ],
         [
           "Turun dua kali banyak data",
-          "Itu perubahan total."
+          "Penurunan sebanyak itu terjadi pada total. Median hanya mengikuti satu atau dua nilai tengah."
         ]
       ]
     },
@@ -571,15 +571,15 @@
       "c": "T2-kosong",
       "q": "Apa yang sebaiknya dilaporkan untuk rerata saat belum ada data sah?",
       "a": "C",
-      "e": "Pembagi nol tidak diperbolehkan.",
+      "e": "Tanpa data, rerata berarti membagi dengan nol. Menulis 0 akan dibaca sebagai hasil pengukuran.",
       "o": [
         [
           "Nol",
-          "Belum ada pengamatan."
+          "Nol tampak seperti hasil perhitungan. Padahal pembaginya, yaitu banyak data, masih nol."
         ],
         [
           "Satu",
-          "Tidak ada dasar."
+          "Tidak ada pengamatan yang menghasilkan angka satu. Laporkan keadaannya, jangan mengarang nilai."
         ],
         [
           "Belum bisa dihitung",
@@ -598,11 +598,11 @@
       "o": [
         [
           "Senin tidak punya median",
-          "Data harian dapat diringkas."
+          "Data satu hari pun punya nilai tengah. Bandingkan siapa yang datang pada Senin dan pada hari lain."
         ],
         [
           "Median harus selalu sama",
-          "Bergantung data."
+          "Kelompok data yang berbeda bisa punya nilai tengah berbeda. Tidak ada aturan yang menyamakannya."
         ],
         [
           "Komposisi pengunjung dan jam berbeda",
@@ -617,11 +617,11 @@
       "c": "T2-nilai",
       "q": "Median 7,7,1,7,9?",
       "a": "B",
-      "e": "Nilai urut ketiga tujuh.",
+      "e": "Data terurutnya 1, 7, 7, 7, 9. Nilai ketiga adalah 7.",
       "o": [
         [
           "1",
-          "Nilai terkecil."
+          "Itu nilai terkecil. Urutkan dulu, lalu lihat posisi ketiga."
         ],
         [
           "7",
@@ -629,7 +629,7 @@
         ],
         [
           "9",
-          "Nilai terbesar."
+          "Itu nilai terbesar. Median berada di tengah urutan, bukan di ujung."
         ]
       ]
     },
@@ -644,7 +644,7 @@
       "o": [
         [
           "Menaikkan total",
-          "Nol tak menambah jumlah."
+          "Nol tidak menambah total. Perhatikan apa yang terjadi pada pembaginya."
         ],
         [
           "Menurunkan rerata",
@@ -652,7 +652,7 @@
         ],
         [
           "Menjaga rerata",
-          "Penyebut bertambah."
+          "Banyak hari bertambah satu sementara totalnya tetap. Hasil baginya ikut berubah."
         ]
       ]
     },
@@ -663,15 +663,15 @@
       "c": "T2-skala",
       "q": "Semua waktu dari menit dikonversi ke detik. Rentang menjadi ...",
       "a": "C",
-      "e": "Selisih juga dikali 60.",
+      "e": "Kedua ujungnya dikali 60, jadi selisihnya juga menjadi 60 kali.",
       "o": [
         [
           "Dibagi 60",
-          "Arah konversi terbalik."
+          "Satu menit lebih panjang daripada satu detik, jadi angka detiknya lebih besar. Arah konversinya terbalik."
         ],
         [
           "Tetap secara numerik",
-          "Satuan berubah."
+          "Lama sebenarnya memang tetap, tetapi angkanya berubah karena satuannya lebih kecil."
         ],
         [
           "60 kali",
@@ -694,11 +694,11 @@
         ],
         [
           "Turun",
-          "Jumlah dan banyak data berkurang sebanding."
+          "Total memang turun 3, tetapi banyak datanya juga turun satu. Hitung 9 dibagi 3."
         ],
         [
           "Naik",
-          "Nilai yang dibuang sama dengan rerata."
+          "Rata-rata naik bila yang dibuang lebih kecil dari rata-rata. Di sini nilainya tepat sama."
         ]
       ]
     },
@@ -712,11 +712,11 @@
         "B",
         "D"
       ],
-      "e": "Ukuran pusat ikut bergeser.",
+      "e": "Semua nilai bergeser sama jauh. Pusatnya ikut naik 4, sedangkan rentangnya tetap.",
       "o": [
         [
           "Banyak data",
-          "Tak ada data baru."
+          "Tidak ada pengamatan yang ditambahkan. Yang berubah adalah nilainya, bukan banyaknya."
         ],
         [
           "Rerata",
@@ -724,7 +724,7 @@
         ],
         [
           "Rentang",
-          "Kedua ujung naik sama."
+          "Kedua ujung bergeser sama jauh. Jarak di antaranya tetap."
         ],
         [
           "Median",
@@ -742,7 +742,7 @@
         "A",
         "D"
       ],
-      "e": "Ujung kanan dan jumlah meningkat.",
+      "e": "Angka 50 menaikkan nilai terbesar dan jumlah data. Nilai tengahnya tetap 3.",
       "o": [
         [
           "Rentang",
@@ -750,11 +750,11 @@
         ],
         [
           "Median",
-          "Tetap tiga."
+          "Urutannya masih sama dan posisi tengahnya tidak bergeser. Nilai ekstrem tidak menyentuhnya."
         ],
         [
           "Minimum",
-          "Tetap satu."
+          "Ujung bawah tidak diubah. Yang berganti hanya ujung atas."
         ],
         [
           "Rerata",
@@ -784,11 +784,11 @@
         ],
         [
           "[1,4,6,7]",
-          "Tengah lima."
+          "Dua nilai tengahnya 4 dan 6. Rata-ratakan keduanya."
         ],
         [
           "[4,5,5]",
-          "Tengah lima."
+          "Datanya tiga, jadi mediannya berada di posisi kedua. Angka 4 di sini adalah nilai terkecil."
         ]
       ]
     },
@@ -814,11 +814,11 @@
         ],
         [
           "Nama tiap anggota",
-          "Tidak masuk rumus."
+          "Nama anggota tidak ikut dihitung. Kamu perlu tahu total tiap kelompok."
         ],
         [
           "Warna kelompok",
-          "Tidak berpengaruh."
+          "Warna tidak mengubah nilai. Cari dua angka yang bila dikalikan menghasilkan total kelompok."
         ]
       ]
     },
@@ -829,7 +829,7 @@
       "c": "T2-tengah",
       "q": "Median selalu salah satu pengamatan asli.",
       "a": "S",
-      "e": "Dua nilai 2 dan 5 memberi median 3,5."
+      "e": "Bila banyak data genap, median adalah rerata dua nilai tengah. Untuk 2 dan 5, mediannya 3,5."
     },
     {
       "t": 1,
@@ -847,7 +847,7 @@
       "c": "T2-negatif",
       "q": "Rentang data suhu dapat negatif bila semua suhu negatif.",
       "a": "S",
-      "e": "Maksimum selalu setidaknya sebesar minimum."
+      "e": "Rentang = maksimum − minimum. Contohnya −2 − (−8) = 6, tetap tidak negatif."
     },
     {
       "t": 1,
@@ -877,7 +877,7 @@
         "numeric": 2.0,
         "tolerance": 0.0001
       },
-      "e": "Selisih 12 dibagi 6."
+      "e": "Jumlahnya naik 14 − 2 = 12. Dibagi enam data, reratanya naik 2."
     },
     {
       "t": 1,
@@ -892,7 +892,7 @@
         "numeric": 14.0,
         "tolerance": 0.0001
       },
-      "e": "Kurangkan 31 dari 45."
+      "e": "Nilai kelima = 45 − 31 = 14, karena kelimanya harus berjumlah 45."
     },
     {
       "t": 1,
@@ -907,7 +907,7 @@
         "numeric": 11.0,
         "tolerance": 0.0001
       },
-      "e": "Tujuh dikurangi negatif empat."
+      "e": "7 − (−4) = 11 °C. Mengurangi bilangan negatif sama dengan menambah."
     },
     {
       "t": 1,
@@ -918,13 +918,13 @@
       "a": {
         "model_answer": "Rerata 60/5 = 12 memang benar. Median 4 dan empat orang menunggu paling lama 5. Laporkan median dan waktu maksimum 46 agar masalah layanan panjang terlihat.",
         "rubric": [
-          "Hitung rerata",
-          "Median",
-          "Dampak nilai ekstrem",
-          "Saran"
+          "Menghitung rerata 60/5 = 12 menit",
+          "Menentukan median 4 menit",
+          "Menjelaskan bahwa nilai 46 menarik rerata naik",
+          "Menyarankan median dan waktu terlama dilaporkan bersama"
         ]
       },
-      "e": "Rerata 60/5 = 12 memang benar. Median 4 dan empat orang menunggu paling lama 5. Laporkan median dan waktu maksimum 46 agar masalah layanan panjang terlihat."
+      "e": "Rerata yang dihitung benar tetap bisa menyesatkan bila disebut pengalaman khas."
     },
     {
       "t": 1,
@@ -935,13 +935,13 @@
       "a": {
         "model_answer": "Pilih 6,6,6 dan 1,6,11. Keduanya 18/3 = 6, rentang 0 dan 10. Pusat sama tidak menjamin layanan sama konsisten.",
         "rubric": [
-          "Dua daftar",
-          "Rerata",
-          "Rentang",
-          "Interpretasi"
+          "Menulis dua daftar berisi tiga bilangan tak negatif",
+          "Menunjukkan jumlah keduanya 18, sehingga reratanya 6",
+          "Menghitung kedua rentang dan menunjukkan perbedaannya",
+          "Menjelaskan arti perbedaan sebaran itu bagi layanan"
         ]
       },
-      "e": "Pilih 6,6,6 dan 1,6,11. Keduanya 18/3 = 6, rentang 0 dan 10. Pusat sama tidak menjamin layanan sama konsisten."
+      "e": "Rerata menyebut pusatnya saja. Sebaran menunjukkan seberapa ajek hasilnya."
     },
     {
       "t": 2,
@@ -950,11 +950,11 @@
       "c": "T3-judul",
       "q": "Judul paling informatif untuk total buku dipinjam setiap hari pada Mei 2026?",
       "a": "B",
-      "e": "Ukuran dan cakupan waktu jelas.",
+      "e": "Judul ini menyebut apa yang dihitung, per satuan waktu apa, dan periodenya.",
       "o": [
         [
           "Data",
-          "Tidak menyebut ukuran."
+          "Pembaca tidak tahu apa yang diukur dan kapan. Judul harus bisa dipahami tanpa penjelasan tambahan."
         ],
         [
           "Jumlah buku dipinjam per hari, Mei 2026",
@@ -962,7 +962,7 @@
         ],
         [
           "Keren sekali",
-          "Tidak mendeskripsikan isi."
+          "Pujian tidak menjelaskan isi grafik. Sebutkan ukuran, satuan waktu, dan periodenya."
         ]
       ]
     },
@@ -973,7 +973,7 @@
       "c": "T3-tinggi",
       "q": "Nilai 12 pada skala 3 per petak setinggi berapa petak?",
       "a": "A",
-      "e": "Dua belas dibagi tiga.",
+      "e": "Banyak petak = nilai : skala = 12 : 3 = 4 petak.",
       "o": [
         [
           "4",
@@ -981,11 +981,11 @@
         ],
         [
           "36",
-          "Tinggi diperoleh dengan pembagian."
+          "Skala kamu kalikan dengan nilainya. Dari nilai ke tinggi, arahnya terbalik."
         ],
         [
           "9",
-          "Tidak dikurangi."
+          "Skala kamu kurangkan dari nilai. Hitung berapa kali 3 masuk ke 12."
         ]
       ]
     },
@@ -996,7 +996,7 @@
       "c": "T3-titik",
       "q": "Ingin melihat hubungan durasi membaca dan skor tiap siswa tanpa menggabungkan pasangan. Pilih grafik.",
       "a": "A",
-      "e": "Satu titik mewakili satu pasangan.",
+      "e": "Setiap siswa punya dua angka yang berpasangan. Diagram pencar menggambarnya sebagai satu titik.",
       "o": [
         [
           "Diagram pencar",
@@ -1004,11 +1004,11 @@
         ],
         [
           "Lingkaran komposisi",
-          "Bukan bagian dari satu total."
+          "Lingkaran membagi satu total menjadi bagian. Durasi dan skor bukan bagian dari total yang sama."
         ],
         [
           "Satu batang total",
-          "Pasangan hilang."
+          "Satu batang hanya menampilkan satu jumlah. Data tiap siswa hilang."
         ]
       ]
     },
@@ -1019,15 +1019,15 @@
       "c": "T3-label",
       "q": "Pada grafik jumlah buku per pekan, apa yang harus dicantumkan agar pembaca tahu apakah angka dalam buku atau ribuan buku?",
       "a": "C",
-      "e": "Satuan menentukan arti angka.",
+      "e": "Angka 5 bisa berarti 5 buku atau 5.000 buku. Satuan pada sumbu menghilangkan keraguan itu.",
       "o": [
         [
           "Nama pembuat saja",
-          "Tidak menyebut skala."
+          "Pembuat grafik tidak menjelaskan ukuran angkanya. Pembaca tetap tidak tahu apakah 5 berarti 5.000."
         ],
         [
           "Warna latar",
-          "Tidak mengode satuan."
+          "Warna latar tidak memberi arti pada angka. Keterangannya harus menempel pada skala."
         ],
         [
           "Satuan pada sumbu",
@@ -1046,11 +1046,11 @@
       "o": [
         [
           "Lima terlalu sedikit",
-          "Jumlah kategori tidak menentukan."
+          "Lingkaran dengan lima bagian masih mudah dibaca. Masalahnya ada pada anggota yang masuk lebih dari satu kategori."
         ],
         [
           "Warna tidak cukup",
-          "Masalahnya keanggotaan."
+          "Menambah warna tidak menghapus tumpang tindih. Periksa apakah semua bagian berjumlah tepat 100%."
         ],
         [
           "Satu orang dapat dihitung dua kali",
@@ -1065,15 +1065,15 @@
       "c": "T3-perubahan",
       "q": "Partisipasi naik dari 30% menjadi 45%. Berapa kenaikan dalam poin persentase?",
       "a": "C",
-      "e": "Kurangkan kedua angka persentase.",
+      "e": "45% − 30% = 15 poin persentase. Kenaikan relatifnya berbeda, yaitu 50%.",
       "o": [
         [
           "50",
-          "Itu persen relatif."
+          "Itu kenaikan relatif terhadap 30%. Poin persentase hanya melihat selisih kedua persen."
         ],
         [
           "75",
-          "Itu jumlah."
+          "Kedua persentase kamu jumlahkan. Kenaikan dihitung dari selisihnya."
         ],
         [
           "15",
@@ -1088,7 +1088,7 @@
       "c": "T3-kosong",
       "q": "Pada April pencatatan terhenti. Apa penyajian tren yang jujur?",
       "a": "A",
-      "e": "Celah menyampaikan ketidakpastian pencatatan.",
+      "e": "Menulis nol atau menyambung garis akan mengarang data. Celah menunjukkan bahwa April tidak tercatat.",
       "o": [
         [
           "Sisakan celah dan beri catatan",
@@ -1096,11 +1096,11 @@
         ],
         [
           "Gambar nol",
-          "Nol berarti ada pengamatan."
+          "Nol membuat April tampak tanpa peminjam. Padahal yang berhenti adalah pencatatannya."
         ],
         [
           "Salin Maret tanpa catatan",
-          "Itu data rekaan."
+          "Pembaca akan mengira April benar-benar didata. Angka yang disalin harus diakui sebagai dugaan."
         ]
       ]
     },
@@ -1111,7 +1111,7 @@
       "c": "T3-urutan",
       "q": "Peminjaman tiga hari 6, 3, 9. Perubahan hari kedua ke ketiga?",
       "a": "A",
-      "e": "Sembilan dikurangi tiga.",
+      "e": "Perubahan = hari ketiga − hari kedua = 9 − 3 = 6, jadi naik.",
       "o": [
         [
           "Naik 6",
@@ -1119,11 +1119,11 @@
         ],
         [
           "Naik 3",
-          "Itu perubahan dari hari pertama."
+          "Kamu membandingkan hari ketiga dengan hari pertama. Mulailah dari nilai hari kedua."
         ],
         [
           "Turun 3",
-          "Itu perubahan hari pertama ke kedua."
+          "Itu perubahan sebelumnya, dari hari pertama ke kedua. Geser satu hari."
         ]
       ]
     },
@@ -1134,11 +1134,11 @@
       "c": "T3-interval",
       "q": "Sumbu menempatkan 0, 5 dan 20 pada jarak sama. Mengapa bermasalah untuk skala linear?",
       "a": "B",
-      "e": "Kenaikan 5 dan 15 perlu jarak berbeda.",
+      "e": "Jarak yang sama mewakili 5 lalu 15, sehingga kenaikan yang besar tampak sama dengan yang kecil.",
       "o": [
         [
           "Angka terbesar genap",
-          "Paritas tak menentukan skala."
+          "Genap atau ganjil tidak memengaruhi skala. Bandingkan selisih 0 ke 5 dengan 5 ke 20."
         ],
         [
           "Selisih angka per petak tidak sama",
@@ -1146,7 +1146,7 @@
         ],
         [
           "Label kurang warna",
-          "Warna tidak memperbaiki jarak."
+          "Warna tidak memperbaiki jarak yang keliru. Pada skala linear, jarak yang sama berarti selisih yang sama."
         ]
       ]
     },
@@ -1157,11 +1157,11 @@
       "c": "T3-minggu",
       "q": "Peminjaman minggu pertama 70 dalam 7 hari buka dan kedua 60 dalam 5 hari. Bagaimana laju harian?",
       "a": "B",
-      "e": "Gunakan total dibagi hari buka.",
+      "e": "70/7 = 10 dan 60/5 = 12 per hari buka. Totalnya turun, tetapi laju hariannya naik.",
       "o": [
         [
           "Tetap 10",
-          "Minggu kedua dibagi lima."
+          "Minggu kedua hanya buka lima hari. Pembaginya ikut berubah."
         ],
         [
           "Naik dari 10 ke 12",
@@ -1169,7 +1169,7 @@
         ],
         [
           "Turun karena total turun",
-          "Hari buka berbeda."
+          "Total memang turun, tetapi hari bukanya lebih sedikit. Bandingkan jumlah per hari."
         ]
       ]
     },
@@ -1187,7 +1187,7 @@
       "o": [
         [
           "Jumlah pembaca poster",
-          "Jangkauan publikasi tidak menjelaskan jumlah kunjungan."
+          "Banyak pembaca menunjukkan jangkauan poster. Itu tidak menjelaskan asal angka kunjungannya."
         ],
         [
           "Sumber data",
@@ -1195,7 +1195,7 @@
         ],
         [
           "Tanggal cetak poster",
-          "Tanggal cetak belum tentu periode pengamatan."
+          "Poster bisa dicetak jauh setelah datanya dikumpulkan. Yang dibutuhkan adalah kapan kunjungannya dihitung."
         ],
         [
           "Periode yang diukur",
@@ -1217,7 +1217,7 @@
       "o": [
         [
           "Rasio berubah",
-          "Faktor sama."
+          "Semua batang berubah dengan faktor yang sama. Perbandingan antarbatang tidak terganggu."
         ],
         [
           "Tinggi menjadi separuh",
@@ -1225,7 +1225,7 @@
         ],
         [
           "Total berkurang",
-          "Data tetap."
+          "Yang berganti hanya cara menggambarnya. Banyak buku yang didata tidak berkurang."
         ],
         [
           "Urutan nilai tetap",
@@ -1243,7 +1243,7 @@
         "A",
         "C"
       ],
-      "e": "Gunakan panjang dengan satu skala konsisten.",
+      "e": "Batang yang lebih lebar tampak lebih besar. Lebar sama dan dasar nol membuat panjangnya bisa dibandingkan.",
       "o": [
         [
           "Lebar batang seragam",
@@ -1251,7 +1251,7 @@
         ],
         [
           "Perbesar lebar pemenang",
-          "Luas dapat menipu."
+          "Batang yang lebih lebar tampak jauh lebih besar. Hanya tingginya yang boleh mewakili jumlah."
         ],
         [
           "Dasar nol bersama",
@@ -1259,7 +1259,7 @@
         ],
         [
           "Skala berbeda tanpa label",
-          "Nilai sulit dibaca."
+          "Tanpa label, tinggi yang sama bisa berarti nilai berbeda. Pembaca akan salah membandingkan."
         ]
       ]
     },
@@ -1273,7 +1273,7 @@
         "A",
         "C"
       ],
-      "e": "Jumlah 18 dan rasio 8/4 = 2.",
+      "e": "Totalnya 18. Sains 6/18 = 1/3, dan novel 8 = 2 × 4 komik.",
       "o": [
         [
           "Sains sepertiga total",
@@ -1281,7 +1281,7 @@
         ],
         [
           "Komik separuh total",
-          "Empat dari delapan belas."
+          "Setengah dari 18 adalah 9, sedangkan komik hanya 4. Hitung bagiannya dari total."
         ],
         [
           "Novel dua kali komik",
@@ -1289,7 +1289,7 @@
         ],
         [
           "Novel melebihi dua lainnya digabung",
-          "Delapan kurang dari sepuluh."
+          "Komik dan sains bersama berjumlah 10. Bandingkan dengan novel."
         ]
       ]
     },
@@ -1318,7 +1318,7 @@
       "c": "T3-nol",
       "q": "Batang dengan dasar nol dan skala linear bersama merepresentasikan rasio nilai positif melalui rasio panjang.",
       "a": "B",
-      "e": "Panjang sebanding dengan nilai."
+      "e": "Dengan dasar nol, batang bernilai dua kali digambar dua kali lebih panjang."
     },
     {
       "t": 2,
@@ -1342,7 +1342,7 @@
         "numeric": 15.0,
         "tolerance": 0.0001
       },
-      "e": "Kalikan 2,5 dengan 6."
+      "e": "Selisih siswa = 2,5 petak × 6 siswa per petak = 15 siswa."
     },
     {
       "t": 2,
@@ -1357,7 +1357,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "35 dibagi 7."
+      "e": "Skala = nilai : banyak petak = 35 : 7 = 5 unit per petak."
     },
     {
       "t": 2,
@@ -1372,7 +1372,7 @@
         "numeric": 70.0,
         "tolerance": 0.0001
       },
-      "e": "84 dari 120 adalah 70 persen."
+      "e": "Yang tidak memilih A 120 − 36 = 84 orang. Persentasenya 84/120 = 70%."
     },
     {
       "t": 2,
@@ -1387,7 +1387,7 @@
         "numeric": 25.0,
         "tolerance": 0.0001
       },
-      "e": "Selisih 20 dibagi 80 lalu kali seratus."
+      "e": "Kenaikannya 20 dibandingkan angka awal 80: 20/80 = 25%."
     },
     {
       "t": 2,
@@ -1398,13 +1398,13 @@
       "a": {
         "model_answer": "Panjang 2 dan 4 memang tampak dua kali. Rasio sebenarnya 50/48 sekitar 1,04. Mulai batang dari nol dan cantumkan angka serta satuan.",
         "rubric": [
-          "Panjang terlihat",
-          "Rasio nyata",
-          "Perbaikan sumbu",
-          "Label"
+          "Menghitung panjang batang yang terlihat, yaitu 2 dan 4",
+          "Menghitung rasio sebenarnya, 50/48 atau sekitar 1,04",
+          "Memperbaiki sumbu supaya mulai dari nol",
+          "Menambahkan angka dan satuan pada batang"
         ]
       },
-      "e": "Panjang 2 dan 4 memang tampak dua kali. Rasio sebenarnya 50/48 sekitar 1,04. Mulai batang dari nol dan cantumkan angka serta satuan."
+      "e": "Pembaca membandingkan panjang batang, jadi dasar batang harus nol."
     },
     {
       "t": 2,
@@ -1415,13 +1415,13 @@
       "a": {
         "model_answer": "Gunakan batang 0 hingga 100 persen, label A 60% dan B 80%, tulis periode serta sumber presensi peminjam. Pada periode ini proporsi B lebih tinggi 20 poin persentase. Data belum menjelaskan sebab.",
         "rubric": [
-          "Hitung persentase",
-          "Grafik dan skala",
-          "Konteks",
-          "Kesimpulan"
+          "Menghitung persentase A 60% dan B 80%",
+          "Memilih grafik batang dengan skala 0 sampai 100%",
+          "Menulis periode dan sumber data",
+          "Menyimpulkan selisih 20 poin persentase tanpa menyebut sebab yang belum dibuktikan"
         ]
       },
-      "e": "Gunakan batang 0 hingga 100 persen, label A 60% dan B 80%, tulis periode serta sumber presensi peminjam. Pada periode ini proporsi B lebih tinggi 20 poin persentase. Data belum menjelaskan sebab."
+      "e": "Bandingkan proporsi, bukan jumlah orang, bila ukuran kedua kelas berbeda."
     }
   ]
 }

@@ -8,7 +8,7 @@
       "c": "T1-nilai",
       "q": "Fungsi konstan 6 pada bilangan real memiliki range apa?",
       "a": "A",
-      "e": "Semua masukan menghasilkan enam.",
+      "e": "Fungsi konstan memberi hasil 6 untuk semua masukan, jadi range-nya hanya berisi 6.",
       "o": [
         [
           "{6}",
@@ -16,11 +16,11 @@
         ],
         [
           "Semua real",
-          "Itu domain."
+          "Kamu menyebut himpunan masukannya. Range hanya berisi nilai yang keluar, dan fungsi ini selalu mengeluarkan nilai yang sama."
         ],
         [
           "Kosong",
-          "Ada hasil."
+          "Setiap masukan tetap punya hasil, jadi range pasti berisi. Hitung f(0) dan f(10)."
         ]
       ]
     },
@@ -31,15 +31,15 @@
       "c": "T1-akar",
       "q": "Domain real terbesar √(x−3)?",
       "a": "C",
-      "e": "Isi akar harus nonnegatif.",
+      "e": "Isi akar tidak boleh negatif: x − 3 ≥ 0, jadi x ≥ 3.",
       "o": [
         [
           "x>3",
-          "Nol boleh."
+          "Batasnya kamu buang, padahal akar dari nol masih terdefinisi. Uji nilai di batas itu."
         ],
         [
           "x≤3",
-          "Tanda terbalik."
+          "Coba x = 0, isi akarnya −3. Yang harus nonnegatif adalah x − 3, bukan 3 − x."
         ],
         [
           "x≥3",
@@ -54,7 +54,7 @@
       "c": "T1-pecah",
       "q": "Nilai yang dilarang untuk 1/(2x+6)?",
       "a": "A",
-      "e": "2x+6=0 ketika x=−3.",
+      "e": "Penyebut tidak boleh nol. 2x + 6 = 0 terjadi saat x = −3.",
       "o": [
         [
           "−3",
@@ -62,11 +62,11 @@
         ],
         [
           "3",
-          "Penyebut 12."
+          "Masukkan 3, penyebutnya 12 sehingga pecahan masih sah. Perhatikan tanda saat memindahkan 6."
         ],
         [
           "0",
-          "Penyebut 6."
+          "Yang dilarang adalah penyebut bernilai nol, bukan x bernilai nol. Selesaikan 2x + 6 = 0."
         ]
       ]
     },
@@ -77,15 +77,15 @@
       "c": "T1-vertikal",
       "q": "Lingkaran satuan gagal menjadi grafik y=f(x) karena apa?",
       "a": "C",
-      "e": "Pada nol ada ±1.",
+      "e": "Saat x = 0, titik (0, 1) dan (0, −1) sama-sama ada di lingkaran. Satu masukan punya dua hasil.",
       "o": [
         [
           "y=0 punya dua prapeta",
-          "Itu diperbolehkan."
+          "Dua masukan boleh menuju hasil yang sama. Yang melanggar adalah satu x dengan dua hasil."
         ],
         [
           "Kurva melengkung",
-          "Parabola juga melengkung."
+          "Parabola juga melengkung dan tetap grafik fungsi. Gunakan uji garis tegak, bukan bentuk kurvanya."
         ],
         [
           "x=0 punya dua hasil",
@@ -100,15 +100,15 @@
       "c": "T1-cara",
       "q": "Notasi f(a) menyatakan apa?",
       "a": "C",
-      "e": "Substitusikan a ke aturan.",
+      "e": "f(a) adalah hasil fungsi saat masukannya a. Bukan f dikali a.",
       "o": [
         [
           "Hasil kali f dan a",
-          "f nama fungsi."
+          "Tanda kurung di sini bukan perkalian. f adalah nama aturan yang dikenakan pada a."
         ],
         [
           "Nilai selalu a",
-          "Hanya identitas menjamin."
+          "Hasil sama dengan masukan hanya terjadi pada fungsi identitas. Aturan f bisa mengubah a."
         ],
         [
           "Nilai fungsi di a",
@@ -123,11 +123,11 @@
       "c": "T1-potong",
       "q": "Jika x negatif gunakan −x, selain itu x+1. Hasil untuk nol?",
       "a": "B",
-      "e": "Nol tidak negatif.",
+      "e": "Nol tidak negatif, jadi dipakai aturan x + 1. Hasilnya 0 + 1 = 1.",
       "o": [
         [
           "−1",
-          "Tambah satu."
+          "Kamu mengurangi satu, padahal cabang untuk nol menambahkan satu. Baca lagi aturan cabang kedua."
         ],
         [
           "1",
@@ -135,7 +135,7 @@
         ],
         [
           "0",
-          "Nol masuk cabang kedua."
+          "Kamu memakai cabang untuk bilangan negatif. Nol tidak kurang dari nol, jadi periksa cabang lainnya."
         ]
       ]
     },
@@ -146,11 +146,11 @@
       "c": "T1-peta",
       "q": "Range {1,2} dan kodomain {1,2,3}. Apa yang pasti?",
       "a": "B",
-      "e": "Range adalah bagian kodomain.",
+      "e": "Range memuat hasil yang benar-benar muncul. Angka 3 ada di kodomain tetapi tidak pernah dihasilkan.",
       "o": [
         [
           "3 terlarang di kodomain",
-          "Tercantum."
+          "Angka 3 tertulis di kodomain, jadi ia diizinkan. Kodomain memuat target yang mungkin, bukan yang pasti tercapai."
         ],
         [
           "3 tidak tercapai",
@@ -158,7 +158,7 @@
         ],
         [
           "Tidak ada fungsi",
-          "Tidak wajib semua tercapai."
+          "Kodomain boleh lebih besar daripada range. Itu tidak membatalkan statusnya sebagai fungsi."
         ]
       ]
     },
@@ -169,7 +169,7 @@
       "c": "T1-selisih",
       "q": "Untuk f(x)=5x−9, f(x+2)−f(x)?",
       "a": "A",
-      "e": "Tambahan dua dikali lima.",
+      "e": "5(x + 2) − 9 − (5x − 9) = 10. Masukan naik dua, jadi hasilnya naik 2 × 5.",
       "o": [
         [
           "10",
@@ -177,11 +177,11 @@
         ],
         [
           "2",
-          "Kalikan lima."
+          "Masukan memang bertambah 2, tetapi hasilnya berubah menurut koefisien x. Hitung f(2) − f(0)."
         ],
         [
           "1",
-          "Konstanta saling hapus."
+          "Angka 9 masih kamu kurangkan dari perubahan. Suku −9 ada di kedua nilai, jadi saling hapus."
         ]
       ]
     },
@@ -200,11 +200,11 @@
         ],
         [
           "Abaikan jadwal",
-          "Kursi digunakan ulang."
+          "Kursi yang sama dipakai orang berbeda sepanjang hari. Tanpa jadwal, satu nomor kursi tetap punya banyak hasil."
         ],
         [
           "Tambah penumpang",
-          "Masalah bertambah."
+          "Lebih banyak penumpang membuat satu kursi punya lebih banyak pasangan. Persempit masukannya, bukan memperbanyak hasil."
         ]
       ]
     },
@@ -215,15 +215,15 @@
       "c": "T1-pilih",
       "q": "Data (1,4),(2,8) dianggap membuktikan f(x)=4x di semua real. Nilai klaim.",
       "a": "C",
-      "e": "4x+(x−1)(x−2) juga cocok di kedua titik.",
+      "e": "Rumus 4x + (x − 1)(x − 2) juga melewati kedua titik itu. Dua data belum menentukan satu aturan untuk semua bilangan real.",
       "o": [
         [
           "Pasti salah",
-          "4x cocok."
+          "Kedua titik memang memenuhi 4x, jadi klaim itu belum terbantah. Bedakan \"belum terbukti\" dengan \"salah\"."
         ],
         [
           "Pasti benar",
-          "Dua titik tidak menentukan fungsi umum."
+          "Banyak kurva berbeda bisa melalui dua titik yang sama. Klaim untuk semua real butuh lebih dari dua contoh."
         ],
         [
           "Belum cukup",
@@ -241,11 +241,11 @@
         "B",
         "D"
       ],
-      "e": "Ujung domain menghasilkan 5 dan 23.",
+      "e": "C(1) = 5 dan C(10) = 23. Hasil lain harus berasal dari x bulat antara 1 dan 10.",
       "o": [
         [
           "12",
-          "Perlu pecahan."
+          "Hasil 12 menuntut x = 4,5, padahal buku harus utuh. Telusuri balik dari hasil ke masukan."
         ],
         [
           "23",
@@ -253,7 +253,7 @@
         ],
         [
           "3",
-          "Perlu nol."
+          "Hasil 3 hanya muncul bila x = 0. Periksa apakah nol ada di domain kios."
         ],
         [
           "5",
@@ -271,7 +271,7 @@
         "A",
         "C"
       ],
-      "e": "Gradien −2 dan intersep 1.",
+      "e": "Gradien −2 membuat garis menurun. Saat x = 0 nilainya 1, jadi garis memotong sumbu y di 1.",
       "o": [
         [
           "Memotong sumbu y di 1",
@@ -279,7 +279,7 @@
         ],
         [
           "Naik",
-          "Gradien negatif."
+          "Tanda koefisien x menentukan arah garis. Bandingkan y di x = 0 dan x = 1."
         ],
         [
           "Menurun",
@@ -287,7 +287,7 @@
         ],
         [
           "Melalui asal",
-          "Konstanta satu."
+          "Garis melalui titik asal bila y = 0 saat x = 0. Substitusikan x = 0 ke persamaan ini."
         ]
       ]
     },
@@ -301,11 +301,11 @@
         "B",
         "C"
       ],
-      "e": "Polinom menerima semua real.",
+      "e": "Pangkat dan perkalian bisa dihitung untuk semua bilangan real. Akar dan pembagian punya masukan yang terlarang.",
       "o": [
         [
           "1/x",
-          "Gagal di nol."
+          "Ada satu bilangan real yang membuat penyebutnya nol. Fungsi dari semua real tidak boleh punya celah."
         ],
         [
           "x²",
@@ -317,7 +317,7 @@
         ],
         [
           "√x",
-          "Gagal di negatif."
+          "Masukan negatif tidak punya akar real. Coba x = −1."
         ]
       ]
     },
@@ -331,7 +331,7 @@
         "A",
         "D"
       ],
-      "e": "Kurangi biaya tetap atau variabel.",
+      "e": "Digabung, biaya tetap 3 hanya dibayar sekali. Mengurangi barang memotong biaya 2 untuk setiap buku.",
       "o": [
         [
           "Gabungkan nota",
@@ -339,11 +339,11 @@
         ],
         [
           "Tukar urutan",
-          "Jumlah tetap."
+          "Menukar urutan pesanan tidak mengubah jumlah buku maupun jumlah nota. Cari bagian biaya yang bisa berkurang."
         ],
         [
           "Pisah lagi",
-          "Kemasan bertambah."
+          "Setiap nota baru membawa biaya kemasan sendiri. Memecah pesanan malah menambah suku tetap."
         ],
         [
           "Kurangi jumlah barang pada salah satu nota",
@@ -367,7 +367,7 @@
       "c": "T1-ulang",
       "q": "Dua prapeta untuk satu hasil selalu melanggar definisi fungsi.",
       "a": "S",
-      "e": "Keunikan diperiksa dari masukan."
+      "e": "Fungsi hanya melarang satu masukan punya dua hasil. Dua masukan boleh menghasilkan nilai yang sama."
     },
     {
       "t": 0,
@@ -376,7 +376,7 @@
       "c": "T1-unit",
       "q": "Jika satuan biaya diubah dari ribuan ke rupiah, cukup mengalikan konstanta tetap dengan seribu.",
       "a": "S",
-      "e": "Koefisien biaya variabel juga berubah."
+      "e": "Biaya per barang juga dalam ribuan rupiah. Keduanya harus dikalikan seribu, bukan konstanta tetapnya saja."
     },
     {
       "t": 0,
@@ -391,7 +391,7 @@
         "numeric": 7.0,
         "tolerance": 0.0001
       },
-      "e": "Nilai mutlak −7 adalah 7."
+      "e": "2 × (−4) + 1 = −7. Nilai mutlaknya adalah jarak dari nol, yaitu 7."
     },
     {
       "t": 0,
@@ -406,7 +406,7 @@
         "numeric": 15.0,
         "tolerance": 0.0001
       },
-      "e": "5+10=15."
+      "e": "f(2) = 4 + 1 = 5 dan f(3) = 9 + 1 = 10. Jumlahnya 15."
     },
     {
       "t": 0,
@@ -421,7 +421,7 @@
         "numeric": 2.0,
         "tolerance": 0.0001
       },
-      "e": "Ada −3 dan 3."
+      "e": "x² = 9 dipenuhi oleh x = 3 dan x = −3, jadi ada dua prapeta."
     },
     {
       "t": 0,
@@ -436,7 +436,7 @@
         "numeric": -2.0,
         "tolerance": 0.0001
       },
-      "e": "22−24=−2."
+      "e": "Saat x = 4, 6 × 4 = 24. Agar hasilnya 22, b = 22 − 24 = −2."
     },
     {
       "t": 0,
@@ -447,13 +447,13 @@
       "a": {
         "model_answer": "Untuk ax+b diperoleh 2ax+b, sedangkan dua kali biaya awal 2ax+2b. Sama hanya jika b=0. Pada 2x+3, biaya 5 menjadi 7 saat satu buku menjadi dua.",
         "rubric": [
-          "Bentuk tarif",
-          "Substitusi",
-          "Syarat",
-          "Contoh"
+          "Menulis tarif linear sebagai ax + b dan menyebut arti a serta b",
+          "Membandingkan a(2x) + b dengan 2(ax + b)",
+          "Menyimpulkan bahwa klaim hanya berlaku bila b = 0",
+          "Memberi contoh angka yang membantah klaim, misalnya biaya 5 menjadi 7, bukan 10"
         ]
       },
-      "e": "Untuk ax+b diperoleh 2ax+b, sedangkan dua kali biaya awal 2ax+2b. Sama hanya jika b=0. Pada 2x+3, biaya 5 menjadi 7 saat satu buku menjadi dua."
+      "e": "Biaya tetap dibayar satu kali, jadi tidak ikut berlipat saat barang digandakan."
     },
     {
       "t": 0,
@@ -464,13 +464,13 @@
       "a": {
         "model_answer": "Loker 1 dan 2 merah, loker 3 biru. Kedua warna tercapai dan setiap nomor mendapat satu warna saja.",
         "rubric": [
-          "Domain",
-          "Kodomain",
-          "Pasangan",
-          "Keunikan"
+          "Menyebut domain berisi tiga nomor loker",
+          "Menyebut kodomain berisi dua warna dan keduanya terpakai",
+          "Menulis pasangan warna untuk ketiga loker",
+          "Menjelaskan bahwa tiap loker mendapat tepat satu warna, meski satu warna boleh dipakai dua loker"
         ]
       },
-      "e": "Loker 1 dan 2 merah, loker 3 biru. Kedua warna tercapai dan setiap nomor mendapat satu warna saja."
+      "e": "Fungsi melarang satu masukan punya dua hasil, tetapi membolehkan dua masukan berbagi hasil."
     },
     {
       "t": 1,
@@ -479,15 +479,15 @@
       "c": "T2-diskon",
       "q": "Ongkir 5 ditambahkan sesudah diskon 20% atas 100. Total?",
       "a": "C",
-      "e": "80+5=85.",
+      "e": "Setelah diskon 20%, harganya 80. Ongkir ditambahkan tanpa didiskon: 80 + 5 = 85.",
       "o": [
         [
           "25",
-          "Diskon adalah potongan."
+          "Dua puluh persen terbaca sebagai harga yang dibayar. Itu besar potongannya, jadi cari dulu sisanya."
         ],
         [
           "84",
-          "Ongkir ikut dipotong."
+          "Ongkir kamu masukkan sebelum diskon sehingga ikut terpotong. Ikuti urutan pada soal."
         ],
         [
           "85",
@@ -502,7 +502,7 @@
       "c": "T2-identitas",
       "q": "Jika I(x)=x, maka I(g(x))?",
       "a": "A",
-      "e": "I tidak mengubah masukan.",
+      "e": "I mengembalikan masukannya tanpa mengubahnya. Masukannya g(x), jadi hasilnya tetap g(x).",
       "o": [
         [
           "g(x)",
@@ -510,11 +510,11 @@
         ],
         [
           "0",
-          "I mempertahankan nilai."
+          "Identitas bukan fungsi nol. Ia mengeluarkan persis apa yang diterimanya."
         ],
         [
           "x",
-          "g belum tentu identitas."
+          "Yang masuk ke I bukan x, melainkan hasil g. Perhatikan isi kurungnya."
         ]
       ]
     },
@@ -525,15 +525,15 @@
       "c": "T2-negatif",
       "q": "f(x)=−x dan g(x)=x². f(g(−2))?",
       "a": "C",
-      "e": "Negatif dari empat.",
+      "e": "g(−2) = (−2)² = 4, lalu f(4) = −4. Tanda minus baru dipasang setelah dikuadratkan.",
       "o": [
         [
           "4",
-          "Tanda luar hilang."
+          "Kuadratnya sudah benar, tetapi fungsi luar masih harus dikenakan. f membalik tanda."
         ],
         [
           "−2",
-          "Belum dikuadratkan."
+          "Nilai ini masih masukan awalnya. Kerjakan fungsi di dalam kurung lebih dulu."
         ],
         [
           "−4",
@@ -548,7 +548,7 @@
       "c": "T2-lubang",
       "q": "Domain real 1/(x²−4) mengecualikan apa?",
       "a": "A",
-      "e": "Faktorkan (x−2)(x+2).",
+      "e": "x² − 4 = (x − 2)(x + 2). Penyebut menjadi nol saat x = 2 atau x = −2.",
       "o": [
         [
           "±2",
@@ -556,11 +556,11 @@
         ],
         [
           "2 saja",
-          "−2 juga menghasilkan nol."
+          "Kuadrat menghilangkan tanda, jadi ada bilangan lain yang juga memberi x² = 4. Uji lawannya."
         ],
         [
           "0",
-          "Penyebut −4."
+          "Pada x = 0 penyebutnya −4, dan pembagian masih sah. Cari x yang membuat penyebut nol."
         ]
       ]
     },
@@ -571,11 +571,11 @@
       "c": "T2-tetap",
       "q": "g(x)=7, f(x)=x+3. g(f(20))?",
       "a": "B",
-      "e": "g konstan.",
+      "e": "g selalu memberi 7 untuk masukan apa pun, termasuk f(20) = 23.",
       "o": [
         [
           "10",
-          "Urutan balik."
+          "Ini hasil bila g bekerja dulu, lalu f. Lihat fungsi mana yang berada paling luar."
         ],
         [
           "7",
@@ -583,7 +583,7 @@
         ],
         [
           "23",
-          "Hanya f."
+          "Kamu berhenti setelah f. Hasilnya masih masuk ke g, dan g tidak memedulikan besar masukannya."
         ]
       ]
     },
@@ -594,15 +594,15 @@
       "c": "T2-banding",
       "q": "Pasangan mana dapat ditukar untuk semua real?",
       "a": "C",
-      "e": "Kedua translasi memberi x+1.",
+      "e": "(x + 3) − 2 dan (x − 2) + 3 sama-sama x + 1. Penjumlahan berurutan boleh ditukar.",
       "o": [
         [
           "Kuadrat dan negatif",
-          "Tanda keluaran berbeda."
+          "Coba x = 3: kuadrat lalu negatif memberi −9, sedangkan urutan baliknya memberi 9. Urutan mengubah tanda."
         ],
         [
           "Kali 2 dan tambah 1",
-          "Konstanta berbeda."
+          "Coba x = 1: hasilnya 3 dan 4. Perkalian yang dikerjakan belakangan ikut menggandakan tambahannya."
         ],
         [
           "Tambah 3 dan kurang 2",
@@ -617,11 +617,11 @@
       "c": "T2-geser",
       "q": "f(x)=x². Aturan f(x−2)?",
       "a": "B",
-      "e": "Kembangkan (x−2)².",
+      "e": "f(x − 2) = (x − 2)² = x² − 4x + 4. Suku tengah −4x sering terlewat.",
       "o": [
         [
           "x²−2",
-          "Pengurangan dilakukan di luar."
+          "Pengurangan 2 terjadi sebelum kuadrat, bukan sesudahnya. Ganti x dengan seluruh (x − 2)."
         ],
         [
           "x²−4x+4",
@@ -629,7 +629,7 @@
         ],
         [
           "x²−4",
-          "Suku silang hilang."
+          "Suku tengahnya hilang dan tanda konstantanya keliru. Jabarkan (x − 2)(x − 2) satu per satu."
         ]
       ]
     },
@@ -640,15 +640,15 @@
       "c": "T2-himpunan",
       "q": "Range f={1,3}, domain g={1,2}. Apa masalah g∘f pada domain penuh f?",
       "a": "C",
-      "e": "Hasil f harus diterima g.",
+      "e": "f bisa menghasilkan 3, padahal g hanya menerima 1 dan 2. Untuk hasil itu komposisinya tidak terdefinisi.",
       "o": [
         [
           "1 sama",
-          "Itu kecocokan."
+          "Nilai 1 justru bisa diterima g. Cari hasil f yang tidak punya tempat di domain g."
         ],
         [
           "2 tidak muncul",
-          "Tidak semua input g harus dipakai."
+          "Domain g boleh memuat anggota yang tidak pernah dipakai. Masalah muncul bila ada kiriman yang tidak diterima."
         ],
         [
           "3 tidak diterima",
@@ -663,7 +663,7 @@
       "c": "T2-jejak",
       "q": "x=3 masuk dua mesin, keluar 8 lalu 16. Jalur mungkin?",
       "a": "A",
-      "e": "Periksa kedua layar.",
+      "e": "3 + 5 = 8, lalu 8 × 2 = 16. Kedua angka di layar cocok dengan jalur ini.",
       "o": [
         [
           "Tambah 5 lalu kali 2",
@@ -671,11 +671,11 @@
         ],
         [
           "Kuadrat lalu tambah 7",
-          "Antara 9."
+          "Kuadrat dari 3 adalah 9, padahal nilai antaranya 8. Cocokkan setiap tahap, bukan hanya hasil akhir."
         ],
         [
           "Kali 2 lalu tambah 10",
-          "Antara 6."
+          "Tahap pertama memberi 6, sedangkan mesin mengeluarkan 8. Hasil akhir yang cocok belum cukup."
         ]
       ]
     },
@@ -686,7 +686,7 @@
       "c": "T2-tripel",
       "q": "Mulai 4 lalu tambah 1, kali 3, kuadratkan. Hasil?",
       "a": "A",
-      "e": "5 menjadi 15 lalu 225.",
+      "e": "4 + 1 = 5, lalu 5 × 3 = 15, lalu 15² = 225.",
       "o": [
         [
           "225",
@@ -694,11 +694,11 @@
         ],
         [
           "15",
-          "Tahap akhir terlewat."
+          "Nilainya benar sampai tahap kali tiga. Masih ada satu operasi lagi."
         ],
         [
           "75",
-          "Pengali ikut dikuadratkan."
+          "Kamu menguadratkan 5 dulu, baru mengalikan 3. Kuadrat dikenakan pada hasil yang sudah dikali."
         ]
       ]
     },
@@ -712,15 +712,15 @@
         "C",
         "D"
       ],
-      "e": "Dua bentuk sisa 80%.",
+      "e": "Diskon 20% menyisakan 0,8x, sama dengan x − 0,2x. Ongkir 5 ditambahkan setelahnya.",
       "o": [
         [
           "0,8(x+5)",
-          "Ongkir ikut diskon."
+          "Tanda kurung membuat ongkir ikut terpotong. Ongkir ditambahkan setelah diskon selesai."
         ],
         [
           "0,2x+5",
-          "Potongan bukan sisa."
+          "0,2x adalah besar potongannya. Pembeli membayar bagian yang tersisa."
         ],
         [
           "x−0,2x+5",
@@ -742,15 +742,15 @@
         "C",
         "D"
       ],
-      "e": "Urutan menentukan apakah 2 ikut dikuadratkan.",
+      "e": "f(g(1)) = 1² + 2 = 3, sedangkan g(f(1)) = (1 + 2)² = 9. Urutannya mengubah hasil.",
       "o": [
         [
           "f(g(1))=9",
-          "Kuadrat dahulu."
+          "Itu nilai bila penambahan dilakukan sebelum kuadrat. Pada f(g(1)), g bekerja lebih dulu."
         ],
         [
           "g(f(1))=3",
-          "Urutan tertukar."
+          "Kamu menguadratkan 1 lalu menambah 2. Pada g(f(1)), penambahan berada di dalam."
         ],
         [
           "f(g(1))=3",
@@ -772,11 +772,11 @@
         "B",
         "C"
       ],
-      "e": "Syarat −2≤x≤2.",
+      "e": "4 − x² ≥ 0 dipenuhi oleh −2 ≤ x ≤ 2. Nilai 1 dan −2 termasuk di dalamnya.",
       "o": [
         [
           "3",
-          "Isi −5."
+          "Isi akarnya menjadi 4 − 9. Masukan harus menjaga isi akar tetap nonnegatif."
         ],
         [
           "1",
@@ -788,7 +788,7 @@
         ],
         [
           "−4",
-          "Isi −12."
+          "Tanda negatif hilang saat dikuadratkan, sehingga isi akarnya 4 − 16. Jarak dari nollah yang penting."
         ]
       ]
     },
@@ -802,15 +802,15 @@
         "C",
         "D"
       ],
-      "e": "Pengali total enam dan konstanta nol.",
+      "e": "Pengalinya dikalikan: 2 × 3 = 6 dan 1/2 × 12 = 6. Keduanya menghasilkan 6x.",
       "o": [
         [
           "Kali enam lalu tambah satu",
-          "Ada tambahan."
+          "Ada tambahan satu di akhir, jadi hasilnya bukan kelipatan murni dari x. Uji dengan x = 0."
         ],
         [
           "Tambah dua lalu kali tiga",
-          "Ada konstanta."
+          "Dua yang ditambahkan lebih dulu ikut dikali tiga. Untuk x = 0 hasilnya sudah bukan nol."
         ],
         [
           "Kali dua lalu kali tiga",
@@ -829,7 +829,7 @@
       "c": "T2-rantai",
       "q": "Masukan tahap kedua berasal dari hasil tahap pertama.",
       "a": "B",
-      "e": "Itulah aturan komposisi."
+      "e": "Pada g(f(x)), hasil f menjadi masukan g. Itulah arti komposisi."
     },
     {
       "t": 1,
@@ -838,7 +838,7 @@
       "c": "T2-saksi",
       "q": "Satu x dengan f(g(x)) berbeda dari g(f(x)) cukup membantah kesamaan fungsi pada domain itu.",
       "a": "B",
-      "e": "Kesamaan wajib di semua titik."
+      "e": "Dua fungsi disebut sama bila hasilnya sama di semua masukan. Satu perbedaan sudah membantahnya."
     },
     {
       "t": 1,
@@ -847,7 +847,7 @@
       "c": "T2-hapus",
       "q": "Komposisi dua fungsi naik ketat pada real selalu turun ketat.",
       "a": "S",
-      "e": "Kedua tahap menjaga urutan."
+      "e": "Bila x bertambah, hasil tahap pertama naik dan hasil tahap kedua ikut naik. Jadi komposisinya naik ketat."
     },
     {
       "t": 1,
@@ -862,7 +862,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "3x=15 memberi 5."
+      "e": "g(f(x)) = 3x − 4 = 11, jadi 3x = 15 dan x = 5."
     },
     {
       "t": 1,
@@ -877,7 +877,7 @@
         "numeric": 63.0,
         "tolerance": 0.0001
       },
-      "e": "70×0,9=63."
+      "e": "Potongan tetap dikerjakan dulu: 80 − 10 = 70. Diskon 10% menyisakan 70 × 0,9 = 63."
     },
     {
       "t": 1,
@@ -892,7 +892,7 @@
         "numeric": 62.0,
         "tolerance": 0.0001
       },
-      "e": "4×15+2=62."
+      "e": "4 unit bernilai 4 × 15 = 60 ribu. Biaya tetap 2 ribu ditambahkan sekali, jadi 62 ribu."
     },
     {
       "t": 1,
@@ -907,7 +907,7 @@
         "numeric": 0.0,
         "tolerance": 0.0001
       },
-      "e": "f(−1)=0."
+      "e": "f(0) = −1, lalu f(−1) = (−1)² − 1 = 0."
     },
     {
       "t": 1,
@@ -918,13 +918,13 @@
       "a": {
         "model_answer": "Kupon dahulu memberi 90×0,75=67,5 ribu. Diskon dahulu memberi 75−10=65 ribu. Selisih 2,5 ribu membantah klaim.",
         "rubric": [
-          "Urutan kupon",
-          "Urutan diskon",
-          "Selisih",
-          "Kesimpulan"
+          "Menghitung kupon lebih dahulu dan memperoleh 67,5 ribu",
+          "Menghitung diskon lebih dahulu dan memperoleh 65 ribu",
+          "Menyebut selisih 2,5 ribu dan asalnya, yaitu 25% dari kupon 10 ribu",
+          "Menyimpulkan bahwa urutan berpengaruh, jadi klaim toko salah"
         ]
       },
-      "e": "Kupon dahulu memberi 90×0,75=67,5 ribu. Diskon dahulu memberi 75−10=65 ribu. Selisih 2,5 ribu membantah klaim."
+      "e": "Diskon persen ikut memotong nilai kupon bila kupon dipakai lebih dahulu."
     },
     {
       "t": 1,
@@ -935,13 +935,13 @@
       "a": {
         "model_answer": "Kalikan empat lalu tambah delapan atau tambah dua lalu kali empat. Bentuk 4(x+2)=4x+8. Nilai antara 12 dan 5, hasil sama 20.",
         "rubric": [
-          "Jalur satu",
-          "Jalur dua",
-          "Bukti simbolik",
-          "Nilai antara"
+          "Menulis jalur pertama: kali empat lalu tambah delapan",
+          "Menulis jalur kedua yang urutannya berbeda: tambah dua lalu kali empat",
+          "Membuktikan 4(x + 2) = 4x + 8 untuk semua x",
+          "Menghitung nilai antara saat x = 3, yaitu 12 dan 5, serta hasil akhir 20"
         ]
       },
-      "e": "Kalikan empat lalu tambah delapan atau tambah dua lalu kali empat. Bentuk 4(x+2)=4x+8. Nilai antara 12 dan 5, hasil sama 20."
+      "e": "Dua proses bisa menghasilkan fungsi yang sama walau langkah di tengahnya berbeda."
     },
     {
       "t": 2,
@@ -950,15 +950,15 @@
       "c": "T3-cermin",
       "q": "Garis cermin invers?",
       "a": "C",
-      "e": "Koordinat bertukar.",
+      "e": "Invers menukar (a, b) menjadi (b, a). Pertukaran itu adalah pencerminan terhadap garis y = x.",
       "o": [
         [
           "x=0",
-          "Membalik tanda x."
+          "Cermin ini mengubah tanda x, bukan menukar koordinat. Bayangkan ke mana titik (3, 7) berpindah."
         ],
         [
           "y=0",
-          "Membalik tanda y."
+          "Cermin ini membuat titik di atas pindah ke bawah. Invers menukar peran mendatar dan tegak."
         ],
         [
           "y=x",
@@ -973,7 +973,7 @@
       "c": "T3-suhu",
       "q": "F=1,8C+32. Nilai C untuk F=68?",
       "a": "A",
-      "e": "36/1,8=20.",
+      "e": "68 − 32 = 36, lalu 36 : 1,8 = 20. Langkahnya dibalik dari rumus asal.",
       "o": [
         [
           "20",
@@ -981,11 +981,11 @@
         ],
         [
           "36",
-          "Belum dibagi."
+          "Kamu berhenti setelah mengurangi 32. Masih ada pengali 1,8 yang harus dibatalkan."
         ],
         [
           "100",
-          "Salah tanda."
+          "32 kamu tambahkan, bukan dikurangkan. Balikkan operasi terakhir dengan lawannya."
         ]
       ]
     },
@@ -996,15 +996,15 @@
       "c": "T3-rugi",
       "q": "Mengapa pembulatan ke satuan terdekat pada real kehilangan invers?",
       "a": "C",
-      "e": "Prapeta tidak unik.",
+      "e": "1,1 dan 1,2 sama-sama dibulatkan menjadi 1. Dari hasil 1, bilangan asalnya tidak bisa dipulihkan.",
       "o": [
         [
           "Ada nol",
-          "Nol diizinkan."
+          "Nol membulat ke nol tanpa masalah. Kehilangan invers terjadi saat asal suatu hasil tak bisa dilacak."
         ],
         [
           "Nilainya besar",
-          "Ukuran tidak relevan."
+          "Ukuran bilangan tidak berpengaruh, sebab bilangan kecil pun mengalaminya. Cari dua masukan yang menghasilkan bilangan bulat sama."
         ],
         [
           "1,1 dan 1,2 sama-sama menjadi 1",
@@ -1019,15 +1019,15 @@
       "c": "T3-nama",
       "q": "Sifat semua anggota kodomain tercapai?",
       "a": "C",
-      "e": "Range sama dengan kodomain.",
+      "e": "Surjektif berarti range sama dengan kodomain, jadi tidak ada anggota kodomain yang tersisa.",
       "o": [
         [
           "Injektif",
-          "Mengatur keunikan."
+          "Injektif menjamin hasil yang sama tidak berasal dari dua masukan. Ia tidak menjamin semua target terisi."
         ],
         [
           "Konstan",
-          "Hasil tunggal."
+          "Fungsi konstan hanya mengisi satu anggota kodomain. Yang dicari sifat bahwa tidak ada target tersisa."
         ],
         [
           "Surjektif",
@@ -1042,15 +1042,15 @@
       "c": "T3-geser3",
       "q": "Invers 7−x pada real?",
       "a": "C",
-      "e": "7−(7−x)=x.",
+      "e": "Uji dengan komposisi: 7 − (7 − x) = x. Fungsi ini membatalkan dirinya sendiri.",
       "o": [
         [
           "7+x",
-          "Tidak membalik."
+          "Uji dengan x = 2: f memberi 5, lalu 7 + 5 = 12. Belum kembali ke 2."
         ],
         [
           "x−7",
-          "Tanda x salah."
+          "Dari y = 7 − x, pindahkan x dengan teliti. Untuk x = 2 rumusmu memberi −2, jadi tandanya terbalik."
         ],
         [
           "7−x",
@@ -1065,7 +1065,7 @@
       "c": "T3-domain3",
       "q": "Domain invers fungsi eksponen 2ˣ dari real ke real positif?",
       "a": "A",
-      "e": "Gunakan range eksponen.",
+      "e": "Domain invers adalah range fungsi awal. 2ˣ selalu positif, jadi masukan inversnya x > 0.",
       "o": [
         [
           "x>0",
@@ -1073,11 +1073,11 @@
         ],
         [
           "x≥0",
-          "Nol tidak tercapai."
+          "2ˣ bisa sangat dekat dengan nol, tetapi tidak pernah menyentuhnya. Batas itu tidak ikut masuk."
         ],
         [
           "Semua real",
-          "Negatif tak tercapai."
+          "Domain invers adalah range fungsi asal. Tidak ada x yang membuat 2ˣ negatif."
         ]
       ]
     },
@@ -1088,15 +1088,15 @@
       "c": "T3-bagi",
       "q": "Jika f⁻¹(8)=−3, nilai f(−3)?",
       "a": "C",
-      "e": "Tukar peran input dan output.",
+      "e": "f⁻¹(8) = −3 berarti f mengubah −3 menjadi 8. Jadi f(−3) = 8.",
       "o": [
         [
           "3",
-          "Itu besar input."
+          "Kamu membuang tanda negatif dari masukannya. Invers menukar posisi kedua angka, bukan mengubah tandanya."
         ],
         [
           "−8",
-          "Tanda tidak dibalik."
+          "Tanda minus ada pada −3, bukan pada 8. Baca kembali pasangan yang diberikan."
         ],
         [
           "8",
@@ -1111,11 +1111,11 @@
       "c": "T3-nota3",
       "q": "Setelah diskon 20%, harga akhir 80. Pilih pemulihan tepat.",
       "a": "B",
-      "e": "Hasil 100 memberi kembali 80.",
+      "e": "Harga akhir = 0,8 × harga awal. Jadi harga awal 80 : 0,8 = 100. Menambah 20% hanya menghasilkan 96.",
       "o": [
         [
           "Tambah 20% dari 80",
-          "Hanya 96."
+          "Dua puluh persen dari 80 lebih kecil daripada 20% dari harga awal. Tambahan itu belum mengembalikan harga semula."
         ],
         [
           "Bagi 0,8",
@@ -1123,7 +1123,7 @@
         ],
         [
           "Kali 0,8",
-          "Diskon kedua."
+          "Mengalikan 0,8 lagi berarti memberi diskon kedua. Cari operasi yang membatalkan perkalian."
         ]
       ]
     },
@@ -1134,7 +1134,7 @@
       "c": "T3-pasang",
       "q": "Pilih bijeksi {1,2} ke {a,b}.",
       "a": "A",
-      "e": "Setiap target dipakai tepat sekali.",
+      "e": "Setiap anggota {a, b} mendapat tepat satu asal. Tidak ada target yang kembar atau tersisa.",
       "o": [
         [
           "1→b dan 2→a",
@@ -1142,11 +1142,11 @@
         ],
         [
           "1→a dan 1→b",
-          "Input satu bercabang."
+          "Masukan 1 punya dua tujuan, dan 2 tidak dipetakan. Ini bahkan belum fungsi."
         ],
         [
           "1→a dan 2→a",
-          "b hilang."
+          "Kedua masukan bertemu di a, sehingga ada target yang kosong. Bijeksi memasangkan tepat satu-satu."
         ]
       ]
     },
@@ -1157,15 +1157,15 @@
       "c": "T3-akar3",
       "q": "f(x)=√(x−2) untuk x≥2 ke real nonnegatif. Inversnya?",
       "a": "C",
-      "e": "Kuadratkan lalu tambah dua.",
+      "e": "Dari y = √(x − 2) diperoleh y² = x − 2, jadi x = y² + 2. Dengan masukan x, inversnya x² + 2.",
       "o": [
         [
           "√x+2",
-          "Belum membalik akar."
+          "Penjumlahan dan akar masih searah dengan fungsi asal. Balikkan setiap operasi, mulai dari yang terakhir."
         ],
         [
           "x²−2",
-          "Tanda salah."
+          "Setelah dikuadratkan, 2 harus dikembalikan dengan operasi lawannya. Uji dengan x = 6, f memberi 2."
         ],
         [
           "x²+2",
@@ -1195,11 +1195,11 @@
         ],
         [
           "5",
-          "Konstan."
+          "Semua masukan jatuh di satu nilai yang sama. Tidak mungkin melacak asalnya."
         ],
         [
           "x²",
-          "Dua tanda."
+          "Bilangan dan lawannya memberi hasil sama, dan bilangan negatif tidak pernah tercapai. Dua syarat sekaligus gagal."
         ]
       ]
     },
@@ -1213,7 +1213,7 @@
         "A",
         "B"
       ],
-      "e": "Batas awal dan akhir tercapai.",
+      "e": "Untuk x = 1 kodenya 9 dan untuk x = 10 kodenya 36. Kode lain harus sama dengan 3x + 6 untuk x bulat 1–10.",
       "o": [
         [
           "36",
@@ -1225,11 +1225,11 @@
         ],
         [
           "8",
-          "Di bawah batas."
+          "Kode terkecil muncul saat x = 1. Hitung nilainya dan bandingkan."
         ],
         [
           "20",
-          "Prapeta pecahan."
+          "Kurangi 6 lalu bagi 3, hasilnya pecahan. Nomor asli harus bulat."
         ]
       ]
     },
@@ -1243,7 +1243,7 @@
         "A",
         "D"
       ],
-      "e": "Komposisi diri memberi identitas.",
+      "e": "−(−x) = x dan 2 − (2 − x) = x. Dipakai dua kali, keduanya kembali ke masukan semula.",
       "o": [
         [
           "−x",
@@ -1251,11 +1251,11 @@
         ],
         [
           "2x",
-          "Dua kali menjadi 4x."
+          "Terapkan dua kali pada 1, hasilnya 4, bukan 1. Invers diri harus kembali setelah dua langkah."
         ],
         [
           "x+2",
-          "Dua kali menambah empat."
+          "Dua kali penerapan menggeser nilai empat satuan. Geseran searah tidak pernah kembali sendiri."
         ],
         [
           "2−x",
@@ -1277,11 +1277,11 @@
       "o": [
         [
           "Semua real",
-          "Tanda bertabrakan."
+          "3 dan −3 sama-sama memberi 9. Domain harus memilih satu sisi dari nol."
         ],
         [
           "[−1,1]",
-          "Ada ±1."
+          "Rentang pendek pun masih memuat 1 dan −1. Panjang selang tidak menolong bila ia melewati nol."
         ],
         [
           "[0,∞)",
@@ -1300,7 +1300,7 @@
       "c": "T3-resiprok",
       "q": "f⁻¹ selalu sama dengan 1/f.",
       "a": "S",
-      "e": "Invers identitas tetap identitas."
+      "e": "f⁻¹ membatalkan proses, sedangkan 1/f membagi satu dengan hasilnya. Untuk f(x) = x, f⁻¹(x) = x tetapi 1/f = 1/x."
     },
     {
       "t": 2,
@@ -1309,7 +1309,7 @@
       "c": "T3-hasil3",
       "q": "Domain invers bijeksi adalah range fungsi awal.",
       "a": "B",
-      "e": "Input balik adalah hasil awal."
+      "e": "Invers membaca hasil lalu mengembalikan masukannya. Jadi yang boleh masuk adalah hasil fungsi awal."
     },
     {
       "t": 2,
@@ -1318,7 +1318,7 @@
       "c": "T3-kritik3",
       "q": "Membatasi kodomain x² menjadi nonnegatif saja menjadikannya bijeksi dari semua real.",
       "a": "S",
-      "e": "Masukan berlawanan masih bertabrakan."
+      "e": "−2 dan 2 masih sama-sama menghasilkan 4. Domainnya juga harus dibatasi, misalnya x ≥ 0."
     },
     {
       "t": 2,
@@ -1327,7 +1327,7 @@
       "c": "T3-terbatas",
       "q": "Pada dua himpunan hingga sama besar, fungsi injektif juga surjektif.",
       "a": "B",
-      "e": "Semua hasil berbeda mengisi seluruh target."
+      "e": "Hasil yang semuanya berbeda sebanyak anggota target pasti memakai setiap target tepat sekali."
     },
     {
       "t": 2,
@@ -1342,7 +1342,7 @@
         "numeric": 5.0,
         "tolerance": 0.0001
       },
-      "e": "15/3=5."
+      "e": "Setiap x naik satu, kodenya naik 3. Kenaikan 15 berarti x naik 15/3 = 5."
     },
     {
       "t": 2,
@@ -1357,7 +1357,7 @@
         "numeric": -3.0,
         "tolerance": 0.0001
       },
-      "e": "Kubik −3 memberi −27."
+      "e": "(−3)³ = −27, jadi inversnya −3. Akar pangkat tiga boleh dari bilangan negatif."
     },
     {
       "t": 2,
@@ -1372,7 +1372,7 @@
         "numeric": 8.0,
         "tolerance": 0.0001
       },
-      "e": "32/4=8."
+      "e": "Kurangi biaya tetap dulu: 44 − 12 = 32, lalu 32 : 4 = 8."
     },
     {
       "t": 2,
@@ -1387,7 +1387,7 @@
         "numeric": 7.0,
         "tolerance": 0.0001
       },
-      "e": "2x−7=x memberi x=7."
+      "e": "Absis sama dengan ordinat berarti y = x. Dari 2x − 7 = x diperoleh x = 7."
     },
     {
       "t": 2,
@@ -1398,13 +1398,13 @@
       "a": {
         "model_answer": "Keduanya terdefinisi pada real. f(g(y))=y+3−3=y dan g(f(x))=(2x−3+3)/2=x. Keduanya saling invers.",
         "rubric": [
-          "Domain",
-          "Komposisi maju",
-          "Komposisi balik",
-          "Kesimpulan"
+          "Menyatakan kedua fungsi terdefinisi untuk semua bilangan real",
+          "Menghitung f(g(y)) sampai menjadi y",
+          "Menghitung g(f(x)) sampai menjadi x",
+          "Menyimpulkan keduanya saling invers karena kedua komposisi memberi identitas"
         ]
       },
-      "e": "Keduanya terdefinisi pada real. f(g(y))=y+3−3=y dan g(f(x))=(2x−3+3)/2=x. Keduanya saling invers."
+      "e": "Invers dibuktikan dari dua arah, bukan dari satu contoh angka."
     },
     {
       "t": 2,
@@ -1415,13 +1415,13 @@
       "a": {
         "model_answer": "Gunakan 2x menuju {2,4,6}. Setiap hasil berbeda dan invers y/2 memberi nomor asal. Tolak 8 karena 4 di luar domain.",
         "rubric": [
-          "Domain",
-          "Aturan",
-          "Invers",
-          "Kode asing"
+          "Menetapkan domain {1, 2, 3} dan daftar kode yang sah",
+          "Memberi aturan yang menghasilkan tiga bilangan genap berbeda",
+          "Menulis invers dan mengujinya pada ketiga kode",
+          "Menguji satu kode asing dan menjelaskan mengapa kode itu ditolak"
         ]
       },
-      "e": "Gunakan 2x menuju {2,4,6}. Setiap hasil berbeda dan invers y/2 memberi nomor asal. Tolak 8 karena 4 di luar domain."
+      "e": "Rumus balik saja tidak cukup. Hasilnya harus diperiksa apakah termasuk domain semula."
     }
   ]
 }

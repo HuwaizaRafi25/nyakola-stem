@@ -37,19 +37,19 @@ class AdminCurationTest extends TestCase
         $this->assertSame('coming_soon', $slot->fresh()->status);
     }
 
-    public function test_admin_can_unpublish_and_published_modules_cannot_be_deleted(): void
+    public function test_admin_can_unpublish_and_published_modules_cannot_be_archived(): void
     {
         $module = Module::where('code', 'S10-01')->firstOrFail();
         $this->actingAs($this->admin());
 
-        $this->delete(route('admin.modules.delete', $module))->assertStatus(422);
+        $this->delete(route('admin.modules.archive', $module))->assertStatus(422);
         $this->assertNotNull($module->fresh());
 
         $this->post(route('admin.modules.update', $module), ['action' => 'unpublish'])->assertRedirect();
         $this->assertSame('draft', $module->fresh()->status);
     }
 
-    public function test_deleting_a_mentor_draft_returns_the_curriculum_slot(): void
+    public function test_archiving_a_mentor_draft_returns_the_curriculum_slot(): void
     {
         $mentor = User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail();
         $slot = Module::where('status', 'coming_soon')->whereNull('author_id')->orderBy('code')->firstOrFail();
@@ -59,7 +59,7 @@ class AdminCurationTest extends TestCase
         $draft = Module::where('code', $code)->firstOrFail();
         $this->assertSame('draft', $draft->status);
 
-        $this->actingAs($this->admin())->delete(route('admin.modules.delete', $draft))->assertRedirect();
+        $this->actingAs($this->admin())->delete(route('admin.modules.archive', $draft))->assertRedirect();
 
         $restored = Module::where('code', $code)->get();
         $this->assertCount(1, $restored);

@@ -25,7 +25,7 @@ use Illuminate\Support\Str;
 class CurriculumSeeder extends Seeder
 {
     /** Modul paket yang sudah lulus produksi. */
-    private const PACKAGES = [
+    public const PACKAGES = [
         'S11-01' => [
             'slug' => 's11-01-momentum-dan-impuls',
             'file' => 'resources/nyakola-sains-11/momentum-dan-impuls.html',
@@ -389,15 +389,24 @@ class CurriculumSeeder extends Seeder
     ];
 
     /** Modul lama yang sudah ada dipetakan ke kode kurikulum. */
-    private const LEGACY_MAP = [
+    public const LEGACY_MAP = [
         'solar-cell-photovoltaic' => 'E11-05',
         'battery-energy-storage' => 'E12-01',
-        'mikrohidro-pltmh-desa' => 'E11-07',
         'coastal-wind-turbine' => 'E11-06',
         'smart-microgrid-scada' => 'E12-02',
     ];
 
+    /** Draf contoh Mikrohidro. Pernah menempati E11-07; sekarang arsip rujukan, terpisah dari modul resminya. */
+    public const SAMPLE_DRAFT = ['slug' => 'mikrohidro-pltmh-desa', 'code' => 'EBT-03', 'slot' => 'E11-07',
+        'owner' => 'mentor.ebt@nyakola.id', 'title' => 'Mikrohidro (PLTMH) — Konversi Energi Fluida Sungai Desa'];
+
     /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
+    /**
+     * Slot yang disiapkan tim untuk modul resmi. Tidak bisa diklaim lewat Studio Modul atau diisi arsip mentor.
+     * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini.
+     */
+    public const RESERVED = ['E11-07' => 'Energi Air (Mikrohidro)'];
+
     private const STRICT_PACKAGES = [
         'S11-01',
         'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
@@ -405,7 +414,7 @@ class CurriculumSeeder extends Seeder
     ];
 
     /** Modul bab lama yang resmi dan terbit. */
-    private const FLAGSHIP_LEGACY = ['E11-05', 'E12-01'];
+    public const FLAGSHIP_LEGACY = ['E11-05', 'E12-01'];
 
     /**
      * Judul babak video pengiring modul bab dalam sentence case. Sama seperti CHAPTER_COPY, hanya judul
@@ -425,7 +434,7 @@ class CurriculumSeeder extends Seeder
     ];
 
     /** Stub peta jalan lama yang tidak ada di peta kurikulum resmi. */
-    private const RETIRED_STUBS = ['electric-mobility-drivetrain', 'applied-math-financial-rates', 'sains-kelas-10'];
+    public const RETIRED_STUBS = ['electric-mobility-drivetrain', 'applied-math-financial-rates', 'sains-kelas-10'];
 
     /**
      * Judul bab modul native dalam sentence case. Hanya mengganti bab yang judulnya masih persis judul lama,
@@ -452,16 +461,13 @@ class CurriculumSeeder extends Seeder
 
     private function syncCurriculum(): void
     {
+        $this->archiveSampleDraft();
+
         // Kunci identitas sebelum menulis konten atau soal, termasuk saat mengisi slot baru.
         foreach (self::PACKAGES as $code => $meta) {
             $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->lockForUpdate()->get();
-            foreach ($slots as $slot) {
-                $emptySlot = $slot->status === 'coming_soon' && empty($slot->package_path);
-                $official = $slot->delivery === 'package' && $slot->package_path === $meta['file'];
-                if ($slots->count() > 1 || $slot->author_id !== null || $slot->code !== $code
-                    || $slot->slug !== $meta['slug'] || (! $emptySlot && ! $official)) {
-                    throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda. Periksa modul sebelum melanjutkan.");
-                }
+            if (self::slotConflict($code, $slots)) {
+                throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda. Periksa modul sebelum melanjutkan.");
             }
         }
 
@@ -496,12 +502,15 @@ class CurriculumSeeder extends Seeder
                     'is_flagship' => in_array($row['kode'], self::FLAGSHIP_LEGACY, true),
                 ]);
 
-                continue;
+                // Modul lamanya bisa tidak ada (misalnya tanpa akun contoh). Slot biasa tetap dibuat supaya peta selalu 72.
+                if (in_array($row['kode'], self::FLAGSHIP_LEGACY, true) || Module::where('code', $row['kode'])->exists()) {
+                    continue;
+                }
             }
 
             // Slot kurikulum yang belum ditulis. Slot yang sudah diklaim mentor (atau modul lain dengan kode sama)
             // tidak disentuh, karena seeder ini dijalankan di setiap deploy.
-            if (Module::where('code', $row['kode'])->where(fn ($q) => $q->whereNotNull('author_id')->orWhere('status', '!=', 'coming_soon'))->exists()) {
+            if (Module::where('code', $row['kode'])->get()->contains(fn (Module $m) => ! $m->neverOwned() || $m->status !== 'coming_soon')) {
                 continue;
             }
             $this->saveEmptySlot($row, $strand, $grade, $order);
@@ -529,6 +538,56 @@ class CurriculumSeeder extends Seeder
                 $this->importBank($module);
             }
         }
+    }
+
+    /**
+     * Alasan slot paket resmi tidak boleh ditulis, atau null bila aman. Dipakai juga oleh nyakola:slot-check.
+     *
+     * @param  \Illuminate\Support\Collection<int, Module>  $slots  semua baris dengan kode atau slug resmi itu
+     */
+    public static function slotConflict(string $code, $slots): ?string
+    {
+        $meta = self::PACKAGES[$code];
+        if ($slots->count() > 1) {
+            return 'Lebih dari satu modul memakai kode atau slug resmi.';
+        }
+        $slot = $slots->first();
+
+        return match (true) {
+            $slot === null => null,
+            $slot->author_id !== null => 'Slot dimiliki mentor.',
+            ! $slot->neverOwned() => 'Slot berisi karya mentor yang akunnya sudah dihapus.',
+            $slot->code !== $code => 'Slug resmi dipakai modul berkode lain.',
+            $slot->slug !== $meta['slug'] => 'Slug berbeda dari slug resmi.',
+            $slot->status === 'coming_soon' && empty($slot->package_path) => null,
+            $slot->delivery === 'package' && $slot->package_path === $meta['file'] => null,
+            default => 'Slot berisi modul lain.',
+        };
+    }
+
+    /** Baris draf contoh yang masih perlu diarsipkan. Judul dan pemiliknya harus bawaan; karya mentor sungguhan tidak disentuh. */
+    public static function sampleDraft(): ?Module
+    {
+        $d = self::SAMPLE_DRAFT;
+        $draft = Module::with('author')->where('slug', $d['slug'])->first();
+
+        return $draft && ! $draft->isArchived() && in_array($draft->code, [$d['code'], $d['slot']], true)
+            && in_array($draft->status, ['draft', 'pending_review'], true)
+            && $draft->title === $d['title'] && $draft->author?->email === $d['owner'] ? $draft : null;
+    }
+
+    /** ID, slug, pemilik, bab, dan isi draf tetap. Yang berubah hanya kode, status, dan penanda kelasnya. */
+    private function archiveSampleDraft(): void
+    {
+        $draft = self::sampleDraft();
+        $draft?->forceFill([
+            'code' => self::SAMPLE_DRAFT['code'],
+            'status' => 'draft',
+            'grade' => null,
+            'strand' => null,
+            'simulation_config_json' => (array) $draft->simulation_config_json
+                + ['arsip' => ['rujukan_untuk' => self::SAMPLE_DRAFT['slot'], 'pada' => now()->toIso8601String()]],
+        ])->save();
     }
 
     private function importBank(Module $module): void
@@ -672,9 +731,17 @@ class CurriculumSeeder extends Seeder
         }
     }
 
+    public static function slotSlug(array $row): string
+    {
+        return Str::slug($row['kode'].' '.$row['judul']);
+    }
+
     private function saveEmptySlot(array $row, ?string $strand, ?int $grade, int $order): void
     {
-        $slot = Module::firstOrNew(['slug' => Str::slug($row['kode'].' '.$row['judul'])]);
+        $slot = Module::firstOrNew(['slug' => self::slotSlug($row)]);
+        if ($slot->exists && ! $slot->neverOwned()) {
+            return; // slug-nya dipakai karya mentor; nyakola:slot-check melaporkannya
+        }
         $slot->fill([
             'code' => $row['kode'],
             'title' => $row['judul'],
@@ -692,7 +759,7 @@ class CurriculumSeeder extends Seeder
         $slot->save();
     }
 
-    private function curriculumRows(): array
+    public function curriculumRows(): array
     {
         $handle = fopen(database_path('data/peta-kurikulum.csv'), 'r');
         $header = fgetcsv($handle);
