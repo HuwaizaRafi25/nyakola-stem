@@ -400,13 +400,23 @@ class CurriculumSeeder extends Seeder
     public const SAMPLE_DRAFT = ['slug' => 'mikrohidro-pltmh-desa', 'code' => 'EBT-03', 'slot' => 'E11-07',
         'owner' => 'mentor.ebt@nyakola.id', 'title' => 'Mikrohidro (PLTMH) — Konversi Energi Fluida Sungai Desa'];
 
-    /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
     /**
      * Slot yang disiapkan tim untuk modul resmi. Tidak bisa diklaim lewat Studio Modul atau diisi arsip mentor.
-     * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini.
+     * Hanya mencegah klaim baru: karya mentor yang sudah ada di slot itu tidak disentuh.
+     * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini. Urutan gelombang: docs/master-production-roadmap.md.
      */
-    public const RESERVED = ['E11-07' => 'Energi Air (Mikrohidro)'];
+    public const RESERVED = [
+        // Gelombang 1
+        'S11-02' => 'Dinamika Rotasi',
+        'S11-03' => 'Elastisitas',
+        'S11-04' => 'Fluida Statis dan Dinamis',
+        'M12-01' => 'Limit Fungsi',
+        'T12-06' => 'Sistem Tertanam (Embedded Systems)',
+        // Gelombang 3
+        'E11-07' => 'Energi Air (Mikrohidro)',
+    ];
 
+    /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
     private const STRICT_PACKAGES = [
         'S11-01',
         'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',

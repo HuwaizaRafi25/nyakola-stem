@@ -43,6 +43,8 @@ Draf Mikrohidro diarsipkan otomatis hanya bila slug, judul, dan pemiliknya masih
 
 `CurriculumSeeder::RESERVED` berisi slot kosong yang disimpan untuk modul resmi. `slot-check` selalu menampilkannya beserta jumlahnya. Setelah paketnya terdaftar di `PACKAGES`, hapus slotnya dari `RESERVED`.
 
+Pencadangan hanya mencegah klaim baru. Bila mentor sudah lebih dulu memakai slot itu, karyanya tidak disentuh dan `slot-check` memberi `CATATAN`; bicarakan dulu dengan mentornya sebelum paket resminya dirilis.
+
 ## Revisi modul mentor
 
 Salinan revisi adalah baris `modules` tersendiri berkode `<KODE>-REV` tanpa kelas dan rumpun, jadi tidak dihitung sebagai slot. `slot-check` menampilkan jumlahnya. Barisnya hilang setelah revisi terbit atau dibatalkan; versi yang digantikan tersimpan di `storage/app/modules/_versi/<id modul>`.

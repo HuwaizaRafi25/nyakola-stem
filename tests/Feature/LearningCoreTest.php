@@ -539,8 +539,8 @@ class LearningCoreTest extends TestCase
     {
         $this->isolateStorage();
         $mentor = User::where('role', 'mentor')->firstOrFail();
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M12-01', 'title' => 'Limit Fungsi'])->assertRedirect();
-        $module = Module::where('code', 'M12-01')->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M12-06', 'title' => 'Pemodelan Matematika'])->assertRedirect();
+        $module = Module::where('code', 'M12-06')->firstOrFail();
 
         $bad = UploadedFile::fake()->createWithContent('modul.html', '<html><body>bukan paket</body></html>');
         $this->post(route('mentor.studio.package', $module), ['package' => $bad])->assertRedirect()->assertSessionHas('upload_report.ok', false);

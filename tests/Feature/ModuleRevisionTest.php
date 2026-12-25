@@ -490,8 +490,8 @@ class ModuleRevisionTest extends TestCase
         $this->assertStringContainsString('Dicadangkan untuk modul resmi Energi Air', Artisan::output());
         Artisan::call('nyakola:slot-check', ['--json' => true]);
         $r = json_decode(Artisan::output(), true);
-        $this->assertSame(1, $r['counts']['dicadangkan']);
-        $this->assertSame(['E11-07'], array_column(array_filter($r['slots'], fn ($s) => $s['reserved']), 'code'));
+        $this->assertSame(count(CurriculumSeeder::RESERVED), $r['counts']['dicadangkan']);
+        $this->assertContains('E11-07', array_column(array_filter($r['slots'], fn ($s) => $s['reserved']), 'code'));
         $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Dicadangkan untuk modul resmi');
         $this->assertEmpty(array_intersect_key(CurriculumSeeder::RESERVED, CurriculumSeeder::PACKAGES));
     }

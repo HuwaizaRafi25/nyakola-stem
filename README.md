@@ -78,7 +78,7 @@ Terdiri dari 30 modul topik dan dua modul bab. Ke-32 modul ini adalah **Modul un
 | Solar Cell | E11-05 | Rekayasa | 5 bab + studio 3D + video pengiring | 100 |
 | Battery Energy Storage System | E12-01 | Rekayasa | 5 bab + studio 3D + video pengiring | 101 |
 
-Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul. E11-06, E11-07, dan E12-02 disiapkan untuk modul resmi, jadi tidak bisa diklaim.
+Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul. E11-06, E12-02, dan slot yang sedang disiapkan tim (`CurriculumSeeder::RESERVED`) tidak bisa diklaim.
 
 ## Menjalankan
 
