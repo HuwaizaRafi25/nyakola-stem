@@ -18,6 +18,8 @@ class ModuleArt
         'kinematika' => 'Gerak lurus (angkot dan motor)',
         'newton' => 'Gaya dan dorongan (gerobak)',
         'rotasi' => 'Dinamika rotasi (dudukan putar dengan dua beban)',
+        'elastis' => 'Elastisitas (bangku pegas dan penggaris)',
+        'fluida' => 'Fluida (tandon, keran, dan pipa berleher)',
         'sains' => 'Sains umum (atom)',
         'parsel' => 'Pemecahan masalah (ban berjalan)',
         'alur' => 'Algoritma (diagram alir)',
@@ -61,7 +63,7 @@ class ModuleArt
 
     /** Modul resmi: adegan dipilih sesuai pertanyaan pemantik modulnya. */
     private const BY_CODE = [
-        'S11-01' => 'momentum', 'S11-02' => 'rotasi',
+        'S11-01' => 'momentum', 'S11-02' => 'rotasi', 'S11-03' => 'elastis', 'S11-04' => 'fluida',
         'S10-01' => 'pengukuran', 'S10-02' => 'vektor', 'S10-03' => 'kinematika', 'S10-04' => 'newton',
         'T10-01' => 'parsel', 'T10-02' => 'alur', 'T10-03' => 'teknologi', 'T10-04' => 'logika',
         'E10-01' => 'siklus', 'E10-02' => 'tuas', 'E10-03' => 'rekayasa', 'E10-04' => 'angin',
@@ -103,7 +105,7 @@ class ModuleArt
     ];
 
     private const SCENE_STRAND = [
-        'momentum' => 'science', 'rotasi' => 'science',
+        'momentum' => 'science', 'rotasi' => 'science', 'elastis' => 'science', 'fluida' => 'science',
         'pengukuran' => 'science', 'vektor' => 'science', 'kinematika' => 'science', 'newton' => 'science', 'sains' => 'science',
         'parsel' => 'technology', 'alur' => 'technology', 'teknologi' => 'technology', 'logika' => 'technology',
         'siklus' => 'engineering', 'tuas' => 'engineering', 'rekayasa' => 'engineering', 'angin' => 'engineering',

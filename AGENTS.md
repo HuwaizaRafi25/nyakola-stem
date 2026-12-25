@@ -51,11 +51,11 @@ Akun contoh (hanya bila `NYAKOLA_SEED_SAMPLES=true`, sandi `nyakola2026`): `sisw
 
 Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul → Cek awal → topik atau bab (materi, *Baca lebih dalam*, Studio, 5 soal latihan) → Evaluasi → Ujian Ketuntasan → uji ingatan.
 
-- **Modul topik** (`delivery = package`): 30 modul resmi (18 kelas 10 dan 12 kelas 11) dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
+- **Modul topik** (`delivery = package`): 33 modul resmi (18 kelas 10 dan 15 kelas 11) dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
 - **Modul bab** (`delivery = native`): E11-05 Solar Cell dan E12-01 Battery Energy Storage. Bab dan studio lengkapnya ada di `learn/simulation.blade.php` dan `public/js/nyakola-studio-3d.js`. Keduanya tetap modul bab.
-- **Modul unggulan** (`is_flagship`): 32 modul resmi tim (30 modul topik dan 2 modul bab). Adegannya khusus, nilai lulus misinya diperiksa server, dan ada video pengiring atau Panduan Aru. **Disusun mentor**: modul biasa dari Studio Modul. Keduanya memakai mesin dan tampilan yang sama; bedanya ada di penanda `<x-module-tier>` dan di pemeriksaan misi.
+- **Modul unggulan** (`is_flagship`): 35 modul resmi tim (33 modul topik dan 2 modul bab). Adegannya khusus, nilai lulus misinya diperiksa server, dan ada video pengiring atau Panduan Aru. **Disusun mentor**: modul biasa dari Studio Modul. Keduanya memakai mesin dan tampilan yang sama; bedanya ada di penanda `<x-module-tier>` dan di pemeriksaan misi.
 
-Targetnya 72 modul sesuai peta kurikulum; 40 belum diproduksi (kelas 11: S11-02–09, E11-01–04, E11-06, E11-07; kelas 12: semua kecuali E12-01).
+Targetnya 72 modul sesuai peta kurikulum; 37 belum diproduksi (kelas 11: S11-05–09, E11-01–04, E11-06, E11-07; kelas 12: semua kecuali E12-01).
 
 ## Peta kode
 

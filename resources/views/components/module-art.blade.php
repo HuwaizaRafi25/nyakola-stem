@@ -17,7 +17,7 @@
         'siklus' => [182, 30], 'dadu' => [24, 28], 'statistik' => [24, 26], 'tumbuh' => [26, 26],
         'komposisi' => [24, 26], 'matriks' => [182, 26], 'transformasi' => [22, 28], 'sudutrangkap' => [180, 24],
         'barisan' => [26, 24], 'regresi' => [24, 26], 'fungsi' => [180, 24], 'sensor' => [176, 24],
-        'mikrokontroler' => [24, 26], 'iot' => [24, 24], 'visualisasi' => [180, 24], 'rotasi' => [26, 24],
+        'mikrokontroler' => [24, 26], 'iot' => [24, 24], 'visualisasi' => [180, 24], 'rotasi' => [26, 24], 'elastis' => [24, 26], 'fluida' => [178, 24],
     ][$scene] ?? [178, 26];
     $F = '#123F30';
 @endphp
@@ -144,6 +144,41 @@
             </g>
             <path d="M96 30a46 16 0 0 1 48 0" fill="none" stroke="#398B60" stroke-width="4" stroke-linecap="round"/>
             <path d="M136 22l10 9-13 3" fill="none" stroke="#398B60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            @break
+
+        @case('elastis')
+            {{-- Bangku ditopang dua pegas; beban menekannya, dan penggaris di samping memperlihatkan turunnya. --}}
+            <rect x="54" y="104" width="112" height="8" rx="3" fill="#398B60" class="o"/>
+            @foreach([78, 142] as $x)
+                <path d="M{{ $x }} 104v-4l-12-5 24-7-24-7 24-7-24-7 12-5v-4" fill="none" stroke="{{ $F }}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M{{ $x }} 104v-4l-12-5 24-7-24-7 24-7-24-7 12-5v-4" fill="none" stroke="#68AC7B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            @endforeach
+            <g class="ma-bob">
+                <rect x="50" y="50" width="120" height="10" rx="4" fill="#FED13A" class="o"/>
+                <path d="M94 50l5-24h22l5 24Z" fill="#E66858" class="o"/>
+                <path d="M103 26v-3a7 5 0 0 1 14 0v3" fill="none" class="o"/>
+            </g>
+            <rect x="180" y="40" width="14" height="72" rx="3" fill="#FFFDF8" class="o"/>
+            @for($i = 0; $i < 7; $i++)
+                <line x1="180" y1="{{ 48 + $i * 9 }}" x2="{{ $i % 3 === 0 ? 189 : 186 }}" y2="{{ 48 + $i * 9 }}" stroke="{{ $F }}" stroke-width="1.3"/>
+            @endfor
+            <path class="ma-pulse" d="M180 57h-9m4-4-4 4 4 4" fill="none" stroke="#E66858" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            @break
+
+        @case('fluida')
+            {{-- Tandon di menara mengalir ke keran; di bawahnya pipa berleher mengisap pupuk dari botol. --}}
+            <path d="M42 112 50 58m34 0 8 54" fill="none" stroke="{{ $F }}" stroke-width="3" stroke-linecap="round"/>
+            <rect x="44" y="28" width="46" height="34" rx="5" fill="#FFFDF8" class="o"/>
+            <path d="M46 42q11-5 21 0t21 0v18H46Z" fill="#3B8EC9"/>
+            <path d="M67 62v28h13" fill="none" stroke="{{ $F }}" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M67 62v28h13" fill="none" stroke="#3B8EC9" stroke-width="3" stroke-linejoin="round"/>
+            <path class="ma-bob o" d="M83 95c3 5 5 7 5 9a5 5 0 0 1-10 0c0-2 2-4 5-9Z" fill="#3B8EC9"/>
+            <path d="M104 66h20l12 8h14l12-8h24v24h-24l-12-8h-14l-12 8h-20Z" fill="#E9F2DF" class="o"/>
+            <path class="ma-pulse" d="M108 78h12m-4-4 4 4-4 4M140 78h20m-5-4 5 4-5 4" fill="none" stroke="#398B60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M143 82v18" fill="none" stroke="{{ $F }}" stroke-width="4"/>
+            <rect x="131" y="96" width="26" height="18" rx="4" fill="#68AC7B" class="o"/>
+            <circle cx="184" cy="48" r="13" fill="#FFFDF8" class="o"/>
+            <path d="M184 61v5M184 48l6-7" fill="none" stroke="#E66858" stroke-width="3" stroke-linecap="round"/>
             @break
 
         @case('newton')

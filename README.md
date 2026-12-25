@@ -33,15 +33,15 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 
 ## Isi saat ini
 
-Targetnya 72 modul untuk seluruh peta kurikulum. Sekarang 32 sudah terbit:
+Targetnya 72 modul untuk seluruh peta kurikulum. Sekarang 35 sudah terbit:
 
 | Kelas | Slot | Terbit | Belum diproduksi |
 | --- | --- | --- | --- |
 | 10 | 18 | 18 | 0 |
-| 11 | 27 | 13 (Matematika dan Teknologi lengkap, S11-01, E11-05) | 14 |
+| 11 | 27 | 16 (Matematika dan Teknologi lengkap, S11-01 sampai S11-04, E11-05) | 11 |
 | 12 | 27 | 1 (E12-01) | 26 |
 
-Terdiri dari 30 modul topik dan dua modul bab. Ke-32 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
+Terdiri dari 33 modul topik dan dua modul bab. Ke-35 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
 
 | Modul | Kode | Rumpun | Bentuk | Bank soal |
 | --- | --- | --- | --- | --- |
@@ -64,6 +64,9 @@ Terdiri dari 30 modul topik dan dua modul bab. Ke-32 modul ini adalah **Modul un
 | Statistika Dasar | M10-05 | Matematika | paket 3 topik + studio 3D | 100 |
 | Probabilitas Dasar | M10-06 | Matematika | paket 3 topik + studio 3D | 100 |
 | Momentum dan Impuls | S11-01 | Sains | paket 3 topik + studio 3D | 100 |
+| Dinamika Rotasi | S11-02 | Sains | paket 3 topik + studio 3D | 102 |
+| Elastisitas | S11-03 | Sains | paket 3 topik + studio 3D | 102 |
+| Fluida Statis dan Dinamis | S11-04 | Sains | paket 3 topik + studio 3D | 102 |
 | Pemrograman Lanjutan | T11-01 | Teknologi | paket 3 topik + studio 3D | 100 |
 | Sensor dan Aktuator | T11-02 | Teknologi | paket 3 topik + studio 3D | 100 |
 | Mikrokontroler | T11-03 | Teknologi | paket 3 topik + studio 3D | 100 |

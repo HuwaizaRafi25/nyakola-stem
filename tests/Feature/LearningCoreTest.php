@@ -59,7 +59,7 @@ class LearningCoreTest extends TestCase
         }
         array_push(
             $expected,
-            'S11-01',
+            'S11-01', 'S11-02', 'S11-03', 'S11-04',
             'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
             'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
         );
@@ -91,10 +91,10 @@ class LearningCoreTest extends TestCase
         $slots = Module::whereNotNull('grade')->pluck('code');
         $this->assertCount(72, $slots);
         $this->assertCount(72, $slots->unique());
-        // 30 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; E11-06 dan E12-02 memakai baris lama; draf Mikrohidro di luar peta.
+        // 33 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; E11-06 dan E12-02 memakai baris lama; draf Mikrohidro di luar peta.
         $published = Module::whereNotNull('grade')->where('status', 'published')->count();
         $nonComingSoon = Module::whereNotNull('grade')->where('status', '!=', 'coming_soon')->count();
-        $this->assertSame(32, $published);
+        $this->assertSame(35, $published);
         $this->assertSame(72 - $nonComingSoon, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
     }
 

@@ -18,7 +18,7 @@ class SlotReservationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const WAVE = ['S11-02', 'S11-03', 'S11-04', 'M12-01', 'T12-06'];
+    private const WAVE = ['M12-01', 'T12-06'];
 
     private function mentor(): User
     {
@@ -84,7 +84,7 @@ class SlotReservationTest extends TestCase
     public function test_seeding_again_changes_nothing(): void
     {
         $before = $this->rows();
-        $this->assertCount(32, array_filter($before, fn ($m) => $m['status'] === 'published'));
+        $this->assertCount(35, array_filter($before, fn ($m) => $m['status'] === 'published'));
 
         $this->seed(CurriculumSeeder::class);
         $this->assertSame($before, $this->rows());
@@ -97,33 +97,33 @@ class SlotReservationTest extends TestCase
 
     public function test_a_missing_reserved_slot_is_created_empty(): void
     {
-        $others = $this->rows(['S11-02']);
-        $this->slot('S11-02')->delete();
+        $others = $this->rows(['M12-01']);
+        $this->slot('M12-01')->delete();
         $this->seed(CurriculumSeeder::class);
 
-        $slot = $this->slot('S11-02');
-        [$strand, $grade] = Curriculum::parseCode('S11-02');
-        $this->assertSame(['s11-02-dinamika-rotasi', 'coming_soon', null, $strand, $grade], [$slot->slug, $slot->status, $slot->author_id, $slot->strand, $slot->grade]);
-        $this->assertSame($others, $this->rows(['S11-02']));
+        $slot = $this->slot('M12-01');
+        [$strand, $grade] = Curriculum::parseCode('M12-01');
+        $this->assertSame(['m12-01-limit-fungsi', 'coming_soon', null, $strand, $grade], [$slot->slug, $slot->status, $slot->author_id, $slot->strand, $slot->grade]);
+        $this->assertSame($others, $this->rows(['M12-01']));
     }
 
     public function test_work_a_mentor_started_before_the_reservation_is_kept(): void
     {
-        $before = $this->claimed('S11-02')->makeHidden('updated_at')->toArray();
+        $before = $this->claimed('M12-01')->makeHidden('updated_at')->toArray();
         $this->seed(CurriculumSeeder::class);
 
-        $this->assertSame($before, $this->slot('S11-02')->makeHidden('updated_at')->toArray());
-        $this->actingAs($this->mentor())->get(route('mentor.studio.show', $this->slot('S11-02')))->assertOk()->assertSee('Karya mentor');
+        $this->assertSame($before, $this->slot('M12-01')->makeHidden('updated_at')->toArray());
+        $this->actingAs($this->mentor())->get(route('mentor.studio.show', $this->slot('M12-01')))->assertOk()->assertSee('Karya mentor');
 
-        $row = $this->audit('S11-02');
+        $row = $this->audit('M12-01');
         $this->assertSame([SlotAudit::NOTE, true], [$row['level'], $row['reserved']]);
         $this->assertStringContainsString('Arsipkan karya mentor ini', $row['plan']);
     }
 
     public function test_an_archive_from_a_reserved_slot_stays_an_archive(): void
     {
-        $archive = app(ModuleArchive::class)->archive($this->claimed('S11-02'), $this->admin());
-        $slot = $this->slot('S11-02');
+        $archive = app(ModuleArchive::class)->archive($this->claimed('M12-01'), $this->admin());
+        $slot = $this->slot('M12-01');
         $this->assertNotSame($archive->id, $slot->id);
         $this->assertSame(['coming_soon', null], [$slot->status, $slot->author_id]);
 
@@ -134,7 +134,7 @@ class SlotReservationTest extends TestCase
         $archive->refresh();
         $this->assertTrue($archive->isArchived());
         $this->assertSame([$this->mentor()->id, 'Karya mentor'], [$archive->author_id, $archive->title]);
-        $this->assertSame($slot->id, $this->slot('S11-02')->id);
+        $this->assertSame($slot->id, $this->slot('M12-01')->id);
     }
 
     public function test_slot_check_reports_every_reservation_without_blocking(): void

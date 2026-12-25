@@ -82,8 +82,8 @@ class BatchDIntegrationTest extends TestCase
         }
 
         $this->assertSame('t11-04-internet-of-things-iot', Module::where('code', 'T11-04')->value('slug'));
-        $this->assertCount(30, $packages);
-        $this->assertCount(32, Module::where('status', 'published')->get());
+        $this->assertCount(33, $packages);
+        $this->assertCount(35, Module::where('status', 'published')->get());
     }
 
     public function test_mentor_slot_protection_applies_to_all_batch_d_modules(): void

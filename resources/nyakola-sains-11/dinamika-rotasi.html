@@ -1325,7 +1325,8 @@ const Rotasi = {
       'Masih ada keputusan yang bertentangan dengan data. Hitung I dari momen gaya dibagi percepatan sudut, lalu bandingkan dengan mR².',
       'Masih ada penilaian yang bertentangan dengan data. Periksa momentum sudutnya, lalu waktu putaran dan energi kinetiknya.'
     ][k];
-    return {ok,msg:ok?m.success:reason,metrics:r.metrics};
+    // Saat lulus tanpa pesan dan angka: Studio sudah menulis mission.success, jadi kalimatnya tidak tampil dua kali.
+    return ok?{ok,msg:''}:{ok,msg:reason,metrics:r.metrics};
   }
 };
 let world,manual2d=false,raf=0,progress=0,demoMode=null,guideIndex=0;

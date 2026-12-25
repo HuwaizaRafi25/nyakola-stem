@@ -1,0 +1,1666 @@
+{
+ "module": "S11-03",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tegangan dan regangan",
+   "q": "Regangan tidak memiliki satuan karena merupakan perbandingan dua panjang.",
+   "a": "B",
+   "e": "Regangan = ΔL/L₀. Pertambahan dan panjang awal sama-sama panjang, jadi satuannya saling menghapus."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tegangan dan regangan",
+   "q": "Kawat diganti dengan kawat bahan sama yang diameternya dua kali, lalu ditarik gaya yang sama. Bagaimana tegangannya?",
+   "o": [
+    [
+     "Menjadi setengah",
+     "Diameter dua kali membuat luasnya empat kali, bukan dua kali."
+    ],
+    [
+     "Menjadi seperempat",
+     ""
+    ],
+    [
+     "Menjadi dua kali",
+     "Kawat yang lebih tebal membagi gaya ke luas yang lebih besar, sehingga tegangannya turun."
+    ],
+    [
+     "Tetap sama",
+     "Tegangan bergantung pada luas penampang, bukan hanya pada gayanya."
+    ]
+   ],
+   "a": "B",
+   "e": "Luas sebanding dengan kuadrat diameter. Diameter dua kali berarti luas empat kali, sehingga σ = F/A menjadi seperempat."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tegangan dan regangan",
+   "q": "Kawat penampang 2,5 mm² menahan gaya 450 N. Berapa tegangannya dalam MPa?",
+   "a": {
+    "accepted": [
+     "180",
+     "180 MPa"
+    ],
+    "numeric": 180,
+    "tolerance": 0.01
+   },
+   "e": "σ = F/A = 450/(2,5 × 10⁻⁶) = 1,8 × 10⁸ Pa = 180 MPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tegangan dan regangan",
+   "q": "Senar sepanjang 80 cm bertambah 1,2 mm saat dikencangkan. Berapa regangannya?",
+   "o": [
+    [
+     "0,015",
+     "Milimeter dibagi sentimeter langsung, tanpa disamakan."
+    ],
+    [
+     "1,5",
+     "Milimeter dibagi meter langsung, tanpa disamakan."
+    ],
+    [
+     "0,0015",
+     ""
+    ],
+    [
+     "667",
+     "Panjang awal dibagi pertambahan; urutannya terbalik."
+    ]
+   ],
+   "a": "C",
+   "e": "ε = ΔL/L₀ = 1,2 mm / 800 mm = 0,0015."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tegangan dan regangan",
+   "q": "Kawat P (1,2 m; 2 mm²) mulur 0,9 mm dan kawat Q (3 m; 5 mm²) mulur 1,8 mm. Keduanya ditarik 300 N. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Bahan P lebih kaku daripada bahan Q.",
+     ""
+    ],
+    [
+     "Tegangan P dan Q sama karena gayanya sama.",
+     "Luas penampangnya berbeda, jadi gaya yang sama memberi tegangan berbeda."
+    ],
+    [
+     "Regangan Q lebih besar karena mulurnya lebih panjang.",
+     "Mulur belum dibagi panjang awal; Q jauh lebih panjang."
+    ],
+    [
+     "Regangan P lebih besar daripada regangan Q.",
+     ""
+    ],
+    [
+     "Tegangan P 150 MPa, yaitu 2,5 kali tegangan Q.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "P: σ = 150 MPa, ε = 0,00075, E = 200 GPa. Q: σ = 60 MPa, ε = 0,0006, E = 100 GPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Modulus Young dari data",
+   "q": "Dua bahan diberi tegangan yang sama. Apa arti modulus Young bahan X yang lebih besar daripada Y?",
+   "o": [
+    [
+     "Regangan X lebih kecil daripada Y",
+     ""
+    ],
+    [
+     "X pasti lebih sulit putus",
+     "Modulus mengukur kekakuan; tegangan putus adalah besaran lain."
+    ],
+    [
+     "Regangan X lebih besar daripada Y",
+     "Bahan yang lebih kaku meregang lebih sedikit pada tegangan sama."
+    ],
+    [
+     "X dan Y bermassa sama",
+     "Modulus tidak berkaitan dengan massa benda."
+    ]
+   ],
+   "a": "A",
+   "e": "E = σ/ε. Pada σ yang sama, E lebih besar berarti ε lebih kecil."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Modulus Young dari data",
+   "q": "Tegangan 84 MPa pada sebuah kawat menghasilkan regangan 0,0012. Berapa modulus Youngnya dalam GPa?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 GPa"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "E = σ/ε = 84/0,0012 = 70.000 MPa = 70 GPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Modulus Young dari data",
+   "q": "Kawat baja (200 GPa) diberi tegangan 130 MPa. Berapa regangannya?",
+   "o": [
+    [
+     "0,0065",
+     "200 GPa diubah menjadi 20.000 MPa, padahal 200 GPa = 200.000 MPa."
+    ],
+    [
+     "26.000",
+     "Tegangan dikalikan modulus, padahal ε = σ/E."
+    ],
+    [
+     "1,54",
+     "Modulus dibagi tegangan; urutannya terbalik dan satuannya belum disamakan."
+    ],
+    [
+     "0,00065",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ε = σ/E = 130/200.000 = 0,00065."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Modulus Young dari data",
+   "q": "Data tarikan: kawat X 60 MPa menghasilkan regangan 0,0005; Y 90 MPa menghasilkan 0,0003; Z 45 MPa menghasilkan 0,0009. Kawat mana yang bahannya paling kaku?",
+   "o": [
+    [
+     "X",
+     "Tegangan dan regangannya sedang; hitung perbandingannya untuk ketiga kawat."
+    ],
+    [
+     "Y",
+     ""
+    ],
+    [
+     "Z",
+     "Regangan terbesar justru tanda bahan yang paling lunak."
+    ],
+    [
+     "X dan Y sama",
+     "Tegangan yang berbeda dan regangan berbeda tidak memberi hasil bagi yang sama."
+    ]
+   ],
+   "a": "B",
+   "e": "E: X = 120 GPa, Y = 300 GPa, Z = 50 GPa. Modulus terbesar milik Y."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Modulus Young dari data",
+   "q": "Sebuah kawat tanpa label sepanjang 3 m berluas 1,5 mm² bertambah 3,0 mm saat ditarik 315 N, masih elastis. Teman kamu menebak bahannya aluminium karena \"mulurnya banyak\". Tentukan bahannya (baja 210 GPa atau aluminium 70 GPa) dan jelaskan mengapa mulurnya saja tidak cukup.",
+   "a": {
+    "model_answer": "σ = 315/(1,5 × 10⁻⁶) = 210 MPa dan ε = 0,003/3 = 0,001, sehingga E = 210 GPa: baja. Mulur 3 mm terlihat besar karena kawatnya panjang; bandingkan tegangan dengan regangan, yang sudah menghapus pengaruh panjang dan luas.",
+    "rubric": [
+     "Menghitung tegangan 210 MPa dari gaya dibagi luas.",
+     "Menghitung regangan 0,001 dari pertambahan dibagi panjang awal.",
+     "Menyimpulkan baja dengan membandingkan E terhadap 210 GPa.",
+     "Menjelaskan bahwa panjang dan luas memengaruhi mulur, sehingga mulur saja tidak menentukan bahan."
+    ]
+   },
+   "e": "Bahan dikenali dari perbandingan tegangan dan regangan, bukan dari mulurnya."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pengaruh panjang dan luas",
+   "q": "Dua kawat bahan dan luasnya sama ditarik gaya sama. Kawat yang panjang awalnya dua kali akan bertambah panjang dua kali.",
+   "a": "B",
+   "e": "ΔL = FL₀/(AE), jadi pertambahan sebanding dengan panjang awal."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengaruh panjang dan luas",
+   "q": "Kawat aluminium (70 GPa) sepanjang 3 m berluas 2 mm² ditarik 280 N. Berapa pertambahan panjangnya dalam mm?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 mm"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "ΔL = FL₀/(AE) = 280 × 3/(2 × 10⁻⁶ × 70 × 10⁹) = 0,006 m = 6 mm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengaruh panjang dan luas",
+   "q": "Kabel menahan 1.200 N dan tegangannya tidak boleh melebihi 80 MPa. Berapa luas penampang paling kecil?",
+   "o": [
+    [
+     "15 mm²",
+     ""
+    ],
+    [
+     "1,5 mm²",
+     "Hasilnya sepersepuluh yang diperlukan; periksa 80 MPa = 80 N/mm²."
+    ],
+    [
+     "96 mm²",
+     "Gaya dikalikan tegangan, lalu dibagi 1.000; tegangan adalah gaya dibagi luas."
+    ],
+    [
+     "0,067 mm²",
+     "Tegangan dibagi gaya; pembagiannya terbalik."
+    ]
+   ],
+   "a": "A",
+   "e": "A = F/σ = 1.200/80 = 15 mm² karena 1 MPa = 1 N/mm²."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pengaruh panjang dan luas",
+   "q": "Sebuah kawat elastis mulur 4 mm. Pilih semua perubahan tunggal yang membuat mulurnya menjadi 2 mm.",
+   "o": [
+    [
+     "Panjang awal dijadikan setengah.",
+     ""
+    ],
+    [
+     "Bahan diganti dengan modulus setengah dari semula.",
+     "Modulus lebih kecil berarti lebih lunak, sehingga mulur justru bertambah."
+    ],
+    [
+     "Gaya tarik dijadikan setengah.",
+     ""
+    ],
+    [
+     "Diameter dijadikan dua kali.",
+     "Diameter dua kali membuat luas empat kali, sehingga mulurnya seperempat."
+    ],
+    [
+     "Luas penampang dijadikan dua kali.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "ΔL = FL₀/(AE): berbanding lurus dengan F dan L₀, berbanding terbalik dengan A dan E."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Pengaruh panjang dan luas",
+   "q": "Dengan gaya dan luas sama, kawat antena 8 m mulur 16 mm dan kawat model 0,5 m mulur 2 mm. Teknisi berkata antena lebih lunak. Penilaian yang tepat?",
+   "o": [
+    [
+     "Tepat, karena 16 mm lebih besar daripada 2 mm",
+     "Mulur mutlak tidak bisa dibandingkan bila panjang awalnya jauh berbeda."
+    ],
+    [
+     "Tepat, karena antena lebih panjang",
+     "Panjang kawat tidak mengubah modulus bahannya."
+    ],
+    [
+     "Keliru, karena keduanya berbahan sama",
+     "Data tidak menyatakan bahan sama, dan regangannya justru berbeda."
+    ],
+    [
+     "Keliru, karena regangan antena lebih kecil",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Regangan antena 16/8.000 = 0,002, model 2/500 = 0,004. Pada tegangan sama, regangan lebih kecil berarti bahan lebih kaku."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Grafik tegangan–regangan",
+   "q": "Pilih semua pernyataan yang benar tentang daerah elastis pada grafik tegangan terhadap regangan.",
+   "o": [
+    [
+     "Batas elastis sama dengan titik putus kawat.",
+     "Setelah batas elastis kawat masih bisa memanjang sebelum putus."
+    ],
+    [
+     "Grafiknya berupa garis lurus yang melalui titik asal.",
+     ""
+    ],
+    [
+     "Panjang kawat kembali semula setelah gaya dilepas.",
+     ""
+    ],
+    [
+     "Di luar batas elastis bentuknya tetap kembali seperti semula.",
+     "Melewati batas elastis, sebagian perubahan bentuk menetap."
+    ],
+    [
+     "Gradien garisnya adalah modulus Young.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Daerah elastis linear ditandai garis lurus yang gradiennya E dan bentuknya kembali."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Grafik tegangan–regangan",
+   "q": "Grafik tegangan–regangan sebuah kawat lurus dari (0; 0) ke (0,0008; 96 MPa). Berapa modulus Youngnya dalam GPa?",
+   "a": {
+    "accepted": [
+     "120",
+     "120 GPa"
+    ],
+    "numeric": 120,
+    "tolerance": 0.01
+   },
+   "e": "E = gradien = 96 MPa/0,0008 = 120.000 MPa = 120 GPa."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Grafik tegangan–regangan",
+   "q": "Pada daerah lurus, garis bahan M lebih curam daripada garis bahan N. Pilih semua yang benar.",
+   "o": [
+    [
+     "N pasti lebih panjang daripada M.",
+     "Grafik tegangan–regangan sudah tidak bergantung pada ukuran benda."
+    ],
+    [
+     "Pada tegangan sama, regangan M lebih kecil.",
+     ""
+    ],
+    [
+     "Pada regangan sama, tegangan M lebih besar.",
+     ""
+    ],
+    [
+     "M pasti baru putus pada tegangan lebih tinggi.",
+     "Kecuraman menyatakan kekakuan, bukan titik putus."
+    ],
+    [
+     "Modulus Young M lebih besar.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Gradien lebih curam berarti E lebih besar, sehingga tegangan lebih besar untuk regangan sama."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Grafik tegangan–regangan",
+   "q": "Data kawat (gaya; mulur): (50 N; 0,4 mm), (100 N; 0,8 mm), (150 N; 1,2 mm), (200 N; 1,9 mm). Apa yang bisa disimpulkan?",
+   "o": [
+    [
+     "Lurus di semua data karena mulur selalu naik",
+     "Naik belum berarti sebanding; bandingkan mulur per 50 N."
+    ],
+    [
+     "Kawat putus tepat pada 200 N",
+     "Data 200 N masih memberi mulur, jadi kawat belum tentu putus."
+    ],
+    [
+     "Lurus sampai 150 N; pada 200 N sudah menyimpang",
+     ""
+    ],
+    [
+     "Kawat tidak pernah mengikuti hukum Hooke",
+     "Tiga titik pertama sebanding sempurna."
+    ]
+   ],
+   "a": "C",
+   "e": "Sampai 150 N tiap 50 N memberi 0,4 mm. Pada 200 N mulur 1,9 mm, bukan 1,6 mm, sehingga hubungan linear sudah terlewati."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Grafik tegangan–regangan",
+   "q": "Sebuah kawat diberi tegangan 250 MPa padahal batas elastisnya 200 MPa. Setelah dilepas, panjangnya pasti kembali persis seperti semula.",
+   "a": "S",
+   "e": "Tegangan melewati batas elastis, sehingga sebagian pertambahan panjang menetap."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Grafik tegangan–regangan",
+   "q": "Siswa menghitung E = 90 GPa dari satu titik di luar daerah lurus, sedangkan gradien daerah lurusnya 120 GPa. Penilaian mana yang tepat?",
+   "o": [
+    [
+     "Pakai 90 GPa, karena data terakhir paling baru",
+     "Urutan pengambilan data tidak menentukan titik mana yang linear."
+    ],
+    [
+     "Pakai 120 GPa; titik luar daerah lurus tidak mengukur modulus",
+     ""
+    ],
+    [
+     "Pakai rata-ratanya, 105 GPa",
+     "Merata-ratakan nilai yang salah dengan yang benar tetap menghasilkan nilai keliru."
+    ],
+    [
+     "Keduanya benar untuk bahan yang sama",
+     "Modulus satu bahan di daerah elastis adalah satu nilai."
+    ]
+   ],
+   "a": "B",
+   "e": "Modulus Young didefinisikan pada daerah linear; di luar itu σ/ε tidak lagi menggambarkan kekakuan elastis."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai atau memilih kawat",
+   "q": "Kawat baja (210 GPa) 2 m menahan 300 N. Tegangannya tidak boleh lebih dari 150 MPa dan mulurnya tidak lebih dari 2 mm. Luas paling kecil yang memenuhi keduanya?",
+   "o": [
+    [
+     "2 mm²",
+     ""
+    ],
+    [
+     "1 mm²",
+     "Tegangannya 300 MPa, jauh melewati batas."
+    ],
+    [
+     "1,5 mm²",
+     "Mulurnya masih aman, tetapi tegangannya 200 MPa."
+    ],
+    [
+     "4 mm²",
+     "Memenuhi kedua syarat, tetapi bukan yang paling kecil."
+    ]
+   ],
+   "a": "A",
+   "e": "Syarat tegangan: A ≥ 300/150 = 2 mm². Syarat mulur: A ≥ 1,43 mm². Keduanya terpenuhi mulai 2 mm²."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai atau memilih kawat",
+   "q": "Lift barang memuat 1.200 kg dan bergantung pada satu kabel sepanjang 20 m dengan luas 60 mm². Pengelola memilih antara baja (210 GPa) dan nilon (5 GPa), dan keduanya cukup kuat. Lantai lift tidak boleh turun lebih dari 3 cm saat dimuati. Nilailah pilihan itu (g = 10 m/s²).",
+   "a": {
+    "model_answer": "Gaya 12.000 N. Baja: ΔL = 12.000 × 20/(210 × 10⁹ × 60 × 10⁻⁶) ≈ 1,9 cm. Nilon: ≈ 80 cm. Pilih baja. \"Cukup kuat\" belum menjawab batas turunnya.",
+    "rubric": [
+     "Memakai ΔL = FL₀/(AE) dengan satuan benar.",
+     "Memperoleh sekitar 1,9 cm untuk baja dan 80 cm untuk nilon.",
+     "Membedakan kekuatan dari kekakuan.",
+     "Memilih baja dengan membandingkan terhadap batas 3 cm."
+    ]
+   },
+   "e": "Kekuatan menjawab apakah kabel putus; kekakuan menjawab seberapa jauh kabel memanjang."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau memilih kawat",
+   "q": "Papan nama 30 kg digantung pada dua kawat baja (210 GPa) sepanjang 2,5 m yang menahan sama besar (g = 10 m/s²). Tegangan tiap kawat paling besar 100 MPa dan mulurnya paling besar 1,5 mm. Rancang luas penampang kawat paling kecil dan cara memeriksanya setelah dipasang.",
+   "a": {
+    "model_answer": "Tiap kawat menahan 150 N. Syarat tegangan: A ≥ 150/100 = 1,5 mm². Syarat mulur: A ≥ FL₀/(E ΔL) = 150 × 2,5/(210 × 10⁹ × 1,5 × 10⁻³) ≈ 1,19 × 10⁻⁶ m² = 1,19 mm². Jadi A = 1,5 mm² atau sedikit lebih besar. Periksa dengan mengukur mulur tiap kawat saat papan digantung dan memastikan bentuknya kembali saat dilepas.",
+    "rubric": [
+     "Membagi beban menjadi 150 N per kawat.",
+     "Menghitung syarat luas dari batas tegangan (1,5 mm²).",
+     "Memeriksa syarat mulur dan memilih luas yang memenuhi keduanya.",
+     "Mengusulkan cara memeriksa mulur atau elastisitas setelah pemasangan."
+    ]
+   },
+   "e": "Rancangan harus lolos dua batas sekaligus: tegangan dan pertambahan panjang."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Hukum Hooke dan grafiknya",
+   "q": "Arah gaya pegas pada benda selalu berlawanan dengan arah simpangan benda.",
+   "a": "B",
+   "e": "Gaya pegas adalah gaya pemulih yang mengarah kembali ke posisi semula."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hukum Hooke dan grafiknya",
+   "q": "Grafik gaya terhadap pertambahan panjang pegas berupa garis lurus. Apa arti gradiennya?",
+   "o": [
+    [
+     "Energi pegas",
+     "Energi adalah luas di bawah grafik, bukan kemiringannya."
+    ],
+    [
+     "Panjang awal pegas",
+     "Panjang awal tidak tampak pada grafik gaya terhadap pertambahan."
+    ],
+    [
+     "Periode getaran",
+     "Periode bergantung juga pada massa yang tidak ada di grafik."
+    ],
+    [
+     "Konstanta pegas",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "F = kx, sehingga gradien ΔF/Δx = k."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Hooke dan grafiknya",
+   "q": "Pegas memendek 3 cm saat ditekan 9 N. Berapa konstanta pegasnya dalam N/m?",
+   "a": {
+    "accepted": [
+     "300",
+     "300 N/m"
+    ],
+    "numeric": 300,
+    "tolerance": 0.01
+   },
+   "e": "k = F/x = 9/0,03 = 300 N/m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Hooke dan grafiknya",
+   "q": "Pegas 750 N/m ditekan gaya 45 N. Berapa pemendekannya?",
+   "o": [
+    [
+     "6 cm",
+     ""
+    ],
+    [
+     "0,06 cm",
+     "Hasil dalam meter ditulis seolah sentimeter."
+    ],
+    [
+     "16,7 cm",
+     "Konstanta dibagi gaya; urutannya terbalik."
+    ],
+    [
+     "3 cm",
+     "Beban tidak dibagi dua karena hanya ada satu pegas."
+    ]
+   ],
+   "a": "A",
+   "e": "x = F/k = 45/750 = 0,06 m = 6 cm."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Hooke dan grafiknya",
+   "q": "Pegas P bertambah 2 cm oleh 4 N, pegas Q bertambah 5 cm oleh 6 N. Pilih semua yang benar.",
+   "o": [
+    [
+     "P lebih kaku daripada Q.",
+     ""
+    ],
+    [
+     "Konstanta Q 120 N/m.",
+     ""
+    ],
+    [
+     "Q lebih kaku karena gayanya lebih besar.",
+     "Kekakuan adalah gaya per pertambahan, bukan besar gaya saja."
+    ],
+    [
+     "Keduanya sama kaku karena sama-sama elastis.",
+     "Elastis tidak berarti konstantanya sama."
+    ],
+    [
+     "Konstanta P 200 N/m.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "kP = 4/0,02 = 200 N/m dan kQ = 6/0,05 = 120 N/m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pegas seri",
+   "q": "Dua pegas identik berkonstanta k disambung seri. Berapa konstanta gabungannya?",
+   "o": [
+    [
+     "Dua kali k",
+     "Menjumlahkan konstanta berlaku untuk susunan paralel."
+    ],
+    [
+     "Sama dengan k",
+     "Pertambahan dua pegas dijumlahkan, jadi gabungannya lebih mudah diregangkan."
+    ],
+    [
+     "Setengah k",
+     ""
+    ],
+    [
+     "Seperempat k",
+     "Untuk dua pegas sama, pertambahan hanya dua kali, bukan empat kali."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada gaya sama, pertambahan total dua kali, sehingga k gabungan = k/2."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pegas seri",
+   "q": "Pegas 600 N/m dan 1.200 N/m dirangkai seri. Berapa konstanta gabungannya dalam N/m?",
+   "a": {
+    "accepted": [
+     "400",
+     "400 N/m"
+    ],
+    "numeric": 400,
+    "tolerance": 0.01
+   },
+   "e": "1/k = 1/600 + 1/1.200 = 3/1.200, sehingga k = 400 N/m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pegas seri",
+   "q": "Tiga pegas 360 N/m dirangkai seri dan ditarik 24 N. Berapa pertambahan seluruhnya?",
+   "o": [
+    [
+     "6,7 cm",
+     "Ini pertambahan satu pegas; pada seri, ketiganya dijumlahkan."
+    ],
+    [
+     "20 cm",
+     ""
+    ],
+    [
+     "2,2 cm",
+     "Konstanta dijumlahkan, padahal susunannya seri."
+    ],
+    [
+     "60 cm",
+     "Gaya dikalikan tiga lalu dipakai tiap pegas; setiap pegas tetap menahan 24 N."
+    ]
+   ],
+   "a": "B",
+   "e": "Tiap pegas bertambah 24/360 = 0,0667 m, tiga pegas memberi 0,2 m = 20 cm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Pegas seri",
+   "q": "Pegas 300 N/m dirangkai seri dengan pegas X, dan gabungannya 100 N/m. Berapa konstanta X?",
+   "o": [
+    [
+     "200 N/m",
+     "Konstanta dikurangkan langsung; pada seri yang dijumlahkan adalah kebalikannya."
+    ],
+    [
+     "400 N/m",
+     "Konstanta dijumlahkan, itu aturan paralel."
+    ],
+    [
+     "75 N/m",
+     "Kebalikannya dijumlahkan (1/300 + 1/100), padahal yang dicari adalah selisihnya."
+    ],
+    [
+     "150 N/m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "1/X = 1/100 − 1/300 = 2/300, sehingga X = 150 N/m."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Pegas seri",
+   "q": "Pegas 200 N/m dan 600 N/m disambung seri lalu ditarik 18 N. Tentukan gaya dan pertambahan tiap pegas serta pertambahan totalnya, lalu jelaskan mengapa pegas yang satu meregang lebih jauh.",
+   "a": {
+    "model_answer": "Tiap pegas menahan 18 N. Pegas 200 N/m bertambah 18/200 = 0,09 m (9 cm) dan pegas 600 N/m bertambah 0,03 m (3 cm), total 12 cm. Gayanya sama, jadi pegas yang lebih lunak meregang lebih jauh.",
+    "rubric": [
+     "Menyatakan gaya 18 N pada tiap pegas.",
+     "Menghitung pertambahan 9 cm dan 3 cm.",
+     "Menjumlahkan menjadi 12 cm.",
+     "Menjelaskan bahwa konstanta lebih kecil berarti lebih lunak pada gaya sama."
+    ]
+   },
+   "e": "Pada seri, gaya diteruskan utuh dan pertambahan dijumlahkan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pegas paralel",
+   "q": "Dua pegas dengan konstanta berbeda menahan batang secara paralel sehingga bertambah sama panjang. Gaya yang ditahan keduanya bisa berbeda.",
+   "a": "B",
+   "e": "Pertambahan sama, jadi F = kx: pegas yang konstantanya lebih besar menahan gaya lebih besar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pegas paralel",
+   "q": "Pegas 250 N/m dan 350 N/m paralel menahan 30 N dan bertambah sama panjang. Berapa pertambahannya dalam cm?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 cm"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "k = 600 N/m, x = 30/600 = 0,05 m = 5 cm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pegas paralel",
+   "q": "Empat pegas 150 N/m disusun paralel menopang satu meja. Berapa konstanta gabungannya?",
+   "o": [
+    [
+     "600 N/m",
+     ""
+    ],
+    [
+     "37,5 N/m",
+     "Konstanta dibagi jumlah pegas, itu aturan seri identik."
+    ],
+    [
+     "150 N/m",
+     "Empat pegas berbagi beban, jadi gabungannya lebih kaku daripada satu."
+    ],
+    [
+     "450 N/m",
+     "Hanya tiga dari empat pegas yang dijumlahkan."
+    ]
+   ],
+   "a": "A",
+   "e": "Paralel identik: k = n × 150 = 600 N/m."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pegas paralel",
+   "q": "Dudukan yang ditopang tiga pegas sejajar diberi satu pegas identik tambahan, juga sejajar. Pilih semua yang benar untuk beban yang sama.",
+   "o": [
+    [
+     "Dudukan turun lebih sedikit.",
+     ""
+    ],
+    [
+     "Gaya pada tiap pegas berkurang.",
+     ""
+    ],
+    [
+     "Gabungannya menjadi lebih lunak.",
+     "Pegas sejajar tambahan memberi gaya pemulih lebih besar, bukan lebih kecil."
+    ],
+    [
+     "Konstanta gabungan bertambah.",
+     ""
+    ],
+    [
+     "Tiap pegas tetap menahan seluruh beban.",
+     "Itu terjadi pada susunan seri, bukan paralel."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Karena sejajar, konstanta dijumlahkan: dari tiga menjadi empat bagian yang sama. Akibatnya untuk beban sama turunnya menjadi tiga perempat, dan gaya tiap pegas turun dari sepertiga menjadi seperempat beban."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Pegas paralel",
+   "q": "Pembuat kasur berkata, \"Menambah pegas sejajar membuat tiap pegas bekerja lebih berat dan cepat rusak.\" Bagaimana menilainya untuk beban yang sama?",
+   "o": [
+    [
+     "Tepat, karena konstanta gabungannya naik",
+     "Gabungan yang lebih kaku membuat pemendekan lebih kecil, sehingga gaya tiap pegas turun."
+    ],
+    [
+     "Tepat, karena gaya diteruskan utuh",
+     "Penerusan gaya utuh adalah sifat susunan seri."
+    ],
+    [
+     "Keliru, gaya tiap pegas justru berkurang",
+     ""
+    ],
+    [
+     "Keliru, karena tiap pegas tidak menahan gaya",
+     "Setiap pegas tetap menahan sebagian beban."
+    ]
+   ],
+   "a": "C",
+   "e": "Beban terbagi ke lebih banyak pegas, jadi gaya dan pemendekan tiap pegas lebih kecil."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Dua pegas 200 N/m disusun paralel, lalu pasangan itu disambung seri dengan pegas 400 N/m, lalu diberi beban. Pilih semua yang benar.",
+   "o": [
+    [
+     "Konstanta seluruh susunan 800 N/m.",
+     "Menjumlahkan semua konstanta berlaku hanya bila semuanya sejajar."
+    ],
+    [
+     "Konstanta seluruh susunan 200 N/m.",
+     ""
+    ],
+    [
+     "Tiap pegas dalam pasangan menahan setengah beban.",
+     ""
+    ],
+    [
+     "Ketiga pegas menahan gaya yang sama.",
+     "Pasangan sejajar membagi beban, sedangkan pegas seri menahannya utuh."
+    ],
+    [
+     "Pegas 400 N/m menahan seluruh beban.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Pasangan paralel 400 N/m, seri dengan 400 N/m memberi 200 N/m."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Dua pegas 300 N/m sejajar, lalu disambung seri dengan pegas 200 N/m. Berapa konstanta gabungannya dalam N/m?",
+   "a": {
+    "accepted": [
+     "150",
+     "150 N/m"
+    ],
+    "numeric": 150,
+    "tolerance": 0.01
+   },
+   "e": "Pasangan 600 N/m; 1/k = 1/600 + 1/200 = 4/600, k = 150 N/m."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Susunan berisi dua pegas 300 N/m sejajar yang disambung seri dengan pegas 200 N/m, diberi beban 36 N. Pilih semua yang benar.",
+   "o": [
+    [
+     "Pegas 200 N/m bertambah 18 cm.",
+     ""
+    ],
+    [
+     "Pertambahan total 24 cm.",
+     ""
+    ],
+    [
+     "Pegas 200 N/m hanya menahan 12 N.",
+     "Pegas seri menahan seluruh beban, bukan dibagi tiga."
+    ],
+    [
+     "Pasangan sejajar bertambah 6 cm.",
+     ""
+    ],
+    [
+     "Pertambahan total sama dengan 6 cm.",
+     "Pertambahan bagian seri harus ditambahkan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pasangan 600 N/m: 36/600 = 0,06 m (6 cm). Pegas tunggal: 36/200 = 0,18 m (18 cm). Total 24 cm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Tiga pegas identik 600 N/m ingin memberi konstanta gabungan 400 N/m. Susunan mana yang tepat?",
+   "o": [
+    [
+     "Tiga sejajar",
+     "Hasilnya 1.800 N/m, jauh lebih kaku."
+    ],
+    [
+     "Dua sejajar, lalu seri dengan satu",
+     ""
+    ],
+    [
+     "Tiga seri",
+     "Hasilnya 200 N/m, terlalu lunak."
+    ],
+    [
+     "Dua seri, lalu sejajar dengan satu",
+     "Cabang seri 300 N/m ditambah 600 N/m memberi 900 N/m."
+    ]
+   ],
+   "a": "B",
+   "e": "Pasangan sejajar 1.200 N/m, seri dengan 600 N/m: 1/k = 1/1.200 + 1/600, k = 400 N/m."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Menambahkan satu pegas lagi secara seri akan mengurangi gaya yang ditahan setiap pegas pada beban yang sama.",
+   "a": "S",
+   "e": "Pada seri gaya diteruskan utuh, jadi tiap pegas tetap menahan beban yang sama; yang bertambah adalah pertambahan total."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Susunan campuran dan gaya tiap pegas",
+   "q": "Dua pegas 250 N/m disambung seri lalu diberi beban 20 N. Ani berkata tiap pegas menahan 10 N karena beban dibagi dua. Budi berkata tiap pegas menahan 20 N. Siapa yang benar? Buktikan dengan pertambahan panjangnya.",
+   "a": {
+    "model_answer": "Budi benar. Pada seri, gaya yang sama melewati tiap pegas, yaitu 20 N. Tiap pegas bertambah 20/250 = 0,08 m (8 cm), total 16 cm, sehingga gabungannya 125 N/m. Ani memakai aturan susunan paralel.",
+    "rubric": [
+     "Memilih Budi dan menyatakan gaya seri diteruskan utuh.",
+     "Menghitung pertambahan tiap pegas 8 cm.",
+     "Menyatakan total 16 cm atau k gabungan 125 N/m.",
+     "Menjelaskan bahwa pembagian 10 N hanya berlaku untuk susunan paralel."
+    ]
+   },
+   "e": "Gaya dibagi pada paralel; pada seri yang dijumlahkan adalah pertambahan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Merancang susunan dengan stok terbatas",
+   "q": "Tersedia tiga pegas 400 N/m. Susunan mana yang memberi konstanta 600 N/m?",
+   "o": [
+    [
+     "Tiga sejajar",
+     "Gabungannya 1.200 N/m, dua kali yang diminta."
+    ],
+    [
+     "Dua sejajar, lalu seri dengan satu",
+     "Gabungannya sekitar 267 N/m, terlalu lunak."
+    ],
+    [
+     "Dua seri, lalu sejajar dengan satu",
+     ""
+    ],
+    [
+     "Tiga seri",
+     "Gabungannya sekitar 133 N/m."
+    ]
+   ],
+   "a": "C",
+   "e": "Cabang seri 200 N/m ditambah cabang tunggal 400 N/m memberi 600 N/m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Merancang susunan dengan stok terbatas",
+   "q": "Dudukan mesin 90 N harus turun paling banyak 3 cm dan tiap pegas 1.000 N/m paling banyak menahan 25 N. Perancang berkata tiga pegas sejajar sudah cukup. Penilaian yang tepat?",
+   "o": [
+    [
+     "Cukup, turunnya tepat 3 cm",
+     "Batas turun terpenuhi, tetapi batas gaya tiap pegas dilanggar."
+    ],
+    [
+     "Cukup, karena tiap pegas menahan 30 N",
+     "30 N melewati batas 25 N."
+    ],
+    [
+     "Belum, pakai tiga pegas seri",
+     "Seri membuat tiap pegas menahan 90 N penuh."
+    ],
+    [
+     "Belum, tiap pegas menahan 30 N; pakai empat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tiga sejajar: turun 3 cm, gaya 30 N. Empat sejajar: turun 2,25 cm, gaya 22,5 N."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang susunan dengan stok terbatas",
+   "q": "Gerobak dorong diberi dudukan pegas untuk muatan 135 N. Tersedia pegas 300 N/m yang tiap buahnya paling banyak menahan 30 N. Muatan harus turun antara 6 dan 9 cm secara merata. Rancang susunannya dan buktikan bahwa kedua syarat dipenuhi.",
+   "a": {
+    "model_answer": "Pegas disusun sejajar. Syarat turun 135/(300n) antara 0,06 dan 0,09 m memberi n antara 5 dan 7. Syarat gaya 135/n ≤ 30 N memberi n ≥ 4,5. Jadi 5, 6, atau 7 pegas sejajar memenuhi, misalnya 6 pegas: k = 1.800 N/m, turun 7,5 cm, gaya 22,5 N.",
+    "rubric": [
+     "Memilih susunan sejajar dan menyebut jumlah pegasnya.",
+     "Menghitung konstanta gabungan dan turun dalam rentang 6 sampai 9 cm.",
+     "Memeriksa gaya tiap pegas tidak lebih dari 30 N.",
+     "Menjelaskan mengapa beban terbagi merata pada susunan itu."
+    ]
+   },
+   "e": "Jumlah pegas 5 sampai 7 memenuhi batas turun dan batas gaya sekaligus."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Energi pegas",
+   "q": "Periode adalah waktu yang diperlukan untuk satu getaran penuh.",
+   "a": "B",
+   "e": "Satu getaran penuh berarti benda kembali ke posisi dan arah gerak semula; waktunya disebut periode."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Energi pegas",
+   "q": "Simpangan pegas diubah dari 4 cm menjadi 12 cm, masih elastis. Bagaimana energi pegasnya?",
+   "o": [
+    [
+     "Tiga kali semula",
+     "Energi naik dengan kuadrat simpangan, bukan sebanding."
+    ],
+    [
+     "Sembilan kali semula",
+     ""
+    ],
+    [
+     "Enam kali semula",
+     "Kuadrat tiga adalah sembilan, bukan dua kali tiga."
+    ],
+    [
+     "Tetap sama",
+     "Pegas yang ditarik lebih jauh menyimpan energi lebih banyak."
+    ]
+   ],
+   "a": "B",
+   "e": "Eₚ = ½kx², simpangan tiga kali memberi energi 3² = 9 kali."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi pegas",
+   "q": "Pegas 600 N/m ditekan 8 cm. Berapa energi pegasnya dalam J?",
+   "a": {
+    "accepted": [
+     "1,92",
+     "1.92",
+     "1,92 J"
+    ],
+    "numeric": 1.92,
+    "tolerance": 0.01
+   },
+   "e": "Eₚ = ½ × 600 × 0,08² = 1,92 J."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Energi pegas",
+   "q": "Pegas 200 N/m menyimpan energi 0,36 J. Berapa simpangannya?",
+   "o": [
+    [
+     "6 cm",
+     ""
+    ],
+    [
+     "0,18 cm",
+     "Energi dibagi konstanta, tanpa faktor dua dan tanpa diakarkan."
+    ],
+    [
+     "4,2 cm",
+     "Faktor dua hilang saat menyusun ulang persamaan energi."
+    ],
+    [
+     "0,36 cm",
+     "Nilai x² = 0,0036 m² dipakai langsung sebagai x, tanpa diakarkan."
+    ]
+   ],
+   "a": "A",
+   "e": "x = √(2E/k) = √(0,72/200) = 0,06 m = 6 cm."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Energi pegas",
+   "q": "Gaya pegas sebanding dengan simpangan dan konstantanya 500 N/m. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Energi pada 4 cm adalah 0,4 J.",
+     ""
+    ],
+    [
+     "Energi pada 4 cm adalah 20 N dikali 0,04 m.",
+     "Gaya berubah dari nol, jadi energi adalah luas segitiga, bukan persegi."
+    ],
+    [
+     "Energi pada 8 cm adalah 1,6 J.",
+     ""
+    ],
+    [
+     "Simpangan dua kali membuat energi dua kali.",
+     "Energi sebanding dengan kuadrat simpangan."
+    ],
+    [
+     "Simpangan dua kali membuat gaya dua kali.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Luas segitiga di bawah grafik F–x adalah ½kx²."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Periode dan frekuensi",
+   "q": "Sebuah getaran berperiode 0,5 s. Berapa frekuensinya?",
+   "o": [
+    [
+     "0,5 Hz",
+     "Frekuensi adalah kebalikan periode, bukan sama dengannya."
+    ],
+    [
+     "5 Hz",
+     "Koma pada 0,5 hanya digeser, tidak dihitung kebalikannya."
+    ],
+    [
+     "2 Hz",
+     ""
+    ],
+    [
+     "3,14 Hz",
+     "Itu 2π dikali periode; rumus f = 1/T tidak memakai π."
+    ]
+   ],
+   "a": "C",
+   "e": "f = 1/T = 1/0,5 = 2 Hz."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Periode dan frekuensi",
+   "q": "Massa 1,8 kg bergetar pada pegas 20 N/m. Berapa periodenya dalam s (π = 3,14; dua angka desimal)?",
+   "a": {
+    "accepted": [
+     "1,88",
+     "1.88",
+     "1,88 s"
+    ],
+    "numeric": 1.884,
+    "tolerance": 0.01
+   },
+   "e": "T = 2π√(1,8/20) = 2 × 3,14 × 0,3 = 1,884 s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Periode dan frekuensi",
+   "q": "Massa 3 kg pada pegas bergetar dengan periode 2 s. Berapa konstanta pegasnya (π = 3,14)?",
+   "o": [
+    [
+     "Sekitar 9 N/m",
+     "2π dan periode sama-sama belum dikuadratkan."
+    ],
+    [
+     "Sekitar 59 N/m",
+     "Periode tidak dikuadratkan saat membagi."
+    ],
+    [
+     "Sekitar 118 N/m",
+     "Periode kuadrat tidak dipakai sebagai pembagi."
+    ],
+    [
+     "Sekitar 30 N/m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "k = 4π²m/T² = 4 × 9,86 × 3/4 ≈ 29,6 N/m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Periode dan frekuensi",
+   "q": "Data satu pegas: massa 2 kg memberi periode 0,90 s; massa 8 kg memberi 1,80 s. Berapa periode untuk massa 18 kg?",
+   "o": [
+    [
+     "8,10 s",
+     "Periode dianggap sebanding dengan massa; data menunjukkan sebanding dengan akarnya."
+    ],
+    [
+     "2,70 s",
+     ""
+    ],
+    [
+     "3,60 s",
+     "Periode digandakan sekali lagi, padahal pola itu berlaku untuk massa 32 kg, bukan 18 kg."
+    ],
+    [
+     "1,35 s",
+     "Periode 0,90 s hanya dikalikan 1,5. Faktor 1,5 membandingkan 18 kg dengan 8 kg, jadi pasangannya 1,80 s."
+    ]
+   ],
+   "a": "B",
+   "e": "T ∝ √m. Massa 9 kali dari 2 kg memberi periode 3 kali: 2,70 s."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Periode dan frekuensi",
+   "q": "Ayunan P bermassa 2 kg memakai pegas 18 N/m, ayunan Q bermassa 8 kg memakai pegas 72 N/m. Seorang siswa berkata Q pasti lebih lambat karena lebih berat. Nilailah dengan perhitungan.",
+   "a": {
+    "model_answer": "P: T = 2π√(2/18) ≈ 2,09 s. Q: T = 2π√(8/72) ≈ 2,09 s. Keduanya sama karena m/k sama. Massa yang lebih besar saja tidak cukup; pegasnya juga lebih kaku sebanding.",
+    "rubric": [
+     "Menghitung periode P sekitar 2,09 s.",
+     "Menghitung periode Q sekitar 2,09 s.",
+     "Menyimpulkan klaim keliru dengan perbandingan m/k.",
+     "Menjelaskan bahwa periode bergantung pada massa sekaligus konstanta pegas."
+    ]
+   },
+   "e": "Periode ditentukan oleh m/k, bukan oleh massa saja."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kelajuan dan perpindahan energi",
+   "q": "Periode getaran massa pada pegas tidak berubah bila simpangannya diperkecil, selama redaman kecil dan pegas elastis.",
+   "a": "B",
+   "e": "T = 2π√(m/k) tidak memuat simpangan."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kelajuan dan perpindahan energi",
+   "q": "Getaran beramplitudo 15 cm berperiode 1,5 s. Berapa kelajuan terbesarnya dalam m/s (π = 3,14; dua angka desimal)?",
+   "a": {
+    "accepted": [
+     "0,63",
+     "0.63",
+     "0,63 m/s"
+    ],
+    "numeric": 0.628,
+    "tolerance": 0.01
+   },
+   "e": "v = 2πA/T = 2 × 3,14 × 0,15/1,5 = 0,628 m/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kelajuan dan perpindahan energi",
+   "q": "Beban 0,4 kg pada pegas 160 N/m diberi simpangan 4 cm lalu dilepas. Berapa kelajuan terbesarnya?",
+   "o": [
+    [
+     "0,002 m/s",
+     "Simpangan dikalikan √(m/k), padahal yang dipakai √(k/m)."
+    ],
+    [
+     "16 m/s",
+     "Simpangan dikalikan k/m tanpa diakarkan."
+    ],
+    [
+     "0,8 m/s",
+     ""
+    ],
+    [
+     "80 m/s",
+     "Simpangan 4 cm dipakai sebagai 4 m."
+    ]
+   ],
+   "a": "C",
+   "e": "v = A√(k/m) = 0,04 × √400 = 0,8 m/s."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kelajuan dan perpindahan energi",
+   "q": "Pilih semua pernyataan yang benar tentang perpindahan energi pada massa dan pegas mendatar tanpa redaman.",
+   "o": [
+    [
+     "Di titik terjauh energi geraknya paling besar.",
+     "Benda berhenti sesaat di sana, sehingga energi geraknya nol."
+    ],
+    [
+     "Di titik setimbang kelajuannya terbesar.",
+     ""
+    ],
+    [
+     "Di titik terjauh gaya pemulihnya nol.",
+     "Gaya pemulih justru paling besar karena simpangannya paling jauh."
+    ],
+    [
+     "Di titik terjauh kelajuannya nol.",
+     ""
+    ],
+    [
+     "Di titik setimbang energi pegasnya paling kecil.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Energi berpindah antara pegas (terjauh) dan gerak (setimbang), sedang jumlahnya tetap."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kelajuan dan perpindahan energi",
+   "q": "Ayunan taman bermuatan 25 kg pada pegas 400 N/m. Kelajuan terbesarnya tidak boleh lebih dari 0,8 m/s. Operator ingin menarik 30 cm karena \"waktunya tetap, jadi aman\". Nilailah usul itu dan tentukan simpangan terbesar yang diperbolehkan.",
+   "a": {
+    "model_answer": "Periode T = 2π√(25/400) ≈ 1,57 s memang tidak berubah oleh simpangan. Tetapi v = A√(k/m) = 4A. Untuk A = 0,3 m, v = 1,2 m/s, melewati batas. Simpangan paling besar 0,2 m (20 cm). Periode tetap tidak berarti kelajuan tetap. Angka ini latihan, bukan panduan keselamatan.",
+    "rubric": [
+     "Menyatakan periode tidak bergantung pada simpangan.",
+     "Menghitung kelajuan 1,2 m/s pada simpangan 30 cm.",
+     "Menyimpulkan usul tidak memenuhi batas 0,8 m/s.",
+     "Menentukan simpangan terbesar 20 cm."
+    ]
+   },
+   "e": "Simpangan mengubah energi dan kelajuan walaupun periodenya tetap."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Grafik simpangan–waktu berbentuk kosinus dengan puncak 7 cm dan jarak antarpuncak 0,8 s. Pilih semua yang benar.",
+   "o": [
+    [
+     "Amplitudonya 7 cm.",
+     ""
+    ],
+    [
+     "Periodenya 0,4 s.",
+     "Setengah periode adalah jarak dari puncak ke lembah, bukan antarpuncak."
+    ],
+    [
+     "Amplitudonya 14 cm.",
+     "14 cm adalah jarak dari lembah ke puncak, yaitu dua kali amplitudo."
+    ],
+    [
+     "Periodenya 0,8 s.",
+     ""
+    ],
+    [
+     "Frekuensinya 1,25 Hz.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Puncak ke puncak adalah satu periode; puncak dari titik setimbang adalah amplitudo."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Puncak simpangan sebuah getaran tercatat pada 0,2 s; 0,9 s; dan 1,6 s. Berapa periodenya dalam s?",
+   "a": {
+    "accepted": [
+     "0,7",
+     "0.7",
+     "0,7 s"
+    ],
+    "numeric": 0.7,
+    "tolerance": 0.01
+   },
+   "e": "Selisih dua puncak berurutan: 0,9 − 0,2 = 0,7 s."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Beban pada pegas mendatar tercatat simpangannya (t; x): (0; 8 cm), (0,5 s; 0), (1,0 s; −8 cm), (1,5 s; 0), (2,0 s; 8 cm). Pilih semua yang benar.",
+   "o": [
+    [
+     "Pada 2,0 s kelajuannya terbesar.",
+     "Saat itu simpangannya terjauh, sehingga benda berhenti sesaat."
+    ],
+    [
+     "Pada 1,0 s benda berhenti sesaat.",
+     ""
+    ],
+    [
+     "Pada 1,5 s energi pegasnya terbesar.",
+     "Pada 1,5 s benda di titik setimbang, sehingga energi pegasnya paling kecil."
+    ],
+    [
+     "Pada 0,5 s kelajuannya terbesar.",
+     ""
+    ],
+    [
+     "Periodenya 2,0 s.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Benda berhenti di simpangan terjauh dan tercepat di titik setimbang."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Pegas dan massa sama. Grafik A beramplitudo 3 cm, grafik B 6 cm, keduanya berperiode 1 s. Perbandingan mana yang tepat?",
+   "o": [
+    [
+     "B: kelajuan terbesar dua kali, energi empat kali",
+     ""
+    ],
+    [
+     "B: periode dua kali, energi dua kali",
+     "Periode kedua grafik sama, dan energi naik dengan kuadrat amplitudo."
+    ],
+    [
+     "B: kelajuan terbesar sama, energi empat kali",
+     "Lintasan yang dua kali ditempuh pada waktu sama butuh kelajuan lebih besar."
+    ],
+    [
+     "B: kelajuan terbesar empat kali, energi dua kali",
+     "Kelajuan sebanding amplitudo dan energi sebanding kuadratnya, bukan sebaliknya."
+    ]
+   ],
+   "a": "A",
+   "e": "v ∝ A dan E ∝ A² pada pegas yang sama."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Grafik memperlihatkan amplitudo yang mengecil tetapi jarak antarpuncaknya tetap. Itu berarti periodenya juga mengecil.",
+   "a": "S",
+   "e": "Periode dibaca dari jarak antarpuncak, yang tetap. Yang berkurang adalah amplitudo dan energinya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca grafik simpangan–waktu",
+   "q": "Getaran berpuncak 10 cm, 8 cm, lalu 6,4 cm dengan jarak antarpuncak selalu 1,1 s. Siswa berkata, \"Rumus periode tidak berlaku karena amplitudonya turun.\" Penilaian yang tepat?",
+   "o": [
+    [
+     "Tepat, periodenya ikut turun",
+     "Data jarak antarpuncak tidak berubah."
+    ],
+    [
+     "Tepat, periode berbanding lurus amplitudo",
+     "T = 2π√(m/k) tidak memuat amplitudo."
+    ],
+    [
+     "Keliru, periode tetap 1,1 s; yang berkurang energinya",
+     ""
+    ],
+    [
+     "Keliru, amplitudonya sebenarnya tetap",
+     "Puncaknya jelas turun dari 10 ke 6,4 cm."
+    ]
+   ],
+   "a": "C",
+   "e": "Redaman kecil menurunkan amplitudo dan energi, sedangkan periode hampir tetap."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai atau merancang ayunan",
+   "q": "Ayunan bermassa 5 kg harus berperiode 1,0 sampai 1,2 s. Pegas mana yang memenuhi?",
+   "o": [
+    [
+     "100 N/m",
+     "Periodenya sekitar 1,40 s, terlalu lama."
+    ],
+    [
+     "250 N/m",
+     "Periodenya sekitar 0,89 s, terlalu singkat."
+    ],
+    [
+     "400 N/m",
+     "Periodenya sekitar 0,70 s, jauh di bawah batas."
+    ],
+    [
+     "150 N/m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "T = 2π√(5/150) ≈ 1,15 s, berada di dalam rentang."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai atau merancang ayunan",
+   "q": "Kursi pijat 16 kg pada pegas 256 N/m bergetar dengan amplitudo 10 cm, padahal kelajuan terbesarnya tidak boleh lebih dari 0,3 m/s. Perubahan apa yang memenuhi tanpa mengubah periode?",
+   "o": [
+    [
+     "Pegas diganti yang lebih lunak",
+     "Mengganti pegas mengubah periode, yang diminta tetap."
+    ],
+    [
+     "Amplitudo diturunkan menjadi 7 cm",
+     ""
+    ],
+    [
+     "Massa ditambah 4 kg",
+     "Periode bergantung pada akar m/k, jadi massa yang bertambah membuat periodenya lebih panjang, padahal periode diminta tetap."
+    ],
+    [
+     "Amplitudo dinaikkan menjadi 12 cm",
+     "Kelajuan naik sebanding amplitudo, sehingga makin melampaui batas."
+    ]
+   ],
+   "a": "B",
+   "e": "v = A√(k/m) = 4A. Batas 0,3 m/s memberi A ≤ 7,5 cm, dan periode tidak bergantung pada A."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang ayunan",
+   "q": "Kamu merancang satu model ayunan berpegas untuk boneka bermassa total 5 kg dan 12 kg. Periode tiap ayunan 1,5 sampai 1,8 s dan kelajuan terbesarnya 0,2 sampai 0,3 m/s. Pegas tersedia 75 N/m dan 180 N/m, simpangan bisa 4, 6, atau 9 cm. Rancang dan buktikan.",
+   "a": {
+    "model_answer": "Boneka 5 kg: pegas 75 N/m, T = 2π√(5/75) ≈ 1,62 s. Boneka 12 kg: pegas 180 N/m, T ≈ 1,62 s. Periode keduanya sama, sehingga v = 2πA/T: 6 cm memberi 0,23 m/s; 4 cm memberi 0,15 m/s (terlalu kecil) dan 9 cm memberi 0,35 m/s (terlalu besar). Jadi simpangan 6 cm untuk keduanya.",
+    "rubric": [
+     "Memasangkan pegas 75 N/m dengan 5 kg dan 180 N/m dengan 12 kg lewat perhitungan periode.",
+     "Menghitung kelajuan terbesar pada simpangan yang dipilih.",
+     "Menolak 4 cm dan 9 cm dengan angka kelajuannya.",
+     "Menyimpulkan rancangan yang memenuhi kedua batas untuk kedua massa."
+    ]
+   },
+   "e": "Periode diatur pegas terhadap massa, sedangkan kelajuan diatur simpangan."
+  }
+ ]
+}

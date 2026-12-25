@@ -1,0 +1,219 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa gaya saja tidak cukup untuk membandingkan kawat?",
+     "p": [
+      "Gaya 200 N terasa ringan bagi batang besi tebal, tetapi bisa memutuskan benang halus. Yang dirasakan bahan bukan gaya seluruhnya, melainkan gaya pada tiap bagian penampangnya. Itu sebabnya kita membagi gaya dengan luas menjadi tegangan.",
+      "Dengan tegangan, kawat tebal dan tipis bisa dibandingkan secara adil: tegangan yang sama berarti setiap bagian penampang menerima beban yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa pertambahan panjang dibagi panjang awal?",
+     "p": [
+      "Kawat panjang tersusun dari lebih banyak potongan yang masing-masing meregang sedikit. Kalau setiap potongan sepanjang satu meter bertambah 1 mm, kawat dua meter bertambah 2 mm, padahal keadaan bahannya sama.",
+      "Membagi pertambahan dengan panjang awal membuang pengaruh panjang itu. Hasilnya, regangan, hanya menceritakan seberapa jauh bahan ditarik dari keadaan semula."
+     ]
+    },
+    {
+     "h": "Mengapa modulus Young milik bahan?",
+     "p": [
+      "Di daerah elastis, tegangan sebanding dengan regangan. Perbandingannya sama untuk kawat pendek atau panjang, tipis atau tebal, asalkan bahannya sama. Nilai tetap itulah modulus Young.",
+      "Karena itu modulus bisa dicatat dalam tabel bahan, sedangkan pertambahan panjang harus dihitung ulang untuk setiap ukuran benda."
+     ]
+    },
+    {
+     "h": "Mengapa kaku belum berarti kuat?",
+     "p": [
+      "Kekakuan menjawab seberapa sedikit bahan meregang untuk tegangan tertentu. Kekuatan menjawab tegangan terbesar yang bisa ditahan sebelum rusak atau putus. Keduanya dibaca dari bagian grafik yang berbeda.",
+      "Sebuah bahan bisa sangat kaku tetapi rapuh, dan bahan lain lentur tetapi baru putus setelah meregang jauh. Pemilihan bahan untuk struktur dibahas di modul Struktur dan material."
+     ]
+    },
+    {
+     "h": "Apa yang terjadi setelah batas elastis?",
+     "p": [
+      "Sampai batas elastis, kawat kembali ke panjang semula setelah beban dilepas. Sesudahnya susunan dalam bahan bergeser secara menetap, sehingga sebagian pertambahan tertinggal.",
+      "Di daerah itu E = σ/ε tidak lagi berlaku. Kalau data tarikan sudah tidak sebanding, jangan memakai titik itu untuk menghitung modulus."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tali jemuran kawat baja (200 GPa) sepanjang 4 m dengan luas 2 mm² ditarik 160 N. Berapa mulurnya?",
+     "steps": [
+      "Tegangan: σ = 160/(2 × 10⁻⁶) = 80 MPa.",
+      "Regangan: ε = 80 MPa / 200 GPa = 0,0004.",
+      "Mulur: ΔL = ε × L₀ = 0,0004 × 4 m = 1,6 mm."
+     ],
+     "ans": "1,6 mm"
+    },
+    {
+     "q": "Sebuah kawat 1,2 m berluas 0,8 mm² mulur 0,6 mm saat ditarik 80 N. Tentukan modulus Youngnya.",
+     "steps": [
+      "Tegangan: σ = 80/(0,8 × 10⁻⁶) = 100 MPa.",
+      "Regangan: ε = 0,6 mm / 1.200 mm = 0,0005.",
+      "Modulus: E = σ/ε = 100 MPa / 0,0005 = 200 GPa."
+     ],
+     "ans": "200 GPa"
+    },
+    {
+     "q": "Batang gantungan aluminium (70 GPa) boleh mulur paling banyak 1 mm. Panjangnya 1,4 m dan bebannya 700 N. Berapa luas paling kecil?",
+     "steps": [
+      "Regangan paling besar: ε = 1 mm / 1.400 mm.",
+      "Tegangan paling besar: σ = 70 GPa × ε = 50 MPa.",
+      "Luas paling kecil: A = F/σ = 700/50 = 14 mm²."
+     ],
+     "ans": "14 mm²"
+    }
+   ],
+   "life": "Kabel jembatan gantung desa dan kawat penahan tiang bendera dirancang supaya tegangannya jauh di bawah batas elastis. Dengan begitu panjangnya kembali seperti semula setelah angin atau orang lewat. Petugas memeriksa apakah kabel bertambah panjang secara menetap, tanda bahwa bebannya pernah terlalu besar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pegas seri lebih lunak?",
+     "p": [
+      "Pada susunan seri, gaya yang menarik ujung bawah diteruskan lewat pegas atas. Setiap pegas merasakan gaya yang sama besar dan bertambah panjang sendiri-sendiri.",
+      "Pertambahan semua pegas dijumlahkan, sehingga untuk gaya yang sama susunan ini memanjang lebih jauh daripada satu pegas. Makin jauh memanjang pada gaya sama berarti makin lunak."
+     ]
+    },
+    {
+     "h": "Mengapa pegas paralel lebih kaku?",
+     "p": [
+      "Pada susunan paralel, benda ditahan beberapa pegas sekaligus yang bertambah sama panjang. Setiap pegas memberi gaya sendiri, dan gaya-gaya itu dijumlahkan.",
+      "Untuk menurunkan benda sejauh yang sama diperlukan gaya lebih besar. Itu arti konstanta gabungan yang lebih besar."
+     ]
+    },
+    {
+     "h": "Mengapa beban harus seimbang di kedua ujung bangku?",
+     "p": [
+      "Turun tiap sisi adalah beban sisi itu dibagi konstanta sisi itu. Bila bebannya berbeda, konstanta kedua sisi harus berbeda dalam perbandingan yang sama agar turunnya sama.",
+      "Menyamakan pegas di kedua sisi justru membuat sisi yang lebih berat turun lebih jauh, sehingga bangku miring."
+     ]
+    },
+    {
+     "h": "Mengapa batas gaya tiap pegas perlu dicek terpisah?",
+     "p": [
+      "Susunan bisa menghasilkan turun yang tepat, tetapi setiap pegas menahan gaya terlalu besar dan cepat rusak. Konstanta gabungan tidak menceritakan hal itu.",
+      "Pada susunan paralel, gaya dibagi jumlah pegas. Pada susunan seri, tiap pegas menahan seluruh gaya sisi itu."
+     ]
+    },
+    {
+     "h": "Apa hubungan pegas dengan kawat?",
+     "p": [
+      "Kawat elastis juga pegas. Dari σ = Eε diperoleh F = (EA/L₀) × ΔL, jadi konstanta kawat adalah k = EA/L₀.",
+      "Itu sebabnya kawat yang dipotong separuh menjadi dua kali lebih kaku, sedangkan modulus Youngnya tetap."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dua pegas 240 N/m disusun seri menahan beban 18 N. Berapa turunnya?",
+     "steps": [
+      "Konstanta gabungan seri: k = 240/2 = 120 N/m.",
+      "Turun: x = F/k = 18/120 = 0,15 m.",
+      "Periksa: tiap pegas menahan 18 N dan bertambah 7,5 cm."
+     ],
+     "ans": "15 cm"
+    },
+    {
+     "q": "Meja ditopang empat pegas 500 N/m sejajar dan diberi beban 80 N. Tentukan turun dan gaya tiap pegas.",
+     "steps": [
+      "Konstanta gabungan: k = 4 × 500 = 2.000 N/m.",
+      "Turun: x = 80/2.000 = 0,04 m.",
+      "Gaya tiap pegas: 80/4 = 20 N, sama dengan 500 × 0,04."
+     ],
+     "ans": "4 cm, 20 N per pegas"
+    },
+    {
+     "q": "Dua pegas 300 N/m sejajar lalu disambung seri dengan satu pegas 300 N/m. Beban 12 N. Berapa total turunnya?",
+     "steps": [
+      "Pasangan sejajar: 600 N/m.",
+      "Seri dengan 300 N/m: 1/k = 1/600 + 1/300, k = 200 N/m.",
+      "Turun: 12/200 = 0,06 m."
+     ],
+     "ans": "6 cm"
+    }
+   ],
+   "life": "Sadel sepeda, jok motor, dan kasur pegas memakai banyak pegas berjajar supaya beban terbagi dan tiap pegas tidak terlalu tertekan. Bengkel bisa memperkeras suspensi dengan pegas yang konstantanya lebih besar, bukan dengan menyambung pegas secara berurutan."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa energi pegas memakai setengah?",
+     "p": [
+      "Gaya pegas tidak tetap. Saat mulai ditarik gayanya nol, lalu naik sebanding simpangan sampai kx.",
+      "Usaha yang tersimpan adalah gaya rata-rata dikali simpangan, yaitu ½kx × x = ½kx². Pada grafik F terhadap x, itu luas segitiga di bawah garis."
+     ]
+    },
+    {
+     "h": "Mengapa kelajuan terbesar di titik setimbang?",
+     "p": [
+      "Lihat dulu pegas mendatar. Di titik terjauh benda diam sesaat dan seluruh energi tersimpan di pegas. Saat bergerak menuju titik setimbang, energi pegas berkurang dan energi gerak bertambah.",
+      "Di titik setimbang energi yang tersimpan paling kecil, sehingga energi geraknya paling besar. Pada pegas tergantung polanya sama, asalkan simpangan diukur dari titik setimbang."
+     ]
+    },
+    {
+     "h": "Mengapa periode tidak bergantung simpangan?",
+     "p": [
+      "Simpangan dua kali memberi gaya pemulih dua kali, sehingga percepatan dan kelajuannya juga dua kali. Jarak yang harus ditempuh dua kali, tetapi ditempuh dua kali lebih cepat.",
+      "Akibatnya waktu satu getaran sama. Ini berlaku selama pegas elastis dan redamannya kecil."
+     ]
+    },
+    {
+     "h": "Mengapa massa memperlambat getaran dan pegas mempercepatnya?",
+     "p": [
+      "Massa yang besar lebih sulit diubah geraknya, sehingga periodenya panjang. Pegas yang kaku memberi gaya pemulih besar, sehingga periodenya pendek.",
+      "Keduanya muncul sebagai perbandingan m/k di dalam akar. Massa dan konstanta yang naik bersama dalam perbandingan sama tidak mengubah periode."
+     ]
+    },
+    {
+     "h": "Apa batas model ini?",
+     "p": [
+      "Model ini menganggap pegas ringan, gesekan kecil, dan simpangan masih di daerah elastis. Pada ayunan yang tergantung, pegas sudah meregang di titik setimbang. Jadi x diukur dari titik itu, gaya pemulih adalah resultan gaya pegas dan berat, dan ½kx² adalah energi getaran (energi pegas bersama energi gravitasi). Ayunan sungguhan perlahan berhenti karena gesekan udara dan gesekan dalam pegas.",
+      "Sebagai pengayaan, bandul sederhana juga memiliki periode yang hampir tidak bergantung pada simpangan kecil, tetapi rumusnya berbeda dan tidak dibahas di sini."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Beban 1,5 kg pada pegas 60 N/m ditarik 5 cm. Tentukan periode dan kelajuan terbesarnya (π = 3,14).",
+     "steps": [
+      "Periode: T = 2π√(1,5/60) = 6,28 × 0,158 = 0,99 s.",
+      "Kelajuan: v = 2πA/T = 6,28 × 0,05 / 0,993 = 0,32 m/s."
+     ],
+     "ans": "T ≈ 0,99 s dan v ≈ 0,32 m/s"
+    },
+    {
+     "q": "Pegas mendatar 320 N/m ditarik 15 cm. Berapa energinya, dan berapa kelajuan terbesar beban 0,8 kg yang dilepas dari sana?",
+     "steps": [
+      "Energi: ½ × 320 × 0,15² = 3,6 J.",
+      "Seluruh energi menjadi energi gerak di titik setimbang: ½ × 0,8 × v² = 3,6.",
+      "v = √9 = 3 m/s."
+     ],
+     "ans": "3,6 J dan 3 m/s"
+    },
+    {
+     "q": "Sebuah getaran bermassa 0,6 kg menyelesaikan 20 getaran dalam 12 s. Berapa periode dan konstanta pegasnya (π = 3,14)?",
+     "steps": [
+      "Periode: T = 12/20 = 0,6 s.",
+      "k = 4π²m/T² = 4 × 9,86 × 0,6 / 0,36.",
+      "k ≈ 66 N/m."
+     ],
+     "ans": "T = 0,6 s dan k ≈ 66 N/m"
+    },
+    {
+     "q": "Pistol mainan memakai pegas mendatar yang memendek 4 cm saat ditekan 10 N. Berapa energinya pada pemendekan 4 cm dan 8 cm?",
+     "steps": [
+      "Konstanta: k = 10/0,04 = 250 N/m.",
+      "Pada 4 cm: ½ × 250 × 0,04² = 0,20 J.",
+      "Pada 8 cm: ½ × 250 × 0,08² = 0,80 J, empat kali, bukan dua kali."
+     ],
+     "ans": "0,20 J dan 0,80 J"
+    }
+   ],
+   "life": "Shockbreaker motor, ayunan bayi berpegas, dan timbangan gantung di pasar bergetar setelah diberi beban. Peredam membuat getarannya cepat berhenti. Pedagang menunggu jarum timbangan diam sebelum membaca, karena selama bergetar pembacaannya berubah-ubah."
+  }
+ ]
+}

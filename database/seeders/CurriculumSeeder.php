@@ -38,6 +38,42 @@ class CurriculumSeeder extends Seeder
                 'Memprediksi kecepatan dan membandingkan energi kinetik sebelum dan sesudah tumbukan.',
             ],
         ],
+        'S11-02' => [
+            'slug' => 's11-02-dinamika-rotasi',
+            'file' => 'resources/nyakola-sains-11/dinamika-rotasi.html',
+            'subtitle' => 'Selidiki momen gaya, momen inersia, dan momentum sudut lewat palang, dudukan putar, dan penari.',
+            'hook' => 'Mengapa gaya yang sama kadang memutar benda dan kadang tidak?',
+            'summary' => 'Hitung momen gaya, nilai data roda, lalu atur putaran penari dengan dua batas sekaligus.',
+            'goals' => [
+                'Menghitung momen gaya dan arah putar.',
+                'Menyimpulkan sebaran massa dari data momen gaya dan percepatan sudut.',
+                'Memprediksi perubahan kecepatan sudut saat momentum sudut kekal.',
+            ],
+        ],
+        'S11-03' => [
+            'slug' => 's11-03-elastisitas',
+            'file' => 'resources/nyakola-sains-11/elastisitas.html',
+            'subtitle' => 'Tegangan, pegas, dan getaran.',
+            'hook' => 'Mengapa kawat, pegas, dan ayunan kembali ke bentuk semula, dan kapan tidak lagi?',
+            'summary' => 'Hitung modulus Young dari data tarikan, rancang susunan pegas untuk bangku taman, dan setel ayunan berpegas dari periode dan kelajuannya.',
+            'goals' => [
+                'Menghitung tegangan, regangan, dan modulus Young, lalu mengenali bahan.',
+                'Merancang susunan pegas yang memenuhi batas turun dan batas gaya.',
+                'Memprediksi periode dan kelajuan terbesar getaran massa pada pegas.',
+            ],
+        ],
+        'S11-04' => [
+            'slug' => 's11-04-fluida-statis-dan-dinamis',
+            'file' => 'resources/nyakola-sains-11/fluida-statis-dinamis.html',
+            'subtitle' => 'Tekanan, gaya apung, dan aliran.',
+            'hook' => 'Mengapa air bisa menekan, mengangkat, dan mengisap tanpa mesin?',
+            'summary' => 'Periksa tekanan keran dari tandon, uji kerajinan logam dengan penimbangan di cairan, dan rancang pipa berleher yang mengisap pupuk cair.',
+            'goals' => [
+                'Menghitung tekanan zat cair dari kedalaman dan memakai hukum Pascal.',
+                'Menyimpulkan massa jenis benda dari penimbangan di udara dan di cairan.',
+                'Merancang pipa berleher yang memenuhi batas debit, kelajuan, dan tekanan.',
+            ],
+        ],
         'M11-01' => [
             'slug' => 'm11-01-komposisi-dan-invers-fungsi',
             'file' => 'resources/nyakola-matematika-11/komposisi-dan-invers-fungsi.html',
@@ -407,9 +443,6 @@ class CurriculumSeeder extends Seeder
      */
     public const RESERVED = [
         // Gelombang 1
-        'S11-02' => 'Dinamika Rotasi',
-        'S11-03' => 'Elastisitas',
-        'S11-04' => 'Fluida Statis dan Dinamis',
         'M12-01' => 'Limit Fungsi',
         'T12-06' => 'Sistem Tertanam (Embedded Systems)',
         // Gelombang 3
@@ -418,7 +451,7 @@ class CurriculumSeeder extends Seeder
 
     /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
     private const STRICT_PACKAGES = [
-        'S11-01',
+        'S11-01', 'S11-02', 'S11-03', 'S11-04',
         'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
         'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
     ];

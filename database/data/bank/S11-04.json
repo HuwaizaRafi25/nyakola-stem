@@ -1,0 +1,1647 @@
+{
+ "module": "S11-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tekanan terhadap kedalaman",
+   "q": "Pada zat cair diam yang sama, dua titik di kedalaman yang sama memiliki tekanan yang sama, apa pun bentuk wadahnya.",
+   "a": "B",
+   "e": "p = ρgh hanya memuat massa jenis, g, dan kedalaman. Bentuk wadah tidak ikut."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tekanan terhadap kedalaman",
+   "q": "Seekor ikan turun dari kedalaman 1 m ke 3 m di kolam air tawar. Bagaimana tekanan air (terhadap udara luar) padanya?",
+   "o": [
+    [
+     "Tetap, karena airnya sama",
+     "Massa jenisnya memang sama, tetapi kedalaman dalam rumus berubah."
+    ],
+    [
+     "Menjadi tiga kali semula",
+     ""
+    ],
+    [
+     "Menjadi dua kali semula",
+     "Selisih kedalaman 2 m dibaca sebagai pengali, padahal perbandingannya 3 banding 1."
+    ],
+    [
+     "Menjadi sembilan kali semula",
+     "Tekanan sebanding dengan kedalaman, bukan dengan kuadratnya."
+    ]
+   ],
+   "a": "B",
+   "e": "p = ρgh sebanding dengan h. Kedalaman tiga kali memberi tekanan tiga kali."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tekanan terhadap kedalaman",
+   "q": "Berapa tekanan air terhadap udara luar di dasar bak setinggi 0,8 m yang penuh (ρ = 1.000 kg/m³, g = 10 m/s²)? Jawab dalam kPa.",
+   "a": {
+    "accepted": [
+     "8",
+     "8 kPa"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "p = 1.000 × 10 × 0,8 = 8.000 Pa = 8 kPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tekanan terhadap kedalaman",
+   "q": "Alat ukur di dasar tangki minyak (800 kg/m³) membaca 24 kPa (g = 10 m/s²). Berapa tinggi minyak di atas alat itu?",
+   "o": [
+    [
+     "2,4 m",
+     "Massa jenis air dipakai, padahal cairannya minyak."
+    ],
+    [
+     "30 m",
+     "Percepatan gravitasi belum ikut membagi."
+    ],
+    [
+     "3 m",
+     ""
+    ],
+    [
+     "0,3 m",
+     "Pengubahan kilopascal ke pascal meleset sepuluh kali."
+    ]
+   ],
+   "a": "C",
+   "e": "h = p/(ρg) = 24.000/(800 × 10) = 3 m."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tekanan terhadap kedalaman",
+   "q": "Tiga bejana berbentuk berbeda berisi air sampai tinggi yang sama, 30 cm, dengan luas alas yang sama. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Berat air di ketiganya boleh berbeda.",
+     ""
+    ],
+    [
+     "Bejana yang airnya paling banyak menekan alasnya paling kuat.",
+     "Gaya pada alas adalah tekanan dikali luas, dan keduanya sama di ketiga bejana."
+    ],
+    [
+     "Bejana yang mulutnya sempit memiliki tekanan dasar paling kecil.",
+     "Lebar mulut tidak muncul dalam p = ρgh."
+    ],
+    [
+     "Tekanan di dasar ketiganya sama.",
+     ""
+    ],
+    [
+     "Gaya air pada ketiga alas sama.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "p = 1.000 × 10 × 0,3 = 3 kPa di semua dasar, sehingga gaya F = pA juga sama walaupun berat airnya berbeda. Dinding yang miring ikut menahan selisihnya."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tekanan mutlak dan terhadap udara luar",
+   "q": "Alat ukur tekanan ban yang menunjuk nol berarti tekanan mutlak di dalam ban juga nol.",
+   "a": "S",
+   "e": "Alat itu membaca selisih terhadap udara luar. Nol berarti sama dengan udara luar, sekitar 100 kPa mutlak."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tekanan mutlak dan terhadap udara luar",
+   "q": "Sebuah alat ukur biasa di dalam sumur membaca 45 kPa. Udara luar 100 kPa. Berapa tekanan mutlaknya dalam kPa?",
+   "a": {
+    "accepted": [
+     "145",
+     "145 kPa"
+    ],
+    "numeric": 145,
+    "tolerance": 0.01
+   },
+   "e": "Tekanan mutlak = udara luar + bacaan alat = 100 + 45 = 145 kPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tekanan mutlak dan terhadap udara luar",
+   "q": "Di kedalaman air tawar berapa tekanan mutlaknya dua kali tekanan udara luar 100 kPa (g = 10 m/s²)?",
+   "o": [
+    [
+     "20 m",
+     "Seluruh tekanan mutlak 200 kPa dianggap berasal dari air."
+    ],
+    [
+     "5 m",
+     "Tambahan tekanan dibagi dua tanpa alasan."
+    ],
+    [
+     "1 m",
+     "Pengubahan kilopascal ke pascal meleset sepuluh kali."
+    ],
+    [
+     "10 m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Air harus menambah 100 kPa: h = 100.000/(1.000 × 10) = 10 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Tekanan mutlak dan terhadap udara luar",
+   "q": "Sebuah alat ukur di puncak pipa membaca −15 kPa terhadap udara luar 100 kPa. Penjelasan mana yang tepat?",
+   "o": [
+    [
+     "Tekanan mutlak di titik itu 85 kPa, lebih rendah daripada udara luar",
+     ""
+    ],
+    [
+     "Tekanan mutlaknya 115 kPa karena angkanya negatif berarti arah terbalik",
+     "Tanda minus berarti di bawah udara luar, jadi dikurangkan."
+    ],
+    [
+     "Alatnya rusak, karena tekanan tidak mungkin negatif",
+     "Yang tidak mungkin negatif adalah tekanan mutlak; alat ini membaca selisih."
+    ],
+    [
+     "Tekanan mutlaknya −15 kPa",
+     "Bacaan selisih belum ditambah tekanan udara luar."
+    ]
+   ],
+   "a": "A",
+   "e": "p mutlak = 100 + (−15) = 85 kPa, masih positif."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Tekanan mutlak dan terhadap udara luar",
+   "q": "Dua siswa membaca tekanan di dasar kolam 2 m. Rina menulis 20 kPa, Dodi menulis 120 kPa (udara luar 100 kPa, g = 10 m/s²). Guru berkata keduanya bisa benar. Jelaskan dengan perhitungan.",
+   "a": {
+    "model_answer": "Tekanan air: ρgh = 1.000 × 10 × 2 = 20.000 Pa = 20 kPa. Itu tekanan terhadap udara luar (yang dibaca alat ukur biasa), seperti jawaban Rina. Tekanan mutlak menambahkan udara luar: 100 + 20 = 120 kPa, seperti jawaban Dodi. Keduanya benar asal jenis tekanannya disebut.",
+    "rubric": [
+     "Menghitung tekanan air 20 kPa dari ρgh.",
+     "Menyebut bahwa 20 kPa adalah tekanan terhadap udara luar.",
+     "Menjumlahkan udara luar sehingga tekanan mutlaknya 120 kPa.",
+     "Menyimpulkan bahwa jenis tekanan harus disebut."
+    ]
+   },
+   "e": "Selalu nyatakan acuannya: udara luar atau ruang hampa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hukum Pascal",
+   "q": "Mengapa gaya pada pengisap besar dongkrak bisa jauh lebih besar daripada gaya tanganmu?",
+   "o": [
+    [
+     "Tekanan diteruskan sama, lalu bekerja pada luas yang lebih besar",
+     ""
+    ],
+    [
+     "Zat cair menambah energi pada setiap dorongan",
+     "Zat cair tidak memberi energi; jarak geser pengisap besar lebih pendek."
+    ],
+    [
+     "Tekanan di pengisap besar lebih tinggi",
+     "Pada tinggi yang sama tekanannya sama di kedua pengisap."
+    ],
+    [
+     "Zat cair di pengisap besar lebih berat sehingga mendorong lebih kuat",
+     "Berat zat cair bukan sumber gaya lipat itu; yang berperan luas pengisap."
+    ]
+   ],
+   "a": "A",
+   "e": "F = pA. Tekanan sama pada luas lebih besar memberi gaya lebih besar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Pascal",
+   "q": "Pengisap kecil 3 cm² didorong 90 N. Berapa gaya pada pengisap besar 60 cm² yang sama tinggi? Jawab dalam N.",
+   "a": {
+    "accepted": [
+     "1800",
+     "1.800",
+     "1800 N",
+     "1.800 N"
+    ],
+    "numeric": 1800,
+    "tolerance": 0.01
+   },
+   "e": "F₂ = 90 × 60/3 = 1.800 N."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Pascal",
+   "q": "Pengungkit hidrolik harus menghasilkan 4.000 N dari dorongan 160 N. Pengisap kecilnya 8 cm². Berapa luas pengisap besar paling kecil?",
+   "o": [
+    [
+     "25 cm²",
+     "Angka 25 adalah perbandingan gaya, belum dikalikan luas kecil."
+    ],
+    [
+     "0,32 cm²",
+     "Perbandingan gaya terbalik, sehingga pengisap besar malah lebih sempit daripada pengisap kecil."
+    ],
+    [
+     "200 cm²",
+     ""
+    ],
+    [
+     "500 cm²",
+     "Gaya besar dibagi luas kecil; itu tekanan per cm², belum dibandingkan dengan gaya dorongan."
+    ]
+   ],
+   "a": "C",
+   "e": "A₂ = A₁ × F₂/F₁ = 8 × 4.000/160 = 200 cm²."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Pascal",
+   "q": "Dongkrak ideal memiliki luas pengisap 2 cm² dan 50 cm². Pengisap kecil didorong 120 N sejauh 25 cm. Pilih semua yang benar.",
+   "o": [
+    [
+     "Energi keluarnya 25 kali energi masuk.",
+     "Hukum Pascal melipatkan gaya, bukan energi."
+    ],
+    [
+     "Pengisap besar naik 25 cm, sama dengan yang kecil.",
+     "Volume yang dipindahkan sama, jadi luas yang besar bergerak lebih pendek."
+    ],
+    [
+     "Usaha masuk dan keluar sama, yaitu 30 J.",
+     ""
+    ],
+    [
+     "Pengisap besar naik 1 cm.",
+     ""
+    ],
+    [
+     "Gaya pada pengisap besar 3.000 N.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "F₂ = 120 × 50/2 = 3.000 N. Jarak: 25 × 2/50 = 1 cm. Usaha: 120 × 0,25 = 3.000 × 0,01 = 30 J."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Hukum Pascal",
+   "q": "Penjual dongkrak berkata, \"Dengan dongkrak ini kamu mengangkat mobil tanpa mengeluarkan energi lebih, bahkan lebih sedikit.\" Penilaian yang tepat?",
+   "o": [
+    [
+     "Benar, karena gayanya lebih kecil",
+     "Usaha adalah gaya dikali jarak, dan jaraknya bertambah sebanding."
+    ],
+    [
+     "Keliru, energinya tidak berkurang; gaya kecil dibayar dengan jarak yang panjang",
+     ""
+    ],
+    [
+     "Benar, karena zat cair menyimpan energi tambahan",
+     "Zat cair yang tak termampatkan tidak menyimpan energi untuk dibagikan."
+    ],
+    [
+     "Keliru, karena gayanya sebenarnya sama besar",
+     "Gaya tangan memang lebih kecil; yang sama adalah usahanya."
+    ]
+   ],
+   "a": "B",
+   "e": "Untuk dongkrak ideal usaha masuk sama dengan usaha keluar; dongkrak nyata bahkan kehilangan sebagian oleh gesekan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Dua tabung terhubung di bagian bawah dan berisi air yang diam, dengan permukaan terbuka ke udara. Pilih semua yang benar.",
+   "o": [
+    [
+     "Permukaan di tabung lebar lebih rendah.",
+     "Lebar tabung tidak mengubah tekanan, sehingga tinggi permukaan tetap sama."
+    ],
+    [
+     "Tekanan pada titik setinggi sama di kedua tabung sama.",
+     ""
+    ],
+    [
+     "Permukaan air di kedua tabung sama tinggi.",
+     ""
+    ],
+    [
+     "Air pindah dari tabung lebar ke tabung sempit sampai habis.",
+     "Air berhenti mengalir begitu kedua permukaan sama tinggi."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Tekanan sama di ketinggian sama menuntut kedalaman yang sama dari permukaan di kedua tabung."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Muka air tandon 12 m dari tanah dan sebuah keran 9 m dari tanah (g = 10 m/s²). Berapa tekanan di keran saat air diam, dalam kPa?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 kPa"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "Kedalaman 12 − 9 = 3 m, p = 1.000 × 10 × 3 = 30 kPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Manometer pipa U berisi air. Satu kaki terhubung ke tangki gas, kaki lain terbuka. Air di kaki terbuka 25 cm lebih tinggi. Berapa tekanan gas terhadap udara luar (g = 10 m/s²)?",
+   "o": [
+    [
+     "2,5 kPa",
+     ""
+    ],
+    [
+     "25 kPa",
+     "Selisih 25 cm diubah menjadi 2,5 m, bukan 0,25 m."
+    ],
+    [
+     "0,25 kPa",
+     "Tanpa g, hasil 1.000 × 0,25 hanya 250, bukan tekanan dalam pascal yang benar."
+    ],
+    [
+     "−2,5 kPa",
+     "Air di kaki terbuka lebih tinggi berarti gas menekan lebih kuat daripada udara luar."
+    ]
+   ],
+   "a": "A",
+   "e": "p = ρgh = 1.000 × 10 × 0,25 = 2.500 Pa = 2,5 kPa di atas udara luar."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Data alat ukur di tiga keran satu pipa (air diam): keran A di lantai 1: 90 kPa; B di lantai 2: 60 kPa; C di lantai 3: 30 kPa. Jarak antarlantai 3 m. Kesimpulan mana yang didukung data?",
+   "o": [
+    [
+     "Muka air tandon sekitar 9 m di atas keran C",
+     "Sembilan meter adalah kedalaman keran A, bukan C."
+    ],
+    [
+     "Muka air tandon sama tinggi dengan keran C",
+     "Bila sama tinggi, keran C akan membaca nol."
+    ],
+    [
+     "Tekanan di tiap lantai hanya bergantung pada isi tandon",
+     "Data memperlihatkan pola yang berubah dengan tinggi keran, bukan dengan isi."
+    ],
+    [
+     "Muka air tandon sekitar 3 m di atas keran C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kedalaman = p/(ρg): A 9 m, B 6 m, C 3 m. Selisih tiap lantai 3 m cocok, jadi muka air 3 m di atas C."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Data dua tandon: muka airnya sama tinggi, tetapi tandon X berisi 4.000 L dan tandon Y berisi 500 L. Keran keduanya setinggi sama, jadi tekanan di keran X delapan kali tekanan di keran Y.",
+   "a": "S",
+   "e": "Kedalaman kedua keran sama, jadi tekanannya sama. Isi tandon tidak masuk rumus."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Bejana berhubungan dan data tandon",
+   "q": "Keluhan: keran lantai atas lemah. Petugas A mengusulkan mengganti tandon menjadi dua kali lebih besar di tempat yang sama. Petugas B mengusulkan menaikkan tandon 2 m. Mana yang menaikkan tekanan keran?",
+   "o": [
+    [
+     "Usul A, karena air yang lebih banyak menekan lebih kuat",
+     "Tandon lebih besar tidak mengubah kedalaman keran bila muka airnya sama."
+    ],
+    [
+     "Usul B, karena kedalaman keran bertambah 2 m",
+     ""
+    ],
+    [
+     "Keduanya sama kuat menaikkan tekanan",
+     "Hanya usul B yang mengubah kedalaman."
+    ],
+    [
+     "Tidak ada, karena tekanan hanya ditentukan pipa",
+     "Saat air diam, pipa tidak menentukan tekanan; kedalaman yang menentukan."
+    ]
+   ],
+   "a": "B",
+   "e": "Tambahan tekanan = 1.000 × 10 × 2 = 20 kPa dari usul B. Usul A hanya menambah persediaan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang jaringan keran sederhana",
+   "q": "Kamu merancang keran di dua ketinggian yang dialiri satu tandon. Tekanan baik 30 sampai 60 kPa saat air diam. Muka air 8 m dari tanah. Pilih semua tinggi keran yang memenuhi (g = 10 m/s²).",
+   "o": [
+    [
+     "Keran 0,5 m dari tanah.",
+     "Kedalaman 7,5 m memberi 75 kPa, melewati batas."
+    ],
+    [
+     "Keran 4,5 m dari tanah.",
+     ""
+    ],
+    [
+     "Keran 2 m dari tanah.",
+     ""
+    ],
+    [
+     "Keran 6 m dari tanah.",
+     "Kedalaman 2 m memberi 20 kPa, terlalu lemah."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Kedalaman harus 3 sampai 6 m, sehingga keran berada 2 sampai 5 m dari tanah."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang jaringan keran sederhana",
+   "q": "Seorang pengurus asrama mengusulkan mengganti tandon 500 L dengan tandon 2.000 L di menara yang sama supaya pancuran lantai dua lebih kuat. Muka airnya tetap sama. Nilailah usulan itu dan berikan usul yang lebih tepat.",
+   "a": {
+    "model_answer": "Usulan itu tidak memperkuat pancuran, karena tekanan p = ρgh ditentukan kedalaman pancuran dari permukaan air, yang tidak berubah. Tandon lebih besar hanya menambah persediaan. Agar lebih kuat, naikkan tandon (menambah h), misalnya tiap 1 m menambah sekitar 10 kPa, dengan memeriksa kekuatan menara.",
+    "rubric": [
+     "Menyatakan tekanan ditentukan kedalaman, bukan isi.",
+     "Menyimpulkan usulan tidak memperkuat pancuran.",
+     "Mengusulkan menaikkan tandon atau muka air.",
+     "Menyebut manfaat tandon besar yang sebenarnya, yaitu persediaan."
+    ]
+   },
+   "e": "Tekanan keran diperbaiki dengan menambah kedalaman, bukan volume."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang jaringan keran sederhana",
+   "q": "Rancang letak tandon untuk rumah dua lantai: keran lantai bawah 1 m dan keran lantai atas 4 m dari tanah. Saat air diam, kedua keran harus bertekanan 30 sampai 80 kPa (g = 10 m/s²). Tentukan rentang tinggi muka air dari tanah dan beri alasanmu.",
+   "a": {
+    "model_answer": "Keran atas minimal 30 kPa: muka air ≥ 4 + 3 = 7 m. Keran bawah maksimal 80 kPa: muka air ≤ 1 + 8 = 9 m. Keran atas maksimal juga terpenuhi (≤ 4 + 8 = 12 m) dan keran bawah minimal terpenuhi (≥ 1 + 3 = 4 m). Jadi muka air 7 sampai 9 m, misalnya 8 m: bawah 70 kPa, atas 40 kPa. Muka air turun saat dipakai, jadi pilih dekat batas atas atau jaga isinya.",
+    "rubric": [
+     "Menghitung batas bawah muka air 7 m dari keran atas.",
+     "Menghitung batas atas muka air 9 m dari keran bawah.",
+     "Memberi satu tinggi muka air dan tekanan kedua keran yang sesuai.",
+     "Menyebut bahwa yang dihitung adalah muka air, bukan isi atau lebar tandon."
+    ]
+   },
+   "e": "Rancangan memenuhi kedua batas bila muka air 7 sampai 9 m."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Gaya apung dan volume tercelup",
+   "q": "Gaya apung bekerja ke atas pada benda yang tercelup sebagian ataupun seluruhnya.",
+   "a": "B",
+   "e": "Setiap benda yang mendesak cairan mendapat dorongan ke atas sebesar berat cairan terdesak."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Gaya apung dan volume tercelup",
+   "q": "Dua kubus sama besar, satu dari besi dan satu dari aluminium, tercelup penuh dalam air. Bagaimana gaya apung keduanya?",
+   "o": [
+    [
+     "Lebih besar pada besi",
+     "Gaya apung tidak bergantung pada massa benda, hanya pada volume tercelup dan cairannya."
+    ],
+    [
+     "Lebih besar pada aluminium",
+     "Benda yang lebih ringan tidak otomatis didorong lebih kuat."
+    ],
+    [
+     "Sama besar",
+     ""
+    ],
+    [
+     "Nol pada besi karena tenggelam",
+     "Benda yang tenggelam tetap mendesak air dan mendapat gaya apung."
+    ]
+   ],
+   "a": "C",
+   "e": "Volume tercelup dan cairan sama, maka gaya apungnya sama."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Gaya apung dan volume tercelup",
+   "q": "Benda bervolume 400 cm³ tercelup penuh di air (g = 10 m/s²). Berapa gaya apungnya dalam N?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 N"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "F = 1.000 × 10 × 4 × 10⁻⁴ = 4 N."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Gaya apung dan volume tercelup",
+   "q": "Sebuah benda tercelup separuh di air. Volume seluruhnya 1,2 L (g = 10 m/s²). Berapa gaya apungnya?",
+   "o": [
+    [
+     "12 N",
+     "Seluruh volume dipakai, padahal yang tercelup hanya separuh."
+    ],
+    [
+     "6 N",
+     ""
+    ],
+    [
+     "0,6 N",
+     "Itu massa air yang terdesak, 0,6 kg; gaya apung adalah berat air tersebut."
+    ],
+    [
+     "600 N",
+     "Volume 0,6 L dianggap 0,06 m³, padahal 1 L = 0,001 m³."
+    ]
+   ],
+   "a": "B",
+   "e": "V tercelup = 0,6 L = 6 × 10⁻⁴ m³, F = 1.000 × 10 × 6 × 10⁻⁴ = 6 N."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Gaya apung dan volume tercelup",
+   "q": "Botol berisi pasir tercelup penuh di air dan tidak menyentuh dasar. Pilih semua perubahan yang mengubah gaya apungnya.",
+   "o": [
+    [
+     "Pasir di dalam botol ditambah, botol tetap tercelup penuh.",
+     "Berat bertambah, tetapi volume terdesak dan cairannya sama."
+    ],
+    [
+     "Botol diganti dengan botol yang volume luarnya lebih besar, tetap tercelup penuh.",
+     ""
+    ],
+    [
+     "Botol dicelupkan ke minyak, bukan air.",
+     ""
+    ],
+    [
+     "Botol diturunkan lebih dalam.",
+     "Setelah tercelup penuh, volume terdesaknya tidak bertambah."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Gaya apung hanya bergantung pada ρ cairan, g, dan volume tercelup."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Terapung, melayang, tenggelam",
+   "q": "Benda yang massa jenis rata-ratanya sama dengan massa jenis air dapat melayang di dalam air.",
+   "a": "B",
+   "e": "Saat tercelup penuh, gaya apungnya tepat sama dengan beratnya, jadi ia diam di mana saja di dalam air."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Terapung, melayang, tenggelam",
+   "q": "Balok bermassa jenis 650 kg/m³ terapung di air. Berapa persen volumenya yang berada di atas permukaan?",
+   "a": {
+    "accepted": [
+     "35",
+     "35%"
+    ],
+    "numeric": 35,
+    "tolerance": 0.01
+   },
+   "e": "Bagian tercelup 650/1.000 = 65%, sehingga di atas permukaan 35%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Terapung, melayang, tenggelam",
+   "q": "Sebuah benda terapung di minyak (800 kg/m³) dengan 75% volumenya tercelup. Berapa massa jenis benda itu?",
+   "o": [
+    [
+     "750 kg/m³",
+     "Persentase dikalikan massa jenis air, padahal cairannya minyak."
+    ],
+    [
+     "200 kg/m³",
+     "Bagian di atas permukaan yang dipakai."
+    ],
+    [
+     "1.067 kg/m³",
+     "Perbandingannya terbalik; benda terapung harus lebih ringan daripada cairannya."
+    ],
+    [
+     "600 kg/m³",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ρ benda = bagian tercelup × ρ cairan = 0,75 × 800 = 600 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Terapung, melayang, tenggelam",
+   "q": "Sebuah benda terapung di air dengan 90% tercelup. Ia dipindahkan ke minyak bermassa jenis 800 kg/m³. Apa yang terjadi?",
+   "o": [
+    [
+     "Tenggelam, karena massa jenisnya lebih besar daripada minyak",
+     ""
+    ],
+    [
+     "Tetap terapung dengan 90% tercelup",
+     "Bagian tercelup bergantung pada cairannya."
+    ],
+    [
+     "Terapung lebih tinggi karena minyak lebih ringan",
+     "Cairan yang lebih ringan memberi dorongan lebih kecil, sehingga benda lebih dalam."
+    ],
+    [
+     "Melayang di tengah",
+     "Melayang hanya terjadi bila massa jenis benda sama dengan cairannya."
+    ]
+   ],
+   "a": "A",
+   "e": "ρ benda = 900 kg/m³ > 800, jadi gaya apung penuh pun kurang dari beratnya."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Terapung, melayang, tenggelam",
+   "q": "Sebuah buah kelapa bervolume 2,0 L dan bermassa 1,5 kg dijatuhkan ke sungai. Sahabatmu yakin ia tenggelam karena \"beratnya 15 N, lebih berat daripada batu kecil\". Ramalkan yang terjadi dan jelaskan dengan perhitungan.",
+   "a": {
+    "model_answer": "Massa jenis rata-rata = 1,5/0,002 = 750 kg/m³, lebih kecil daripada air. Gaya apung bila tercelup penuh 1.000 × 10 × 0,002 = 20 N, lebih besar daripada berat 15 N, sehingga kelapa terapung dengan 75% volumenya tercelup. Berat saja tidak menentukan; yang dibandingkan adalah massa jenis rata-rata.",
+    "rubric": [
+     "Menghitung massa jenis 750 kg/m³ atau gaya apung penuh 20 N.",
+     "Menyimpulkan kelapa terapung.",
+     "Menyebut bagian tercelup sekitar 75%.",
+     "Menjelaskan bahwa berat saja tidak menentukan."
+    ]
+   },
+   "e": "Bandingkan massa jenis rata-rata benda dengan cairannya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Massa jenis dari penimbangan",
+   "q": "Saat benda tercelup penuh, bacaan neraca pegas berkurang. Apa arti besar pengurangan itu?",
+   "o": [
+    [
+     "Berat benda yang hilang",
+     "Berat benda tidak berubah; yang berubah adalah gaya yang ditahan neraca."
+    ],
+    [
+     "Massa jenis cairan",
+     "Selisihnya bernilai newton, bukan kg/m³."
+    ],
+    [
+     "Tekanan di dasar bejana",
+     "Tekanan bernilai pascal dan tidak dibaca oleh neraca."
+    ],
+    [
+     "Besar gaya apung pada benda",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Neraca menahan berat dikurangi gaya apung, jadi selisihnya adalah gaya apung."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Massa jenis dari penimbangan",
+   "q": "Sebuah cincin logam 0,39 N di udara terbaca 0,34 N saat tercelup penuh di air. Berapa massa jenisnya dalam kg/m³?",
+   "a": {
+    "accepted": [
+     "7800",
+     "7.800",
+     "7800 kg/m³",
+     "7.800 kg/m³"
+    ],
+    "numeric": 7800,
+    "tolerance": 0.01
+   },
+   "e": "F = 0,05 N, ρ = 0,39/0,05 × 1.000 = 7.800 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Massa jenis dari penimbangan",
+   "q": "Liontin 1,05 N di udara terbaca 0,95 N saat tercelup penuh di air. Berapa massa jenisnya?",
+   "o": [
+    [
+     "10.500 kg/m³",
+     ""
+    ],
+    [
+     "1.105 kg/m³",
+     "Bacaan di air dipakai sebagai gaya apung."
+    ],
+    [
+     "105 kg/m³",
+     "Perbandingan berat terhadap gaya apung, 10,5, dikalikan 10, padahal pengalinya massa jenis air 1.000."
+    ],
+    [
+     "9.500 kg/m³",
+     "Yang dibandingkan adalah bacaan di air, padahal yang dipakai berat di udara."
+    ]
+   ],
+   "a": "A",
+   "e": "F = 1,05 − 0,95 = 0,10 N, ρ = 1,05/0,10 × 1.000 = 10.500 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Massa jenis dari penimbangan",
+   "q": "Sebuah benda 3,6 N di udara terbaca 2,4 N saat tercelup penuh di air (g = 10 m/s²), tidak menyentuh dasar. Pilih semua yang benar.",
+   "o": [
+    [
+     "Massa jenisnya 1.500 kg/m³.",
+     "Perbandingan 3,6 terhadap 2,4 bukan perbandingan massa jenis."
+    ],
+    [
+     "Volumenya 240 cm³.",
+     "Volume dicari dari gaya apung, bukan dari bacaan neraca."
+    ],
+    [
+     "Gaya apungnya 1,2 N.",
+     ""
+    ],
+    [
+     "Massa jenisnya 3.000 kg/m³.",
+     ""
+    ],
+    [
+     "Volumenya 120 cm³.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "F = 1,2 N, V = 1,2/(1.000 × 10) = 1,2 × 10⁻⁴ m³ = 120 cm³, ρ = 0,36/0,00012 = 3.000 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Massa jenis dari penimbangan",
+   "q": "Sebuah patung seberat 10,8 N terbaca 7,6 N saat tercelup penuh di minyak (800 kg/m³), dengan g = 10 m/s². Penjual berkata, \"Ini berongga, karena gaya apungnya hanya 3,2 N.\" Aluminium padat bermassa jenis 2.700 kg/m³. Nilailah pernyataan itu.",
+   "a": {
+    "model_answer": "Volume = 3,2/(800 × 10) = 4,0 × 10⁻⁴ m³. Massa 1,08 kg, jadi massa jenisnya 2.700 kg/m³. Patung itu cocok dengan aluminium padat. Gaya apung kecil karena minyak lebih ringan daripada air.",
+    "rubric": [
+     "Mengambil selisih timbangan sebagai gaya apung.",
+     "Menghitung volume dengan massa jenis minyak.",
+     "Memperoleh 2.700 kg/m³ dan membandingkannya.",
+     "Menolak alasan penjual dan menjelaskan peran cairan."
+    ]
+   },
+   "e": "Gaya apung yang kecil belum berarti berongga; yang dibandingkan massa jenisnya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Membaca data uji apung",
+   "q": "Tabel: benda K di udara 2,0 N, di air 1,0 N; benda L di udara 4,0 N, di air 3,0 N. Pilih semua yang benar.",
+   "o": [
+    [
+     "Massa jenis L dua kali K.",
+     ""
+    ],
+    [
+     "Gaya apung pada K dan L sama.",
+     ""
+    ],
+    [
+     "Volume K dan L sama.",
+     ""
+    ],
+    [
+     "Gaya apung pada L dua kali K.",
+     "Selisih tabel untuk keduanya sama-sama 1,0 N."
+    ],
+    [
+     "Volume L lebih besar karena lebih berat.",
+     "Berat tidak menentukan volume; gaya apung yang sama menunjukkan volume yang sama."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "F = 1,0 N untuk keduanya, sehingga V sama = 100 cm³. ρ K = 2.000 dan L = 4.000 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca data uji apung",
+   "q": "Data: balok 5,0 N di udara dan 3,0 N di air (tercelup penuh), lalu 3,5 N di cairan X. Berapa massa jenis cairan X dalam kg/m³?",
+   "a": {
+    "accepted": [
+     "750",
+     "750 kg/m³"
+    ],
+    "numeric": 750,
+    "tolerance": 0.01
+   },
+   "e": "Di air F = 2,0 N, di X F = 1,5 N. Volume sama, jadi ρ X = 1,5/2,0 × 1.000 = 750 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca data uji apung",
+   "q": "Data satu benda: di udara 6,0 N; tercelup penuh di air 4,0 N; tercelup penuh di cairan Y 3,6 N. Berapa massa jenis cairan Y?",
+   "o": [
+    [
+     "600 kg/m³",
+     "Bacaan di cairan Y dipakai sebagai gaya apungnya, lalu dibandingkan dengan berat."
+    ],
+    [
+     "1.200 kg/m³",
+     ""
+    ],
+    [
+     "900 kg/m³",
+     "Bacaan kedua cairan dibandingkan langsung, bukan gaya apungnya."
+    ],
+    [
+     "833 kg/m³",
+     "Gaya apung di air dibagi gaya apung di cairan Y, sehingga cairan yang mendorong lebih kuat malah tampak lebih ringan."
+    ]
+   ],
+   "a": "B",
+   "e": "F air = 2,0 N, F Y = 2,4 N, ρ Y = 2,4/2,0 × 1.000 = 1.200 kg/m³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca data uji apung",
+   "q": "Data tiga benda yang tercelup penuh di air: P (6,0 N; 3,0 N), Q (8,0 N; 7,0 N), R (5,0 N; 4,0 N), berurutan bacaan udara dan bacaan air. Pasangan mana yang volumenya sama?",
+   "o": [
+    [
+     "P dan Q",
+     "Gaya apung P tiga kali gaya apung Q, jadi volumenya tidak sama."
+    ],
+    [
+     "P dan R",
+     "Selisih bacaan kedua benda itu berbeda."
+    ],
+    [
+     "Q dan R",
+     ""
+    ],
+    [
+     "Tidak ada, karena beratnya berbeda semua",
+     "Volume dibaca dari selisih bacaan, bukan dari berat."
+    ]
+   ],
+   "a": "C",
+   "e": "Selisihnya: P 3,0 N, Q 1,0 N, R 1,0 N. Volume sama bila selisihnya sama."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca data uji apung",
+   "q": "Sebuah benda menyentuh dasar bejana saat ditimbang di air dan neraca hanya membaca 0,5 N dari berat 4,0 N. Gaya apungnya pasti 3,5 N.",
+   "a": "S",
+   "e": "Dasar bejana ikut menahan sebagian berat, jadi selisih bacaan lebih besar daripada gaya apung."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca data uji apung",
+   "q": "Siswa menimbang batu di air: di udara 2,5 N, di air 1,5 N, sambil ada gelembung udara menempel pada batu. Ia menyimpulkan massa jenisnya 2.500 kg/m³. Penilaian mana yang tepat?",
+   "o": [
+    [
+     "Hasilnya cenderung terlalu tinggi, karena gelembung membuat batu lebih berat",
+     "Gelembung tidak menambah berat berarti, tetapi menambah volume."
+    ],
+    [
+     "Hasilnya tepat, karena gelembung sangat ringan",
+     "Gelembung mendesak air sehingga menambah gaya apung."
+    ],
+    [
+     "Tidak bisa dinilai tanpa volume batu",
+     "Arah kesalahannya bisa ditentukan dari pengaruh gelembung."
+    ],
+    [
+     "Hasilnya cenderung terlalu rendah, karena gelembung menambah volume terdesak",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Gelembung menambah gaya apung, sehingga selisih lebih besar dan ρ = W/F × 1.000 menjadi lebih kecil daripada sebenarnya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang benda apung bermuatan",
+   "q": "Ponton bervolume 0,8 m³ bermassa 150 kg dipakai di sungai. Bagian atasnya harus tetap 25% di atas permukaan. Pilih semua muatan yang memenuhi.",
+   "o": [
+    [
+     "300 kg.",
+     ""
+    ],
+    [
+     "450 kg.",
+     ""
+    ],
+    [
+     "500 kg.",
+     "Air terdesak paling banyak 600 kg pada 75% tercelup; 650 kg melewati batas."
+    ],
+    [
+     "650 kg.",
+     "Muatan ini bersama ponton bermassa 800 kg, sama dengan air terdesak saat seluruh volume tercelup, sehingga tidak ada bagian tersisa di atas permukaan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Air terdesak pada 75% volume: 0,6 m³ = 600 kg. Muatan paling besar 600 − 150 = 450 kg."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Merancang benda apung bermuatan",
+   "q": "Nelayan memakai 4 jeriken kosong 20 L (massa tiap jeriken 1 kg) sebagai pelampung dermaga 60 kg. Ia berkata dermaga masih bisa menahan 30 kg lagi. Penilaian mana yang tepat (cairan air)?",
+   "o": [
+    [
+     "Ya, karena gaya apungnya 800 N lebih besar daripada berat dermaga saja",
+     "Muatan tambahan dan berat jeriken belum dihitung."
+    ],
+    [
+     "Tidak, gaya apung penuhnya hanya cukup untuk 80 kg termasuk dermaga dan jeriken",
+     ""
+    ],
+    [
+     "Ya, selama jerikennya tertutup",
+     "Tertutup hanya mencegah air masuk; batasnya tetap volume terdesak."
+    ],
+    [
+     "Tidak, karena jeriken kosong tidak memberi gaya apung",
+     "Jeriken tertutup berisi udara justru mendesak air."
+    ]
+   ],
+   "a": "B",
+   "e": "Air terdesak paling banyak 80 L = 80 kg. Dermaga 60 kg + jeriken 4 kg + 30 kg = 94 kg."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang benda apung bermuatan",
+   "q": "Rancang pelampung dari botol bekas 1,5 L untuk menahan papan 2 kg dan muatan 10 kg di kolam (g = 10 m/s²). Tiap botol bermassa 0,05 kg. Botol paling banyak boleh tercelup 80%. Tentukan jumlah botol paling sedikit dan jelaskan.",
+   "a": {
+    "model_answer": "Tiap botol mendesak paling banyak 0,8 × 1,5 = 1,2 L = 1,2 kg air. Bersih per botol 1,2 − 0,05 = 1,15 kg. Beban 12 kg membutuhkan 12/1,15 = 10,4, jadi paling sedikit 11 botol. Dengan 11 botol: daya apung 13,2 kg melawan 12,55 kg.",
+    "rubric": [
+     "Menghitung air terdesak tiap botol pada 80% tercelup.",
+     "Memperhitungkan massa botol sendiri.",
+     "Membulatkan ke atas menjadi 11 botol.",
+     "Memeriksa bahwa daya apung melampaui seluruh berat."
+    ]
+   },
+   "e": "Jumlah pelampung ditentukan oleh volume tercelup yang diizinkan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Debit dan kontinuitas",
+   "q": "Debit adalah volume cairan yang melewati suatu penampang tiap satuan waktu.",
+   "a": "B",
+   "e": "Q = V/t, satuannya misalnya m³/s atau L/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Debit dan kontinuitas",
+   "q": "Air mengalir tunak dalam pipa yang menyempit lalu melebar lagi, tanpa bocor. Bagaimana debit di bagian sempit dibanding bagian lebar?",
+   "o": [
+    [
+     "Sama besar",
+     ""
+    ],
+    [
+     "Lebih kecil, karena pipanya sempit",
+     "Yang berubah di bagian sempit adalah kelajuannya, bukan banyaknya air tiap detik."
+    ],
+    [
+     "Lebih besar, karena airnya cepat",
+     "Kelajuan lebih besar dikalikan luas lebih kecil memberi debit yang sama."
+    ],
+    [
+     "Nol di bagian sempit",
+     "Bila nol, air tidak akan sampai ke bagian berikutnya."
+    ]
+   ],
+   "a": "A",
+   "e": "Cairan tak termampatkan dan tanpa kebocoran mengalir dengan debit sama di semua penampang."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Debit dan kontinuitas",
+   "q": "Keran mengisi ember 12 L dalam 40 s. Berapa debitnya dalam L/s?",
+   "a": {
+    "accepted": [
+     "0,3",
+     "0.3",
+     "0,3 L/s"
+    ],
+    "numeric": 0.3,
+    "tolerance": 0.01
+   },
+   "e": "Q = 12/40 = 0,3 L/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Debit dan kontinuitas",
+   "q": "Kelajuan air di pipa berluas 12 cm² adalah 0,5 m/s. Berapa kelajuannya di bagian berluas 3 cm²?",
+   "o": [
+    [
+     "0,125 m/s",
+     "Luas sempit dibagi luas lebar membuat air melambat, padahal lewat lubang lebih kecil air harus lebih cepat."
+    ],
+    [
+     "8 m/s",
+     "Perbandingan 4 dikuadratkan menjadi 16, seolah yang diketahui diameter, padahal yang diketahui sudah luas."
+    ],
+    [
+     "6 m/s",
+     "Luas dikalikan kelajuan, lalu satuannya diabaikan."
+    ],
+    [
+     "2 m/s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "v₂ = 12 × 0,5/3 = 2 m/s."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Debit dan kontinuitas",
+   "q": "Pipa bercabang: debit masuk 3 L/s, cabang pertama 1,2 L/s pada luas 6 cm². Cabang kedua berluas 9 cm². Pilih semua yang benar.",
+   "o": [
+    [
+     "Debit cabang kedua 3 L/s.",
+     "Air terbagi, jadi jumlah kedua cabang sama dengan debit masuk."
+    ],
+    [
+     "Cabang yang lebih luas pasti berkelajuan lebih besar.",
+     "Kelajuan ditentukan debit cabang dibagi luasnya."
+    ],
+    [
+     "Kelajuan di cabang kedua 2 m/s.",
+     ""
+    ],
+    [
+     "Debit cabang kedua 1,8 L/s.",
+     ""
+    ],
+    [
+     "Kelajuan di cabang pertama 2 m/s.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Q₂ = 3 − 1,2 = 1,8 L/s. v₁ = 0,0012/0,0006 = 2 m/s. v₂ = 0,0018/0,0009 = 2 m/s."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Persamaan Bernoulli mendatar",
+   "q": "Pada aliran ideal mendatar, bagian yang lebih sempit memiliki tekanan lebih tinggi daripada bagian yang lebih lebar.",
+   "a": "S",
+   "e": "Di bagian sempit air lebih cepat, sehingga tekanannya lebih rendah."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Persamaan Bernoulli mendatar",
+   "q": "Aliran ideal mendatar: kelajuan naik dari 2 m/s menjadi 6 m/s (ρ = 1.000 kg/m³). Berapa penurunan tekanannya dalam kPa?",
+   "a": {
+    "accepted": [
+     "16",
+     "16 kPa"
+    ],
+    "numeric": 16,
+    "tolerance": 0.01
+   },
+   "e": "Δp = ½ × 1.000 × (36 − 4) = 16.000 Pa = 16 kPa."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Persamaan Bernoulli mendatar",
+   "q": "Air ideal mendatar: di bagian lebar 25 kPa dan 3 m/s, di leher 7 m/s. Berapa tekanan di leher (ρ = 1.000 kg/m³)?",
+   "o": [
+    [
+     "45 kPa",
+     "Selisih 20 kPa ditambahkan, seolah air yang dipercepat justru makin kuat menekan."
+    ],
+    [
+     "5 kPa",
+     ""
+    ],
+    [
+     "17 kPa",
+     "Yang dikuadratkan selisih 7 − 3, padahal rumusnya memakai 49 − 9."
+    ],
+    [
+     "0,5 kPa",
+     "Kelajuan di bagian lebar diabaikan."
+    ]
+   ],
+   "a": "B",
+   "e": "p₂ = 25.000 − ½ × 1.000 × (49 − 9) = 5.000 Pa = 5 kPa."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Persamaan Bernoulli mendatar",
+   "q": "Aliran ideal mendatar lewat leher. Tekanan di leher 12 kPa di bawah tekanan di pipa lebar, sedangkan kelajuan di pipa 1 m/s. Berapa kelajuan di leher?",
+   "o": [
+    [
+     "24 m/s",
+     "Selisih tekanan dalam kPa dibagi ½ρ tanpa diakarkan."
+    ],
+    [
+     "4,9 m/s",
+     "Kelajuan di pipa diabaikan saat mencari v."
+    ],
+    [
+     "5 m/s",
+     ""
+    ],
+    [
+     "5,9 m/s",
+     "Angka 24 diakarkan dulu baru ditambah 1, padahal 1 ditambahkan sebelum diakarkan."
+    ]
+   ],
+   "a": "C",
+   "e": "12.000 = ½ × 1.000 × (v² − 1), v² = 25, v = 5 m/s."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Persamaan Bernoulli mendatar",
+   "q": "Di pipa air mendatar yang menyempit, sahabatmu berkata air di bagian sempit \"terjepit\" sehingga tekanannya naik. Buktikan salah dengan contoh angka: pipa lebar 30 kPa dan 1 m/s, leher 3 m/s, aliran ideal.",
+   "a": {
+    "model_answer": "p₂ = 30.000 − ½ × 1.000 × (9 − 1) = 26.000 Pa = 26 kPa. Tekanan turun 4 kPa. Air harus dipercepat saat masuk leher, sehingga tekanan di belakang harus lebih besar daripada di leher.",
+    "rubric": [
+     "Menghitung tekanan leher 26 kPa.",
+     "Menyatakan tekanan turun, bukan naik.",
+     "Menjelaskan bahwa air dipercepat oleh selisih tekanan.",
+     "Menyebut syarat aliran ideal dan mendatar."
+    ]
+   },
+   "e": "Karena debit sama, air di leher lebih cepat, sehingga p₂ = 30 − ½ × (9 − 1) = 26 kPa, lebih rendah daripada di pipa lebar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Aliran dengan beda tinggi",
+   "q": "Air diam di dalam pipa tegak. Di persamaan p + ½ρv² + ρgh tetap, apa yang tersisa?",
+   "o": [
+    [
+     "p + ρgh tetap, sehingga tekanan turun saat titiknya naik",
+     ""
+    ],
+    [
+     "p tetap di semua ketinggian",
+     "Suku ketinggian tetap berperan meskipun air diam."
+    ],
+    [
+     "½ρv² tetap dan sama dengan p",
+     "Air diam berarti kelajuannya nol."
+    ],
+    [
+     "Tidak ada yang tersisa karena air diam",
+     "Persamaan tetap berlaku; hanya suku gerak yang hilang."
+    ]
+   ],
+   "a": "A",
+   "e": "v = 0, jadi p + ρgh tetap. Ini sama dengan p = ρgh pada zat cair diam."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Aliran dengan beda tinggi",
+   "q": "Di lubang kecil 0,45 m di bawah permukaan air tandon terbuka, berapa kelajuan semburannya (g = 10 m/s²)? Jawab dalam m/s.",
+   "a": {
+    "accepted": [
+     "3",
+     "3 m/s"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "v = √(2 × 10 × 0,45) = √9 = 3 m/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Aliran dengan beda tinggi",
+   "q": "Pipa berluas tetap turun 1,5 m. Tekanan di titik atas 20 kPa. Berapa tekanan di titik bawah (aliran ideal, g = 10 m/s²)?",
+   "o": [
+    [
+     "5 kPa",
+     "Suku ketinggian dikurangkan, padahal titik yang lebih rendah bertekanan lebih tinggi."
+    ],
+    [
+     "20 kPa",
+     "Kelajuannya memang sama, tetapi ketinggiannya berbeda."
+    ],
+    [
+     "21,5 kPa",
+     "Tinggi 1,5 ditambahkan langsung tanpa ρ dan g."
+    ],
+    [
+     "35 kPa",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "p bawah = 20.000 + 1.000 × 10 × 1,5 = 35.000 Pa = 35 kPa."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Aliran dengan beda tinggi",
+   "q": "Air ideal mengalir dari pipa berluas 8 cm² (2 m/s, 50 kPa) ke pipa berluas 4 cm² yang 1 m lebih tinggi (g = 10 m/s²). Pilih semua yang benar.",
+   "o": [
+    [
+     "Tekanan di pipa atas 40 kPa.",
+     "Hasil itu hanya memperhitungkan ketinggian, belum perubahan kelajuan."
+    ],
+    [
+     "Kelajuan di pipa atas 4 m/s.",
+     ""
+    ],
+    [
+     "Kenaikan 1 m hanya menurunkan tekanan 1 kPa.",
+     "Suku ketinggian adalah massa jenis kali g kali tinggi, bukan tinggi saja."
+    ],
+    [
+     "Tekanan di pipa atas 34 kPa.",
+     ""
+    ],
+    [
+     "Bertambahnya kelajuan menurunkan tekanan 6 kPa.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "v atas = 2 × 8/4 = 4 m/s. Suku gerak: ½ × 1.000 × (16 − 4) = 6 kPa. Suku ketinggian: 10 kPa. Jadi 50 − 6 − 10 = 34 kPa."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Aliran dengan beda tinggi",
+   "q": "Sesudah pompa, air naik lewat pipa berluas tetap menuju penampungan. Tekanan di pipa tepat sesudah pompa 70 kPa. Pemasang berkata, \"Di titik pipa 4 m lebih tinggi tekanannya sama, karena debit dan luasnya sama.\" Titik itu masih di dalam pipa. Nilailah (g = 10 m/s², aliran ideal).",
+   "a": {
+    "model_answer": "Debit dan luas sama membuat kelajuan sama, sehingga suku ½ρv² tidak berubah. Tetapi ketinggian berubah: p atas = 70.000 − 1.000 × 10 × 4 = 30.000 Pa = 30 kPa. Jadi klaimnya keliru. Pipa nyata juga punya rugi gesekan, sehingga tekanannya di atas bahkan lebih rendah.",
+    "rubric": [
+     "Menyatakan kelajuan sama karena luas dan debit sama.",
+     "Menghitung tekanan atas 30 kPa.",
+     "Menolak klaim pemasang.",
+     "Menyebut rugi gesekan menurunkan tekanan lebih lanjut."
+    ]
+   },
+   "e": "Kelajuan sama sehingga suku gerak saling menghapus, tetapi kenaikan 4 m memotong 40 kPa: 70 − 40 = 30 kPa."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Pilih semua syarat persamaan Bernoulli yang dipakai di modul ini.",
+   "o": [
+    [
+     "Pipanya harus mendatar.",
+     "Suku ρgh sudah menampung perbedaan tinggi."
+    ],
+    [
+     "Aliran tunak.",
+     ""
+    ],
+    [
+     "Cairan tidak termampatkan.",
+     ""
+    ],
+    [
+     "Cairannya harus berupa air tawar saja.",
+     "Persamaan ini berlaku untuk cairan apa pun yang memenuhi syarat, asal massa jenisnya dipakai."
+    ],
+    [
+     "Gesekan diabaikan.",
+     ""
+    ],
+    [
+     "Dipakai sepanjang satu garis alir.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "e": "Empat syarat itu yang membuat jumlah ketiga suku tetap."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Model ideal meramalkan tekanan hilir 48 kPa, tetapi alat membaca 41 kPa. Berapa rugi tekanan akibat gesekan dalam kPa?",
+   "a": {
+    "accepted": [
+     "7",
+     "7 kPa"
+    ],
+    "numeric": 7,
+    "tolerance": 0.01
+   },
+   "e": "Rugi gesekan = 48 − 41 = 7 kPa."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Dua selang berdebit sama mengalirkan air sejauh 30 m: selang licin dan lebar, serta selang sempit dan kasar. Mana yang tekanannya lebih jauh di bawah hasil hitungan ideal?",
+   "o": [
+    [
+     "Selang licin dan lebar",
+     "Selang lebar dan halus membuat gesekan relatif kecil."
+    ],
+    [
+     "Sama, karena debitnya sama",
+     "Debit sama di selang lebih sempit berarti kelajuan lebih besar dan gesekan lebih besar."
+    ],
+    [
+     "Selang sempit dan kasar",
+     ""
+    ],
+    [
+     "Tidak ada yang berbeda dari hitungan ideal",
+     "Pipa nyata selalu kehilangan sebagian tekanan."
+    ]
+   ],
+   "a": "C",
+   "e": "Gesekan bertambah pada pipa sempit, kasar, dan panjang."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Manakah situasi yang PALING tidak boleh dihitung dengan persamaan Bernoulli ideal?",
+   "o": [
+    [
+     "Air yang mengalir tunak dalam pipa pendek dan lebar",
+     "Gesekannya kecil, sehingga model ideal masih mendekati."
+    ],
+    [
+     "Air keluar dari lubang kecil pada tandon besar",
+     "Alirannya hampir tunak dan gesekannya kecil."
+    ],
+    [
+     "Air yang mengalir lewat penyempitan pendek yang halus",
+     "Kondisi ini cocok untuk perkiraan ideal."
+    ],
+    [
+     "Madu kental yang dialirkan lewat selang panjang dan sempit",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Madu sangat kental, sehingga gesekan menghabiskan banyak tekanan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Dua tempat di dua aliran terpisah (kipas angin dan keran) boleh dibandingkan dengan Bernoulli karena yang lebih cepat pasti bertekanan lebih rendah.",
+   "a": "S",
+   "e": "Persamaan Bernoulli berlaku sepanjang satu garis alir, bukan antara dua aliran yang tidak berhubungan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Syarat berlaku dan rugi gesekan",
+   "q": "Siswa mengukur pipa mendatar berluas tetap sepanjang 10 m: tekanan di awal 60 kPa, di ujung 52 kPa. Ia menyimpulkan persamaan Bernoulli salah. Penilaian yang tepat?",
+   "o": [
+    [
+     "Persamaan ideal tidak memuat gesekan; selisih 8 kPa adalah rugi gesekan",
+     ""
+    ],
+    [
+     "Kesimpulannya benar karena kelajuannya berbeda",
+     "Luas tetap membuat kelajuan sama di awal dan ujung."
+    ],
+    [
+     "Data pasti salah karena tekanan harus sama",
+     "Rugi gesekan membuat tekanan turun sepanjang pipa nyata."
+    ],
+    [
+     "Debit di ujung pasti lebih kecil, sehingga tekanannya turun",
+     "Tanpa kebocoran debit tetap di sepanjang pipa."
+    ]
+   ],
+   "a": "A",
+   "e": "Model ideal meramalkan 60 kPa di ujung; selisih 8 kPa menunjukkan gesekan pada pipa nyata."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang pipa berleher atau penyemprot",
+   "q": "Pipa lebar 20 kPa dan 1 m/s, aliran ideal mendatar (ρ = 1.000 kg/m³). Leher harus bertekanan paling tinggi 0 kPa terhadap udara luar. Pilih semua kelajuan leher yang memenuhi.",
+   "o": [
+    [
+     "7 m/s.",
+     ""
+    ],
+    [
+     "5 m/s.",
+     "Tekanan leher 8 kPa, masih di atas udara luar."
+    ],
+    [
+     "8 m/s.",
+     ""
+    ],
+    [
+     "6 m/s.",
+     "Tekanan leher 2,5 kPa, masih di atas udara luar."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "p leher = 20 − ½ × (v² − 1) kPa. Syarat ≤ 0 memberi v² ≥ 41, sehingga 7 dan 8 m/s memenuhi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Merancang pipa berleher atau penyemprot",
+   "q": "Penyiram taman: debit 0,6 L/s, lubang nosel harus menghasilkan kelajuan 10 sampai 15 m/s. Luas nosel mana yang memenuhi?",
+   "o": [
+    [
+     "0,2 cm²",
+     "Kelajuannya 30 m/s, terlalu cepat."
+    ],
+    [
+     "0,5 cm²",
+     ""
+    ],
+    [
+     "1 cm²",
+     "Kelajuannya 6 m/s, terlalu lambat."
+    ],
+    [
+     "2 cm²",
+     "Kelajuannya 3 m/s, jauh di bawah batas."
+    ]
+   ],
+   "a": "B",
+   "e": "v = Q/A = 0,0006/0,00005 = 12 m/s untuk 0,5 cm²."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang pipa berleher atau penyemprot",
+   "q": "Rancang penyemprot tanaman dari pipa berluas 4 cm² yang menyempit ke nosel. Debit 0,4 L/s. Kelajuan di nosel paling sedikit 8 m/s dan paling besar 12 m/s. Tentukan luas nosel dan hitung berapa tekanan yang diperlukan di pipa bila nosel terbuka ke udara luar (aliran ideal, mendatar).",
+   "a": {
+    "model_answer": "v₁ = 0,0004/0,0004 = 1 m/s. Agar v₂ = 8 sampai 12 m/s: A₂ = Q/v₂ = 0,33 sampai 0,5 cm². Misalnya A₂ = 0,4 cm², v₂ = 10 m/s. Tekanan di ujung nosel sama dengan udara luar (0), jadi p₁ = ½ × 1.000 × (100 − 1) = 49.500 Pa ≈ 49,5 kPa. Penyemprot nyata butuh sedikit lebih karena gesekan.",
+    "rubric": [
+     "Menghitung kelajuan di pipa 1 m/s.",
+     "Menentukan luas nosel antara 0,33 dan 0,5 cm².",
+     "Menghitung tekanan pipa sesuai rancangan dengan Bernoulli.",
+     "Menyebut bahwa gesekan nyata membuat tekanan yang dibutuhkan lebih besar."
+    ]
+   },
+   "e": "Luas nosel mengatur kelajuan; tekanan di pipa mengikuti selisih kuadrat kelajuan."
+  }
+ ]
+}
