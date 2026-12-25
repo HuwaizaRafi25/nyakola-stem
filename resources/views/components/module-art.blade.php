@@ -17,7 +17,7 @@
         'siklus' => [182, 30], 'dadu' => [24, 28], 'statistik' => [24, 26], 'tumbuh' => [26, 26],
         'komposisi' => [24, 26], 'matriks' => [182, 26], 'transformasi' => [22, 28], 'sudutrangkap' => [180, 24],
         'barisan' => [26, 24], 'regresi' => [24, 26], 'fungsi' => [180, 24], 'sensor' => [176, 24],
-        'mikrokontroler' => [24, 26], 'iot' => [24, 24], 'visualisasi' => [180, 24],
+        'mikrokontroler' => [24, 26], 'iot' => [24, 24], 'visualisasi' => [180, 24], 'rotasi' => [26, 24],
     ][$scene] ?? [178, 26];
     $F = '#123F30';
 @endphp
@@ -128,6 +128,24 @@
                 </g>
             @endforeach
             @break
+        @case('rotasi')
+            {{-- Batang berbeban berputar pada poros; tali menarik poros. Beban sama, jarak yang menentukan. --}}
+            <path d="M94 104h52l-6-14h-40Z" fill="#FED13A" class="o"/>
+            <path d="M120 90V60" class="o" stroke-width="6"/>
+            <ellipse cx="120" cy="58" rx="84" ry="24" fill="none" stroke="#68AC7B" stroke-width="2" stroke-dasharray="4 6"/>
+            <path d="M42 58H198" stroke="{{ $F }}" stroke-width="7" stroke-linecap="round"/>
+            <path d="M46 58H194" stroke="#398B60" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="58" cy="54" r="14" fill="#E66858" class="o"/>
+            <circle cx="182" cy="54" r="14" fill="#3B8EC9" class="o"/>
+            <circle cx="120" cy="58" r="9" fill="#FFFDF8" class="o"/>
+            <g class="ma-pulse">
+                <path d="M126 70l42 26" stroke="{{ $F }}" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M168 96l-13-1M168 96l-5-12" stroke="{{ $F }}" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <path d="M96 30a46 16 0 0 1 48 0" fill="none" stroke="#398B60" stroke-width="4" stroke-linecap="round"/>
+            <path d="M136 22l10 9-13 3" fill="none" stroke="#398B60" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            @break
+
         @case('newton')
             {{-- Gerobak hasil panen didorong; karung tertinggal sedikit karena kelembaman. --}}
             <g class="ma-push">
