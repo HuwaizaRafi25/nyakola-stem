@@ -442,9 +442,17 @@ class CurriculumSeeder extends Seeder
      * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini. Urutan gelombang: docs/master-production-roadmap.md.
      */
     public const RESERVED = [
-        // Gelombang 1
+        // Batch 10
         'M12-01' => 'Limit Fungsi',
         'T12-06' => 'Sistem Tertanam (Embedded Systems)',
+        'S11-05' => 'Suhu dan Kalor',
+        'E11-01' => 'Struktur dan Material',
+        'M12-02' => 'Turunan',
+        'E11-02' => 'Sistem Mekanik',
+        'S11-06' => 'Termodinamika',
+        'T12-03' => 'Internet of Things Lanjutan',
+        'S12-01' => 'Listrik Statis',
+        'E11-04' => 'Sistem Otomasi Dasar',
         // Gelombang 3
         'E11-07' => 'Energi Air (Mikrohidro)',
     ];

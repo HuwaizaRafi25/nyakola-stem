@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Module;
 use App\Models\User;
 use App\Support\PackageScene;
+use Database\Seeders\CurriculumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -52,7 +53,8 @@ class AdminCurationTest extends TestCase
     public function test_archiving_a_mentor_draft_returns_the_curriculum_slot(): void
     {
         $mentor = User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail();
-        $slot = Module::where('status', 'coming_soon')->whereNull('author_id')->orderBy('code')->firstOrFail();
+        $slot = Module::where('status', 'coming_soon')->whereNull('author_id')
+            ->whereNotIn('code', array_keys(CurriculumSeeder::RESERVED))->orderBy('code')->firstOrFail();
         $code = $slot->code;
 
         $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => $code, 'title' => 'Draf uji coba'])->assertRedirect();

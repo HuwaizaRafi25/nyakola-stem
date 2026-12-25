@@ -41,7 +41,7 @@ Draf Mikrohidro diarsipkan otomatis hanya bila slug, judul, dan pemiliknya masih
 
 ## Slot yang dicadangkan
 
-`CurriculumSeeder::RESERVED` berisi slot kosong yang disimpan untuk modul resmi. `slot-check` selalu menampilkannya beserta jumlahnya. Setelah paketnya terdaftar di `PACKAGES`, hapus slotnya dari `RESERVED`.
+`CurriculumSeeder::RESERVED` berisi slot kosong yang disimpan untuk modul resmi. `slot-check` selalu menampilkannya beserta jumlahnya. Saat ini ada sebelas: sepuluh slot Batch 10 (`docs/brief/batch-10-modul.md`) dan E11-07. Setelah paketnya terdaftar di `PACKAGES`, hapus slotnya dari `RESERVED`.
 
 Pencadangan hanya mencegah klaim baru. Bila mentor sudah lebih dulu memakai slot itu, karyanya tidak disentuh dan `slot-check` memberi `CATATAN`; bicarakan dulu dengan mentornya sebelum paket resminya dirilis.
 

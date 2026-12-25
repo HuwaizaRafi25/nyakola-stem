@@ -63,7 +63,7 @@ class ModuleRevisionTest extends TestCase
         return UploadedFile::fake()->createWithContent($name, $content);
     }
 
-    private function draft(User $mentor, string $code = 'S12-01'): Module
+    private function draft(User $mentor, string $code = 'S12-06'): Module
     {
         $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => $code, 'title' => 'Gaya di sekitar kita'])->assertRedirect();
         $m = Module::where('code', $code)->firstOrFail();
@@ -90,7 +90,7 @@ class ModuleRevisionTest extends TestCase
     }
 
     /** @return array{0:User, 1:Module} */
-    private function published(string $code = 'S12-01'): array
+    private function published(string $code = 'S12-06'): array
     {
         $mentor = $this->newMentor();
         $m = $this->draft($mentor, $code);
@@ -125,7 +125,7 @@ class ModuleRevisionTest extends TestCase
     private function changedHtml(): string
     {
         // Satu teks soal evaluasi diganti dan komentar ditambahkan supaya berkasnya berbeda.
-        $stem = QuestionItem::where('origin_phase', 'evaluasi')->whereRelation('module', 'code', 'S12-01')->orderBy('id')->firstOrFail()->stem;
+        $stem = QuestionItem::where('origin_phase', 'evaluasi')->whereRelation('module', 'code', 'S12-06')->orderBy('id')->firstOrFail()->stem;
         $start = mb_substr($stem, 0, 25);
         $html = $this->html();
         $this->assertStringContainsString($start, $html);
@@ -232,7 +232,7 @@ class ModuleRevisionTest extends TestCase
         $this->approve($rev)->assertRedirect(route('mentor.studio.show', $m));
 
         $live = $m->fresh();
-        $this->assertSame(['S12-01', 'published', 'Gaya edisi dua', $m->slug], array_values($live->only(['code', 'status', 'title', 'slug'])));
+        $this->assertSame(['S12-06', 'published', 'Gaya edisi dua', $m->slug], array_values($live->only(['code', 'status', 'title', 'slug'])));
         $this->assertSame($chapterIds, $live->chapters()->pluck('id')->all());
         $this->assertNull(Module::find($rev->id));
         $this->assertDirectoryDoesNotExist($this->storage.'/app/modules/'.$rev->slug);
@@ -380,7 +380,7 @@ class ModuleRevisionTest extends TestCase
     public function test_deleting_the_mentor_account_keeps_the_owner_and_the_module(): void
     {
         foreach (['profil', 'admin'] as $way) {
-            [$mentor, $m] = $this->published($way === 'profil' ? 'S12-01' : 'S12-02');
+            [$mentor, $m] = $this->published($way === 'profil' ? 'S12-06' : 'S12-02');
             $mentor->update(['name' => 'Bu Sari '.$way]);
             $rev = $this->revise($m, $mentor);
             $before = $this->seen($m);
@@ -465,7 +465,7 @@ class ModuleRevisionTest extends TestCase
     {
         $mentor = $this->newMentor();
         foreach ([$mentor, $this->admin()] as $user) {
-            $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertDontSee('E11-07')->assertSee('E11-01');
+            $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertDontSee('E11-07')->assertSee('E11-03');
             $this->post(route('mentor.studio.store'), ['code' => 'e11-07', 'title' => 'Energi air'])->assertSessionHasErrors('code');
         }
         $slot = Module::where('code', 'E11-07')->firstOrFail();

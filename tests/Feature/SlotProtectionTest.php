@@ -159,7 +159,7 @@ class SlotProtectionTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk()->assertSee('Belum bisa terbit.');
 
         // Slot kosong dan draf yang belum diajukan juga tidak bisa dilewati.
-        foreach (['E11-07' => 'pending_review', 'S12-01' => 'coming_soon'] as $code => $status) {
+        foreach (['E11-07' => 'pending_review', 'S12-06' => 'coming_soon'] as $code => $status) {
             $m = Module::where('code', $code)->firstOrFail();
             $this->post(route('admin.modules.approve', $m), ['tinjauan' => '1']);
             $this->assertSame($status, $m->fresh()->status);
@@ -202,7 +202,7 @@ class SlotProtectionTest extends TestCase
 
     public function test_archiving_keeps_the_draft_and_its_files_and_restoring_brings_them_back(): void
     {
-        $m = $this->claim('S12-01');
+        $m = $this->claim('S12-06');
         $before = $this->content($m);
         $slug = $m->slug;
         $this->actingAs($this->admin())->delete(route('admin.modules.archive', $m))->assertRedirect();
@@ -214,11 +214,11 @@ class SlotProtectionTest extends TestCase
         $this->assertFileExists($file);
         $this->assertFileDoesNotExist($this->storage.'/app/modules/'.$slug.'/index.html');
         $this->assertFullMap();
-        $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Kembalikan ke S12-01');
+        $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Kembalikan ke S12-06');
 
         // Slotnya bisa diisi orang lain tanpa menimpa berkas arsip, dan arsip menolak kembali ke slot yang terisi.
         File::append($file, '<!-- penanda arsip -->');
-        $other = $this->claim('S12-01');
+        $other = $this->claim('S12-06');
         $this->assertNotSame($archive->id, $other->id);
         $this->assertStringContainsString('penanda arsip', File::get($file));
         $this->actingAs($this->admin())->post(route('admin.modules.restore', $archive))->assertSessionHas('status', fn ($s) => str_contains($s, 'sudah dipakai'));
@@ -229,14 +229,14 @@ class SlotProtectionTest extends TestCase
         $this->delete(route('admin.modules.archive', $other))->assertRedirect();
         $this->post(route('admin.modules.restore', $archive))->assertRedirect();
         $this->assertSame($before, $this->content($m));
-        $this->assertSame(['S12-01', 12, 'draft'], array_values($m->fresh()->only(['code', 'grade', 'status'])));
+        $this->assertSame(['S12-06', 12, 'draft'], array_values($m->fresh()->only(['code', 'grade', 'status'])));
         $this->assertFileExists($this->storage.'/app/modules/'.$slug.'/index.html');
         $this->assertFullMap();
     }
 
     public function test_a_failed_archive_changes_nothing(): void
     {
-        $m = $this->claim('S12-01');
+        $m = $this->claim('S12-06');
         $before = $m->toArray();
         $this->partialMock(CurriculumSeeder::class)->shouldReceive('restoreSlot')->andThrow(new RuntimeException('uji gagal'));
 
@@ -316,7 +316,7 @@ class SlotProtectionTest extends TestCase
 
     public function test_slot_check_finds_duplicates_and_missing_slots(): void
     {
-        $copy = Module::where('code', 'S12-01')->firstOrFail()->replicate();
+        $copy = Module::where('code', 'S12-06')->firstOrFail()->replicate();
         $copy->slug = 'kembar';
         $copy->save();
         $this->assertSame(1, Artisan::call('nyakola:slot-check'));

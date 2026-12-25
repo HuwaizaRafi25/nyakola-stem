@@ -12,13 +12,13 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 /**
- * Slot gelombang produksi pertama tersimpan untuk modul resmi, tanpa mengubah modul terbit, arsip, atau karya mentor.
+ * Slot Batch 10 tersimpan untuk modul resmi, tanpa mengubah modul terbit, arsip, atau karya mentor.
  */
 class SlotReservationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const WAVE = ['M12-01', 'T12-06'];
+    private const WAVE = ['M12-01', 'T12-06', 'S11-05', 'E11-01', 'M12-02', 'E11-02', 'S11-06', 'T12-03', 'S12-01', 'E11-04'];
 
     private function mentor(): User
     {
