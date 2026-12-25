@@ -1,0 +1,157 @@
+{
+  "topics": [
+    {
+      "life": "Saat memesan fotokopi, pisahkan biaya lembar dan biaya jilid tetap agar temanmu bisa memeriksa nota.",
+      "sections": [
+        {
+          "h": "Kontrak fungsi",
+          "p": [
+            "Sepakati apa yang boleh masuk dan hasil yang dijanjikan. Dalam contoh kita, bilangan bulat positif masuk dan harga dalam ribuan keluar. Pemanggil perlu tahu satuan agar tidak menagih terlalu sedikit.",
+            "Tuliskan satu masukan normal dan satu masukan yang perlu ditolak sebelum menulis fungsi."
+          ]
+        },
+        {
+          "h": "Ruang lingkup",
+          "p": [
+            "Dalam def biaya(n), nama n berlaku di dalam pemanggilan. Dua pemanggilan berturut-turut bisa memakai nilai n berbeda tanpa berbagi nilai lokal itu.",
+            "Variabel di luar fungsi yang kebetulan bernama n tidak otomatis diperbarui oleh penugasan lokal."
+          ]
+        },
+        {
+          "h": "Mengalirkan hasil",
+          "p": [
+            "Dalam total = biaya(2) + biaya(3), kedua nilai balik dihitung lebih dulu. Operasi tambah baru memperoleh dua bilangan.",
+            "Jika fungsi hanya mencetak, layar mungkin terlihat benar tetapi penjumlahan dua None gagal di Python."
+          ]
+        },
+        {
+          "h": "Pengujian contoh dan batas",
+          "p": [
+            "Untuk satu buku, hasil seharusnya 5. Uji juga dua buku untuk memeriksa kenaikan 3. Uji nilai nol secara terpisah sesuai kebijakan transaksi.",
+            "Tentukan hasil harapan tanpa memanggil fungsi yang sedang diuji. Cara ini mencegah kesalahan yang sama muncul di kedua sisi perbandingan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Lebih hemat mana, enam buku sekaligus atau dua pesanan tiga buku?",
+          "steps": [
+            "Satu nota memberi 3 × 6 + 2 = 20.",
+            "Dua nota memberi 2 × (3 × 3 + 2) = 22."
+          ],
+          "ans": "Satu nota menghemat Rp2.000."
+        },
+        {
+          "q": "Fungsi g(x) mengembalikan x + 1. Berapa biaya(g(2))?",
+          "steps": [
+            "Panggilan dalam mengembalikan 3.",
+            "Masukkan 3 ke biaya sehingga diperoleh 9 + 2."
+          ],
+          "ans": "Harga Rp11.000."
+        }
+      ]
+    },
+    {
+      "life": "Daftar peminjaman perpustakaan dapat disaring untuk melihat buku yang terlambat tanpa menghilangkan catatan lain.",
+      "sections": [
+        {
+          "h": "Indeks dan nilai",
+          "p": [
+            "Pada data [8,4,2], data[1] adalah 4. Angka satu menunjuk posisi kedua, bukan poin yang dicari.",
+            "Untuk daftar sepanjang n, indeks tak negatif yang sah mulai dari nol sampai n−1. Daftar kosong tidak memiliki elemen pertama."
+          ]
+        },
+        {
+          "h": "Menelusuri urutan",
+          "p": [
+            "Gunakan for x in data jika hanya perlu nilai. Jika perlu posisi juga, enumerate(data) menyediakan pasangan indeks dan nilai.",
+            "Sesudah j pemeriksaan, hasil harus memuat semua dan hanya elemen yang lolos di antara j data pertama."
+          ]
+        },
+        {
+          "h": "Batas keputusan",
+          "p": [
+            "Syarat x >= b menyertakan nilai b. Syarat x > b menolaknya. Uji satu nilai tepat di batas untuk menangkap perbedaan kecil yang mengubah keputusan.",
+            "Jika tak ada data bernilai b, kedua syarat memberi keluaran identik pada sampel tersebut."
+          ]
+        },
+        {
+          "h": "Menjaga data asal",
+          "p": [
+            "Buat daftar hasil baru. Menghapus elemen dari daftar yang sedang ditelusuri dapat menggeser posisi elemen yang belum dilihat.",
+            "Simpan kemunculan berulang bila tiap baris mewakili orang berbeda. Menjadikan data sebagai himpunan dapat mengubah jumlah peserta."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Data [5,5,2,8] disaring minimal lima. Bagaimana hasilnya?",
+          "steps": [
+            "Kedua nilai 5 mencapai ambang.",
+            "Lewati 2 dan masukkan 8."
+          ],
+          "ans": "Hasil [5,5,8], tiga peserta."
+        },
+        {
+          "q": "Dari [1,4,6,8], ambang bulat mana memberi dua hasil dengan syarat minimal?",
+          "steps": [
+            "Ambang harus lebih besar dari 4 agar dua nilai awal gagal.",
+            "Ambang tidak boleh melebihi 6."
+          ],
+          "ans": "Ambang 5 atau 6."
+        }
+      ]
+    },
+    {
+      "life": "Saat mencari nomor antrean titipan teman, hentikan pencarian setelah kecocokan pertama jika hanya posisi pertama yang dibutuhkan.",
+      "sections": [
+        {
+          "h": "Urutan pemeriksaan",
+          "p": [
+            "Pada daftar tak terurut, melihat 21 tidak menghapus kemungkinan ada 14 di sebelah kanan. Kesimpulan berdasarkan nilai hanya aman bila urutan memenuhi syarat.",
+            "Setiap pemeriksaan gagal mengurangi satu posisi yang mungkin."
+          ]
+        },
+        {
+          "h": "Letak return",
+          "p": [
+            "Jika kecocokan terjadi, return i dapat berada di dalam kondisi. Untuk menyatakan gagal, tunggu sampai perulangan selesai.",
+            "Uji target pada posisi kedua. Program yang terlalu cepat keluar biasanya melaporkan gagal."
+          ]
+        },
+        {
+          "h": "Penanda dan indeks",
+          "p": [
+            "Periksa hasil sebelum memakainya. Di Python, data[−1] pada daftar berisi mengambil elemen terakhir. Ini berbahaya jika −1 dimaksudkan sebagai tanda gagal.",
+            "Nilai nol adalah hasil sah. Bandingkan eksplisit dengan −1."
+          ]
+        },
+        {
+          "h": "Biaya dan batas",
+          "p": [
+            "Untuk n kartu, jumlah perbandingan paling banyak n. Jika n digandakan, batas terburuk ikut dua kali. Ini disebut pertumbuhan linear.",
+            "Animasi bisa berhenti sejenak agar mudah dilihat. Waktu layar bukan pengukuran performa program."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Cari 7 pertama pada [3,7,7,1].",
+          "steps": [
+            "Bandingkan dengan 3. Gagal.",
+            "Kartu kedua cocok. Hentikan sebelum 7 berikutnya."
+          ],
+          "ans": "Indeks 1 dan dua perbandingan."
+        },
+        {
+          "q": "Cari 2 pada [6,4,5].",
+          "steps": [
+            "Bandingkan dengan ketiga nilai.",
+            "Tidak ada kecocokan sampai habis."
+          ],
+          "ans": "Hasil −1, dengan tiga perbandingan."
+        }
+      ]
+    }
+  ]
+}

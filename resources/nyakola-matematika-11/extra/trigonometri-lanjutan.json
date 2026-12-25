@@ -1,0 +1,151 @@
+{
+  "topics": [
+    {
+      "life": "Hubungkan dua roda dengan sabuk terbuka. Jika tidak ada selip, panjang sabuk yang bergerak pada kedua keliling sama.",
+      "sections": [
+        {
+          "h": "Kecepatan roda",
+          "p": [
+            "Panjang busur s = rθ berlaku ketika θ dalam radian. Rasio sudut tetap dapat dihitung dalam derajat jika satuan sudut sama. Diameter separuh menghasilkan perpindahan sudut dua kali."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Identitas penjumlahan sin(a + b) = sin a cos b + cos a sin b memberi sin 2t dengan a = b = t. Rumus ini menjelaskan mengapa komponen vertikal tidak naik terus selama sudut bertambah."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Sinus sudut rangkap selalu dua kali sinus sudut semula.” Pada 90° nilai sinus satu sedangkan sin 180° nol.",
+            "θ = 2t, sin θ = 2 sin t cos t. Substitusi t = 30 dan 45 menghasilkan 60 dan 90."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Gunakan cos 2t = cos² t − sin² t. Karena cos² t + sin² t = 1, bentuk lain adalah 1 − 2 sin² t atau 2 cos² t − 1. Pilih bentuk yang memakai data tersedia.",
+            "Pada ujung rentang, t = 0 memberi 0 dan t = 90 memberi 180. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan sudut ujung untuk t = 45.",
+          "steps": [
+            "Pilih aturan θ = 2t, sin θ = 2 sin t cos t.",
+            "Ganti t dengan 45."
+          ],
+          "ans": "Hasilnya 90."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 30 ke 60?",
+          "steps": [
+            "Nilai awal 60.",
+            "Nilai akhir 120."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 60."
+        }
+      ]
+    },
+    {
+      "life": "Pengatur lampu panggung memakai pola gelombang yang diulang. Tambahan fase membuat puncak datang lebih awal tanpa memperbesar terang puncak dalam model.",
+      "sections": [
+        {
+          "h": "Membaca grafik periodik",
+          "p": [
+            "Dalam y = A sin(bt + c) dengan derajat dan b positif, amplitudo adalah nilai mutlak A dan periode 360°/b. Untuk melihat pergeseran, faktorkan argumen menjadi b(t + c/b)."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk sin(t − a), gunakan sin t cos a − cos t sin a. Tanda berubah karena sinus fungsi ganjil dan kosinus fungsi genap."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Sinus penjumlahan sama dengan jumlah sinus.” Gunakan t = 90° untuk melihat jumlah sinus melebihi satu.",
+            "θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°. Substitusi t = 0 dan 30 menghasilkan 30 dan 60."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Sudut 30° dan 150° memiliki sinus sama. Nilai tinggi gelombang saja belum membedakan sisi naik dan sisi turun. Perhatikan arah gerak penanda atau posisi horizontalnya.",
+            "Pada ujung rentang, t = 0 memberi 30 dan t = 150 memberi 180. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan fase akhir untuk t = 30.",
+          "steps": [
+            "Pilih aturan θ = t + 30°, sin θ = sin t cos 30° + cos t sin 30°.",
+            "Ganti t dengan 30."
+          ],
+          "ans": "Hasilnya 60."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 0 ke 60?",
+          "steps": [
+            "Nilai awal 30.",
+            "Nilai akhir 90."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 60."
+        }
+      ]
+    },
+    {
+      "life": "Tim survei memilih dua titik aman dan mengukur jarak datar di antaranya. Garis pandang menuju satu objek membentuk segitiga.",
+      "sections": [
+        {
+          "h": "Survei tanpa menyeberang",
+          "p": [
+            "Gunakan satuan sudut yang konsisten. Dua sudut alas dan panjang alas menentukan segitiga bila jumlah sudut alas kurang dari 180°. Pasangkan alas dengan sudut puncak saat memakai aturan sinus."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk mencari sisi c di hadapan sudut C yang diapit sisi a dan b, gunakan c² = a² + b² − 2ab cos C. Jika C siku-siku, hubungan itu menjadi teorema Pythagoras."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Alas selalu sisi terpanjang.” Jika t melebihi kedua sudut lain maka sisi di depan t lebih panjang.",
+            "θ = 140° − t, sisi di depan t = 10 sin t / sin θ. Substitusi t = 40 dan 60 menghasilkan 100 dan 80."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Pengukuran hampir sejajar membuat sin sudut puncak sangat kecil. Galat kecil pada sudut dapat menyebabkan perbedaan panjang yang besar. Pilih titik pengamatan yang membentuk segitiga cukup lebar.",
+            "Pada ujung rentang, t = 30 memberi 110 dan t = 90 memberi 50. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan sudut puncak untuk t = 60.",
+          "steps": [
+            "Pilih aturan θ = 140° − t, sisi di depan t = 10 sin t / sin θ.",
+            "Ganti t dengan 60."
+          ],
+          "ans": "Hasilnya 80."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 40 ke 70?",
+          "steps": [
+            "Nilai awal 100.",
+            "Nilai akhir 70."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah -30."
+        }
+      ]
+    }
+  ]
+}

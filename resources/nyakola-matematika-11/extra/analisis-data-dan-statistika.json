@@ -1,0 +1,151 @@
+{
+  "topics": [
+    {
+      "life": "Dua perpustakaan kelas berbeda jumlah pengunjung. Rerata peminjaman per pengunjung perlu dibobot dengan banyak pengunjung tiap kelas.",
+      "sections": [
+        {
+          "h": "Menggabungkan laporan",
+          "p": [
+            "Ubah rerata menjadi jumlah dengan perkalian ukuran kelompok, gabungkan semua jumlah, lalu bagi dengan total ukuran kelompok. Rerata sederhana dua rerata hanya aman jika bobot sama atau kedua rerata identik."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Satu perubahan data sebesar d menggeser rerata sebesar d/n bila ukuran sampel n tetap. Pengamatan jauh dari pusat dapat menggeser rerata meski median hanya berubah sedikit."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Rerata harus muncul di dalam data.” Rerata bisa berada di antara dua nilai pengamatan.",
+            "x̄ = (20 + t)/5. Substitusi t = 5 dan 10 menghasilkan 5 dan 6."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Untuk jumlah pengamatan genap, median adalah rerata dua nilai tengah setelah data diurutkan. Jika satu pengamatan ekstrem diragukan, telusuri sumber kesalahannya sebelum menghapus data.",
+            "Pada ujung rentang, t = 0 memberi 4 dan t = 20 memberi 8. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan rerata pinjaman untuk t = 10.",
+          "steps": [
+            "Pilih aturan x̄ = (20 + t)/5.",
+            "Ganti t dengan 10."
+          ],
+          "ans": "Hasilnya 6."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 5 ke 15?",
+          "steps": [
+            "Nilai awal 5.",
+            "Nilai akhir 7."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 2."
+        }
+      ]
+    },
+    {
+      "life": "Dua tim dengan rerata skor sama dapat memiliki tingkat konsistensi berbeda. Pengelola latihan perlu melihat sebaran selain rerata.",
+      "sections": [
+        {
+          "h": "Membaca keragaman",
+          "p": [
+            "Jangkauan hanya memakai dua titik ekstrem. Mengganti nilai di tengah bisa tidak mengubah jangkauan. Kuartil bawah Q₁ dan atas Q₃ memberi ukuran lain yaitu jangkauan antarkuartil Q₃ − Q₁."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Jika semua data ditambah konstanta, minimum dan maksimum bergeser sama sehingga jangkauan tetap. Mengalikan data dengan konstanta positif mengalikan jangkauan dengan konstanta itu."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Rerata tetap menjamin data identik.” Dua kelompok dapat berpusat sama namun berbeda keragaman.",
+            "R = (10 + t) − (10 − t) = 2t. Substitusi t = 2 dan 4 menghasilkan 4 dan 8."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Simpangan baku populasi adalah akar dari rerata kuadrat selisih setiap nilai dari rerata. Nilainya memakai satuan asal, sedangkan varians memiliki satuan kuadrat. Tentukan dahulu apakah data merupakan populasi atau sampel.",
+            "Pada ujung rentang, t = 1 memberi 2 dan t = 9 memberi 18. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan jangkauan untuk t = 4.",
+          "steps": [
+            "Pilih aturan R = (10 + t) − (10 − t) = 2t.",
+            "Ganti t dengan 4."
+          ],
+          "ans": "Hasilnya 8."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 2 ke 6?",
+          "steps": [
+            "Nilai awal 4.",
+            "Nilai akhir 12."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 8."
+        }
+      ]
+    },
+    {
+      "life": "Pengurus kebun mengamati tinggi bibit setiap hari. Garis tren membantu merencanakan pengamatan tetapi tidak membuktikan laju pertumbuhan akan terus sama.",
+      "sections": [
+        {
+          "h": "Batas ramalan",
+          "p": [
+            "Garis kuadrat terkecil meminimalkan jumlah kuadrat selisih vertikal terhadap garis. Gradien diperoleh dari jumlah hasil kali simpangan terhadap rerata dibagi jumlah kuadrat simpangan masukan. Jika semua masukan sama, gradien tidak dapat ditentukan."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Garis dengan intersep melalui pasangan rerata. Untuk data bibit, hari keempat diprediksi 11,4 cm dan tinggi aktual 10 cm. Residu −1,4 cm menandakan model memprediksi terlalu tinggi."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Model menjamin nilai masa depan.” Kondisi pertumbuhan dan pola bisa berubah di luar rentang pengamatan.",
+            "ŷ = 2,4t + 1,8. Substitusi t = 2 dan 4 menghasilkan 6,6 dan 11,4."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Periksa pola residu dan titik ekstrem. Pola melengkung mengisyaratkan hubungan linear kurang memadai. Hari keenam berada di luar data sehingga prediksi memerlukan kehati-hatian.",
+            "Pada ujung rentang, t = 1 memberi 4,2 dan t = 8 memberi 21. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan prediksi tinggi untuk t = 4.",
+          "steps": [
+            "Pilih aturan ŷ = 2,4t + 1,8.",
+            "Ganti t dengan 4."
+          ],
+          "ans": "Hasilnya 11,4."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 2 ke 5?",
+          "steps": [
+            "Nilai awal 6,6.",
+            "Nilai akhir 13,8."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 7,2."
+        }
+      ]
+    }
+  ]
+}

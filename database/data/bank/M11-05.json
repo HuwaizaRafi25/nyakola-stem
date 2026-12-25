@@ -1,0 +1,1427 @@
+{
+  "module": "M11-05",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-kasus0",
+      "q": "Barisan aritmetika memerlukan besaran tetap yang mana?",
+      "a": "C",
+      "e": "Suku berikutnya diperoleh dengan menambah beda tetap.",
+      "o": [
+        [
+          "Besar setiap suku",
+          "Cocokkan dengan definisi. Suku berikutnya diperoleh dengan menambah beda tetap."
+        ],
+        [
+          "Jumlah dua suku berurutan",
+          "Periksa kembali. Suku berikutnya diperoleh dengan menambah beda tetap."
+        ],
+        [
+          "Selisih dua suku berurutan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus1",
+      "q": "Barisan 6, 10, 14, ... berlanjut aritmetis. Tentukan suku ke-12.",
+      "a": "C",
+      "e": "Ada sebelas kenaikan empat setelah suku pertama 6.",
+      "o": [
+        [
+          "48",
+          "Cocokkan dengan definisi. Ada sebelas kenaikan empat setelah suku pertama 6."
+        ],
+        [
+          "54",
+          "Periksa kembali. Ada sebelas kenaikan empat setelah suku pertama 6."
+        ],
+        [
+          "50",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus2",
+      "q": "Dua siswa menyatakan Uₙ = 5n − 2 dan Uₙ = 3 + 5(n − 1). Apa perbedaannya?",
+      "a": "A",
+      "e": "Membuka kurung menghasilkan 3 + 5n − 5 = 5n − 2.",
+      "o": [
+        [
+          "Keduanya sama untuk semua n",
+          ""
+        ],
+        [
+          "Bedanya berbeda",
+          "Cocokkan dengan definisi. Membuka kurung menghasilkan 3 + 5n − 5 = 5n − 2."
+        ],
+        [
+          "Hanya sama saat n = 1",
+          "Periksa kembali. Membuka kurung menghasilkan 3 + 5n − 5 = 5n − 2."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus3",
+      "q": "Barisan aritmetika memiliki suku 11 dan 26 berturut-turut pada posisi 3 dan 8. Manakah yang dapat menjadi suku berikutnya setelah posisi 8?",
+      "a": "A",
+      "e": "Selisih lima indeks memberi beda 15/5 = 3.",
+      "o": [
+        [
+          "29",
+          ""
+        ],
+        [
+          "31",
+          "Periksa kembali. Selisih lima indeks memberi beda 15/5 = 3."
+        ],
+        [
+          "41",
+          "Cocokkan dengan definisi. Selisih lima indeks memberi beda 15/5 = 3."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus4",
+      "q": "Nomor kursi mengikuti 2, 5, 8, ... hingga 35. Berapa banyak nomor?",
+      "a": "A",
+      "e": "Persamaan 2 + 3(n − 1) = 35 memberi n = 12.",
+      "o": [
+        [
+          "12",
+          ""
+        ],
+        [
+          "13",
+          "Cocokkan dengan definisi. Persamaan 2 + 3(n − 1) = 35 memberi n = 12."
+        ],
+        [
+          "11",
+          "Periksa kembali. Persamaan 2 + 3(n − 1) = 35 memberi n = 12."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus5",
+      "q": "Sebuah barisan aritmetika mulai dari 24 dan turun 5 per langkah. Di indeks berapa suku pertama yang negatif?",
+      "a": "A",
+      "e": "Suku kelima 4, keenam −1. Urutan turun memastikan itu yang pertama.",
+      "o": [
+        [
+          "6",
+          ""
+        ],
+        [
+          "7",
+          "Cocokkan dengan definisi. Suku kelima 4, keenam −1. Urutan turun memastikan itu yang pertama."
+        ],
+        [
+          "5",
+          "Periksa kembali. Suku kelima 4, keenam −1. Urutan turun memastikan itu yang pertama."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus6",
+      "q": "Pilih data yang menyangkal model beda tetap.",
+      "a": "A",
+      "e": "Selisih terakhir dua berbeda dari dua selisih awal tiga.",
+      "o": [
+        [
+          "4, 7, 10, 12",
+          ""
+        ],
+        [
+          "9, 9, 9, 9",
+          "Periksa kembali. Selisih terakhir dua berbeda dari dua selisih awal tiga."
+        ],
+        [
+          "5, 3, 1, −1",
+          "Cocokkan dengan definisi. Selisih terakhir dua berbeda dari dua selisih awal tiga."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-kasus7",
+      "q": "Sisipkan satu bilangan agar 8, x, 20 aritmetis.",
+      "a": "A",
+      "e": "Suku tengah sama dengan rerata kedua tetangga.",
+      "o": [
+        [
+          "14",
+          ""
+        ],
+        [
+          "12",
+          "Periksa kembali. Suku tengah sama dengan rerata kedua tetangga."
+        ],
+        [
+          "16",
+          "Cocokkan dengan definisi. Suku tengah sama dengan rerata kedua tetangga."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus8",
+      "q": "Jika suku genap saja dari barisan aritmetika beda 3 diambil, bagaimana urutan baru?",
+      "a": "A",
+      "e": "Antarindeks terpilih ada dua kenaikan sebesar tiga.",
+      "o": [
+        [
+          "Aritmetika beda 6",
+          ""
+        ],
+        [
+          "Geometri rasio 3",
+          "Periksa kembali. Antarindeks terpilih ada dua kenaikan sebesar tiga."
+        ],
+        [
+          "Aritmetika beda 3",
+          "Cocokkan dengan definisi. Antarindeks terpilih ada dua kenaikan sebesar tiga."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-kasus9",
+      "q": "Kursi bertambah empat per baris. Panitia meningkatkan kapasitas tiap baris sebanyak tiga kursi. Apa perubahan model?",
+      "a": "B",
+      "e": "Tambahan sama pada setiap suku saling meniadakan dalam selisih.",
+      "o": [
+        [
+          "Beda naik menjadi tujuh",
+          "Periksa kembali. Tambahan sama pada setiap suku saling meniadakan dalam selisih."
+        ],
+        [
+          "Beda tetap empat",
+          ""
+        ],
+        [
+          "Beda turun menjadi satu",
+          "Cocokkan dengan definisi. Tambahan sama pada setiap suku saling meniadakan dalam selisih."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-analisis0",
+      "q": "Barisan 22, 18, 14, ... mengikuti pola aritmetika. Pilih dua sifat.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Suku ke-n adalah 22 − 4(n − 1). Nilai menjadi negatif mulai suku ketujuh.",
+      "o": [
+        [
+          "Beda −4",
+          ""
+        ],
+        [
+          "Suku keenam 2",
+          ""
+        ],
+        [
+          "Semua suku positif",
+          "Cocokkan dengan definisi. Suku ke-n adalah 22 − 4(n − 1). Nilai menjadi negatif mulai suku ketujuh."
+        ],
+        [
+          "Rasio tetap",
+          "Periksa kembali. Suku ke-n adalah 22 − 4(n − 1). Nilai menjadi negatif mulai suku ketujuh."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis1",
+      "q": "Suku ketiga dan kelima berturut-turut 11 dan 17 dalam barisan aritmetika. Pilih dua kesimpulan.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Selang dua indeks memberi kenaikan 6 sehingga beda 3.",
+      "o": [
+        [
+          "Suku pertama 5",
+          ""
+        ],
+        [
+          "Suku kedua 10",
+          "Cocokkan dengan definisi. Selang dua indeks memberi kenaikan 6 sehingga beda 3."
+        ],
+        [
+          "Suku keempat 14",
+          ""
+        ],
+        [
+          "Beda 6",
+          "Periksa kembali. Selang dua indeks memberi kenaikan 6 sehingga beda 3."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis2",
+      "q": "Pilih dua pola yang mempunyai beda konstan untuk semua indeks bulat positif.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Bentuk linear memberi selisih tetap ketika indeks bertambah satu.",
+      "o": [
+        [
+          "Uₙ = n²",
+          "Periksa kembali. Bentuk linear memberi selisih tetap ketika indeks bertambah satu."
+        ],
+        [
+          "Uₙ = 3n + 4",
+          ""
+        ],
+        [
+          "Uₙ = 5 − 2n",
+          ""
+        ],
+        [
+          "Uₙ = 2ⁿ",
+          "Cocokkan dengan definisi. Bentuk linear memberi selisih tetap ketika indeks bertambah satu."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-analisis3",
+      "q": "Barisan aritmetika diawali 7 dengan beda 6. Pilih dua bilangan yang termasuk dalam barisan.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Kurangi tujuh lalu periksa apakah sisanya kelipatan enam.",
+      "o": [
+        [
+          "32",
+          "Periksa kembali. Kurangi tujuh lalu periksa apakah sisanya kelipatan enam."
+        ],
+        [
+          "43",
+          ""
+        ],
+        [
+          "48",
+          "Cocokkan dengan definisi. Kurangi tujuh lalu periksa apakah sisanya kelipatan enam."
+        ],
+        [
+          "25",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim0",
+      "q": "Beda barisan aritmetika harus positif.",
+      "a": "S",
+      "e": "Beda negatif menghasilkan barisan menurun."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim1",
+      "q": "Jika suku kelima dan keenam suatu barisan aritmetika sama, maka seluruh sukunya sama.",
+      "a": "B",
+      "e": "Kedua suku berurutan memberi beda nol."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-klaim2",
+      "q": "Menambah bilangan sama ke setiap suku mengubah beda suatu barisan aritmetika.",
+      "a": "S",
+      "e": "Konstanta saling menghapus dalam selisih."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi0",
+      "q": "Penonton menghitung 19 kursi di baris 4 dan 34 kursi di baris 9. Jika barisan aritmetika, berapa bedanya?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Tambahan 15 tersebar dalam lima selang."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi1",
+      "q": "Barisan aritmetika memiliki suku keempat 12 dan suku kesepuluh 30. Berapa suku ketujuh?",
+      "a": {
+        "accepted": [
+          "21"
+        ],
+        "numeric": 21.0,
+        "tolerance": 0.0001
+      },
+      "e": "Indeks tujuh berada di tengah sehingga nilainya (12 + 30)/2."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi2",
+      "q": "Lima suku pertama barisan aritmetika berjumlah 85. Tentukan suku ketiga.",
+      "a": {
+        "accepted": [
+          "17"
+        ],
+        "numeric": 17.0,
+        "tolerance": 0.0001
+      },
+      "e": "Suku tengah sama dengan rerata lima suku."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-aplikasi3",
+      "q": "Deret kursi dimulai 8 kursi dan bertambah 4 tiap baris. Baris ke berapa pertama kali memiliki paling sedikit 30 kursi?",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "Baris keenam masih 28, baris ketujuh sudah 32."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-rancang0",
+      "q": "Panitia menargetkan 44 kursi pada baris kesepuluh. Baris pertama berisi delapan kursi. Rancang pola aritmetika, hitung baris kelima, dan cek target.",
+      "a": {
+        "model_answer": "Ada 9 selang. Beda (44 − 8)/9 = 4. Gunakan 8 + 4(n − 1). Baris lima berisi 24 dan baris sepuluh 44 kursi.",
+        "rubric": [
+          "Menentukan banyak selang",
+          "Menghitung beda",
+          "Menentukan suku kelima",
+          "Menguji target"
+        ]
+      },
+      "e": "Ada 9 selang. Beda (44 − 8)/9 = 4. Gunakan 8 + 4(n − 1). Baris lima berisi 24 dan baris sepuluh 44 kursi."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-rancang1",
+      "q": "Laporan tribun memuat 12, 16, 20, 25, 28 kursi. Satu catatan keliru. Identifikasi dan buktikan koreksinya dengan dua cara.",
+      "a": {
+        "model_answer": "Tiga suku awal memberi beda empat. Suku keempat harus 24 agar dua selisih terakhir sama dengan empat. Rerata 20 dan 28 juga 24, jadi catatan 25 diperbaiki.",
+        "rubric": [
+          "Menemukan anomali",
+          "Menentukan beda",
+          "Membetulkan nilai",
+          "Menguji dengan rerata"
+        ]
+      },
+      "e": "Tiga suku awal memberi beda empat. Suku keempat harus 24 agar dua selisih terakhir sama dengan empat. Rerata 20 dan 28 juga 24, jadi catatan 25 diperbaiki."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-kasus0",
+      "q": "S₁₂ pada pencatatan jumlah parsial berarti ...",
+      "a": "A",
+      "e": "Notasi S menyatakan akumulasi dari suku pertama.",
+      "o": [
+        [
+          "Jumlah dua belas suku awal",
+          ""
+        ],
+        [
+          "Selisih dua belas suku",
+          "Cocokkan dengan definisi. Notasi S menyatakan akumulasi dari suku pertama."
+        ],
+        [
+          "Suku kedua belas",
+          "Periksa kembali. Notasi S menyatakan akumulasi dari suku pertama."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus1",
+      "q": "Jumlah bilangan genap positif hingga 20 adalah ...",
+      "a": "B",
+      "e": "Sepuluh suku dengan rerata sebelas memberi 110.",
+      "o": [
+        [
+          "220",
+          "Cocokkan dengan definisi. Sepuluh suku dengan rerata sebelas memberi 110."
+        ],
+        [
+          "110",
+          ""
+        ],
+        [
+          "100",
+          "Periksa kembali. Sepuluh suku dengan rerata sebelas memberi 110."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus2",
+      "q": "Diketahui S₅ = 45 dan S₁₀ = 140. Berapa rata-rata suku keenam sampai kesepuluh?",
+      "a": "B",
+      "e": "Kelompok akhir berjumlah 95 dan berisi lima suku.",
+      "o": [
+        [
+          "9",
+          "Cocokkan dengan definisi. Kelompok akhir berjumlah 95 dan berisi lima suku."
+        ],
+        [
+          "19",
+          ""
+        ],
+        [
+          "14",
+          "Periksa kembali. Kelompok akhir berjumlah 95 dan berisi lima suku."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus3",
+      "q": "Deret aritmetika memiliki 9 suku, suku pertama 3 dan terakhir 27. Tentukan jumlah.",
+      "a": "C",
+      "e": "Jumlah adalah 9 × (3 + 27)/2.",
+      "o": [
+        [
+          "120",
+          "Cocokkan dengan definisi. Jumlah adalah 9 × (3 + 27)/2."
+        ],
+        [
+          "270",
+          "Periksa kembali. Jumlah adalah 9 × (3 + 27)/2."
+        ],
+        [
+          "135",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus4",
+      "q": "Dalam deret aritmetika dengan 11 suku, suku keenam 17. Berapa totalnya?",
+      "a": "B",
+      "e": "Suku keenam merupakan pusat simetri. Rerata semua suku sama dengan 17.",
+      "o": [
+        [
+          "170",
+          "Periksa kembali. Suku keenam merupakan pusat simetri. Rerata semua suku sama dengan 17."
+        ],
+        [
+          "187",
+          ""
+        ],
+        [
+          "204",
+          "Cocokkan dengan definisi. Suku keenam merupakan pusat simetri. Rerata semua suku sama dengan 17."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus5",
+      "q": "Catatan menunjukkan S₁ = 5, S₂ = 12, S₃ = 21. Jika suku aritmetis, perkirakan S₄.",
+      "a": "B",
+      "e": "Suku tunggal 5, 7, 9 sehingga tambahan berikutnya 11.",
+      "o": [
+        [
+          "30",
+          "Periksa kembali. Suku tunggal 5, 7, 9 sehingga tambahan berikutnya 11."
+        ],
+        [
+          "32",
+          ""
+        ],
+        [
+          "28",
+          "Cocokkan dengan definisi. Suku tunggal 5, 7, 9 sehingga tambahan berikutnya 11."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-kasus6",
+      "q": "Banyaknya paket per hari tetap 8 selama 15 hari. Tentukan total.",
+      "a": "A",
+      "e": "Beda nol berarti ada lima belas suku bernilai delapan.",
+      "o": [
+        [
+          "120",
+          ""
+        ],
+        [
+          "128",
+          "Cocokkan dengan definisi. Beda nol berarti ada lima belas suku bernilai delapan."
+        ],
+        [
+          "112",
+          "Periksa kembali. Beda nol berarti ada lima belas suku bernilai delapan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus7",
+      "q": "Jumlah semua nomor 1 hingga 50 tertulis 1.250. Pilih diagnosis.",
+      "a": "C",
+      "e": "Setiap pasangan ujung berjumlah 51, sehingga 25 pasangan memberi 1.275.",
+      "o": [
+        [
+          "Hanya ada 49 bilangan",
+          "Periksa kembali. Setiap pasangan ujung berjumlah 51, sehingga 25 pasangan memberi 1.275."
+        ],
+        [
+          "Jumlah seharusnya 2.550",
+          "Cocokkan dengan definisi. Setiap pasangan ujung berjumlah 51, sehingga 25 pasangan memberi 1.275."
+        ],
+        [
+          "Rerata seharusnya 25,5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus8",
+      "q": "Tabungan mingguan 10, 15, 20, ... ribu rupiah. Kapan saldo kumulatif pertama kali mencapai minimal 100 ribu?",
+      "a": "A",
+      "e": "Empat setoran memberi 70, lalu tambahan 30 membuat saldo 100.",
+      "o": [
+        [
+          "Minggu kelima",
+          ""
+        ],
+        [
+          "Minggu keempat",
+          "Periksa kembali. Empat setoran memberi 70, lalu tambahan 30 membuat saldo 100."
+        ],
+        [
+          "Minggu keenam",
+          "Cocokkan dengan definisi. Empat setoran memberi 70, lalu tambahan 30 membuat saldo 100."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-kasus9",
+      "q": "Dua kelompok masing-masing memiliki enam suku aritmetika. Kelompok A berujung 4 dan 16, B berujung 8 dan 12. Bandingkan totalnya.",
+      "a": "B",
+      "e": "Jumlah ujung sama dan banyak suku sama sehingga keduanya berjumlah 60.",
+      "o": [
+        [
+          "B lebih besar",
+          "Cocokkan dengan definisi. Jumlah ujung sama dan banyak suku sama sehingga keduanya berjumlah 60."
+        ],
+        [
+          "Sama",
+          ""
+        ],
+        [
+          "A lebih besar",
+          "Periksa kembali. Jumlah ujung sama dan banyak suku sama sehingga keduanya berjumlah 60."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-analisis0",
+      "q": "Jumlah parsial Sₙ = n(n + 1). Pilih dua pernyataan.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Suku ke-n adalah selisih Sₙ dan Sₙ₋₁, yaitu 2n.",
+      "o": [
+        [
+          "Suku kelima 10",
+          ""
+        ],
+        [
+          "Suku kesepuluh 110",
+          "Cocokkan dengan definisi. Suku ke-n adalah selisih Sₙ dan Sₙ₋₁, yaitu 2n."
+        ],
+        [
+          "Jumlah empat suku pertama 20",
+          ""
+        ],
+        [
+          "Suku pertama 1",
+          "Periksa kembali. Suku ke-n adalah selisih Sₙ dan Sₙ₋₁, yaitu 2n."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis1",
+      "q": "Urutan penyimpanan 4, 7, 10, ... berlanjut aritmetis selama enam hari. Pilih dua kesimpulan.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Suku akhir 4 + 5 × 3. Rerata 11,5 dan jumlah 69.",
+      "o": [
+        [
+          "Rerata harian 12",
+          "Cocokkan dengan definisi. Suku akhir 4 + 5 × 3. Rerata 11,5 dan jumlah 69."
+        ],
+        [
+          "Hari kelima 13",
+          "Periksa kembali. Suku akhir 4 + 5 × 3. Rerata 11,5 dan jumlah 69."
+        ],
+        [
+          "Jumlah enam hari 69",
+          ""
+        ],
+        [
+          "Hari keenam 19",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis2",
+      "q": "Pilih dua cara yang setara menghitung 1 + 2 + ... + 20.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Ada sepuluh pasangan berjumlah 21 dan reratanya 10,5.",
+      "o": [
+        [
+          "20 × 10,5",
+          ""
+        ],
+        [
+          "10 × 20",
+          "Cocokkan dengan definisi. Ada sepuluh pasangan berjumlah 21 dan reratanya 10,5."
+        ],
+        [
+          "20 × 21",
+          "Periksa kembali. Ada sepuluh pasangan berjumlah 21 dan reratanya 10,5."
+        ],
+        [
+          "10 × 21",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-analisis3",
+      "q": "Diketahui S₅ = 60, S₆ = 80 untuk deret aritmetika. Pilih dua kesimpulan.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Hitung selisih jumlah parsial serta bagi jumlah lima suku dengan lima. Suku tengah 12 dan beda 8/3.",
+      "o": [
+        [
+          "Rerata lima suku pertama 12",
+          ""
+        ],
+        [
+          "Suku kelima 60",
+          "Periksa kembali. Hitung selisih jumlah parsial serta bagi jumlah lima suku dengan lima. Suku tengah 12 dan beda 8/3."
+        ],
+        [
+          "Suku keenam 20",
+          ""
+        ],
+        [
+          "Rerata enam suku pertama 20",
+          "Cocokkan dengan definisi. Hitung selisih jumlah parsial serta bagi jumlah lima suku dengan lima. Suku tengah 12 dan beda 8/3."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim0",
+      "q": "Jumlah lima suku aritmetika selalu lima kali suku ketiganya.",
+      "a": "B",
+      "e": "Dua pasang suku berjarak sama dari suku tengah masing-masing berjumlah dua kali suku tengah."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim1",
+      "q": "Jumlah parsial selalu lebih besar daripada jumlah parsial sebelumnya.",
+      "a": "S",
+      "e": "Tambahan suku negatif dapat menurunkannya."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-klaim2",
+      "q": "Suku ketujuh sama dengan S₇ − S₆.",
+      "a": "B",
+      "e": "Enam suku awal saling menghapus pada pengurangan."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi0",
+      "q": "Pengrajin mengemas 3 paket pada hari pertama dan menambah 2 paket tiap hari. Berapa total selama 8 hari?",
+      "a": {
+        "accepted": [
+          "80"
+        ],
+        "numeric": 80.0,
+        "tolerance": 0.0001
+      },
+      "e": "Hari terakhir 17. Total 8 × (3 + 17)/2."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi1",
+      "q": "Gudang mencatat S₁₀ = 275 dan S₉ = 230. Berapa tambahan pada hari ke-10?",
+      "a": {
+        "accepted": [
+          "45"
+        ],
+        "numeric": 45.0,
+        "tolerance": 0.0001
+      },
+      "e": "Selisih kedua jumlah parsial memberi suku terakhir."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi2",
+      "q": "Berapa total bilangan ganjil positif dari 1 sampai 19 termasuk kedua ujung?",
+      "a": {
+        "accepted": [
+          "100"
+        ],
+        "numeric": 100.0,
+        "tolerance": 0.0001
+      },
+      "e": "Sepuluh suku dengan rerata 10 menghasilkan 100."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-aplikasi3",
+      "q": "Ada 12 rak. Rak pertama menampung 7 paket. Total 216 paket dalam pola aritmetika. Berapa isi rak terakhir?",
+      "a": {
+        "accepted": [
+          "29"
+        ],
+        "numeric": 29.0,
+        "tolerance": 0.0001
+      },
+      "e": "Dua kali rerata dikurangi suku pertama adalah 36 − 7."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-rancang0",
+      "q": "Catatan rak berbunyi S₄ = 32 dan S₈ = 96. Petugas mengatakan isi rak kelima hingga kedelapan 128. Audit klaim dan tentukan rerata kelompok rak itu.",
+      "a": {
+        "model_answer": "S₈ sudah memuat empat rak pertama. Menjumlahkan S₄ dan S₈ menghitung ganda. Total rak lima sampai delapan 96 − 32 = 64. Reratanya 64/4 = 16.",
+        "rubric": [
+          "Memahami jumlah parsial",
+          "Menemukan hitung ganda",
+          "Menghitung selisih",
+          "Menentukan rerata"
+        ]
+      },
+      "e": "S₈ sudah memuat empat rak pertama. Menjumlahkan S₄ dan S₈ menghitung ganda. Total rak lima sampai delapan 96 − 32 = 64. Reratanya 64/4 = 16."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-rancang1",
+      "q": "Rancang enam rak dengan isi meningkat aritmetis, total 90 kotak dan beda dua. Apakah satu rak dapat berisi tepat 15 kotak?",
+      "a": {
+        "model_answer": "Rerata 15 sehingga suku awal dan akhir berjumlah 30. Selisihnya 10. Suku awal 10, urutan 10,12,14,16,18,20. Tidak ada rak berisi 15 walaupun reratanya 15.",
+        "rubric": [
+          "Menentukan rerata",
+          "Menentukan suku awal",
+          "Menyusun urutan",
+          "Menilai kemungkinan"
+        ]
+      },
+      "e": "Rerata 15 sehingga suku awal dan akhir berjumlah 30. Selisihnya 10. Suku awal 10, urutan 10,12,14,16,18,20. Tidak ada rak berisi 15 walaupun reratanya 15."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kasus0",
+      "q": "Barisan 3, −9, 27, ... memiliki rasio ...",
+      "a": "B",
+      "e": "Bagi −9 dengan 3 dan verifikasi 27 dibagi −9.",
+      "o": [
+        [
+          "3",
+          "Periksa kembali. Bagi −9 dengan 3 dan verifikasi 27 dibagi −9."
+        ],
+        [
+          "−3",
+          ""
+        ],
+        [
+          "−12",
+          "Cocokkan dengan definisi. Bagi −9 dengan 3 dan verifikasi 27 dibagi −9."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus1",
+      "q": "Geometri dengan suku awal 5 dan rasio 3 memiliki suku kelima ...",
+      "a": "B",
+      "e": "Lima dikalikan tiga pangkat empat.",
+      "o": [
+        [
+          "1.215",
+          "Periksa kembali. Lima dikalikan tiga pangkat empat."
+        ],
+        [
+          "405",
+          ""
+        ],
+        [
+          "135",
+          "Cocokkan dengan definisi. Lima dikalikan tiga pangkat empat."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus2",
+      "q": "Sebuah populasi model turun dari 800 menjadi 200 dalam dua tahap dengan faktor positif tetap. Berapa persentase penurunan setiap tahap?",
+      "a": "B",
+      "e": "Kuadrat faktor sama dengan 200/800. Faktor setengah berarti penurunan separuh.",
+      "o": [
+        [
+          "25%",
+          "Cocokkan dengan definisi. Kuadrat faktor sama dengan 200/800. Faktor setengah berarti penurunan separuh."
+        ],
+        [
+          "50%",
+          ""
+        ],
+        [
+          "75%",
+          "Periksa kembali. Kuadrat faktor sama dengan 200/800. Faktor setengah berarti penurunan separuh."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus3",
+      "q": "Hitung jumlah enam suku pertama 1 + 2 + 4 + ...",
+      "a": "A",
+      "e": "Jumlahnya dua pangkat enam dikurangi satu.",
+      "o": [
+        [
+          "63",
+          ""
+        ],
+        [
+          "64",
+          "Periksa kembali. Jumlahnya dua pangkat enam dikurangi satu."
+        ],
+        [
+          "32",
+          "Cocokkan dengan definisi. Jumlahnya dua pangkat enam dikurangi satu."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus4",
+      "q": "Tiga suku geometri berurutan 2, x, 18 tanpa syarat tanda. Nilai x yang mungkin ...",
+      "a": "B",
+      "e": "x² = 36. Rasio positif dan negatif sama-sama memenuhi.",
+      "o": [
+        [
+          "Hanya 6",
+          "Periksa kembali. x² = 36. Rasio positif dan negatif sama-sama memenuhi."
+        ],
+        [
+          "6 atau −6",
+          ""
+        ],
+        [
+          "Hanya −6",
+          "Cocokkan dengan definisi. x² = 36. Rasio positif dan negatif sama-sama memenuhi."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus5",
+      "q": "Tabungan meningkat 10% tiap tahun. Berapa faktor kenaikan setelah dua tahun bila tidak ada setoran tambahan?",
+      "a": "B",
+      "e": "Saldo tahun kedua memakai saldo tahun pertama sebagai dasar.",
+      "o": [
+        [
+          "1,20",
+          "Periksa kembali. Saldo tahun kedua memakai saldo tahun pertama sebagai dasar."
+        ],
+        [
+          "1,21",
+          ""
+        ],
+        [
+          "1,01",
+          "Cocokkan dengan definisi. Saldo tahun kedua memakai saldo tahun pertama sebagai dasar."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus6",
+      "q": "Barisan 10, 10, 10, ... menjadi contoh apa?",
+      "a": "C",
+      "e": "Beda nol dan rasio satu sama-sama tetap.",
+      "o": [
+        [
+          "Hanya geometri",
+          "Cocokkan dengan definisi. Beda nol dan rasio satu sama-sama tetap."
+        ],
+        [
+          "Hanya aritmetika",
+          "Periksa kembali. Beda nol dan rasio satu sama-sama tetap."
+        ],
+        [
+          "Aritmetika dan geometri",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kasus7",
+      "q": "Hitung jumlah tak hingga 6 + 2 + 2/3 + ... dengan rasio tetap.",
+      "a": "C",
+      "e": "Bagi 6 dengan 1 − 1/3.",
+      "o": [
+        [
+          "8",
+          "Periksa kembali. Bagi 6 dengan 1 − 1/3."
+        ],
+        [
+          "18",
+          "Cocokkan dengan definisi. Bagi 6 dengan 1 − 1/3."
+        ],
+        [
+          "9",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus8",
+      "q": "Dua suku geometri positif U₂ = 6 dan U₅ = 162. Tentukan rasio.",
+      "a": "A",
+      "e": "Pembagian menghilangkan suku awal dan menghasilkan r³ = 27.",
+      "o": [
+        [
+          "3",
+          ""
+        ],
+        [
+          "27",
+          "Cocokkan dengan definisi. Pembagian menghilangkan suku awal dan menghasilkan r³ = 27."
+        ],
+        [
+          "9",
+          "Periksa kembali. Pembagian menghilangkan suku awal dan menghasilkan r³ = 27."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kasus9",
+      "q": "Panitia memerlukan minimal 70 panel kumulatif dari tingkat berisi 1, 2, 4, ... . Berapa tingkat minimum?",
+      "a": "C",
+      "e": "Enam tingkat berisi 63 dan tujuh tingkat 127.",
+      "o": [
+        [
+          "8",
+          "Cocokkan dengan definisi. Enam tingkat berisi 63 dan tujuh tingkat 127."
+        ],
+        [
+          "6",
+          "Periksa kembali. Enam tingkat berisi 63 dan tujuh tingkat 127."
+        ],
+        [
+          "7",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-analisis0",
+      "q": "Barisan dimulai 162, 54, 18, ... dengan rasio tetap. Pilih dua pernyataan.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Rasio sepertiga, sehingga jumlah 162 dibagi dua pertiga.",
+      "o": [
+        [
+          "Jumlah tak hingga 243",
+          ""
+        ],
+        [
+          "Beda tetap −108",
+          "Periksa kembali. Rasio sepertiga, sehingga jumlah 162 dibagi dua pertiga."
+        ],
+        [
+          "Rasio 3",
+          "Cocokkan dengan definisi. Rasio sepertiga, sehingga jumlah 162 dibagi dua pertiga."
+        ],
+        [
+          "Suku keempat 6",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis1",
+      "q": "Barisan 2, −4, 8, ... adalah geometri. Pilih dua akibat.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Rasio negatif mengganti tanda. Nilai mutlak rasio lebih dari satu.",
+      "o": [
+        [
+          "Jumlah tak hingga bernilai 2/3",
+          "Periksa kembali. Rasio negatif mengganti tanda. Nilai mutlak rasio lebih dari satu."
+        ],
+        [
+          "Semua suku setelah ketiga positif",
+          "Cocokkan dengan definisi. Rasio negatif mengganti tanda. Nilai mutlak rasio lebih dari satu."
+        ],
+        [
+          "Suku kelima 32",
+          ""
+        ],
+        [
+          "Rasio −2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis2",
+      "q": "Pilih dua deret yang jumlah tak hingganya berhingga.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Deret geometri bersuku awal tak nol memerlukan nilai mutlak rasio kurang dari satu.",
+      "o": [
+        [
+          "2 − 2 + 2 − ...",
+          "Cocokkan dengan definisi. Deret geometri bersuku awal tak nol memerlukan nilai mutlak rasio kurang dari satu."
+        ],
+        [
+          "3 − 1 + 1/3 − ... dengan rasio −1/3",
+          ""
+        ],
+        [
+          "1 + 1 + 1 + ...",
+          "Periksa kembali. Deret geometri bersuku awal tak nol memerlukan nilai mutlak rasio kurang dari satu."
+        ],
+        [
+          "8 + 4 + 2 + ... dengan rasio setengah",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-analisis3",
+      "q": "Panel awal 5 buah bertambah 20% per tahap dalam model ideal. Pilih dua pernyataan.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Kalikan 5 dengan 1,2². Dalam praktik jumlah panel perlu aturan pembulatan.",
+      "o": [
+        [
+          "Faktor pertumbuhan 1,2",
+          ""
+        ],
+        [
+          "Pertambahan tetap satu setiap tahap",
+          "Periksa kembali. Kalikan 5 dengan 1,2². Dalam praktik jumlah panel perlu aturan pembulatan."
+        ],
+        [
+          "Dua tahap memberi total kenaikan 40%",
+          "Cocokkan dengan definisi. Kalikan 5 dengan 1,2². Dalam praktik jumlah panel perlu aturan pembulatan."
+        ],
+        [
+          "Setelah dua tahap model memberi 7,2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim0",
+      "q": "Deret dengan rasio dua dan suku awal satu mempunyai jumlah tak hingga berhingga.",
+      "a": "S",
+      "e": "Jumlah parsial 2ⁿ − 1 tumbuh tanpa batas."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim1",
+      "q": "Barisan geometri dapat memiliki rasio negatif.",
+      "a": "B",
+      "e": "Contohnya 1, −2, 4, −8 berasio −2."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim2",
+      "q": "Setelah harga naik 20% lalu turun 20%, harga kembali seperti semula.",
+      "a": "S",
+      "e": "Faktor gabungan 1,2 × 0,8 = 0,96."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-klaim3",
+      "q": "Deret geometri bersuku awal empat dan rasio satu memiliki jumlah n suku sama dengan 4n.",
+      "a": "B",
+      "e": "Semua suku bernilai empat."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi0",
+      "q": "Tiga suku berurutan suatu barisan geometri positif ialah 4, x, 36. Berapa x?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kuadrat suku tengah adalah 4 × 36."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi1",
+      "q": "Model kertas dilipat menjadi dua bagian sama besar tiap langkah. Dari luas 160 cm² berapa luas tiap bagian setelah tiga pembagian?",
+      "a": {
+        "accepted": [
+          "20"
+        ],
+        "numeric": 20.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kalikan 160 dengan setengah pangkat tiga."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi2",
+      "q": "Layar bertingkat memiliki 3, 9, 27 dan 81 panel. Berapa jumlah seluruh panel?",
+      "a": {
+        "accepted": [
+          "120"
+        ],
+        "numeric": 120.0,
+        "tolerance": 0.0001
+      },
+      "e": "Jumlahkan 3 + 9 + 27 + 81."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-aplikasi3",
+      "q": "Jumlah 1 + 1/2 + 1/4 + ... berlanjut tanpa batas. Tentukan nilai limit jumlah parsialnya.",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2.0,
+        "tolerance": 0.0001
+      },
+      "e": "Rasio 1/2 memiliki nilai mutlak kurang dari satu. Gunakan 1/(1 − 1/2)."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-rancang0",
+      "q": "Panitia memiliki 100 panel. Tingkat pertama dua dan tiap tingkat mengganda. Tentukan jumlah maksimum tingkat lengkap, sisa, dan alasan tingkat berikutnya gagal.",
+      "a": {
+        "model_answer": "Jumlah n tingkat 2(2ⁿ − 1). Lima tingkat memakai 62, tersisa 38. Tingkat enam memerlukan 64 panel lagi. Jadi maksimum lima.",
+        "rubric": [
+          "Memilih deret geometri",
+          "Menghitung jumlah yang muat",
+          "Menentukan sisa",
+          "Menguji tingkat tambahan"
+        ]
+      },
+      "e": "Jumlah n tingkat 2(2ⁿ − 1). Lima tingkat memakai 62, tersisa 38. Tingkat enam memerlukan 64 panel lagi. Jadi maksimum lima."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-rancang1",
+      "q": "Seorang teman menyatakan semua deret geometri memiliki jumlah tak hingga yang berhingga. Bandingkan 4 + 2 + 1 + ... dan 4 + 8 + 16 + ... untuk menguji klaim.",
+      "a": {
+        "model_answer": "Rasio pertama setengah, nilai mutlaknya kurang dari satu. Jumlahnya 4/(1 − 0,5) = 8. Rasio kedua dua, sukunya terus membesar sehingga jumlah parsial tidak terbatas. Klaim salah.",
+        "rubric": [
+          "Menentukan dua rasio",
+          "Menyebut syarat",
+          "Menjumlahkan deret konvergen",
+          "Menilai deret kedua"
+        ]
+      },
+      "e": "Rasio pertama setengah, nilai mutlaknya kurang dari satu. Jumlahnya 4/(1 − 0,5) = 8. Rasio kedua dua, sukunya terus membesar sehingga jumlah parsial tidak terbatas. Klaim salah."
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "topics": [
+    {
+      "life": "Panitia menghitung kebutuhan kursi tanpa memeriksa semua baris. Cek beberapa selang berbeda sebelum menggunakan beda yang sama.",
+      "sections": [
+        {
+          "h": "Susunan kursi",
+          "p": [
+            "Untuk barisan aritmetika berlaku Uₙ = a + (n − 1)b. Dari indeks i menuju j ada j − i selang, maka b = (Uⱼ − Uᵢ)/(j − i). Selisih indeks tidak boleh nol."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Dua suku yang sama jauh dari indeks tengah memiliki selisih berlawanan terhadap suku tengah. Rerata kedua suku itu sama dengan suku tengah dan berlaku pula untuk jumlah suku ganjil."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Nomor baris sama dengan banyak penambahan.” Suku pertama belum mendapat tambahan.",
+            "Uₜ = 4 + 2(t − 1). Substitusi t = 2 dan 4 menghasilkan 6 dan 10."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Saat mencari banyak baris minimum, selesaikan pertidaksamaan lalu pilih indeks bulat yang memenuhi syarat. Periksa juga indeks sebelumnya agar syarat minimum terbukti.",
+            "Pada ujung rentang, t = 1 memberi 4 dan t = 7 memberi 16. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan kursi baris terakhir untuk t = 4.",
+          "steps": [
+            "Pilih aturan Uₜ = 4 + 2(t − 1).",
+            "Ganti t dengan 4."
+          ],
+          "ans": "Hasilnya 10."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 2 ke 5?",
+          "steps": [
+            "Nilai awal 6.",
+            "Nilai akhir 12."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 6."
+        }
+      ]
+    },
+    {
+      "life": "Petugas menyusun pesanan ke beberapa rak. Catatan isi satu rak berbeda dari catatan kumulatif seluruh rak sampai posisi tertentu.",
+      "sections": [
+        {
+          "h": "Menaksir stok",
+          "p": [
+            "Untuk suku terakhir Uₙ, jumlah n suku pertama Sₙ = n(a + Uₙ)/2. Rerata semua suku setara dengan titik tengah suku pertama dan terakhir karena urutan simetris."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Jika data yang tersedia adalah catatan kumulatif, cari isi rak ke-n melalui Sₙ − Sₙ₋₁. Semua rak terdahulu muncul dua kali dengan tanda berbeda dan hilang."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Total sama dengan isi rak akhir.” Semua rak ikut menyumbang jumlah.",
+            "Sₜ = t(2 + 2t)/2 = t(t + 1). Substitusi t = 2 dan 3 menghasilkan 6 dan 12."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Untuk menjumlahkan hanya rak keempat sampai kedelapan, hitung S₈ − S₃. Jangan mengurangi S₄ karena rak keempat harus tetap dihitung.",
+            "Pada ujung rentang, t = 1 memberi 2 dan t = 7 memberi 56. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan total kotak untuk t = 3.",
+          "steps": [
+            "Pilih aturan Sₜ = t(2 + 2t)/2 = t(t + 1).",
+            "Ganti t dengan 3."
+          ],
+          "ans": "Hasilnya 12."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 2 ke 5?",
+          "steps": [
+            "Nilai awal 6.",
+            "Nilai akhir 30."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 24."
+        }
+      ]
+    },
+    {
+      "life": "Pada pameran kertas, setiap pelipatan menggandakan banyak lapisan tetapi membagi luas tampak menjadi dua. Keduanya mengikuti rasio berbeda.",
+      "sections": [
+        {
+          "h": "Pola lipatan",
+          "p": [
+            "Untuk suku awal a dan rasio r, Uₙ = ar^(n−1). Mengalikan dua suku yang mengapit suku tengah memberikan kuadrat suku tengah. Jika semua suku positif, ambil akar positif."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk r berbeda dari satu, Sₙ = a(1 − rⁿ)/(1 − r). Jika r satu, setiap suku bernilai a sehingga jumlahnya na. Membagi dengan 1 − r pada kasus itu tidak sah."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Penggandaan berarti menambah dua.” Menggandakan empat menghasilkan delapan, bukan enam.",
+            "Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1. Substitusi t = 3 dan 4 menghasilkan 4 dan 8."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Untuk nilai mutlak r kurang dari satu, pangkat rⁿ mendekati nol dan jumlah mendekati a/(1 − r). Contoh 1 + 1/2 + 1/4 mendekati 2 saat diteruskan. Pola panel berasio dua tidak memiliki jumlah hingga bila diteruskan tanpa batas.",
+            "Pada ujung rentang, t = 1 memberi 1 dan t = 6 memberi 32. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan panel terakhir untuk t = 4.",
+          "steps": [
+            "Pilih aturan Uₜ = 2ᵗ⁻¹, Sₜ = 2ᵗ − 1.",
+            "Ganti t dengan 4."
+          ],
+          "ans": "Hasilnya 8."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 3 ke 5?",
+          "steps": [
+            "Nilai awal 4.",
+            "Nilai akhir 16."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 12."
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,138 @@ class CurriculumSeeder extends Seeder
                 'Memprediksi kecepatan dan membandingkan energi kinetik sebelum dan sesudah tumbukan.',
             ],
         ],
+        'M11-01' => [
+            'slug' => 'm11-01-komposisi-dan-invers-fungsi',
+            'file' => 'resources/nyakola-matematika-11/komposisi-dan-invers-fungsi.html',
+            'subtitle' => 'Pahami domain, komposisi, dan pembalikan fungsi lewat alur pesanan.',
+            'hook' => 'Ketika diskon dan ongkir masuk nota yang sama, apakah urutan memengaruhi harga akhir?',
+            'summary' => 'Telusuri masukan dan keluaran fungsi, bandingkan urutan komposisi, lalu balik operasi untuk memeriksa invers.',
+            'goals' => [
+                'Membedakan masukan yang sah dan keluaran yang tercapai pada sebuah fungsi.',
+                'Menghitung dan membandingkan urutan komposisi dua fungsi.',
+                'Menentukan invers fungsi dan memverifikasi kedua komposisinya.',
+            ],
+        ],
+        'M11-02' => [
+            'slug' => 'm11-02-matriks',
+            'file' => 'resources/nyakola-matematika-11/matriks.html',
+            'subtitle' => 'Kelola data terstruktur, perkalian, determinan, dan invers matriks.',
+            'hook' => 'Bagaimana memastikan stok rak koperasi tidak tertukar saat menghitung saldo dua nota?',
+            'summary' => 'Baca data menggunakan indeks baris dan kolom, kalikan matriks untuk saldo bersih, lalu uji determinan sebelum invers.',
+            'goals' => [
+                'Membaca dan menafsirkan elemen matriks berdasarkan indeks baris dan kolom.',
+                'Menghitung hasil perkalian matriks dengan memadukan baris dan kolom.',
+                'Menguji determinan matriks 2×2 untuk menentukan keberadaan invers.',
+            ],
+        ],
+        'M11-03' => [
+            'slug' => 'm11-03-geometri-dan-transformasi',
+            'file' => 'resources/nyakola-matematika-11/geometri-dan-transformasi.html',
+            'subtitle' => 'Selidiki translasi, refleksi, dan dilatasi pada koordinat nyata.',
+            'hook' => 'Apa yang tetap sama saat motif batik digeser, lampu dicerminkan, atau denah taman diperbesar?',
+            'summary' => 'Uji perubahan koordinat titik dan ukuran bangun melalui translasi motif, refleksi cermin, dan dilatasi denah.',
+            'goals' => [
+                'Menentukan bayangan titik dan sifat translasi yang mempertahankan bentuk serta orientasi.',
+                'Menghitung posisi bayangan refleksi terhadap garis vertikal dengan jarak sama ke cermin.',
+                'Menentukan skala dilatasi dan membandingkan rasio sisi serta luas bangun.',
+            ],
+        ],
+        'M11-04' => [
+            'slug' => 'm11-04-trigonometri-lanjutan',
+            'file' => 'resources/nyakola-matematika-11/trigonometri-lanjutan.html',
+            'subtitle' => 'Eksplorasi sudut rangkap, fase gelombang, dan relasi sisi-sudut segitiga.',
+            'hook' => 'Mengapa roda berdiameter setengah berputar dua kali lebih cepat daripada roda penggeraknya?',
+            'summary' => 'Amati nilai trigonometri sudut rangkap, pergeseran fase gelombang tanpa mengubah amplitudo, dan aturan sudut pada segitiga.',
+            'goals' => [
+                'Menganalisis identitas dan keluaran sudut rangkap pada gerak melingkar.',
+                'Menjelaskan perubahan fase gelombang sinus dengan amplitudo tetap.',
+                'Menerapkan hubungan sudut dan panjang sisi segitiga untuk mengukur jarak.',
+            ],
+        ],
+        'M11-05' => [
+            'slug' => 'm11-05-barisan-dan-deret',
+            'file' => 'resources/nyakola-matematika-11/barisan-dan-deret.html',
+            'subtitle' => 'Modelkan pola bertambah tetap dan tumbuh berlipat dalam barisan dan deret.',
+            'hook' => 'Bagaimana memperkirakan kursi tribun, total kotak gudang, dan panel pameran bertingkat?',
+            'summary' => 'Bandingkan barisan aritmetika berselisih tetap, jumlah deret aritmetika, dan pertumbuhan geometri berrasio tetap.',
+            'goals' => [
+                'Menentukan suku ke-n barisan aritmetika berdasarkan selisih tetap.',
+                'Menghitung jumlah parsial deret aritmetika dari penambahan berurutan.',
+                'Memprediksi suku dan jumlah pertumbuhan geometri dengan rasio tetap.',
+            ],
+        ],
+        'M11-06' => [
+            'slug' => 'm11-06-analisis-data-dan-statistika',
+            'file' => 'resources/nyakola-matematika-11/analisis-data-dan-statistika.html',
+            'subtitle' => 'Uji efek pencilan, sebaran data, dan prediksi regresi linear.',
+            'hook' => 'Mengapa satu hari pinjaman ekstrem dapat menggeser rata-rata meski data lain tetap?',
+            'summary' => 'Bandingkan kepekaan rata-rata dan median terhadap pencilan, ukur sebaran data, dan evaluasi prediksi tren linear.',
+            'goals' => [
+                'Menganalisis pengaruh pencilan terhadap nilai rata-rata.',
+                'Menghitung ukuran sebaran dan membandingkannya dengan kestabilan median.',
+                'Menafsirkan garis regresi linear serta selisih prediksi terhadap pengamatan.',
+            ],
+        ],
+        'T11-01' => [
+            'slug' => 't11-01-pemrograman-lanjutan',
+            'file' => 'resources/nyakola-teknologi-11/pemrograman-lanjutan.html',
+            'subtitle' => 'Bangun fungsi teruji, saring daftar, dan telusuri pencarian linear.',
+            'hook' => 'Mengapa dua kasir bisa memberi harga berbeda saat aturan hitung tidak dipisah menjadi fungsi?',
+            'summary' => 'Pisahkan aturan hitung ke fungsi dengan nilai balik, saring daftar skor tanpa merusak urutan, dan uji pencarian linear.',
+            'goals' => [
+                'Merancang fungsi dengan parameter dan nilai balik yang dapat diuji ulang.',
+                'Menyaring elemen daftar sambil membedakan indeks, nilai, dan jumlah hasil.',
+                'Menelusuri pencarian linear dengan indeks berbasis nol, jumlah pemeriksaan, dan tanda gagal.',
+            ],
+        ],
+        'T11-02' => [
+            'slug' => 't11-02-sensor-dan-aktuator',
+            'file' => 'resources/nyakola-teknologi-11/sensor-dan-aktuator.html',
+            'subtitle' => 'Kalibrasi pembacaan sensor, atur pulsa aktuator, dan uji ambang keputusan.',
+            'hook' => 'Mengapa suhu di layar lemari bibit bisa lebih tinggi daripada termometer acuan?',
+            'summary' => 'Bandingkan bacaan sensor dengan acuan untuk kalibrasi, atur siklus kerja PWM pada lampu, dan rancang ambang pompa kebun.',
+            'goals' => [
+                'Menghitung galat dan mengkalibrasi pembacaan sensor terhadap acuan.',
+                'Menjelaskan hubungan waktu aktif dan padam dalam satu periode pulsa aktuator.',
+                'Menguji keputusan kendali di bawah, tepat pada, dan di atas nilai ambang.',
+            ],
+        ],
+        'T11-03' => [
+            'slug' => 't11-03-mikrokontroler',
+            'file' => 'resources/nyakola-teknologi-11/mikrokontroler.html',
+            'subtitle' => 'Konversi tegangan ke bilangan, atur periode program, dan kendalikan keadaan.',
+            'hook' => 'Bagaimana pengendali kecil mengubah cahaya yang berubah terus menjadi angka dan hitungan tombol?',
+            'summary' => 'Eksplorasi konversi tegangan dengan resolusi ADC, dampak periode sampling, serta deteksi transisi keadaan tombol.',
+            'goals' => [
+                'Mengonversi tegangan menjadi bilangan sesuai acuan dan resolusi ADC.',
+                'Menentukan periode perulangan sesuai kebutuhan pengamatan perubahan sinyal.',
+                'Membedakan pembacaan status tahan dan deteksi peralihan keadaan pada kendali.',
+            ],
+        ],
+        'T11-04' => [
+            'slug' => 't11-04-internet-of-things-iot',
+            'file' => 'resources/nyakola-teknologi-11/internet-of-things.html',
+            'subtitle' => 'Rancang interval telemetri, kelola antrean gerbang, dan jaga kesegaran data.',
+            'hook' => 'Apakah angka terbaru di papan cuaca sekolah pasti menggambarkan keadaan saat ini?',
+            'summary' => 'Seimbangkan interval kirim dengan anggaran data, telusuri antrean pesan di gerbang, dan audit cap waktu serta sumber data.',
+            'goals' => [
+                'Memilih interval kirim telemetri sesuai kebutuhan informasi dan anggaran data.',
+                'Membedakan jumlah pesan yang tiba, diterima gerbang, dan ditampilkan.',
+                'Memeriksa kesegaran cap waktu, satuan, dan sumber data pada sistem IoT.',
+            ],
+        ],
+        'T11-05' => [
+            'slug' => 't11-05-pengolahan-dan-visualisasi-data',
+            'file' => 'resources/nyakola-teknologi-11/pengolahan-dan-visualisasi-data.html',
+            'subtitle' => 'Bersihkan data duplikat, rangkum sebaran waktu tunggu, dan uji klaim grafik.',
+            'hook' => 'Apakah batang grafik yang tampak tinggi selalu berarti jumlah pinjaman melonjak besar?',
+            'summary' => 'Tentukan kunci pembersihan catatan duplikat, bandingkan pusat dan sebaran waktu tunggu, serta periksa skala grafik.',
+            'goals' => [
+                'Memilih kunci baris yang tepat sebelum menghapus catatan duplikat.',
+                'Membandingkan rata-rata, median, dan sebaran saat terdapat nilai ekstrem.',
+                'Mengevaluasi judul, skala sumbu, dan sumber sebelum menyimpulkan pola grafik.',
+            ],
+        ],
         'E10-01' => [
             'slug' => 'e10-01-engineering-design-process',
             'file' => 'resources/nyakola-engineering-10/engineering-design-process.html',
@@ -265,6 +397,13 @@ class CurriculumSeeder extends Seeder
         'smart-microgrid-scada' => 'E12-02',
     ];
 
+    /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
+    private const STRICT_PACKAGES = [
+        'S11-01',
+        'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
+        'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
+    ];
+
     /** Modul bab lama yang resmi dan terbit. */
     private const FLAGSHIP_LEGACY = ['E11-05', 'E12-01'];
 
@@ -465,18 +604,18 @@ class CurriculumSeeder extends Seeder
             throw new \RuntimeException("Paket {$module->code} belum siap terbit.");
         }
 
-        if ($module->code === 'S11-01') {
+        if (in_array($module->code, self::STRICT_PACKAGES, true)) {
             $bank = $review['bank'];
             $check = app(MissionCheck::class);
             $counts = collect($report['questions'])->countBy('phase');
             if ($counts->get('diagnostik') !== 5 || $counts->get('latihan') !== 15 || $counts->get('evaluasi') !== 10
                 || $bank['verified'] < 100 || $bank['weakest_topic'] < 20 || $bank['hots'] * 10 < $bank['verified'] * 3
                 || $bank['types']['essay'] < 5 || ! collect($review['checks'])->firstWhere('key', 'extra')['ok']) {
-                throw new \RuntimeException('Materi atau bank S11-01 belum lengkap.');
+                throw new \RuntimeException("Materi atau bank {$module->code} belum lengkap.");
             }
             foreach ([0, 1, 2] as $topic) {
                 if (! $check->passSet($module, $topic)) {
-                    throw new \RuntimeException('Nilai lulus misi S11-01 belum lengkap.');
+                    throw new \RuntimeException("Nilai lulus misi {$module->code} belum lengkap.");
                 }
             }
         }

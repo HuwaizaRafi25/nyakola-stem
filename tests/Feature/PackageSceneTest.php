@@ -58,7 +58,8 @@ class PackageSceneTest extends TestCase
                 $this->assertArrayNotHasKey('refAns', (array) ($lesson['mission'] ?? []), $module->code);
                 $this->assertArrayNotHasKey('refExp', (array) ($lesson['mission'] ?? []), $module->code);
             }
-            if ($module->strand === 'technology') {
+            // Paket Teknologi kelas 10 (templat misi pilihan) menyimpan pertanyaan di konstanta cases.
+            if (in_array($module->code, ['T10-01', 'T10-02', 'T10-03', 'T10-04'], true) || preg_match('/\bconst\s+cases\s*=/', $html)) {
                 foreach (JsLiteral::extractConst($html, 'cases') as $case) {
                     $this->assertLessThanOrEqual(4, count($case['cmp']), $module->code);
                     $this->assertLessThanOrEqual(4, count($case['ref']), $module->code);

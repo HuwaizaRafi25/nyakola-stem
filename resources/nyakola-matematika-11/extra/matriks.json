@@ -1,0 +1,145 @@
+{
+  "topics": [
+    {
+      "life": "Catatan stok harian memerlukan label cabang dan jenis barang.",
+      "sections": [
+        {
+          "h": "Ukuran",
+          "p": [
+            "Dua baris tiga kolom dan tiga baris dua kolom sama-sama memuat enam entri. Mengubah bentuk tanpa mendefinisikan ulang label mengubah interpretasi."
+          ]
+        },
+        {
+          "h": "Kesamaan",
+          "p": [
+            "Matriks sama jika ukuran dan semua nilai seletak sama. Membandingkan total saja bisa menyembunyikan barang yang salah rak."
+          ]
+        },
+        {
+          "h": "Transpos",
+          "p": [
+            "Pada Aᵀ, baris lama menjadi kolom. Entri i,j berpindah ke j,i. Transpos dua kali memulihkan susunan semula."
+          ]
+        },
+        {
+          "h": "Operasi seletak",
+          "p": [
+            "Untuk menggabungkan dua laporan dengan urutan sama, jumlahkan posisi bersesuaian. Samakan satuan seperti lusin dan buah terlebih dahulu."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Apa a₂₁ setelah stok [[1,2],[3,4]] ditambah [[2,1],[5,0]]?",
+          "steps": [
+            "Cari baris kedua kolom satu.",
+            "Jumlahkan 3 dan 5."
+          ],
+          "ans": "Delapan unit."
+        },
+        {
+          "q": "Tentukan b₁₂ untuk B=Aᵀ dan A=[[6,2],[8,1]].",
+          "steps": [
+            "Tukar indeks menjadi 2,1.",
+            "Baca nilai kiri bawah A."
+          ],
+          "ans": "Nilainya 8."
+        }
+      ]
+    },
+    {
+      "life": "Kasir bisa menghitung banyak nota dengan satu tabel kuantitas dikali kolom harga.",
+      "sections": [
+        {
+          "h": "Ukuran dalam",
+          "p": [
+            "Baris dengan n entri memerlukan n pasangan dalam kolom. Tanpa itu ada kontribusi yang tidak punya pasangan."
+          ]
+        },
+        {
+          "h": "Ukuran luar",
+          "p": [
+            "Setiap baris A bertemu setiap kolom B. Dari m baris dan p kolom terbentuk m kali p hasil."
+          ]
+        },
+        {
+          "h": "Urutan",
+          "p": [
+            "Jika A 2×3 dan B 3×4, AB sah tetapi BA tidak. Bahkan saat keduanya sah, hasil dapat berbeda karena pasangan yang dikalikan berubah."
+          ]
+        },
+        {
+          "h": "Identitas",
+          "p": [
+            "I mempertahankan kolom karena setiap baris memilih tepat satu entri. Ukuran I di kiri dan kanan matriks persegi panjang dapat berbeda."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kalikan [2,3] dengan kolom [4,5].",
+          "steps": [
+            "Hitung 2×4 dan 3×5.",
+            "Jumlahkan 8+15."
+          ],
+          "ans": "Hasil 23."
+        },
+        {
+          "q": "Berapakah c₁₂ bila baris pertama A=[1,−2] dan kolom kedua B=[3,4]?",
+          "steps": [
+            "Pasangkan 1 dengan 3.",
+            "Tambahkan −2×4."
+          ],
+          "ans": "Hasil −5."
+        }
+      ]
+    },
+    {
+      "life": "Harga dua barang bisa ditelusuri dari dua nota independen.",
+      "sections": [
+        {
+          "h": "Makna luas",
+          "p": [
+            "Pemetaan linear membawa persegi satuan ke jajar genjang dengan sisi berupa kolom matriks. Luas nol berarti bidang runtuh ke garis atau titik."
+          ]
+        },
+        {
+          "h": "Memeriksa invers",
+          "p": [
+            "Kalikan A dengan calon invers untuk memperoleh identitas. Hasil diagonal harus satu dan kedua entri lain nol. Periksa pula urutan balik."
+          ]
+        },
+        {
+          "h": "Sistem persamaan",
+          "p": [
+            "Dalam AX=B, kalikan dari kiri dengan invers A. Diperoleh X=A⁻¹B karena A⁻¹A=I. Urutan menentukan apakah ukuran dan operasi cocok."
+          ]
+        },
+        {
+          "h": "Saat singular",
+          "p": [
+            "Nota dengan resep sama dan harga total sama tidak memberi persamaan kedua yang independen. Jika total berbeda untuk resep identik, data justru bertentangan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan invers diagonal 2 dan 5.",
+          "steps": [
+            "Determinan 10.",
+            "Tukar diagonal dan bagi sepuluh."
+          ],
+          "ans": "Diagonal invers 1/2 dan 1/5."
+        },
+        {
+          "q": "Mengapa [[2,4],[1,2]] singular?",
+          "steps": [
+            "Hitung 2×2−4×1.",
+            "Hasil nol karena baris pertama dua kali baris kedua."
+          ],
+          "ans": "Tidak ada invers."
+        }
+      ]
+    }
+  ]
+}

@@ -57,7 +57,12 @@ class LearningCoreTest extends TestCase
                 $expected[] = sprintf('%s10-%02d', $letter, $n);
             }
         }
-        $expected[] = 'S11-01';
+        array_push(
+            $expected,
+            'S11-01',
+            'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
+            'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
+        );
         sort($expected);
         $this->assertSame($expected, $packages->pluck('code')->all());
         foreach ($packages as $m) {
@@ -86,7 +91,11 @@ class LearningCoreTest extends TestCase
         $slots = Module::whereNotNull('grade')->pluck('code');
         $this->assertCount(72, $slots);
         $this->assertCount(72, $slots->unique());
-        $this->assertGreaterThan(40, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
+        // 30 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; 3 slot lama (E11-06, E11-07, E12-02) dipetakan terpisah.
+        $published = Module::whereNotNull('grade')->where('status', 'published')->count();
+        $nonComingSoon = Module::whereNotNull('grade')->where('status', '!=', 'coming_soon')->count();
+        $this->assertSame(32, $published);
+        $this->assertSame(72 - $nonComingSoon, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
     }
 
     public function test_js_literal_parser_reads_data_without_executing_code(): void
@@ -474,9 +483,9 @@ class LearningCoreTest extends TestCase
         $admin = User::where('role', 'admin')->firstOrFail();
         $this->actingAs($mentor);
 
-        $this->get(route('mentor.studio.create', ['kode' => 'T11-01']))->assertOk()->assertSee('Pemrograman Lanjutan');
-        $this->post(route('mentor.studio.store'), ['code' => 'T11-01', 'title' => 'Pemrograman Lanjutan'])->assertRedirect();
-        $module = Module::where('code', 'T11-01')->firstOrFail();
+        $this->get(route('mentor.studio.create', ['kode' => 'T12-01']))->assertOk()->assertSee('Artificial Intelligence (AI)');
+        $this->post(route('mentor.studio.store'), ['code' => 'T12-01', 'title' => 'Artificial Intelligence (AI)'])->assertRedirect();
+        $module = Module::where('code', 'T12-01')->firstOrFail();
         $this->assertSame('draft', $module->status);
         $this->assertSame($mentor->id, $module->author_id);
 
@@ -485,7 +494,7 @@ class LearningCoreTest extends TestCase
         $this->assertSame('draft', $module->fresh()->status);
 
         $this->post(route('mentor.studio.identity', $module), [
-            'title' => 'Pemrograman Lanjutan',
+            'title' => 'Artificial Intelligence (AI)',
             'subtitle' => 'Memecah masalah, mengenali pola, dan merumuskan langkah.',
             'mystery_hook' => 'Bagaimana koperasi sekolah menyiapkan 300 paket alat tulis dalam satu jam?',
             'summary' => 'Kamu belajar dekomposisi, pengenalan pola, dan abstraksi.',
@@ -519,8 +528,8 @@ class LearningCoreTest extends TestCase
     {
         $this->isolateStorage();
         $mentor = User::where('role', 'mentor')->firstOrFail();
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M11-01', 'title' => 'Komposisi dan Invers Fungsi'])->assertRedirect();
-        $module = Module::where('code', 'M11-01')->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M12-01', 'title' => 'Limit Fungsi'])->assertRedirect();
+        $module = Module::where('code', 'M12-01')->firstOrFail();
 
         $bad = UploadedFile::fake()->createWithContent('modul.html', '<html><body>bukan paket</body></html>');
         $this->post(route('mentor.studio.package', $module), ['package' => $bad])->assertRedirect()->assertSessionHas('upload_report.ok', false);

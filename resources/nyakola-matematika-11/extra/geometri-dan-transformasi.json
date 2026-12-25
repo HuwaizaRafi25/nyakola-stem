@@ -1,0 +1,151 @@
+{
+  "topics": [
+    {
+      "life": "Saat cap kain dipindahkan ke pola berikutnya, tandai satu sudut sebagai patokan. Jika sudut lain bergeser berbeda, hasilnya bukan translasi murni.",
+      "sections": [
+        {
+          "h": "Gerak bingkai cetak",
+          "p": [
+            "Dua titik P dan Q bergeser dengan vektor yang sama v. Selisih posisi baru adalah (Q + v) − (P + v) = Q − P. Panjang dan arah ruas tetap karena kedua tambahan saling menghapus."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk vektor (a, b), koordinat (x, y) menjadi (x + a, y + b). Gerak baliknya memakai (−a, −b). Susunan beberapa translasi dapat diganti dengan penjumlahan komponennya."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Geseran mengubah ukuran.” Panjang sisi tidak dipengaruhi penambahan vektor yang sama pada tiap titik.",
+            "x′ = −3 + t. Substitusi t = 3 dan 4 menghasilkan 0 dan 1."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Dua perpindahan tegak lurus tidak memberi jarak lurus sebesar jumlah langkah. Pada kisi, jarak lurus diperoleh dari akar jumlah kuadrat setiap komponen.",
+            "Pada ujung rentang, t = 1 memberi -2 dan t = 8 memberi 5. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan koordinat x bayangan untuk t = 4.",
+          "steps": [
+            "Pilih aturan x′ = −3 + t.",
+            "Ganti t dengan 4."
+          ],
+          "ans": "Hasilnya 1."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 3 ke 7?",
+          "steps": [
+            "Nilai awal 0.",
+            "Nilai akhir 4."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 4."
+        }
+      ]
+    },
+    {
+      "life": "Teknisi mengatur dua lampu agar sama jauh dari garis tengah panggung. Koordinat nol pada denah boleh berada di tepi panggung.",
+      "sections": [
+        {
+          "h": "Panggung simetris",
+          "p": [
+            "Garis tengah bukan selalu sumbu y. Jarak bertanda mula-mula x − t. Setelah dibalik arahnya, posisi baru t − (x − t). Titik pada garis tengah tidak berpindah."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk garis y = c, lakukan prosedur yang sama pada ordinat sehingga y′ = 2c − y. Absis tidak berubah karena gerak bayangan tegak lurus garis cermin."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Bayangan selalu di x negatif.” Tanda bergantung pada letak cermin terhadap titik asal.",
+            "x′ = 2t − 2. Substitusi t = 2 dan 3 menghasilkan 2 dan 4."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Pencerminan dua kali pada garis yang sama mengembalikan titik awal. Pada dua garis vertikal berbeda a lalu b, koordinat akhir x + 2(b − a). Urutan terbalik mengubah arah geser.",
+            "Pada ujung rentang, t = 0 memberi -2 dan t = 5 memberi 8. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan absis bayangan untuk t = 3.",
+          "steps": [
+            "Pilih aturan x′ = 2t − 2.",
+            "Ganti t dengan 3."
+          ],
+          "ans": "Hasilnya 4."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 2 ke 4?",
+          "steps": [
+            "Nilai awal 2.",
+            "Nilai akhir 6."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 4."
+        }
+      ]
+    },
+    {
+      "life": "Desainer mengubah skala taman pada denah sambil mempertahankan posisi gerbang yang menjadi pusat dilatasi.",
+      "sections": [
+        {
+          "h": "Pusat pembesaran",
+          "p": [
+            "Misalkan O pusat dan P titik awal. Vektor OP dikalikan faktor t. Koordinat P′ = O + t(P − O). Langkah terakhir mengembalikan posisi relatif ke sistem koordinat semula."
+          ]
+        },
+        {
+          "h": "Hubungan lain",
+          "p": [
+            "Untuk t positif, keliling menjadi t kali karena setiap sisi dikalikan t. Luas menjadi t² kali. Jika luas menjadi sembilan kali, sisi menjadi tiga kali."
+          ]
+        },
+        {
+          "h": "Periksa klaim",
+          "p": [
+            "Seorang teman berkata, “Luas cukup dikali skala sekali.” Lebar dan panjang sama-sama berubah.",
+            "L′ = 2t². Substitusi t = 1 dan 2 menghasilkan 2 dan 8."
+          ]
+        },
+        {
+          "h": "Kapan perlu berhati-hati?",
+          "p": [
+            "Dalam denah cetak, ubah semua besaran ke satuan sejenis dahulu. Perbandingan 1 cm di gambar terhadap 1 m nyata adalah 1 banding 100 untuk panjang dan 1 banding 10.000 untuk luas.",
+            "Pada ujung rentang, t = 1 memberi 2 dan t = 5 memberi 50. Keluaran di antara keduanya belum tentu dapat dicapai karena langkah pengatur satu satuan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan luas taman untuk t = 2.",
+          "steps": [
+            "Pilih aturan L′ = 2t².",
+            "Ganti t dengan 2."
+          ],
+          "ans": "Hasilnya 8."
+        },
+        {
+          "q": "Berapa perubahan bertanda dari 1 ke 3?",
+          "steps": [
+            "Nilai awal 2.",
+            "Nilai akhir 18."
+          ],
+          "ans": "Selisih akhir dikurangi awal adalah 16."
+        }
+      ]
+    }
+  ]
+}

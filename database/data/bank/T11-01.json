@@ -1,0 +1,1427 @@
+{
+  "module": "T11-01",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-jenis",
+      "q": "Apa yang diterima pemanggil jika fungsi Python selesai tanpa return?",
+      "a": "C",
+      "e": "Python menyediakan None saat tidak ada hasil eksplisit.",
+      "o": [
+        [
+          "Isi layar",
+          "Cetakan tak otomatis dikirim."
+        ],
+        [
+          "Selalu 0",
+          "Nol harus dikembalikan eksplisit."
+        ],
+        [
+          "None",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-duanota",
+      "q": "Harga pesanan mengikuti 3n+2 ribu. Berapa total dua nota untuk satu dan empat buku?",
+      "a": "B",
+      "e": "5 + 14 = 19 ribu.",
+      "o": [
+        [
+          "15 ribu",
+          "Kedua biaya tetap terlewat."
+        ],
+        [
+          "19 ribu",
+          ""
+        ],
+        [
+          "17 ribu",
+          "Ini harga satu nota gabungan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-tetap",
+      "q": "Fungsi linier biaya memberi 11 untuk tiga barang dan 17 untuk lima. Tentukan komponen tetap.",
+      "a": "C",
+      "e": "Laju 6/2 = 3, sisa 11 − 9 = 2.",
+      "o": [
+        [
+          "3",
+          "Ini laju per barang."
+        ],
+        [
+          "6",
+          "Ini beda dua tagihan."
+        ],
+        [
+          "2",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-efek",
+      "q": "Contoh efek samping fungsi?",
+      "a": "B",
+      "e": "Penulisan berkas mengubah keadaan di luar fungsi.",
+      "o": [
+        [
+          "Mengembalikan jumlah",
+          "Itu hasil langsung."
+        ],
+        [
+          "Menambahkan baris ke berkas",
+          ""
+        ],
+        [
+          "Membaca parameter lokal",
+          "Tidak mengubah lingkungan."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-urutan",
+      "q": "Fungsi selisih(a,b) memberi a−b. Pilih pemanggilan yang menghasilkan −3.",
+      "a": "B",
+      "e": "Argumen pertama dikurangi kedua.",
+      "o": [
+        [
+          "selisih(7,4)",
+          "Urutan memberi positif."
+        ],
+        [
+          "selisih(4,7)",
+          ""
+        ],
+        [
+          "selisih(3,3)",
+          "Kedua argumen sama."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-cakupan",
+      "q": "Fungsi ongkir membaca tarif global yang berubah. Pengujian paling mudah diulang jika apa dilakukan?",
+      "a": "A",
+      "e": "Ketergantungan menjadi masukan eksplisit.",
+      "o": [
+        [
+          "Berikan tarif sebagai parameter",
+          ""
+        ],
+        [
+          "Uji hanya malam hari",
+          "Waktu tidak menjamin tarif sama."
+        ],
+        [
+          "Tambahkan print",
+          "Tidak mengendalikan tarif."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-rantai",
+      "q": "Jika diskon(x) memberi 0,8x dan kirim(x) memberi x+5, berapa kirim(diskon(50))?",
+      "a": "B",
+      "e": "Diskon menghasilkan 40 kemudian tambah 5.",
+      "o": [
+        [
+          "44",
+          "Ongkir terkena diskon jika urutan dibalik."
+        ],
+        [
+          "45",
+          ""
+        ],
+        [
+          "40",
+          "Ongkir belum masuk."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-oracle",
+      "q": "Tim membandingkan hasil fungsi dengan pemanggilan fungsi yang sama. Mengapa tes bisa selalu lolos pada fungsi deterministik?",
+      "a": "A",
+      "e": "Gunakan hasil harapan independen dari spesifikasi.",
+      "o": [
+        [
+          "Kedua sisi mengulang kesalahan yang sama",
+          ""
+        ],
+        [
+          "Kurang banyak warna",
+          "Warna tak memengaruhi tes."
+        ],
+        [
+          "Masukan pasti nol",
+          "Masukan bebas."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-namaarg",
+      "q": "Saat memanggil biaya(jumlah), apakah parameter definisi harus bernama jumlah untuk argumen posisi?",
+      "a": "B",
+      "e": "Argumen posisi mengikuti urutan.",
+      "o": [
+        [
+          "Ya, nama harus identik",
+          "Nama lokal bisa berbeda."
+        ],
+        [
+          "Tidak, nilai dipasangkan menurut posisi",
+          ""
+        ],
+        [
+          "Tidak boleh memakai variabel",
+          "Ekspresi bernilai sah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-jaga",
+      "q": "Fungsi rasio(a,b) menghitung a/b. Pemeriksaan mana harus mendahului pembagian?",
+      "a": "B",
+      "e": "Pembagi nol tidak didefinisikan.",
+      "o": [
+        [
+          "Tolak a=b",
+          "Rasio satu sah."
+        ],
+        [
+          "Tolak b=0",
+          ""
+        ],
+        [
+          "Tolak a=0",
+          "Pembilang nol sah untuk b tak nol."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-desain",
+      "q": "Pilih dua keputusan yang memudahkan pengujian aturan harga.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Perhitungan bisa diperiksa tanpa interaksi layar.",
+      "o": [
+        [
+          "Kembalikan angka",
+          ""
+        ],
+        [
+          "Ambil tarif acak",
+          "Hasil sulit diulang."
+        ],
+        [
+          "Cetak saja",
+          "Pemanggil tidak menerima angka."
+        ],
+        [
+          "Pisahkan input keyboard",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-tolak",
+      "q": "Kontrak jumlah buku menerima bilangan bulat 1 sampai 12. Pilih masukan yang harus ditolak.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Periksa jenis nilai dan rentang.",
+      "o": [
+        [
+          "13",
+          ""
+        ],
+        [
+          "12",
+          "Batas atas termasuk."
+        ],
+        [
+          "1,5",
+          ""
+        ],
+        [
+          "1",
+          "Batas bawah termasuk."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-ekuiv",
+      "q": "Untuk bilangan bulat, bentuk mana yang selalu setara dengan 2(x+1)?",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Gunakan sifat distributif.",
+      "o": [
+        [
+          "2x+2",
+          ""
+        ],
+        [
+          "x+x+2",
+          ""
+        ],
+        [
+          "2x+1",
+          "Konstanta harus ikut dikali."
+        ],
+        [
+          "x+2",
+          "Koefisien x salah."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-potong",
+      "q": "Fungsi Python mengeksekusi return 4 lalu pada baris berikutnya print(9) dalam blok yang sama. Pilih akibatnya.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "return menghentikan eksekusi pemanggilan tersebut.",
+      "o": [
+        [
+          "9 tidak dicetak",
+          ""
+        ],
+        [
+          "Keduanya dijumlah",
+          "Tidak ada operasi tambah."
+        ],
+        [
+          "Hasil akhir 9",
+          "Eksekusi sudah keluar."
+        ],
+        [
+          "Pemanggil menerima 4",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-hasil",
+      "q": "Nilai balik satu fungsi dapat menjadi argumen fungsi lain.",
+      "a": "B",
+      "e": "Hasil panggilan dalam tersedia bagi panggilan luar bila jenisnya sesuai."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-harga",
+      "q": "Biaya tetap per nota harus dikalikan banyak buku di nota itu.",
+      "a": "S",
+      "e": "Komponen tetap dihitung satu kali per nota."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T1-sampel",
+      "q": "Satu uji fungsi yang berhasil menjamin seluruh masukan sah menghasilkan keluaran benar.",
+      "a": "S",
+      "e": "Fungsi yang salah hanya pada batas atas bisa lulus satu contoh tengah."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-selisih",
+      "q": "Fungsi bayar(n) memberi 4n+7. Berapa kenaikan hasil jika n naik 3?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.0001
+      },
+      "e": "Konstanta saling meniadakan dan 4 × 3 = 12."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-pulih",
+      "q": "Fungsi g(x)=5x−2 memberi 33. Tentukan masukan x.",
+      "a": {
+        "accepted": [
+          "7"
+        ],
+        "numeric": 7.0,
+        "tolerance": 0.0001
+      },
+      "e": "Tambahkan 2 lalu bagi 5."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-panggil",
+      "q": "Fungsi f(x)=x+3 dipanggil berulang atas hasil sebelumnya, mulai dari 2. Berapa pemanggilan untuk mencapai 17?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Selisih 15 dibagi kenaikan 3."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-dua",
+      "q": "h(a,b)=2a−b. Berapa h(3,h(2,1))?",
+      "a": {
+        "accepted": [
+          "3"
+        ],
+        "numeric": 3.0,
+        "tolerance": 0.0001
+      },
+      "e": "Panggilan dalam memberi 3, lalu 6 − 3 = 3."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-audit",
+      "q": "Kasir memakai 3(n+2) untuk tarif 3 per buku dan 2 per nota. Evaluasi dengan dua buku dan usulkan tes regresi.",
+      "a": {
+        "model_answer": "Rumus benar 3n+2 memberi 8. Kode memberi 12 karena biaya tetap ikut dikalikan tiga. Uji satu buku harus memberi 5.",
+        "rubric": [
+          "Menulis rumus benar",
+          "Menghitung dua hasil",
+          "Menjelaskan kesalahan",
+          "Memberi tes"
+        ]
+      },
+      "e": "Rumus benar 3n+2 memberi 8. Kode memberi 12 karena biaya tetap ikut dikalikan tiga. Uji satu buku harus memberi 5."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-rancang",
+      "q": "Rancang fungsi harga untuk biaya masuk 5 dan 2 per jam penuh. Minimal satu jam. Jelaskan kontrak dan dua uji.",
+      "a": {
+        "model_answer": "Terima jam bulat positif j, tolak lainnya. Kembalikan 5+2j dalam satuan biaya yang sama. Untuk j=1 hasil 7, untuk j=0 tolak.",
+        "rubric": [
+          "Masukan dan domain",
+          "Nilai balik",
+          "Kasus sah",
+          "Penolakan"
+        ]
+      },
+      "e": "Terima jam bulat positif j, tolak lainnya. Kembalikan 5+2j dalam satuan biaya yang sama. Untuk j=1 hasil 7, untuk j=0 tolak."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-panjang",
+      "q": "Apa arti len([0,0,0])?",
+      "a": "C",
+      "e": "Ada tiga elemen.",
+      "o": [
+        [
+          "2",
+          "Itu indeks terakhir."
+        ],
+        [
+          "0",
+          "Itu jumlah nilainya."
+        ],
+        [
+          "3",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-akses",
+      "q": "Pada daftar panjang 4, akses indeks tak negatif berapa yang gagal?",
+      "a": "B",
+      "e": "Indeks terbesar 3.",
+      "o": [
+        [
+          "0",
+          "Posisi pertama."
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "3",
+          "Masih sah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-balik",
+      "q": "Daftar dibalik sebelum disaring berdasarkan nilai. Apa yang pasti tetap?",
+      "a": "B",
+      "e": "Keputusan per nilai sama.",
+      "o": [
+        [
+          "Indeks setiap nilai",
+          "Posisi dapat bergeser."
+        ],
+        [
+          "Jumlah lolos",
+          ""
+        ],
+        [
+          "Urutan nilai lolos",
+          "Bisa terbalik."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-ganjil",
+      "q": "Predikat sisa bagi dua sama dengan satu memilih apa dari [0,1,2]?",
+      "a": "A",
+      "e": "Satu bersisa satu.",
+      "o": [
+        [
+          "[1]",
+          ""
+        ],
+        [
+          "[0,2]",
+          "Itu genap."
+        ],
+        [
+          "[2]",
+          "Dua habis dibagi dua."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-pendek",
+      "q": "Filter berhenti sesudah satu kecocokan. Mengapa hasil mungkin kurang?",
+      "a": "B",
+      "e": "Filter lengkap perlu menuntaskan penelusuran.",
+      "o": [
+        [
+          "Nilai pertama berubah",
+          "Berhenti tidak mengubahnya."
+        ],
+        [
+          "Kecocokan berikutnya belum diperiksa",
+          ""
+        ],
+        [
+          "Indeks nol salah",
+          "Itu indeks sah."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-baru",
+      "q": "Bagaimana menampung hasil tanpa mengubah daftar sumber?",
+      "a": "C",
+      "e": "Daftar baru memisahkan perubahan.",
+      "o": [
+        [
+          "Hapus dari sumber",
+          "Sumber ikut berubah."
+        ],
+        [
+          "Gunakan nama lain untuk objek yang sama lalu hapus",
+          "Objek masih sama."
+        ],
+        [
+          "Tambahkan ke daftar baru",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-negatif",
+      "q": "Filter suhu di bawah nol dari [−1,0,2]. Apa hasilnya?",
+      "a": "A",
+      "e": "Syarat kurang dari nol ketat.",
+      "o": [
+        [
+          "[−1]",
+          ""
+        ],
+        [
+          "[−1,0]",
+          "Nol bukan negatif."
+        ],
+        [
+          "[2]",
+          "Dua positif."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-rerun",
+      "q": "Hasil menjadi dua kali lipat saat filter diulang dengan input sama. Kesalahan yang paling sesuai?",
+      "a": "C",
+      "e": "Inisialisasi ulang sebelum setiap penelusuran.",
+      "o": [
+        [
+          "Urutan dibalik",
+          "Jumlah lolos tetap."
+        ],
+        [
+          "Ambang sama",
+          "Eksekusi mandiri harus identik."
+        ],
+        [
+          "Hasil lama belum dikosongkan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-gabung",
+      "q": "Pilih nilai dalam rentang tertutup 3 sampai 7 dari [2,3,8].",
+      "a": "A",
+      "e": "Kedua syarat batas harus terpenuhi.",
+      "o": [
+        [
+          "[3]",
+          ""
+        ],
+        [
+          "[]",
+          "Tiga termasuk."
+        ],
+        [
+          "[2,8]",
+          "Ini di luar."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-selalu",
+      "q": "Semua nilai berada antara 2 dan 8. Filter minimal 9 memberi apa?",
+      "a": "C",
+      "e": "Maksimum pun tidak memenuhi.",
+      "o": [
+        [
+          "Satu nilai 8",
+          "Masih kurang."
+        ],
+        [
+          "Seluruh data",
+          "Ambang melebihi maksimum."
+        ],
+        [
+          "Daftar kosong",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-tetap",
+      "q": "Ambang dinaikkan dari 4 ke 6. Pilih nilai yang berubah dari lolos menjadi gagal.",
+      "a": [
+        "B",
+        "C"
+      ],
+      "e": "Nilai dalam rentang 4 sampai kurang dari 6 tersisih.",
+      "o": [
+        [
+          "3",
+          "Sudah gagal sejak awal."
+        ],
+        [
+          "5",
+          ""
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "6",
+          "Tetap lolos."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-tes",
+      "q": "Pilih kasus yang memeriksa filter saat hasil berukuran nol.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Ketiadaan data dan ketiadaan kecocokan berlainan.",
+      "o": [
+        [
+          "Satu nilai di batas inklusif",
+          "Nilai itu lolos."
+        ],
+        [
+          "Semua di atas ambang dan daftar berisi",
+          "Ada hasil."
+        ],
+        [
+          "Daftar kosong",
+          ""
+        ],
+        [
+          "Semua di bawah ambang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-indeks",
+      "q": "Untuk daftar panjang 5, pilih indeks tak negatif yang sah.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Sah dari 0 sampai 4.",
+      "o": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "4",
+          ""
+        ],
+        [
+          "5",
+          "Tepat sesudah elemen terakhir."
+        ],
+        [
+          "6",
+          "Melewati batas."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-invarian",
+      "q": "Filter mempertahankan urutan dan setiap kemunculan. Pilih sifat hasil.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Hanya elemen sumber yang lolos disalin.",
+      "o": [
+        [
+          "Selalu naik",
+          "Tak ada sortir."
+        ],
+        [
+          "Setiap nilai memenuhi syarat",
+          ""
+        ],
+        [
+          "Selalu unik",
+          "Duplikat sah."
+        ],
+        [
+          "Panjang tidak melebihi sumber",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-hapus",
+      "q": "Menghapus elemen saat iterasi maju dapat membuat elemen berikutnya terlewati.",
+      "a": "B",
+      "e": "Setelah penghapusan posisi berikutnya bergeser ke kiri."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-setara",
+      "q": "Filter minimum 0 selalu menerima semua bilangan bulat.",
+      "a": "S",
+      "e": "Bilangan negatif ditolak."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T2-ulang",
+      "q": "Menerapkan filter nilai yang sama dua kali dengan predikat tetap akan mengurangi lagi jumlah hasil.",
+      "a": "S",
+      "e": "Setiap elemen tersisa sudah memenuhi predikat."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-total",
+      "q": "Jumlahkan hanya nilai positif pada [−2,5,0,3].",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "Lima ditambah tiga."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-akhir",
+      "q": "Jika indeks terakhir tak negatif adalah 17, berapa panjang daftar?",
+      "a": {
+        "accepted": [
+          "18"
+        ],
+        "numeric": 18.0,
+        "tolerance": 0.0001
+      },
+      "e": "Hitung posisi nol sampai 17."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-proses",
+      "q": "Dua belas kartu diperiksa satu per satu. Lima lolos. Berapa kali predikat dievaluasi?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.0001
+      },
+      "e": "Termasuk tujuh kartu yang gagal."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-persen",
+      "q": "Tiga dari delapan kartu tersaring keluar. Berapa persen yang tetap lolos?",
+      "a": {
+        "accepted": [
+          "62.5"
+        ],
+        "numeric": 62.5,
+        "tolerance": 0.0001
+      },
+      "e": "Lima dibagi delapan dikali seratus."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-kritik",
+      "q": "Tim mengurutkan identitas siswa dan nilai secara terpisah sebelum seleksi. Jelaskan risikonya dan berikan contoh.",
+      "a": {
+        "model_answer": "A mendapat 9 dan B mendapat 4. Mengurutkan nilai saja menjadi 4,9 dapat membuat B lolos batas 8. Simpan dan filter pasangan nama serta nilai.",
+        "rubric": [
+          "Pasangan awal",
+          "Contoh salah",
+          "Dampak",
+          "Solusi"
+        ]
+      },
+      "e": "A mendapat 9 dan B mendapat 4. Mengurutkan nilai saja menjadi 4,9 dapat membuat B lolos batas 8. Simpan dan filter pasangan nama serta nilai."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-uji",
+      "q": "Susun satu daftar uji untuk filter minimal 6 yang mendeteksi kesalahan batas, penghapusan nilai kembar dan perubahan urutan.",
+      "a": {
+        "model_answer": "Gunakan [8,6,3,6]. Harapkan [8,6,6]. Syarat ketat membuang dua 6, penghapusan kembar menyisakan satu, pengurutan menaik memindahkan 8.",
+        "rubric": [
+          "Memuat batas",
+          "Mengulang nilai",
+          "Urutan dapat diperiksa",
+          "Hasil benar"
+        ]
+      },
+      "e": "Gunakan [8,6,3,6]. Harapkan [8,6,6]. Syarat ketat membuang dua 6, penghapusan kembar menyisakan satu, pengurutan menaik memindahkan 8."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kosong",
+      "q": "Berapa perbandingan kesamaan pada daftar kosong?",
+      "a": "B",
+      "e": "Tak ada pasangan untuk diuji.",
+      "o": [
+        [
+          "1",
+          "Tidak ada elemen."
+        ],
+        [
+          "0",
+          ""
+        ],
+        [
+          "−1",
+          "Ini kode hasil."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kembar",
+      "q": "Apa hasil pencarian pertama 5 pada [1,5,2,5]?",
+      "a": "B",
+      "e": "Indeks terkecil dipilih.",
+      "o": [
+        [
+          "3",
+          "Itu kecocokan kedua."
+        ],
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          "Itu banyak perbandingan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-awal",
+      "q": "Siswa berhenti ketika elemen melebihi target. Contoh kegagalan pada daftar tak terurut?",
+      "a": "B",
+      "e": "Delapan bukan bukti bahwa tiga tak muncul sesudahnya.",
+      "o": [
+        [
+          "Cari 7 pada [1,2]",
+          "Memang absen."
+        ],
+        [
+          "Cari 3 pada [8,3]",
+          ""
+        ],
+        [
+          "Cari 3 pada [3,8]",
+          "Sudah cocok."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-beberapa",
+      "q": "Cari 4 dan 7 secara terpisah dari awal daftar [4,2,7]. Total biaya?",
+      "a": "A",
+      "e": "Satu ditambah tiga.",
+      "o": [
+        [
+          "4",
+          ""
+        ],
+        [
+          "2",
+          "Jumlah permintaan berbeda dari biaya."
+        ],
+        [
+          "3",
+          "Pencarian pertama juga berbiaya."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-capai",
+      "q": "Untuk n positif, biaya terbaik dan terburuk pencarian pertama?",
+      "a": "B",
+      "e": "Posisi pertama dan terakhir memberi kedua batas.",
+      "o": [
+        [
+          "n dan n",
+          "Dapat berhenti lebih awal."
+        ],
+        [
+          "1 dan n",
+          ""
+        ],
+        [
+          "0 dan n",
+          "Harus melihat satu elemen."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-sort",
+      "q": "Apakah pencarian linear memerlukan data terurut?",
+      "a": "C",
+      "e": "Semua posisi dapat dikunjungi.",
+      "o": [
+        [
+          "Ya, naik",
+          "Cukup bandingkan tiap elemen."
+        ],
+        [
+          "Ya, turun",
+          "Urutan turun juga tidak wajib."
+        ],
+        [
+          "Tidak",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-cetak",
+      "q": "Pencarian ID 7 pada [7, 2, 7] mencetak 0 dan 2. Tim menambah pemeriksaan daftar kosong, tetapi uji tetap gagal karena hanya indeks pertama yang diminta. Apa yang kurang?",
+      "a": "A",
+      "e": "return pada kecocokan pertama menghentikan pemanggilan.",
+      "o": [
+        [
+          "Penghentian saat cocok",
+          ""
+        ],
+        [
+          "Menghapus nilai awal",
+          "Merusak data."
+        ],
+        [
+          "Mengurutkan daftar",
+          "Posisi asli berubah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-akhir",
+      "q": "Target unik berada di indeks 9. Berapa kartu gagal sebelumnya?",
+      "a": "A",
+      "e": "Indeks nol sampai delapan telah gagal.",
+      "o": [
+        [
+          "9",
+          ""
+        ],
+        [
+          "8",
+          "Mulai dari nol."
+        ],
+        [
+          "10",
+          "Termasuk kartu cocok."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-terakhir",
+      "q": "Ingin indeks terakhir dengan menelusuri dari kiri. Apa strategi tepat?",
+      "a": "A",
+      "e": "Kecocokan lebih baru menggantikan sebelumnya.",
+      "o": [
+        [
+          "Simpan indeks setiap cocok sampai akhir",
+          ""
+        ],
+        [
+          "Jumlahkan semua indeks",
+          "Jumlah bukan posisi terakhir."
+        ],
+        [
+          "Berhenti saat cocok",
+          "Itu indeks pertama."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-nilai",
+      "q": "Jika cari([6,2,4],2) memberi 1, apa makna 1?",
+      "a": "C",
+      "e": "Target berada di urutan kedua.",
+      "o": [
+        [
+          "ID di posisi pertama",
+          "ID pertama 6."
+        ],
+        [
+          "Nilai terbesar",
+          "Terbesar 6."
+        ],
+        [
+          "Posisi berbasis nol",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-aman",
+      "q": "Ketika target 0 tidak ada, program keliru mengembalikan 0, bukan −1. Pada data lainnya program benar. Pilih dua masukan yang mengungkap bug ini saat mencari 0.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Uji daftar kosong dan daftar berisi tanpa target. Keduanya harus mengembalikan −1 dan justru menghasilkan 0 pada versi bermasalah.",
+      "o": [
+        [
+          "[1,2]",
+          ""
+        ],
+        [
+          "[2,0]",
+          "Target ditemukan pada indeks satu, sehingga jalur gagal tidak diuji."
+        ],
+        [
+          "[0]",
+          "Indeks nol memang benar di sini."
+        ],
+        [
+          "[]",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-jeda",
+      "q": "Pilih perubahan yang menjaga jumlah perbandingan saat mencari 3 pertama pada [2,3,4].",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "Target pertama tetap di posisi kedua.",
+      "o": [
+        [
+          "Ganti 2 dengan 5",
+          ""
+        ],
+        [
+          "Sisipkan 3 di depan",
+          "Langsung cocok."
+        ],
+        [
+          "Hapus 2",
+          "Posisi bergeser."
+        ],
+        [
+          "Tambah 3 di belakang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-sebelum",
+      "q": "Setelah tiga perbandingan gagal dari kiri pada enam elemen, pilih fakta pasti.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Awalan yang diuji berindeks 0 sampai 2.",
+      "o": [
+        [
+          "Indeks 3 sudah gagal",
+          "Itu pemeriksaan keempat."
+        ],
+        [
+          "Tiga posisi belum diperiksa",
+          ""
+        ],
+        [
+          "Target pasti tidak ada",
+          "Masih ada posisi lain."
+        ],
+        [
+          "Indeks 2 sudah diperiksa",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-audit",
+      "q": "Pilih bukti yang cukup untuk memeriksa klaim bahwa indeks 2 adalah kecocokan pertama.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Periksa keberadaan dan ketiadaan kecocokan lebih awal.",
+      "o": [
+        [
+          "Nilai di indeks 2 cocok",
+          ""
+        ],
+        [
+          "Daftar berisi enam kartu",
+          "Panjang saja tidak membuktikan."
+        ],
+        [
+          "Semua indeks sebelumnya berbeda",
+          ""
+        ],
+        [
+          "Nilai terakhir terbesar",
+          "Tak terkait."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-hasil",
+      "q": "Menemukan target di awal selalu menghasilkan indeks satu dalam Python.",
+      "a": "S",
+      "e": "Indeks awal nol."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T3-panjang",
+      "q": "Menggandakan panjang daftar selalu menggandakan biaya pencarian pertama.",
+      "a": "S",
+      "e": "Target di awal tetap ditemukan dengan satu pemeriksaan."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-semua",
+      "q": "Untuk menghitung semua kecocokan pada daftar umum, pemeriksaan perlu dilanjutkan setelah kecocokan pertama.",
+      "a": "B",
+      "e": "Masih mungkin ada kemunculan lain."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T3-ukur",
+      "q": "Dua algoritma dengan jumlah perbandingan sama pasti memerlukan waktu nyata sama.",
+      "a": "S",
+      "e": "Operasi tambahan dan perangkat juga memengaruhi waktu."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-biaya",
+      "q": "Empat permintaan gagal masing-masing mencari dari awal daftar panjang 8. Total perbandingan?",
+      "a": {
+        "accepted": [
+          "32"
+        ],
+        "numeric": 32.0,
+        "tolerance": 0.0001
+      },
+      "e": "Empat kali delapan."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-sisa",
+      "q": "Target pertama di indeks 3 pada 12 kartu. Berapa kartu tidak diperiksa?",
+      "a": {
+        "accepted": [
+          "8"
+        ],
+        "numeric": 8.0,
+        "tolerance": 0.0001
+      },
+      "e": "Dua belas dikurangi empat."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-rerata",
+      "q": "Biaya tiga pencarian adalah 1, 4, dan 7. Berapa rata-ratanya?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.0001
+      },
+      "e": "Jumlah 12 dibagi tiga."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-tambah",
+      "q": "Pada sembilan kartu, target absen. Sisipkan target di ujung kanan. Berapa indeks hasil baru?",
+      "a": {
+        "accepted": [
+          "9"
+        ],
+        "numeric": 9.0,
+        "tolerance": 0.0001
+      },
+      "e": "Sembilan kartu lama mendahuluinya."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-salah",
+      "q": "Evaluasi usulan memakai 0 sebagai tanda gagal ketika hasil sukses adalah indeks Python tak negatif. Beri contoh dan perbaikan.",
+      "a": {
+        "model_answer": "Pencarian 5 di [5] menghasilkan 0, sama seperti gagal menurut usulan. Gunakan −1 untuk gagal dan uji hasil != −1 sebelum mengakses daftar.",
+        "rubric": [
+          "Konflik",
+          "Contoh",
+          "Alternatif",
+          "Cara memeriksa"
+        ]
+      },
+      "e": "Pencarian 5 di [5] menghasilkan 0, sama seperti gagal menurut usulan. Gunakan −1 untuk gagal dan uji hasil != −1 sebelum mengakses daftar."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-paket",
+      "q": "Rancang tiga uji untuk pencarian pertama yang mencakup daftar kosong, target kembar dan posisi akhir. Laporkan indeks serta biaya.",
+      "a": {
+        "model_answer": "Cari 7 di [] memberi −1 dan nol perbandingan. Di [7,7] hasil 0 dengan satu uji. Di [1,7] hasil 1 dengan dua uji. Ini memeriksa penghentian dan batas.",
+        "rubric": [
+          "Kosong",
+          "Kembar",
+          "Akhir",
+          "Biaya"
+        ]
+      },
+      "e": "Cari 7 di [] memberi −1 dan nol perbandingan. Di [7,7] hasil 0 dengan satu uji. Di [1,7] hasil 1 dengan dua uji. Ini memeriksa penghentian dan batas."
+    }
+  ]
+}
