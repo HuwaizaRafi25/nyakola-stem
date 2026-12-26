@@ -63,9 +63,9 @@ class PackageProgressService
             $missions = (int) $progress->missions_passed;
         }
 
+        // Syarat Paham sama dengan yang ditulis ke siswa. Skor keyakinan ditampilkan, tetapi bukan syarat.
         $passed = $post['done']
             && $post['pct'] >= 70
-            && $post['cbm'] >= 85
             && empty($post['critical'])
             && $topicsTotal > 0
             && $missions >= $topicsTotal;

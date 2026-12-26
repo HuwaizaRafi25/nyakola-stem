@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Module;
 use App\Models\QuestionItem;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Memasukkan bank soal tertulis (database/data/bank/<KODE>.json) ke tabel question_items.
@@ -12,6 +13,8 @@ use App\Models\QuestionItem;
 class BankImporter
 {
     public const TYPES = ['mcq', 'multi', 'truefalse', 'short', 'essay'];
+
+    public function __construct(private SavedAnswerRemapper $answers) {}
 
     public function directory(): string
     {
@@ -42,16 +45,25 @@ class BankImporter
         $check = $this->validateFile($file);
         $imported = 0;
 
-        foreach ($check['items'] as $n => $raw) {
-            if (isset($check['bad'][$n])) {
-                continue;
+        DB::transaction(function () use ($module, $check, &$imported): void {
+            $before = QuestionItem::where('module_id', $module->id)->where('external_id', 'like', 'BANK-%')->get()->keyBy('external_id');
+            $maps = [];
+            foreach ($check['items'] as $n => $raw) {
+                if (isset($check['bad'][$n])) {
+                    continue;
+                }
+                $id = sprintf('BANK-%03d', $n + 1);
+                $item = QuestionItem::updateOrCreate(['module_id' => $module->id, 'external_id' => $id], $this->toAttributes($raw));
+                $old = $before[$id] ?? null;
+                if ($old && $old->type === $item->type && in_array($item->type, ['mcq', 'multi'], true)) {
+                    $maps[$item->id] = SavedAnswerRemapper::mapOptions(
+                        $old->options_json, $old->answer_json['key'] ?? null, $item->options_json, $item->answer_json['key'] ?? null
+                    );
+                }
+                $imported++;
             }
-            QuestionItem::updateOrCreate(
-                ['module_id' => $module->id, 'external_id' => sprintf('BANK-%03d', $n + 1)],
-                $this->toAttributes($raw)
-            );
-            $imported++;
-        }
+            $this->answers->module($module, $maps);
+        });
 
         return ['imported' => $imported, 'skipped' => count($check['bad']), 'errors' => $check['errors']];
     }

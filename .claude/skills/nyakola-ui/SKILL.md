@@ -10,7 +10,7 @@ description: Use before creating or changing any NYAKOLA page, Blade view, compo
 3. Pakai komponen yang sudah ada sebelum membuat yang baru:
    - tombol dan panel: `.nyakola-btn-primary/secondary`, `.nyakola-surface`, `.nyakola-surface-mint`, `.nyakola-input`;
    - isian: `<x-password-input id>` untuk setiap kata sandi, `<x-file-input name accept>` untuk setiap unggahan;
-   - modul: `<x-module-art>`, `<x-module-tier :module>`;
+   - modul: `<x-module-art>`;
    - panduan dan gamifikasi: `<x-page-guide>`, `<x-tetes-icon>`, `<x-runtut-icon>`, `<x-lencana>`, `<x-a11y-dock>`;
    - halaman galat 403/404/419/429: `errors/partials/body`.
    Tambahkan `hc-ink`, `hc-muted`, atau `hc-panel` pada teks dan panel baru agar mode kontras tinggi tetap terbaca.

@@ -121,10 +121,7 @@
                     </a>
                     <div class="p-6 pt-5 flex flex-col gap-4 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
-                            <x-module-tier :module="$mod" />
-                        </span>
+                        <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
                         @if($stage)
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ in_array($stage, ['tuntas', 'kokoh']) ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }}">{{ Curriculum::stageMeta($stage)['label'] }}</span>
                         @endif

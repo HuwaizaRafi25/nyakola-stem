@@ -175,16 +175,12 @@
       "l": "C3",
       "c": "sifat",
       "q": "Bentuk yang setara dengan (a²b³)² untuk a,b real?",
-      "a": "B",
+      "a": "D",
       "e": "Pangkat luar berlaku pada kedua faktor.",
       "o": [
         [
           "a⁸b⁹",
           "Bukan kuadrat eksponen."
-        ],
-        [
-          "a⁴b⁶",
-          ""
         ],
         [
           "a⁴b³",
@@ -193,6 +189,10 @@
         [
           "a⁴b⁵",
           "Pangkat pada b dikalikan, bukan dijumlah."
+        ],
+        [
+          "a⁴b⁶",
+          ""
         ]
       ]
     },
@@ -202,9 +202,13 @@
       "l": "C4",
       "c": "radikal",
       "q": "Rani menulis 16^(3/4)=12 dari 16×3/4. Koreksi?",
-      "a": "C",
+      "a": "A",
       "e": "Akar keempat 16=2; 2³=8.",
       "o": [
+        [
+          "Hasilnya 8",
+          ""
+        ],
         [
           "4",
           "Ini akar kuadrat 16."
@@ -212,10 +216,6 @@
         [
           "12",
           "Pangkat bukan perkalian."
-        ],
-        [
-          "Hasilnya 8",
-          ""
         ],
         [
           "64",
@@ -256,16 +256,16 @@
       "l": "C4",
       "c": "banding",
       "q": "Mana lebih besar: 2¹⁰ atau 4⁴?",
-      "a": "B",
+      "a": "A",
       "e": "4⁴=2⁸, sehingga 2¹⁰ lebih besar.",
       "o": [
         [
-          "Sama",
-          "Eksponen setara 10 dan 8 berbeda."
-        ],
-        [
           "2¹⁰",
           ""
+        ],
+        [
+          "Sama",
+          "Eksponen setara 10 dan 8 berbeda."
         ],
         [
           "4⁴",
@@ -283,13 +283,9 @@
       "l": "C3",
       "c": "syarat",
       "q": "Untuk menyederhanakan x³/x³ menjadi 1, syarat penting?",
-      "a": "A",
+      "a": "C",
       "e": "Jika x=0 penyebut nol.",
       "o": [
-        [
-          "x bukan nol",
-          ""
-        ],
         [
           "x=1",
           "Tidak harus satu."
@@ -297,6 +293,10 @@
         [
           "x positif saja",
           "Bilangan negatif pun berlaku."
+        ],
+        [
+          "x bukan nol",
+          ""
         ],
         [
           "x bilangan bulat",
@@ -600,7 +600,7 @@
       "l": "C4",
       "c": "pola",
       "q": "Data jumlah tanaman 20,30,45. Model yang sesuai untuk tahap t?",
-      "a": "C",
+      "a": "B",
       "e": "Rasio 30/20=45/30=1,5.",
       "o": [
         [
@@ -608,12 +608,12 @@
           "Tahap kedua 40 bukan 45."
         ],
         [
-          "20×2^t",
-          "Tahap pertama 40."
-        ],
-        [
           "20×1,5^t",
           ""
+        ],
+        [
+          "20×2^t",
+          "Tahap pertama 40."
         ],
         [
           "30×1,5^t",
@@ -627,13 +627,9 @@
       "l": "C3",
       "c": "persentase",
       "q": "Barang 200 unit menyusut 30% dua periode. Sisa tepat?",
-      "a": "A",
+      "a": "D",
       "e": "200×0,7²=98.",
       "o": [
-        [
-          "98",
-          ""
-        ],
         [
           "80",
           "Mengurangi 60% dari awal mengabaikan perubahan basis."
@@ -645,6 +641,10 @@
         [
           "140",
           "Hanya satu periode."
+        ],
+        [
+          "98",
+          ""
         ]
       ]
     },
@@ -654,24 +654,24 @@
       "l": "C4",
       "c": "banding",
       "q": "Kolam A awal 100 bertambah 20 per hari; B awal 100 dikali 1,2 per hari. Hari ke-2?",
-      "a": "B",
+      "a": "A",
       "e": "A selisih tetap; B rasio tetap.",
       "o": [
-        [
-          "Keduanya 144",
-          "A tidak majemuk."
-        ],
         [
           "A=140, B=144",
           ""
         ],
         [
-          "Keduanya 140",
-          "B menggunakan faktor."
-        ],
-        [
           "A=144, B=140",
           "Model tertukar."
+        ],
+        [
+          "Keduanya 144",
+          "A tidak majemuk."
+        ],
+        [
+          "Keduanya 140",
+          "B menggunakan faktor."
         ]
       ]
     },
@@ -681,7 +681,7 @@
       "l": "C3",
       "c": "model",
       "q": "Sensor kehilangan setengah cadangan tiap 3 jam. Model untuk t jam?",
-      "a": "C",
+      "a": "B",
       "e": "t/3 menghitung periode paruh.",
       "o": [
         [
@@ -689,12 +689,12 @@
           "Ini pertumbuhan."
         ],
         [
-          "N₀×(1−t/3)",
-          "Ini linear."
-        ],
-        [
           "N₀×(1/2)^(t/3)",
           ""
+        ],
+        [
+          "N₀×(1−t/3)",
+          "Ini linear."
         ],
         [
           "N₀×(1/2)^t",
@@ -708,24 +708,24 @@
       "l": "C5",
       "c": "keputusan",
       "q": "Bakteri simulasi naik 3 kali tiap jam. Saat ruang hampir penuh, langkah terbaik?",
-      "a": "B",
+      "a": "D",
       "e": "Keterbatasan bisa mengubah laju.",
       "o": [
         [
-          "Pakai faktor 3 selamanya",
+          "Pakai faktor 3 selamanya, karena polanya sudah tetap",
           "Asumsi belum diuji."
         ],
         [
-          "Ukur lagi dan evaluasi faktor sebelum ekstrapolasi",
-          ""
-        ],
-        [
-          "Tetapkan faktor nol langsung",
+          "Tetapkan faktornya nol langsung, sebab ruang hampir penuh",
           "Tidak berdasar pengamatan."
         ],
         [
-          "Ganti semua data awal",
+          "Ganti semua data awal supaya cocok dengan model",
           "Data historis tetap berguna."
+        ],
+        [
+          "Ukur lagi, lalu periksa apakah faktornya masih 3",
+          ""
         ]
       ]
     },
@@ -1025,7 +1025,7 @@
       "l": "C4",
       "c": "koreksi",
       "q": "Teman menghitung log₂ 16=8 karena 16/2. Koreksi?",
-      "a": "D",
+      "a": "C",
       "e": "2⁴=16, bukan pembagian.",
       "o": [
         [
@@ -1037,12 +1037,12 @@
           "Ini 16/2."
         ],
         [
-          "2",
-          "2²=4."
-        ],
-        [
           "4",
           ""
+        ],
+        [
+          "2",
+          "2²=4."
         ]
       ]
     },
@@ -1052,7 +1052,7 @@
       "l": "C3",
       "c": "produk",
       "q": "Sederhanakan log₅(25×125).",
-      "a": "C",
+      "a": "B",
       "e": "2+3=5.",
       "o": [
         [
@@ -1060,12 +1060,12 @@
           "Mengabaikan 125."
         ],
         [
-          "6",
-          "Mengalikan 2 dan 3 tidak tepat."
-        ],
-        [
           "5",
           ""
+        ],
+        [
+          "6",
+          "Mengalikan 2 dan 3 tidak tepat."
         ],
         [
           "3",
@@ -1079,9 +1079,13 @@
       "l": "C3",
       "c": "pangkat",
       "q": "Jika log₂ a=3, nilai log₂(a²)?",
-      "a": "D",
+      "a": "A",
       "e": "2 log₂ a=6.",
       "o": [
+        [
+          "6",
+          ""
+        ],
         [
           "5",
           "Tidak menambah eksponen biasa."
@@ -1093,10 +1097,6 @@
         [
           "9",
           "Bukan kuadrat nilai log."
-        ],
-        [
-          "6",
-          ""
         ]
       ]
     },
@@ -1133,23 +1133,23 @@
       "l": "C3",
       "c": "basis",
       "q": "Mengapa log basis 10 dari 0 tidak terdefinisi?",
-      "a": "A",
+      "a": "C",
       "e": "Eksponen dengan basis positif selalu positif.",
       "o": [
+        [
+          "Karena 10 bukan basis logaritma yang sah",
+          "10 basis sah."
+        ],
+        [
+          "Karena hasil logaritmanya sama dengan nol",
+          "log 1 yang nol."
+        ],
         [
           "Tidak ada pangkat real yang membuat 10^x=0",
           ""
         ],
         [
-          "Karena 10 bukan basis sah",
-          "10 basis sah."
-        ],
-        [
-          "Karena log hasilnya nol",
-          "log 1 yang nol."
-        ],
-        [
-          "Karena semua log negatif",
+          "Karena semua logaritma bernilai negatif",
           "Log dapat positif, negatif, atau nol."
         ]
       ]

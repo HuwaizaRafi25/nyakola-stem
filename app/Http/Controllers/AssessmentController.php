@@ -10,6 +10,8 @@ use App\Models\UserModuleProgress;
 use App\Services\AssessmentService;
 use App\Services\QuestionGenerator;
 use App\Support\Curriculum;
+use App\Support\DiagnosticGate;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class AssessmentController extends Controller
@@ -36,6 +38,10 @@ class AssessmentController extends Controller
                 ->with('status', 'Bank soal modul ini belum cukup untuk Ujian Ketuntasan.');
         }
 
+        if ($locked = $this->lockedRedirect($module, $request->user(), $kind)) {
+            return $locked;
+        }
+
         $attempt = $this->service->openAttempt($request->user(), $module, $kind, $kind === 'drill' ? $topic : null);
 
         return redirect()->route('assess.show', $attempt);
@@ -50,6 +56,9 @@ class AssessmentController extends Controller
 
         $module = $attempt->module->loadMissing('chapters');
         $user = $request->user();
+        if ($locked = $this->lockedRedirect($module, $user, $attempt->kind)) {
+            return $locked;
+        }
         $items = $this->service->clientItems($attempt);
         $formats = $attempt->kind === 'drill' && $user->isStudent() ? $this->service->preferredFormats($user) : null;
         $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
@@ -79,7 +88,6 @@ class AssessmentController extends Controller
             'item_id' => ['required', 'integer'],
             'answer' => ['nullable'],
             'confidence' => ['nullable', 'in:low,medium,high'],
-            'flagged' => ['nullable', 'boolean'],
             'time_ms' => ['nullable', 'integer', 'min:0'],
         ]);
 
@@ -91,7 +99,7 @@ class AssessmentController extends Controller
             $data['answer'] = array_values(array_slice(array_map('strval', $data['answer']), 0, 8));
         }
 
-        $payload = array_intersect_key($data, array_flip(['answer', 'confidence', 'flagged', 'time_ms']));
+        $payload = array_intersect_key($data, array_flip(['answer', 'confidence', 'time_ms']));
         $saved = $this->service->saveResponse($attempt, (int) $data['item_id'], $payload);
 
         return response()->json(['status' => 'ok', 'response' => $saved]);
@@ -103,8 +111,13 @@ class AssessmentController extends Controller
         abort_unless($attempt->kind === 'drill', 403, 'Ujian Ketuntasan diperiksa setelah semua soal dikirim.');
         abort_if($attempt->isSubmitted(), 409);
         $this->assertItemInAttempt($attempt, $item->id);
+        $attempt->refresh();
+        if (! $this->service->isComplete(($attempt->responses_json ?? [])[$item->id] ?? [])) {
+            return response()->json(['status' => 'incomplete', 'message' => 'Pilih jawaban dan tingkat keyakinanmu dulu.'], 422);
+        }
+        $this->allowSlowGrading();
 
-        return response()->json(['status' => 'ok', 'feedback' => $this->service->checkOne($attempt->fresh(), $item)]);
+        return response()->json(['status' => 'ok', 'feedback' => $this->service->checkOne($attempt, $item)]);
     }
 
     public function generate(Request $request, AssessmentAttempt $attempt)
@@ -141,6 +154,19 @@ class AssessmentController extends Controller
     public function submit(Request $request, AssessmentAttempt $attempt)
     {
         $this->authorizeOwner($request, $attempt);
+        if (! $attempt->isSubmitted() && ($locked = $this->lockedRedirect($attempt->module, $request->user(), $attempt->kind))) {
+            return $request->expectsJson()
+                ? response()->json(['status' => 'locked', 'message' => $attempt->kind === 'mastery' ? DiagnosticGate::EXAM_LOCKED : DiagnosticGate::message($attempt->module)], 403)
+                : $locked;
+        }
+        if (! $attempt->isSubmitted() && ($open = $this->service->incomplete($attempt))) {
+            $message = 'Lengkapi dulu soal nomor '.implode(', ', $open).'. Setiap soal butuh jawaban dan tingkat keyakinan.';
+
+            return $request->expectsJson()
+                ? response()->json(['status' => 'incomplete', 'message' => $message, 'numbers' => array_values($open), 'item_ids' => array_keys($open)], 422)
+                : redirect()->route('assess.show', $attempt)->with('status', $message);
+        }
+        $this->allowSlowGrading();
         $attempt = $this->service->submit($attempt);
 
         return $request->expectsJson()
@@ -181,6 +207,32 @@ class AssessmentController extends Controller
         $attempt->update(['reflection' => $data['reflection']]);
 
         return back()->with('status', 'Catatan refleksimu tersimpan. Kamu bisa membacanya lagi sebelum ujian berikutnya.');
+    }
+
+    /** Gerbang server: Latihan Asah setelah Cek awal, Ujian Ketuntasan setelah Paham. Null bila sudah terbuka. */
+    private function lockedRedirect(Module $module, User $user, string $kind): ?RedirectResponse
+    {
+        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
+        if ($kind === 'mastery' && DiagnosticGate::examOpen($user, $progress)) {
+            return null;
+        }
+        if (! DiagnosticGate::isOpen($module, $user, $progress)) {
+            return redirect()->route('learn.diagnostic', $module->slug)->with('status', $kind === 'drill'
+                ? 'Kerjakan Cek awal dulu. Setelah itu Latihan Asah modul ini terbuka.'
+                : DiagnosticGate::message($module));
+        }
+
+        return $kind === 'mastery'
+            ? redirect()->route('learn.overview', $module->slug)->with('status', DiagnosticGate::EXAM_LOCKED)
+            : null;
+    }
+
+    /** Penilai uraian bisa butuh lebih dari batas waktu PHP bawaan. Di CLI (tes, artisan) tidak ada batas yang perlu diubah. */
+    private function allowSlowGrading(): void
+    {
+        if (PHP_SAPI !== 'cli') {
+            set_time_limit(90);
+        }
     }
 
     private function visibleModule(string $slug, ?User $user): Module

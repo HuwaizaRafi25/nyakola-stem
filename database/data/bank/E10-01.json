@@ -8,23 +8,23 @@
       "l": "C2",
       "c": "kebutuhan pengguna",
       "q": "Koperasi ingin membuat tempat penyimpanan tas siswa. Data awal paling relevan?",
-      "a": "A",
+      "a": "B",
       "e": "Kapasitas dan ukuran menentukan fungsi rak.",
       "o": [
+        [
+          "Warna dinding di ruang koperasi",
+          "Tidak menentukan kapasitas."
+        ],
         [
           "Jumlah tas dan ukurannya",
           ""
         ],
         [
-          "Warna dinding",
-          "Tidak menentukan kapasitas."
-        ],
-        [
-          "Merek cat",
+          "Merek cat yang akan dipakai",
           "Belum terkait fungsi."
         ],
         [
-          "Nama penjaga",
+          "Nama penjaga koperasi",
           "Tidak menjelaskan kebutuhan penyimpanan."
         ]
       ]
@@ -35,24 +35,24 @@
       "l": "C2",
       "c": "kriteria",
       "q": "Manakah kriteria keberhasilan yang dapat diukur untuk model rak?",
-      "a": "D",
+      "a": "A",
       "e": "Kriteria harus menghasilkan keputusan berdasarkan pengukuran.",
       "o": [
         [
-          "Terlihat bagus",
+          "Menampung 12 tas model",
+          ""
+        ],
+        [
+          "Terlihat bagus saat dipajang",
           "Belum memiliki ukuran."
         ],
         [
-          "Mudah dibuat",
+          "Mudah dibuat oleh siapa saja",
           "Belum didefinisikan."
         ],
         [
-          "Paling modern",
+          "Paling modern di sekolah",
           "Tidak operasional."
-        ],
-        [
-          "Menampung 12 tas model",
-          ""
         ]
       ]
     },
@@ -89,24 +89,24 @@
       "l": "C4",
       "c": "konflik syarat",
       "q": "Model lintasan harus 8 m dan bahan hanya 7 m. Apa keputusan logis?",
-      "a": "B",
+      "a": "D",
       "e": "Jika batas bawah lebih besar dari batas atas, tidak ada panjang yang memenuhi kedua syarat.",
       "o": [
         [
-          "Pilih warna lain",
+          "Pilih warna lain supaya model terlihat lebih panjang",
           "Tidak mengatasi panjang."
         ],
         [
-          "Laporkan konflik dan tinjau asumsi atau sumber daya",
-          ""
-        ],
-        [
-          "Pakai 7 m dan nyatakan lulus",
+          "Pakai bahan 7 m, lalu nyatakan rancangan sudah lulus",
           "Syarat panjang belum dipenuhi."
         ],
         [
-          "Ubah angka laporan ke 8",
+          "Ubah angka di laporan menjadi 8 m supaya sesuai",
           "Menghapus bukti."
+        ],
+        [
+          "Laporkan konfliknya, lalu tinjau asumsi atau bahan",
+          ""
         ]
       ]
     },
@@ -124,15 +124,15 @@
           ""
         ],
         [
-          "Warna jalur pasti salah",
+          "Warna jalur pasti salah untuk pengguna B",
           "Survei lebar tidak menentukan warna."
         ],
         [
-          "Biaya pasti nol",
+          "Biaya pembuatan jalurnya pasti nol",
           "Tidak terkait sampel."
         ],
         [
-          "Semua pengguna pasti cocok",
+          "Semua pengguna pasti cocok dengan jalurnya",
           "A tidak mewakili B."
         ]
       ]
@@ -143,24 +143,24 @@
       "l": "C5",
       "c": "prioritas kriteria",
       "q": "Dua model memenuhi ukuran. A memenuhi persyaratan fungsional tetapi tampil sederhana; B gagal fungsi namun menarik. Mana dipilih?",
-      "a": "D",
+      "a": "B",
       "e": "Pisahkan syarat wajib dari preferensi.",
       "o": [
         [
-          "B karena estetika selalu utama",
+          "B, karena estetika selalu diutamakan",
           "Fungsi wajib belum lulus."
         ],
         [
-          "Keduanya otomatis lulus",
+          "A, karena syarat fungsi wajib dipenuhi",
+          ""
+        ],
+        [
+          "Keduanya otomatis lulus karena ukurannya cocok",
           "B gagal fungsi."
         ],
         [
-          "Tidak perlu uji fungsi",
+          "A, tetapi fungsinya tidak perlu diuji",
           "Tanpa bukti, tidak bisa menilai."
-        ],
-        [
-          "A, karena syarat fungsi wajib didahulukan",
-          ""
         ]
       ]
     },
@@ -170,7 +170,7 @@
       "l": "C4",
       "c": "rentang desain",
       "q": "Panjang minimum model 6,4 m; maksimum bahan 7 m. Kandidat X 6 m, Y 6,8 m, Z 7,4 m. Mana layak secara panjang?",
-      "a": "C",
+      "a": "D",
       "e": "Hanya 6,8 berada dalam interval 6,4–7.",
       "o": [
         [
@@ -182,12 +182,12 @@
           "Keduanya melanggar syarat."
         ],
         [
-          "Y saja",
-          ""
-        ],
-        [
           "X saja",
           "Di bawah minimum."
+        ],
+        [
+          "Y saja",
+          ""
         ]
       ]
     },
@@ -197,23 +197,23 @@
       "l": "C3",
       "c": "spesifikasi",
       "q": "Untuk menguji spesifikasi panjang, alat yang sesuai untuk model kertas adalah?",
-      "a": "B",
+      "a": "C",
       "e": "Pilih instrumen yang mengukur variabel yang ditetapkan.",
       "o": [
         [
-          "Termometer",
+          "Termometer dengan skala suhu",
           "Mengukur suhu."
+        ],
+        [
+          "Timbangan dengan skala massa",
+          "Mengukur massa."
         ],
         [
           "Penggaris dengan skala panjang",
           ""
         ],
         [
-          "Timbangan",
-          "Mengukur massa."
-        ],
-        [
-          "Stopwatch",
+          "Stopwatch dengan hitungan detik",
           "Mengukur waktu."
         ]
       ]
@@ -584,19 +584,19 @@
       "e": "Dengan kinerja sama, biaya lebih kecil memenuhi tujuan hemat.",
       "o": [
         [
-          "Keduanya pasti beda kekuatan",
+          "Tidak ada, kekuatan keduanya pasti berbeda",
           "Data skor sama."
         ],
         [
-          "Tidak dapat dibandingkan",
+          "Tidak ada, keduanya tidak dapat dibandingkan",
           "Biaya dan skor tersedia."
         ],
         [
-          "Y karena kinerja sama dengan biaya lebih rendah",
+          "Y, karena skornya sama dan biayanya lebih rendah",
           ""
         ],
         [
-          "X karena mahal lebih baik",
+          "X, karena model yang lebih mahal selalu lebih baik",
           "Skor terukur sama."
         ]
       ]
@@ -634,23 +634,23 @@
       "l": "C4",
       "c": "representasi",
       "q": "Prototipe digital menunjukkan bentuk dan skor model, tetapi tidak mengukur ketahanan cuaca. Klaim mana sah?",
-      "a": "A",
+      "a": "C",
       "e": "Kesimpulan dibatasi variabel yang diukur.",
       "o": [
         [
-          "Bentuk dan skor model dapat dibandingkan; ketahanan cuaca belum diketahui",
-          ""
-        ],
-        [
-          "Tahan cuaca karena digital",
+          "Model tahan cuaca karena dibuat secara digital",
           "Ketahanan tidak diuji."
         ],
         [
-          "Tidak ada informasi berguna",
+          "Model tidak memberi informasi yang berguna",
           "Bentuk dan skor tetap berguna."
         ],
         [
-          "Aman dibangun penuh",
+          "Bentuk dan skor model dapat dibandingkan",
+          ""
+        ],
+        [
+          "Bangunan ukuran penuh aman untuk didirikan",
           "Simulasi bukan verifikasi nyata."
         ]
       ]
@@ -661,24 +661,24 @@
       "l": "C3",
       "c": "rencana prototipe",
       "q": "Sebelum merakit model, apa manfaat daftar material?",
-      "a": "D",
+      "a": "B",
       "e": "Daftar membantu memeriksa kelayakan sebelum merakit.",
       "o": [
         [
-          "Menjamin skor akhir",
+          "Menjamin skor akhir model pasti tinggi",
           "Skor tetap perlu diuji."
         ],
         [
-          "Menggantikan prototipe",
+          "Memperkirakan kebutuhan dan biaya",
+          ""
+        ],
+        [
+          "Menggantikan pembuatan prototipe",
           "Daftar bukan model."
         ],
         [
-          "Menghapus semua kendala",
+          "Menghapus semua kendala rancangan",
           "Kendala tetap berlaku."
-        ],
-        [
-          "Memperkirakan sumber daya dan biaya",
-          ""
         ]
       ]
     },
@@ -688,24 +688,24 @@
       "l": "C5",
       "c": "prioritas desain",
       "q": "Dua model tempat tablet memenuhi kriteria stabilitas. A biaya 10 dan massa 100 g, B biaya 12 dan massa 70 g. Dana maksimum 12 dan tujuan utama mudah dibawa. Mana pilihan yang didukung data?",
-      "a": "B",
+      "a": "D",
       "e": "Tujuan tambahan menentukan pilihan di antara alternatif layak.",
       "o": [
         [
-          "A karena murah",
+          "A karena biayanya lebih murah daripada B",
           "Tujuan utama adalah massa lebih rendah dan B masih masuk dana."
         ],
         [
-          "B karena massa lebih kecil dan biaya sesuai batas",
-          ""
-        ],
-        [
-          "Keduanya gagal",
+          "Keduanya gagal karena biayanya melewati batas",
           "Keduanya memenuhi dana dan stabilitas."
         ],
         [
-          "A karena lebih berat pasti lebih stabil",
+          "A karena model yang lebih berat pasti lebih stabil",
           "Data mengatakan keduanya lulus stabilitas."
+        ],
+        [
+          "B karena lebih ringan dan biayanya sesuai batas",
+          ""
         ]
       ]
     },
@@ -1017,7 +1017,7 @@
       "l": "C2",
       "c": "variabel bebas",
       "q": "Tim membuat model wadah dengan tiga lebar bukaan, lalu mengukur waktu mengambil benda. Manakah variabel bebas?",
-      "a": "B",
+      "a": "C",
       "e": "Lebar bukaan sengaja diubah; waktu adalah hasil.",
       "o": [
         [
@@ -1025,12 +1025,12 @@
           "Itu keluaran yang diukur."
         ],
         [
-          "Lebar bukaan",
-          ""
-        ],
-        [
           "Jumlah pengamat tetap",
           "Itu bagian kondisi yang dijaga."
+        ],
+        [
+          "Lebar bukaan",
+          ""
         ],
         [
           "Hasil kesimpulan",
@@ -1044,24 +1044,24 @@
       "l": "C4",
       "c": "uji terkontrol",
       "q": "Dalam uji model rak, tim mengubah bentuk kaki dan jenis karton pada versi kedua. Apakah penyebab kenaikan skor dapat ditetapkan dari satu perbandingan itu?",
-      "a": "C",
+      "a": "D",
       "e": "Uji satu faktor pada satu waktu sambil menjaga faktor lainnya sama.",
       "o": [
         [
-          "Ya, pasti bentuk kaki",
+          "Ya, pasti karena bentuk kakinya",
           "Jenis karton juga berubah."
         ],
         [
-          "Ya, pasti karton",
+          "Ya, pasti karena jenis kartonnya",
           "Bentuk kaki juga berubah."
         ],
         [
-          "Belum; uji terpisah tiap perubahan",
-          ""
+          "Sudah jelas, jadi tidak perlu diuji lagi",
+          "Penyebab belum terisolasi."
         ],
         [
-          "Tidak perlu diuji lagi",
-          "Penyebab belum terisolasi."
+          "Belum; uji setiap perubahan terpisah",
+          ""
         ]
       ]
     },
@@ -1071,24 +1071,24 @@
       "l": "C4",
       "c": "data anomali",
       "q": "Tiga uji setara menghasilkan indeks 12, 12, 25. Langkah pertama?",
-      "a": "D",
+      "a": "A",
       "e": "Anomali perlu pemeriksaan, bukan penghapusan otomatis.",
       "o": [
         [
-          "Hapus 25 diam-diam",
+          "Periksa prosedur dan ulangi uji sambil menyimpan ketiga hasil",
+          ""
+        ],
+        [
+          "Hapus angka 25 tanpa mencatatnya di laporan",
           "Menghilangkan bukti."
         ],
         [
-          "Nyatakan pasti 12",
+          "Nyatakan indeksnya pasti 12 karena muncul dua kali",
           "Belum memeriksa anomali."
         ],
         [
-          "Ganti target menjadi 25",
+          "Ganti target menjadi 25 supaya semua uji lulus",
           "Mengubah kriteria tanpa alasan."
-        ],
-        [
-          "Periksa prosedur dan ulangi uji sambil menyimpan ketiga hasil",
-          ""
         ]
       ]
     },
@@ -1098,24 +1098,24 @@
       "l": "C5",
       "c": "kriteria lulus",
       "q": "Indeks model 13 memenuhi batas 15, tetapi biaya 60 melebihi 54. Apa kesimpulan?",
-      "a": "C",
+      "a": "D",
       "e": "Evaluasi semua batas.",
       "o": [
         [
-          "Gagal indeks",
+          "Gagal batas indeks, lulus batas biaya",
           "13 berada di bawah 15."
         ],
         [
-          "Tidak perlu cek biaya",
+          "Lulus indeks, biaya tidak perlu dicek",
           "Biaya syarat wajib."
         ],
         [
-          "Lulus indeks, gagal batas biaya",
-          ""
+          "Lulus keseluruhan, indeks dan biaya",
+          "Salah satu syarat gagal."
         ],
         [
-          "Lulus keseluruhan",
-          "Salah satu syarat gagal."
+          "Lulus batas indeks, gagal batas biaya",
+          ""
         ]
       ]
     },
@@ -1133,15 +1133,15 @@
           ""
         ],
         [
-          "Versi 2 tahan hujan",
+          "Versi 2 juga tahan hujan dan panas matahari",
           "Ketahanan air tidak diuji."
         ],
         [
-          "Versi 2 selalu lebih murah",
+          "Versi 2 selalu lebih murah daripada versi 1",
           "Biaya tidak diketahui."
         ],
         [
-          "Versi 2 aman untuk semua beban",
+          "Versi 2 aman dipakai untuk semua jenis beban",
           "Hasil terbatas pada kondisi uji."
         ]
       ]
@@ -1152,23 +1152,23 @@
       "l": "C5",
       "c": "iterasi",
       "q": "Model gagal target, tim punya waktu untuk satu perubahan. Apa dasar memilih perubahan?",
-      "a": "A",
+      "a": "B",
       "e": "Iterasi yang informatif berangkat dari bukti.",
       "o": [
+        [
+          "Warna yang paling disukai anggota tim",
+          "Tidak terkait penyebab."
+        ],
         [
           "Dugaan penyebab yang didukung hasil uji",
           ""
         ],
         [
-          "Warna favorit",
-          "Tidak terkait penyebab."
-        ],
-        [
-          "Mengganti semua variabel acak",
+          "Mengganti semua variabel secara acak sekaligus",
           "Pengaruh sulit ditelusuri."
         ],
         [
-          "Memilih tanpa catatan",
+          "Memilih perubahan tanpa melihat catatan uji",
           "Tidak ada pembanding."
         ]
       ]
@@ -1179,7 +1179,7 @@
       "l": "C4",
       "c": "rekam hasil",
       "q": "Dua tim menyatakan model sama-sama lulus, tetapi hanya satu menyimpan nilai beban, indeks dan biaya. Mengapa catatannya lebih kuat?",
-      "a": "D",
+      "a": "C",
       "e": "Data memungkinkan verifikasi terhadap kriteria.",
       "o": [
         [
@@ -1191,12 +1191,12 @@
           "Tidak diketahui."
         ],
         [
-          "Catatan mengganti uji",
-          "Catatan mendokumentasikan uji."
-        ],
-        [
           "Keputusan bisa diperiksa ulang",
           ""
+        ],
+        [
+          "Catatan mengganti uji",
+          "Catatan mendokumentasikan uji."
         ]
       ]
     },
@@ -1206,23 +1206,23 @@
       "l": "C2",
       "c": "evaluasi",
       "q": "Apa yang dimaksud iterasi dalam proses desain?",
-      "a": "C",
+      "a": "A",
       "e": "Iterasi membentuk siklus bukti, revisi, dan uji.",
       "o": [
         [
-          "Membuat laporan tanpa uji",
-          "Tidak ada bukti."
-        ],
-        [
-          "Menghapus desain awal",
-          "Versi lama berguna."
-        ],
-        [
-          "Memperbaiki rancangan berdasarkan evaluasi dan menguji kembali",
+          "Memperbaiki rancangan dari hasil uji, lalu menguji lagi",
           ""
         ],
         [
-          "Mengulang tanpa perubahan selalu",
+          "Membuat laporan akhir tanpa melakukan pengujian",
+          "Tidak ada bukti."
+        ],
+        [
+          "Menghapus desain awal dan catatan ujinya",
+          "Versi lama berguna."
+        ],
+        [
+          "Mengulang pembuatan rancangan yang sama tanpa perubahan apa pun",
           "Iterasi desain memasukkan pembelajaran."
         ]
       ]

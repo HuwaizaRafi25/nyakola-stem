@@ -10,6 +10,7 @@ use App\Models\ForumThread;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Models\User;
+use App\Models\UserModuleProgress;
 use App\Models\UserTopicMastery;
 use App\Services\AdaptiveMasteryService;
 use App\Services\AssessmentService;
@@ -104,8 +105,6 @@ class AdaptiveMasteryTest extends TestCase
                 $this->assertLessThan(count($module->topicTitles()), $q->topic_index);
             }
         }
-        $this->assertSame([2, 2, 2, 4], $this->module('E11-05')->diagnosticQuestions->pluck('topic_index')->all());
-        $this->assertSame([1, 2, 2, 4], $this->module('E12-01')->diagnosticQuestions->pluck('topic_index')->all());
     }
 
     public function test_backfill_restores_missing_topics_and_leaves_filled_ones_alone(): void
@@ -118,7 +117,7 @@ class AdaptiveMasteryTest extends TestCase
         QuestionItem::where('source', 'legacy')->update(['origin_phase' => null]);
         DiagnosticQuestion::query()->update(['topic_index' => null]);
 
-        $this->assertSame(45 + 8 + 8, TopicMap::backfill());
+        $this->assertSame(45 + 30 + 30, TopicMap::backfill());
         $this->assertSame($expected, $filter());
         $this->assertSame(0, TopicMap::backfill());
     }
@@ -143,20 +142,27 @@ class AdaptiveMasteryTest extends TestCase
     {
         $user = $this->student();
         $module = $this->module('E12-01');
-        [$direct, $cccv, $dod, $crate] = $module->diagnosticQuestions->all();
+        [$first, $direct, $cccv, $fourth, $crate] = $module->phaseQuestions('pre')->get()->all();
+        $wrong = fn ($q) => collect($q->options_json)->pluck('key')->first(fn ($key) => $key !== $q->correct_option);
 
-        $this->actingAs($user)->postJson(route('learn.diagnostic.submit', $module->slug), [
+        $payload = [
             'phase' => 'pre',
-            'answers' => [$direct->id => 'B', $cccv->id => 'A', $crate->id => 'B'], // salah, salah, benar; soal DoD kosong
-            'confidences' => [$direct->id => 'high', $cccv->id => 'low', $crate->id => 'medium', $dod->id => 'high'],
-        ])->assertOk();
+            'answers' => [$first->id => $first->correct_option, $direct->id => $wrong($direct), $cccv->id => $wrong($cccv), $crate->id => $crate->correct_option], // soal bab 4 kosong
+            'confidences' => [$first->id => 'low', $direct->id => 'high', $cccv->id => 'low', $crate->id => 'medium', $fourth->id => 'high'],
+        ];
+        $this->actingAs($user)->postJson(route('learn.diagnostic.submit', $module->slug), $payload)
+            ->assertStatus(422)->assertJsonPath('status', 'incomplete')->assertJsonPath('numbers', [4]);
+        $this->assertFalse(UserTopicMastery::where('user_id', $user->id)->where('module_id', $module->id)->exists(), 'Kiriman yang belum lengkap tidak boleh dihitung.');
+
+        $payload['answers'][$fourth->id] = $fourth->correct_option;
+        $this->postJson(route('learn.diagnostic.submit', $module->slug), $payload)->assertOk();
 
         $high = $this->mastery($user, $module, 1);
         $low = $this->mastery($user, $module, 2);
         $this->assertLessThan($low->mastery_score, $high->mastery_score);
         $this->assertLessThan(0.5, $low->mastery_score);
         $this->assertSame([1, 0, 1], [$high->attempts, $high->correct, $high->misconception_count]);
-        $this->assertSame([1, 0], [$low->attempts, $low->misconception_count], 'Soal DoD yang kosong tidak boleh dihitung.');
+        $this->assertSame([1, 0], [$low->attempts, $low->misconception_count], 'Jawaban bab lain tidak boleh ikut dihitung.');
         $this->assertGreaterThan(0.8, $this->mastery($user, $module, 4)->mastery_score);
         $this->assertTrue($high->next_review_at->isSameDay(now()->addDay()));
         $this->assertTrue($this->mastery($user, $module, 4)->next_review_at->isSameDay(now()->addDays(7)));
@@ -259,6 +265,7 @@ class AdaptiveMasteryTest extends TestCase
         $counts = $this->drill($user, $module)->countBy('topic_index');
         $this->assertEqualsCanonicalizing([4, 3, 3], $counts->values()->all());
 
+        UserModuleProgress::create(['user_id' => $user->id, 'module_id' => $module->id, 'pre_score' => 60]);
         $attempt = AssessmentAttempt::where('user_id', $user->id)->firstOrFail();
         $this->actingAs($user)->get(route('assess.show', $attempt))->assertOk()->assertDontSee('Fokus latihan ini');
     }
@@ -319,6 +326,7 @@ class AdaptiveMasteryTest extends TestCase
         $user = $this->student();
         foreach (['E11-05', 'E12-01'] as $code) {
             $module = $this->module($code);
+            UserModuleProgress::create(['user_id' => $user->id, 'module_id' => $module->id, 'pre_score' => 60]);
             foreach ([2, 5] as $topik) {
                 AssessmentAttempt::where('user_id', $user->id)->delete();
                 $this->actingAs($user)->get(route('assess.start', [$module->slug, 'drill']).'?topik='.$topik)->assertRedirect();
@@ -338,9 +346,9 @@ class AdaptiveMasteryTest extends TestCase
         $this->assertSame('lucky_guess', Confidence::quadrant(true, 'medium'));
 
         $module = $this->module('E12-01');
-        $q = $module->diagnosticQuestions->first();
+        $questions = $module->phaseQuestions('pre')->get();
         $this->actingAs($this->student())->postJson(route('learn.diagnostic.submit', $module->slug), [
-            'phase' => 'pre', 'answers' => [$q->id => $q->correct_option], 'confidences' => [$q->id => 'medium'],
+            'phase' => 'pre', 'answers' => $questions->pluck('correct_option', 'id')->all(), 'confidences' => $questions->mapWithKeys(fn ($q) => [$q->id => 'medium'])->all(),
         ])->assertOk()->assertJsonPath('feedback.0.quadrant', 'lucky_guess');
     }
 

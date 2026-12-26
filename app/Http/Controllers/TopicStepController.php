@@ -16,23 +16,28 @@ use Illuminate\Validation\Rule;
 
 /**
  * Langkah belajar modul topik yang ditulis server: membaca topik dan latihan topik.
+ * Siswa dan tamu mengikuti urutan yang sama; langkah tamu hanya diingat di sesi.
  * Staf melihat dan mencoba semuanya tanpa menghasilkan progres atau tetes.
  */
 class TopicStepController extends Controller
 {
-    public const QUIZ_LOCKED = 'Latihan ini terbuka setelah misi mandiri dan refleksi topik ini selesai di studio.';
+    public const QUIZ_LOCKED = 'Latihan ini terbuka setelah misi mandiri topik ini berhasil di studio.';
 
     public function __construct(private TopicFlow $flow) {}
 
     public function read(string $slug, int $topik)
     {
         [$module, $k] = $this->resolve($slug, $topik);
-        /** @var User $user */
+        /** @var User|null $user */
         $user = Auth::user();
 
-        if (! $user->isStaff()) {
+        if (TopicFlow::writes($user)) {
             if (! $this->gateOpen($module, $user)) {
-                return redirect()->route('learn.diagnostic', $module->slug)->with('status', DiagnosticGate::MESSAGE);
+                return redirect()->route('learn.diagnostic', $module->slug)->with('status', DiagnosticGate::message($module));
+            }
+            $gates = $this->flow->gates($module, $user);
+            if ($locked = TopicFlow::lockedText($gates, $k)) {
+                return redirect()->route('learn.chapter', [$module->slug, $gates['blocker'] + 1])->with('status', $locked);
             }
             $this->flow->read($module, $user, $k);
         }
@@ -53,13 +58,16 @@ class TopicStepController extends Controller
             'confidence' => ['required', Rule::in(Confidence::LEVELS)],
         ]);
 
-        /** @var User $user */
+        /** @var User|null $user */
         $user = Auth::user();
-        if ($user->isStaff()) {
+        if (! TopicFlow::writes($user)) {
             return response()->json(TopicFlow::grade($item, $data['answer'], $data['confidence']));
         }
 
-        if (! $this->gateOpen($module, $user) || ! TopicFlow::quizOpen($this->flow->topicState($module, $user, $k))) {
+        if ($refused = $this->refusal($module, $user, $k)) {
+            return response()->json(['message' => $refused], 409);
+        }
+        if (! TopicFlow::quizOpen($this->flow->topicState($module, $user, $k))) {
             return response()->json(['message' => self::QUIZ_LOCKED], 409);
         }
 
@@ -101,14 +109,14 @@ class TopicStepController extends Controller
         return $this->step($slug, $topik, fn (Module $m, ?User $u, int $k) => $this->flow->reflect($m, $u, $k, $choice));
     }
 
-    /** Satu langkah studio: gerbang Cek awal untuk siswa, urutan dijaga TopicFlow, staf dan tamu tidak menulis. */
+    /** Satu langkah studio: gerbang Cek awal dan gembok antartopik, urutan langkah dijaga TopicFlow, staf tidak menulis. */
     private function step(string $slug, int $topik, \Closure $run)
     {
         [$module, $k] = $this->resolve($slug, $topik);
         /** @var User|null $user */
         $user = Auth::user();
-        if (TopicFlow::writes($user) && ! $this->gateOpen($module, $user)) {
-            return response()->json(['message' => DiagnosticGate::MESSAGE], 409);
+        if ($refused = $this->refusal($module, $user, $k)) {
+            return response()->json(['message' => $refused], 409);
         }
 
         try {
@@ -130,9 +138,21 @@ class TopicStepController extends Controller
         return [$module, $topik - 1];
     }
 
-    private function gateOpen(Module $module, User $user): bool
+    /** Alasan langkah di topik ini belum boleh dikerjakan, atau null. */
+    private function refusal(Module $module, ?User $user, int $k): ?string
     {
-        $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
+        if (! TopicFlow::writes($user)) {
+            return null;
+        }
+
+        return $this->gateOpen($module, $user)
+            ? TopicFlow::lockedText($this->flow->gates($module, $user), $k)
+            : DiagnosticGate::message($module);
+    }
+
+    private function gateOpen(Module $module, ?User $user): bool
+    {
+        $progress = $user === null ? null : UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->first();
 
         return DiagnosticGate::isOpen($module, $user, $progress);
     }

@@ -8,16 +8,16 @@
       "l": "C2",
       "c": "gerak gabungan",
       "q": "Pada mesin jahit, roda penggerak berputar dan jarum bergerak naik turun. Bagaimana gerak jarum?",
-      "a": "A",
+      "a": "B",
       "e": "Gerak bolak-balik adalah translasi berulang dengan arah bergantian.",
       "o": [
         [
-          "Translasi bolak-balik",
-          ""
-        ],
-        [
           "Rotasi",
           "Jarum tidak berputar terhadap porosnya."
+        ],
+        [
+          "Translasi bolak-balik",
+          ""
         ],
         [
           "Translasi satu arah terus",
@@ -35,24 +35,24 @@
       "l": "C2",
       "c": "yoke",
       "q": "Mengapa peluncur pada mekanisme yoke perlu rel?",
-      "a": "D",
+      "a": "A",
       "e": "Rel membatasi arah gerak keluaran.",
       "o": [
         [
-          "Mempercepat motor",
+          "Menjaga peluncur bergerak pada satu sumbu",
+          ""
+        ],
+        [
+          "Mempercepat putaran motor penggerak",
           "Rel tidak mengatur rpm motor."
         ],
         [
-          "Memperbesar jari-jari engkol",
+          "Memperbesar jari-jari engkol saat berputar",
           "Radius ditetapkan oleh pin."
         ],
         [
-          "Menghentikan rotasi engkol",
+          "Menghentikan rotasi engkol di kedua ujung langkah",
           "Engkol tetap berputar."
-        ],
-        [
-          "Membatasi gerak peluncur sepanjang satu sumbu",
-          ""
         ]
       ]
     },
@@ -62,24 +62,24 @@
       "l": "C4",
       "c": "lintasan pin",
       "q": "Engkol berputar, tetapi pin dapat meluncur vertikal di celah yoke. Mengapa peluncur tidak ikut naik turun?",
-      "a": "C",
+      "a": "D",
       "e": "Komponen vertikal pin diakomodasi celah; komponen mendatar diteruskan ke yoke.",
       "o": [
         [
-          "Celah menghapus rotasi",
+          "Celah yoke menghapus rotasi dari engkol",
           "Engkol tetap berputar."
         ],
         [
-          "Motor hanya bergerak mendatar",
+          "Motor hanya bergerak ke kiri dan ke kanan",
           "Motor berputar."
+        ],
+        [
+          "Pin berhenti bergerak vertikal begitu masuk ke celah",
+          "Pin tetap menempuh lingkaran."
         ],
         [
           "Rel menahan yoke agar hanya bergeser mendatar",
           ""
-        ],
-        [
-          "Pin berhenti bergerak vertikal",
-          "Pin tetap menempuh lingkaran."
         ]
       ]
     },
@@ -89,23 +89,23 @@
       "l": "C4",
       "c": "data langkah",
       "q": "Model A r=2 cm menunjukkan ekstrem −2 dan +2 cm; B r=3 cm ekstrem −3 dan +3 cm. Teman menyebut langkah B hanya 3 cm. Apa koreksi?",
-      "a": "B",
+      "a": "C",
       "e": "Panjang langkah adalah selisih ekstrem, bukan jarak total satu siklus.",
       "o": [
         [
-          "Langkah B 12 cm",
+          "Langkah B 12 cm, yaitu dua kali diameter",
           "Itu jarak pergi-pulang satu siklus."
         ],
         [
-          "Langkah B 6 cm karena jarak antarekstrem",
-          ""
-        ],
-        [
-          "Langkah B 0",
+          "Langkah B 0 cm, karena −3 dan +3 saling hapus",
           "Posisi ekstrem berbeda."
         ],
         [
-          "Langkah B 3 cm",
+          "Langkah B 6 cm, yaitu jarak antarekstrem",
+          ""
+        ],
+        [
+          "Langkah B memang 3 cm, sama dengan jari-jarinya",
           "Itu jarak dari pusat ke satu ekstrem."
         ]
       ]
@@ -116,16 +116,16 @@
       "l": "C4",
       "c": "frekuensi",
       "q": "Video model A memperlihatkan 4 siklus dalam 2 s; model B 6 siklus dalam 3 s. Bagaimana frekuensinya?",
-      "a": "A",
+      "a": "B",
       "e": "Frekuensi adalah jumlah siklus per waktu, bukan jumlah siklus saja.",
       "o": [
         [
-          "Keduanya 2 Hz",
-          ""
-        ],
-        [
           "B lebih tinggi",
           "Jumlah siklus lebih banyak tetapi waktu lebih lama."
+        ],
+        [
+          "Keduanya 2 Hz",
+          ""
         ],
         [
           "A lebih tinggi",
@@ -143,9 +143,13 @@
       "l": "C5",
       "c": "pemilihan radius",
       "q": "Model lengan peluncur harus memiliki langkah minimal 5 cm dan ruang langkah maksimum 7 cm. Pilihan radius 2, 3, 4 cm. Mana layak?",
-      "a": "D",
+      "a": "A",
       "e": "S=2r, jadi hanya r=3 cm cocok.",
       "o": [
+        [
+          "3 cm",
+          ""
+        ],
         [
           "2 cm",
           "Langkah 4 cm kurang."
@@ -157,10 +161,6 @@
         [
           "Semuanya",
           "Hanya langkah 6 cm memenuhi."
-        ],
-        [
-          "3 cm",
-          ""
         ]
       ]
     },
@@ -170,24 +170,24 @@
       "l": "C4",
       "c": "gerak satu siklus",
       "q": "Dua peluncur punya radius sama, motor A dua kali rpm B. Bagaimana hasil dalam waktu pengamatan sama?",
-      "a": "C",
+      "a": "D",
       "e": "RPM menentukan frekuensi, radius menentukan langkah.",
       "o": [
         [
-          "B menyelesaikan lebih banyak siklus",
+          "Siklus B lebih banyak, langkahnya sama panjang",
           "RPM B lebih rendah."
         ],
         [
-          "Langkah A nol",
+          "Siklus A lebih banyak, langkahnya menjadi nol",
           "RPM tidak menentukan panjang."
+        ],
+        [
+          "Siklusnya sama, langkah A dua kali lebih panjang",
+          "Radius tidak berubah."
         ],
         [
           "A menyelesaikan dua kali siklus, langkah tetap sama",
           ""
-        ],
-        [
-          "A langkah dua kali panjang",
-          "Radius tidak berubah."
         ]
       ]
     },
@@ -197,23 +197,23 @@
       "l": "C2",
       "c": "mekanisme",
       "q": "Apa yang membuat engkol-yoke disebut mekanisme konversi gerak?",
-      "a": "B",
+      "a": "C",
       "e": "Komponen mekanis menghubungkan dua bentuk gerak.",
       "o": [
         [
-          "Semua bagian bergerak sama",
+          "Semua bagiannya bergerak dengan cara yang sama",
           "Pin dan peluncur bergerak berbeda."
+        ],
+        [
+          "Energi baru diciptakan di setiap putaran engkol",
+          "Mekanisme tidak menciptakan energi."
         ],
         [
           "Gerak putar masukan berubah menjadi gerak lurus berulang",
           ""
         ],
         [
-          "Energi diciptakan",
-          "Mekanisme tidak menciptakan energi."
-        ],
-        [
-          "Roda berhenti permanen",
+          "Rodanya berhenti permanen setelah satu siklus",
           "Engkol tetap berputar."
         ]
       ]
@@ -530,24 +530,24 @@
       "l": "C2",
       "c": "transmisi",
       "q": "Apa fungsi utama transmisi pada mesin yang digerakkan motor?",
-      "a": "A",
+      "a": "D",
       "e": "Transmisi dapat mengubah arah, putaran, dan torsi.",
       "o": [
         [
-          "Meneruskan gerak putar dan menyesuaikan karakter keluaran",
-          ""
-        ],
-        [
-          "Menciptakan energi baru",
+          "Menciptakan energi baru dari putaran motor",
           "Transmisi tidak menciptakan energi."
         ],
         [
-          "Menghapus semua gesekan",
+          "Menghapus semua gesekan di dalam mesin",
           "Gesekan nyata tetap mungkin."
         ],
         [
-          "Mengubah massa motor",
+          "Mengubah massa motor supaya putarannya lebih ringan",
           "Tidak terkait fungsi transmisi."
+        ],
+        [
+          "Meneruskan gerak putar dan menyesuaikan karakter keluaran",
+          ""
         ]
       ]
     },
@@ -557,12 +557,16 @@
       "l": "C4",
       "c": "arah gear",
       "q": "Tiga roda gigi luar A–B–C bersinggungan berurutan. A berputar searah jarum jam. Arah C?",
-      "a": "D",
+      "a": "B",
       "e": "B berlawanan A, C berlawanan B, sehingga C sama A.",
       "o": [
         [
           "Berlawanan",
           "Dua kali pembalikan mengembalikan arah."
+        ],
+        [
+          "Searah jarum jam",
+          ""
         ],
         [
           "Diam",
@@ -571,10 +575,6 @@
         [
           "Tidak bisa ditentukan",
           "Susunan kontak diketahui."
-        ],
-        [
-          "Searah jarum jam",
-          ""
         ]
       ]
     },
@@ -611,16 +611,16 @@
       "l": "C5",
       "c": "pemilihan transmisi",
       "q": "Motor berputar, poros keluaran tidak berdampingan, arah harus sama. Pilih konsep yang sesuai.",
-      "a": "B",
+      "a": "A",
       "e": "Sabuk terbuka menghubungkan puli terpisah dengan arah sama.",
       "o": [
         [
-          "Poros keluaran dikunci",
-          "Tidak dapat berputar."
-        ],
-        [
           "Sabuk terbuka tanpa selip",
           ""
+        ],
+        [
+          "Poros keluaran dikunci",
+          "Tidak dapat berputar."
         ],
         [
           "Sepasang roda gigi luar langsung",
@@ -638,23 +638,23 @@
       "l": "C4",
       "c": "torsi putaran",
       "q": "Transmisi ideal memperbesar torsi dengan rasio 4. Teman mengklaim daya keluar 4 kali input. Apa koreksi?",
-      "a": "A",
+      "a": "B",
       "e": "Daya putar bergantung pada torsi dan laju putaran.",
       "o": [
+        [
+          "Daya memang naik 4 kali, sama dengan torsinya",
+          "Mengabaikan turunnya rpm."
+        ],
         [
           "RPM turun menjadi seperempat sehingga daya ideal sama",
           ""
         ],
         [
-          "Daya naik 4 kali",
-          "Mengabaikan turunnya rpm."
-        ],
-        [
-          "Torsi tetap",
+          "Torsinya tetap, hanya rpm yang naik 4 kali",
           "Torsi ideal naik empat kali."
         ],
         [
-          "Energi hilang seluruhnya",
+          "Energinya hilang seluruhnya di dalam transmisi",
           "Model ideal tidak memiliki rugi."
         ]
       ]
@@ -665,7 +665,7 @@
       "l": "C4",
       "c": "audit rasio",
       "q": "Motor 100 rpm menggerakkan keluaran 25 rpm; pasangan gear masukan 12 gigi. Data mana konsisten?",
-      "a": "D",
+      "a": "C",
       "e": "i=100/25=4, Z2=12×4=48.",
       "o": [
         [
@@ -677,12 +677,12 @@
           "Rasio 1."
         ],
         [
-          "Keluaran 25 gigi",
-          "Rasio 25/12 bukan 4."
-        ],
-        [
           "Keluaran 48 gigi",
           ""
+        ],
+        [
+          "Keluaran 25 gigi",
+          "Rasio 25/12 bukan 4."
         ]
       ]
     },
@@ -692,9 +692,13 @@
       "l": "C5",
       "c": "batas keluaran",
       "q": "Motor 180 rpm, 3 N·m. Rasio pilihan 2, 3, 6. Target 50–70 rpm dan torsi ideal minimal 8 N·m. Pilih.",
-      "a": "C",
+      "a": "A",
       "e": "i=3 memberi 60 rpm, 9 N·m.",
       "o": [
+        [
+          "3",
+          ""
+        ],
         [
           "6",
           "30 rpm di bawah batas."
@@ -702,10 +706,6 @@
         [
           "Semua",
           "Hanya rasio 3 memenuhi."
-        ],
-        [
-          "3",
-          ""
         ],
         [
           "2",
@@ -723,19 +723,19 @@
       "e": "Tanpa selip, laju kontak sabuk dan puli sama.",
       "o": [
         [
-          "Semua puli punya rpm sama",
+          "Karena semua puli berputar dengan rpm yang sama",
           "Ukuran puli bisa berbeda."
         ],
         [
-          "Kecepatan linear sabuk sama dengan permukaan puli",
+          "Karena laju sabuk sama dengan laju tepi puli",
           ""
         ],
         [
-          "Sabuk kehilangan panjang",
+          "Karena panjang sabuk berkurang selama berputar",
           "Tanpa selip bukan berarti panjang hilang."
         ],
         [
-          "Puli tidak berputar",
+          "Karena pulinya diam dan hanya sabuk yang bergerak",
           "Puli harus berputar."
         ]
       ]
@@ -1036,24 +1036,24 @@
       "l": "C2",
       "c": "sistem mesin",
       "q": "Pada konveyor, komponen yang mengubah putaran rol menjadi gerak paket adalah?",
-      "a": "B",
+      "a": "D",
       "e": "Rol menggerakkan sabuk yang membawa paket.",
       "o": [
         [
-          "Roda gigi keluaran saja",
+          "Roda gigi keluaran tanpa sabuk",
           "Meneruskan rotasi, bukan langsung membawa paket."
+        ],
+        [
+          "Motor tanpa rol dan tanpa sabuk",
+          "Motor menyediakan rotasi, bukan permukaan pembawa."
+        ],
+        [
+          "Rel diam di bawah paket",
+          "Tidak otomatis membawa paket."
         ],
         [
           "Sabuk yang bergerak karena kontak rol",
           ""
-        ],
-        [
-          "Motor saja",
-          "Motor menyediakan rotasi, bukan permukaan pembawa."
-        ],
-        [
-          "Rel tanpa sabuk",
-          "Tidak otomatis membawa paket."
         ]
       ]
     },
@@ -1063,13 +1063,9 @@
       "l": "C4",
       "c": "perbandingan rol",
       "q": "Rol A dan B sama-sama 40 rpm. Jari-jari B dua kali A. Tanpa selip, bagaimana laju sabuk B?",
-      "a": "A",
+      "a": "D",
       "e": "v=2πRn/60.",
       "o": [
-        [
-          "Dua kali A",
-          ""
-        ],
         [
           "Setengah A",
           "Keliling B lebih besar."
@@ -1081,6 +1077,10 @@
         [
           "Empat kali A",
           "Kecepatan sebanding radius, bukan kuadrat."
+        ],
+        [
+          "Dua kali A",
+          ""
         ]
       ]
     },
@@ -1090,9 +1090,13 @@
       "l": "C4",
       "c": "data kecepatan",
       "q": "Dua rol A dan B memiliki jari-jari 0,04 m dan 0,08 m. RPM A dua kali B. Tanpa selip, bandingkan kecepatan sabuk.",
-      "a": "D",
+      "a": "A",
       "e": "Produk radius×rpm sama.",
       "o": [
+        [
+          "Sama",
+          ""
+        ],
         [
           "A dua kali B",
           "Radius A setengah B."
@@ -1104,10 +1108,6 @@
         [
           "Keduanya nol",
           "Rol berputar."
-        ],
-        [
-          "Sama",
-          ""
         ]
       ]
     },
@@ -1117,7 +1117,7 @@
       "l": "C5",
       "c": "target proses",
       "q": "Dalam model sortir, paket membutuhkan minimal 4 s untuk melintasi zona 0,8 m agar diamati. Pilihan v=0,15; 0,25; 0,4 m/s. Mana memenuhi?",
-      "a": "C",
+      "a": "B",
       "e": "t=0,8/v; batas v≤0,2 m/s.",
       "o": [
         [
@@ -1125,12 +1125,12 @@
           "Waktu 2 s kurang."
         ],
         [
-          "Semua",
-          "Hanya 0,15 memenuhi."
-        ],
-        [
           "0,15 m/s",
           ""
+        ],
+        [
+          "Semua",
+          "Hanya 0,15 memenuhi."
         ],
         [
           "0,25 m/s",
@@ -1144,7 +1144,7 @@
       "l": "C4",
       "c": "diagnosis kecepatan",
       "q": "Rol terukur 60 rpm namun sabuk bergerak lebih lambat dari prediksi radius. Kemungkinan yang perlu diperiksa?",
-      "a": "B",
+      "a": "C",
       "e": "Tanpa selip, laju permukaan rol dan sabuk sama; selip dapat mengurangi laju sabuk.",
       "o": [
         [
@@ -1152,12 +1152,12 @@
           "Rol sudah diukur."
         ],
         [
-          "Selip antara rol dan sabuk",
-          ""
-        ],
-        [
           "Waktu menjadi lebih cepat",
           "Tidak menjelaskan perbedaan."
+        ],
+        [
+          "Selip antara rol dan sabuk",
+          ""
         ],
         [
           "Radius pasti nol",
@@ -1171,13 +1171,9 @@
       "l": "C4",
       "c": "input output",
       "q": "Motor tetap 180 rpm; transmisi A i=3 dan B i=6. Rol B dua kali radius A. Apa hasil ideal?",
-      "a": "A",
+      "a": "D",
       "e": "n B setengah A, R B dua kali A.",
       "o": [
-        [
-          "Kecepatan sabuk sama",
-          ""
-        ],
         [
           "B setengah A",
           "Radius B dua kali."
@@ -1189,6 +1185,10 @@
         [
           "A tidak bergerak",
           "Kedua rol berputar."
+        ],
+        [
+          "Kecepatan sabuk sama",
+          ""
         ]
       ]
     },
@@ -1198,24 +1198,24 @@
       "l": "C5",
       "c": "pemilihan model",
       "q": "Konveyor A 0,2 m/s dan B 0,4 m/s. Zona pemeriksaan 1 m, staf model perlu 4 s. Mana sesuai?",
-      "a": "D",
+      "a": "C",
       "e": "Pilih laju menurut kebutuhan proses.",
       "o": [
         [
-          "B karena lebih cepat",
+          "B, karena sabuknya bergerak lebih cepat",
           "Hanya 2,5 s."
         ],
         [
-          "Keduanya",
+          "Keduanya, karena panjang zonanya sama",
           "B tidak cukup waktu."
         ],
         [
-          "Tidak ada",
-          "A memenuhi."
+          "A, karena paket berada 5 s di zona",
+          ""
         ],
         [
-          "A karena paket berada 5 s di zona",
-          ""
+          "Tidak ada, karena zonanya terlalu pendek",
+          "A memenuhi."
         ]
       ]
     },
@@ -1225,9 +1225,13 @@
       "l": "C2",
       "c": "jarak per putaran",
       "q": "Tanpa selip, jarak sabuk setiap rol berputar penuh sama dengan?",
-      "a": "C",
+      "a": "A",
       "e": "Satu putaran menempuh 2πR pada kontak.",
       "o": [
+        [
+          "Keliling rol",
+          ""
+        ],
         [
           "Jari-jari rol",
           "Bukan panjang satu putaran."
@@ -1235,10 +1239,6 @@
         [
           "Luas rol",
           "Satuan luas bukan panjang."
-        ],
-        [
-          "Keliling rol",
-          ""
         ],
         [
           "Diameter rol",

@@ -313,10 +313,10 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Syarat agar relasi dari A ke B disebut fungsi adalah…",
     "opts": [
-      "Setiap anggota A memiliki dua pasangan",
+      "Setiap anggota A memiliki dua pasangan di B",
       "Setiap anggota A memiliki tepat satu pasangan di B",
-      "Semua anggota B harus dipasangkan",
-      "Hanya satu anggota A dipasangkan"
+      "Semua anggota B harus dipasangkan dengan anggota A",
+      "Hanya satu anggota A yang dipasangkan ke B"
     ],
     "ans": 1,
     "exp": "Fungsi memasangkan setiap input dengan tepat satu output.",
@@ -335,16 +335,16 @@ const DIAGNOSTIC_Q = [
     "opts": [
       "6",
       "9",
-      "7",
-      "5"
+      "5",
+      "7"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "2×3+1=7.",
     "why": [
       "Konstanta 1 belum dijumlahkan.",
       "3 bukan pangkat pada fungsi ini.",
-      "",
-      "2×3+1 bukan 5."
+      "2×3+1 bukan 5.",
+      ""
     ]
   },
   {
@@ -353,18 +353,18 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Pada y=3x+2, gradien garis adalah…",
     "opts": [
+      "3",
       "2",
       "5",
-      "0",
-      "3"
+      "0"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "Koefisien x adalah gradien.",
     "why": [
+      "",
       "Ini titik potong sumbu y.",
       "Menjumlah koefisien dan konstanta bukan gradien.",
-      "Garis tidak mendatar.",
-      ""
+      "Garis tidak mendatar."
     ]
   },
   {
@@ -373,17 +373,17 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Grafik y=2x−4 memotong sumbu y pada…",
     "opts": [
-      "(0,−4)",
       "(−4,0)",
       "(0,2)",
+      "(0,−4)",
       "(2,0)"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "Pada sumbu y, x=0.",
     "why": [
-      "",
       "Ini titik di sumbu x, bukan y.",
       "2 adalah gradien.",
+      "",
       "Ini titik potong sumbu x."
     ]
   },
@@ -463,16 +463,16 @@ const LESSONS = [
     },
     "cmpQ": "Apa perubahan output dari A ke B?",
     "cmpOpts": [
-      "Naik 4, karena 2×2=4",
       "Naik 2, sama dengan perubahan input",
-      "Tetap karena aturannya sama"
+      "Tetap karena aturannya sama",
+      "Naik 4, karena 2×2=4"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "A menghasilkan 1; B menghasilkan 5. Perubahan output 4 untuk perubahan input 2.",
     "cmpWhy": [
-      "",
       "Input naik 2; output naik dua kali lipat perubahan itu.",
-      "Aturan sama tidak berarti hasil sama."
+      "Aturan sama tidak berarti hasil sama.",
+      ""
     ],
     "takeaway": "Tentukan pasangan input-output, domain, kodomain, dan range.",
     "mission": {
@@ -487,11 +487,11 @@ const LESSONS = [
       "hint": "Selesaikan 2x+1=7 dan periksa domain.",
       "refQ": "Mengapa input 3 tepat?",
       "refOpts": [
-        "2×3+1=7 dan 3 termasuk domain",
         "Karena output sama dengan input",
+        "2×3+1=7 dan 3 termasuk domain",
         "Karena 7 adalah anggota domain"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "Input 3 termasuk domain, dan output 7 termasuk range.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -502,18 +502,18 @@ const LESSONS = [
         "level": "C3",
         "q": "Untuk f(x)=3x−2, berapa f(4)?",
         "opts": [
-          "10",
           "12",
           "14",
-          "6"
+          "6",
+          "10"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "3×4−2=10.",
         "why": [
-          "",
           "Belum mengurangi 2.",
           "Konstanta harus dikurangkan.",
-          "3×4 bukan 8."
+          "3×4 bukan 8.",
+          ""
         ]
       },
       {
@@ -523,17 +523,17 @@ const LESSONS = [
         "q": "Relasi A={1,2} ke B={3,4} berisi (1,3),(1,4),(2,3). Mengapa bukan fungsi?",
         "opts": [
           "Output 3 dipakai dua kali",
-          "Input 1 mempunyai dua output",
           "Domain berisi dua anggota",
-          "Output harus lebih besar"
+          "Output harus lebih besar",
+          "Input 1 mempunyai dua output"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "Syarat tepat satu output dilanggar.",
         "why": [
           "Output yang sama untuk dua input diperbolehkan.",
-          "",
           "Banyak anggota domain tidak membatalkan fungsi.",
-          "Fungsi tidak mewajibkan output lebih besar."
+          "Fungsi tidak mewajibkan output lebih besar.",
+          ""
         ]
       },
       {
@@ -542,17 +542,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui suatu fungsi f(x)=x+3 dengan daerah asal (domain) {0, 1, 2}. Tentukan daerah hasil (range) dari fungsi tersebut!",
         "opts": [
+          "{3,4,5}",
           "{0,1,2}",
           "{0,3,6}",
-          "{3,4,5}",
           "{3,4,5,6}"
         ],
-        "ans": 2,
+        "ans": 0,
         "exp": "Substitusi setiap anggota domain.",
         "why": [
+          "",
           "Itu domain.",
           "Ini hasil 3x, bukan x+3.",
-          "",
           "6 membutuhkan input 3 yang di luar domain."
         ]
       },
@@ -564,16 +564,16 @@ const LESSONS = [
         "opts": [
           "Fungsi karena y berbeda",
           "Fungsi karena x sama",
-          "Tidak dapat diputuskan",
-          "Bukan grafik fungsi y terhadap x"
+          "Bukan grafik fungsi y terhadap x",
+          "Tidak dapat diputuskan"
         ],
-        "ans": 3,
+        "ans": 2,
         "exp": "Garis vertikal x=2 memotong grafik pada dua output.",
         "why": [
           "Justru satu x memiliki dua y.",
           "x sama tidak boleh memiliki y berbeda.",
-          "Dua titik ini sudah cukup menolak sifat fungsi.",
-          ""
+          "",
+          "Dua titik ini sudah cukup menolak sifat fungsi."
         ]
       },
       {
@@ -582,16 +582,16 @@ const LESSONS = [
         "level": "C4",
         "q": "A={−1,1}, B={0,1,2}, f(x)=x². Manakah pernyataan yang benar?",
         "opts": [
-          "Range {1}; kodomain B",
           "Bukan fungsi karena hasil sama",
+          "Range {1}; kodomain B",
           "Range {−1,1}",
           "Range {0,1,2}"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Kedua input menghasilkan 1; B tetap seluruh kodomain.",
         "why": [
-          "",
           "Dua input boleh berbagi output.",
+          "",
           "Itu domain.",
           "0 dan 2 tidak dihasilkan."
         ]
@@ -652,15 +652,15 @@ const LESSONS = [
     },
     "cmpQ": "Apa yang tetap sama kedua percobaan?",
     "cmpOpts": [
+      "Gradien garis kedua percobaan",
       "Titik potong sumbu y (0,2)",
-      "Gradien",
-      "Output di x=3"
+      "Nilai output saat x = 3"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "A memberi y(3)=−1, B memberi y(3)=8; keduanya y(0)=2.",
     "cmpWhy": [
-      "",
       "Gradien −1 dan 2 berbeda.",
+      "",
       "Output −1 dan 8 berbeda."
     ],
     "takeaway": "Hubungkan gradien dan intersep dengan perubahan grafik.",
@@ -676,11 +676,11 @@ const LESSONS = [
       "hint": "Hitung (8−2)/3.",
       "refQ": "Mengapa garis dengan m=2 berhasil?",
       "refOpts": [
-        "Naik 6 saat x bertambah 3 dari titik (0,2)",
-        "Intersep berubah menjadi 8",
-        "Gradien sama dengan nilai y"
+        "Intersepnya berubah dari 2 menjadi 8 saat x = 3",
+        "Gradiennya selalu sama dengan nilai y di titik itu",
+        "Naik 6 saat x bertambah 3 dari titik (0,2)"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "m=2 berarti Δy=6 untuk Δx=3.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -691,16 +691,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Gradien garis melalui (1,3) dan (3,7) adalah…",
         "opts": [
-          "2",
           "4",
+          "2",
           "1/2",
           "5"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "(7−3)/(3−1)=4/2=2.",
         "why": [
-          "",
           "Ini perubahan y, belum dibagi perubahan x.",
+          "",
           "Rasio terbalik.",
           "Bukan selisih y dibagi selisih x."
         ]
@@ -711,16 +711,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Garis y=−2x+6 memotong sumbu x di…",
         "opts": [
-          "(0,6)",
           "(3,0)",
+          "(0,6)",
           "(−3,0)",
           "(6,0)"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "0=−2x+6, maka x=3.",
         "why": [
-          "Ini potongan sumbu y.",
           "",
+          "Ini potongan sumbu y.",
           "Substitusi −3 memberi 12.",
           "Substitusi 6 memberi −6."
         ]
@@ -751,18 +751,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui dua buah persamaan garis lurus, yaitu Garis A: y=−x+4 dan Garis B: y=2x+4. Jika nilai x bertambah sebesar 1 satuan, bagaimanakah perubahan nilai y pada masing-masing garis tersebut?",
         "opts": [
+          "A turun 1, B naik 2",
           "Keduanya naik 4",
-          "Keduanya turun",
           "A naik 1, B turun 2",
-          "A turun 1, B naik 2"
+          "Keduanya turun"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Gradien A −1 dan B 2.",
         "why": [
+          "",
           "4 adalah intersep.",
-          "Gradien B positif.",
           "Tanda gradien terbalik.",
-          ""
+          "Gradien B positif."
         ]
       },
       {
@@ -771,18 +771,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui pasangan data pada tabel: untuk x=0,1,2 menghasilkan nilai y=5,8,11 secara berturut-turut. Tentukan persamaan model linear yang sesuai dengan data tersebut!",
         "opts": [
-          "y=3x+5",
           "y=5x+3",
           "y=3x",
-          "y=8x+5"
+          "y=8x+5",
+          "y=3x+5"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Selisih y 3 dan y(0)=5.",
         "why": [
-          "",
           "Laju dan intersep tertukar.",
           "Tidak menghasilkan y(0)=5.",
-          "Selisih y bukan 8."
+          "Selisih y bukan 8.",
+          ""
         ]
       }
     ]
@@ -826,11 +826,11 @@ const LESSONS = [
     "observe": "Amati jarak dari sumbu simetri dan tinggi. Semakin jauh dari x=3, tinggi berkurang.",
     "predQ": "Jika x menjauh dari 3 dalam arah mana pun, tinggi…",
     "predOpts": [
-      "Berkurang",
       "Selalu bertambah",
+      "Berkurang",
       "Tetap 9"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Di sisi lengkungan",
       "desc": "Uji x=1; amati tinggi dan posisi simetris."
@@ -841,16 +841,16 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa B lebih tinggi dibanding A?",
     "cmpOpts": [
-      "Kuadrat jarak dari pusat pada B bernilai nol",
-      "Gradien garis selalu naik",
-      "Karena x=3 adalah akar"
+      "Gradien garisnya selalu naik dari kiri ke kanan",
+      "Nilai x = 3 adalah akar dari fungsi kuadratnya",
+      "Kuadrat jarak dari pusat pada B bernilai nol"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "Pada A tinggi 5, B tinggi 9. Pengurangan kuadrat jarak minimum di pusat.",
     "cmpWhy": [
-      "",
       "Kurva naik lalu turun, bukan garis bergradien tetap.",
-      "Akar ada di x=0 dan x=6."
+      "Akar ada di x=0 dan x=6.",
+      ""
     ],
     "takeaway": "Tafsirkan puncak, simetri, akar, dan nilai ekstrem.",
     "mission": {
@@ -866,8 +866,8 @@ const LESSONS = [
       "refQ": "Mengapa titik (3,9) maksimum?",
       "refOpts": [
         "(x−3)² tidak negatif, sehingga y≤9",
-        "Karena 3 adalah akar",
-        "Karena semua y sama"
+        "Nilai 3 adalah akar fungsinya",
+        "Semua nilai y pada kurva itu sama"
       ],
       "refAns": 0,
       "refExp": "Nilai 9 hanya dicapai ketika x=3.",
@@ -880,17 +880,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Titik puncak y=(x−2)²+5 adalah…",
         "opts": [
-          "(2,5)",
           "(−2,5)",
           "(5,2)",
+          "(2,5)",
           "(0,5)"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Bentuk a(x−h)²+k memiliki puncak (h,k).",
         "why": [
-          "",
           "Tanda h berlawanan dengan tanda dalam kurung.",
           "Koordinat tertukar.",
+          "",
           "x=0 menghasilkan 9."
         ]
       },
@@ -901,17 +901,17 @@ const LESSONS = [
         "q": "Akar y=x²−9 adalah…",
         "opts": [
           "x=9",
-          "x=−3 dan x=3",
           "x=3 saja",
-          "x=0"
+          "x=0",
+          "x=−3 dan x=3"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "x²=9 memiliki dua solusi.",
         "why": [
           "9² bukan 9.",
-          "",
           "−3 juga memenuhi.",
-          "y(0)=−9."
+          "y(0)=−9.",
+          ""
         ]
       },
       {
@@ -941,17 +941,17 @@ const LESSONS = [
         "q": "Model tinggi h(x)=−(x−3)²+9 pada 0≤x≤6. Di mana tinggi terbesar?",
         "opts": [
           "x=0, tinggi 9",
+          "x=3, tinggi 9",
           "x=6, tinggi 9",
-          "x=1, tinggi 5",
-          "x=3, tinggi 9"
+          "x=1, tinggi 5"
         ],
-        "ans": 3,
+        "ans": 1,
         "exp": "Kuadrat minimum 0, sehingga tinggi maksimum 9.",
         "why": [
           "h(0)=0.",
+          "",
           "h(6)=0.",
-          "5 lebih kecil daripada 9.",
-          ""
+          "5 lebih kecil daripada 9."
         ]
       },
       {
@@ -961,9 +961,9 @@ const LESSONS = [
         "q": " Diketahui dua persamaan fungsi kuadrat, yaitu y=(x−1)²+4 dan y=−(x−1)²+4. Jika grafik keduanya digambarkan, kesamaan apakah yang dimiliki oleh kedua parabola tersebut?",
         "opts": [
           "Puncak (1,4), tetapi arah bukaan berbeda",
-          "Keduanya maksimum",
-          "Keduanya membuka ke atas",
-          "Puncak berlawanan"
+          "Sama-sama punya nilai maksimum 4",
+          "Sama-sama membuka ke atas",
+          "Letak puncaknya saling berlawanan"
         ],
         "ans": 0,
         "exp": "h dan k sama, tanda a berbeda.",
@@ -985,16 +985,16 @@ const POST_Q = [
     "q": "Jika g(x)=x²+2, nilai g(−3) adalah…",
     "opts": [
       "−7",
-      "11",
       "5",
+      "11",
       "−1"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "(−3)²+2=9+2.",
     "why": [
       "Kuadrat bilangan negatif tidak negatif.",
-      "",
       "x² bukan |x|.",
+      "",
       "Mengganti kuadrat dengan x."
     ]
   },
@@ -1006,16 +1006,16 @@ const POST_Q = [
     "opts": [
       "0",
       "−2",
-      "2",
-      "1"
+      "1",
+      "2"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "Penyebut menjadi nol jika x=2.",
     "why": [
       "Penyebut −2, tidak nol.",
       "Penyebut −4.",
-      "",
-      "Penyebut −1."
+      "Penyebut −1.",
+      ""
     ]
   },
   {
@@ -1024,18 +1024,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Diketahui aturan dua buah mesin hitung: Mesin A memetakan input 1 dan 2 ke output yang sama, yaitu 4; sedangkan Mesin B memetakan input 1 ke dua output berbeda, yaitu 4 dan 5. Mesin manakah yang memenuhi syarat sebagai fungsi?",
     "opts": [
+      "A saja",
       "B saja",
       "Keduanya",
-      "Tidak keduanya",
-      "A saja"
+      "Tidak keduanya"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "A punya tepat satu output per input; B tidak.",
     "why": [
+      "",
       "B memberi dua output bagi input 1.",
       "B melanggar keunikan output.",
-      "Berbagi output pada A diperbolehkan.",
-      ""
+      "Berbagi output pada A diperbolehkan."
     ]
   },
   {
@@ -1044,16 +1044,16 @@ const POST_Q = [
     "level": "C3",
     "q": "Diketahui suatu garis melewati titik koordinat (0,−1) dan (4,7). Hitunglah nilai gradien garis tersebut!",
     "opts": [
-      "2",
       "8",
+      "2",
       "−2",
       "1/2"
     ],
-    "ans": 0,
+    "ans": 1,
     "exp": "(7−(−1))/4=8/4=2.",
     "why": [
-      "",
       "Perubahan y belum dibagi 4.",
+      "",
       "Perubahan y positif.",
       "Rasio terbalik."
     ]
@@ -1065,16 +1065,16 @@ const POST_Q = [
     "q": "Diketahui tarif fotokopi adalah Rp500 per lembar dengan biaya administrasi tetap Rp1.000. Rumus fungsi biaya C(x) untuk memfotokopi sebanyak x lembar adalah…",
     "opts": [
       "C(x)=1000x+500",
-      "C(x)=500x+1000",
       "C(x)=500x",
+      "C(x)=500x+1000",
       "C(x)=1500x"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Biaya per lembar adalah gradien; biaya tetap intersep.",
     "why": [
       "Kedua besaran tertukar.",
-      "",
       "Biaya tetap hilang.",
+      "",
       "Biaya tetap tidak dibayar ulang setiap lembar."
     ]
   },
@@ -1085,16 +1085,16 @@ const POST_Q = [
     "q": "Dua garis y=2x+1 dan y=2x−3. Apa hubungan keduanya?",
     "opts": [
       "Berimpit",
-      "Berpotongan di x=0",
       "Sejajar dan berbeda",
+      "Berpotongan di x=0",
       "Tegak lurus"
     ],
-    "ans": 2,
+    "ans": 1,
     "exp": "Gradien sama; intersep berbeda.",
     "why": [
       "Intersep tidak sama.",
-      "Pada x=0, y berbeda.",
       "",
+      "Pada x=0, y berbeda.",
       "Gradien sama tidak tegak lurus."
     ]
   },
@@ -1104,18 +1104,18 @@ const POST_Q = [
     "level": "C3",
     "q": "Puncak y=2(x+4)²−1 berada di…",
     "opts": [
+      "(−4,−1)",
       "(4,−1)",
       "(−4,1)",
-      "(0,−1)",
-      "(−4,−1)"
+      "(0,−1)"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "x+4=0 saat x=−4.",
     "why": [
+      "",
       "Tanda h salah.",
       "Konstanta k adalah −1.",
-      "y(0)=31.",
-      ""
+      "y(0)=31."
     ]
   },
   {
@@ -1124,18 +1124,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Diketahui persamaan fungsi kuadrat y=−(x−2)²+4. Tentukan koordinat titik potong grafik fungsi tersebut terhadap sumbu-x)!",
     "opts": [
-      "(0,0) dan (4,0)",
       "(2,4)",
       "(−2,0) dan (2,0)",
-      "(0,4) saja"
+      "(0,4) saja",
+      "(0,0) dan (4,0)"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "(x−2)²=4, x=0 atau 4.",
     "why": [
-      "",
       "Puncak, bukan akar.",
       "Pergeseran pusat diabaikan.",
-      "Pada x=0, y=0."
+      "Pada x=0, y=0.",
+      ""
     ]
   },
   {
@@ -1145,16 +1145,16 @@ const POST_Q = [
     "q": "Tinggi lengkungan ideal y=−(x−4)²+16 untuk 0≤x≤8. Apakah y(2)=y(6)?",
     "opts": [
       "Tidak, karena x berbeda",
-      "Ya, keduanya 12",
       "Ya, keduanya 16",
+      "Ya, keduanya 12",
       "Tidak, y(6)=−12"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Kedua input berjarak dua dari x=4; 16−4=12.",
     "why": [
       "Parabola simetris.",
-      "",
       "16 hanya di x=4.",
+      "",
       "Jarak dikuadratkan sehingga sama."
     ]
   },
@@ -1164,17 +1164,17 @@ const POST_Q = [
     "level": "C5",
     "q": "Diketahui fungsi y=(x−3)²+9 dengan daerah asal (domain) seluruh bilangan real. Seorang siswa berpendapat bahwa fungsi tersebut memiliki nilai maksimum 9. Manakah penilaian yang benar atas pernyataan tersebut?",
     "opts": [
+      "Keliru; 9 adalah minimum",
       "Benar; semua puncak maksimum",
       "Keliru; maksimum 3",
-      "Keliru; 9 adalah minimum",
       "Benar; koefisien positif berarti maksimum"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Kuadrat tak negatif dan tanpa batas atas.",
     "why": [
+      "",
       "Bukaan menentukan maksimum atau minimum.",
       "3 koordinat x puncak.",
-      "",
       "Koefisien positif justru membuka ke atas."
     ]
   }

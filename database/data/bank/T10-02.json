@@ -8,15 +8,15 @@
       "c": "Urutan langkah",
       "q": "Mengapa mencetak tiket bernomor sebelum mengambil nomor antrean bisa gagal?",
       "y": "mcq",
-      "a": "B",
+      "a": "A",
       "o": [
-        [
-          "Nomor selalu nol",
-          "Nilai kosong belum tentu nol."
-        ],
         [
           "Nomor belum tersedia",
           ""
+        ],
+        [
+          "Nomor selalu nol",
+          "Nilai kosong belum tentu nol."
         ],
         [
           "Mesin pasti rusak",
@@ -31,15 +31,15 @@
       "c": "Urutan langkah",
       "q": "Catatan waktu menunjukkan kirim 08.05, cek mutu 08.07. Apa masalahnya?",
       "y": "mcq",
-      "a": "A",
+      "a": "B",
       "o": [
-        [
-          "Pemeriksaan terlambat",
-          ""
-        ],
         [
           "Dua menit terlalu cepat",
           "Masalahnya urutan, bukan kecepatan."
+        ],
+        [
+          "Pemeriksaan terlambat",
+          ""
         ],
         [
           "Catatan pasti salah",
@@ -54,12 +54,8 @@
       "c": "Urutan langkah",
       "q": "Saldo 20, kurangi 8 lalu bagi dua. Berapa hasilnya?",
       "y": "mcq",
-      "a": "A",
+      "a": "C",
       "o": [
-        [
-          "6",
-          ""
-        ],
         [
           "12",
           "Pembagian terlewat."
@@ -67,6 +63,10 @@
         [
           "2",
           "Pembagian dilakukan terlalu awal."
+        ],
+        [
+          "6",
+          ""
         ]
       ],
       "e": "Dua belas dibagi dua."
@@ -77,15 +77,15 @@
       "c": "Urutan langkah",
       "q": "Dua operator membaca daftar yang sama. Mana yang mencegah hasil pertama tertimpa?",
       "y": "mcq",
-      "a": "A",
+      "a": "B",
       "o": [
-        [
-          "Simpan hasil dengan kode berbeda",
-          ""
-        ],
         [
           "Hapus hasil pertama",
           "Informasinya hilang."
+        ],
+        [
+          "Simpan hasil dengan kode berbeda",
+          ""
         ],
         [
           "Simpan dua kali di tempat sama dengan penggantian",
@@ -396,19 +396,19 @@
       "c": "Percabangan",
       "q": "Jika nilai 75 harus diterima tetapi ditolak oleh aturan > 75, apa perubahan terkecil yang tetap menolak 74,9?",
       "y": "mcq",
-      "a": "B",
+      "a": "C",
       "o": [
         [
           "Pakai > 74",
           "Nilai 74,9 ikut masuk."
         ],
         [
-          "Pakai ≥ 75",
-          ""
-        ],
-        [
           "Pakai = 75 saja",
           "Nilai di atas 75 terlewat."
+        ],
+        [
+          "Pakai ≥ 75",
+          ""
         ]
       ],
       "e": "Sama dengan batas masuk tanpa menerima pecahan di bawahnya."
@@ -442,8 +442,12 @@
       "c": "Percabangan",
       "q": "Paket gratis ongkir jika biaya setidaknya 50 ribu. Biaya 49 ribu memperoleh apa?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Ongkir biasa",
+          ""
+        ],
         [
           "Gratis",
           "Batas belum tercapai."
@@ -451,10 +455,6 @@
         [
           "Dua kategori",
           "Aturan memiliki satu alternatif."
-        ],
-        [
-          "Ongkir biasa",
-          ""
         ]
       ],
       "e": "Nilainya kurang satu ribu."
@@ -465,8 +465,12 @@
       "c": "Percabangan",
       "q": "Suatu aturan menerima 0, 1, 2 dan menolak 3, 4. Mana yang cocok?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "x < 3",
+          ""
+        ],
         [
           "x ≤ 3",
           "Tiga justru ditolak."
@@ -474,10 +478,6 @@
         [
           "x > 2",
           "Keputusannya terbalik."
-        ],
-        [
-          "x < 3",
-          ""
         ]
       ],
       "e": "Semua lima hasil cocok."
@@ -769,19 +769,19 @@
       "c": "Perulangan",
       "q": "Mulai 5 dan kurangi 2 selama nilai positif. Mengapa hasil akhir tidak nol?",
       "y": "mcq",
-      "a": "B",
+      "a": "C",
       "o": [
         [
           "Mulai dari bilangan genap",
           "Lima ganjil."
         ],
         [
-          "Langkah dua melewati nol",
-          ""
-        ],
-        [
           "Berhenti pada satu",
           "Satu masih positif."
+        ],
+        [
+          "Langkah dua melewati nol",
+          ""
         ]
       ],
       "e": "Jejak 5, 3, 1, −1 berhenti saat negatif."
@@ -792,8 +792,12 @@
       "c": "Perulangan",
       "q": "Keranjang 0 ditambah 3 sampai tepat 8. Apa risikonya?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Tidak pernah tepat 8",
+          ""
+        ],
         [
           "Berhenti pada 6",
           "Enam belum delapan."
@@ -801,10 +805,6 @@
         [
           "Selalu berhenti pada 9",
           "Aturan tidak menyebut melewati target."
-        ],
-        [
-          "Tidak pernah tepat 8",
-          ""
         ]
       ],
       "e": "Kelipatan tiga melompati delapan."

@@ -310,16 +310,16 @@ const DIAGNOSTIC_Q = [
     "q": "Manakah sumber energi yang terbarukan?",
     "opts": [
       "Batu bara",
-      "Cahaya matahari",
       "Minyak bumi",
+      "Cahaya matahari",
       "Gas alam fosil"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Energi matahari tersedia kembali melalui proses alami.",
     "why": [
       "Terbentuk sangat lama dan persediaannya terbatas.",
-      "",
       "Tidak pulih dalam skala waktu penggunaan manusia.",
+      "",
       "Termasuk bahan bakar fosil."
     ]
   },
@@ -328,17 +328,17 @@ const DIAGNOSTIC_Q = [
     "concept": "T1-energi",
     "q": "Panel berdaya 200 W secara ideal beroperasi setara 4 jam penuh. Satuan energi hasilnya dapat dinyatakan dalam…",
     "opts": [
+      "Wh",
       "W saja",
       "m/s",
-      "Wh",
       "kg"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Daya (W) dikali waktu (jam) menghasilkan Wh.",
     "why": [
+      "",
       "W adalah daya, bukan energi.",
       "Satuan kecepatan.",
-      "",
       "Satuan massa."
     ]
   },
@@ -347,18 +347,18 @@ const DIAGNOSTIC_Q = [
     "concept": "T2-konversi",
     "q": "Kincir air menggerakkan generator. Perubahan utama pada generator adalah…",
     "opts": [
-      "Listrik menjadi air",
-      "Massa menjadi suhu",
-      "Energi muncul dari nol",
-      "Energi mekanik menjadi energi listrik"
+      "Energi listrik menjadi aliran air",
+      "Energi gerak menjadi energi listrik",
+      "Massa air menjadi suhu yang lebih tinggi",
+      "Energi listrik muncul tanpa masukan"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "Putaran poros menggerakkan generator untuk menghasilkan listrik.",
     "why": [
       "Bukan proses generator.",
+      "",
       "Tidak menggambarkan konversi ini.",
-      "Energi mengalami perubahan bentuk.",
-      ""
+      "Energi mengalami perubahan bentuk."
     ]
   },
   {
@@ -366,18 +366,18 @@ const DIAGNOSTIC_Q = [
     "concept": "T1-sumber",
     "q": "Mengapa keluaran turbin angin dapat berubah?",
     "opts": [
-      "Kecepatan angin berubah",
       "Angin selalu tetap",
       "Rotor tidak bergantung pada angin",
-      "Energi listrik tidak bergantung pada masukan"
+      "Energi listrik tidak bergantung pada masukan",
+      "Kecepatan angin berubah"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "Sumber daya angin tidak konstan.",
     "why": [
-      "",
       "Angin bervariasi.",
       "Angin menggerakkan rotor.",
-      "Masukan memengaruhi keluaran."
+      "Masukan memengaruhi keluaran.",
+      ""
     ]
   },
   {
@@ -385,16 +385,16 @@ const DIAGNOSTIC_Q = [
     "concept": "T3-pemilihan",
     "q": "Sebelum memilih teknologi listrik untuk desa, data penting adalah…",
     "opts": [
-      "Warna alat saja",
-      "Kebutuhan listrik, potensi sumber, dan batas anggaran",
-      "Nama produk saja",
-      "Jumlah iklan"
+      "Kebutuhan listrik, potensi sumber, dan anggaran",
+      "Warna alat dan bentuk rangka yang disukai warga",
+      "Nama produk yang paling dikenal warga desa",
+      "Jumlah iklan setiap produk dalam sebulan terakhir"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "Solusi dipilih berdasarkan kondisi, kebutuhan, serta keterbatasan.",
     "why": [
-      "Warna bukan dasar pemilihan.",
       "",
+      "Warna bukan dasar pemilihan.",
       "Nama tidak menunjukkan kinerja.",
       "Iklan bukan data sumber energi."
     ]
@@ -440,11 +440,11 @@ const LESSONS = [
     "observe": "Amati waktu ekuivalen, energi harian, dan indikator energi.",
     "predQ": "Jika daya panel tetap dan jam ekuivalen meningkat, energi…",
     "predOpts": [
-      "Naik",
       "Turun",
-      "Tetap"
+      "Tetap",
+      "Naik"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Lokasi A",
       "desc": "Data sumber setara 2 jam penuh per hari."
@@ -455,9 +455,9 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa B menghasilkan energi lebih banyak?",
     "cmpOpts": [
-      "Panel lebih besar",
-      "Jam ekuivalen lebih tinggi pada panel yang sama",
-      "Daya panel menjadi nol"
+      "Luas panel pada B lebih besar daripada A",
+      "Jam ekuivalen B lebih lama, panelnya sama",
+      "Daya panel pada B turun menjadi nol"
     ],
     "cmpAns": 1,
     "cmpExp": "E A=0,4 kWh, E B=1 kWh. Daya panel tetap 200 W.",
@@ -493,17 +493,17 @@ const LESSONS = [
         "concept": "sumber",
         "q": "Mengapa batu bara bukan sumber energi terbarukan pada skala waktu manusia?",
         "opts": [
-          "Pembentukannya sangat lambat dibanding penggunaan",
-          "Tidak mengandung energi",
-          "Hanya dapat dipakai malam",
-          "Selalu berasal dari angin"
+          "Batu bara tidak mengandung energi yang bisa dimanfaatkan",
+          "Batu bara hanya dapat dipakai pada malam hari",
+          "Pembentukannya jauh lebih lambat daripada pemakaiannya",
+          "Batu bara selalu berasal dari angin yang mengendap"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Persediaan fosil tidak pulih secepat pengambilannya.",
         "why": [
-          "",
           "Batu bara mengandung energi kimia.",
           "Waktu penggunaan bukan kriteria.",
+          "",
           "Batu bara terbentuk dari materi organik lama."
         ]
       },
@@ -513,17 +513,17 @@ const LESSONS = [
         "q": "Diketahui sebuah panel surya berkapasitas 200 W menghasilkan daya penuh secara konstan selama 3 jam. Hitunglah energi ekuivalen yang dihasilkan oleh panel tersebut!",
         "opts": [
           "600 kWh",
-          "0,6 kWh",
           "0,2 kWh",
-          "3 kWh"
+          "3 kWh",
+          "0,6 kWh"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "200 W×3 h=600 Wh=0,6 kWh.",
         "why": [
           "600 Wh harus dibagi 1000.",
-          "",
           "Itu hasil satu jam.",
-          "Jam bukan energi."
+          "Jam bukan energi.",
+          ""
         ]
       },
       {
@@ -531,17 +531,17 @@ const LESSONS = [
         "concept": "sumber",
         "q": "Biomassa dapat disebut terbarukan jika…",
         "opts": [
-          "Semua pohon ditebang tanpa pulih",
-          "Selalu tanpa emisi",
-          "Bahan organik dipulihkan dan dikelola secara berkelanjutan",
-          "Bahan bakar fosil dicampur"
+          "Semua pohon ditebang tanpa memberi waktu untuk pulih",
+          "Bahan organiknya ditanam dan dipulihkan kembali",
+          "Pembakarannya selalu tanpa emisi sama sekali",
+          "Bahan bakunya dicampur dengan bahan bakar fosil"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "Penggunaan tidak boleh melampaui pemulihan sumber.",
         "why": [
           "Tidak berkelanjutan.",
-          "Pembakaran dapat menimbulkan emisi.",
           "",
+          "Pembakaran dapat menimbulkan emisi.",
           "Itu tidak menjadikannya terbarukan."
         ]
       },
@@ -550,18 +550,18 @@ const LESSONS = [
         "concept": "sumber",
         "q": "Jelaskan mengapa durasi jam matahari ekuivalen (equivalent sun hours) lebih singkat dibandingkan dengan lama waktu siang hari!",
         "opts": [
-          "Matahari hanya ada dua jam",
-          "Siang selalu 24 jam",
-          "Panel menghasilkan daya penuh sepanjang siang",
-          "Intensitas radiasi berubah; jam ekuivalen menyetarakan energi"
+          "Intensitas berubah; jam ekuivalen menyetarakan energinya",
+          "Matahari di Indonesia hanya bersinar dua jam sehari",
+          "Lama siang dihitung selalu 24 jam penuh setiap hari",
+          "Panel menghasilkan daya penuh yang sama sepanjang siang"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Jam ekuivalen merangkum energi radiasi terhadap kondisi acuan.",
         "why": [
+          "",
           "Bukan definisi.",
           "Tidak benar.",
-          "Intensitas berubah.",
-          ""
+          "Intensitas berubah."
         ]
       },
       {
@@ -569,17 +569,17 @@ const LESSONS = [
         "concept": "kriteria",
         "q": "Diketahui panel surya berkapasitas 200 W harus mampu memproduksi energi paling sedikit 0,8 kWh setiap harinya. Tentukan lokasi pada tabel data yang memenuhi syarat produksi energi tersebut!",
         "opts": [
-          "4,5 jam ekuivalen",
           "2 jam ekuivalen",
           "3 jam ekuivalen",
+          "4,5 jam ekuivalen",
           "1 jam ekuivalen"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "0,2×4,5=0,9 kWh/hari.",
         "why": [
-          "",
           "0,4 kWh/hari.",
           "0,6 kWh/hari.",
+          "",
           "0,2 kWh/hari."
         ]
       }
@@ -639,16 +639,16 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa daya keluaran B bertambah?",
     "cmpOpts": [
-      "Debit bertambah",
       "Efisiensi berubah",
-      "Head menjadi nol"
+      "Head menjadi nol",
+      "Debit bertambah"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "Daya keluaran 18 W menjadi 72 W. Efisiensi 60% tetap.",
     "cmpWhy": [
-      "",
       "Efisiensi tidak berubah.",
-      "Head tetap 3 m."
+      "Head tetap 3 m.",
+      ""
     ],
     "takeaway": "Ikuti perubahan energi air menjadi listrik dan hitung daya.",
     "mission": {
@@ -664,8 +664,8 @@ const LESSONS = [
       "refQ": "Mengapa debit 5 L/s belum valid?",
       "refOpts": [
         "Melampaui batas debit yang diizinkan",
-        "Daya nol",
-        "Efisiensi menjadi 0"
+        "Daya yang dihasilkan menjadi nol watt",
+        "Efisiensi turbinnya turun menjadi 0%"
       ],
       "refAns": 0,
       "refExp": "90 W mencukupi daya, tetapi debit melampaui 4 L/s. Batas air harus dipatuhi.",
@@ -677,18 +677,18 @@ const LESSONS = [
         "concept": "konversi",
         "q": "Apa rantai perubahan energi pada mikrohidro?",
         "opts": [
-          "Potensial air → gerak turbin → listrik",
-          "Listrik → air → batu bara",
-          "Cahaya → kimia → listrik",
-          "Tidak ada perubahan"
+          "Listrik → aliran air → panas batu bara",
+          "Cahaya matahari → kimia → listrik",
+          "Tidak ada perubahan bentuk energi",
+          "Potensial air → gerak turbin → listrik"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Air menggerakkan turbin; generator mengubah energi mekanik menjadi listrik.",
         "why": [
-          "",
           "Tidak sesuai jalur konversi.",
           "Bukan sistem air.",
-          "Ada perubahan bentuk energi."
+          "Ada perubahan bentuk energi.",
+          ""
         ]
       },
       {
@@ -734,18 +734,18 @@ const LESSONS = [
         "concept": "efisiensi",
         "q": "Diketahui daya air yang menggerakkan turbin adalah 100 W, sedangkan daya listrik yang dihasilkan oleh generator sebesar 60 W. Hitunglah besar efisiensi sistem tersebut!",
         "opts": [
+          "60%",
           "40%",
           "167%",
-          "100%",
-          "60%"
+          "100%"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "60/100×100%=60%.",
         "why": [
+          "",
           "Itu porsi rugi.",
           "Pembilang dan penyebut dibalik.",
-          "Ada rugi 40 W.",
-          ""
+          "Ada rugi 40 W."
         ]
       },
       {
@@ -753,18 +753,18 @@ const LESSONS = [
         "concept": "batasan",
         "q": "Diketahui sebuah sistem mikrohidro memiliki rasio daya 18 W per L/s dengan batas pengambilan air maksimum sebesar 4 L/s. Debit aliran air manakah yang dapat menghasilkan daya paling sedikit 54 W?",
         "opts": [
-          "3 L/s",
           "2 L/s",
           "5 L/s",
-          "1 L/s"
+          "1 L/s",
+          "3 L/s"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "3×18=54 W, masih dalam batas.",
         "why": [
-          "",
           "Daya 36 W terlalu kecil.",
           "Daya cukup tetapi melebihi batas debit.",
-          "Daya hanya 18 W."
+          "Daya hanya 18 W.",
+          ""
         ]
       }
     ]
@@ -823,15 +823,15 @@ const LESSONS = [
     },
     "cmpQ": "Apa konsekuensi pilihan B?",
     "cmpOpts": [
-      "Energi dan biaya bertambah",
       "Energi dan biaya turun",
+      "Energi dan biaya bertambah",
       "Jumlah perangkat bertambah"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "Energi 1,2 menjadi 1,8 kWh/hari; biaya 8 menjadi 10 kredit.",
     "cmpWhy": [
-      "",
       "Energi dan biaya naik.",
+      "",
       "Total empat tetap."
     ],
     "takeaway": "Pilih kombinasi energi sesuai kebutuhan, anggaran, dan dampak.",
@@ -847,11 +847,11 @@ const LESSONS = [
       "hint": "Hitung energi dan biaya setiap pilihan n=0–4.",
       "refQ": "Mengapa empat surya tidak memenuhi misi?",
       "refOpts": [
-        "Biaya 12 kredit melampaui batas",
         "Energi 0",
-        "Tidak termasuk sumber terbarukan"
+        "Tidak termasuk sumber terbarukan",
+        "Biaya 12 kredit melampaui batas"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "Energi 2,4 kWh cukup, tetapi biaya 12 melampaui 11 kredit.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -861,17 +861,17 @@ const LESSONS = [
         "concept": "sistem",
         "q": "Dalam pemilihan solusi, kebutuhan energi sebaiknya dibandingkan dengan…",
         "opts": [
+          "Warna panel dan bentuk rangka penyangganya",
+          "Daya puncak alat tanpa melihat lama pemakaiannya",
           "Perkiraan produksi energi pada periode yang sama",
-          "Warna panel",
-          "Daya tanpa durasi",
-          "Jumlah perangkat saja"
+          "Jumlah perangkat yang bisa dibeli dengan anggaran"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Energi harian dibandingkan dengan kebutuhan harian.",
         "why": [
-          "",
           "Tidak menentukan energi.",
           "Daya berbeda dengan energi.",
+          "",
           "Produksi tiap perangkat dapat berbeda."
         ]
       },
@@ -880,16 +880,16 @@ const LESSONS = [
         "concept": "energi",
         "q": "Diketahui suatu skenario pembangkit gabungan menggunakan 2 unit panel surya (masing-masing berkapasitas produksi 0,6 kWh/hari) serta 2 unit turbin angin (masing-masing 0,3 kWh/hari). Hitunglah total produksi energi harian dari seluruh unit tersebut!",
         "opts": [
-          "0,9 kWh/hari",
           "1,8 kWh/hari",
+          "0,9 kWh/hari",
           "2,4 kWh/hari",
           "1,2 kWh/hari"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "2×0,6+2×0,3=1,8.",
         "why": [
-          "Hanya satu unit masing-masing.",
           "",
+          "Hanya satu unit masing-masing.",
           "Itu empat unit surya.",
           "Itu empat unit angin."
         ]
@@ -900,16 +900,16 @@ const LESSONS = [
         "q": "Pada sebuah simulasi desain sistem energi, harga virtual satu unit panel surya ditetapkan 3 kredit, sedangkan satu unit turbin angin 2 kredit. Berapakah total kredit yang diperlukan untuk memasang 3 unit panel surya dan 1 unit turbin angin?",
         "opts": [
           "9 kredit",
-          "8 kredit",
           "11 kredit",
+          "8 kredit",
           "12 kredit"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "3×3+1×2=11.",
         "why": [
           "Belum menyertakan angin.",
-          "Itu empat angin.",
           "",
+          "Itu empat angin.",
           "Itu empat surya."
         ]
       },
@@ -937,16 +937,16 @@ const LESSONS = [
         "concept": "dampak",
         "q": "Produksi harian melebihi kebutuhan. Apakah listrik pasti tersedia setiap saat?",
         "opts": [
+          "Pasti tersedia, karena total energi hariannya berlebih",
           "Belum tentu; waktu produksi dan konsumsi harus diperiksa",
-          "Pasti tersedia",
-          "Tidak perlu data beban",
-          "Penyimpanan selalu gratis"
+          "Pasti tersedia, jadi data beban tidak perlu dilihat",
+          "Pasti tersedia, karena penyimpanan energi selalu gratis"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Energi harian cukup tidak menjamin kesesuaian tiap jam.",
         "why": [
-          "",
           "Produksi surya dan angin bervariasi.",
+          "",
           "Profil beban dibutuhkan.",
           "Penyimpanan memiliki biaya dan rugi."
         ]
@@ -981,16 +981,16 @@ const POST_Q = [
     "opts": [
       "1200 kWh",
       "0,3 kWh",
-      "1,2 kWh",
-      "4 kWh"
+      "4 kWh",
+      "1,2 kWh"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "300×4=1200 Wh=1,2 kWh.",
     "why": [
       "Konversi Wh ke kWh belum dilakukan.",
       "Itu satu jam.",
-      "",
-      "Jam berbeda dari kWh."
+      "Jam berbeda dari kWh.",
+      ""
     ]
   },
   {
@@ -1000,16 +1000,16 @@ const POST_Q = [
     "opts": [
       "0,4",
       "3",
-      "1",
-      "2,5"
+      "2,5",
+      "1"
     ],
-    "ans": 3,
+    "ans": 2,
     "exp": "Daya tetap; 5/2=2,5.",
     "why": [
       "Rasio terbalik.",
       "Itu selisih jam.",
-      "Ketersediaan sumber berbeda.",
-      ""
+      "",
+      "Ketersediaan sumber berbeda."
     ]
   },
   {
@@ -1037,17 +1037,17 @@ const POST_Q = [
     "q": "Diketahui data sebuah pembangkit mikrohidro: percepatan gravitasi g=10, massa jenis air ρ=1000, tinggi terjunan H=3 m, efisiensi η=0,6, dan debit aliran  Q=4 L/s. Hitunglah daya listrik keluarannya!",
     "opts": [
       "120 W",
-      "72 W",
       "72000 W",
-      "24 W"
+      "24 W",
+      "72 W"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Daya 18 W per L/s; 18×4=72 W.",
     "why": [
       "Ini daya masukan air.",
-      "",
       "Debit belum dikonversi.",
-      "Tinggi 3 m belum dihitung."
+      "Tinggi 3 m belum dihitung.",
+      ""
     ]
   },
   {
@@ -1075,17 +1075,17 @@ const POST_Q = [
     "q": "Pada model mikrohidro, tinggi jatuh air digandakan, debit dan efisiensi sama. Daya listrik…",
     "opts": [
       "Setengah",
+      "Menjadi dua kali",
       "Tetap",
-      "Empat kali",
-      "Menjadi dua kali"
+      "Empat kali"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "P sebanding dengan H.",
     "why": [
       "Hubungan berbanding lurus.",
+      "",
       "H berubah.",
-      "Tidak berpangkat dua.",
-      ""
+      "Tidak berpangkat dua."
     ]
   },
   {
@@ -1131,18 +1131,18 @@ const POST_Q = [
     "concept": "T3-dampak",
     "q": "Desa ingin memasang mikrohidro pada aliran sungai. Data yang harus ditinjau sebelum keputusan?",
     "opts": [
-      "Debit sekali saja",
-      "Hanya harga termurah",
-      "Debit musiman, kebutuhan air warga, ekologi, biaya, dan kebutuhan listrik",
-      "Hanya energi maksimum"
+      "Debit sungai yang diukur sekali saja pada musim hujan dan foto lokasinya",
+      "Hanya harga turbin termurah dari beberapa toko dan biaya kirimnya",
+      "Hanya energi maksimum yang bisa dihasilkan turbin pada debit tertinggi",
+      "Debit musiman, kebutuhan air warga, ekologi, biaya, dan kebutuhan listrik"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "Sumber terbarukan tetap mempunyai batas lingkungan dan sosial.",
     "why": [
       "Debit dapat berubah menurut musim.",
       "Mengabaikan lingkungan dan kebutuhan.",
-      "",
-      "Pengambilan air harus mempertimbangkan ekologi."
+      "Pengambilan air harus mempertimbangkan ekologi.",
+      ""
     ]
   }
 ];

@@ -317,16 +317,16 @@ const DIAGNOSTIC_Q = [
     "q": "Ruang sampel dari satu kali lempar dadu enam sisi adalah…",
     "opts": [
       "{2,4,6}",
-      "{1,2,3,4,5,6}",
       "{0,1,2,3,4,5,6}",
+      "{1,2,3,4,5,6}",
       "{6}"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Ruang sampel berisi semua hasil yang mungkin.",
     "why": [
       "Ini kejadian genap saja.",
-      "",
       "Dadu standar tidak memiliki angka 0.",
+      "",
       "Ini satu hasil saja."
     ]
   },
@@ -336,17 +336,17 @@ const DIAGNOSTIC_Q = [
     "level": "C3",
     "q": "Dadu adil dilempar sekali. Peluang angka 3?",
     "opts": [
+      "1/6",
       "1/3",
       "3/6",
-      "1/6",
       "1"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Satu hasil dari enam hasil sama mungkin.",
     "why": [
+      "",
       "Tidak ada dua hasil yang menguntungkan.",
       "Angka pada dadu bukan jumlah hasil yang diinginkan.",
-      "",
       "Angka 3 tidak pasti muncul."
     ]
   },
@@ -356,18 +356,18 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Peluang empiris dihitung dari…",
     "opts": [
-      "Jumlah kemungkinan teoretis saja",
-      "Jumlah percobaan dibagi kemunculan",
-      "Hasil percobaan pertama saja",
-      "Frekuensi kemunculan kejadian dibagi jumlah percobaan"
+      "Jumlah kemungkinan teoretis dibagi dua",
+      "Frekuensi kemunculan kejadian dibagi jumlah percobaan",
+      "Jumlah percobaan dibagi frekuensi kejadian",
+      "Hasil percobaan pertama dibagi seratus"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "Peluang empiris adalah frekuensi relatif hasil aktual atau simulasi.",
     "why": [
       "Ini tidak menggunakan hasil pengamatan.",
+      "",
       "Rasio terbalik.",
-      "Perlu seluruh percobaan yang diamati.",
-      ""
+      "Perlu seluruh percobaan yang diamati."
     ]
   },
   {
@@ -377,9 +377,9 @@ const DIAGNOSTIC_Q = [
     "q": "Koin adil memiliki peluang gambar 1/2. Dalam 10 lemparan, jumlah gambar…",
     "opts": [
       "Tidak harus tepat 5",
-      "Selalu 5",
-      "Selalu 10",
-      "Selalu 0"
+      "Selalu tepat 5 kali",
+      "Selalu tepat 10 kali",
+      "Selalu 0 kali"
     ],
     "ans": 0,
     "exp": "Banyak kemunculan aktual dapat bervariasi.",
@@ -397,17 +397,17 @@ const DIAGNOSTIC_Q = [
     "q": "Jika dua kejadian saling bebas, terjadinya A…",
     "opts": [
       "Menjamin B terjadi",
-      "Tidak mengubah peluang B",
       "Membuat B mustahil",
-      "Selalu membuat B lebih mungkin"
+      "Selalu membuat B lebih mungkin",
+      "Tidak mengubah peluang B"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Itulah makna saling bebas.",
     "why": [
       "B tidak otomatis terjadi.",
-      "",
       "Itu dapat menunjukkan saling lepas, bukan bebas.",
-      "Peluang B justru tetap."
+      "Peluang B justru tetap.",
+      ""
     ]
   }
 ];
@@ -451,11 +451,11 @@ const LESSONS = [
     "observe": "Amati jumlah hasil yang memenuhi, jumlah seluruh hasil, dan peluang komplemen.",
     "predQ": "Jika k bertambah satu dalam rentang 1–6, peluang A…",
     "predOpts": [
-      "Bertambah 1/6",
       "Tetap",
-      "Berkurang 1/6"
+      "Berkurang 1/6",
+      "Bertambah 1/6"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Batas dua",
       "desc": "Pilih k=2, kejadian {1,2}."
@@ -466,9 +466,9 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa peluang B lebih besar?",
     "cmpOpts": [
-      "Hasil yang memenuhi bertambah dari 2 menjadi 4; total tetap 6",
-      "Dadu B memiliki empat sisi",
-      "Hasil yang memenuhi pasti muncul"
+      "Hasil yang memenuhi naik dari 2 menjadi 4",
+      "Dadu pada B hanya memiliki empat sisi",
+      "Hasil yang memenuhi pasti muncul pada B"
     ],
     "cmpAns": 0,
     "cmpExp": "A=2/6=1/3. B=4/6=2/3. Keduanya berpenyebut 6.",
@@ -490,11 +490,11 @@ const LESSONS = [
       "hint": "Cari jumlah hasil yang memenuhi jika 6×2/3=4.",
       "refQ": "Mengapa k=4 tepat?",
       "refOpts": [
-        "Empat dari enam hasil memenuhi syarat",
         "Dadu hanya memiliki empat hasil",
+        "Empat dari enam hasil memenuhi syarat",
         "Angka 4 selalu muncul"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "P(A)=4/6=2/3; bukan jaminan hasil tertentu.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -505,17 +505,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Dadu adil dilempar sekali. Peluang muncul angka genap?",
         "opts": [
-          "1/2",
           "1/6",
           "2/3",
+          "1/2",
           "3"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Ada 3 hasil: 2,4,6 dari 6.",
         "why": [
-          "",
           "Ini satu hasil.",
           "Ini empat hasil.",
+          "",
           "Peluang tidak melebihi 1."
         ]
       },
@@ -526,17 +526,17 @@ const LESSONS = [
         "q": "Jika P(A)=0,3, berapa P(bukan A)?",
         "opts": [
           "0,3",
-          "0,7",
           "1,3",
-          "0"
+          "0",
+          "0,7"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "1−0,3=0,7.",
         "why": [
           "Ini P(A).",
-          "",
           "Peluang tidak melebihi 1.",
-          "A tidak pasti."
+          "A tidak pasti.",
+          ""
         ]
       },
       {
@@ -546,16 +546,16 @@ const LESSONS = [
         "q": "Pada percobaan pelemparan dua koin yang setimbang secara bersamaan, pasangan hasil manakah yang termasuk ke dalam kejadian munculnya tepat satu gambar?",
         "opts": [
           "{GG,AA}",
-          "{GG}",
           "{GA,AG}",
+          "{GG}",
           "{GA}"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "G gambar, A angka; kedua urutan memenuhi.",
         "why": [
           "Ini kedua sisi sama.",
-          "Ini dua gambar.",
           "",
+          "Ini dua gambar.",
           "AG juga memenuhi."
         ]
       },
@@ -565,18 +565,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Sebuah dadu berat sebelah. Apakah setiap hasil pasti berpeluang 1/6?",
         "opts": [
-          "Ya, karena ada enam sisi",
-          "Ya, jika dilempar sekali",
-          "Tidak, karena peluang selalu nol",
-          "Tidak; rumus jumlah hasil/6 memerlukan hasil sama mungkin"
+          "Tidak; rumus jumlah hasil/6 memerlukan hasil sama mungkin",
+          "Ya, karena setiap dadu selalu punya enam sisi",
+          "Ya, asalkan dadunya hanya dilempar satu kali",
+          "Tidak, karena peluang dadu berat sebelah selalu nol"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Dadu tidak adil dapat memiliki distribusi tidak seragam.",
         "why": [
+          "",
           "Jumlah sisi tidak menjamin peluang sama.",
           "Banyak lemparan tidak mengubah asumsi adil.",
-          "Hasil masih dapat terjadi.",
-          ""
+          "Hasil masih dapat terjadi."
         ]
       },
       {
@@ -585,17 +585,17 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui ruang sampel pelemparan satu dadu adil dengan kejadian A={1,2,3,4}. Anggota himpunan kejadian bukan A adalah…",
         "opts": [
-          "{5,6}; peluang 1/3",
           "{1,2,3,4}; peluang 2/3",
           "{5}; peluang 1/6",
+          "{5,6}; peluang 1/3",
           "{0,5,6}; peluang 1/2"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Dua hasil di luar A dari enam.",
         "why": [
-          "",
           "Ini A sendiri.",
           "Angka 6 juga di luar A.",
+          "",
           "Angka 0 bukan ruang sampel."
         ]
       }
@@ -640,11 +640,11 @@ const LESSONS = [
     "observe": "Bandingkan jumlah gambar, rasio empiris, dan peluang model 0,5.",
     "predQ": "Apakah 100 lemparan menjamin 50 gambar?",
     "predOpts": [
-      "Tidak, jumlah dapat berbeda",
       "Ya, selalu tepat 50",
-      "Tidak, karena koin adil tidak pernah menampilkan gambar"
+      "Tidak, karena koin adil tidak pernah menampilkan gambar",
+      "Tidak, jumlah dapat berbeda"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — 10 lemparan",
       "desc": "Catat frekuensi gambar dari 10 lemparan pertama."
@@ -655,15 +655,15 @@ const LESSONS = [
     },
     "cmpQ": "Pernyataan apa yang sesuai dengan hasil simulasi?",
     "cmpOpts": [
-      "Rasio 0,52 lebih dekat ke 0,5 daripada 0,7 pada contoh ini",
-      "Jumlah gambar dijamin 50 jika 100 lemparan",
-      "Peluang teoretis berubah menjadi 0,52"
+      "Gambar dijamin muncul 50 kali jika koin dilempar 100 kali",
+      "Pada contoh ini, 0,52 lebih dekat ke 0,5 daripada 0,7",
+      "Peluang teoretis koinnya berubah dari 0,5 menjadi 0,52"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "A=7/10=0,7. B=52/100=0,52. Kedekatan di sini tidak menjamin setiap rangkaian lain sama.",
     "cmpWhy": [
-      "",
       "Hasil B adalah 52, bukan 50.",
+      "",
       "Model koin adil tetap 1/2."
     ],
     "takeaway": "Bandingkan frekuensi relatif dengan peluang teoretis melalui simulasi.",
@@ -694,17 +694,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui sebuah koin dilempar undi sebanyak 20 kali dan menghasilkan sisi gambar sebanyak 12 kali. Hitunglah nilai peluang empiris kejadian munculnya gambar!",
         "opts": [
-          "0,6",
           "0,5",
           "12",
+          "0,6",
           "0,4"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "12/20=0,6.",
         "why": [
-          "",
           "Ini peluang teoretis koin adil.",
           "Frekuensi belum dibagi total.",
+          "",
           "Ini frekuensi relatif angka."
         ]
       },
@@ -734,17 +734,17 @@ const LESSONS = [
         "level": "C4",
         "q": "Koin adil: 10 lemparan menghasilkan 7 gambar, 100 lemparan menghasilkan 52 gambar. Pernyataan tepat?",
         "opts": [
+          "0,52 lebih dekat ke 0,5 daripada 0,7 pada contoh ini",
           "52 gambar berarti peluang teoretis 0,52",
           "100 lemparan menjamin 50 gambar",
-          "0,52 lebih dekat ke 0,5 daripada 0,7 pada contoh ini",
           "0,7 lebih dekat ke 0,5"
         ],
-        "ans": 2,
+        "ans": 0,
         "exp": "Selisih 0,02 dibanding 0,2.",
         "why": [
+          "",
           "Frekuensi empiris tidak mengubah model adil.",
           "Tidak ada jaminan hasil tepat.",
-          "",
           "Selisih 0,2 lebih besar."
         ]
       },
@@ -774,16 +774,16 @@ const LESSONS = [
         "level": "C5",
         "q": "Bagaimana membandingkan model koin adil dengan hasil eksperimen?",
         "opts": [
+          "Lemparkan berkali-kali, tetapi catat hanya lemparan yang keluar gambar",
           "Lakukan banyak lemparan, catat kedua hasil, bandingkan rasio dengan 1/2 dan ulangi",
-          "Hanya catat gambar",
-          "Hentikan saat rasio tepat 1/2",
-          "Simpulkan dari satu lemparan"
+          "Lemparkan terus, lalu hentikan saat rasionya tepat 1/2",
+          "Lemparkan satu kali, lalu simpulkan dari hasilnya"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Pengulangan memperlihatkan variasi dan konsistensi.",
         "why": [
-          "",
           "Total dan hasil lain diperlukan.",
+          "",
           "Pemilihan akhir dapat menyesatkan.",
           "Satu hasil tidak cukup menaksir peluang secara stabil."
         ]
@@ -829,11 +829,11 @@ const LESSONS = [
     "observe": "Bandingkan jumlah merah tersisa, peluang merah kedua jika pertama merah, dan peluang kedua merah dengan atau tanpa pengembalian.",
     "predQ": "Jika bola pertama merah tanpa pengembalian, jumlah total bola tersisa…",
     "predOpts": [
-      "5",
       "6",
+      "5",
       "4"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Komposisi dua merah",
       "desc": "Pilih 2 merah dari 6."
@@ -844,16 +844,16 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa peluang kedua merah pada B lebih besar?",
     "cmpOpts": [
-      "Faktor pertama dan faktor bersyarat merah kedua meningkat",
-      "Tarikan tanpa pengembalian selalu bebas",
-      "Total bola awal bertambah"
+      "Tarikan tanpa pengembalian selalu saling bebas",
+      "Jumlah seluruh bola di awal bertambah",
+      "Peluang di kedua tarikan sama-sama naik"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "A=(2/6)×(1/5)=1/15; B=(3/6)×(2/5)=1/5.",
     "cmpWhy": [
-      "",
       "Komposisi berubah sehingga tidak bebas.",
-      "Total awal tetap 6."
+      "Total awal tetap 6.",
+      ""
     ],
     "takeaway": "Gunakan aturan gabungan, irisan, dan peluang bersyarat sesuai kondisi.",
     "mission": {
@@ -883,18 +883,18 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui percobaan dua kali pelemparan saling bebas menggunakan sekeping koin adil. Tentukan peluang kejadian munculnya dua sisi gambar!",
         "opts": [
-          "1/4",
           "1/2",
           "1",
-          "0"
+          "0",
+          "1/4"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "1/2 × 1/2=1/4.",
         "why": [
-          "",
           "Ini peluang satu gambar pada satu lemparan.",
           "Menjumlah peluang tidak tepat.",
-          "Dua gambar mungkin terjadi."
+          "Dua gambar mungkin terjadi.",
+          ""
         ]
       },
       {
@@ -903,16 +903,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui di dalam kotak terdapat 3 bola merah dan 3 bola biru. Apabila pada pengambilan pertama diperoleh bola merah dan bola tersebut tidak dikembalikan ke dalam kotak, tentukan peluang terambilnya bola merah pada pengambilan kedua!",
         "opts": [
-          "3/6",
           "2/5",
+          "3/6",
           "3/5",
           "2/6"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "Tersisa 2 merah dari 5 bola.",
         "why": [
-          "Ini peluang pertama atau setelah pengembalian.",
           "",
+          "Ini peluang pertama atau setelah pengembalian.",
           "Jumlah merah juga berkurang.",
           "Total bola berkurang menjadi 5."
         ]
@@ -944,17 +944,17 @@ const LESSONS = [
         "q": "Diketahui di dalam sebuah kotak terdapat 3 bola merah dan 3 bola biru. Tentukan peluang terambilnya dua bola merah pada pengambilan dua kali berturut-turut tanpa pengembalian!",
         "opts": [
           "1/4",
+          "1/5",
           "1/2",
-          "2/5",
-          "1/5"
+          "2/5"
         ],
-        "ans": 3,
+        "ans": 1,
         "exp": "3/6 × 2/5=6/30=1/5.",
         "why": [
           "Ini jika dengan pengembalian dan pengacakan ulang.",
+          "",
           "Ini hanya peluang tarikan pertama.",
-          "Ini hanya peluang bersyarat tarikan kedua.",
-          ""
+          "Ini hanya peluang bersyarat tarikan kedua."
         ]
       },
       {
@@ -963,10 +963,10 @@ const LESSONS = [
         "level": "C4",
         "q": "Dalam satu lemparan dadu, kejadian angka 1 dan angka 6…",
         "opts": [
-          "Saling lepas tetapi tidak saling bebas",
-          "Saling bebas",
-          "Dapat terjadi bersama",
-          "Keduanya mustahil"
+          "Saling lepas, jadi tidak saling bebas",
+          "Saling bebas, jadi tidak saling lepas",
+          "Dapat terjadi bersama dalam satu lemparan",
+          "Sama-sama mustahil terjadi"
         ],
         "ans": 0,
         "exp": "Keduanya tidak dapat terjadi bersama, tetapi peluang masing-masing positif.",
@@ -987,16 +987,16 @@ const POST_Q = [
     "level": "C3",
     "q": "Kotak berisi 2 bola kuning dan 3 hijau yang diambil seragam satu kali. Peluang kuning?",
     "opts": [
-      "3/5",
       "2/5",
+      "3/5",
       "1/2",
       "2"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "2 bola kuning dari 5 bola.",
     "why": [
-      "Ini peluang hijau.",
       "",
+      "Ini peluang hijau.",
       "Jumlah warna tidak berarti peluang warna sama.",
       "Peluang maksimal 1."
     ]
@@ -1009,16 +1009,16 @@ const POST_Q = [
     "opts": [
       "1/7",
       "6/12",
-      "1/6",
-      "1/36"
+      "1/36",
+      "1/6"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "6 pasangan dari 6×6=36 pasangan sama mungkin.",
     "why": [
       "Jumlah target bukan banyak hasil.",
       "Total pasangan bukan 12.",
-      "",
-      "Ini peluang satu pasangan tertentu."
+      "Ini peluang satu pasangan tertentu.",
+      ""
     ]
   },
   {
@@ -1028,17 +1028,17 @@ const POST_Q = [
     "q": "Sebuah dadu bersisi enam yang adil dilempar sekali. Himpunan anggota kejadian tidak munculnya angka lebih dari 4 adalah…",
     "opts": [
       "2/6",
+      "4/6",
       "3/6",
-      "1",
-      "4/6"
+      "1"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "Angka 1,2,3,4 memenuhi.",
     "why": [
       "Ini kejadian muncul lebih dari 4.",
+      "",
       "Angka 4 juga memenuhi.",
-      "Angka 5 dan 6 tidak memenuhi.",
-      ""
+      "Angka 5 dan 6 tidak memenuhi."
     ]
   },
   {
@@ -1047,17 +1047,17 @@ const POST_Q = [
     "level": "C3",
     "q": "Diketahui kejadian A muncul sebanyak 18 kali dari total 80 percobaan. Hitunglah nilai frekuensi relatif kejadian A tersebut!",
     "opts": [
-      "0,225",
       "0,18",
       "0,775",
+      "0,225",
       "18"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "18/80=0,225.",
     "why": [
-      "",
       "Frekuensi tidak otomatis persen.",
       "Ini frekuensi relatif komplemen.",
+      "",
       "Ini frekuensi mentah."
     ]
   },
@@ -1067,18 +1067,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Dalam 100 kali pelemparan sekeping koin, sisi gambar muncul 47 kali. Berdasarkan data percobaan tersebut, apakah klaim bahwa 'koin pasti tidak adil' dapat dibenarkan? Jelaskan alasannya!",
     "opts": [
-      "Benar, gambar harus 50 kali",
-      "Belum cukup; 47 dapat terjadi pada koin adil",
-      "Salah, koin pasti adil",
-      "Benar, peluang teoretis 0,47"
+      "Ya, karena gambar harus muncul tepat 50 kali",
+      "Tidak, karena data ini membuktikan koinnya pasti adil",
+      "Ya, karena peluang teoretisnya terbukti 0,47",
+      "Belum cukup; koin adil pun bisa memberi 47"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Frekuensi acak dapat menyimpang dari nilai teoretis.",
     "why": [
       "Tidak ada jaminan jumlah tepat.",
-      "",
       "Satu eksperimen tidak membuktikan pasti adil.",
-      "0,47 adalah frekuensi relatif hasil, bukan peluang teoretis yang pasti."
+      "0,47 adalah frekuensi relatif hasil, bukan peluang teoretis yang pasti.",
+      ""
     ]
   },
   {
@@ -1087,17 +1087,17 @@ const POST_Q = [
     "level": "C4",
     "q": "Suatu kejadian A memiliki peluang teoretis sebesar A=1/4. Dalam 200 kali percobaan, frekuensi harapan kejadian A tersebut adalah…",
     "opts": [
-      "50 dan wajib tepat",
-      "25",
-      "50, bukan jaminan hasil persis",
-      "200"
+      "50, tetapi hasilnya bisa berbeda",
+      "50, dan wajib muncul tepat 50 kali",
+      "25, karena 200 dibagi delapan",
+      "200, karena sebanyak percobaannya"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "200×1/4=50 adalah nilai harapan.",
     "why": [
+      "",
       "Hasil empiris bisa berbeda.",
       "Jumlah percobaan perlu dikali peluang.",
-      "",
       "Ini jumlah seluruh eksperimen."
     ]
   },
@@ -1109,16 +1109,16 @@ const POST_Q = [
     "opts": [
       "0,9",
       "0,2",
-      "1,1",
-      "0,7"
+      "0,7",
+      "1,1"
     ],
-    "ans": 3,
+    "ans": 2,
     "exp": "0,4+0,5−0,2=0,7.",
     "why": [
       "Irisan dihitung dua kali.",
       "Ini peluang irisan.",
-      "Irisan harus dikurangi.",
-      ""
+      "",
+      "Irisan harus dikurangi."
     ]
   },
   {
@@ -1127,16 +1127,16 @@ const POST_Q = [
     "level": "C4",
     "q": "Kotak 4 merah, 2 biru. Dua diambil tanpa pengembalian. Peluang dua merah?",
     "opts": [
-      "2/5",
       "4/9",
+      "2/5",
       "2/3",
       "3/5"
     ],
-    "ans": 0,
+    "ans": 1,
     "exp": "4/6 × 3/5=12/30=2/5.",
     "why": [
-      "",
       "Ini dengan pengembalian.",
+      "",
       "Hanya peluang pertama.",
       "Hanya peluang kedua jika pertama merah."
     ]
@@ -1167,18 +1167,18 @@ const POST_Q = [
     "level": "C5",
     "q": "Diketahui di dalam sebuah kotak terdapat 3 bola merah dan 3 bola biru. Seorang siswa menghitung peluang dua kali pengambilan bola merah tanpa pengembalian dengan rumus 3/6 × 3/6. Mengapa langkah perhitungan tersebut keliru?",
     "opts": [
-      "Benar; semua tarikan selalu bebas",
-      "Keliru; faktor kedua 3/5",
-      "Keliru, faktor kedua harus 2/5 jika pertama merah",
-      "Benar karena jumlah warna tetap dua"
+      "Benar; semua tarikan selalu saling bebas",
+      "Keliru; faktor kedua seharusnya 3/5",
+      "Benar, karena jumlah warnanya tetap dua",
+      "Keliru, faktor kedua harus 2/5 jika pertama merah"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "Komposisi berubah setelah merah diambil.",
     "why": [
       "Tanpa pengembalian umumnya mengubah peluang.",
       "Jumlah merah berkurang menjadi dua.",
-      "",
-      "Jumlah bola tiap warna berubah."
+      "Jumlah bola tiap warna berubah.",
+      ""
     ]
   }
 ];
@@ -1314,7 +1314,7 @@ const EngineeringModel={
  calculate(k,v,mission=false){
   const M=LESSONS[k].mission;if(!Number.isFinite(v)||v<M.min||v>M.max||Math.abs((v-M.min)/M.step-Math.round((v-M.min)/M.step))>1e-8)throw Error('Parameter di luar pilihan');
   if(k===0){const selected=v,prob=v/6,complement=(6-v)/6;return {v,selected,prob,complement,ok:v===4,metrics:[['Hasil memenuhi',v,''],['Ruang sampel',6,''],['Peluang A',prob,''],['Peluang komplemen',complement,'']]};}
-  if(k===1){const n=v,g=COIN_SERIES.slice(0,n).reduce((a,b)=>a+b,0),a=n-g,emp=g/n,diff=Math.abs(emp-.5);return {v,n,g,a,emp,diff,ok:n===100,metrics:[['Gambar',g,'kali'],['Angka',a,'kali'],['P empiris gambar',emp,''],['Selisih terhadap 0,5',diff,'']]};}
+  if(k===1){const n=v,g=COIN_SERIES.slice(0,n).reduce((a,b)=>a+b,0),a=n-g,emp=g/n,diff=Math.abs(emp-.5);return {v,n,g,a,emp,diff,ok:n===100,metrics:[['Gambar',g,'kali'],['Angka',a,'kali'],['Peluang empiris gambar',emp,''],['Selisih terhadap 0,5',diff,'']]};}
   const red=v,blue=6-red,after=red-1,first=red/6,second=after/5,both=first*second,withRep=first*first;
   return {v,red,blue,after,first,second,both,withRep,ok:rationalEqual(both,1/5),metrics:[['Merah pertama',first,''],['Merah kedua jika pertama merah',second,''],['Dua merah tanpa kembali',both,''],['Dua merah dengan kembali',withRep,'']]};
  },
@@ -1503,7 +1503,7 @@ function flatFrame(k,r,p){
   body+=line(82,Y(r.n/2),665,Y(r.n/2),green,2,'7 5');
   body+=txt(666,Y(r.n/2)-6,'Harapan '+fmt(r.n/2),15,'end',green);
   body+=txt(230,Y(r.g)-8,r.g,20)+txt(505,Y(r.a)-8,r.a,20)+txt(230,293,'Gambar',20)+txt(505,293,'Angka',20);
-  body+=txt(360,329,'P empiris gambar '+fmt(r.emp)+' · teori 0,5',22);
+  body+=txt(360,329,'Peluang empiris gambar '+fmt(r.emp)+' · teori 0,5',22);
  }else{
   body+=txt(360,28,'Penarikan tanpa pengembalian',24);
   for(const [left,after] of [[34,false],[400,true]]){

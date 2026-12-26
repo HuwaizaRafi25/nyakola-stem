@@ -235,7 +235,26 @@
         reportLayout();
     }
 
+    /**
+     * Kartu Aru di paket menghitung keadaan tombol ← dan → hanya saat kartunya digambar, padahal langkahnya berganti
+     * tanpa menggambar ulang. Keadaannya diselaraskan di sini supaya siswa selalu bisa mundur satu langkah.
+     */
+    function syncAru() {
+        var label = document.getElementById('aruStepLbl');
+        var found = label && /(\d+)\s*\/\s*(\d+)/.exec(label.textContent);
+        if (!found) return;
+        [['aruStepMove(-1)', 'Langkah sebelumnya', +found[1] <= 1], ['aruStepMove(1)', 'Langkah berikutnya', +found[1] >= +found[2]]].forEach(function (row) {
+            var b = document.querySelector('button[onclick="' + row[0] + '"]');
+            if (!b) return;
+            b.disabled = row[2];
+            b.title = row[1];
+            b.setAttribute('aria-label', row[1]);
+            b.classList.add('nk-aru-step');
+        });
+    }
+
     function afterRender() {
+        syncAru();
         var card = isolate();
         if (active) document.body.setAttribute('data-nk-mode', active.mode);
         check();
@@ -371,6 +390,7 @@
         wrap('render', afterRender);
         wrap('save', check);
         wrap('paintStage', afterPaint);
+        wrap('updateAruDom', syncAru);
         enter(CFG.topic || 0, CFG.mode || 'story');
         window.addEventListener('resize', function () { reportLayout(); });
     }

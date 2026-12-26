@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Mail;
 
 class NyakolaSystemService
 {
+    /** Model bawaan bila GEMINI_MODEL kosong. */
+    public const GEMINI_MODEL = 'gemini-3.6-flash';
+
     public static function logActivity(
         ?User $actor,
         string $action,
@@ -184,41 +187,20 @@ class NyakolaSystemService
 
         $apiKey = trim((string) config('services.gemini.key'));
         $isVertexExpress = self::isVertexExpressKey($apiKey);
-        $primaryModel = trim((string) config('services.gemini.model', 'gemini-2.5-flash'));
+        $provider = $isVertexExpress ? 'vertex_express' : 'ai_studio';
+        // Semua percobaan berbagi satu batas waktu, supaya siswa tidak menunggu beberapa kali lipat saat API macet.
+        $deadline = microtime(true) + $timeoutSeconds + 6;
 
-        if ($isVertexExpress) {
-            $mappedPrimary = ($primaryModel === '' || $primaryModel === 'gemini-flash-latest')
-                ? 'gemini-2.5-flash'
-                : $primaryModel;
-            $candidateModels = array_values(array_unique([
-                $mappedPrimary,
-                'gemini-2.5-flash',
-                'gemini-2.5-flash-lite',
-                'gemini-2.0-flash',
-            ]));
-        } else {
-            $candidateModels = array_values(array_unique([
-                $primaryModel !== '' ? $primaryModel : 'gemini-2.5-flash',
-                'gemini-2.5-flash',
-                'gemini-flash-latest',
-                'gemini-2.0-flash',
-            ]));
-        }
-
-        foreach ($candidateModels as $model) {
+        foreach (self::geminiModels($isVertexExpress) as $model) {
             $payload = [
                 'contents' => $cleanContents,
                 'generationConfig' => [
                     'temperature' => $temperature,
-                    'maxOutputTokens' => max(320, $maxOutputTokens),
+                    // Token berpikir ikut dihitung di batas ini, jadi diberi ruang agar jawabannya tidak terpotong.
+                    'maxOutputTokens' => max(320, $maxOutputTokens) + 1024,
+                    'thinkingConfig' => str_contains($model, '2.5') ? ['thinkingBudget' => 0] : ['thinkingLevel' => 'low'],
                 ],
             ];
-
-            if (str_contains($model, '2.5')) {
-                $payload['generationConfig']['thinkingConfig'] = [
-                    'thinkingBudget' => 0,
-                ];
-            }
 
             if ($systemInstruction !== null && trim($systemInstruction) !== '') {
                 $payload['systemInstruction'] = [
@@ -234,44 +216,99 @@ class NyakolaSystemService
                 ? "https://aiplatform.googleapis.com/v1/publishers/google/models/{$model}:generateContent"
                 : "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent";
 
-            try {
-                $response = Http::timeout($timeoutSeconds)
-                    ->withHeaders([
-                        'x-goog-api-key' => $apiKey,
-                        'Content-Type' => 'application/json',
-                    ])
+            $send = function () use ($endpoint, $apiKey, &$payload, $timeoutSeconds, $deadline) {
+                $left = (int) floor($deadline - microtime(true));
+
+                return Http::connectTimeout(5)
+                    ->timeout(max(1, min($timeoutSeconds, $left)))
+                    ->withHeaders(['x-goog-api-key' => $apiKey])
+                    ->asJson()
                     ->post($endpoint, $payload);
+            };
+
+            if ($deadline - microtime(true) < 2) {
+                break;
+            }
+
+            try {
+                $response = $send();
+                if ($response->status() === 400 && str_contains(mb_strtolower($response->body()), 'thinking')) {
+                    // Model ini tidak mengenal pengaturan berpikir di atas: ulangi sekali tanpa pengaturan itu.
+                    unset($payload['generationConfig']['thinkingConfig']);
+                    $response = $send();
+                }
 
                 if ($response->successful()) {
-                    $text = self::extractResponseText($response->json() ?? []);
+                    $json = $response->json() ?? [];
+                    $text = self::extractResponseText($json);
                     if ($text !== null && $text !== '') {
-                        Cache::put('nyakola_gemini_last_status', 'ok:' . $model, now()->addMinutes(15));
+                        Cache::put('nyakola_gemini_last_status', 'ok:'.$model, now()->addMinutes(15));
 
                         return $text;
                     }
+
+                    Log::warning('Gemini API returned no text.', [
+                        'provider' => $provider,
+                        'model' => $model,
+                        'finish_reason' => $json['candidates'][0]['finishReason'] ?? null,
+                        'block_reason' => $json['promptFeedback']['blockReason'] ?? null,
+                    ]);
+                    Cache::put('nyakola_gemini_last_status', 'empty', now()->addMinutes(10));
+
+                    continue;
                 }
 
                 $statusCode = $response->status();
                 Log::warning('Gemini API non-successful response.', [
-                    'provider' => $isVertexExpress ? 'vertex_express' : 'ai_studio',
+                    'provider' => $provider,
                     'model' => $model,
                     'status' => $statusCode,
+                    'error' => self::redactKey((string) ($response->json('error.status') ?? ''), $apiKey),
+                    'message' => self::redactKey((string) ($response->json('error.message') ?? ''), $apiKey),
                 ]);
-                Cache::put('nyakola_gemini_last_status', 'http_' . $statusCode, now()->addMinutes(10));
+                Cache::put('nyakola_gemini_last_status', 'http_'.$statusCode, now()->addMinutes(10));
 
-                if (! in_array($statusCode, [404, 429, 500, 503], true)) {
+                // Kunci ditolak atau permintaan salah: model lain akan menjawab sama.
+                if (! in_array($statusCode, [404, 429, 500, 502, 503, 504], true)) {
                     break;
                 }
             } catch (\Throwable $e) {
                 Log::warning('Gemini API request exception.', [
-                    'provider' => $isVertexExpress ? 'vertex_express' : 'ai_studio',
+                    'provider' => $provider,
                     'model' => $model,
-                    'error' => $e->getMessage(),
+                    'error' => self::redactKey($e->getMessage(), $apiKey),
                 ]);
                 Cache::put('nyakola_gemini_last_status', 'exception', now()->addMinutes(10));
             }
         }
 
         return null;
+    }
+
+    /**
+     * Model yang dicoba berurutan: pilihan GEMINI_MODEL, lalu model stabil yang masih dilayani.
+     * Daftar model yang dihentikan: https://ai.google.dev/gemini-api/docs/deprecations (dicek 26 Desember 2026).
+     *
+     * @return list<string>
+     */
+    private static function geminiModels(bool $isVertexExpress): array
+    {
+        $primary = preg_replace('#^models/#', '', trim((string) config('services.gemini.model')));
+        // Alias "-latest" hanya ada di Google AI Studio.
+        if ($isVertexExpress && str_ends_with($primary, '-latest')) {
+            $primary = '';
+        }
+        $models = [$primary, self::GEMINI_MODEL, 'gemini-3.5-flash-lite'];
+        if (! $isVertexExpress) {
+            $models[] = 'gemini-flash-latest';
+        }
+
+        return array_values(array_unique(array_filter($models)));
+    }
+
+    /** Pesan galat dari luar bisa memuat kunci; kunci tidak boleh masuk log. */
+    private static function redactKey(string $message, string $apiKey): string
+    {
+        return mb_substr(str_replace($apiKey, '[kunci disembunyikan]', $message), 0, 300);
     }
 }

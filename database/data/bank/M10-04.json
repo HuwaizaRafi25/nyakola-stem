@@ -150,12 +150,16 @@
       "l": "C3",
       "c": "pilihan",
       "q": "Diketahui sisi depan dan sudut, ingin mencari miring. Rumus?",
-      "a": "D",
+      "a": "B",
       "e": "Sin=depan/miring.",
       "o": [
         [
           "miring=depan×tan θ",
           "Tan tidak memakai miring."
+        ],
+        [
+          "miring=depan/sin θ",
+          ""
         ],
         [
           "miring=depan×sin θ",
@@ -164,10 +168,6 @@
         [
           "miring=depan/cos θ",
           "Cos memakai samping."
-        ],
-        [
-          "miring=depan/sin θ",
-          ""
         ]
       ]
     },
@@ -177,7 +177,7 @@
       "l": "C3",
       "c": "rasio",
       "q": "Segitiga sisi 5,12,13; depan A=12. cos A?",
-      "a": "C",
+      "a": "D",
       "e": "Samping 5.",
       "o": [
         [
@@ -189,12 +189,12 @@
           "Ini sinus."
         ],
         [
-          "5/13",
-          ""
-        ],
-        [
           "13/5",
           "Rasio terbalik."
+        ],
+        [
+          "5/13",
+          ""
         ]
       ]
     },
@@ -231,13 +231,9 @@
       "l": "C4",
       "c": "skala",
       "q": "Segitiga 7-24-25 diperbesar tiga kali. Jika depan 7, sinus baru?",
-      "a": "A",
+      "a": "C",
       "e": "21/75 menyederhana 7/25.",
       "o": [
-        [
-          "7/25",
-          ""
-        ],
         [
           "7/75",
           "Depan juga membesar."
@@ -245,6 +241,10 @@
         [
           "21/25",
           "Miring juga membesar."
+        ],
+        [
+          "7/25",
+          ""
         ],
         [
           "3×7/25",
@@ -258,9 +258,13 @@
       "l": "C3",
       "c": "acuan",
       "q": "Untuk segitiga 8-15-17 dengan depan A=15, tan sudut lancip lain?",
-      "a": "D",
+      "a": "A",
       "e": "Depan dan samping bertukar.",
       "o": [
+        [
+          "8/15",
+          ""
+        ],
         [
           "15/8",
           "Ini tangen A."
@@ -272,10 +276,6 @@
         [
           "8/17",
           "Ini sinus sudut lain."
-        ],
-        [
-          "8/15",
-          ""
         ]
       ]
     },
@@ -285,7 +285,7 @@
       "l": "C3",
       "c": "model",
       "q": "Sisi miring 10 dan sudut 45°. Dua sisi lainnya?",
-      "a": "C",
+      "a": "B",
       "e": "Sin dan cos 45°=√2/2.",
       "o": [
         [
@@ -293,12 +293,12 @@
           "Jumlah kuadrat hanya 50."
         ],
         [
-          "10√2 dan 10√2",
-          "Sisi tegak melebihi miring."
-        ],
-        [
           "5√2 dan 5√2",
           ""
+        ],
+        [
+          "10√2 dan 10√2",
+          "Sisi tegak melebihi miring."
         ],
         [
           "10 dan 10",
@@ -605,7 +605,7 @@
       "l": "C3",
       "c": "kuadran",
       "q": "Cos 120° bernilai?",
-      "a": "C",
+      "a": "D",
       "e": "Acuan 60°, kuadran II.",
       "o": [
         [
@@ -617,12 +617,12 @@
           "Magnitudo tertukar."
         ],
         [
-          "−1/2",
-          ""
-        ],
-        [
           "1/2",
           "Tanda salah."
+        ],
+        [
+          "−1/2",
+          ""
         ]
       ]
     },
@@ -632,7 +632,7 @@
       "l": "C3",
       "c": "identitas",
       "q": "Sin θ=−5/13, θ kuadran IV. Cos θ?",
-      "a": "B",
+      "a": "C",
       "e": "Cos positif dan kuadrat 144/169.",
       "o": [
         [
@@ -640,12 +640,12 @@
           "Magnitudo salah."
         ],
         [
-          "12/13",
-          ""
-        ],
-        [
           "8/13",
           "Identitas tidak terpenuhi."
+        ],
+        [
+          "12/13",
+          ""
         ],
         [
           "−12/13",
@@ -686,12 +686,16 @@
       "l": "C3",
       "c": "periodik",
       "q": "Sudut −30° memiliki titik sama dengan?",
-      "a": "D",
+      "a": "B",
       "e": "Tambah 360°. ",
       "o": [
         [
           "150°",
           "Titik berbeda."
+        ],
+        [
+          "330°",
+          ""
         ],
         [
           "210°",
@@ -700,10 +704,6 @@
         [
           "30°",
           "Tanda y berbeda."
-        ],
-        [
-          "330°",
-          ""
         ]
       ]
     },
@@ -713,16 +713,12 @@
       "l": "C5",
       "c": "evaluasi",
       "q": "Klaim sin θ=0,6 dan cos θ=0,6. Penilaian?",
-      "a": "B",
+      "a": "D",
       "e": "Lingkaran satuan mewajibkan jumlah kuadrat 1.",
       "o": [
         [
           "Mungkin di kuadran I saja",
           "Identitas tetap wajib."
-        ],
-        [
-          "Mustahil karena jumlah kuadrat 0,72",
-          ""
         ],
         [
           "Mungkin karena keduanya positif",
@@ -731,6 +727,10 @@
         [
           "Mustahil karena sin tidak pernah sama cos",
           "Keduanya bisa sama."
+        ],
+        [
+          "Mustahil karena jumlah kuadrat 0,72",
+          ""
         ]
       ]
     },
@@ -1030,7 +1030,7 @@
       "l": "C3",
       "c": "model",
       "q": "Mata 1,2 m, jarak 8 m, elevasi 60°. Rumus tinggi?",
-      "a": "D",
+      "a": "C",
       "e": "Tan60°=√3.",
       "o": [
         [
@@ -1042,12 +1042,12 @@
           "Tinggi mata harus ditambah."
         ],
         [
-          "1,2+4√3",
-          "Ini menggunakan sin60°."
-        ],
-        [
           "1,2+8√3",
           ""
+        ],
+        [
+          "1,2+4√3",
+          "Ini menggunakan sin60°."
         ]
       ]
     },
@@ -1084,13 +1084,9 @@
       "l": "C4",
       "c": "perbandingan",
       "q": "Sudut di jarak 5 m =60°. Bila jarak bertambah dengan titik tetap, arah perubahan?",
-      "a": "A",
+      "a": "C",
       "e": "Rasio beda tinggi/jarak menurun.",
       "o": [
-        [
-          "Mengecil",
-          ""
-        ],
         [
           "Tetap",
           "Beda tinggi/jarak berubah."
@@ -1098,6 +1094,10 @@
         [
           "Menjadi negatif",
           "Puncak tetap di atas mata."
+        ],
+        [
+          "Mengecil",
+          ""
         ],
         [
           "Membesar",
@@ -1119,15 +1119,15 @@
           ""
         ],
         [
-          "Pakai sinus tanpa jarak miring",
+          "Pakai sinus walau panjang garis miringnya tidak diketahui",
           "Rasio tidak sesuai."
         ],
         [
-          "Pilih yang terbesar",
+          "Pilih hasil yang terbesar sebagai tinggi pohon sebenarnya",
           "Tidak menunjukkan akurasi."
         ],
         [
-          "Abaikan tinggi mata",
+          "Abaikan tinggi mata di kedua pengukuran supaya hasilnya sama",
           "Menambah bias."
         ]
       ]

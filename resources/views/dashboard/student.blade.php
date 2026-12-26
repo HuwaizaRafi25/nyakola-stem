@@ -110,7 +110,7 @@
                         {{ $step['cta'] }}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
                     </a>
-                    @if($stepModule && $stepModule->isPackage() && in_array($step['kind'], ['learn', 'exam'], true))
+                    @if($stepModule && $stepModule->isPackage() && $stepProgress?->pre_score !== null && in_array($step['kind'], ['learn', 'exam'], true))
                         <a href="{{ route('assess.start', [$stepModule->slug, 'drill']) }}" class="inline-flex items-center px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">Latihan Asah 10 soal</a>
                     @endif
                 </div>

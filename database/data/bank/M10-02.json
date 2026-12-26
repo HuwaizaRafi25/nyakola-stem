@@ -146,16 +146,16 @@
       "l": "C4",
       "c": "operasi",
       "q": "Raka menjadikan 3x−7=8 menjadi 3x=1. Koreksi?",
-      "a": "A",
+      "a": "B",
       "e": "Tambah 7 kedua ruas.",
       "o": [
         [
-          "3x=15",
-          ""
-        ],
-        [
           "x=15",
           "Belum bagi 3."
+        ],
+        [
+          "3x=15",
+          ""
         ],
         [
           "3x=8",
@@ -173,9 +173,13 @@
       "l": "C3",
       "c": "model",
       "q": "Tiga tiket sama dan biaya tetap 5 ribu total 29 ribu. Persamaan?",
-      "a": "C",
+      "a": "A",
       "e": "x harga satu tiket (ribu).",
       "o": [
+        [
+          "3x+5=29",
+          ""
+        ],
         [
           "x+5=29",
           "Hanya satu tiket."
@@ -183,10 +187,6 @@
         [
           "3x−5=29",
           "Biaya tetap ditambah."
-        ],
-        [
-          "3x+5=29",
-          ""
         ],
         [
           "3(x+5)=29",
@@ -227,7 +227,7 @@
       "l": "C4",
       "c": "identitas",
       "q": "Bandingkan 5x+2=5x+2 dan 5x+2=5x+3.",
-      "a": "C",
+      "a": "B",
       "e": "Persamaan identik dan kontradiksi.",
       "o": [
         [
@@ -235,12 +235,12 @@
           "Koefisien x habis."
         ],
         [
-          "Keduanya semua real",
-          "Kedua kontradiksi."
-        ],
-        [
           "Semua real; tidak ada solusi",
           ""
+        ],
+        [
+          "Keduanya semua real",
+          "Kedua kontradiksi."
         ],
         [
           "Keduanya tanpa solusi",
@@ -254,7 +254,7 @@
       "l": "C3",
       "c": "pecahan",
       "q": "Langkah tepat menghilangkan penyebut dari x/2+x/3=10?",
-      "a": "D",
+      "a": "C",
       "e": "Kalikan semua suku dengan 6.",
       "o": [
         [
@@ -266,12 +266,12 @@
           "Ruas kanan juga dikali."
         ],
         [
-          "x+x=60",
-          "Faktor penyebut diabaikan."
-        ],
-        [
           "3x+2x=60",
           ""
+        ],
+        [
+          "x+x=60",
+          "Faktor penyebut diabaikan."
         ]
       ]
     },
@@ -281,16 +281,12 @@
       "l": "C3",
       "c": "cek",
       "q": "Solusi 2x−1=11 adalah x=6. Cara memeriksa?",
-      "a": "B",
+      "a": "D",
       "e": "Substitusi ke persamaan asli.",
       "o": [
         [
           "6−1=11",
           "Koefisien 2 hilang."
-        ],
-        [
-          "2×6−1=11",
-          ""
         ],
         [
           "6=11",
@@ -299,6 +295,10 @@
         [
           "2×11−1=6",
           "Menukar peran x."
+        ],
+        [
+          "2×6−1=11",
+          ""
         ]
       ]
     },
@@ -679,9 +679,13 @@
       "l": "C3",
       "c": "metode",
       "q": "x=2y+1 dan x+y=10. Langkah langsung?",
-      "a": "C",
+      "a": "A",
       "e": "Substitusi x.",
       "o": [
+        [
+          "2y+1+y=10",
+          ""
+        ],
         [
           "x+y=2y−1",
           "Tanda salah."
@@ -689,10 +693,6 @@
         [
           "2x+1+y=10",
           "Mengganti y, bukan x."
-        ],
-        [
-          "2y+1+y=10",
-          ""
         ],
         [
           "2y+1=10",
@@ -706,23 +706,23 @@
       "l": "C5",
       "c": "konteks",
       "q": "Sistem jumlah kotak memberi x=−2, y=12. Kesimpulan terbaik?",
-      "a": "B",
+      "a": "C",
       "e": "Jumlah kotak tak negatif.",
       "o": [
         [
-          "Ganti −2 dengan 2",
+          "Ganti −2 dengan 2 supaya jumlah kotaknya positif",
           "Tidak menjamin persamaan."
         ],
         [
-          "Solusi aljabar mungkin benar, tetapi tidak layak konteks",
-          ""
-        ],
-        [
-          "Hapus persamaan pertama",
+          "Hapus persamaan pertama, lalu selesaikan yang kedua saja",
           "Kedua syarat wajib."
         ],
         [
-          "Selalu terima −2",
+          "Solusi aljabarnya sah, tetapi tidak sesuai konteks",
+          ""
+        ],
+        [
+          "Selalu terima −2, karena hasil aljabar pasti berlaku",
           "Tidak sesuai domain."
         ]
       ]
@@ -1023,7 +1023,7 @@
       "l": "C3",
       "c": "arah",
       "q": "−4x+2>14 memberi?",
-      "a": "C",
+      "a": "B",
       "e": "−4x>12, balik tanda saat bagi.",
       "o": [
         [
@@ -1031,12 +1031,12 @@
           "Tanda tidak dibalik."
         ],
         [
-          "x<3",
-          "Tanda hasil bagi keliru."
-        ],
-        [
           "x<−3",
           ""
+        ],
+        [
+          "x<3",
+          "Tanda hasil bagi keliru."
         ],
         [
           "x≤−3",
@@ -1077,16 +1077,16 @@
       "l": "C3",
       "c": "garis",
       "q": "Grafik x≥−1 pada garis bilangan?",
-      "a": "B",
+      "a": "A",
       "e": "−1 termasuk dan x lebih besar.",
       "o": [
         [
-          "Titik kosong −1, ke kanan",
-          "Batas harus termasuk."
-        ],
-        [
           "Titik penuh −1, ke kanan",
           ""
+        ],
+        [
+          "Titik kosong −1, ke kanan",
+          "Batas harus termasuk."
         ],
         [
           "Titik penuh −1, ke kiri",
@@ -1104,7 +1104,7 @@
       "l": "C4",
       "c": "optimasi",
       "q": "Anggaran 37 token, biaya awal 5, tiap produk 6. Maksimum bulat?",
-      "a": "B",
+      "a": "C",
       "e": "32/6=5,333; maksimum 5.",
       "o": [
         [
@@ -1112,12 +1112,12 @@
           "41 melebihi 37."
         ],
         [
-          "5",
-          ""
-        ],
-        [
           "4",
           "Layak tetapi bukan maksimum."
+        ],
+        [
+          "5",
+          ""
         ],
         [
           "32",

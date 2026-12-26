@@ -230,8 +230,8 @@
                         @endif
                     @else
                         <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink">Masuk</a>
-                        {{-- Kuning hanya di beranda. Halaman lain sudah punya tombol utamanya sendiri. --}}
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
+                        {{-- Selalu kuning di semua halaman publik, supaya ajakan daftarnya tampil sama (DESIGN.md bagian 4a). --}}
+                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full nyakola-btn-primary text-sm">Daftar gratis</a>
                     @endauth
 
                     <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-nyakola-forest border border-nyakola-forest/15 hc-ink" aria-label="Buka menu" :aria-expanded="mobileMenuOpen">
@@ -254,7 +254,7 @@
                 @elseif(! request()->routeIs('login', 'register', 'password.*'))
                     <div class="pt-2 border-t border-nyakola-forest/10 grid grid-cols-2 gap-2">
                         <a href="{{ route('login') }}" class="block text-center py-3 rounded-xl bg-nyakola-mint text-nyakola-forest font-bold text-sm">Masuk</a>
-                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
+                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl nyakola-btn-primary text-sm">Daftar gratis</a>
                     </div>
                 @endauth
             </div>

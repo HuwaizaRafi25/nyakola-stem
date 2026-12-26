@@ -52,13 +52,14 @@ class Curriculum
         return [self::strandFromLetter($m[1]), (int) $m[2], (int) $m[3]];
     }
 
+    /** note: yang dikerjakan di tahap ini. unlock: syarat meraih tahap ini, ditampilkan selama belum diraih. */
     public static function stageMeta(string $stage): array
     {
         return [
-            'mulai' => ['label' => 'Mulai', 'note' => 'Ikuti alur belajar modul sampai evaluasinya lulus.'],
-            'paham' => ['label' => 'Paham', 'note' => 'Buktikan lewat Ujian Ketuntasan dengan soal yang diacak.'],
-            'tuntas' => ['label' => 'Tuntas', 'note' => 'Ujian lagi minimal '.self::DURABLE_GAP_DAYS.' hari kemudian supaya pemahamanmu tidak mudah luntur.'],
-            'kokoh' => ['label' => 'Kokoh', 'note' => 'Pemahamanmu bertahan melewati waktu. Bantu teman di Balai Karsa.'],
-        ][$stage] ?? ['label' => ucfirst($stage), 'note' => ''];
+            'mulai' => ['label' => 'Mulai', 'note' => 'Ikuti alur belajar modul sampai evaluasinya lulus.', 'unlock' => 'Kerjakan cek awal.'],
+            'paham' => ['label' => 'Paham', 'note' => 'Buktikan lewat Ujian Ketuntasan dengan soal yang diacak.', 'unlock' => 'Skor Evaluasi minimal 70%, misi berhasil, dan tidak ada jawaban yang yakin tapi keliru.'],
+            'tuntas' => ['label' => 'Tuntas', 'note' => 'Ujian lagi minimal '.self::DURABLE_GAP_DAYS.' hari kemudian supaya pemahamanmu tidak mudah luntur.', 'unlock' => 'Lulus Ujian Ketuntasan dengan skor minimal '.self::PASS_SCORE.'% tanpa jawaban yang yakin tapi keliru.'],
+            'kokoh' => ['label' => 'Kokoh', 'note' => 'Pemahamanmu bertahan melewati waktu. Bantu teman di Balai Karsa.', 'unlock' => 'Lulus uji ingatan minimal '.self::DURABLE_GAP_DAYS.' hari setelah Tuntas.'],
+        ][$stage] ?? ['label' => ucfirst($stage), 'note' => '', 'unlock' => ''];
     }
 }

@@ -2149,7 +2149,8 @@ function nyakolaSimulationPage() {
 }
 </script>
 
-<x-page-guide key="studio-v3" :auto="! $isPreviewMode"
+{{-- Tidak terbuka sendiri, sama dengan studio topik. Buka lewat tombol "?". --}}
+<x-page-guide key="studio-v3" :auto="false"
     title="Studio: buktikan sendiri yang kamu baca"
     intro="Di sini kamu mengubah keadaan dan melihat akibatnya. Tujuannya satu: mencapai target misi, lalu lanjut ke Evaluasi."
     :steps="[

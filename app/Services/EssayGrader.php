@@ -7,11 +7,16 @@ use App\Models\QuestionItem;
 
 /**
  * Menilai jawaban uraian terhadap rubrik dengan AI. Bila AI tidak tersedia, jawaban
- * tidak diberi nilai palsu: statusnya "belum dinilai" dan siswa melihat jawaban model
- * serta rubrik untuk memeriksa sendiri.
+ * tidak diberi nilai palsu: siswa membandingkannya sendiri dengan jawaban model dan
+ * kriteria, dan soal itu tidak dihitung ke skor.
  */
 class EssayGrader
 {
+    /** Skor uraian minimal agar dihitung tepat. */
+    public const PASS = 60;
+
+    public const SELF_COMPARE = 'Perbandingan mandiri (penilai AI sedang tidak aktif)';
+
     public function grade(QuestionItem $item, string $answer, ?Module $module = null): array
     {
         $answer = trim($answer);
@@ -40,22 +45,40 @@ class EssayGrader
             25
         );
 
-        $data = $raw ? json_decode($raw, true) : null;
-        if (! is_array($data) || ! isset($data['score'])) {
-            return [
-                'correct' => null,
-                'score' => null,
-                'note' => 'Uraian belum dapat dinilai otomatis saat ini. Bandingkan jawabanmu dengan jawaban model dan kriteria di bawah.',
-            ];
+        $data = $this->decode($raw);
+        if ($data === null) {
+            return $this->selfCompare();
         }
 
-        $score = max(0, min(100, (int) $data['score']));
+        $score = max(0, min(100, (int) round((float) $data['score'])));
 
         return [
-            'correct' => $score >= 60,
+            'correct' => $score >= self::PASS,
             'score' => $score,
-            'feedback' => trim((string) ($data['feedback'] ?? '')),
+            'feedback' => is_string($data['feedback'] ?? null) ? trim($data['feedback']) : '',
             'met' => array_values((array) ($data['met'] ?? [])),
         ];
+    }
+
+    /** Hasil tanpa nilai: siswa memeriksa sendiri. */
+    public function selfCompare(): array
+    {
+        return [
+            'correct' => null,
+            'score' => null,
+            'note' => self::SELF_COMPARE.'. Cocokkan jawabanmu dengan jawaban model dan kriterianya. Soal ini tidak dihitung ke skor.',
+        ];
+    }
+
+    /** Balasan AI sebagai larik berisi skor angka, atau null bila bentuknya tidak bisa dipercaya. */
+    private function decode(?string $raw): ?array
+    {
+        // Sebagian model membungkus JSON dengan pagar ```json atau kalimat pembuka.
+        if ($raw === null || ! preg_match('/\{.*\}/s', $raw, $m)) {
+            return null;
+        }
+        $data = json_decode($m[0], true);
+
+        return is_array($data) && is_numeric($data['score'] ?? null) ? $data : null;
     }
 }

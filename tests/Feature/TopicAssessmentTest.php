@@ -91,7 +91,7 @@ class TopicAssessmentTest extends TestCase
         ])->assertStatus(422);
     }
 
-    public function test_evaluasi_locked_until_every_mission_passes(): void
+    public function test_evaluasi_locked_until_every_topic_is_done(): void
     {
         $module = $this->module();
         $user = $this->student();
@@ -115,8 +115,9 @@ class TopicAssessmentTest extends TestCase
         $module = $this->module();
         $user = $this->student();
         $this->actingAs($user)->postJson(route('learn.diagnostic.submit', $module->slug), $this->payload($module, 'diagnostik', 'pre', 'low'))->assertOk();
-        app(TopicFlow::class)->apply($module, $user, function (array $s) {
+        app(TopicFlow::class)->apply($module, $user, function (array $s) use ($module) {
             foreach (array_keys($s['topics']) as $k) {
+                $s['topics'][$k]['quizChecked'] = app(TopicFlow::class)->quizItems($module, $k)->mapWithKeys(fn ($q) => [$q->external_id => true])->all();
                 $s['topics'][$k] = ['learnDone' => true, 'trialA' => ['read' => 'ok'], 'trialB' => ['read' => 'ok'], 'cmpChecked' => true, 'missionPassed' => true, 'refChecked' => true] + $s['topics'][$k];
             }
 
@@ -125,7 +126,8 @@ class TopicAssessmentTest extends TestCase
 
         $this->actingAs($user)->postJson(route('learn.diagnostic.submit', $module->slug), $this->payload($module, 'evaluasi', 'post', 'high'))
             ->assertOk()
-            ->assertJson(['status' => 'ok', 'phase' => 'post', 'score' => 100, 'previous_pre_score' => 100]);
+            ->assertJson(['status' => 'ok', 'phase' => 'post', 'score' => 100, 'previous_pre_score' => 100])
+            ->assertJsonPath('next.primary.label', 'Ujian Ketuntasan →');
 
         $progress = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->firstOrFail();
         $this->assertTrue((bool) $progress->module_passed);

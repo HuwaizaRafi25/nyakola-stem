@@ -18,7 +18,7 @@ use RuntimeException;
  */
 class PackageImporter
 {
-    public function __construct(private PackageInspector $inspector) {}
+    public function __construct(private PackageInspector $inspector, private SavedAnswerRemapper $answers) {}
 
     public function absolutePath(string $packagePath): string
     {
@@ -49,6 +49,11 @@ class PackageImporter
                 'topics_json' => $report['topics'],
             ]);
 
+            // Hanya modul resmi: urutan pilihannya bisa berubah lewat repo saat siswa sudah punya jawaban.
+            $before = $module->is_flagship ? QuestionItem::where('module_id', $module->id)->where('source', 'package')->get()->keyBy('external_id') : collect();
+            $itemMaps = [];
+            $questionMaps = [];
+
             $keep = [];
             foreach ($report['questions'] as $q) {
                 $item = QuestionItem::updateOrCreate(
@@ -70,6 +75,11 @@ class PackageImporter
                     ]
                 );
                 $keep[] = $item->id;
+                if ($old = $before[$q['external_id']] ?? null) {
+                    $itemMaps[$item->id] = $questionMaps[$q['external_id']] = SavedAnswerRemapper::mapOptions(
+                        $old->options_json, $old->answer_json['key'] ?? null, $q['options'], $q['answer']
+                    );
+                }
             }
 
             QuestionItem::where('module_id', $module->id)
@@ -77,10 +87,29 @@ class PackageImporter
                 ->whereNotIn('id', $keep)
                 ->delete();
 
+            $studioMaps = $module->is_flagship ? $this->studioMaps($module, $content) : [];
             $this->writeChapters($module, $content);
+            $this->answers->module($module, $itemMaps, $questionMaps, $studioMaps);
         });
 
         return $report;
+    }
+
+    /** Perpindahan pilihan tebakan, bandingkan, dan refleksi studio dibanding isi yang tersimpan. */
+    private function studioMaps(Module $module, array $content): array
+    {
+        $maps = [];
+        foreach ($module->chapters()->get() as $chapter) {
+            $k = $chapter->order_index - 1;
+            foreach (['pred', 'cmp', 'ref'] as $part) {
+                $old = $chapter->content_json['studio'][$part] ?? [];
+                $new = $content['topics'][$k]['studio'][$part] ?? [];
+                $rows = fn (array $p) => array_map(fn ($text, $why) => ['text' => (string) $text, 'note' => $why], $p['opts'] ?? [], array_slice(array_pad($p['why'] ?? [], count($p['opts'] ?? []), ''), 0, count($p['opts'] ?? [])));
+                $maps[$k][$part] = SavedAnswerRemapper::map($rows($old), $old['ans'] ?? null, $rows($new), $new['ans'] ?? null);
+            }
+        }
+
+        return $maps;
     }
 
     /** Satu bab per topik. Kunci stabilnya (modul, urutan), jadi id bab dan progres baca tetap. */

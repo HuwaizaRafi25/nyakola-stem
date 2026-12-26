@@ -17,11 +17,9 @@
     $evaluationUrl = route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']);
     if ($isTopic) {
         $studioUrl = route('learn.simulation', ['slug' => $module->slug, 'topik' => $topicNumber]);
-        $checkedQuiz = (array) ($topicState['quizChecked'] ?? []);
-        $quizDone = $quizItems->isNotEmpty() && $quizItems->every(fn ($q) => !empty($checkedQuiz[$q->external_id]));
         // Sebelum latihan terbuka, studio adalah langkah berikutnya. Setelah latihan selesai, topik berikutnya.
-        $studioIsNext = $isPreview || !isset($user) || $user === null || !\App\Services\TopicFlow::quizOpen($topicState);
-        $nextIsPrimary = !$studioIsNext && $quizDone;
+        $studioIsNext = $isPreview || !$quizOpen;
+        $nextIsPrimary = false; // tombol lanjut siswa dan tamu diatur gembok ($nextGate)
         $studioSteps = [
             'Uji A' => !empty($topicState['trialA']),
             'Uji B' => !empty($topicState['trialB']),
@@ -33,7 +31,9 @@
         $studioUrl = url('/modul/' . $module->slug . '/simulasi');
         $nextIsPrimary = true;
     }
-    $afterLastUrl = $isTopic ? $evaluationUrl : $studioUrl;
+    $isGuest = ($user ?? null) === null;
+    $gated = $isTopic && !$isPreview;
+    $afterLastUrl = $isTopic ? ($isGuest ? null : $evaluationUrl) : $studioUrl;
     // Materi pendalaman. Modul bab: resources/nyakola-native/extra/<KODE>.json ("chapters").
     // Modul topik: extra/<berkas>.json di samping paketnya ("topics"). Satu entri per bab/topik.
     $extraFile = $isTopic
@@ -51,6 +51,7 @@
     x-init="initReader()"
     @keydown.window.arrow-left="goPrev()"
     @keydown.window.arrow-right="goNext()"
+    @nk-quiz-checked="onQuizChecked()"
     class="max-w-3xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8"
 >
     @if($isPreview)
@@ -98,6 +99,23 @@
                     style="display: none;"
                 >
                     @foreach($chapters as $c)
+                        @if($lockedText = $topicLocks[$c->order_index] ?? null)
+                            <x-lock-tip :id="'toc-lock-'.$c->order_index" :text="$lockedText" class="w-full">
+                            <button
+                                type="button"
+                                aria-disabled="true"
+                                aria-describedby="toc-lock-{{ $c->order_index }}"
+                                class="w-full text-left flex items-start gap-2.5 min-h-11 px-3.5 py-2.5 rounded-xl text-xs text-nyakola-forest/65 cursor-not-allowed hc-muted"
+                            >
+                                <x-lock-icon class="w-3.5 h-3.5 mt-0.5" />
+                                <span>
+                                    <span class="block text-[10px]">{{ $c->badge_label }} · Terkunci</span>
+                                    <span class="block mt-0.5 leading-snug">{{ $c->title }}</span>
+                                </span>
+                            </button>
+                            </x-lock-tip>
+                            @continue
+                        @endif
                         <a
                             href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $c->order_index]) }}"
                             class="block px-3.5 py-2.5 rounded-xl text-xs transition {{ $c->id === $chapter->id ? 'bg-nyakola-forest text-nyakola-yellow font-bold' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
@@ -262,7 +280,7 @@
                     <p class="text-sm sm:text-base text-nyakola-cream/90 leading-relaxed">@if($storyTitle !== '')<strong class="text-nyakola-cream">{!! $storyTitle !!}.</strong> @endif{!! $observe !!}</p>
                 @endif
             </div>
-            @if(!$isPreview && isset($user) && $user)
+            @if(!$isPreview)
                 <ul class="flex flex-wrap gap-2" aria-label="Langkah di studio">
                     @foreach($studioSteps as $label => $done)
                         <li class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold {{ $done ? 'bg-nyakola-fresh text-white' : 'bg-white/10 text-nyakola-cream/80' }}">{{ $done ? '✓ ' : '' }}{{ $label }}</li>
@@ -275,7 +293,7 @@
                 $studioBtn = $studioIsNext ? 'nyakola-btn-primary' : 'bg-nyakola-cream text-nyakola-forest hover:bg-white';
                 $studioText = $studioIsNext ? 'Lanjut ke studio topik ini' : 'Buka studio lagi';
             @endphp
-            @if(!$isPreview && isset($user) && $user)
+            @if(!$isPreview)
                 <form method="POST" action="{{ route('learn.topic.read', [$module->slug, $topicNumber]) }}">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-2.5 min-h-11 px-7 py-3.5 rounded-full text-sm font-bold transition {{ $studioBtn }}">
@@ -300,9 +318,9 @@
         </div>
     </div>
 
-    <nav class="flex flex-wrap items-center justify-between gap-4 pt-2">
+    <nav class="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 sm:gap-4 pt-2">
         @if($prevChapter)
-            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) }}" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs sm:text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel">
+            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) }}" class="inline-flex items-center gap-2 min-h-11 px-4 sm:px-6 py-3.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs sm:text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6 6l-6-6 6-6"/>
                 </svg>
@@ -313,23 +331,57 @@
                 ← Ringkasan modul
             </a>
         @else
-            <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
+            <a href="{{ route('learn.diagnostic', $module->slug) }}" class="inline-flex items-center gap-2 min-h-11 px-4 sm:px-5 py-3 rounded-full text-xs font-bold text-nyakola-forest/70 hover:text-nyakola-forest transition hc-muted">
                 Ulangi cek awal
             </a>
         @endif
 
         @php
-            $navNext = $nextIsPrimary ? 'nyakola-btn-primary' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hover:bg-nyakola-mint font-bold hc-panel';
+            $navQuiet = 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hover:bg-nyakola-mint font-bold hc-panel';
+            $navNext = $nextIsPrimary ? 'nyakola-btn-primary' : $navQuiet;
         @endphp
-        @if($nextChapter)
-            <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
+        @if($gated)
+            @php
+                $nextLabel = 'Lanjut ke '.($nextChapter ? $unitLabel($nextChapter) : 'Evaluasi');
+                $guestFinish = $isGuest && !$nextChapter;
+            @endphp
+            <div class="ml-auto max-w-full flex items-center justify-end">
+                <x-lock-tip id="next-hint" :text="$nextGate['open'] ? '' : $nextGate['hints'][$nextGate['left']]" live="hint" x-show="!gate.open" :style="$nextGate['open'] ? 'display:none' : ''">
+                <button type="button" aria-disabled="true" aria-describedby="next-hint" data-next-locked
+                    class="inline-flex items-center gap-2.5 min-h-11 px-4 sm:px-7 py-3.5 rounded-full bg-nyakola-forest/10 border border-nyakola-forest/15 text-nyakola-forest/65 text-xs sm:text-sm font-bold cursor-not-allowed hc-panel hc-muted">
+                    <x-lock-icon />
+                    <span>{{ $nextLabel }} →</span>
+                </button>
+                </x-lock-tip>
+                <div x-show="gate.open" data-next-open @if(!$nextGate['open']) style="display:none" @endif class="flex flex-wrap items-center justify-end gap-3">
+                    @if($guestFinish)
+                        <a href="{{ route('register') }}" class="inline-flex items-center min-h-11 px-5 rounded-full text-xs sm:text-sm {{ $navQuiet }}">Daftar gratis</a>
+                        <a href="{{ route('login') }}" class="inline-flex items-center min-h-11 px-7 py-3.5 rounded-full nyakola-btn-primary text-xs sm:text-sm">Masuk untuk ikut Evaluasi →</a>
+                    @else
+                        <a href="{{ $nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : $evaluationUrl }}"
+                            :class="done ? 'nyakola-btn-primary' : @js($navQuiet)"
+                            class="inline-flex items-center gap-2.5 min-h-11 px-7 py-3.5 rounded-full text-xs sm:text-sm">
+                            <span>{{ $nextLabel }}</span> <span aria-hidden="true">→</span>
+                        </a>
+                    @endif
+                </div>
+                {{-- Pembaca layar diberi tahu saat syaratnya berubah; di layar, syaratnya ada di penjelasan gembok. --}}
+                <p role="status" class="sr-only" x-text="gate.changed ? hint : ''"></p>
+            </div>
+            @if($guestFinish)
+                <p x-show="gate.open" @if(!$nextGate['open']) style="display:none" @endif class="basis-full text-xs sm:text-sm text-nyakola-forest/80 leading-relaxed sm:text-right hc-muted">
+                    Semua topik selesai. Masuk atau daftar gratis untuk mengikuti Evaluasi dan menyimpan progresmu. Di akunmu, modul ini dimulai lagi dari Cek awal.
+                </p>
+            @endif
+        @elseif($nextChapter)
+            <a x-ref="next" href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
                 <span>Lanjut ke {{ $unitLabel($nextChapter) }}</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                 </svg>
             </a>
         @elseif($isTopic)
-            <a href="{{ $evaluationUrl }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
+            <a x-ref="next" href="{{ $evaluationUrl }}" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full {{ $navNext }} text-xs sm:text-sm">
                 <span>Lanjut ke Evaluasi</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
@@ -356,7 +408,18 @@
             readingAloud: false,
             prevUrl: @js($prevChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $prevChapter->order_index]) : null),
             nextUrl: @js($nextChapter ? route('learn.chapter', ['slug' => $module->slug, 'order' => $nextChapter->order_index]) : $afterLastUrl),
+            // Gembok tombol lanjut modul topik, dihitung server (TopicFlow::gates). null untuk modul bab dan pratinjau staf.
+            gate: @js($gated ? $nextGate + ['changed' => false] : null),
+            get done() { return !!this.gate && this.gate.mission && this.gate.left === 0; },
+            get hint() {
+                if (!this.gate.open) return this.gate.hints[this.gate.left];
+                return this.done ? @js($gated ? ($isGuest && !$nextChapter
+                    ? 'Semua topik selesai. Masuk atau daftar gratis untuk mengikuti Evaluasi.'
+                    : ($nextChapter ? $unitLabel($nextChapter) : 'Evaluasi').' sudah terbuka. Kamu siap lanjut.') : '') : '';
+            },
             initReader() {
+                // Halaman topik yang dipulihkan tombol kembali peramban dimuat ulang supaya gemboknya tidak basi.
+                if (this.gate) window.addEventListener('pageshow', (e) => { if (e.persisted) window.location.reload(); });
                 @if(auth()->check() && !($isPreviewMode ?? false))
                 setInterval(() => {
                     if (document.visibilityState === 'visible') {
@@ -372,6 +435,13 @@
                 }, 30000);
                 @endif
             },
+            // Setiap soal yang diperiksa mengurangi sisa. Setelah soal terakhir, tombol lanjut langsung terbuka tanpa muat ulang.
+            onQuizChecked() {
+                if (!this.gate) return;
+                this.gate.left = Math.max(0, this.gate.left - 1);
+                this.gate.changed = true;
+                if (this.done && this.gate.waitsOnlyHere) this.gate.open = true;
+            },
             typing() {
                 const el = document.activeElement;
                 return ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || !!el.closest('[data-quiz-item]');
@@ -382,7 +452,9 @@
                 }
             },
             goNext() {
-                if (this.nextUrl && !this.typing()) {
+                if (this.typing()) return;
+                if (this.gate && !this.gate.open) return window.dispatchEvent(new CustomEvent('nyakola-lock-tip', { detail: 'next-hint' }));
+                if (this.nextUrl) {
                     window.location.href = this.nextUrl;
                 }
             },

@@ -394,16 +394,16 @@ const DIAGNOSTIC_Q = [
     "q": "Jika 2³=8, maka log₂ 8 adalah…",
     "opts": [
       "2",
-      "3",
       "8",
+      "3",
       "4"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Logaritma mencari pangkat yang menghasilkan numerus.",
     "why": [
       "Itu basis.",
-      "",
       "Itu numerus.",
+      "",
       "2⁴=16."
     ]
   }
@@ -448,11 +448,11 @@ const LESSONS = [
     "observe": "Amati jumlah kubus pada tahap 0, 1, 2, 3 serta perbandingan hasil akhir.",
     "predQ": "Jika basis 2 dan pangkat dinaikkan satu, jumlah…",
     "predOpts": [
-      "Dikalikan 2",
       "Ditambah 2",
-      "Tidak berubah"
+      "Tidak berubah",
+      "Dikalikan 2"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Basis dua",
       "desc": "Tahapan 2⁰, 2¹, 2², 2³: 1, 2, 4, 8."
@@ -487,11 +487,11 @@ const LESSONS = [
       "hint": "Bandingkan 2⁴ dan 4². Pilih basis dan pangkat pada daftar.",
       "refQ": "Mengapa dua pasangan bisa memiliki hasil sama?",
       "refOpts": [
-        "2⁴=4²=16",
         "Basis selalu sama",
+        "2⁴=4²=16",
         "Pangkat selalu sama"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "Basis dan pangkat berbeda dapat memberi nilai sama.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -543,16 +543,16 @@ const LESSONS = [
         "q": "Nilai 16^(1/2) adalah…",
         "opts": [
           "8",
-          "256",
           "4",
+          "256",
           "2"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "Pangkat setengah berarti akar kuadrat positif.",
         "why": [
           "Pangkat 1/2 bukan mengalikan bilangan dengan setengah.",
-          "Itu 16².",
           "",
+          "Itu 16².",
           "2²=4, bukan 16."
         ]
       },
@@ -562,9 +562,9 @@ const LESSONS = [
         "level": "C4",
         "q": "Rina menulis 2³ × 3³ = 6⁶. Apa koreksinya?",
         "opts": [
-          "6⁶ benar",
-          "5³",
-          "2⁶",
+          "Sudah benar, karena pangkatnya dijumlah",
+          "5³, karena basisnya dijumlah",
+          "2⁶, karena basis 3 bisa dihapus",
           "6³, karena pangkat sama dan basis dikalikan"
         ],
         "ans": 3,
@@ -582,17 +582,17 @@ const LESSONS = [
         "level": "C4",
         "q": "Dua desain kubus: 2⁴ dan 4². Apa kesimpulannya?",
         "opts": [
-          "Jumlah sama, 16 kubus",
           "2⁴ lebih besar",
           "4² lebih besar",
+          "Jumlah sama, 16 kubus",
           "Keduanya 8"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "2⁴=16 dan 4²=16.",
         "why": [
+          "Keduanya 16.",
+          "Keduanya 16.",
           "",
-          "Keduanya 16.",
-          "Keduanya 16.",
           "Pangkat bukan basis × pangkat."
         ]
       }
@@ -637,11 +637,11 @@ const LESSONS = [
     "observe": "Amati nilai awal, rasio, nilai tiap tahap, dan nilai akhir.",
     "predQ": "Jika faktor 0,5 setiap tahap, indeks…",
     "predOpts": [
-      "Menjadi separuh tiap tahap",
       "Berkurang 0,5 tetap",
-      "Menjadi nol langsung"
+      "Menjadi nol langsung",
+      "Menjadi separuh tiap tahap"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Pertumbuhan",
       "desc": "Faktor 2, empat tahap, indeks awal 8."
@@ -676,11 +676,11 @@ const LESSONS = [
       "hint": "Hitung 8×r⁴ untuk setiap pilihan.",
       "refQ": "Mengapa faktor 1,5 sesuai?",
       "refOpts": [
-        "8×1,5⁴=40,5",
         "8+1,5×4=14",
+        "8×1,5⁴=40,5",
         "8×1,5=12"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "40,5 berada di antara 36 dan 45.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -691,17 +691,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui nilai awal sebuah indeks adalah 10 dengan faktor pengali per tahap sebesar 2. Tentukan nilai akhirnya setelah 3 tahap!",
         "opts": [
-          "80",
           "30",
           "60",
+          "80",
           "20"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "10×2³=80.",
         "why": [
-          "",
           "Mengalikan indeks dengan jumlah tahap, bukan faktor berpangkat.",
           "Model ini bukan penambahan tetap.",
+          "",
           "Itu tahap pertama."
         ]
       },
@@ -711,16 +711,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Diketahui nilai awal sebuah indeks adalah 64 dengan faktor pengali per tahap sebesar 0,5. Tentukan nilai akhirnya setelah dua tahap!",
         "opts": [
-          "32",
           "16",
+          "32",
           "0",
           "128"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "64×0,5²=16.",
         "why": [
-          "Itu setelah satu tahap.",
           "",
+          "Itu setelah satu tahap.",
           "Model tidak mencapai nol dalam dua tahap.",
           "Indeks menyusut."
         ]
@@ -732,16 +732,16 @@ const LESSONS = [
         "q": "Diketahui dua pola urutan angka, yaitu A (5, 10, 15, 20) dan B (5, 10, 20, 40). Tentukan urutan mana yang termasuk dalam kategori pertumbuhan eksponensial!",
         "opts": [
           "A karena nilainya naik",
-          "Keduanya karena suku pertama sama",
           "B, rasionya tetap 2",
+          "Keduanya karena suku pertama sama",
           "Tidak ada"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "A punya beda tetap 5; B punya rasio tetap 2.",
         "why": [
           "Naik juga dapat linear.",
-          "Awal sama tidak menentukan pola.",
           "",
+          "Awal sama tidak menentukan pola.",
           "B memenuhi rasio tetap."
         ]
       },
@@ -751,10 +751,10 @@ const LESSONS = [
         "level": "C4",
         "q": "Dua indeks awal 8. Model A faktor 1,5 dan B faktor 2. Setelah empat tahap, mana lebih besar?",
         "opts": [
-          "A karena faktor lebih kecil",
-          "Sama karena awal sama",
-          "Tidak dapat diketahui",
-          "B karena faktor per tahap lebih besar"
+          "A karena faktor per tahapnya lebih kecil",
+          "Sama karena indeks awalnya sama-sama 8",
+          "Tidak dapat diketahui dari data ini",
+          "B karena faktor per tahapnya lebih besar"
         ],
         "ans": 3,
         "exp": "8×2⁴=128 > 8×1,5⁴=40,5.",
@@ -826,11 +826,11 @@ const LESSONS = [
     "observe": "Perhatikan kurva, titik numerus dan pangkat yang bersesuaian.",
     "predQ": "Untuk numerus 16, basis 4 dibanding basis 2 memerlukan pangkat…",
     "predOpts": [
-      "Lebih kecil",
       "Lebih besar",
-      "Selalu sama"
+      "Selalu sama",
+      "Lebih kecil"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Basis dua",
       "desc": "Cari log₂ 16; ikuti titik kurva sampai numerus 16."
@@ -842,15 +842,15 @@ const LESSONS = [
     "cmpQ": "Apa kesimpulan dua uji?",
     "cmpOpts": [
       "log₂ 16=4 dan log₄ 16=2",
-      "Keduanya 16",
-      "log₂ 16=2 dan log₄ 16=4"
+      "log₂ 16=2 dan log₄ 16=4",
+      "Keduanya 16"
     ],
     "cmpAns": 0,
     "cmpExp": "2⁴=16 dan 4²=16. Basis berbeda mengubah pangkat untuk numerus sama.",
     "cmpWhy": [
       "",
-      "16 adalah numerus.",
-      "Pangkat tertukar."
+      "Pangkat tertukar.",
+      "16 adalah numerus."
     ],
     "takeaway": "Temukan pangkat yang menghasilkan nilai tertentu.",
     "mission": {
@@ -865,11 +865,11 @@ const LESSONS = [
       "hint": "Pilih kasus dengan basis 2 dan numerus 32.",
       "refQ": "Mengapa lima tahap cukup?",
       "refOpts": [
-        "2⁵=32",
         "2×5=32",
+        "2⁵=32",
         "5²=32"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "log₂ 32=5, sehingga lima kali penggandaan.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -880,16 +880,16 @@ const LESSONS = [
         "level": "C3",
         "q": "log₃ 81 bernilai…",
         "opts": [
-          "4",
           "3",
+          "4",
           "27",
           "81"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "3⁴=81.",
         "why": [
-          "",
           "3³=27.",
+          "",
           "27 bukan pangkat yang dicari.",
           "Itu numerus."
         ]
@@ -901,16 +901,16 @@ const LESSONS = [
         "q": "log₂ 4 + log₂ 8 bernilai…",
         "opts": [
           "6",
-          "5",
           "12",
+          "5",
           "32"
         ],
-        "ans": 1,
+        "ans": 2,
         "exp": "2+3=5, sama dengan log₂ 32.",
         "why": [
           "Pangkat tidak dikalikan.",
-          "",
           "4+8 bukan hasil logaritma.",
+          "",
           "32 adalah numerus gabungan, bukan hasil logaritma."
         ]
       },
@@ -922,16 +922,16 @@ const LESSONS = [
         "opts": [
           "a boleh 1",
           "b boleh 0",
-          "a > 0, a ≠ 1, b > 0",
-          "a harus 10"
+          "a harus 10",
+          "a > 0, a ≠ 1, b > 0"
         ],
-        "ans": 2,
+        "ans": 3,
         "exp": "Basis harus positif bukan 1; numerus positif.",
         "why": [
           "1 berpangkat berapa pun tetap 1.",
           "Basis positif berpangkat real tidak menghasilkan nol.",
-          "",
-          "Basis valid tidak hanya 10."
+          "Basis valid tidak hanya 10.",
+          ""
         ]
       },
       {
@@ -940,18 +940,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui dua nilai logaritma, yaitu log₂ 16 dan log₄ 16. Manakah pernyataan perbandingan yang paling tepat untuk kedua nilai tersebut?",
         "opts": [
-          "Keduanya 4",
-          "Keduanya 2",
+          "Yang pertama 4, yang kedua 2",
           "Yang pertama 2, yang kedua 4",
-          "Yang pertama 4, yang kedua 2"
+          "Keduanya 4",
+          "Keduanya 2"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "2⁴=16, 4²=16.",
         "why": [
-          "Basis berbeda menghasilkan pangkat berbeda.",
-          "2²=4.",
+          "",
           "Pangkat tertukar.",
-          ""
+          "Basis berbeda menghasilkan pangkat berbeda.",
+          "2²=4."
         ]
       },
       {
@@ -960,18 +960,18 @@ const LESSONS = [
         "level": "C4",
         "q": "8. Diketahui jumlah awal suatu unit adalah 1 dan mengalami penggandaan menjadi dua kali lipat setiap tahap. Tentukan jumlah tahap yang diperlukan untuk mencapai 32 unit!",
         "opts": [
-          "5",
           "16",
           "4",
-          "32"
+          "32",
+          "5"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "2⁵=32 atau log₂ 32=5.",
         "why": [
-          "",
           "Memperkirakan dengan membagi 32/2, bukan pangkat.",
           "2⁴=16.",
-          "Itu jumlah unit akhir."
+          "Itu jumlah unit akhir.",
+          ""
         ]
       }
     ]
@@ -985,17 +985,17 @@ const POST_Q = [
     "q": "Sederhanakan 5⁶ / 5².",
     "opts": [
       "5³",
-      "5⁴",
       "5⁸",
-      "1⁴"
+      "1⁴",
+      "5⁴"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Pangkat dikurangkan: 6−2=4.",
     "why": [
       "Pangkat tidak dibagi.",
-      "",
       "Penjumlahan digunakan ketika dikalikan.",
-      "Basis tetap 5."
+      "Basis tetap 5.",
+      ""
     ]
   },
   {
@@ -1005,16 +1005,16 @@ const POST_Q = [
     "q": "Sederhanakan (2³)².",
     "opts": [
       "2⁵",
-      "4⁶",
       "2⁶",
+      "4⁶",
       "2⁹"
     ],
-    "ans": 2,
+    "ans": 1,
     "exp": "Pangkat dikalikan: 3×2=6.",
     "why": [
       "Pangkat dijumlahkan pada perkalian basis sama, bukan pangkat bertingkat.",
-      "Basis tidak berubah.",
       "",
+      "Basis tidak berubah.",
       "3² bukan aturan pangkat bertingkat."
     ]
   },
@@ -1026,16 +1026,16 @@ const POST_Q = [
     "opts": [
       "18",
       "3",
-      "81",
-      "9"
+      "9",
+      "81"
     ],
-    "ans": 3,
+    "ans": 2,
     "exp": "Akar pangkat tiga 27 adalah 3, lalu kuadratkan menjadi 9.",
     "why": [
       "Eksponen pecahan bukan perkalian biasa.",
       "Baru akar pangkat tiga, belum kuadrat.",
-      "Tidak mengikuti akar lalu pangkat.",
-      ""
+      "",
+      "Tidak mengikuti akar lalu pangkat."
     ]
   },
   {
@@ -1086,16 +1086,16 @@ const POST_Q = [
     "opts": [
       "Cocok sebab 4×2×3=24",
       "Cocok sebab nilainya bertambah",
-      "Tidak cocok: prediksi 32",
-      "Tidak cocok sebab harus 8"
+      "Tidak cocok sebab harus 8",
+      "Tidak cocok: prediksi 32"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "4×2³=32. Data perlu diperiksa.",
     "why": [
       "Eksponen bukan perkalian faktor dengan tahap.",
       "Pertumbuhan saja belum membuktikan faktor tetap.",
-      "",
-      "8 adalah nilai tahap pertama."
+      "8 adalah nilai tahap pertama.",
+      ""
     ]
   },
   {
@@ -1104,18 +1104,18 @@ const POST_Q = [
     "level": "C3",
     "q": "log₂ 32 − log₂ 4 bernilai…",
     "opts": [
+      "3",
       "7",
       "28",
-      "8",
-      "3"
+      "8"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "5−2=3, atau log₂(32/4)=log₂ 8.",
     "why": [
+      "",
       "Ini hasil penjumlahan logaritma.",
       "Numerus tidak saling dikurangkan langsung.",
-      "8 adalah numerus hasil bagi.",
-      ""
+      "8 adalah numerus hasil bagi."
     ]
   },
   {
@@ -1124,17 +1124,17 @@ const POST_Q = [
     "level": "C3",
     "q": "log₁₀(100²) bernilai…",
     "opts": [
-      "4",
       "2",
       "10000",
+      "4",
       "20"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "2×log₁₀ 100=2×2=4.",
     "why": [
-      "",
       "Belum memasukkan pangkat luar.",
       "Itu numerus, bukan logaritma.",
+      "",
       "Pangkat bukan dikali basis."
     ]
   },
@@ -1144,18 +1144,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Perhatikan persamaan log₁ 8=3 yang ditulis oleh seorang siswa. Jelaskan alasan matematis mengapa bentuk logaritma tersebut tidak terdefinisi (salah)!",
     "opts": [
-      "Numerus 8 negatif",
-      "Basis 1 tidak valid dan 1³=1, bukan 8",
-      "Pangkat 3 dilarang",
-      "Semua log hanya basis 10"
+      "Numerus 8 bernilai negatif, jadi tidak sah",
+      "Pangkat 3 dilarang dalam bentuk logaritma",
+      "Semua logaritma harus memakai basis 10",
+      "Basis 1 tidak sah, sebab 1³ = 1, bukan 8"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Pangkat 1 tidak dapat menghasilkan numerus berbeda secara unik.",
     "why": [
       "8 positif.",
-      "",
       "Pangkat 3 boleh untuk basis yang valid.",
-      "Basis positif bukan 1 valid."
+      "Basis positif bukan 1 valid.",
+      ""
     ]
   },
   {
@@ -1164,17 +1164,17 @@ const POST_Q = [
     "level": "C5",
     "q": "Diketahui pertumbuhan unit dimulai dari angka 1 dan berlipat ganda tiap tahap untuk mencapai target minimal 20 unit. Untuk menentukan jumlah tahap yang dibutuhkan, seorang siswa menghitung log₂20≈4,32 dan membulatkannya menjadi 4 tahap. Mengapa pembulatan tersebut keliru?",
     "opts": [
+      "Butuh 5 tahap penuh, karena 2⁴=16<20",
       "4 cukup karena paling dekat",
       "3 cukup",
-      "Butuh 5 tahap penuh, karena 2⁴=16<20",
       "20 tahap wajib"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Jumlah tahap bulat harus dibulatkan ke atas untuk mencapai ambang.",
     "why": [
+      "",
       "16 belum memenuhi target.",
       "2³=8.",
-      "",
       "20 adalah target unit, bukan tahap."
     ]
   }

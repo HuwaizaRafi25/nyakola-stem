@@ -52,15 +52,16 @@ class NyakolaFullSystemTest extends TestCase
         $this->post('/auth/demo/siswa_baru');
         $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
         // Modul bab (native) yang tersisa: E12-01. Pilih pengecoh pertama yang membawa tag miskonsepsi.
-        $q1 = DiagnosticQuestion::where('module_id', $native->id)->orderBy('order_index')->get()
+        $q1 = $native->phaseQuestions('pre')->get()
             ->first(fn ($q) => collect($q->options_json)->whereNotNull('misconception_tag')->isNotEmpty());
         $wrong = collect($q1->options_json)->whereNotNull('misconception_tag')->first();
         $emailsBefore = EmailLog::count();
 
+        $questions = $native->phaseQuestions('pre')->get();
         $res = $this->postJson("/modul/{$native->slug}/cek", [
             'phase' => 'pre',
-            'answers' => [$q1->id => $wrong['key']],
-            'confidences' => [$q1->id => 'high'],
+            'answers' => [$q1->id => $wrong['key']] + $questions->pluck('correct_option', 'id')->all(),
+            'confidences' => $questions->mapWithKeys(fn ($q) => [$q->id => 'high'])->all(),
         ]);
 
         $res->assertStatus(200)

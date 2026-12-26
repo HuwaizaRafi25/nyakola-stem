@@ -299,11 +299,11 @@ const SHORT = [
 ];
 
 const DIAGNOSTIC_Q = [
-  {id:'D1',concept:'B3-kelajuan',q:'Manakah perbedaan utama antara KELAJUAN dan KECEPATAN?',opts:['Kelajuan punya arah, kecepatan tidak','Kecepatan punya arah (vektor), kelajuan tidak (skalar)','Keduanya selalu bernilai negatif','Kelajuan bersatuan kg'],ans:1,exp:'Kelajuan rata-rata = jarak ÷ waktu (skalar). Kecepatan rata-rata = perpindahan ÷ waktu (vektor, punya arah).',why:['Kebalikannya.','','Keduanya bernilai positif untuk gerak maju; hanya kecepatan yang bisa negatif karena arah.','Keduanya bersatuan m/s.']},
-  {id:'D2',concept:'B3-glb',q:'Sebuah sepeda melaju lurus dengan kecepatan konstan 5 m/s selama 4 detik. Berapa jarak yang ditempuh?',opts:['9 m','1,25 m','20 m','40 m'],ans:2,exp:'Pada GLB: x = v × t = 5 × 4 = 20 m.',why:['Bukan dijumlahkan.','Bukan dibagi.','','Itu 2 × 20 m.']},
+  {id:'D1',concept:'B3-kelajuan',q:'Manakah perbedaan utama antara KELAJUAN dan KECEPATAN?',opts:["Kelajuan punya arah, sedangkan kecepatan tidak","Kelajuan dan kecepatan selalu bernilai negatif","Kelajuan bersatuan kg, kecepatan bersatuan m/s","Kecepatan punya arah (vektor), kelajuan tidak (skalar)"],ans:3,exp:'Kelajuan rata-rata = jarak ÷ waktu (skalar). Kecepatan rata-rata = perpindahan ÷ waktu (vektor, punya arah).',why:['Kebalikannya.','Keduanya bernilai positif untuk gerak maju; hanya kecepatan yang bisa negatif karena arah.','Keduanya bersatuan m/s.','']},
+  {id:'D2',concept:'B3-glb',q:'Sebuah sepeda melaju lurus dengan kecepatan konstan 5 m/s selama 4 detik. Berapa jarak yang ditempuh?',opts:['9 m','1,25 m','40 m','20 m'],ans:3,exp:'Pada GLB: x = v × t = 5 × 4 = 20 m.',why:['Bukan dijumlahkan.','Bukan dibagi.','Itu 2 × 20 m.','']},
   {id:'D3',concept:'B3-grafik',q:'Bagaimana bentuk grafik posisi terhadap waktu (x–t) untuk benda yang bergerak lurus BERATURAN (GLB)?',opts:['Garis mendatar di nol','Garis lurus miring','Kurva melengkung parabola','Garis vertikal'],ans:1,exp:'Karena tiap detik posisi bertambah sama besar, grafik x–t berupa garis lurus miring yang kemiringannya adalah kecepatan (v).',why:['Garis mendatar x–t artinya benda diam (tidak berpindah).','','Parabola adalah ciri GLBB (ada percepatan).','Garis vertikal tidak mungkin secara fisika.']},
   {id:'D4',concept:'B3-glbb',q:'Mobil mulai bergerak dari diam (v₀ = 0) dengan percepatan tetap 2 m/s². Berapa kecepatannya setelah 3 detik?',opts:['2 m/s','5 m/s','6 m/s','9 m/s'],ans:2,exp:'v = v₀ + a × t = 0 + (2 × 3) = 6 m/s.',why:['Itu kecepatannya di detik ke-1.','Bukan penjumlahan.','','Itu 3².']},
-  {id:'D5',concept:'B3-glbb',q:'Apa arti percepatan a = 3 m/s² pada gerak sebuah skuter?',opts:['Jarak skuter selalu 3 m tiap detik','Kecepatan skuter bertambah 3 m/s setiap 1 detik','Skuter berhenti di detik ke-3','Massa skuter 3 kg'],ans:1,exp:'Percepatan mengukur laju perubahan kecepatan tiap detik: 3 m/s² artinya 0 → 3 → 6 → 9 m/s tiap detik.',why:['Jarak yang sama tiap detik adalah GLB (a = 0).','','Tidak berarti berhenti.','Percepatan tidak mengukur massa.']}
+  {id:'D5',concept:'B3-glbb',q:'Apa arti percepatan a = 3 m/s² pada gerak sebuah skuter?',opts:["Kecepatan skuter bertambah 3 m/s setiap 1 detik","Jarak skuter selalu bertambah 3 m setiap 1 detik","Skuter berhenti tepat pada detik ke-3","Massa skuter bertambah 3 kg setiap 1 detik"],ans:0,exp:'Percepatan mengukur laju perubahan kecepatan tiap detik: 3 m/s² artinya 0 → 3 → 6 → 9 m/s tiap detik.',why:['','Jarak yang sama tiap detik adalah GLB (a = 0).','Tidak berarti berhenti.','Percepatan tidak mengukur massa.']}
 ];
 
 const LESSONS = [
@@ -347,7 +347,7 @@ const LESSONS = [
     testA:{title:'Uji A — Lurus 0 → +60 m (10 s)',desc:'Tidak berbalik arah sama sekali.',result:'Jarak 60 m, perpindahan +60 m → <b>Kelajuan = Kecepatan = 6 m/s</b>.'},
     testB:{title:'Uji B — Pergi +60 m lalu balik ke +20 m (20 s)',desc:'Berbalik arah sejauh 40 m di paruh kedua waktu.',result:'Jarak 100 m (<b>kelajuan 5 m/s</b>), perpindahan +20 m (<b>kecepatan +1 m/s</b>).'},
     cmpQ:'Mengapa kecepatan rata-rata Uji B (1 m/s) jauh lebih kecil daripada kelajuannya (5 m/s)?',
-    cmpOpts:['Karena kecepatan dihitung dari perpindahan (+20 m), bukan jarak total (100 m)','Karena jam berhenti di tengah jalan','Karena tidak ada satuan waktu'],cmpAns:0,
+    cmpOpts:["Karena kecepatan dihitung dari perpindahan (+20 m), bukan jarak total (100 m)","Karena jam berhenti di tengah jalan, sehingga waktunya jadi lebih singkat","Karena kecepatan rata-rata dihitung tanpa memakai satuan waktu"],cmpAns:0,
     cmpExp:'Saat berbalik arah, sebagian perpindahan saling meniadakan (60 − 40 = +20 m), sedangkan jarak tetap bertambah (60 + 40 = 100 m).',
     cmpWhy:['','Waktu tetap berjalan sampai 20 s.','Keduanya sama-sama dibagi 20 s.'],
     takeaway:'Kelajuan rata-rata memakai total jarak; kecepatan rata-rata memakai perpindahan lurus dari start ke finis.',
@@ -362,10 +362,10 @@ const LESSONS = [
       refAns:2,refExp:'Bara: Karena perpindahanmu 0 m, kecepatan rata-ratanya 0 ÷ 40 = 0 m/s (walau kelajuan rata-ratamu tetap 4 m/s!).'
     },
     quiz:[
-      {id:'B3T0-Q1',q:'Sebuah motor melaju lurus 120 m ke timur dalam 6 detik tanpa berbalik. Berapa kecepatan rata-ratanya?',opts:['20 m/s ke timur','60 m/s ke timur','126 m/s ke timur','2 m/s ke timur'],ans:0,exp:'v̄ = 120 ÷ 6 = 20 m/s ke timur.',why:['','Salah bagi.','Jangan dijumlah.','Kurang nol.']},
-      {id:'B3T0-Q2',q:'Atlet berenang 50 m pergi dan 50 m balik (kembali ke start) dalam 50 s. Berapa kelajuan dan kecepatan rata-ratanya?',opts:['Kelajuan 2 m/s, kecepatan 0 m/s','Keduanya 2 m/s','Keduanya 0 m/s','Kelajuan 0 m/s, kecepatan 2 m/s'],ans:0,exp:'Jarak 100 m → kelajuan 100÷50 = 2 m/s. Perpindahan 0 m → kecepatan 0 m/s.',why:['','Kembali ke start membuat perpindahan 0.','Jarak tetap 100 m.','Tertukar.']},
-      {id:'B3T0-Q3',q:'Kapan besar kelajuan rata-rata SELALU sama dengan besar kecepatan rata-rata?',opts:['Saat benda diam atau melaju lurus tanpa berbalik arah','Saat benda bergerak melingkar','Saat benda mundur lalu maju','Setiap saat'],ans:0,exp:'Saat benda lurus tanpa berbalik, nilai jarak = |perpindahan|.',why:['','Gerak melingkar membuat jarak > perpindahan.','Berbalik arah membuat jarak > perpindahan.','Tidak berlaku jika lintasan berbelok/berbalik.']},
-      {id:'B3T0-Q4',q:'Pejalan kaki berpindah dari posisi x₁ = +10 m ke x₂ = +34 m dalam 8 s. Berapa kecepatan rata-ratanya?',opts:['4,25 m/s','3 m/s','5,5 m/s','24 m/s'],ans:1,exp:'Δx = 34 − 10 = +24 m → v̄ = 24 ÷ 8 = +3 m/s.',why:['Bukan 34 ÷ 8.','','Jangan dijumlahkan 34+10.','24 m adalah perpindahannya, belum dibagi waktu.']},
+      {id:'B3T0-Q1',q:'Sebuah motor melaju lurus 120 m ke timur dalam 6 detik tanpa berbalik. Berapa kecepatan rata-ratanya?',opts:['60 m/s ke timur','126 m/s ke timur','2 m/s ke timur','20 m/s ke timur'],ans:3,exp:'v̄ = 120 ÷ 6 = 20 m/s ke timur.',why:['Salah bagi.','Jangan dijumlah.','Kurang nol.','']},
+      {id:'B3T0-Q2',q:'Atlet berenang 50 m pergi dan 50 m balik (kembali ke start) dalam 50 s. Berapa kelajuan dan kecepatan rata-ratanya?',opts:['Keduanya 2 m/s','Keduanya 0 m/s','Kelajuan 2 m/s, kecepatan 0 m/s','Kelajuan 0 m/s, kecepatan 2 m/s'],ans:2,exp:'Jarak 100 m → kelajuan 100÷50 = 2 m/s. Perpindahan 0 m → kecepatan 0 m/s.',why:['Kembali ke start membuat perpindahan 0.','Jarak tetap 100 m.','','Tertukar.']},
+      {id:'B3T0-Q3',q:'Kapan besar kelajuan rata-rata SELALU sama dengan besar kecepatan rata-rata?',opts:["Saat bergerak melingkar dengan laju yang tetap","Saat benda diam atau melaju lurus tanpa berbalik arah","Saat bergerak mundur lalu maju ke titik awal","Setiap saat, apa pun bentuk lintasannya"],ans:1,exp:'Saat benda lurus tanpa berbalik, nilai jarak = |perpindahan|.',why:['Gerak melingkar membuat jarak > perpindahan.','','Berbalik arah membuat jarak > perpindahan.','Tidak berlaku jika lintasan berbelok/berbalik.']},
+      {id:'B3T0-Q4',q:'Pejalan kaki berpindah dari posisi x₁ = +10 m ke x₂ = +34 m dalam 8 s. Berapa kecepatan rata-ratanya?',opts:['3 m/s','4,25 m/s','5,5 m/s','24 m/s'],ans:0,exp:'Δx = 34 − 10 = +24 m → v̄ = 24 ÷ 8 = +3 m/s.',why:['','Bukan 34 ÷ 8.','Jangan dijumlahkan 34+10.','24 m adalah perpindahannya, belum dibagi waktu.']},
       {id:'B3T0-Q5',q:'Mobil bergerak lurus dengan kelajuan 15 m/s. Berapa jarak yang ditempuh dalam 10 s?',opts:['1,5 m','25 m','150 m','1.500 m'],ans:2,exp:'s = v × t = 15 × 10 = 150 m.',why:['Bukan dibagi.','Bukan dijumlah.','','Terlalu besar 10×.']}
     ]
   },
@@ -408,13 +408,13 @@ const LESSONS = [
     story:'Dua pengendara sepeda melaju lurus berkecepatan konstan selama <b>5 detik</b>: satu santai (<b>2 m/s</b>) dan satu lebih cepat (<b>4 m/s</b>). Bandingkan jarak dan kemiringan grafik <b>x–t</b>!',
     observe:'Amati jarak tempuh tiap detik, garis grafik <b>x–t</b> (miring lurus), dan garis grafik <b>v–t</b> (datar).',
     predQ:'Saat kecepatan GLB digandakan dari 2 m/s menjadi 4 m/s dalam waktu 5 s, jarak tempuhnya menjadi...',
-    predOpts:['Tetap 10 m','Dua kali lipat (20 m)','Empat kali lipat (40 m)'],predAns:1,
+    predOpts:['Dua kali lipat (20 m)','Tetap 10 m','Empat kali lipat (40 m)'],predAns:0,
     testA:{title:'Uji A — v = 2 m/s, t = 5 s',desc:'Melaju konstan 2 m/s selama 5 detik.',result:'x = 2 × 5 = <b>10 m</b> (grafik x–t landai).'},
     testB:{title:'Uji B — v = 4 m/s, t = 5 s',desc:'Melaju konstan 4 m/s selama 5 detik.',result:'x = 4 × 5 = <b>20 m</b> (grafik x–t 2× lebih curam!).'},
     cmpQ:'Mengapa garis grafik x–t pada Uji B lebih curam dibanding Uji A?',
-    cmpOpts:['Karena pada waktu yang sama, posisi berubah 2× lebih jauh (v lebih besar)','Karena grafiknya bukan GLB','Karena waktu Uji B lebih pendek'],cmpAns:0,
+    cmpOpts:["Karena benda pada Uji B dipercepat, jadi bukan GLB","Karena waktu Uji B lebih pendek daripada waktu Uji A","Karena posisinya berubah 2× lebih jauh tiap detik"],cmpAns:2,
     cmpExp:'Kemiringan (gradien) grafik x–t = Δx ÷ Δt = kecepatan (v). Jadi v = 4 m/s membuat garis lurus 2× lebih curam dari v = 2 m/s.',
-    cmpWhy:['','Keduanya GLB karena kedua grafiknya garis lurus.','Keduanya berlangsung 5 detik.'],
+    cmpWhy:['Keduanya GLB karena kedua grafiknya garis lurus.','Keduanya berlangsung 5 detik.',''],
     takeaway:'Pada GLB, x = v × t, grafik x–t lurus miring, dan grafik v–t mendatar di nilai kecepatan.',
     mission:{
       title:'Misi II — Tiba Tepat di Halte 24 m',
@@ -427,10 +427,10 @@ const LESSONS = [
       refAns:1,refExp:'Bara: v = 24 ÷ 4 = 6 m/s. Waktu lebih singkat menuntut kecepatan lebih besar.'
     },
     quiz:[
-      {id:'B3T1-Q1',q:'Pada grafik v–t, tampak garis lurus mendatar di angka 8 m/s dari t = 0 sampai t = 5 s. Artinya...',opts:['Benda diam di posisi 8 m','Benda bergerak konstan 8 m/s sejauh 40 m','Benda dipercepat 8 m/s²','Benda melambat'],ans:1,exp:'Garis datar v–t = GLB. Luas di bawah grafik = 8 × 5 = 40 m.',why:['Garis datar di v–t ≠ diam (kecuali di v=0).','','Tidak ada percepatan pada garis datar v–t.','Kecepatan tidak turun.']},
-      {id:'B3T1-Q2',q:'Mobil GLB mulai dari x₀ = 10 m dengan v = 5 m/s. Di mana posisinya setelah 6 detik?',opts:['30 m','40 m','60 m','15 m'],ans:1,exp:'x = x₀ + v × t = 10 + (5 × 6) = 40 m.',why:['30 m melupakan posisi awal 10 m.','','Bukan 60 m.','Salah kali.']},
-      {id:'B3T1-Q3',q:'Dalam GLB, nilai percepatan (a) benda selalu...',opts:['Berubah-ubah','Positif besar','Nol (0 m/s²)','Negatif'],ans:2,exp:'Kecepatan tidak berubah → perubahan kecepatan nol → a = 0 m/s².',why:['Jika berubah bukan GLB.','Positif artinya makin cepat (GLBB).','','Negatif artinya melambat.']},
-      {id:'B3T1-Q4',q:'Grafik x–t benda A lebih curam daripada benda B (keduanya lurus). Artinya...',opts:['Kecepatan A lebih besar dari B','Kecepatan B lebih besar dari A','Keduanya diam','Benda A mengalami percepatan'],ans:0,exp:'Gradien grafik x–t menunjukkan besar kecepatan (v). Makin curam = makin cepat.',why:['','Terbalik.','Keduanya bergerak lurus.','Garis lurus x–t berarti GLB (a = 0).']},
+      {id:'B3T1-Q1',q:'Pada grafik v–t, tampak garis lurus mendatar di angka 8 m/s dari t = 0 sampai t = 5 s. Artinya...',opts:["Benda melaju tetap 8 m/s sejauh 40 m","Benda diam di posisi 8 m selama 5 s","Benda dipercepat 8 m/s² sampai 40 m/s","Benda melambat dari 8 m/s sampai berhenti"],ans:0,exp:'Garis datar v–t = GLB. Luas di bawah grafik = 8 × 5 = 40 m.',why:['','Garis datar di v–t ≠ diam (kecuali di v=0).','Tidak ada percepatan pada garis datar v–t.','Kecepatan tidak turun.']},
+      {id:'B3T1-Q2',q:'Mobil GLB mulai dari x₀ = 10 m dengan v = 5 m/s. Di mana posisinya setelah 6 detik?',opts:['30 m','60 m','15 m','40 m'],ans:3,exp:'x = x₀ + v × t = 10 + (5 × 6) = 40 m.',why:['30 m melupakan posisi awal 10 m.','Bukan 60 m.','Salah kali.','']},
+      {id:'B3T1-Q3',q:'Dalam GLB, nilai percepatan (a) benda selalu...',opts:['Berubah-ubah','Nol (0 m/s²)','Positif besar','Negatif'],ans:1,exp:'Kecepatan tidak berubah → perubahan kecepatan nol → a = 0 m/s².',why:['Jika berubah bukan GLB.','','Positif artinya makin cepat (GLBB).','Negatif artinya melambat.']},
+      {id:'B3T1-Q4',q:'Grafik x–t benda A lebih curam daripada benda B (keduanya lurus). Artinya...',opts:['Kecepatan B lebih besar dari A','Benda A mengalami percepatan','Kecepatan A lebih besar dari B','Keduanya diam'],ans:2,exp:'Gradien grafik x–t menunjukkan besar kecepatan (v). Makin curam = makin cepat.',why:['Terbalik.','Garis lurus x–t berarti GLB (a = 0).','','Keduanya bergerak lurus.']},
       {id:'B3T1-Q5',q:'Kereta melaju konstan 20 m/s. Berapa waktu yang diperlukan untuk menempuh 300 m?',opts:['10 s','15 s','20 s','60 s'],ans:1,exp:'t = x ÷ v = 300 ÷ 20 = 15 s.',why:['10 s hanya 200 m.','','20 s = 400 m.','60 s terlalu lama.']}
     ]
   },
@@ -477,9 +477,9 @@ const LESSONS = [
     testA:{title:'Uji A — a = 2 m/s², t = 4 s',desc:'Mulai dari diam dengan percepatan 2 m/s².',result:'<b>v = 8 m/s</b> · <b>x = 16 m</b>.'},
     testB:{title:'Uji B — a = 4 m/s², t = 4 s',desc:'Percepatan digandakan menjadi 4 m/s² selama 4 detik.',result:'<b>v = 16 m/s</b> · <b>x = 32 m</b>.'},
     cmpQ:'Mengapa jarak antartitik tiap detik pada simulasi GLBB terlihat makin renggang?',
-    cmpOpts:['Karena kecepatan terus bertambah setiap detik sehingga jarak tempuh per detik makin panjang','Karena waktu melambat','Karena percepatan turun ke nol'],cmpAns:0,
+    cmpOpts:["Karena waktu berjalan lebih lambat di akhir gerak","Karena percepatannya terus turun sampai menjadi nol","Karena kecepatannya terus bertambah setiap detik"],cmpAns:2,
     cmpExp:'Di detik 1 (a=2): maju 1 m; detik 2: +3 m; detik 3: +5 m; detik 4: +7 m. Total 16 m!',
-    cmpWhy:['','Selang waktu antar titik sama persis (1 detik).','Percepatan tetap konstan 2 atau 4 m/s².'],
+    cmpWhy:['Selang waktu antar titik sama persis (1 detik).','Percepatan tetap konstan 2 atau 4 m/s².',''],
     takeaway:'Pada GLBB dari diam, v = a·t dan x = ½·a·t² — kecepatan tumbuh lurus, jarak tumbuh kuadrat (parabola).',
     mission:{
       title:'Misi III — Kecepatan Tepat 12 m/s di Detik ke-4',
@@ -488,13 +488,13 @@ const LESSONS = [
       hint:'Gunakan v = a × t → maka a = 12 ÷ 4.',
       success:'Tepat! a = 3 m/s² menghasilkan v = 12 m/s dan jarak tempuh x = ½ × 3 × 16 = 24 m dalam 4 s!',
       refQ:'Jika waktu diperpanjang jadi 8 detik (2× lipat) dengan a tetap 3 m/s², berapa jarak tempuhnya?',
-      refOpts:['48 m (2× lipat)','96 m (4× lipat karena t²)','24 m'],
-      refAns:1,refExp:'Bara: Karena x = ½ a t², menggandakan waktu t membuat jarak naik menjadi 2² = 4× lipat (½ × 3 × 64 = 96 m)!'
+      refOpts:["96 m (4× lipat karena t²)","48 m (2× lipat karena t)","24 m (tetap karena a sama)"],
+      refAns:0,refExp:'Bara: Karena x = ½ a t², menggandakan waktu t membuat jarak naik menjadi 2² = 4× lipat (½ × 3 × 64 = 96 m)!'
     },
     quiz:[
       {id:'B3T2-Q1',q:'Benda dari diam dipercepat konstan 4 m/s² selama 3 s. Berapa jarak tempuhnya?',opts:['12 m','18 m','24 m','36 m'],ans:1,exp:'x = ½ × a × t² = ½ × 4 × 9 = 18 m.',why:['12 m adalah kecepatannya (4×3), bukan jarak.','','Bukan 24 m.','36 m lupa faktor ½.']},
       {id:'B3T2-Q2',q:'Pada grafik v–t, garis lurus miring naik dari (0,0) ke (5 s, 20 m/s). Berapa percepatan benda?',opts:['2 m/s²','4 m/s²','10 m/s²','100 m/s²'],ans:1,exp:'a = Δv ÷ Δt = (20 − 0) ÷ 5 = 4 m/s².',why:['Kurang tepat.','','Bukan 10.','Bukan dikali.']},
-      {id:'B3T2-Q3',q:'Dari soal sebelumnya — garis v–t dari (0,0) ke (5 s, 20 m/s) — berapa jarak tempuhnya (luas segitiga)?',opts:['20 m','50 m','100 m','25 m'],ans:1,exp:'Luas segitiga = ½ × alas × tinggi = ½ × 5 × 20 = 50 m.',why:['20 adalah kecepatannya.','','100 m lupa faktor ½.','Salah kali.']},
+      {id:'B3T2-Q3',q:'Dari soal sebelumnya — garis v–t dari (0,0) ke (5 s, 20 m/s) — berapa jarak tempuhnya (luas segitiga)?',opts:['20 m','100 m','25 m','50 m'],ans:3,exp:'Luas segitiga = ½ × alas × tinggi = ½ × 5 × 20 = 50 m.',why:['20 adalah kecepatannya.','100 m lupa faktor ½.','Salah kali.','']},
       {id:'B3T2-Q4',q:'Sebuah mobil melaju 12 m/s lalu direm konstan hingga berhenti dalam 4 detik. Berapa perlambatannya?',opts:['−3 m/s²','−4 m/s²','−8 m/s²','−48 m/s²'],ans:0,exp:'a = (0 − 12) ÷ 4 = −3 m/s².',why:['','Salah bagi.','Jangan dikurang.','Jangan dikali.']},
       {id:'B3T2-Q5',q:'Jejak tetesan oli dari mobil yang bergerak ke kanan tampak makin renggang. Artinya mobil sedang...',opts:['Diam','GLB (kecepatan tetap)','GLBB dipercepat','GLBB diperlambat'],ans:2,exp:'Jarak yang makin lebar pada selang waktu sama menunjukkan kecepatan makin besar (dipercepat).',why:['Kalau diam menetes di satu titik.','GLB berjarak sama rata.','','Diperlambat justru makin rapat.']}
     ]
@@ -502,16 +502,16 @@ const LESSONS = [
 ];
 
 const POST_Q = [
-  {id:'P1',concept:'B3-kelajuan',q:'Seorang pelari menempuh 40 m utara lalu 30 m selatan dalam 10 s. Berapa kelajuan rata-ratanya?',opts:['1 m/s','7 m/s','10 m/s','4 m/s'],ans:1,exp:'Total jarak = 40 + 30 = 70 m → kelajuan = 70 ÷ 10 = 7 m/s.',why:['1 m/s adalah kecepatan rata-ratanya.','','Salah jumlah.','Hanya melihat utara.']},
-  {id:'P2',concept:'B3-kelajuan',q:'Dari soal di atas (40 m utara lalu 30 m selatan dalam 10 s), berapa kecepatan rata-ratanya?',opts:['7 m/s utara','1 m/s utara','1 m/s selatan','10 m/s utara'],ans:1,exp:'Perpindahan = +40 − 30 = +10 m (utara) → kecepatan = +10 ÷ 10 = +1 m/s ke utara.',why:['7 m/s adalah kelajuannya.','','Arah utara lebih besar.','Belum dibagi 10 s.']},
+  {id:'P1',concept:'B3-kelajuan',q:'Seorang pelari menempuh 40 m utara lalu 30 m selatan dalam 10 s. Berapa kelajuan rata-ratanya?',opts:['7 m/s','1 m/s','10 m/s','4 m/s'],ans:0,exp:'Total jarak = 40 + 30 = 70 m → kelajuan = 70 ÷ 10 = 7 m/s.',why:['','1 m/s adalah kecepatan rata-ratanya.','Salah jumlah.','Hanya melihat utara.']},
+  {id:'P2',concept:'B3-kelajuan',q:'Dari soal di atas (40 m utara lalu 30 m selatan dalam 10 s), berapa kecepatan rata-ratanya?',opts:['7 m/s utara','1 m/s selatan','10 m/s utara','1 m/s utara'],ans:3,exp:'Perpindahan = +40 − 30 = +10 m (utara) → kecepatan = +10 ÷ 10 = +1 m/s ke utara.',why:['7 m/s adalah kelajuannya.','Arah utara lebih besar.','Belum dibagi 10 s.','']},
   {id:'P3',concept:'B3-glb',q:'Sepeda melaju GLB dengan kecepatan 6 m/s. Jarak yang ditempuh dalam 10 s adalah...',opts:['16 m','30 m','60 m','120 m'],ans:2,exp:'x = v × t = 6 × 10 = 60 m.',why:['Jangan dijumlah.','Itu untuk ½at².','','Terlalu besar 2×.']},
   {id:'P4',concept:'B3-grafik',q:'Pada grafik x–t, tampak garis lurus mendatar di x = 12 m dari t = 0 sampai t = 5 s. Artinya...',opts:['Benda GLB 12 m/s','Benda diam di posisi 12 m','Benda dipercepat','Benda mundur'],ans:1,exp:'Posisi tidak berubah sepanjang waktu → benda diam di 12 m.',why:['Itu jika garis datar di grafik v–t, bukan x–t.','','Tidak ada gerak.','Posisi tetap 12 m.']},
   {id:'P5',concept:'B3-glb',q:'Bus melaju konstan 25 m/s. Berapa waktu yang dibutuhkan untuk menempuh 500 m?',opts:['10 s','20 s','25 s','50 s'],ans:1,exp:'t = 500 ÷ 25 = 20 s.',why:['10 s = 250 m.','','25 s = 625 m.','Terlalu lama.']},
   {id:'P6',concept:'B3-glbb',q:'Motor dari diam mengalami percepatan 5 m/s². Berapa kecepatannya di detik ke-3?',opts:['5 m/s','8 m/s','15 m/s','22,5 m/s'],ans:2,exp:'v = 0 + 5 × 3 = 15 m/s.',why:['Itu di detik ke-1.','Bukan dijumlah.','','22,5 m adalah jarak tempuhnya.']},
-  {id:'P7',concept:'B3-glbb',q:'Dari soal sebelumnya (v₀ = 0, a = 5 m/s², t = 3 s), berapa jarak yang ditempuh?',opts:['15 m','22,5 m','45 m','7,5 m'],ans:1,exp:'x = ½ × 5 × 3² = ½ × 45 = 22,5 m.',why:['15 m adalah kecepatan akhir.','','45 m lupa faktor ½.','Salah pangkat.']},
-  {id:'P8',concept:'B3-grafik',q:'Bentuk grafik posisi–waktu (x–t) untuk gerak dipercepat beraturan (GLBB) adalah...',opts:['Garis mendatar','Garis lurus miring','Kurva melengkung (parabola)','Titik tunggal'],ans:2,exp:'Karena x mengandung t², bentuk grafik x–t adalah parabola.',why:['Diam.','GLB.','','Tidak menggambarkan gerak sepanjang waktu.']},
+  {id:'P7',concept:'B3-glbb',q:'Dari soal sebelumnya (v₀ = 0, a = 5 m/s², t = 3 s), berapa jarak yang ditempuh?',opts:['15 m','45 m','7,5 m','22,5 m'],ans:3,exp:'x = ½ × 5 × 3² = ½ × 45 = 22,5 m.',why:['15 m adalah kecepatan akhir.','45 m lupa faktor ½.','Salah pangkat.','']},
+  {id:'P8',concept:'B3-grafik',q:'Bentuk grafik posisi–waktu (x–t) untuk gerak dipercepat beraturan (GLBB) adalah...',opts:['Kurva melengkung (parabola)','Garis mendatar','Garis lurus miring','Titik tunggal'],ans:0,exp:'Karena x mengandung t², bentuk grafik x–t adalah parabola.',why:['','Diam.','GLB.','Tidak menggambarkan gerak sepanjang waktu.']},
   {id:'P9',concept:'B3-glbb',q:'Mobil melaju 10 m/s lalu dipercepat 2 m/s² selama 5 s. Berapa kecepatan akhirnya?',opts:['12 m/s','15 m/s','20 m/s','25 m/s'],ans:2,exp:'v = v₀ + a·t = 10 + (2 × 5) = 20 m/s.',why:['Lupa mengalikan 2 × 5.','Salah hitung.','','Bukan 25 m/s.']},
-  {id:'P10',concept:'B3-glbb',q:'Jejak titik gerak suatu benda makin lama makin RAPAT. Artinya benda mengalami...',opts:['GLB','GLBB dipercepat','GLBB diperlambat','Gerak konstan'],ans:2,exp:'Jarak yang ditempuh tiap detik makin pendek → kecepatan berkurang (diperlambat).',why:['GLB berjarak sama rata.','Dipercepat justru makin renggang.','','Sama dengan GLB.']}
+  {id:'P10',concept:'B3-glbb',q:'Jejak titik gerak suatu benda makin lama makin RAPAT. Artinya benda mengalami...',opts:['GLBB diperlambat','GLB','GLBB dipercepat','Gerak konstan'],ans:0,exp:'Jarak yang ditempuh tiap detik makin pendek → kecepatan berkurang (diperlambat).',why:['','GLB berjarak sama rata.','Dipercepat justru makin renggang.','Sama dengan GLB.']}
 ];
 
 const ARU_SCRIPTS = [

@@ -328,17 +328,17 @@ const DIAGNOSTIC_Q = [
     "concept": "T1-mekanisme",
     "q": "Batang yang bergerak maju-mundur secara berulang menunjukkan…",
     "opts": [
+      "Gerak bolak-balik",
       "Gerak satu arah",
       "Rotasi murni",
-      "Gerak bolak-balik",
       "Diam tetap"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Posisi bergerak ke dua arah secara berganti.",
     "why": [
+      "",
       "Gerak kembali ke posisi awal.",
       "Batang tidak berputar terhadap poros.",
-      "",
       "Posisi berubah."
     ]
   },
@@ -347,9 +347,9 @@ const DIAGNOSTIC_Q = [
     "concept": "T2-transmisi",
     "q": "Dua roda gigi luar bersinggungan langsung. Jika roda pertama searah jarum jam, roda kedua…",
     "opts": [
-      "Searah",
-      "Selalu diam",
-      "Berubah acak",
+      "Searah jarum jam juga",
+      "Selalu diam di tempat",
+      "Berubah arah secara acak",
       "Berlawanan arah jarum jam"
     ],
     "ans": 3,
@@ -366,17 +366,17 @@ const DIAGNOSTIC_Q = [
     "concept": "T2-rasio",
     "q": "Roda gigi kecil menggerakkan roda gigi luar lebih besar. Kecepatan keluaran biasanya…",
     "opts": [
-      "Lebih rendah",
       "Lebih tinggi",
       "Selalu sama",
+      "Lebih rendah",
       "Nol"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "Gigi keluaran lebih banyak membutuhkan lebih banyak gigi lewat untuk satu putaran.",
     "why": [
-      "",
       "Rasio terbalik.",
       "Jumlah gigi berbeda.",
+      "",
       "Roda tetap digerakkan."
     ]
   },
@@ -385,10 +385,10 @@ const DIAGNOSTIC_Q = [
     "concept": "T3-sistem-mesin",
     "q": "Apa tujuan memilih rasio transmisi pada konveyor?",
     "opts": [
-      "Menghilangkan kebutuhan energi",
+      "Menghilangkan kebutuhan energi pada motor",
       "Menyesuaikan kecepatan dan kebutuhan torsi",
-      "Mengubah warna paket",
-      "Membuat motor tidak berputar"
+      "Mengubah warna paket di atas sabuk",
+      "Membuat motor tidak perlu berputar"
     ],
     "ans": 1,
     "exp": "Rasio mengatur karakteristik gerak keluaran.",
@@ -455,9 +455,9 @@ const LESSONS = [
     },
     "cmpQ": "Apa akibat radius yang lebih besar?",
     "cmpOpts": [
-      "Langkah meningkat, frekuensi tetap",
+      "Langkah naik, frekuensi tetap",
       "Frekuensi naik, langkah tetap",
-      "Keduanya tetap"
+      "Langkah dan frekuensi tetap"
     ],
     "cmpAns": 0,
     "cmpExp": "Langkah 2 cm menjadi 6 cm; frekuensi tetap 1 Hz.",
@@ -479,11 +479,11 @@ const LESSONS = [
       "hint": "Gunakan langkah = 2r.",
       "refQ": "Mengapa radius 2 cm belum cocok?",
       "refOpts": [
-        "Langkah hanya 4 cm",
         "Motor tidak berputar",
-        "Frekuensi naik"
+        "Frekuensi naik",
+        "Langkah hanya 4 cm"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "Radius memengaruhi panjang langkah, bukan frekuensi jika rpm tetap.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -493,18 +493,18 @@ const LESSONS = [
         "concept": "gerak",
         "q": "Peluncur yang hanya bergerak sepanjang rel lurus mengalami…",
         "opts": [
-          "Translasi",
           "Rotasi",
           "Gerak melingkar",
-          "Gerak acak"
+          "Gerak acak",
+          "Translasi"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Posisi peluncur berubah sepanjang garis lurus tanpa berputar.",
         "why": [
-          "",
           "Peluncur tidak berputar.",
           "Lintasan peluncur lurus.",
-          "Rel menentukan lintasan."
+          "Rel menentukan lintasan.",
+          ""
         ]
       },
       {
@@ -550,18 +550,18 @@ const LESSONS = [
         "concept": "mekanisme",
         "q": "Fungsi celah vertikal pada yoke adalah…",
         "opts": [
-          "Menghentikan putaran engkol",
-          "Mengubah massa pin",
-          "Menghapus kebutuhan energi",
-          "Membiarkan pin bergerak vertikal sambil mendorong peluncur mendatar"
+          "Membiarkan pin bergerak vertikal sambil mendorong peluncur mendatar",
+          "Menghentikan putaran engkol saat peluncur sampai di ujung",
+          "Mengubah massa pin supaya peluncur lebih ringan",
+          "Menghapus kebutuhan energi untuk memutar engkol"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Rel menahan arah gerak peluncur; pin mengikuti lingkaran di dalam celah.",
         "why": [
+          "",
           "Engkol tetap berputar.",
           "Massa tidak berubah.",
-          "Energi tetap dibutuhkan.",
-          ""
+          "Energi tetap dibutuhkan."
         ]
       },
       {
@@ -569,18 +569,18 @@ const LESSONS = [
         "concept": "kriteria",
         "q": "Jika target panjang langkah peluncur adalah 6–8 cm dan jari-jari engkol (\(r\)) tidak boleh lebih dari 4 cm, tentukan rentang nilai jari-jari engkol (\(r\)) yang valid!",
         "opts": [
-          "r = 3,5 cm",
           "r = 1 cm",
           "r = 2 cm",
-          "r = 2,5 cm"
+          "r = 2,5 cm",
+          "r = 3,5 cm"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Langkah 7 cm berada dalam rentang.",
         "why": [
-          "",
           "Langkah 2 cm kurang.",
           "Langkah 4 cm kurang.",
-          "Langkah 5 cm kurang."
+          "Langkah 5 cm kurang.",
+          ""
         ]
       }
     ]
@@ -639,15 +639,15 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa torsi B naik?",
     "cmpOpts": [
-      "Rasio reduksi meningkat, rpm turun",
       "Motor menjadi dua kali lebih kuat",
+      "Rasio reduksi meningkat, rpm turun",
       "Daya muncul dari gigi"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "Torsi ideal 2 menjadi 4 N·m, rpm 120 menjadi 60.",
     "cmpWhy": [
-      "",
       "Motor tetap.",
+      "",
       "Daya ideal sama."
     ],
     "takeaway": "Bandingkan rasio, kecepatan, arah, dan torsi.",
@@ -677,16 +677,16 @@ const LESSONS = [
         "concept": "rasio",
         "q": "Penggerak 20 gigi berputar 120 rpm, keluaran 40 gigi. Kecepatan keluaran?",
         "opts": [
-          "60 rpm",
           "240 rpm",
+          "60 rpm",
           "120 rpm",
           "40 rpm"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "120 × 20/40 = 60 rpm.",
         "why": [
-          "",
           "Rasio dibalik.",
+          "",
           "Itu kecepatan penggerak.",
           "Itu jumlah gigi keluaran."
         ]
@@ -697,16 +697,16 @@ const LESSONS = [
         "q": "Diketahui torsi masukan pada sebuah transmisi ideal adalah 2 N·m dengan rasio reduksi 2 (2:1). Tentukan besar torsi keluaran yang dihasilkan!",
         "opts": [
           "1 N·m",
-          "4 N·m",
           "2 N·m",
+          "4 N·m",
           "8 N·m"
         ],
-        "ans": 1,
+        "ans": 2,
         "exp": "Torsi ideal dikali rasio reduksi.",
         "why": [
           "Rasio dibalik.",
-          "",
           "Tidak memperhitungkan transmisi.",
+          "",
           "Menggandakan faktor reduksi."
         ]
       },
@@ -715,17 +715,17 @@ const LESSONS = [
         "concept": "arah",
         "q": "Dua roda gigi luar dengan jumlah gigi sama bersinggungan. Bagaimana keluarannya?",
         "opts": [
-          "Searah",
-          "Kecepatan dua kali",
-          "Kecepatan sama besar, arah berlawanan",
-          "Tidak berputar"
+          "Kecepatannya sama, arahnya berlawanan",
+          "Kecepatannya sama, arahnya searah",
+          "Kecepatannya dua kali, arahnya searah",
+          "Roda kedua tidak berputar sama sekali"
         ],
-        "ans": 2,
+        "ans": 0,
         "exp": "Rasio satu dan kontak gigi luar membalik arah.",
         "why": [
+          "",
           "Kontak langsung membalik arah.",
           "Rasio satu.",
-          "",
           "Gigi meneruskan putaran."
         ]
       },
@@ -753,17 +753,17 @@ const LESSONS = [
         "concept": "energi",
         "q": "Sebuah sistem transmisi ideal dirancang menggunakan rasio tertentu untuk memperbesar torsi keluaran (output torque). Berdasarkan hukum kekekalan energi, konsekuensi atau penurunan apa yang terjadi pada sisi keluarannya?",
         "opts": [
-          "Kecepatan sudut keluaran berkurang",
           "Daya tercipta gratis",
           "Kecepatan juga selalu naik",
+          "Kecepatan sudut keluaran berkurang",
           "Torsi masukan menjadi nol"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Daya ideal sama, yaitu torsi × kecepatan sudut.",
         "why": [
-          "",
           "Transmisi tidak menciptakan energi.",
           "Itu melanggar kekekalan daya ideal.",
+          "",
           "Motor tetap memasok torsi."
         ]
       }
@@ -823,16 +823,16 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa jarak B lebih rendah?",
     "cmpOpts": [
-      "Rol berputar lebih lambat",
-      "Radius rol bertambah",
-      "Durasi uji berubah"
+      "Radius rolnya bertambah besar",
+      "Durasi ujinya berubah",
+      "Rol berputar lebih lambat"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "Kecepatan A ≈0,628, B ≈0,209 m/s; waktu sama 2 s.",
     "cmpWhy": [
-      "",
       "Radius tetap.",
-      "Durasi tetap."
+      "Durasi tetap.",
+      ""
     ],
     "takeaway": "Gabungkan motor, transmisi, dan rol menjadi konveyor.",
     "mission": {
@@ -847,11 +847,11 @@ const LESSONS = [
       "hint": "Hitung rpm rol lalu kecepatan sabuk. Gunakan π≈3,1416.",
       "refQ": "Mengapa reduksi 5 belum cocok?",
       "refOpts": [
-        "Sabuk terlalu lambat",
         "Sabuk terlalu cepat",
+        "Sabuk terlalu lambat",
         "Motor berhenti"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "Kecepatan sekitar 0,126 m/s, kurang dari batas 0,15 m/s.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -901,16 +901,16 @@ const LESSONS = [
         "opts": [
           "3,14 m/s",
           "0,05 m/s",
-          "Sekitar 0,314 m/s",
-          "60 m/s"
+          "60 m/s",
+          "Sekitar 0,314 m/s"
         ],
-        "ans": 2,
+        "ans": 3,
         "exp": "60 rpm = 1 putaran/detik; keliling rol 2π×0,05 m.",
         "why": [
           "Sepuluh kali terlalu besar.",
           "Jari-jari bukan kecepatan.",
-          "",
-          "rpm bukan m/s."
+          "rpm bukan m/s.",
+          ""
         ]
       },
       {
@@ -918,18 +918,18 @@ const LESSONS = [
         "concept": "jarak",
         "q": "Sabuk bergerak 0,20 m/s. Dalam 2 detik paket menempuh…",
         "opts": [
+          "0,40 m",
           "0,10 m",
           "2,20 m",
-          "0,20 m",
-          "0,40 m"
+          "0,20 m"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Jarak = kecepatan × waktu.",
         "why": [
+          "",
           "Membagi waktu.",
           "Menjumlahkan besaran berlainan.",
-          "Itu jarak selama satu detik.",
-          ""
+          "Itu jarak selama satu detik."
         ]
       },
       {
@@ -937,17 +937,17 @@ const LESSONS = [
         "concept": "uji",
         "q": "Dalam sebuah simulasi sistem mekanik, laju sabuk konveyor bergerak terlalu cepat dibandingkan target yang diinginkan. Jika kecepatan putar motor penggerak tidak dapat diubah (tetap), tindakan mekanis apakah yang tepat untuk memperlambat laju konveyor tersebut?",
         "opts": [
-          "Tambah rasio reduksi dan uji ulang",
           "Kurangi rasio reduksi",
           "Ganti angka target tanpa uji",
+          "Tambah rasio reduksi dan uji ulang",
           "Hilangkan rol"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Reduksi lebih besar memperlambat rol.",
         "why": [
-          "",
           "Rol menjadi lebih cepat.",
           "Tidak memperbaiki sistem.",
+          "",
           "Sabuk kehilangan penggerak."
         ]
       }
@@ -998,18 +998,18 @@ const POST_Q = [
     "concept": "T1-gerak",
     "q": "Agar langkah peluncur meningkat tanpa mengubah frekuensi siklus, apa yang diubah?",
     "opts": [
-      "rpm diperbesar, r tetap",
-      "r diperkecil",
-      "Semua parameter dihapus",
-      "Jari-jari engkol diperbesar, rpm tetap"
+      "Jari-jari engkol diperbesar, rpm tetap",
+      "rpm diperbesar, jari-jari engkol tetap",
+      "Jari-jari engkol diperkecil, rpm tetap",
+      "rpm dan jari-jari engkol dibuat nol"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "Langkah ditentukan r, frekuensi ditentukan rpm.",
     "why": [
+      "",
       "Frekuensi saja yang berubah.",
       "Langkah menurun.",
-      "Mekanisme tidak dapat diuji.",
-      ""
+      "Mekanisme tidak dapat diuji."
     ]
   },
   {
@@ -1017,18 +1017,18 @@ const POST_Q = [
     "concept": "T2-rasio",
     "q": "Diketahui roda gigi penggerak berjumlah 15 gigi berputar pada kelajuan 180 rpm. Jika roda gigi tersebut terhubung dengan roda gigi keluaran yang berjumlah 45 gigi, tentukan kecepatan putar roda keluaran dalam satuan rpm!",
     "opts": [
-      "60 rpm",
       "540 rpm",
       "45 rpm",
-      "180 rpm"
+      "180 rpm",
+      "60 rpm"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "180 × 15/45 = 60 rpm.",
     "why": [
-      "",
       "Rasio dibalik.",
       "Jumlah gigi bukan rpm.",
-      "Rasio bukan satu."
+      "Rasio bukan satu.",
+      ""
     ]
   },
   {
@@ -1037,16 +1037,16 @@ const POST_Q = [
     "q": "Diketahui rasio jumlah gigi roda keluaran terhadap roda masukan Z keluar/Z masuk adalah 2,5. Jika torsi masukan yang diberikan sebesar 2 N·m, berapakah besar torsi ideal pada poros keluaran?",
     "opts": [
       "0,8 N·m",
-      "5 N·m",
       "2,5 N·m",
+      "5 N·m",
       "4,5 N·m"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "2×2,5=5 N·m.",
     "why": [
       "Rasio dibalik.",
-      "",
       "Itu rasio tanpa satuan.",
+      "",
       "Rasio harus dikalikan."
     ]
   },
@@ -1056,16 +1056,16 @@ const POST_Q = [
     "q": "Pada mekanisme penggerak sepeda yang menggunakan rantai terbuka, sproket depan memutar sproket belakang. Bagaimanakah arah putaran kedua sproket tersebut saat sepeda dikayuh?",
     "opts": [
       "Berlawanan",
-      "Acak",
       "Searah",
+      "Acak",
       "Tidak bisa berputar"
     ],
-    "ans": 2,
+    "ans": 1,
     "exp": "Rantai terbuka melingkari kedua sproket tanpa silang.",
     "why": [
       "Itu kontak roda gigi luar langsung.",
-      "Jalur rantai menentukan arah.",
       "",
+      "Jalur rantai menentukan arah.",
       "Rantai meneruskan putaran."
     ]
   },
@@ -1074,18 +1074,18 @@ const POST_Q = [
     "concept": "T2-kriteria",
     "q": "Diketahui roda penggerak berjumlah 20 gigi berputar 120 rpm dengan torsi masukan 2 N·m. Tentukan pilihan roda gigi keluaran yang paling sesuai agar kecepatan putarnya berada di rentang 50–80 rpm dan torsi keluarannya mencapai minimal 3 N·m!",
     "opts": [
+      "30 gigi",
       "20 gigi",
       "50 gigi",
-      "10 gigi",
-      "30 gigi"
+      "10 gigi"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "120×20/30=80 rpm dan torsi 3 N·m.",
     "why": [
+      "",
       "120 rpm dan 2 N·m.",
       "48 rpm terlalu lambat.",
-      "240 rpm dan 1 N·m.",
-      ""
+      "240 rpm dan 1 N·m."
     ]
   },
   {
@@ -1113,17 +1113,17 @@ const POST_Q = [
     "q": "Diketahui motor berkecepatan 120 rpm dihubungkan ke rol dengan diameter tetap. Dibandingkan saat menggunakan rasio reduksi 2, kelajuan sabuk pada saat menggunakan rasio reduksi 4 menjadi…",
     "opts": [
       "Dua kali lipat",
-      "Setengah rasio 2",
       "Sama",
-      "Nol"
+      "Nol",
+      "Setengah rasio 2"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Kecepatan berbanding terbalik dengan rasio.",
     "why": [
       "Rasio dibalik.",
-      "",
       "Rasio berbeda.",
-      "Rol masih berputar."
+      "Rol masih berputar.",
+      ""
     ]
   },
   {
@@ -1131,10 +1131,10 @@ const POST_Q = [
     "concept": "T3-sistem",
     "q": "Konveyor nyata melambat saat diberi beban. Mengapa hasil model ideal berbeda?",
     "opts": [
-      "Energi muncul dari sabuk",
-      "Rumus ideal menjamin semua mesin nyata",
+      "Energi tambahan muncul dari sabuk saat dibebani",
+      "Rumus ideal menjamin perilaku semua mesin nyata",
       "Gesekan, selip, dan batas torsi motor tidak dimodelkan",
-      "Kecepatan tidak dapat diukur"
+      "Kecepatan konveyor nyata tidak dapat diukur"
     ],
     "ans": 2,
     "exp": "Model ideal menyederhanakan kondisi nyata.",

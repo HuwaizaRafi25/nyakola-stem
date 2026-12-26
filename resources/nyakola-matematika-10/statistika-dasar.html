@@ -357,17 +357,17 @@ const DIAGNOSTIC_Q = [
     "q": "Rata-rata data 2, 4, 6 adalah…",
     "opts": [
       "12",
+      "4",
       "6",
-      "3",
-      "4"
+      "3"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "(2+4+6)/3=4.",
     "why": [
       "Belum dibagi jumlah data.",
+      "",
       "Ini nilai maksimum.",
-      "Ini jumlah pengamatan.",
-      ""
+      "Ini jumlah pengamatan."
     ]
   },
   {
@@ -376,18 +376,18 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Untuk menentukan median, data harus…",
     "opts": [
-      "Diurutkan terlebih dahulu",
       "Dikalikan seluruhnya",
       "Dihapus nilai terkecilnya",
-      "Dipilih yang paling sering"
+      "Dipilih yang paling sering",
+      "Diurutkan terlebih dahulu"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "Median adalah nilai tengah urutan data.",
     "why": [
-      "",
       "Tidak dibutuhkan.",
       "Mengubah himpunan data.",
-      "Ini modus."
+      "Ini modus.",
+      ""
     ]
   },
   {
@@ -396,16 +396,16 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Jangkauan data adalah…",
     "opts": [
-      "Jumlah maksimum dan minimum",
       "Maksimum dikurangi minimum",
+      "Jumlah maksimum dan minimum",
       "Rata-rata dan median",
       "Jumlah seluruh frekuensi"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "Jangkauan mengukur lebar data.",
     "why": [
-      "Bukan ukuran lebar.",
       "",
+      "Bukan ukuran lebar.",
       "Keduanya ukuran pusat.",
       "Ini ukuran jumlah data."
     ]
@@ -451,11 +451,11 @@ const LESSONS = [
     "observe": "Amati tinggi setiap batang, total responden, dan persentase kategori 3.",
     "predQ": "Jika frekuensi kategori 3 bertambah satu dan kategori lain tetap, total…",
     "predOpts": [
-      "Bertambah satu",
       "Tetap",
-      "Berkurang satu"
+      "Berkurang satu",
+      "Bertambah satu"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Data awal",
       "desc": "Kategori 3 buku memiliki 2 responden."
@@ -466,15 +466,15 @@ const LESSONS = [
     },
     "cmpQ": "Apa perubahan total dari A ke B?",
     "cmpOpts": [
-      "Dari 8 menjadi 12, naik 4",
       "Dari 2 menjadi 6, total sama dengan satu kategori",
+      "Dari 8 menjadi 12, naik 4",
       "Tetap 8"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "Jumlah kategori tetap adalah 2+3+1=6; total A=8, B=12.",
     "cmpWhy": [
-      "",
       "Itu hanya frekuensi kategori yang diubah.",
+      "",
       "Kategori 3 bertambah empat."
     ],
     "takeaway": "Susun dan baca tabel frekuensi serta pilih diagram yang sesuai.",
@@ -505,18 +505,18 @@ const LESSONS = [
         "level": "C3",
         "q": "Data 1, 2, 2, 3, 3, 3, 4. Frekuensi nilai 3?",
         "opts": [
-          "3",
           "1",
           "2",
-          "7"
+          "7",
+          "3"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Nilai 3 muncul tiga kali.",
         "why": [
-          "",
           "Ini frekuensi nilai 1 atau 4.",
           "Ini frekuensi nilai 2.",
-          "Ini jumlah seluruh data."
+          "Ini jumlah seluruh data.",
+          ""
         ]
       },
       {
@@ -526,16 +526,16 @@ const LESSONS = [
         "q": "Diketahui sebanyak 6 orang dari total 12 responden memilih kategori A. Hitunglah nilai frekuensi relatifnya (dalam bentuk desimal atau persen)!",
         "opts": [
           "6%",
-          "50%",
           "12%",
+          "50%",
           "200%"
         ],
-        "ans": 1,
+        "ans": 2,
         "exp": "6/12 × 100% = 50%.",
         "why": [
           "Belum membagi total.",
-          "",
           "Ini jumlah responden, bukan persentase.",
+          "",
           "Rasio total terhadap bagian terbalik."
         ]
       },
@@ -545,17 +545,17 @@ const LESSONS = [
         "level": "C4",
         "q": "Data jenis transportasi: sepeda, angkot, jalan kaki. Visualisasi paling tepat untuk membandingkan jumlah tiap kategori?",
         "opts": [
+          "Diagram batang terpisah",
           "Histogram interval tinggi badan",
           "Grafik garis waktu",
-          "Diagram batang terpisah",
           "Sumbu tanpa frekuensi"
         ],
-        "ans": 2,
+        "ans": 0,
         "exp": "Kategori terpisah tepat ditampilkan dengan batang terpisah.",
         "why": [
+          "",
           "Jenis perjalanan bukan interval numerik kontinu.",
           "Data tidak berurutan berdasarkan waktu.",
-          "",
           "Jumlah kategori perlu terlihat."
         ]
       },
@@ -567,16 +567,16 @@ const LESSONS = [
         "opts": [
           "Diagram batang kategori hobi",
           "Diagram garis tanpa urutan",
-          "Piktogram tanpa skala",
-          "Histogram dengan batang berdempetan"
+          "Histogram dengan batang berdempetan",
+          "Piktogram tanpa skala"
         ],
-        "ans": 3,
+        "ans": 2,
         "exp": "Interval bersebelahan membentuk distribusi numerik.",
         "why": [
           "Jenis data berbeda.",
           "Tidak menunjukkan interval.",
-          "Tidak jelas frekuensi interval.",
-          ""
+          "",
+          "Tidak jelas frekuensi interval."
         ]
       },
       {
@@ -585,16 +585,16 @@ const LESSONS = [
         "level": "C4",
         "q": "Frekuensi jumlah buku 1,2,3,4 adalah 2,3,6,1. Manakah pernyataan yang benar?",
         "opts": [
+          "Kategori 3 buku berisi 6% responden",
           "Kategori 3 buku adalah 50% dari 12 responden",
-          "Kategori 3 buku adalah 6%",
-          "Jumlah buku seluruhnya 12",
-          "Kategori 4 buku paling sering"
+          "Jumlah buku seluruhnya adalah 12 buku",
+          "Kategori 4 buku paling sering muncul"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "6/12=1/2.",
         "why": [
-          "",
           "6 merupakan frekuensi, bukan persen.",
+          "",
           "12 adalah jumlah responden.",
           "Frekuensinya hanya 1."
         ]
@@ -640,11 +640,11 @@ const LESSONS = [
     "observe": "Amati mean, median, modus, dan posisi data terakhir.",
     "predQ": "Jika hanya nilai terbesar bertambah, median dalam contoh ini…",
     "predOpts": [
-      "Tetap 5",
       "Ikut naik sebesar nilai terbesar",
+      "Tetap 5",
       "Menjadi nilai terbesar"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Waktu 10 menit",
       "desc": "Uji data 4,5,5,6,10."
@@ -655,16 +655,16 @@ const LESSONS = [
     },
     "cmpQ": "Ukuran pusat mana yang paling berubah?",
     "cmpOpts": [
-      "Mean, dari 6 menjadi 8",
       "Median, dari 6 menjadi 8",
-      "Modus, dari 10 menjadi 20"
+      "Modus, dari 10 menjadi 20",
+      "Mean, dari 6 menjadi 8"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "Mean dipengaruhi semua nilai; median dan modus tetap 5.",
     "cmpWhy": [
-      "",
       "Median tetap 5 pada kedua data.",
-      "Modus tetap 5."
+      "Modus tetap 5.",
+      ""
     ],
     "takeaway": "Hitung dan bandingkan ukuran pemusatan saat data berubah.",
     "mission": {
@@ -694,17 +694,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Hitung mean data 3, 5, 7, 9.",
         "opts": [
-          "6",
           "24",
           "7",
+          "6",
           "4"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "24/4=6.",
         "why": [
-          "",
           "Belum dibagi jumlah data.",
           "Ini salah satu nilai tengah, bukan rata-rata.",
+          "",
           "Ini jumlah data."
         ]
       },
@@ -715,17 +715,17 @@ const LESSONS = [
         "q": "Median 9, 2, 4, 7 adalah…",
         "opts": [
           "4",
-          "5,5",
           "7",
-          "6,5"
+          "6,5",
+          "5,5"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "Urutkan 2,4,7,9; (4+7)/2=5,5.",
         "why": [
           "Dua nilai tengah harus dirata-ratakan.",
-          "",
           "Hanya satu nilai tengah.",
-          "Tidak mengambil pasangan tengah yang benar."
+          "Tidak mengambil pasangan tengah yang benar.",
+          ""
         ]
       },
       {
@@ -735,16 +735,16 @@ const LESSONS = [
         "q": "Modus data 1, 1, 3, 3, 4 adalah…",
         "opts": [
           "4",
-          "2",
           "1 dan 3",
+          "2",
           "1 saja"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "Keduanya muncul dua kali, frekuensi tertinggi.",
         "why": [
           "Muncul satu kali.",
-          "Tidak terdapat pada data.",
           "",
+          "Tidak terdapat pada data.",
           "3 juga memiliki frekuensi tertinggi."
         ]
       },
@@ -754,18 +754,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui data 4, 5, 5, 6, 10 mengalami perubahan pada nilai terbesarnya sehingga menjadi 4, 5, 5, 6, 20. Tentukan ukuran pemusatan data yang tidak ikut berubah akibat perubahan tersebut!",
         "opts": [
+          "Median dan modus",
           "Mean saja",
           "Semua ukuran",
-          "Tidak ada yang tetap",
-          "Median dan modus"
+          "Tidak ada yang tetap"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "Nilai tengah 5 dan nilai terpopuler 5 tetap.",
         "why": [
+          "",
           "Mean naik dari 6 ke 8.",
           "Mean berubah.",
-          "Median dan modus tetap.",
-          ""
+          "Median dan modus tetap."
         ]
       },
       {
@@ -774,18 +774,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui frekuensi kemunculan nilai 60 adalah 2 dan nilai 80 adalah 3. Hitunglah nilai mean (rata-rata) keseluruhan data tersebut!",
         "opts": [
-          "72",
           "70",
           "360",
-          "80"
+          "80",
+          "72"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "(60×2+80×3)/5=360/5.",
         "why": [
-          "",
           "Rata-rata dua nilai tanpa bobot.",
           "Belum dibagi frekuensi total.",
-          "Hanya nilai yang paling sering."
+          "Hanya nilai yang paling sering.",
+          ""
         ]
       }
     ]
@@ -829,11 +829,11 @@ const LESSONS = [
     "observe": "Perhatikan posisi titik, panjang kotak IQR, jangkauan, dan simpangan baku.",
     "predQ": "Jika d bertambah, jangkauan akan…",
     "predOpts": [
-      "Bertambah",
       "Tetap karena mean tetap",
-      "Berkurang"
+      "Berkurang",
+      "Bertambah"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Sebaran lebih kecil",
       "desc": "Atur d=2, data 8,10,10,12."
@@ -845,8 +845,8 @@ const LESSONS = [
     "cmpQ": "Mengapa B lebih menyebar?",
     "cmpOpts": [
       "Jangkauan 8 dan varians 8, lebih besar dari A",
-      "Mean B lebih besar",
-      "Median B lebih kecil"
+      "Mean B lebih besar daripada mean A",
+      "Median B lebih kecil daripada median A"
     ],
     "cmpAns": 0,
     "cmpExp": "A: R=4 dan σ²=2; B: R=8 dan σ²=8. Mean keduanya 10.",
@@ -868,11 +868,11 @@ const LESSONS = [
       "hint": "Jangkauan=(10+d)−(10−d)=2d.",
       "refQ": "Mengapa d=4 memenuhi target?",
       "refOpts": [
-        "(10+4)−(10−4)=8",
         "Mean berubah menjadi 8",
+        "(10+4)−(10−4)=8",
         "Varians sama dengan jangkauan untuk semua d"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "d=4 menghasilkan minimum 6 dan maksimum 14. Kesamaan angka varians dan jangkauan di sini hanya kebetulan.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -883,17 +883,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Jangkauan data 4, 6, 9, 11 adalah…",
         "opts": [
-          "7",
           "15",
           "11",
+          "7",
           "4"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "11−4=7.",
         "why": [
-          "",
           "Ini jumlah maksimum dan minimum.",
           "Ini maksimum.",
+          "",
           "Ini minimum."
         ]
       },
@@ -903,16 +903,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Data urut 2,4,6,8,10,12. Dengan median separuh data, Q1 dan Q3 adalah…",
         "opts": [
-          "2 dan 12",
           "4 dan 10",
+          "2 dan 12",
           "6 dan 8",
           "4 dan 8"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "Median separuh bawah 4 dan separuh atas 10.",
         "why": [
-          "Ini minimum dan maksimum.",
           "",
+          "Ini minimum dan maksimum.",
           "Ini dua nilai tengah.",
           "Median separuh atas adalah 10."
         ]
@@ -924,16 +924,16 @@ const LESSONS = [
         "q": "Diketahui data populasi berupa angka 2 dan 6 dengan nilai rata-rata 4. Hitunglah besar varians populasi dari data tersebut!",
         "opts": [
           "0",
-          "8",
           "4",
+          "8",
           "2"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "((2−4)²+(6−4)²)/2=4.",
         "why": [
           "Jumlah deviasi bertanda nol, bukan kuadrat.",
-          "Belum dibagi N.",
           "",
+          "Belum dibagi N.",
           "Ini simpangan baku populasi."
         ]
       },
@@ -963,17 +963,17 @@ const LESSONS = [
         "level": "C4",
         "q": "Semua nilai populasi ditambah 5. Apa dampaknya pada simpangan baku?",
         "opts": [
-          "Tetap",
           "Bertambah 5",
           "Dikalikan 5",
+          "Tetap",
           "Menjadi nol"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Deviasi terhadap mean baru tetap sama.",
         "why": [
-          "",
           "Mean yang naik 5, bukan simpangan baku.",
           "Penambahan bukan perkalian.",
+          "",
           "Variasi data tetap ada."
         ]
       }
@@ -1087,17 +1087,17 @@ const POST_Q = [
     "level": "C5",
     "q": "Data waktu tempuh 10,11,12,13,60 menit. Ukuran yang paling tahan terhadap satu waktu sangat panjang?",
     "opts": [
+      "Median 12",
       "Mean 21,2",
       "Modus 60",
-      "Median 12",
       "Maksimum 60"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Median ditentukan posisi tengah, tidak banyak terpengaruh besar nilai ekstrem.",
     "why": [
+      "",
       "Mean naik karena nilai 60.",
       "Nilai 60 hanya muncul satu kali.",
-      "",
       "Maksimum bukan gambaran pusat tipikal."
     ]
   },
@@ -1109,16 +1109,16 @@ const POST_Q = [
     "opts": [
       "32",
       "16",
-      "20",
-      "8"
+      "8",
+      "20"
     ],
-    "ans": 3,
+    "ans": 2,
     "exp": "IQR=20−12.",
     "why": [
       "Ini jumlah kuartil.",
       "Ini rata-rata dua kuartil.",
-      "Ini Q3.",
-      ""
+      "",
+      "Ini Q3."
     ]
   },
   {
@@ -1127,18 +1127,18 @@ const POST_Q = [
     "level": "C3",
     "q": "Suatu data populasi memiliki nilai varians sebesar 9 cm². Hitunglah besar simpangan bakunya!",
     "opts": [
-      "3 cm",
       "9 cm",
       "81 cm",
-      "3 cm²"
+      "3 cm²",
+      "3 cm"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "√9=3; satuan kembali cm.",
     "why": [
-      "",
       "Ini belum diakar.",
       "Varians bukan dikuadratkan lagi.",
-      "Satuan simpangan baku sama dengan data."
+      "Satuan simpangan baku sama dengan data.",
+      ""
     ]
   },
   {
@@ -1147,18 +1147,18 @@ const POST_Q = [
     "level": "C4",
     "q": "A={4,4,4,4}, B={2,4,4,6}. Apa perbandingan varians populasi?",
     "opts": [
-      "Keduanya nol",
       "A=0 dan B=2",
       "A=4 dan B=4",
-      "A=2 dan B=0"
+      "A=2 dan B=0",
+      "Keduanya nol"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "Deviasi A nol; B=(4+0+0+4)/4=2.",
     "why": [
-      "B memiliki nilai berbeda dari mean.",
       "",
       "Mean bukan varians.",
-      "Keduanya tertukar."
+      "Keduanya tertukar.",
+      "B memiliki nilai berbeda dari mean."
     ]
   },
   {
@@ -1167,18 +1167,18 @@ const POST_Q = [
     "level": "C5",
     "q": "Dua alat mengukur panjang dengan mean sama. Alat A simpangan baku 0,1 cm, alat B 0,8 cm. Untuk konsistensi pengukuran, kesimpulan paling tepat?",
     "opts": [
-      "A pasti paling akurat",
-      "B lebih konsisten",
-      "A lebih konsisten, tetapi akurasi perlu acuan nilai benar",
-      "Keduanya sama konsisten"
+      "A pasti paling akurat, karena simpangan bakunya paling kecil",
+      "B lebih konsisten, karena simpangan bakunya lebih besar",
+      "A dan B sama konsisten, karena mean keduanya sama",
+      "A lebih konsisten, tetapi akurasinya belum diketahui"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "SD lebih kecil menunjukkan sebaran lebih sempit, bukan otomatis lebih akurat.",
     "why": [
       "Mean perlu dibandingkan dengan nilai acuan.",
       "SD B lebih besar.",
-      "",
-      "Mean sama tidak berarti sebaran sama."
+      "Mean sama tidak berarti sebaran sama.",
+      ""
     ]
   }
 ];

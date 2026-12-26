@@ -147,24 +147,24 @@
       "l": "C4",
       "c": "diagram",
       "q": "Survei jenis buku favorit empat kategori. Diagram tepat?",
-      "a": "C",
+      "a": "D",
       "e": "Kategori nominal dibandingkan dengan batang.",
       "o": [
         [
-          "Grafik garis tanpa waktu",
+          "Grafik garis tanpa keterangan waktu",
           "Kategori tidak berurutan waktu."
         ],
         [
-          "Histogram interval umur",
+          "Histogram dengan interval umur responden",
           "Tidak cocok untuk kategori buku."
+        ],
+        [
+          "Diagram apa pun tanpa sumbu dan label",
+          "Skala tidak jelas."
         ],
         [
           "Diagram batang berlabel kategori dan frekuensi",
           ""
-        ],
-        [
-          "Diagram tanpa sumbu",
-          "Skala tidak jelas."
         ]
       ]
     },
@@ -201,9 +201,13 @@
       "l": "C3",
       "c": "interpretasi",
       "q": "Frekuensi 8, 10, 2 dari 20 peserta. Kategori kedua berapa bagian?",
-      "a": "C",
+      "a": "A",
       "e": "10/20=1/2.",
       "o": [
+        [
+          "1/2",
+          ""
+        ],
         [
           "2/20",
           "Ini kategori terakhir."
@@ -211,10 +215,6 @@
         [
           "20/10",
           "Rasio terbalik."
-        ],
-        [
-          "1/2",
-          ""
         ],
         [
           "10%",
@@ -228,23 +228,23 @@
       "l": "C5",
       "c": "validasi",
       "q": "Frekuensi tabel 12,7,9 tetapi total laporan 30. Langkah tepat?",
-      "a": "A",
+      "a": "C",
       "e": "Jumlah baris 28, ada selisih 2.",
       "o": [
+        [
+          "Hapus kategori terakhir dari tabel",
+          "Menghilangkan data."
+        ],
+        [
+          "Gunakan total 30 tanpa memeriksa tabelnya",
+          "Persentase keliru."
+        ],
         [
           "Periksa dua data yang belum tercatat atau total laporan",
           ""
         ],
         [
-          "Hapus kategori terakhir",
-          "Menghilangkan data."
-        ],
-        [
-          "Gunakan 30 tanpa memeriksa",
-          "Persentase keliru."
-        ],
-        [
-          "Tambah 2 sembarang",
+          "Tambahkan 2 ke kategori mana saja",
           "Tidak berdasarkan sumber."
         ]
       ]
@@ -255,9 +255,13 @@
       "l": "C3",
       "c": "jenis",
       "q": "Jumlah saudara 0,1,2,3. Jenis data?",
-      "a": "D",
+      "a": "A",
       "e": "Berupa hitungan bulat.",
       "o": [
+        [
+          "Kuantitatif diskret",
+          ""
+        ],
         [
           "Nominal",
           "Angka menunjukkan banyak."
@@ -269,10 +273,6 @@
         [
           "Kontinu",
           "Tidak dapat pecahan saudara."
-        ],
-        [
-          "Kuantitatif diskret",
-          ""
         ]
       ]
     },
@@ -282,16 +282,12 @@
       "l": "C3",
       "c": "frekuensi",
       "q": "Data nilai 2 muncul 5 kali, 4 muncul 3 kali. Jumlah pengamatan dan jumlah nilai?",
-      "a": "B",
+      "a": "D",
       "e": "5+3=8; 2×5+4×3=22.",
       "o": [
         [
           "22 dan 8",
           "Tertukar."
-        ],
-        [
-          "8 dan 22",
-          ""
         ],
         [
           "8 dan 8",
@@ -300,6 +296,10 @@
         [
           "6 dan 22",
           "Kategori bukan banyak observasi."
+        ],
+        [
+          "8 dan 22",
+          ""
         ]
       ]
     },
@@ -599,7 +599,7 @@
       "l": "C5",
       "c": "pilih",
       "q": "Pendapatan harian 30,32,35,35,500 (ribu). Ukuran pusat tahan pencilan?",
-      "a": "B",
+      "a": "C",
       "e": "Posisi tengah tetap.",
       "o": [
         [
@@ -607,12 +607,12 @@
           "Bukan pusat."
         ],
         [
-          "Median 35",
-          ""
-        ],
-        [
           "Mean 126,4",
           "Dipengaruhi 500."
+        ],
+        [
+          "Median 35",
+          ""
         ],
         [
           "Minimum 30",
@@ -653,16 +653,16 @@
       "l": "C3",
       "c": "median",
       "q": "Data 13,4,9,7,5. Median?",
-      "a": "A",
+      "a": "B",
       "e": "Urut 4,5,7,9,13.",
       "o": [
         [
-          "7",
-          ""
-        ],
-        [
           "9",
           "Urutan asli tidak digunakan."
+        ],
+        [
+          "7",
+          ""
         ],
         [
           "5",
@@ -1024,13 +1024,9 @@
       "l": "C4",
       "c": "sebaran",
       "q": "A={4,6,6,8}, B={2,6,6,10}. Mana lebih menyebar?",
-      "a": "A",
+      "a": "C",
       "e": "Range 8 versus 4; varians B lebih besar.",
       "o": [
-        [
-          "B",
-          ""
-        ],
         [
           "A",
           "Range A lebih kecil."
@@ -1038,6 +1034,10 @@
         [
           "Tidak dapat dibandingkan",
           "Range dapat dibandingkan."
+        ],
+        [
+          "B",
+          ""
         ],
         [
           "Sama karena mean 6",
@@ -1051,16 +1051,12 @@
       "l": "C3",
       "c": "kuartil",
       "q": "Data 2,6,8,10,12,16. Q1 dan Q3 metode median separuh?",
-      "a": "B",
+      "a": "D",
       "e": "Median kelompok bawah 6, atas 12.",
       "o": [
         [
           "6 dan 16",
           "Q3 bukan maksimum."
-        ],
-        [
-          "6 dan 12",
-          ""
         ],
         [
           "8 dan 10",
@@ -1069,6 +1065,10 @@
         [
           "2 dan 16",
           "Ini min maks."
+        ],
+        [
+          "6 dan 12",
+          ""
         ]
       ]
     },
@@ -1078,7 +1078,7 @@
       "l": "C3",
       "c": "varians",
       "q": "Populasi 3,5,7. Varians?",
-      "a": "D",
+      "a": "C",
       "e": "Mean 5, deviasi kuadrat 4+0+4 dibagi 3.",
       "o": [
         [
@@ -1090,12 +1090,12 @@
           "Pembagi sampel n−1, bukan populasi."
         ],
         [
-          "0",
-          "Deviasi bertanda saling hapus, bukan kuadrat."
-        ],
-        [
           "8/3",
           ""
+        ],
+        [
+          "0",
+          "Deviasi bertanda saling hapus, bukan kuadrat."
         ]
       ]
     },
@@ -1105,7 +1105,7 @@
       "l": "C3",
       "c": "skala",
       "q": "SD data semula 2 cm; angka dikalikan 4. SD baru?",
-      "a": "C",
+      "a": "B",
       "e": "SD dikali faktor mutlak 4.",
       "o": [
         [
@@ -1113,12 +1113,12 @@
           "Bukan kuadrat untuk SD."
         ],
         [
-          "6 cm",
-          "Bukan dijumlah."
-        ],
-        [
           "8 cm",
           ""
+        ],
+        [
+          "6 cm",
+          "Bukan dijumlah."
         ],
         [
           "2 cm",
@@ -1132,24 +1132,24 @@
       "l": "C5",
       "c": "interpretasi",
       "q": "Kotak plot A lebih sempit daripada B (IQR 3 vs 8). Apa informasi tepat?",
-      "a": "D",
+      "a": "A",
       "e": "IQR mengukur lebar tengah.",
       "o": [
         [
-          "A pasti range lebih kecil",
+          "Separuh data tengah A lebih rapat",
+          ""
+        ],
+        [
+          "Range A pasti lebih kecil daripada range B",
           "Min maks mungkin jauh."
         ],
         [
-          "A pasti tanpa pencilan",
+          "Data A pasti tidak memiliki pencilan",
           "Tidak bisa disimpulkan."
         ],
         [
-          "A pasti mean lebih kecil",
+          "Mean A pasti lebih kecil daripada mean B",
           "IQR tidak menentukan mean."
-        ],
-        [
-          "Separuh tengah A lebih rapat menurut IQR",
-          ""
         ]
       ]
     },

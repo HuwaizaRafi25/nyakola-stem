@@ -15,6 +15,7 @@ use App\Services\PackageProgressService;
 use App\Services\TopicFlow;
 use App\Support\Curriculum;
 use App\Support\JsLiteral;
+use App\Support\DiagnosticGate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -184,9 +185,11 @@ class LearningCoreTest extends TestCase
         $module = $this->newton();
         $trial = route('learn.topic.trial', [$module->slug, 1, 'A']);
 
-        // Tamu boleh mencoba studio, tetapi hasilnya tidak disimpan. Membaca topik sebagai langkah tercatat perlu akun.
+        // Tamu mengikuti urutan yang sama dengan siswa, tetapi langkahnya hanya diingat di sesi.
+        $this->postJson($trial, ['summary' => []])->assertStatus(409);
+        $this->withCredentials()->withCookie(DiagnosticGate::COOKIE, (string) $module->id);
+        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]));
         $this->postJson($trial, ['summary' => []])->assertOk();
-        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('login'));
 
         $this->actingAs(User::where('role', 'mentor')->firstOrFail());
         $this->post(route('learn.topic.read', [$module->slug, 1]))
@@ -206,9 +209,9 @@ class LearningCoreTest extends TestCase
         $this->get(route('learn.diagnostic', $module->slug))->assertOk();
         $this->assertSame(0, LearningDay::where('user_id', $student->id)->count());
 
-        $item = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->orderBy('id')->firstOrFail();
+        $items = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->orderBy('id')->get();
         $this->postJson(route('learn.diagnostic.submit', $module->slug), [
-            'phase' => 'pre', 'answers' => [$item->id => $item->answer_json['key']], 'confidences' => [$item->id => 'medium'],
+            'phase' => 'pre', 'answers' => $items->mapWithKeys(fn ($q) => [$q->id => $q->answer_json['key']])->all(), 'confidences' => $items->mapWithKeys(fn ($q) => [$q->id => 'medium'])->all(),
         ])->assertOk();
         $this->assertSame(1, LearningDay::where('user_id', $student->id)->count());
     }
@@ -323,6 +326,11 @@ class LearningCoreTest extends TestCase
 
     private function startMastery(User $student): AssessmentAttempt
     {
+        // Ujian Ketuntasan hanya terbuka untuk siswa yang sudah Paham.
+        UserModuleProgress::updateOrCreate(
+            ['user_id' => $student->id, 'module_id' => $this->newton()->id],
+            ['pre_score' => 60, 'post_score' => 90, 'module_passed' => true, 'mastery_level' => 'nyakola_tuntas']
+        );
         $this->actingAs($student)->get(route('assess.start', ['hukum-newton', 'mastery']))->assertRedirect();
 
         return AssessmentAttempt::where('user_id', $student->id)->latest('id')->firstOrFail();
@@ -416,6 +424,7 @@ class LearningCoreTest extends TestCase
     public function test_drill_gives_feedback_per_item_but_mastery_does_not(): void
     {
         $student = $this->student();
+        UserModuleProgress::updateOrCreate(['user_id' => $student->id, 'module_id' => $this->newton()->id], ['pre_score' => 60]);
         $this->actingAs($student)->get(route('assess.start', ['hukum-newton', 'drill']).'?topik=2')->assertRedirect();
         $drill = AssessmentAttempt::where('user_id', $student->id)->where('kind', 'drill')->firstOrFail();
         $this->assertSame(1, $drill->topic_index);
@@ -445,6 +454,7 @@ class LearningCoreTest extends TestCase
         $attempt = $this->startMastery($student);
         $itemId = $attempt->item_ids_json[0]['id'];
 
+        $this->answerAll($attempt, fn ($item) => $this->correctAnswer($item), 'medium');
         foreach (range(1, 30) as $i) {
             $this->postJson(route('assess.respond', $attempt), ['item_id' => $itemId, 'answer' => 'A', 'time_ms' => $i])->assertOk();
         }

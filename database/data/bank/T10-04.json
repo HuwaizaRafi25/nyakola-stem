@@ -8,15 +8,15 @@
       "c": "Biner dan nilai tempat",
       "q": "Dua bit aktif menghasilkan 10. Pasangan mana?",
       "y": "mcq",
-      "a": "A",
+      "a": "B",
       "o": [
-        [
-          "8 dan 2",
-          ""
-        ],
         [
           "8 dan 1",
           "Hanya sembilan."
+        ],
+        [
+          "8 dan 2",
+          ""
         ],
         [
           "4 dan 2",
@@ -54,8 +54,12 @@
       "c": "Biner dan nilai tempat",
       "q": "Kode 0111 berubah menjadi 1110. Operasi apa yang sesuai?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Geser kiri dan tambah nol kanan",
+          ""
+        ],
         [
           "Hanya matikan bit kanan",
           "Itu menghasilkan enam."
@@ -63,10 +67,6 @@
         [
           "Tambah satu",
           "Seharusnya menjadi delapan."
-        ],
-        [
-          "Geser kiri dan tambah nol kanan",
-          ""
         ]
       ],
       "e": "Tujuh menjadi empat belas."
@@ -77,8 +77,12 @@
       "c": "Biner dan nilai tempat",
       "q": "Syarat panel menyimpan nilai 0 hingga 16. Mengapa empat bit kurang?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Diperlukan 17 keadaan",
+          ""
+        ],
         [
           "Bobot empat hilang",
           "Bobot empat tetap tersedia."
@@ -86,10 +90,6 @@
         [
           "Nol tidak bisa disimpan",
           "0000 mewakili nol."
-        ],
-        [
-          "Diperlukan 17 keadaan",
-          ""
         ]
       ],
       "e": "Empat bit hanya memberi 16 keadaan."
@@ -465,15 +465,15 @@
       "c": "Heksadesimal",
       "q": "Kode mana yang tidak sah sebagai heksadesimal?",
       "y": "mcq",
-      "a": "B",
+      "a": "A",
       "o": [
-        [
-          "0A",
-          "A bernilai 10."
-        ],
         [
           "G1",
           ""
+        ],
+        [
+          "0A",
+          "A bernilai 10."
         ],
         [
           "D0",
@@ -815,12 +815,8 @@
       "c": "Gerbang logika",
       "q": "Apa hasil NOT (NOT 1)?",
       "y": "mcq",
-      "a": "A",
+      "a": "C",
       "o": [
-        [
-          "1",
-          ""
-        ],
         [
           "Tidak sah",
           "Dua pembalikan boleh dilakukan berurutan."
@@ -828,6 +824,10 @@
         [
           "0",
           "Baru dibalik sekali."
+        ],
+        [
+          "1",
+          ""
         ]
       ],
       "e": "Balik menjadi nol lalu balik kembali."
@@ -838,8 +838,12 @@
       "c": "Gerbang logika",
       "q": "Mengapa menukar urutan dua sensor tidak mengubah hasil AND?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Keduanya tetap wajib aktif",
+          ""
+        ],
         [
           "Masukan selalu sama",
           "Masukan bisa 01 atau 10."
@@ -847,10 +851,6 @@
         [
           "AND hanya melihat sensor pertama",
           "Kedua sensor diperiksa."
-        ],
-        [
-          "Keduanya tetap wajib aktif",
-          ""
         ]
       ],
       "e": "Urutan tidak mengubah syarat bersama."

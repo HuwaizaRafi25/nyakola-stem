@@ -51,7 +51,7 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 
 - **Modul topik** (`delivery = package`): 18 modul kelas 10 dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
 - **Modul bab** (`delivery = native`): E11-05 Solar Cell dan E12-01 Battery Energy Storage. Bab dan studio lengkapnya ada di `learn/simulation.blade.php` dan `public/js/nyakola-studio-3d.js`. Keduanya tetap modul bab.
-- **Modul unggulan** (`is_flagship`): 20 modul resmi tim. Adegannya khusus, nilai lulus misinya diperiksa server, dan ada video pengiring atau Panduan Aru. **Disusun mentor**: modul biasa dari Studio Modul. Keduanya memakai mesin dan tampilan yang sama; bedanya ada di penanda `<x-module-tier>` dan di pemeriksaan misi.
+- **Modul resmi** (`is_flagship`) dan **modul mentor**: 20 modul resmi tim punya adegan khusus, nilai lulus misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul mentor disusun lewat Studio Modul. Keduanya memakai mesin dan tampilan yang sama. `is_flagship` murni penanda teknis internal untuk modul resmi: diisi `CurriculumSeeder`, dan dibaca `PackageImporter` untuk memindahkan jawaban siswa saat urutan pilihan berubah. Halaman siswa tidak menampilkan tingkatan modul. Nama penyusun tampil di panel admin.
 
 ## Peta kode
 
@@ -63,10 +63,15 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 | Langkah modul topik | `app/Services/TopicFlow.php` (keadaan dan penilaian tiap langkah), `app/Http/Controllers/TopicStepController.php`, `app/Services/MissionCheck.php`, `tools/studio_pass_sets.mjs` |
 | Halaman belajar | `LearningController.php` (halaman modul, Cek awal, bab/topik, studio, Evaluasi, Bara), `resources/views/learn/{overview,diagnostic,chapter}.blade.php`, `learn/partials/*` |
 | Studio NYAKOLA | modul topik: `learn/topic-studio.blade.php` + `public/js/nyakola-topic-studio.js`; adegan: `PackagePlayerController::package`, `app/Support/PackageScene.php`, `resources/js/package-scene.js`, `resources/css/package-scene.css`, `resources/css/package-theme.css`; modul bab: `learn/simulation.blade.php` + `public/js/nyakola-studio-3d.js`; bersama: `learn/partials/studio-rail.blade.php`, `components/bara-ai-drawer.blade.php`, `public/js/nyakola-studio-look.js` (bahan toon, kontur, `NYAKOLA_STUDIO.label`) |
+| Hasil Uji A/B | `app/Support/TrialReading.php`: label dan satuan bahasa Indonesia untuk hasil adegan, baru maupun tersimpan. Kunci yang tampak seperti nama variabel kode tidak ditampilkan |
+| Bara | `LearningController::askBaraAi` (Gemini), `app/Services/BaraFallback.php` (mode ringkas tanpa Gemini), `NyakolaSystemService::callGemini` (daftar model, batas waktu, log galat) |
 | Video pengiring | `CurriculumSeeder::PACKAGES[...]['videos']` (kunci `topic`, `title`, `src`, `caption`, `video_by`), berkas di `public/videos/<kode>/` |
 | Langkah berikutnya | `app/Services/LearningJourney.php` (satu-satunya sumber) |
 | Progres | `app/Services/PackageProgressService.php` (modul topik), `user_module_progress` |
 | Bank soal dan ujian | `database/data/bank/*.json` + `README.md`, `BankImporter.php`, `AssessmentService.php`, `EssayGrader.php`, `QuestionGenerator.php`, `resources/views/assess/*` |
+| Soal Cek awal dan Evaluasi modul bab | `database/data/diagnostik/<KODE>.json` (5 soal Cek awal, 10 soal Evaluasi, tiap bab terwakili), `CurriculumSeeder::syncChapterQuestions`, `Module::phaseQuestions()` |
+| Urutan pilihan jawaban | `tests/Feature/AnswerKeyBalanceTest.php` (sebaran kunci dan panjang pilihan), `app/Services/SavedAnswerRemapper.php` (memindahkan jawaban tersimpan saat urutan pilihan soal resmi berubah) |
+| Gerbang belajar | `app/Support/DiagnosticGate.php` (Cek awal, Ujian Ketuntasan), `TopicFlow::gates` (gembok antartopik dan Evaluasi modul topik, sama untuk siswa dan tamu; progres tamu di sesi server) |
 | Penguasaan per topik | `AdaptiveMasteryService.php` (satu-satunya penulis `user_topic_masteries`), `app/Support/TopicMap.php`, `app/Support/Confidence.php` |
 | Gamifikasi | `Gamification.php`, `TetesEvent`, `UserBadge`, `LearningDay` |
 | Profil, Papan Pekan, pendamping | `ProfileController.php`, `resources/views/profile/*` |
@@ -78,7 +83,7 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 | Halaman galat | `resources/views/errors/*` (403/404/419/429 memakai `errors/partials/body`; 500/503 berdiri sendiri) |
 | Personalisasi | `app/Support/LearnerProfile.php`, `OnboardingController.php` |
 | Ilustrasi kartu modul | `app/Support/ModuleArt.php`, `components/module-art.blade.php`, animasi `ma-*` di `public/css/nyakola.css` |
-| Beranda dan hero 3D | `resources/views/welcome.blade.php`, `components/hero-world.blade.php`, `public/js/nyakola-hero-world.js` |
+| Beranda dan hero 3D | `resources/views/welcome.blade.php`, `components/hero-world.blade.php`, `public/js/nyakola-hero-world.js`; pratinjau 2D `public/images/nyakola/hero/*.webp` dibuat ulang dengan `tools/hero_poster.mjs` bila adegan, cahaya, atau kamera berubah |
 
 ## Aturan yang tidak boleh dilanggar
 
@@ -86,7 +91,7 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 2. **Skor dihitung server.** Skor, jawaban, dan misi bernilai dinilai di server (`TopicFlow`, `MissionCheck`, `AssessmentService`). Kunci jawaban dan pembahasan dikirim ke klien hanya setelah langkahnya dijawab (`Chapter::clientContent`, `TopicFlow::answered`, `QuestionItem::toClientArray`).
 3. **Tetes idempoten.** Selalu lewat `Gamification::award()` dengan kunci unik per langkah. Staf tidak mendapat tetes.
 4. **Seeder aman diulang.** `CurriculumSeeder` dijalankan di setiap deploy (`docker/entrypoint.sh`). Ia tidak menimpa slot yang sudah diklaim mentor atau data siswa, dan memakai `updateOrCreate` dengan kunci stabil.
-5. **Soal sungguhan.** Setiap soal bank benar secara ilmiah, punya pembahasan, dan pengecohnya beralasan. Uraian tanpa `GEMINI_API_KEY` dikeluarkan dari skor; siswa memeriksa sendiri dengan jawaban model dan rubrik.
+5. **Soal sungguhan.** Setiap soal bank benar secara ilmiah, punya pembahasan, dan pengecohnya beralasan. Uraian dinilai Gemini menurut rubrik dan masuk ke skor. Tanpa `GEMINI_API_KEY` atau saat API gagal, uraian dikeluarkan dari skor; siswa memeriksa sendiri dengan jawaban model dan rubrik.
 6. **Satu atmosfer.** Ikuti DESIGN.md: palet, huruf, kosakata, satu tombol kuning per layar, tanpa pustaka tur pihak ketiga, teks UI berbahasa Indonesia.
 7. **Rahasia tetap rahasia.** `.env` tidak di-commit. Nilai kunci API tidak tampil di log atau UI.
 8. **Waktu WIB.** `APP_TIMEZONE=Asia/Jakarta`. Runtut dan target harian bergantung padanya.

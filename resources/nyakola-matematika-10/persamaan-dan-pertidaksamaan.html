@@ -313,16 +313,16 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Apa arti tanda sama dengan pada 2x + 1 = 7?",
     "opts": [
-      "Ruas kiri lebih besar",
       "Kedua ruas bernilai sama",
+      "Ruas kiri lebih besar",
       "Ruas kanan harus nol",
       "x selalu 7"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "Persamaan menyatakan kesamaan nilai kedua ruas.",
     "why": [
-      "Itu tanda lebih dari.",
       "",
+      "Itu tanda lebih dari.",
       "Ruas kanan tidak harus nol.",
       "Nilai x harus ditentukan."
     ]
@@ -334,16 +334,16 @@ const DIAGNOSTIC_Q = [
     "q": "Nilai x yang memenuhi x + 3 = 9 adalah…",
     "opts": [
       "12",
-      "3",
       "6",
+      "3",
       "9"
     ],
-    "ans": 2,
+    "ans": 1,
     "exp": "6 + 3 = 9.",
     "why": [
       "12 + 3 tidak sama dengan 9.",
-      "3 + 3 = 6.",
       "",
+      "3 + 3 = 6.",
       "9 + 3 = 12."
     ]
   },
@@ -355,16 +355,16 @@ const DIAGNOSTIC_Q = [
     "opts": [
       "Memenuhi salah satu saja",
       "Selalu (0,0)",
-      "Selalu berupa dua bilangan sama",
-      "Memenuhi kedua persamaan sekaligus"
+      "Memenuhi kedua persamaan sekaligus",
+      "Selalu berupa dua bilangan sama"
     ],
-    "ans": 3,
+    "ans": 2,
     "exp": "Solusi sistem adalah irisan himpunan solusi kedua persamaan.",
     "why": [
       "Satu persamaan belum cukup.",
       "Solusi bergantung pada konstanta.",
-      "Nilai kedua variabel dapat berbeda.",
-      ""
+      "",
+      "Nilai kedua variabel dapat berbeda."
     ]
   },
   {
@@ -394,17 +394,17 @@ const DIAGNOSTIC_Q = [
     "q": "Jika kedua ruas pertidaksamaan dikali bilangan negatif, tanda perbandingannya…",
     "opts": [
       "Tetap",
-      "Dibalik",
       "Menjadi sama dengan",
-      "Dihapus"
+      "Dihapus",
+      "Dibalik"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Perkalian negatif membalik urutan pada garis bilangan.",
     "why": [
       "Aturan ini untuk faktor positif.",
-      "",
       "Pertidaksamaan tidak otomatis jadi persamaan.",
-      "Hubungan tetap harus ditulis."
+      "Hubungan tetap harus ditulis.",
+      ""
     ]
   }
 ];
@@ -448,11 +448,11 @@ const LESSONS = [
     "observe": "Amati jumlah kiri, kanan, dan selisihnya. Neraca rata saat dua ruas sama.",
     "predQ": "Jika x dinaikkan satu, ruas kiri bertambah…",
     "predOpts": [
-      "2 token",
       "1 token",
+      "2 token",
       "4 token"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Belum seimbang",
       "desc": "Tetapkan x=3. Bandingkan kedua ruas."
@@ -487,11 +487,11 @@ const LESSONS = [
       "hint": "Kurangi 14 dengan 4, lalu bagi dua.",
       "refQ": "Mengapa setiap kotak berisi lima token?",
       "refOpts": [
-        "Sisa 10 token dibagi dua kotak",
         "Kiri harus berisi 5 token total",
-        "14 dibagi 4"
+        "14 dibagi 4",
+        "Sisa 10 token dibagi dua kotak"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "2×5+4=14.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -502,17 +502,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Selesaikan 3x + 2 = 17.",
         "opts": [
-          "x = 5",
           "x = 15",
           "x = 19",
+          "x = 5",
           "x = 7"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Kurangi kedua ruas 2, lalu bagi 3.",
         "why": [
-          "",
           "Belum membagi koefisien 3.",
           "Menggunakan tambah, bukan kurang.",
+          "",
           "3×7+2=23."
         ]
       },
@@ -522,16 +522,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Selesaikan −2x + 6 = 14.",
         "opts": [
-          "x = 4",
           "x = −4",
+          "x = 4",
           "x = −10",
           "x = 8"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "−2x=8, lalu dibagi −2.",
         "why": [
-          "Tanda negatif koefisien hilang.",
           "",
+          "Tanda negatif koefisien hilang.",
           "6 harus dikurangkan, bukan ditambah.",
           "Belum dibagi −2."
         ]
@@ -543,16 +543,16 @@ const LESSONS = [
         "q": "Selesaikan 2(x + 4) = 18.",
         "opts": [
           "x = 7",
-          "x = 9",
           "x = 5",
+          "x = 9",
           "x = 14"
         ],
-        "ans": 2,
+        "ans": 1,
         "exp": "Bagi 2: x + 4 = 9; kurangi 4.",
         "why": [
           "Tidak membagi seluruh ruas dengan 2 secara tepat.",
-          "Belum mengurangi 4.",
           "",
+          "Belum mengurangi 4.",
           "Mengabaikan koefisien 2."
         ]
       },
@@ -582,16 +582,16 @@ const LESSONS = [
         "level": "C4",
         "q": "Diketahui total harga 2 buah buku dengan harga yang sama dan 1 buah penghapus senilai Rp4.000 adalah Rp14.000.Tentukan bentuk persamaan aljabar serta nilai harga satu buah buku tersebut!",
         "opts": [
-          "2x+4=14; x=5 ribu",
           "x+4=14; x=10",
+          "2x+4=14; x=5 ribu",
           "2x−4=14; x=9",
           "2(x+4)=14; x=3"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Dua buku masing-masing x, total 2x plus 4.",
         "why": [
-          "",
           "Hanya menghitung satu buku.",
+          "",
           "Harga penghapus harus ditambahkan.",
           "Model itu menghitung dua penghapus."
         ]
@@ -637,11 +637,11 @@ const LESSONS = [
     "observe": "Amati pasangan (x,y), jumlah paket, dan label. Titik yang tepat berada pada kedua garis.",
     "predQ": "Jika x bertambah satu sementara total paket 10 tetap, y…",
     "predOpts": [
-      "Berkurang satu",
       "Bertambah satu",
+      "Berkurang satu",
       "Tetap"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Memenuhi satu syarat",
       "desc": "x=2, y=8. Cek total paket dan label."
@@ -676,11 +676,11 @@ const LESSONS = [
       "hint": "Eliminasi y, atau geser x sambil melihat kedua syarat.",
       "refQ": "Mengapa pasangan (4,6) tepat?",
       "refOpts": [
-        "Memenuhi total paket 10 dan label 14",
         "Karena hanya total paket benar",
-        "Karena 4 lebih kecil dari 6"
+        "Karena 4 lebih kecil dari 6",
+        "Memenuhi total paket 10 dan label 14"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "4+6=10; 2×4+6=14.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -691,17 +691,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Tentukan nilai x dari sistem persamaan berikut:  x+y=9 dan 2x+y=13!",
         "opts": [
-          "4",
           "9",
           "13",
+          "4",
           "5"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Kurangi persamaan kedua dengan pertama: x=4.",
         "why": [
-          "",
           "Itu jumlah x+y.",
           "Itu nilai 2x+y.",
+          "",
           "Itu nilai y."
         ]
       },
@@ -733,16 +733,16 @@ const LESSONS = [
         "opts": [
           "(5,2)",
           "(3,4)",
-          "(4,3)",
-          "(4,4)"
+          "(4,4)",
+          "(4,3)"
         ],
-        "ans": 2,
+        "ans": 3,
         "exp": "4+3=7 dan 4−3=1.",
         "why": [
           "Jumlah benar, selisih 3.",
           "Jumlah benar, selisih −1.",
-          "",
-          "Jumlah 8 dan selisih 0."
+          "Jumlah 8 dan selisih 0.",
+          ""
         ]
       },
       {
@@ -826,11 +826,11 @@ const LESSONS = [
     "observe": "Amati titik penuh batas, kandidat terpilih dan nilai sisa.",
     "predQ": "Jika jumlah kit bertambah satu, token yang diperlukan…",
     "predOpts": [
-      "Bertambah 3",
       "Bertambah 2",
-      "Tetap"
+      "Tetap",
+      "Bertambah 3"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Di dalam batas",
       "desc": "Jumlah kit 4, kebutuhan 14 token."
@@ -865,11 +865,11 @@ const LESSONS = [
       "hint": "Nilai 4 layak, tetapi apakah masih ada jumlah lebih besar yang juga layak?",
       "refQ": "Mengapa 5 merupakan maksimum?",
       "refOpts": [
-        "5 memakai 17 token, 6 memakai 20",
         "4 salah karena tidak menghabiskan token",
+        "5 memakai 17 token, 6 memakai 20",
         "5 adalah satu-satunya nilai yang memenuhi"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "0 sampai 5 semuanya layak; hanya 5 yang maksimum.",
       "success": "Pilihanmu memenuhi target matematis."
     },
@@ -880,18 +880,18 @@ const LESSONS = [
         "level": "C3",
         "q": "Selesaikan 2x+1 ≤ 9.",
         "opts": [
-          "x ≤ 4",
           "x ≥ 4",
           "x < 4",
-          "x ≤ 5"
+          "x ≤ 5",
+          "x ≤ 4"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Kurangi 1 lalu bagi 2; tanda tetap.",
         "why": [
-          "",
           "Pembagian positif tidak membalik tanda.",
           "Batas 4 termasuk.",
-          "2×5+1=11."
+          "2×5+1=11.",
+          ""
         ]
       },
       {
@@ -900,16 +900,16 @@ const LESSONS = [
         "level": "C3",
         "q": "Selesaikan −3x > 12.",
         "opts": [
-          "x > −4",
           "x < −4",
+          "x > −4",
           "x < 4",
           "x ≤ −4"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "Bagi dengan −3, tanda berbalik.",
         "why": [
-          "Tanda harus dibalik.",
           "",
+          "Tanda harus dibalik.",
           "Salah tanda hasil bagi.",
           "Tanda ketat tidak mencakup batas."
         ]
@@ -942,16 +942,16 @@ const LESSONS = [
         "opts": [
           "0 hingga 4 saja",
           "Semua bilangan ≤5",
-          "5 dan 6",
-          "0, 1, 2, 3, 4, 5"
+          "0, 1, 2, 3, 4, 5",
+          "5 dan 6"
         ],
-        "ans": 3,
+        "ans": 2,
         "exp": "x≤5 dan x≥0 serta bulat.",
         "why": [
           "Batas 5 ikut memenuhi.",
           "Konteks membatasi ke bilangan bulat tak negatif.",
-          "6 menghasilkan 20 > 17.",
-          ""
+          "",
+          "6 menghasilkan 20 > 17."
         ]
       },
       {
@@ -960,18 +960,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Tersedia 17 token, biaya tetap 2 token dan tiap paket 3 token. Berapa paket maksimum?",
         "opts": [
-          "5",
           "4",
           "6",
-          "17"
+          "17",
+          "5"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "3×5+2=17; 6 paket perlu 20 token.",
         "why": [
-          "",
           "Empat layak tetapi belum maksimum.",
           "20 lebih dari 17.",
-          "Mengabaikan biaya tiap paket dan biaya tetap."
+          "Mengabaikan biaya tiap paket dan biaya tetap.",
+          ""
         ]
       }
     ]
@@ -1024,18 +1024,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Perhatikan langkah penyelesaian persamaan yang ditulis Raka: 6x + 12 = 30 → x + 12 = 5. Kesalahan konsep aljabar apakah yang menyebabkan hasil tersebut keliru?",
     "opts": [
+      "Konstanta 12 juga harus dibagi 6",
       "Pembagian 30 salah",
       "Angka 6 harus ditambah",
-      "x harus dibuang",
-      "Konstanta 12 juga harus dibagi 6"
+      "x harus dibuang"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "Pembagian berlaku pada seluruh kedua ruas: x+2=5.",
     "why": [
+      "",
       "30/6=5 benar.",
       "Pembagian koefisien tepat, hanya satu suku terlewat.",
-      "Variabel tetap ada.",
-      ""
+      "Variabel tetap ada."
     ]
   },
   {
@@ -1044,18 +1044,18 @@ const POST_Q = [
     "level": "C3",
     "q": "Sistem x+y=12 dan 3x+y=22 memberi x…",
     "opts": [
-      "5",
       "10",
       "7",
-      "12"
+      "12",
+      "5"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "Eliminasi y: 2x=10.",
     "why": [
-      "",
       "Belum dibagi 2.",
       "Itu nilai y.",
-      "Itu jumlah keduanya."
+      "Itu jumlah keduanya.",
+      ""
     ]
   },
   {
@@ -1084,10 +1084,10 @@ const POST_Q = [
     "level": "C4",
     "q": "Diketahui sistem persamaan linear: x+y=3 dan 2x+2y=6. Bagaimanakah sifat penyelesaian (solusi) dari sistem persamaan tersebut?",
     "opts": [
-      "Tidak ada",
-      "Tepat satu",
-      "Tak hingga, karena persamaan kedua dua kali yang pertama",
-      "Tepat dua"
+      "Tidak ada, karena kedua garis sejajar",
+      "Tepat satu, yaitu x = 1 dan y = 2",
+      "Tak hingga, karena kedua garis berimpit",
+      "Tepat dua, karena ada dua persamaan"
     ],
     "ans": 2,
     "exp": "Kedua garis berimpit.",
@@ -1104,18 +1104,18 @@ const POST_Q = [
     "level": "C3",
     "q": "Selesaikan 7−2x ≥ 1.",
     "opts": [
+      "x ≤ 3",
       "x ≥ 3",
       "x ≤ −3",
-      "x < 3",
-      "x ≤ 3"
+      "x < 3"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "−2x≥−6, bagi negatif sehingga x≤3.",
     "why": [
+      "",
       "Tanda harus berbalik.",
       "−6/−2=3.",
-      "Nilai x=3 memenuhi.",
-      ""
+      "Nilai x=3 memenuhi."
     ]
   },
   {
@@ -1124,18 +1124,18 @@ const POST_Q = [
     "level": "C4",
     "q": "Jika x < 4,5 dan x bilangan bulat tak negatif, berapa maksimum x?",
     "opts": [
-      "4",
       "4,5",
       "5",
-      "3"
+      "3",
+      "4"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "4 < 4,5; 5 tidak memenuhi.",
     "why": [
-      "",
       "Tidak bulat dan tidak termasuk batas.",
       "Melebihi 4,5.",
-      "Layak tetapi bukan maksimum."
+      "Layak tetapi bukan maksimum.",
+      ""
     ]
   },
   {
@@ -1164,10 +1164,10 @@ const POST_Q = [
     "level": "C5",
     "q": "Diketahui koperasi mempunyai 25 token untuk membeli kit dengan aturan biaya: biaya tetap awal 4 token dan biaya per kit 5 token 4 + 5x <= 25. Seorang anggota mengusulkan pembelian sebanyak 5 kit karena 25/5 = 5. Manakah penilaian atau koreksi yang benar atas usulan tersebut?",
     "opts": [
-      "5 kit benar",
-      "3 kit maksimum",
+      "5 kit, karena 25 : 5 = 5",
+      "3 kit, karena sisa token harus banyak",
       "Maksimum 4 kit karena biaya tetap harus dihitung",
-      "25 kit maksimum"
+      "25 kit, karena tersedia 25 token"
     ],
     "ans": 2,
     "exp": "4+5×4=24≤25; 5 kit memerlukan 29.",

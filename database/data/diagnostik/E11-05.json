@@ -1,0 +1,530 @@
+{
+  "module": "E11-05",
+  "note": "Soal Cek awal (pre) dan Evaluasi (post) modul bab. topic_index mulai dari 0 (bab 1 = 0). \"existing\" menandai fase soal awal dari DatabaseSeeder, dicocokkan dengan awal teksnya. \"replaces\" berisi sidik (sha1) versi resmi sebelumnya: baris yang masih sama dengan versi itu diperbarui, suntingan mentor dibiarkan.",
+  "existing": [
+    {
+      "starts_with": "Pada siang hari yang terik di Bandung, suhu permukaan panel",
+      "phase": "pre",
+      "topic_index": 2,
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tegangan dan daya keluaran meningkat pesat karena panel menerima tambahan energi panas.",
+          "misconception_tag": "TEMP_PARADOX",
+          "misconception_title": "Paradoks Panas: Mengira suhu panas menaikkan tegangan sel fotovoltaik"
+        },
+        {
+          "key": "B",
+          "text": "Tegangan (Voc) dan daya maksimum menurun karena suhu menyempitkan celah pita silikon.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "C",
+          "text": "Tegangan dan arus tetap konstan selama nilai Irradiance tidak berubah dari 1000 W/m2.",
+          "misconception_tag": "TEMP_IGNORE",
+          "misconception_title": "Independensi Termal: Mengabaikan koefisien penurunan suhu silikon"
+        },
+        {
+          "key": "D",
+          "text": "Arus hubung singkat (Isc) jatuh hingga mendekati nol akibat pemuaian kaca panel.",
+          "misconception_tag": "ISC_THERMAL_CONFUSION",
+          "misconception_title": "Tertukar antara karakteristik arus Isc dan tegangan Voc terhadap suhu"
+        }
+      ],
+      "replaces": [
+        "75cae4992bc2d56a7cd64359d14fdde54e7d1200"
+      ]
+    },
+    {
+      "starts_with": "Ketika awan tebal melintas sehingga Irradiance turun",
+      "phase": "post",
+      "topic_index": 2,
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arus listrik (Isc dan Imp), mengikuti berkurangnya jumlah foton yang diterima sel.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "B",
+          "text": "Tegangan Voc, yang turun drastis menjadi 40% sementara arusnya tetap tinggi seperti semula.",
+          "misconception_tag": "VOC_IRRADIANCE_LINEAR",
+          "misconception_title": "Linearitas Tegangan: Mengira Voc berbanding lurus dengan intensitas cahaya"
+        },
+        {
+          "key": "C",
+          "text": "Hambatan dalam silikon, yang menghilang sehingga arusnya melonjak naik.",
+          "misconception_tag": "RESISTANCE_INVERSION",
+          "misconception_title": "Kesalahan memahami hubungan fluks foton dengan pembawa muatan bebas"
+        },
+        {
+          "key": "D",
+          "text": "Tidak ada, tegangan dan arus tetap selama sudut kemiringan panel tidak berubah.",
+          "misconception_tag": "ANGLE_ONLY_BIAS",
+          "misconception_title": "Mengira daya panel hanya ditentukan sudut mekanis tanpa Irradiance"
+        }
+      ],
+      "replaces": [
+        "89c68c016a86afc8a18b7a736d2fc1a514feed8f"
+      ]
+    },
+    {
+      "starts_with": "Apa tujuan utama pencarian Titik Daya Maksimum",
+      "phase": "post",
+      "topic_index": 2,
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menahan panel agar selalu bekerja pada tegangan tertinggi (Voc) walaupun arusnya nol.",
+          "misconception_tag": "MPP_IS_VOC",
+          "misconception_title": "Mengira daya maksimum terjadi pada tegangan rangkaian terbuka (Voc)"
+        },
+        {
+          "key": "B",
+          "text": "Menahan panel agar selalu bekerja pada arus hubung singkat (Isc) yang maksimum.",
+          "misconception_tag": "MPP_IS_ISC",
+          "misconception_title": "Mengira daya maksimum terjadi saat arus hubung singkat (V = 0)"
+        },
+        {
+          "key": "C",
+          "text": "Menemukan pasangan tegangan (Vmp) dan arus (Imp) yang memberi daya terbesar.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "D",
+          "text": "Memperbesar luas penampang fisik sel silikon saat cuaca mendung.",
+          "misconception_tag": "PHYSICAL_SCALING",
+          "misconception_title": "Salah memahami fungsi pencocokan impedansi elektronik MPPT"
+        }
+      ],
+      "replaces": [
+        "824be35c0e15bb8b1fd0f60502b77b1a86ed7f7c"
+      ]
+    },
+    {
+      "starts_with": "Mengapa satu daun kering yang menutupi hanya 1 sel",
+      "phase": "pre",
+      "topic_index": 4,
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "Daun hanya mengurangi 1/60 cahaya, jadi 59 sel lain tetap menyalurkan 98% daya; tidak perlu pelindung.",
+          "misconception_tag": "SHADING_LINEAR_MYTH",
+          "misconception_title": "Mengira bayangan pada 1 sel hanya mengurangi daya sebesar 1/60 secara linear"
+        },
+        {
+          "key": "B",
+          "text": "Bayangan daun membuat seluruh kaca panel langsung retak; bingkai aluminium yang melindunginya.",
+          "misconception_tag": "GLASS_THERMAL_MYTH",
+          "misconception_title": "Salah memahami efek listrik seri pada partial shading"
+        },
+        {
+          "key": "C",
+          "text": "Sel yang terbayangi menghambat arus seluruh rangkaian seri; Bypass Diode memberi arus jalan pintas.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "D",
+          "text": "Tegangan Voc naik dua kali lipat dan memutus kabel inverter; sekring yang melindunginya.",
+          "misconception_tag": "SHADING_VOC_SPIKE",
+          "misconception_title": "Mengira bayangan menaikkan tegangan rangkaian terbuka"
+        }
+      ],
+      "replaces": [
+        "242b01d76e9916b1b3c233aae20ba58657af2b01"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cek-1",
+      "phase": "pre",
+      "topic_index": 0,
+      "question_text": "Kalkulator bertenaga surya tetap menyala di ruangan ber-AC yang dingin, asalkan lampunya cukup terang. Apa yang ditunjukkan kejadian ini?",
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sel surya mengubah energi cahaya menjadi listrik, jadi tidak membutuhkan udara panas."
+        },
+        {
+          "key": "B",
+          "text": "Sel surya menyimpan panas dari siang hari untuk dipakai di ruangan dingin.",
+          "misconception_tag": "SOLAR_NEEDS_HEAT",
+          "misconception_title": "Mengira sel surya memanen panas, bukan cahaya"
+        },
+        {
+          "key": "C",
+          "text": "Sel surya hanya bekerja bila suhunya rendah.",
+          "misconception_tag": "SOLAR_COLD_ONLY",
+          "misconception_title": "Mengira suhu rendah adalah sumber energi sel surya"
+        },
+        {
+          "key": "D",
+          "text": "Udara dari AC menggerakkan bagian kecil di dalam kalkulator.",
+          "misconception_tag": "SOLAR_MOVING_PART",
+          "misconception_title": "Mengira sel surya punya bagian yang berputar seperti generator"
+        }
+      ],
+      "scientific_explanation": "Sel surya bekerja dengan efek fotovoltaik: foton cahaya melepaskan elektron di dalam silikon. Selama ada cahaya yang cukup, listrik tetap mengalir walau udaranya dingin.",
+      "replaces": [
+        "e57ea3edede362c90b62e89477c247bee16c146f"
+      ]
+    },
+    {
+      "id": "cek-2",
+      "phase": "pre",
+      "topic_index": 1,
+      "question_text": "Sel surya dibuat dari dua lapisan silikon, tipe N dan tipe P, yang saling menempel. Mengapa tidak cukup satu lapisan saja?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lapisan kedua hanya menahan panas supaya sel tidak cepat dingin.",
+          "misconception_tag": "PN_THERMAL_LAYER",
+          "misconception_title": "Mengira lapisan P dan N berfungsi sebagai penahan panas"
+        },
+        {
+          "key": "B",
+          "text": "Dua lapisan membuat sel menerima cahaya dua kali lebih banyak.",
+          "misconception_tag": "PN_DOUBLE_LIGHT",
+          "misconception_title": "Mengira jumlah lapisan melipatgandakan cahaya yang diterima"
+        },
+        {
+          "key": "C",
+          "text": "Lapisan kedua menyimpan listrik untuk dipakai pada malam hari.",
+          "misconception_tag": "PN_STORAGE",
+          "misconception_title": "Mengira sel surya menyimpan energi seperti baterai"
+        },
+        {
+          "key": "D",
+          "text": "Sambungannya membentuk medan listrik yang mendorong elektron."
+        }
+      ],
+      "scientific_explanation": "Cahaya bisa melepaskan elektron di silikon mana pun. Agar elektron itu mengalir menjadi arus, dibutuhkan medan listrik di sambungan P-N yang mengarahkannya ke satu sisi.",
+      "replaces": [
+        "4afdaa5372e4b7079abe30864164dd5f81ad3334"
+      ]
+    },
+    {
+      "id": "cek-3",
+      "phase": "pre",
+      "topic_index": 3,
+      "question_text": "Panel 320 Wp diuji pada cahaya 1000 W/m². Sekarang cahayanya 800 W/m², panel menghadap tepat ke matahari, dan suhu selnya 25 °C. Kira-kira berapa daya panel?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "320 W, karena angka di label selalu tercapai selama ada matahari.",
+          "misconception_tag": "RATED_ALWAYS",
+          "misconception_title": "Mengira daya label selalu tercapai di segala kondisi"
+        },
+        {
+          "key": "B",
+          "text": "256 W, karena dayanya mengikuti perbandingan cahaya 800 terhadap 1000."
+        },
+        {
+          "key": "C",
+          "text": "400 W, karena 320 dibagi 0,8.",
+          "misconception_tag": "IRRADIANCE_INVERSE",
+          "misconception_title": "Membalik perbandingan cahaya saat menghitung daya"
+        },
+        {
+          "key": "D",
+          "text": "800 W, sama dengan angka cahayanya.",
+          "misconception_tag": "IRRADIANCE_IS_POWER",
+          "misconception_title": "Menyamakan intensitas cahaya (W/m²) dengan daya keluaran panel (W)"
+        }
+      ],
+      "scientific_explanation": "Daya sebanding dengan intensitas cahaya: 320 × (800 / 1000) = 256 W. Koreksi suhu tidak diperlukan karena suhu sel sama dengan suhu uji, 25 °C."
+    },
+    {
+      "id": "eval-1",
+      "phase": "post",
+      "topic_index": 0,
+      "question_text": "PLTA dan panel surya sama-sama menghasilkan listrik. Tahap mana yang ada di PLTA tetapi tidak ada di panel surya?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mengubah suatu bentuk energi menjadi energi listrik.",
+          "misconception_tag": "NO_ENERGY_CONVERSION",
+          "misconception_title": "Mengira panel surya tidak melakukan perubahan energi"
+        },
+        {
+          "key": "B",
+          "text": "Memutar turbin dan generator."
+        },
+        {
+          "key": "C",
+          "text": "Mengalirkan muatan listrik melalui kabel.",
+          "misconception_tag": "NO_CHARGE_FLOW",
+          "misconception_title": "Mengira listrik panel surya tidak berupa aliran muatan"
+        },
+        {
+          "key": "D",
+          "text": "Menerima energi dari alam.",
+          "misconception_tag": "NO_SOURCE",
+          "misconception_title": "Mengira panel surya menghasilkan energi tanpa sumber"
+        }
+      ],
+      "scientific_explanation": "Kedua pembangkit mengubah energi dari alam menjadi listrik. Bedanya, panel surya mengubah cahaya langsung menjadi listrik di dalam semikonduktor, tanpa bagian yang berputar.",
+      "replaces": [
+        "7095740f6e16ee17a5aa3c4d41307f91b081689c"
+      ]
+    },
+    {
+      "id": "eval-2",
+      "phase": "post",
+      "topic_index": 0,
+      "question_text": "Silikon membutuhkan foton berenergi minimal 1,12 eV. Sebuah sel silikon disinari cahaya yang semua fotonnya berenergi 0,9 eV, lalu cahaya itu dibuat tiga kali lebih terang. Apa yang terjadi?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arus muncul karena tiga foton bergabung menjadi 2,7 eV.",
+          "misconception_tag": "PHOTON_ADDITION",
+          "misconception_title": "Mengira energi beberapa foton dijumlahkan untuk melepaskan satu elektron"
+        },
+        {
+          "key": "B",
+          "text": "Arus naik tiga kali lipat mengikuti terang cahayanya.",
+          "misconception_tag": "BRIGHTNESS_BEATS_GAP",
+          "misconception_title": "Mengira cahaya lebih terang selalu menghasilkan arus tanpa memperhatikan energi foton"
+        },
+        {
+          "key": "C",
+          "text": "Celah pita silikon turun menjadi 0,9 eV sehingga arus mengalir.",
+          "misconception_tag": "GAP_FOLLOWS_LIGHT",
+          "misconception_title": "Mengira celah pita menyesuaikan diri dengan cahaya yang datang"
+        },
+        {
+          "key": "D",
+          "text": "Tetap hampir tidak ada arus, karena setiap foton masih kekurangan energi."
+        }
+      ],
+      "scientific_explanation": "Cahaya yang lebih terang berarti lebih banyak foton, bukan foton yang lebih berenergi. Satu elektron dilepaskan oleh satu foton, jadi foton 0,9 eV tidak cukup berapa pun jumlahnya.",
+      "replaces": [
+        "9683c9e1345b5611f4184718f3ebf01b4ed18ada"
+      ]
+    },
+    {
+      "id": "eval-3",
+      "phase": "post",
+      "topic_index": 1,
+      "question_text": "Foton melepaskan elektron di dekat sambungan P-N, lalu sel dihubungkan ke lampu. Jalur elektron mana yang tepat?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Didorong ke sisi P, lalu menetap di sana sampai malam hari tiba.",
+          "misconception_tag": "PN_STORAGE",
+          "misconception_title": "Mengira sel surya menyimpan energi seperti baterai"
+        },
+        {
+          "key": "B",
+          "text": "Melompat dari permukaan kaca ke lampu mengikuti arah cahaya.",
+          "misconception_tag": "ELECTRON_FOLLOWS_LIGHT",
+          "misconception_title": "Mengira elektron bergerak mengikuti arah datangnya cahaya"
+        },
+        {
+          "key": "C",
+          "text": "Habis dipakai lampu, sehingga sel harus terus diisi elektron baru dari luar.",
+          "misconception_tag": "ELECTRON_CONSUMED",
+          "misconception_title": "Mengira elektron habis dipakai oleh beban"
+        },
+        {
+          "key": "D",
+          "text": "Didorong medan listrik ke sisi N, lewat kabel dan lampu, lalu kembali ke sisi P."
+        }
+      ],
+      "scientific_explanation": "Medan listrik di sambungan mendorong elektron ke sisi N. Elektron mengalir lewat rangkaian luar, menyerahkan energinya ke lampu, lalu kembali ke sisi P. Elektronnya tidak habis.",
+      "replaces": [
+        "276a90e15dd229dc6931df16862f75c138576ab6"
+      ]
+    },
+    {
+      "id": "eval-4",
+      "phase": "post",
+      "topic_index": 1,
+      "question_text": "Pada cahaya 600 W/m², arus hubung singkat (Isc) sebuah panel terukur 6,0 A. Suhu selnya dijaga tetap. Berapa Isc saat cahayanya 900 W/m²?",
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "6,0 A",
+          "misconception_tag": "ISC_CONSTANT",
+          "misconception_title": "Mengira arus panel tetap walau cahaya berubah"
+        },
+        {
+          "key": "B",
+          "text": "4,0 A",
+          "misconception_tag": "ISC_INVERSE",
+          "misconception_title": "Mengira arus berbanding terbalik dengan intensitas cahaya"
+        },
+        {
+          "key": "C",
+          "text": "9,0 A"
+        },
+        {
+          "key": "D",
+          "text": "13,5 A",
+          "misconception_tag": "ISC_SQUARE",
+          "misconception_title": "Mengira arus naik mengikuti kuadrat intensitas cahaya"
+        }
+      ],
+      "scientific_explanation": "Isc berbanding lurus dengan jumlah foton yang datang. Cahaya naik 900 / 600 = 1,5 kali, jadi Isc = 6,0 × 1,5 = 9,0 A.",
+      "replaces": [
+        "8db40a8c73114df50e8985623f7697f69c577388"
+      ]
+    },
+    {
+      "id": "eval-7",
+      "phase": "post",
+      "topic_index": 3,
+      "question_text": "Panel 300 Wp memiliki koefisien suhu 0,4% per °C. Cahaya 900 W/m² datang tegak lurus dan suhu sel 50 °C. Berapa daya panel?",
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "243 W"
+        },
+        {
+          "key": "B",
+          "text": "300 W",
+          "misconception_tag": "RATED_ALWAYS",
+          "misconception_title": "Mengira daya label selalu tercapai di segala kondisi"
+        },
+        {
+          "key": "C",
+          "text": "270 W",
+          "misconception_tag": "TEMP_IGNORE",
+          "misconception_title": "Mengabaikan penurunan daya akibat suhu sel"
+        },
+        {
+          "key": "D",
+          "text": "297 W",
+          "misconception_tag": "TEMP_PARADOX",
+          "misconception_title": "Mengira suhu panas menaikkan daya panel"
+        }
+      ],
+      "scientific_explanation": "Koreksi cahaya: 300 × 0,9 = 270 W. Suhu 25 °C di atas suhu uji menurunkan daya 25 × 0,4% = 10%, jadi 270 × 0,9 = 243 W.",
+      "replaces": [
+        "820c17e3a6081fc78223f5ce8d6e7e237485a471"
+      ]
+    },
+    {
+      "id": "eval-8",
+      "phase": "post",
+      "topic_index": 3,
+      "question_text": "Tanpa koreksi suhu, sebuah panel menghasilkan 298 W. Dayanya turun 0,42% untuk setiap 1 °C di atas 25 °C. Pompa membutuhkan 265 W. Berapa suhu sel tertinggi supaya pompa masih menyala?",
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sekitar 26 °C",
+          "misconception_tag": "FORGET_REFERENCE_TEMP",
+          "misconception_title": "Menganggap kenaikan suhu sebagai suhu sel, lupa menambahkan 25 °C"
+        },
+        {
+          "key": "B",
+          "text": "Sekitar 65 °C",
+          "misconception_tag": "TEMP_LOSS_UNDERESTIMATED",
+          "misconception_title": "Menaksir penurunan daya akibat suhu terlalu kecil"
+        },
+        {
+          "key": "C",
+          "text": "Sekitar 51 °C"
+        },
+        {
+          "key": "D",
+          "text": "Berapa pun, asalkan cahayanya tidak berubah",
+          "misconception_tag": "TEMP_IGNORE",
+          "misconception_title": "Mengabaikan penurunan daya akibat suhu sel"
+        }
+      ],
+      "scientific_explanation": "Daya boleh turun (298 − 265) / 298 ≈ 11,1%. Itu setara kenaikan 11,1 / 0,42 ≈ 26 °C di atas 25 °C, jadi suhu sel tertingginya sekitar 51 °C.",
+      "replaces": [
+        "c9327e996cd52014cb7f64e3364bd142e0671752"
+      ]
+    },
+    {
+      "id": "eval-9",
+      "phase": "post",
+      "topic_index": 4,
+      "question_text": "Satu sel panel tertutup kotoran burung. Kamera panas menunjukkan sel itu justru paling panas di seluruh panel. Mengapa?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "Kotoran burung menyerap cahaya lalu mengubahnya menjadi listrik tambahan.",
+          "misconception_tag": "DIRT_ADDS_POWER",
+          "misconception_title": "Mengira kotoran menambah energi yang diserap sel"
+        },
+        {
+          "key": "B",
+          "text": "Arus dari sel lain dipaksa melewatinya dan berubah menjadi panas."
+        },
+        {
+          "key": "C",
+          "text": "Sel yang gelap menghasilkan tegangan paling tinggi di antara semua sel.",
+          "misconception_tag": "SHADING_VOC_SPIKE",
+          "misconception_title": "Mengira bayangan menaikkan tegangan sel"
+        },
+        {
+          "key": "D",
+          "text": "Dioda bypass memanaskan sel itu supaya kotorannya cepat kering.",
+          "misconception_tag": "BYPASS_HEATER",
+          "misconception_title": "Salah memahami tugas dioda bypass"
+        }
+      ],
+      "scientific_explanation": "Dalam rangkaian seri, arus sel lain tetap mendorong melewati sel yang gelap. Sel itu bekerja seperti hambatan dan memanas (hotspot). Dioda bypass memberi jalan lain supaya hal itu tidak terjadi.",
+      "replaces": [
+        "c6ec0e78e05dad9a0cee80a25079a76b55c45f64"
+      ]
+    },
+    {
+      "id": "eval-10",
+      "phase": "post",
+      "topic_index": 4,
+      "question_text": "Panel 60 sel dibagi menjadi tiga kelompok seri, masing-masing dilindungi satu dioda bypass. Bayangan antena bisa jatuh di posisi 1: menutup 3 sel dalam satu kelompok, atau posisi 2: menutup 1 sel di setiap kelompok. Posisi mana yang lebih merugikan?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Sama saja, karena jumlah sel yang tertutup sama-sama tiga.",
+          "misconception_tag": "SHADING_LINEAR_MYTH",
+          "misconception_title": "Mengira rugi bayangan hanya bergantung pada jumlah sel yang tertutup"
+        },
+        {
+          "key": "B",
+          "text": "Posisi 1, karena tiga sel gelap yang berdekatan saling memperkuat.",
+          "misconception_tag": "SHADING_CLUSTER_WORSE",
+          "misconception_title": "Mengabaikan pembagian kelompok dioda bypass"
+        },
+        {
+          "key": "C",
+          "text": "Tidak ada, karena dioda bypass mengembalikan daya yang hilang.",
+          "misconception_tag": "BYPASS_RESTORES_POWER",
+          "misconception_title": "Mengira dioda bypass mengembalikan daya sel yang tertutup"
+        },
+        {
+          "key": "D",
+          "text": "Posisi 2, karena ketiga kelompok ikut terganggu sekaligus."
+        }
+      ],
+      "scientific_explanation": "Dioda bypass melewati satu kelompok utuh. Di posisi 1 hanya satu kelompok yang dilewati, jadi sekitar dua pertiga daya tersisa. Di posisi 2 semua kelompok punya sel gelap, jadi hampir seluruh daya panel terganggu.",
+      "replaces": [
+        "cf1903641871181aa810129c85230f889a6b76fe"
+      ]
+    }
+  ]
+}

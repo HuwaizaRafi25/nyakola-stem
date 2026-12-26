@@ -297,10 +297,10 @@ const SHORT = [
 
 const DIAGNOSTIC_Q = [
   {id:'D1',concept:'B1-pokok',q:'Manakah kelompok yang seluruhnya merupakan BESARAN POKOK dalam Sistem Internasional (SI)?',opts:['Massa, panjang, waktu','Luas, kecepatan, gaya','Massa, gaya, waktu','Volume, panjang, suhu'],ans:0,exp:'Massa (kg), panjang (m), dan waktu (s) adalah bagian dari 7 besaran pokok SI yang berdiri sendiri tanpa diturunkan dari besaran lain.',why:['','Luas (m²), kecepatan (m/s), dan gaya (N) adalah besaran turunan.','Gaya (N = kg·m/s²) adalah besaran turunan.','Volume (m³) adalah besaran turunan dari panjang.']},
-  {id:'D2',concept:'B1-konversi',q:'Panjang selembar papan meja adalah 200 cm. Berapa nilainya dalam satuan baku SI (meter)?',opts:['20 m','2 m','0,2 m','200 m'],ans:1,exp:'1 m = 100 cm, sehingga 200 cm ÷ 100 = 2 m.',why:['Itu hanya dibagi 10, seharusnya dibagi 100.','','0,2 m sama dengan 20 cm.','Satuan cm dan m berbeda ukuran 100 kali lipat.']},
+  {id:'D2',concept:'B1-konversi',q:'Panjang selembar papan meja adalah 200 cm. Berapa nilainya dalam satuan baku SI (meter)?',opts:['20 m','0,2 m','2 m','200 m'],ans:2,exp:'1 m = 100 cm, sehingga 200 cm ÷ 100 = 2 m.',why:['Itu hanya dibagi 10, seharusnya dibagi 100.','0,2 m sama dengan 20 cm.','','Satuan cm dan m berbeda ukuran 100 kali lipat.']},
   {id:'D3',concept:'B1-alat',q:'Untuk mengukur diameter sebuah baut besi yang sekitar 1,24 cm agar sangat teliti, alat mana yang paling tepat?',opts:['Mistar sekolah (nst 0,1 cm)','Meteran gulung kain','Jangka sorong (nst 0,01 cm)','Stopwatch'],ans:2,exp:'Jangka sorong memiliki ketelitian 0,01 cm (0,1 mm), 10× lebih teliti dari mistar biasa sehingga bisa membaca hingga dua angka di belakang koma (cm).',why:['Mistar biasa hanya teliti sampai 0,1 cm (tidak bisa memastikan angka 4 pada 1,24 cm).','Meteran kain kurang teliti dan lentur untuk benda logam kecil.','','Stopwatch adalah alat ukur waktu, bukan panjang.']},
-  {id:'D4',concept:'B1-ketidakpastian',q:'Nilai skala terkecil (nst) sebuah mistar adalah 0,1 cm. Berapa ketidakpastian pengukuran tunggal (Δx = ½ × nst) mistar tersebut?',opts:['0,1 cm','0,05 cm','0,2 cm','0,01 cm'],ans:1,exp:'Ketidakpastian tunggal dirumuskan Δx = ½ × nst = ½ × 0,1 cm = 0,05 cm.',why:['0,1 cm adalah nst penuh, belum dibagi dua.','','0,2 cm adalah dua kali nst.','0,01 cm adalah nst jangka sorong, bukan Δx mistar.']},
-  {id:'D5',concept:'B1-ap',q:'Mengapa dalam fisika kita perlu menuliskan angka penting (misalnya 40,0 cm bukan 40,00000 cm dengan mistar)?',opts:['Supaya tulisan terlihat singkat saja','Menunjukkan batas ketelitian nyata alat ukur yang dipakai','Supaya nilainya jadi lebih besar','Karena nol tidak pernah berarti'],ans:1,exp:'Angka penting memberi tahu pembaca seberapa teliti alat ukur yang digunakan. Menulis terlalu banyak desimal melebihi kemampuan alat justru menyesatkan.',why:['Bukan sekadar kerapian, melainkan kejujuran ilmiah.','','Jumlah desimal tidak memperbesar nilai.','Nol di belakang koma hasil ukur bisa menjadi angka penting!']}
+  {id:'D4',concept:'B1-ketidakpastian',q:'Nilai skala terkecil (nst) sebuah mistar adalah 0,1 cm. Berapa ketidakpastian pengukuran tunggal (Δx = ½ × nst) mistar tersebut?',opts:['0,1 cm','0,2 cm','0,01 cm','0,05 cm'],ans:3,exp:'Ketidakpastian tunggal dirumuskan Δx = ½ × nst = ½ × 0,1 cm = 0,05 cm.',why:['0,1 cm adalah nst penuh, belum dibagi dua.','0,2 cm adalah dua kali nst.','0,01 cm adalah nst jangka sorong, bukan Δx mistar.','']},
+  {id:'D5',concept:'B1-ap',q:'Mengapa dalam fisika kita perlu menuliskan angka penting (misalnya 40,0 cm bukan 40,00000 cm dengan mistar)?',opts:["Supaya tulisannya singkat dan mudah dibaca semua orang","Menunjukkan batas ketelitian nyata alat ukur yang dipakai","Supaya nilai hasil ukurnya menjadi lebih besar","Karena angka nol di belakang koma tidak pernah berarti"],ans:1,exp:'Angka penting memberi tahu pembaca seberapa teliti alat ukur yang digunakan. Menulis terlalu banyak desimal melebihi kemampuan alat justru menyesatkan.',why:['Bukan sekadar kerapian, melainkan kejujuran ilmiah.','','Jumlah desimal tidak memperbesar nilai.','Nol di belakang koma hasil ukur bisa menjadi angka penting!']}
 ];
 
 const LESSONS = [
@@ -352,9 +352,9 @@ const LESSONS = [
     testA:{title:'Uji A — Timbang karung beras (50 kg)',desc:'Amati bacaan massa di neraca dan nilai berat akibat gravitasi (g = 10 m/s²).',result:'Massa = <b>50 kg</b> (pokok) · Berat = <b>500 N</b> (turunan).'},
     testB:{title:'Uji B — Ukur papan meja (2 m × 1 m)',desc:'Kalikan panjang dan lebar papan dalam satuan SI (meter).',result:'Luas papan meja = <b>2 m²</b> (besaran turunan dari panjang × panjang).'},
     cmpQ:'Mengapa luas papan meja (2 m²) dan berat karung (500 N) disebut besaran turunan?',
-    cmpOpts:['Karena angkanya lebih besar','Karena diturunkan dari gabungan besaran pokok','Karena tidak punya satuan'],cmpAns:1,
+    cmpOpts:["Karena angkanya lebih besar daripada besaran pokok","Karena hasil hitungnya tidak punya satuan","Karena disusun dari gabungan besaran pokok"],cmpAns:2,
     cmpExp:'Luas (m²) berasal dari perkalian panjang × panjang, dan berat/gaya (N = kg·m/s²) berasal dari massa, panjang, dan waktu.',
-    cmpWhy:['Status pokok/turunan tidak ditentukan besar kecilnya angka.','','Keduanya memiliki satuan SI yang jelas (m² dan N).'],
+    cmpWhy:['Status pokok/turunan tidak ditentukan besar kecilnya angka.','Keduanya memiliki satuan SI yang jelas (m² dan N).',''],
     takeaway:'Selalu bedakan besaran pokok vs turunan dan ubah semua data ke satuan SI sebelum menghitung.',
     mission:{
       title:'Misi I — Konversi Papan ke Satuan SI',
@@ -363,15 +363,15 @@ const LESSONS = [
       hint:'Ingat: 1 meter = 100 sentimeter. Bagi 250 cm dengan 100.',
       success:'Tepat! 250 cm = 2,5 m. Sekarang datamu sudah dalam satuan baku SI dan siap dipakai untuk rumus fisika!',
       refQ:'Jika nanti kamu menghitung luas dengan p = 2,5 m dan l = 100 cm, mana langkah paling benar?',
-      refOpts:['Langsung kalikan 2,5 × 100 = 250','Ubah 100 cm jadi 1 m dulu, lalu 2,5 × 1 = 2,5 m²','Ubah 2,5 m jadi 25 cm dulu'],
-      refAns:1,refExp:'Bara: Selalu samakan satuan ke SI terlebih dulu agar tidak meleset 100× lipat!'
+      refOpts:["Ubah 100 cm jadi 1 m, lalu 2,5 × 1 = 2,5 m²","Langsung kalikan 2,5 × 100, hasilnya 250 m²","Ubah 2,5 m jadi 25 cm, lalu 25 × 100 = 2.500 cm²"],
+      refAns:0,refExp:'Bara: Selalu samakan satuan ke SI terlebih dulu agar tidak meleset 100× lipat!'
     },
     quiz:[
-      {id:'B1T0-Q1',q:'Manakah satuan SI yang benar untuk besaran pokok panjang, massa, dan waktu?',opts:['cm, g, menit','m, kg, s','km, kg, jam','m, N, s'],ans:1,exp:'Satuan baku SI untuk panjang adalah meter (m), massa kilogram (kg), dan waktu sekon/detik (s).',why:['cm, g, menit bukan satuan SI utama.','','km dan jam bukan satuan dasar SI.','N (Newton) adalah satuan gaya (turunan), bukan massa.']},
-      {id:'B1T0-Q2',q:'Kecepatan mobil 20 m/s termasuk besaran turunan karena tersusun dari besaran pokok...',opts:['Massa dan waktu','Panjang dan waktu','Panjang dan massa','Suhu dan waktu'],ans:1,exp:'Kecepatan = jarak (panjang, m) ÷ waktu (s), jadi satuannya m/s.',why:['Massa tidak muncul dalam m/s.','','Tidak ada kg dalam m/s.','Suhu tidak muncul dalam m/s.']},
+      {id:'B1T0-Q1',q:'Manakah satuan SI yang benar untuk besaran pokok panjang, massa, dan waktu?',opts:['m, kg, s','cm, g, menit','km, kg, jam','m, N, s'],ans:0,exp:'Satuan baku SI untuk panjang adalah meter (m), massa kilogram (kg), dan waktu sekon/detik (s).',why:['','cm, g, menit bukan satuan SI utama.','km dan jam bukan satuan dasar SI.','N (Newton) adalah satuan gaya (turunan), bukan massa.']},
+      {id:'B1T0-Q2',q:'Kecepatan mobil 20 m/s termasuk besaran turunan karena tersusun dari besaran pokok...',opts:['Massa dan waktu','Panjang dan massa','Suhu dan waktu','Panjang dan waktu'],ans:3,exp:'Kecepatan = jarak (panjang, m) ÷ waktu (s), jadi satuannya m/s.',why:['Massa tidak muncul dalam m/s.','Tidak ada kg dalam m/s.','Suhu tidak muncul dalam m/s.','']},
       {id:'B1T0-Q3',q:'Karung beras bermassa 4.000 g. Berapa nilainya dalam satuan SI?',opts:['0,4 kg','4 kg','40 kg','400 kg'],ans:1,exp:'1 kg = 1.000 g → 4.000 ÷ 1.000 = 4 kg.',why:['Itu dibagi 10.000.','','Itu dibagi 100.','Itu dibagi 10.']},
-      {id:'B1T0-Q4',q:'Pernyataan yang TEPAT tentang massa dan berat adalah...',opts:['Keduanya bersatuan kg','Massa bersatuan kg (pokok), berat bersatuan N (turunan)','Berat tidak dipengaruhi gravitasi','Massa berubah jika pindah ke Bulan'],ans:1,exp:'Massa (kg) tetap di mana pun, sedangkan berat (N = m × g) bergantung pada gravitasi.',why:['Berat bersatuan Newton (N).','','Berat justru bergantung pada gaya gravitasi g.','Massa tetap sama; yang berubah di Bulan adalah beratnya.']},
-      {id:'B1T0-Q5',q:'Volume sebuah kotak penyimpanan berukuran 2 m × 1 m × 0,5 m adalah...',opts:['1 m²','1 m³','3,5 m','1 kg'],ans:1,exp:'Volume = p × l × t = 2 × 1 × 0,5 = 1 m³.',why:['m² adalah satuan luas (2 sisi).','','3,5 berasal dari penjumlahan, bukan perkalian.','kg adalah satuan massa.']}
+      {id:'B1T0-Q4',q:'Pernyataan yang TEPAT tentang massa dan berat adalah...',opts:["Massa bersatuan kg (pokok), berat bersatuan N (turunan)","Massa dan berat sama-sama bersatuan kg","Berat benda tidak dipengaruhi gravitasi setempat","Massa benda berubah jika benda dibawa ke Bulan"],ans:0,exp:'Massa (kg) tetap di mana pun, sedangkan berat (N = m × g) bergantung pada gravitasi.',why:['','Berat bersatuan Newton (N).','Berat justru bergantung pada gaya gravitasi g.','Massa tetap sama; yang berubah di Bulan adalah beratnya.']},
+      {id:'B1T0-Q5',q:'Volume sebuah kotak penyimpanan berukuran 2 m × 1 m × 0,5 m adalah...',opts:['1 m²','3,5 m','1 m³','1 kg'],ans:2,exp:'Volume = p × l × t = 2 × 1 × 0,5 = 1 m³.',why:['m² adalah satuan luas (2 sisi).','3,5 berasal dari penjumlahan, bukan perkalian.','','kg adalah satuan massa.']}
     ]
   },
   {
@@ -419,11 +419,11 @@ const LESSONS = [
     story:'Sebuah baut besi memiliki diameter sekitar 1,24 cm. Bandingkan hasil bacaan <b>mistar biasa</b> dan <b>jangka sorong</b> pada baut yang sama!',
     observe:'Perhatikan kaca pembesar pada skala nonius. Cari garis nomor berapa yang paling lurus sejajar dengan garis skala utama di atasnya.',
     predQ:'Jika benda berdiameter asli 1,24 cm diukur memakai mistar (nst 0,1 cm), apa kelemahannya?',
-    predOpts:['Angkanya jadi 10× lebih besar','Tidak bisa memastikan digit 0,04 cm dengan tepat','Mistar tidak bisa mengukur logam'],predAns:1,
+    predOpts:["Angka yang terbaca jadi 10× lebih besar","Digit 0,04 cm tidak bisa dibaca dengan pasti","Mistar tidak bisa dipakai mengukur benda dari logam"],predAns:1,
     testA:{title:'Uji A — Ukur pakai mistar',desc:'Amati ujung benda pada mistar bernst 0,1 cm.',result:'Mistar hanya mampu membaca kasar sekitar <b>1,2 cm</b> (digit kedua di belakang koma hanya tebakan!).'},
     testB:{title:'Uji B — Ukur pakai jangka sorong',desc:'Gunakan jangka sorong bernst 0,01 cm dan periksa kaca pembesar.',result:'<b>SU = 1,2 cm</b> + <b>SN = 4 × 0,01 cm</b> = <b>1,24 cm</b>!'},
     cmpQ:'Mengapa jangka sorong memberi hasil 1,24 cm sementara mistar hanya 1,2 cm?',
-    cmpOpts:['Skala nonius membagi tiap 1 mm menjadi 10 bagian (nst 0,01 cm)','Jangka sorong terbuat dari besi','Mistar selalu salah 1 cm'],cmpAns:0,
+    cmpOpts:["Skala nonius membagi tiap 1 mm menjadi 10 bagian (nst 0,01 cm)","Jangka sorong terbuat dari besi yang lebih keras","Mistar selalu salah sekitar 1 cm"],cmpAns:0,
     cmpExp:'Skala nonius (vernier) memperbesar ketelitian menjadi 0,01 cm (10× lebih teliti dari mistar), sehingga digit 0,04 cm terbaca pasti.',
     cmpWhy:['','Ketelitian berasal dari jarak skala (nst), bukan sekadar bahannya.','Mistar tidak salah 1 cm, hanya batas ketelitiannya 0,1 cm.'],
     takeaway:'Pilih alat ukur sesuai ketelitian (nst) yang dibutuhkan, dan baca tegak lurus garis 0 nonius.',
@@ -434,15 +434,15 @@ const LESSONS = [
       hint:'Geser mendekati 2,3 cm lalu periksa kaca pembesar: pastikan garis ke-6 pada skala bawah lurus dengan garis di atasnya.',
       success:'Mantap! SU = 2,3 cm dan garis nonius ke-6 sejajar sempurna → 2,3 + 0,06 = 2,36 cm.',
       refQ:'Jika kamu perlu mengukur tebal selembar seng tipis (sekitar 0,45 mm), alat mana yang paling tepat?',
-      refOpts:['Mistar','Jangka sorong','Mikrometer sekrup (nst 0,01 mm)'],
+      refOpts:["Mistar (nst 1 mm)","Jangka sorong (nst 0,1 mm)","Mikrometer sekrup (nst 0,01 mm)"],
       refAns:2,refExp:'Bara: Untuk ketebalan di bawah 1 mm, mikrometer sekrup memberi ketelitian 0,01 mm yang jauh lebih tajam.'
     },
     quiz:[
       {id:'B1T1-Q1',q:'Nilai skala terkecil (nst) dari jangka sorong standar adalah...',opts:['1 cm','0,1 cm','0,01 cm','0,001 mm'],ans:2,exp:'Jangka sorong standar memiliki ketelitian 0,01 cm atau sama dengan 0,1 mm.',why:['1 cm adalah skala kasar meteran.','0,1 cm adalah nst mistar biasa.','','0,001 mm terlalu kecil untuk jangka sorong standar.']},
-      {id:'B1T1-Q2',q:'Pada jangka sorong, garis 0 nonius berada di antara 3,4 cm dan 3,5 cm. Garis nonius ke-7 berimpit lurus. Berapa hasilnya?',opts:['3,47 cm','3,57 cm','3,407 cm','3,74 cm'],ans:0,exp:'SU = 3,4 cm, SN = 7 × 0,01 = 0,07 cm → 3,47 cm.',why:['','Garis 0 belum melewati 3,5 cm.','Ini mengalikan 7 dengan 0,001, padahal nst 0,01 cm.','SU dan SN tertukar.']},
-      {id:'B1T1-Q3',q:'Mengapa mata harus tegak lurus tepat di depan garis skala saat membaca mistar?',opts:['Agar warna angka terlihat cerah','Untuk menghindari kesalahan paralaks','Agar panjang benda bertambah','Supaya mistar tidak bengkok'],ans:1,exp:'Membaca dari sudut miring membuat angka tampak bergeser dari posisi sebenarnya (kesalahan paralaks).',why:['Tidak terkait kecerahan warna.','','Posisi mata tidak mengubah panjang benda.','Tidak memengaruhi bentuk fisik mistar.']},
-      {id:'B1T1-Q4',q:'Alat ukur yang paling cocok untuk mengukur diameter kawat tembaga sangat halus (~0,52 mm) adalah...',opts:['Meteran kain','Mistar 30 cm','Mikrometer sekrup','Stopwatch'],ans:2,exp:'Mikrometer sekrup memiliki nst 0,01 mm sehingga mampu membaca 0,52 mm dengan tepat.',why:['Meteran kain tidak teliti untuk sub-milimeter.','Mistar hanya teliti 1 mm.','','Stopwatch mengukur waktu.']},
-      {id:'B1T1-Q5',q:'Kesalahan paling sering saat membaca Skala Utama (SU) jangka sorong adalah...',opts:['Membaca tepi kotak logam rahang, bukan garis angka 0 nonius','Menggunakan kedua tangan','Memegang benda terlalu lurus','Membaca dalam satuan cm'],ans:0,exp:'Patokan SU selalu garis angka 0 pada skala nonius, bukan pinggiran luar bingkai logamnya.',why:['','Cara memegang tidak mengubah patokan nol nonius.','Posisi lurus justru benar.','Jangka sorong memang lazim dibaca dalam cm atau mm.']}
+      {id:'B1T1-Q2',q:'Pada jangka sorong, garis 0 nonius berada di antara 3,4 cm dan 3,5 cm. Garis nonius ke-7 berimpit lurus. Berapa hasilnya?',opts:['3,57 cm','3,47 cm','3,407 cm','3,74 cm'],ans:1,exp:'SU = 3,4 cm, SN = 7 × 0,01 = 0,07 cm → 3,47 cm.',why:['Garis 0 belum melewati 3,5 cm.','','Ini mengalikan 7 dengan 0,001, padahal nst 0,01 cm.','SU dan SN tertukar.']},
+      {id:'B1T1-Q3',q:'Mengapa mata harus tegak lurus tepat di depan garis skala saat membaca mistar?',opts:['Untuk menghindari kesalahan paralaks','Agar warna angka terlihat cerah','Agar panjang benda bertambah','Supaya mistar tidak bengkok'],ans:0,exp:'Membaca dari sudut miring membuat angka tampak bergeser dari posisi sebenarnya (kesalahan paralaks).',why:['','Tidak terkait kecerahan warna.','Posisi mata tidak mengubah panjang benda.','Tidak memengaruhi bentuk fisik mistar.']},
+      {id:'B1T1-Q4',q:'Alat ukur yang paling cocok untuk mengukur diameter kawat tembaga sangat halus (~0,52 mm) adalah...',opts:['Meteran kain','Mistar 30 cm','Stopwatch','Mikrometer sekrup'],ans:3,exp:'Mikrometer sekrup memiliki nst 0,01 mm sehingga mampu membaca 0,52 mm dengan tepat.',why:['Meteran kain tidak teliti untuk sub-milimeter.','Mistar hanya teliti 1 mm.','Stopwatch mengukur waktu.','']},
+      {id:'B1T1-Q5',q:'Kesalahan paling sering saat membaca Skala Utama (SU) jangka sorong adalah...',opts:["Memegang jangka sorong dengan kedua tangan","Membaca tepi kotak logam rahang, bukan garis angka 0 nonius","Memegang benda terlalu lurus di antara rahang","Membaca skala utama dalam satuan cm"],ans:1,exp:'Patokan SU selalu garis angka 0 pada skala nonius, bukan pinggiran luar bingkai logamnya.',why:['Cara memegang tidak mengubah patokan nol nonius.','','Posisi lurus justru benar.','Jangka sorong memang lazim dibaca dalam cm atau mm.']}
     ]
   },
   {
@@ -486,9 +486,9 @@ const LESSONS = [
     testA:{title:'Uji A — Tunggal mistar (nst 0,1 cm)',desc:'Hitung ketidakpastian tunggal Δx = ½ × nst.',result:'Δx = <b>0,05 cm</b> → ditulis <b>(40,0 ± 0,05) cm</b>.'},
     testB:{title:'Uji B — Berulang 3 kali',desc:'Gabungkan tiga bacaan: 40,0 cm · 40,2 cm · 40,1 cm.',result:'Rata-rata x̄ = 120,3 ÷ 3 = <b>40,1 cm</b> (lebih stabil!).'},
     cmpQ:'Mengapa pengukuran fisika sebaiknya diulang beberapa kali lalu dirata-ratakan?',
-    cmpOpts:['Untuk memperbesar nilai panjang benda','Untuk mengurangi pengaruh kesalahan acak dan mendapat hasil lebih mendekati asli','Supaya tidak perlu memakai satuan'],cmpAns:1,
+    cmpOpts:["Untuk memperbesar nilai panjang benda yang diukur","Supaya hasilnya tidak perlu lagi memakai satuan","Untuk mengurangi pengaruh kesalahan acak"],cmpAns:2,
     cmpExp:'Pengulangan meredam variasi kecil acak saat membaca alat, sehingga nilai rata-rata lebih dapat dipercaya daripada 1 kali ukur.',
-    cmpWhy:['Merata-rata tidak memperbesar ukuran benda.','','Satuan tetap wajib dituliskan.'],
+    cmpWhy:['Merata-rata tidak memperbesar ukuran benda.','Satuan tetap wajib dituliskan.',''],
     takeaway:'Pengukuran selalu memiliki ketidakpastian (Δx = ½ × nst) dan harus dilaporkan dengan angka penting yang jujur.',
     mission:{
       title:'Misi III — Ketidakpastian Jangka Sorong',
@@ -497,28 +497,28 @@ const LESSONS = [
       hint:'Gunakan rumus pengukuran tunggal: Δx = ½ × nst. Bagi 0,01 cm dengan 2.',
       success:'Benar! Δx = ½ × 0,01 = 0,005 cm. Maka baut 2,36 cm dilaporkan jujur sebagai (2,36 ± 0,005) cm.',
       refQ:'Manakah penulisan jumlah angka penting yang benar untuk hasil 0,005 cm?',
-      refOpts:['4 angka penting','3 angka penting','1 angka penting (hanya angka 5)'],
-      refAns:2,refExp:'Bara: Nol di depan angka bukan nol (sebagai penanda koma/desimal) tidak dihitung angka penting, sehingga 0,005 cm memiliki 1 AP.'
+      refOpts:["1 angka penting (hanya angka 5)","4 angka penting (semua angka)","3 angka penting (0, 0, dan 5)"],
+      refAns:0,refExp:'Bara: Nol di depan angka bukan nol (sebagai penanda koma/desimal) tidak dihitung angka penting, sehingga 0,005 cm memiliki 1 AP.'
     },
     quiz:[
-      {id:'B1T2-Q1',q:'Sebuah termometer memiliki nst 1 °C. Berapa ketidakpastian pengukuran tunggalnya?',opts:['1 °C','0,5 °C','0,1 °C','2 °C'],ans:1,exp:'Δx = ½ × nst = ½ × 1 °C = 0,5 °C.',why:['1 °C adalah nst penuh.','','0,1 °C untuk alat bernst 0,2 °C.','Itu 2× nst.']},
+      {id:'B1T2-Q1',q:'Sebuah termometer memiliki nst 1 °C. Berapa ketidakpastian pengukuran tunggalnya?',opts:['1 °C','0,1 °C','2 °C','0,5 °C'],ans:3,exp:'Δx = ½ × nst = ½ × 1 °C = 0,5 °C.',why:['1 °C adalah nst penuh.','0,1 °C untuk alat bernst 0,2 °C.','Itu 2× nst.','']},
       {id:'B1T2-Q2',q:'Berapa banyak angka penting (AP) pada hasil pengukuran 2,30 cm?',opts:['1 AP','2 AP','3 AP','4 AP'],ans:2,exp:'Angka 2, 3, dan nol di belakang koma (0) semuanya dihitung → 3 AP.',why:['Bukan 1.','Nol di kanan koma setelah angka bukan nol adalah AP.','','Hanya ada 3 digit bermakna.']},
       {id:'B1T2-Q3',q:'Tiga kali ukur lebar meja menghasilkan 50,2 cm, 50,4 cm, dan 50,0 cm. Berapa nilai rata-ratanya?',opts:['50,1 cm','50,2 cm','50,3 cm','50,4 cm'],ans:1,exp:'(50,2 + 50,4 + 50,0) ÷ 3 = 150,6 ÷ 3 = 50,2 cm.',why:['Kurang tepat, cek penjumlahannya.','','150,6 ÷ 3 bukan 50,3.','Itu nilai terbesar saja.']},
       {id:'B1T2-Q4',q:'Hasil ukur ditulis (2,36 ± 0,005) cm. Artinya nilai sebenarnya paling mungkin berada di antara...',opts:['2,355 cm sampai 2,365 cm','2,31 cm sampai 2,41 cm','2,35 cm sampai 2,37 cm','2,00 cm sampai 2,50 cm'],ans:0,exp:'Batas bawah = 2,36 − 0,005 = 2,355 cm; batas atas = 2,36 + 0,005 = 2,365 cm.',why:['','Itu jika Δx = 0,05 cm.','Itu jika Δx = 0,01 cm.','Rentang terlalu lebar.']},
-      {id:'B1T2-Q5',q:'Mengapa 0,042 m hanya memiliki 2 angka penting?',opts:['Karena satuannya meter','Karena nol di kiri angka 4 hanya penunjuk tempat desimal','Karena angka 2 tidak dihitung','Karena lebih kecil dari 1'],ans:1,exp:'Nol di sebelah kiri angka bukan nol pertama bukan angka penting; hanya 4 dan 2 yang bermakna.',why:['Satuan tidak mengubah aturan AP.','','Angka 2 tetap dihitung.','Angka kecil tetap bisa punya banyak AP (mis. 0,04200 = 4 AP).']}
+      {id:'B1T2-Q5',q:'Mengapa 0,042 m hanya memiliki 2 angka penting?',opts:["Karena satuannya meter, bukan sentimeter","Karena angka 2 di akhir hanya taksiran dan tidak dihitung","Karena nol di kiri angka 4 hanya penunjuk tempat","Karena nilai bilangannya lebih kecil dari 1"],ans:2,exp:'Nol di sebelah kiri angka bukan nol pertama bukan angka penting; hanya 4 dan 2 yang bermakna.',why:['Satuan tidak mengubah aturan AP.','Angka 2 tetap dihitung.','','Angka kecil tetap bisa punya banyak AP (mis. 0,04200 = 4 AP).']}
     ]
   }
 ];
 
 const POST_Q = [
-  {id:'P1',concept:'B1-pokok',q:'Gaya (Newton = kg·m/s²) termasuk jenis besaran apa?',opts:['Besaran pokok','Besaran turunan','Bukan besaran','Satuan dasar'],ans:1,exp:'Gaya tersusun dari massa (kg), panjang (m), dan waktu (s).',why:['Hanya ada 7 besaran pokok SI.','','Gaya bisa diukur dan punya nilai.','Newton adalah satuan turunan.']},
+  {id:'P1',concept:'B1-pokok',q:'Gaya (Newton = kg·m/s²) termasuk jenis besaran apa?',opts:['Besaran turunan','Besaran pokok','Bukan besaran','Satuan dasar'],ans:0,exp:'Gaya tersusun dari massa (kg), panjang (m), dan waktu (s).',why:['','Hanya ada 7 besaran pokok SI.','Gaya bisa diukur dan punya nilai.','Newton adalah satuan turunan.']},
   {id:'P2',concept:'B1-konversi',q:'Waktu lari seorang pelari tercatat 1,5 menit. Berapa nilainya dalam satuan SI (sekon)?',opts:['15 s','60 s','90 s','150 s'],ans:2,exp:'1 menit = 60 s → 1,5 × 60 = 90 s.',why:['Bukan kali 10.','Itu 1 menit.','','Bukan kali 100.']},
   {id:'P3',concept:'B1-konversi',q:'Panjang lintasan uji adalah 0,08 km. Berapa nilainya dalam meter?',opts:['0,8 m','8 m','80 m','800 m'],ans:2,exp:'1 km = 1.000 m → 0,08 × 1.000 = 80 m.',why:['Kurang dua nol.','Kurang satu nol.','','Terlalu besar 10×.']},
-  {id:'P4',concept:'B1-pokok',q:'Mana pasangan besaran dan satuan SI yang TIDAK sesuai?',opts:['Massa — kilogram (kg)','Panjang — meter (m)','Waktu — menit (mnt)','Suhu — kelvin (K)'],ans:2,exp:'Satuan SI untuk waktu adalah sekon/detik (s), bukan menit.',why:['Sudah benar.','Sudah benar.','','Kelvin adalah satuan SI untuk suhu.']},
+  {id:'P4',concept:'B1-pokok',q:'Mana pasangan besaran dan satuan SI yang TIDAK sesuai?',opts:['Massa — kilogram (kg)','Panjang — meter (m)','Suhu — kelvin (K)','Waktu — menit (mnt)'],ans:3,exp:'Satuan SI untuk waktu adalah sekon/detik (s), bukan menit.',why:['Sudah benar.','Sudah benar.','Kelvin adalah satuan SI untuk suhu.','']},
   {id:'P5',concept:'B1-alat',q:'Pada jangka sorong, SU = 4,1 cm dan garis nonius ke-3 sejajar lurus. Hasil ukurnya adalah...',opts:['4,13 cm','4,31 cm','4,03 cm','4,40 cm'],ans:0,exp:'4,1 + (3 × 0,01) = 4,13 cm.',why:['','SU dan SN tertukar.','Bukan 4,0 + 0,03.','Itu jika 4,1 + 0,3.']},
-  {id:'P6',concept:'B1-alat',q:'Untuk mengukur tebal selembar kertas karton sekitar 0,35 mm, alat terbaik adalah...',opts:['Mistar','Meteran rol','Mikrometer sekrup','Neraca'],ans:2,exp:'Mikrometer sekrup memiliki nst 0,01 mm sehingga akurat membaca tebal 0,35 mm.',why:['Mistar tidak teliti di bawah 1 mm.','Meteran rol untuk panjang besar.','','Neraca mengukur massa.']},
-  {id:'P7',concept:'B1-alat',q:'Mengapa membaca skala dari arah samping dapat membuat hasil ukur meleset?',opts:['Kesalahan titik nol','Kesalahan paralaks','Skala menyusut','Benda memuai'],ans:1,exp:'Pergeseran semu akibat sudut pandang mata tidak tegak lurus disebut kesalahan paralaks.',why:['Titik nol adalah kalibrasi awal alat.','','Tidak terjadi hanya karena melihat miring.','Melihat tidak memanaskan benda.']},
-  {id:'P8',concept:'B1-ketidakpastian',q:'Hasil ukur tunggal panjang tali dengan mistar (nst 0,1 cm) terbaca 15,2 cm. Penulisan lengkap yang tepat adalah...',opts:['(15,2 ± 0,1) cm','(15,2 ± 0,05) cm','(15,2 ± 0,5) cm','(15,2 ± 0,005) cm'],ans:1,exp:'Δx tunggal mistar = ½ × 0,1 = 0,05 cm → (15,2 ± 0,05) cm.',why:['Itu nst penuh.','','Itu terlalu besar.','Itu Δx jangka sorong.']},
+  {id:'P6',concept:'B1-alat',q:'Untuk mengukur tebal selembar kertas karton sekitar 0,35 mm, alat terbaik adalah...',opts:['Mistar','Mikrometer sekrup','Meteran rol','Neraca'],ans:1,exp:'Mikrometer sekrup memiliki nst 0,01 mm sehingga akurat membaca tebal 0,35 mm.',why:['Mistar tidak teliti di bawah 1 mm.','','Meteran rol untuk panjang besar.','Neraca mengukur massa.']},
+  {id:'P7',concept:'B1-alat',q:'Mengapa membaca skala dari arah samping dapat membuat hasil ukur meleset?',opts:['Kesalahan titik nol','Skala menyusut','Benda memuai','Kesalahan paralaks'],ans:3,exp:'Pergeseran semu akibat sudut pandang mata tidak tegak lurus disebut kesalahan paralaks.',why:['Titik nol adalah kalibrasi awal alat.','Tidak terjadi hanya karena melihat miring.','Melihat tidak memanaskan benda.','']},
+  {id:'P8',concept:'B1-ketidakpastian',q:'Hasil ukur tunggal panjang tali dengan mistar (nst 0,1 cm) terbaca 15,2 cm. Penulisan lengkap yang tepat adalah...',opts:['(15,2 ± 0,1) cm','(15,2 ± 0,5) cm','(15,2 ± 0,005) cm','(15,2 ± 0,05) cm'],ans:3,exp:'Δx tunggal mistar = ½ × 0,1 = 0,05 cm → (15,2 ± 0,05) cm.',why:['Itu nst penuh.','Itu terlalu besar.','Itu Δx jangka sorong.','']},
   {id:'P9',concept:'B1-ap',q:'Berapa banyak angka penting pada hasil ukur 0,0502 kg?',opts:['2 AP','3 AP','4 AP','5 AP'],ans:1,exp:'Digit 5, 0 (di antara bukan nol), dan 2 dihitung → 3 AP.',why:['Nol di antara 5 dan 2 tetap AP.','','Nol di kiri 5 tidak dihitung.','Hanya 3 digit bermakna.']},
   {id:'P10',concept:'B1-ketidakpastian',q:'Empat kali ukur diameter pipa menghasilkan 2,00; 2,02; 2,04; dan 2,02 cm. Berapa rata-ratanya?',opts:['2,01 cm','2,02 cm','2,03 cm','2,04 cm'],ans:1,exp:'(2,00 + 2,02 + 2,04 + 2,02) ÷ 4 = 8,08 ÷ 4 = 2,02 cm.',why:['Cek lagi penjumlahannya.','','Terlalu besar.','Itu nilai maksimum.']}
 ];

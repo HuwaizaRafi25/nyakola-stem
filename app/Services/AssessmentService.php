@@ -36,6 +36,9 @@ class AssessmentService
         return QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')->count() >= self::MIN_MASTERY_BANK;
     }
 
+    /** Waktu (detik) untuk menilai uraian saat satu sesi dikirim. */
+    private const ESSAY_BUDGET = 40;
+
     /** Pembagian soal latihan seluruh modul: topik terlemah, topik menengah, topik yang dijaga. */
     private const DRILL_MIX = ['weak' => 6, 'middle' => 2, 'review' => 2];
 
@@ -107,36 +110,67 @@ class AssessmentService
         return $out;
     }
 
+    /** Jawaban yang sudah diperiksa terkunci: kiriman berikutnya diabaikan. */
     public function saveResponse(AssessmentAttempt $attempt, int $itemId, array $payload): array
     {
-        $responses = $attempt->responses_json ?? [];
-        $current = $responses[$itemId] ?? [];
-        foreach (['answer', 'confidence', 'flagged', 'time_ms'] as $field) {
-            if (array_key_exists($field, $payload)) {
-                $current[$field] = $payload[$field];
-            }
-        }
-        $responses[$itemId] = $current;
-        $attempt->update(['responses_json' => $responses]);
+        return $this->updateResponse($attempt, $itemId, fn (array $current) => empty($current['checked'])
+            ? array_merge($current, array_intersect_key($payload, array_flip(['answer', 'confidence', 'time_ms'])))
+            : $current);
+    }
 
-        return $current;
+    /** Mengubah satu jawaban di atas data terbaru, supaya dua penyimpanan yang datang bersamaan tidak saling menimpa. */
+    private function updateResponse(AssessmentAttempt $attempt, int $itemId, \Closure $change): array
+    {
+        return DB::transaction(function () use ($attempt, $itemId, $change): array {
+            $responses = AssessmentAttempt::lockForUpdate()->findOrFail($attempt->id)->responses_json ?? [];
+            $responses[$itemId] = $change($responses[$itemId] ?? []);
+            $attempt->update(['responses_json' => $responses]);
+
+            return $responses[$itemId];
+        });
     }
 
     /** Latihan: periksa satu soal dan beri umpan balik langsung. */
     public function checkOne(AssessmentAttempt $attempt, QuestionItem $item): array
     {
         $response = ($attempt->responses_json ?? [])[$item->id] ?? [];
+        if (! empty($response['checked']) && isset($response['feedback'])) {
+            return $response['feedback'];
+        }
         $graded = $this->gradeItem($item, $response, $attempt->module);
 
         $feedback = $this->feedback($item, $response, $graded);
 
-        $responses = $attempt->responses_json ?? [];
-        $responses[$item->id] = array_merge($response, ['checked' => true, 'graded' => $graded, 'feedback' => $feedback]);
-        $attempt->update(['responses_json' => $responses]);
+        $this->updateResponse($attempt, $item->id, fn () => array_merge($response, ['checked' => true, 'graded' => $graded, 'feedback' => $feedback]));
 
         return $feedback;
     }
 
+    /** Soal lengkap: punya jawaban dan tingkat keyakinan. Soal yang sudah diperiksa terkunci, jadi tidak ditagih lagi. */
+    public function isComplete(array $response): bool
+    {
+        return ! empty($response['checked'])
+            || $this->hasAnswer($response) && in_array($response['confidence'] ?? null, Confidence::LEVELS, true);
+    }
+
+    /**
+     * Soal yang jawabannya atau tingkat keyakinannya belum dipilih.
+     *
+     * @return array<int, int> id soal => nomor yang dilihat siswa
+     */
+    public function incomplete(AssessmentAttempt $attempt): array
+    {
+        $ids = collect($attempt->item_ids_json)->pluck('id');
+        $existing = QuestionItem::whereIn('id', $ids)->pluck('id')->flip();
+        $responses = $attempt->responses_json ?? [];
+
+        return $ids->filter(fn ($id) => $existing->has($id))->values()
+            ->mapWithKeys(fn ($id, $n) => [$id => $n + 1])
+            ->reject(fn ($n, $id) => $this->isComplete($responses[$id] ?? []))
+            ->all();
+    }
+
+    /** Menilai seluruh sesi. Pemanggil memastikan sesi lengkap lewat incomplete(). */
     public function submit(AssessmentAttempt $attempt): AssessmentAttempt
     {
         if ($attempt->isSubmitted()) {
@@ -156,6 +190,8 @@ class AssessmentService
         $critical = [];
         $pendingEssays = 0;
         $observations = [];
+        $essayDeadline = microtime(true) + self::ESSAY_BUDGET;
+        $graderUp = true;
 
         // Konsep yang pernah salah dijawab siswa di modul ini (untuk mendeteksi pemulihan).
         $previouslyWrong = $this->answerHistory($user, $module)->filter(fn ($ok) => $ok === false)->keys();
@@ -167,8 +203,16 @@ class AssessmentService
                 continue;
             }
             $response = $responses[$id] ?? [];
-            $result = $response['graded'] ?? $this->gradeItem($item, $response, $module);
-            $confidence = $response['confidence'] ?? 'medium';
+            $result = $response['graded'] ?? null;
+            // Uraian yang belum sempat dinilai dicoba sekali lagi. Sekali penilai gagal atau waktunya habis,
+            // sisa uraian langsung dibandingkan sendiri supaya siswa tidak menunggu lama.
+            if ($result === null || ($result['correct'] === null && NyakolaSystemService::hasGeminiKey())) {
+                $result = $item->type === 'essay' && (! $graderUp || microtime(true) > $essayDeadline)
+                    ? $this->essayGrader->selfCompare()
+                    : $this->gradeItem($item, $response, $module);
+                $graderUp = $graderUp && $result['correct'] !== null;
+            }
+            $confidence = $response['confidence'] ?? 'low';
 
             if ($result['correct'] === null) {
                 $pendingEssays++;
@@ -185,7 +229,6 @@ class AssessmentService
             $rows[] = array_merge($this->feedback($item, $response, $result), [
                 'id' => $item->id,
                 'confidence' => $confidence,
-                'flagged' => (bool) ($response['flagged'] ?? false),
                 'answered' => $this->hasAnswer($response),
                 'quadrant' => $result['correct'] === null ? null : Confidence::quadrant($result['correct'], $confidence),
             ]);
@@ -335,7 +378,7 @@ class AssessmentService
 
         // Soal yang belum pernah keluar di ujian didahulukan; sisanya hanya pengisi.
         // Soal latihan bawaan paket sudah pernah dilihat siswa di dalam modul, jadi diletakkan paling belakang.
-        $packageLast = fn (Collection $c) => $c->shuffle()->sortBy(fn ($q) => $q->source === 'package' ? 1 : 0)->values();
+        $packageLast = fn (Collection $c) => $c->shuffle()->sortBy(fn ($q) => in_array($q->source, ['package', 'legacy'], true) ? 1 : 0)->values();
         $fresh = $packageLast($pool->reject(fn ($q) => $seenBefore->contains($q->id)));
         $repeat = $packageLast($pool->filter(fn ($q) => $seenBefore->contains($q->id)));
 

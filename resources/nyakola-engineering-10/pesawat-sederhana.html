@@ -310,16 +310,16 @@ const DIAGNOSTIC_Q = [
     "q": "Saat membuka tutup kaleng dengan tuas, titik yang menjadi poros putaran disebut…",
     "opts": [
       "Beban",
-      "Titik tumpu",
       "Kuasa",
+      "Titik tumpu",
       "Lengan beban"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "Titik tumpu menjadi poros rotasi.",
     "why": [
       "Beban adalah benda yang diberi gaya.",
-      "",
       "Kuasa adalah gaya masukan.",
+      "",
       "Lengan beban adalah jarak ke poros."
     ]
   },
@@ -328,17 +328,17 @@ const DIAGNOSTIC_Q = [
     "concept": "T1-keuntungan-mekanis",
     "q": "Jika lengan kuasa lebih panjang, untuk beban dan lengan beban tetap gaya yang dibutuhkan…",
     "opts": [
+      "Berkurang",
       "Bertambah",
       "Tetap",
-      "Berkurang",
       "Menjadi nol"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Momen yang sama dapat dicapai dengan gaya lebih kecil dan lengan lebih panjang.",
     "why": [
+      "",
       "Hubungannya terbalik.",
       "Lengan kuasa memengaruhi momen.",
-      "",
       "Gaya tetap diperlukan."
     ]
   },
@@ -347,18 +347,18 @@ const DIAGNOSTIC_Q = [
     "concept": "T2-katrol",
     "q": "Katrol tetap ideal digunakan terutama untuk…",
     "opts": [
+      "Mengubah arah gaya",
       "Mengurangi berat benda",
       "Menghilangkan usaha",
-      "Menggandakan gaya tanpa jarak tambahan",
-      "Mengubah arah gaya"
+      "Menggandakan gaya tanpa jarak tambahan"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "Katrol tetap memiliki satu tali penyangga beban, sehingga KM=1.",
     "why": [
+      "",
       "Berat tetap.",
       "Usaha untuk mengangkat tetap diperlukan.",
-      "Tidak terjadi pada katrol tetap.",
-      ""
+      "Tidak terjadi pada katrol tetap."
     ]
   },
   {
@@ -366,18 +366,18 @@ const DIAGNOSTIC_Q = [
     "concept": "T3-bidang-miring",
     "q": "Untuk menaikkan kotak ke ketinggian sama, lintasan yang lebih panjang tanpa gesekan membuat gaya…",
     "opts": [
-      "Lebih kecil",
       "Lebih besar",
       "Nol",
-      "Selalu sama dengan berat"
+      "Selalu sama dengan berat",
+      "Lebih kecil"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "F=W h/L. L lebih besar menurunkan gaya.",
     "why": [
-      "",
       "Rasio h/L justru turun.",
       "Ketinggian tetap perlu dicapai.",
-      "Itu hanya jika lintasan vertikal."
+      "Itu hanya jika lintasan vertikal.",
+      ""
     ]
   },
   {
@@ -455,16 +455,16 @@ const LESSONS = [
     },
     "cmpQ": "Apa yang berubah pada B?",
     "cmpOpts": [
-      "Gaya turun, jarak bertambah",
-      "Gaya dan jarak turun",
-      "Berat beban turun"
+      "Gaya turun, jarak ikut turun",
+      "Berat beban turun, gaya tetap",
+      "Gaya turun, jarak bertambah"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "A 120 N, jarak 0,5 m; B 40 N, jarak 1,5 m. Keduanya memakai 60 J.",
     "cmpWhy": [
-      "",
       "Jarak bertambah.",
-      "Berat tetap 120 N."
+      "Berat tetap 120 N.",
+      ""
     ],
     "takeaway": "Gunakan momen gaya untuk memilih lengan kuasa.",
     "mission": {
@@ -479,11 +479,11 @@ const LESSONS = [
       "hint": "Hitung 120/l_k; pilih l_k antara 3 dan 3,5 m.",
       "refQ": "Mengapa lengan 4 m tidak valid?",
       "refOpts": [
-        "Gaya terlalu besar",
-        "Ruang lengan melebihi batas",
-        "Usaha nol"
+        "Ruang lengannya melebihi batas",
+        "Gaya yang diperlukan terlalu besar",
+        "Usaha yang diperlukan menjadi nol"
       ],
-      "refAns": 1,
+      "refAns": 0,
       "refExp": "Gaya 30 N memenuhi target, tetapi lengan melampaui ruang 3,5 m.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -493,17 +493,17 @@ const LESSONS = [
         "concept": "tuas",
         "q": "Gaya 120 N bekerja pada lengan beban 1 m. Lengan kuasa 3 m. Berapa kuasa ideal?",
         "opts": [
-          "40 N",
           "120 N",
           "360 N",
+          "40 N",
           "3 N"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "120 × 1 / 3 = 40 N.",
         "why": [
-          "",
           "Mengabaikan rasio lengan.",
           "Mengalikan, seharusnya membagi.",
+          "",
           "3 adalah panjang lengan, bukan gaya."
         ]
       },
@@ -512,16 +512,16 @@ const LESSONS = [
         "concept": "momen",
         "q": "Momen gaya 30 N tegak lurus lengan 2 m adalah…",
         "opts": [
-          "15 N·m",
           "60 N·m",
+          "15 N·m",
           "32 N·m",
           "30 N·m"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "Momen = 30 × 2 = 60 N·m.",
         "why": [
-          "Momen adalah perkalian.",
           "",
+          "Momen adalah perkalian.",
           "Jangan menjumlah besaran beda satuan.",
           "Lengan 2 m belum dihitung."
         ]
@@ -533,16 +533,16 @@ const LESSONS = [
         "opts": [
           "Gerobak dorong",
           "Pinset",
-          "Jungkat-jungkit",
-          "Bidang miring"
+          "Bidang miring",
+          "Jungkat-jungkit"
         ],
-        "ans": 2,
+        "ans": 3,
         "exp": "Titik tumpu di antara beban dan kuasa.",
         "why": [
           "Beban berada di antara tumpu dan kuasa.",
           "Kuasa di antara tumpu dan beban.",
-          "",
-          "Tidak bekerja dengan putaran poros."
+          "Tidak bekerja dengan putaran poros.",
+          ""
         ]
       },
       {
@@ -551,17 +551,17 @@ const LESSONS = [
         "q": "Beban naik 0,5 m dan lengan kuasa 3 kali lengan beban. Jarak turun ujung kuasa?",
         "opts": [
           "0,5 m",
+          "1,5 m",
           "0,167 m",
-          "3 m",
-          "1,5 m"
+          "3 m"
         ],
-        "ans": 3,
+        "ans": 1,
         "exp": "Perpindahan vertikal sebanding dengan panjang lengan.",
         "why": [
           "Itu jarak beban.",
+          "",
           "Rasio terbalik.",
-          "Rasio bukan jarak absolut.",
-          ""
+          "Rasio bukan jarak absolut."
         ]
       },
       {
@@ -569,17 +569,17 @@ const LESSONS = [
         "concept": "kompromi",
         "q": "Target gaya ≤40 N dan ruang lengan kuasa maksimal 3,5 m. Beban 120 N, lengan beban 1 m. Pilihan valid?",
         "opts": [
-          "3 m",
           "2 m",
           "4 m",
+          "3 m",
           "1 m"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Kuasa 40 N, panjang dalam batas.",
         "why": [
-          "",
           "Kuasa 60 N melebihi target.",
           "Gaya cukup kecil tetapi ruang tidak cukup.",
+          "",
           "Kuasa 120 N."
         ]
       }
@@ -640,8 +640,8 @@ const LESSONS = [
     "cmpQ": "Mengapa gaya pada B lebih kecil?",
     "cmpOpts": [
       "Beban dibagi ke empat ruas tali",
-      "Beban menurun",
-      "Usaha hilang"
+      "Berat bebannya berkurang di katrol",
+      "Usaha yang diperlukan menjadi nol"
     ],
     "cmpAns": 0,
     "cmpExp": "120 N dibagi 4 menjadi 30 N. Tarikan menjadi 2 m, usaha tetap 60 J.",
@@ -663,11 +663,11 @@ const LESSONS = [
       "hint": "Periksa 120/n dan 0,5n.",
       "refQ": "Mengapa empat ruas belum cocok?",
       "refOpts": [
-        "Tarikan terlalu panjang",
         "Gaya terlalu besar",
+        "Tarikan terlalu panjang",
         "Tidak mengangkat"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "Empat ruas perlu tarikan 2 m, lebih dari batas 1,5 m.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -677,16 +677,16 @@ const LESSONS = [
         "concept": "katrol",
         "q": "Beban 120 N ditopang dua ruas tali ideal. Berapa gaya tarikan?",
         "opts": [
-          "60 N",
           "120 N",
+          "60 N",
           "240 N",
           "2 N"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Dua ruas berbagi beban: 120/2=60 N.",
         "why": [
-          "",
           "Itu untuk satu ruas.",
+          "",
           "Beban justru dibagi.",
           "Jumlah ruas bukan satuan gaya."
         ]
@@ -697,17 +697,17 @@ const LESSONS = [
         "q": "Yang menentukan KM katrol ideal dalam model ini adalah…",
         "opts": [
           "Warna tali",
-          "Jumlah ruas tali yang menopang blok bergerak",
           "Jumlah seluruh roda tanpa melihat tali",
-          "Berat pengamat"
+          "Berat pengamat",
+          "Jumlah ruas tali yang menopang blok bergerak"
         ],
-        "ans": 1,
+        "ans": 3,
         "exp": "Setiap ruas memiliki tegangan sama.",
         "why": [
           "Tidak mengubah rasio.",
-          "",
           "Roda pengarah belum tentu menambah ruas penyangga.",
-          "Tidak termasuk beban yang diangkat."
+          "Tidak termasuk beban yang diangkat.",
+          ""
         ]
       },
       {
@@ -734,18 +734,18 @@ const LESSONS = [
         "concept": "usaha",
         "q": "Tarikan 30 N sejauh 2 m menghasilkan usaha…",
         "opts": [
+          "60 J",
           "15 J",
           "32 J",
-          "120 J",
-          "60 J"
+          "120 J"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "30 × 2 = 60 joule.",
         "why": [
+          "",
           "Membagi jarak, bukan mengalikan.",
           "Penjumlahan beda besaran.",
-          "Dua kali nilai yang benar.",
-          ""
+          "Dua kali nilai yang benar."
         ]
       },
       {
@@ -753,18 +753,18 @@ const LESSONS = [
         "concept": "kompromi",
         "q": "Beban 120 N, harus naik 0,5 m, daya tarik maksimum 40 N, panjang tarikan maksimum 1,5 m. Pilih jumlah ruas.",
         "opts": [
-          "3",
           "1",
           "2",
-          "4"
+          "4",
+          "3"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "120/3=40 N; jarak 1,5 m.",
         "why": [
-          "",
           "Gaya 120 N.",
           "Gaya 60 N.",
-          "Gaya 30 N tetapi tali ditarik 2 m."
+          "Gaya 30 N tetapi tali ditarik 2 m.",
+          ""
         ]
       }
     ]
@@ -808,11 +808,11 @@ const LESSONS = [
     "observe": "Amati kemiringan, gaya, dan jarak tempuh.",
     "predQ": "Lintasan lebih panjang dengan tinggi sama membuat gaya…",
     "predOpts": [
-      "Lebih kecil",
       "Lebih besar",
+      "Lebih kecil",
       "Tetap"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Lintasan pendek",
       "desc": "Lintasan 2 m, tinggi 1 m."
@@ -824,8 +824,8 @@ const LESSONS = [
     "cmpQ": "Mengapa usaha ideal A dan B sama?",
     "cmpOpts": [
       "Gaya B turun sebanding pertambahan jarak",
-      "Tinggi B lebih rendah",
-      "Berat B berkurang"
+      "Tinggi lantai yang dicapai B lebih rendah",
+      "Berat benda B berkurang di papan landai"
     ],
     "cmpAns": 0,
     "cmpExp": "A 60 N × 2 m=120 J. B 30 N × 4 m=120 J.",
@@ -847,11 +847,11 @@ const LESSONS = [
       "hint": "Periksa 120/L. Pilih L antara 4–5 m.",
       "refQ": "Apa konsekuensi memakai lintasan miring lebih panjang?",
       "refOpts": [
-        "Jarak bertambah, gaya turun",
-        "Gaya dan jarak turun",
-        "Energi gratis"
+        "Jarak turun, gaya ikut turun",
+        "Jarak bertambah, energi gratis",
+        "Jarak bertambah, gaya turun"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "Model ideal menukar gaya dengan jarak. Pada alat nyata, gesekan menyebabkan rugi energi.",
       "success": "Pilihanmu memenuhi seluruh batas pada model ideal."
     },
@@ -861,16 +861,16 @@ const LESSONS = [
         "concept": "bidang miring",
         "q": "Beban 120 N dinaikkan 1 m melalui lintasan panjang 4 m tanpa gesekan. Gaya ideal?",
         "opts": [
-          "30 N",
           "120 N",
+          "30 N",
           "480 N",
           "4 N"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "F = 120 × 1 / 4 = 30 N.",
         "why": [
-          "",
           "Itu berat beban.",
+          "",
           "Rasio dibalik.",
           "Panjang bukan gaya."
         ]
@@ -880,16 +880,16 @@ const LESSONS = [
         "concept": "jarak",
         "q": "Jika tinggi tetap 1 m, lintasan 6 m dibanding 3 m memerlukan gaya…",
         "opts": [
-          "Dua kali",
           "Setengahnya",
+          "Dua kali",
           "Sama",
           "Nol"
         ],
-        "ans": 1,
+        "ans": 0,
         "exp": "F berbanding terbalik dengan L pada W dan h tetap.",
         "why": [
-          "Rasio terbalik.",
           "",
+          "Rasio terbalik.",
           "L berubah.",
           "Gaya positif tetap diperlukan."
         ]
@@ -918,9 +918,9 @@ const LESSONS = [
         "concept": "gesekan",
         "q": "Pada bidang miring nyata dengan gesekan, gaya dorong sejajar lintasan biasanya…",
         "opts": [
-          "Lebih kecil",
-          "Nol",
-          "Selalu tepat berat",
+          "Lebih kecil daripada gaya ideal",
+          "Nol, karena bidangnya miring",
+          "Selalu tepat sama dengan berat",
           "Lebih besar daripada gaya ideal"
         ],
         "ans": 3,
@@ -937,16 +937,16 @@ const LESSONS = [
         "concept": "kompromi",
         "q": "Beban 120 N, tinggi 1 m, target gaya ≤30 N, panjang lintasan maksimal 5 m. Pilih lintasan.",
         "opts": [
-          "4 m",
           "3 m",
+          "4 m",
           "6 m",
           "2 m"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "120/4=30 N dan L≤5 m.",
         "why": [
-          "",
           "40 N melebihi target.",
+          "",
           "Panjang melebihi batas.",
           "Gaya 60 N."
         ]
@@ -979,10 +979,10 @@ const POST_Q = [
     "concept": "T1-tuas",
     "q": "Mengapa pegangan pembuka botol yang lebih panjang memudahkan kerja?",
     "opts": [
-      "Tutup botol kehilangan massa",
-      "Usaha selalu hilang",
-      "Momen yang sama diperoleh dengan gaya lebih kecil",
-      "Poros tidak lagi diperlukan"
+      "Tutup botol kehilangan sebagian massanya",
+      "Usaha yang diperlukan menjadi nol",
+      "Momen yang sama dicapai dengan gaya kecil",
+      "Poros putarnya tidak diperlukan lagi"
     ],
     "ans": 2,
     "exp": "Momen = gaya tegak lurus × lengan.",
@@ -1017,17 +1017,17 @@ const POST_Q = [
     "concept": "T2-katrol",
     "q": "Beban 240 N ditopang empat ruas tali ideal. Gaya tarikan?",
     "opts": [
-      "60 N",
       "240 N",
       "960 N",
+      "60 N",
       "4 N"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "240/4=60 N.",
     "why": [
-      "",
       "Untuk satu ruas.",
       "Mengalikan bukan membagi.",
+      "",
       "Jumlah ruas bukan gaya."
     ]
   },
@@ -1036,16 +1036,16 @@ const POST_Q = [
     "concept": "T2-katrol",
     "q": "Dua sistem mengangkat beban sama setinggi 1 m. A dua ruas, B empat ruas. Perbandingan tarikan tali B terhadap A?",
     "opts": [
-      "Setengah",
       "Dua kali",
+      "Setengah",
       "Sama",
       "Empat kali"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "B menarik 4 m, A 2 m.",
     "why": [
-      "Rasio tarikan mengikuti ruas.",
       "",
+      "Rasio tarikan mengikuti ruas.",
       "Ruas berbeda.",
       "4 dibanding 2 = 2 kali."
     ]
@@ -1056,16 +1056,16 @@ const POST_Q = [
     "q": "Katrol ideal mengangkat 150 N setinggi 2 m. Usaha masukan?",
     "opts": [
       "75 J",
-      "150 J",
       "300 J",
+      "150 J",
       "0 J"
     ],
-    "ans": 2,
+    "ans": 1,
     "exp": "Usaha keluaran 150 × 2 = 300 J; ideal sama dengan masukan.",
     "why": [
       "Usaha bukan pembagian tinggi.",
-      "Tinggi 2 m belum dihitung.",
       "",
+      "Tinggi 2 m belum dihitung.",
       "Beban mengalami kenaikan energi."
     ]
   },
@@ -1074,18 +1074,18 @@ const POST_Q = [
     "concept": "T2-katrol",
     "q": "Sebuah sistem katrol terdiri dari dua roda katrol, namun beban yang bergerak hanya ditahan oleh satu bagian tali. Tentukan besar keuntungan mekanis (KM) idealnya!",
     "opts": [
+      "1",
       "2",
       "4",
-      "0",
-      "1"
+      "0"
     ],
-    "ans": 3,
+    "ans": 0,
     "exp": "Hitung ruas penyangga, bukan jumlah roda.",
     "why": [
+      "",
       "Roda tambahan bisa hanya mengarahkan.",
       "Tidak ada empat ruas.",
-      "Satu ruas memberi KM satu.",
-      ""
+      "Satu ruas memberi KM satu."
     ]
   },
   {
@@ -1093,18 +1093,18 @@ const POST_Q = [
     "concept": "T3-bidang-miring",
     "q": "Beban 180 N menuju ketinggian 1,5 m melalui lintasan 6 m. Gaya ideal?",
     "opts": [
-      "45 N",
       "30 N",
       "720 N",
-      "270 N"
+      "270 N",
+      "45 N"
     ],
-    "ans": 0,
+    "ans": 3,
     "exp": "180 × 1,5 / 6 = 45 N.",
     "why": [
-      "",
       "Tinggi tidak dimasukkan.",
       "Rasio dibalik.",
-      "Ini usaha dalam joule, bukan gaya."
+      "Ini usaha dalam joule, bukan gaya.",
+      ""
     ]
   },
   {
@@ -1133,16 +1133,16 @@ const POST_Q = [
     "opts": [
       "125%",
       "30%",
-      "80%",
-      "100%"
+      "100%",
+      "80%"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "120/150 × 100% = 80%.",
     "why": [
       "Pembilang dan penyebut terbalik.",
       "30 J adalah selisih energi.",
-      "",
-      "Ada rugi energi 30 J."
+      "Ada rugi energi 30 J.",
+      ""
     ]
   }
 ];

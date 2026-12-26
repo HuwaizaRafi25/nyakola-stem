@@ -2,10 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\DiagnosticQuestion;
 use App\Models\Module;
 use App\Models\QuestionItem;
 use App\Services\BankImporter;
 use App\Services\PackageImporter;
+use App\Services\SavedAnswerRemapper;
 use App\Support\Curriculum;
 use App\Support\TopicMap;
 use Illuminate\Database\Seeder;
@@ -360,6 +362,7 @@ class CurriculumSeeder extends Seeder
             \App\Models\Chapter::where('title', $oldTitle)->update(['badge_label' => $newBadge, 'title' => $newTitle]);
         }
         $this->syncVideoTitles();
+        $this->syncChapterQuestions();
         $this->importLegacyDiagnostics();
 
         foreach (app(BankImporter::class)->importAll() as $code => $r) {
@@ -369,6 +372,60 @@ class CurriculumSeeder extends Seeder
         }
 
         Cache::forget('nyakola_landing_stats');
+    }
+
+    /**
+     * Cek awal dan Evaluasi modul bab memakai set soal yang berbeda dan masing-masing mencakup semua bab.
+     * Soal lama hanya diberi fase bila belum punya; soal baru dibuat sekali, jadi suntingan mentor tidak tertimpa.
+     * Pilihan jawaban diperbarui hanya bila isinya masih sama dengan versi resmi sebelumnya (`replaces`).
+     */
+    private function syncChapterQuestions(): void
+    {
+        foreach (Module::whereIn('code', self::FLAGSHIP_LEGACY)->where('delivery', 'native')->get() as $module) {
+            $set = TopicMap::chapterSet($module->code);
+            foreach ($set['existing'] as $old) {
+                DiagnosticQuestion::where('module_id', $module->id)->whereNull('phase')
+                    ->where('question_text', 'like', $old['starts_with'].'%')->update(['phase' => $old['phase']]);
+                $question = DiagnosticQuestion::where('module_id', $module->id)->whereNull('seed_key')
+                    ->where('question_text', 'like', $old['starts_with'].'%')->first();
+                $this->refreshOptions($module, $question, $old);
+            }
+            foreach ($set['items'] as $i => $item) {
+                $question = DiagnosticQuestion::firstOrCreate(
+                    ['module_id' => $module->id, 'seed_key' => $item['id']],
+                    [
+                        'phase' => $item['phase'],
+                        'order_index' => 10 + $i,
+                        'topic_index' => $item['topic_index'],
+                        'question_text' => $item['question_text'],
+                        'options_json' => array_map(fn ($o) => $o + ['misconception_tag' => null, 'misconception_title' => null], $item['options']),
+                        'correct_option' => $item['correct_option'],
+                        'scientific_explanation' => $item['scientific_explanation'],
+                    ]
+                );
+                $this->refreshOptions($module, $question, $item);
+            }
+        }
+    }
+
+    /** Mengganti pilihan jawaban yang belum pernah disunting, sekaligus memindahkan jawaban siswa yang tersimpan. */
+    private function refreshOptions(Module $module, ?DiagnosticQuestion $question, array $item): void
+    {
+        if (! $question || ! isset($item['options'], $item['replaces'])) {
+            return;
+        }
+        $parts = [$question->question_text, ...array_column($question->options_json ?? [], 'text'), $question->correct_option];
+        if (! in_array(sha1(implode("\n", $parts)), $item['replaces'], true)) {
+            return;
+        }
+
+        $answers = app(SavedAnswerRemapper::class);
+        $map = SavedAnswerRemapper::mapOptions($question->options_json, $question->correct_option, $item['options'], $item['correct_option']);
+        $question->update([
+            'options_json' => array_map(fn ($o) => $o + ['misconception_tag' => null, 'misconception_title' => null], $item['options']),
+            'correct_option' => $item['correct_option'],
+        ]);
+        $answers->diagnosticQuestion($module, $question->id, $map);
     }
 
     /** Judul babak video pengiring di modul bab yang sudah terpasang di server mengikuti VIDEO_TITLE_COPY. */
@@ -431,11 +488,12 @@ class CurriculumSeeder extends Seeder
 
         foreach ($modules as $module) {
             foreach ($module->diagnosticQuestions as $q) {
-                QuestionItem::updateOrCreate(
+                $old = QuestionItem::where('module_id', $module->id)->where('external_id', 'DQ'.$q->id)->first();
+                $item = QuestionItem::updateOrCreate(
                     ['module_id' => $module->id, 'external_id' => 'DQ'.$q->id],
                     [
                         'topic_index' => $q->topic_index,
-                        'origin_phase' => 'diagnostik',
+                        'origin_phase' => $q->phase === 'post' ? 'evaluasi' : 'diagnostik',
                         'type' => 'mcq',
                         'stem' => $q->question_text,
                         'options_json' => collect($q->options_json ?? [])->map(fn ($o) => [
@@ -449,6 +507,11 @@ class CurriculumSeeder extends Seeder
                         'review_status' => 'verified',
                     ]
                 );
+                if ($old) {
+                    app(SavedAnswerRemapper::class)->module($module, [$item->id => SavedAnswerRemapper::mapOptions(
+                        $old->options_json, $old->answer_json['key'] ?? null, $item->options_json, $item->answer_json['key'] ?? null
+                    )]);
+                }
             }
         }
     }

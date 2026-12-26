@@ -2,12 +2,15 @@
 {{--
     Panggung beranda: cuplikan studio dari modul yang sudah terbit, bergantian di atas pulau awan megamendung.
     Adegannya digambar public/js/nyakola-hero-world.js. Three.js baru diunduh setelah halaman siap dan panggung terlihat.
-    Tanpa WebGL atau dengan mode hemat data, tampil gambar diam Studio Solar Cell.
+    Selagi 3D dimuat, tampil pratinjau 2D dari bingkai pertama adegan pertama (tools/hero_poster.mjs), lalu 3D memudar masuk
+    di atasnya. Tanpa WebGL atau dengan mode hemat data, pratinjau itu tetap tampil.
     Kursor hanya memiringkan sudut pandang. Tidak ada seret, jadi gulir dan klik tetap normal di semua perangkat.
     Setiap $scenes berisi: key, code, title, url, question, studio.
 --}}
 @php
     $first = $scenes[0] ?? null;
+    $poster = 'images/nyakola/hero/'.($first['key'] ?? '').'.webp';
+    $posterUrl = $first && is_file(public_path($poster)) ? asset($poster).'?v='.filemtime(public_path($poster)) : null;
 @endphp
 @if($first)
 <div data-hero-world
@@ -19,9 +22,13 @@
     {{-- Panggung tanpa bingkai: kanvasnya transparan dan menyatu dengan latar halaman. --}}
     <div data-hw="stage" class="hw-stage relative h-[18rem] sm:h-[26rem] lg:h-[32rem] select-none" role="img"
         aria-label="Cuplikan studio 3D dari modul NYAKOLA yang bergantian: {{ collect($scenes)->pluck('studio')->implode(', ') }}.">
-        <img data-hw="poster" src="{{ asset('images/nyakola/studio-surya.webp') }}?v={{ filemtime(public_path('images/nyakola/studio-surya.webp')) }}"
-            alt="" draggable="false" fetchpriority="high"
-            class="hw-poster absolute inset-x-4 inset-y-6 w-[calc(100%-2rem)] h-[calc(100%-3rem)] object-contain rounded-[2rem] pointer-events-none">
+        @if($posterUrl)
+            <link rel="preload" as="image" href="{{ $posterUrl }}" fetchpriority="high">
+            {{-- viewBox adalah bidang pandang kamera 3D (3,75 × 3,3 satuan), jadi ukuran dan letaknya sama di semua lebar layar. --}}
+            <svg data-hw="poster" class="hw-poster absolute inset-0 w-full h-full pointer-events-none" viewBox="-3.75 -3.3 7.5 6.6" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <image href="{{ $posterUrl }}" x="-4.5" y="-3.9" width="9" height="7.8"/>
+            </svg>
+        @endif
         <div data-hw="canvas" class="hw-canvas absolute inset-0"></div>
     </div>
 
@@ -32,15 +39,16 @@
                 <img src="{{ asset('images/nyakola/aru_curious.webp') }}" alt="" draggable="false" class="absolute max-w-none w-[210%] -left-[52%] -top-[48%]">
             </span>
             <div class="min-w-0 flex-1 rounded-[1.5rem] rounded-tl-md bg-nyakola-paper border border-nyakola-forest/10 px-5 py-4 hc-panel" aria-live="polite">
+                <div data-hw="caption">
                 <p class="text-xs font-bold text-nyakola-fresh hc-ink">
                     <span data-hw="studio">{{ $first['studio'] }}</span>
                     <span class="text-nyakola-forest/50 font-semibold"> · <span data-hw="code">{{ $first['code'] }}</span></span>
                 </p>
-                <p data-hw="question" class="mt-1 font-display font-bold text-lg sm:text-xl text-nyakola-forest leading-snug text-balance hc-ink">{{ $first['question'] }}</p>
-                <p class="mt-2 inline-flex items-center gap-2 rounded-full bg-nyakola-mint px-3 py-1 text-xs sm:text-sm font-semibold text-nyakola-forest tabular-nums hc-panel hc-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-nyakola-fresh" aria-hidden="true"></span>
+                <p data-hw="question" class="mt-1 min-h-[3.1rem] sm:min-h-[3.45rem] font-display font-bold text-lg sm:text-xl text-nyakola-forest leading-snug text-balance hc-ink">{{ $first['question'] }}</p>
+                <p class="mt-2 inline-flex items-center rounded-full bg-nyakola-mint px-3 py-1 text-xs sm:text-sm font-semibold text-nyakola-forest tabular-nums hc-panel hc-ink">
                     <span data-hw="readout" aria-live="off">{{ $first['readout'] ?? '' }}</span>
                 </p>
+                </div>
             </div>
         </div>
 
@@ -70,8 +78,10 @@
 <style>
     .hw-canvas { opacity: 0; transition: opacity 700ms ease; }
     .hw-stage.is-live .hw-canvas { opacity: 1; }
-    .hw-stage.is-live .hw-poster { opacity: 0; transition: opacity 500ms ease; }
-    .hw-stage img { -webkit-user-drag: none; user-select: none; }
+    /* Pratinjau tetap utuh di belakang selama 3D memudar masuk, lalu dilepas sebelum 3D mulai bergerak. */
+    .hw-stage.is-settled .hw-poster { display: none; }
+    [data-hw="caption"] { transition: opacity 260ms ease; }
+    [data-hw="caption"].is-swapping { opacity: 0; }
 </style>
 <script>
     (() => {
@@ -93,6 +103,35 @@
             try { return Boolean(JSON.parse(localStorage.getItem('nyakola_a11y') || '{}').reducedMotion); } catch (e) { return false; }
         };
 
+        // Keterangan memudar bersama adegannya. Angka langsung ditahan sampai keterangan baru terpasang.
+        let shown = 0;
+        let swapping = null;
+        let lastReadout = null;
+        const showReadout = (text) => {
+            lastReadout = text;
+            if (!swapping) el('readout').textContent = text;
+        };
+        const changeScene = (index) => {
+            if (index === shown && !swapping) return;
+            shown = index;
+            clearTimeout(swapping);
+            const apply = () => {
+                swapping = null;
+                caption(index);
+                if (lastReadout !== null) el('readout').textContent = lastReadout;
+                el('caption').classList.remove('is-swapping');
+            };
+            markDot(index);
+            if (!world || !world.isPlaying()) { apply(); return; }
+            el('caption').classList.add('is-swapping');
+            swapping = setTimeout(apply, 280);
+        };
+        const markDot = (index) => dots.forEach((dot, i) => {
+            dot.toggleAttribute('aria-current', i === index);
+            if (i === index) dot.setAttribute('aria-current', 'true');
+            dot.querySelector('[data-hw-bar]').style.width = '0';
+        });
+
         const caption = (index) => {
             const scene = scenes[index];
             el('studio').textContent = scene.studio;
@@ -100,11 +139,6 @@
             el('question').textContent = scene.question;
             el('title').textContent = scene.title;
             el('link').href = scene.url;
-            dots.forEach((dot, i) => {
-                dot.toggleAttribute('aria-current', i === index);
-                if (i === index) dot.setAttribute('aria-current', 'true');
-                dot.querySelector('[data-hw-bar]').style.width = '0';
-            });
         };
 
         const setToggle = (playing) => {
@@ -136,26 +170,29 @@
             if (!probe.getContext('webgl2') && !probe.getContext('webgl')) throw new Error('WebGL tidak tersedia');
             if (typeof THREE === 'undefined') await script(root.dataset.three);
             if (!window.NyakolaHeroWorld) await script(root.dataset.engine);
-            world = window.NyakolaHeroWorld.mount(el('canvas'), {
+            const stageWorld = window.NyakolaHeroWorld.mount(el('canvas'), {
                 scenes: scenes.map((scene) => scene.key),
-                onScene: caption,
-                onReadout: (text) => { el('readout').textContent = text; },
+                onScene: changeScene,
+                onReadout: showReadout,
                 onProgress: (share) => {
                     const dot = dots.find((d) => d.hasAttribute('aria-current'));
                     if (dot) dot.querySelector('[data-hw-bar]').style.width = `${Math.round(share * 100)}%`;
                 },
             });
+            // 3D memudar masuk di atas pratinjau yang gambarnya sama. Adegan pertama baru bergerak setelah pratinjau dilepas.
+            await stageWorld.ready;
+            stage.classList.add('is-live');
+            await new Promise((resolve) => setTimeout(resolve, 750));
+            stage.classList.add('is-settled');
+            world = stageWorld;
             if (isReduced()) world.pause();
             sync();
-            requestAnimationFrame(() => stage.classList.add('is-live'));
         };
 
-        // Tanpa 3D: gambar diam Studio Solar Cell. Pilihan cuplikan disembunyikan supaya keterangan tetap cocok dengan gambar.
+        // Tanpa 3D: pratinjau adegan pertama tetap tampil bersama keterangannya. Pilihan cuplikan lain disembunyikan.
         const fallBack = () => {
             world = null;
-            const solar = Math.max(0, scenes.findIndex((scene) => scene.key === 'surya'));
-            caption(solar);
-            el('readout').parentElement.style.display = 'none';
+            stage.classList.remove('is-live', 'is-settled');
             root.querySelector('[role="group"]').style.display = 'none';
         };
         const load = () => { loading ??= mount().catch(fallBack); };

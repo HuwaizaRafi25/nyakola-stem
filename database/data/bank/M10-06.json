@@ -151,12 +151,16 @@
       "l": "C3",
       "c": "kejadian",
       "q": "Dadu adil, A angka paling sedikit 4. P(A)?",
-      "a": "D",
+      "a": "B",
       "e": "4,5,6 dari enam.",
       "o": [
         [
           "4/6",
           "Nilai batas bukan jumlah hasil."
+        ],
+        [
+          "1/2",
+          ""
         ],
         [
           "1/3",
@@ -165,10 +169,6 @@
         [
           "2/3",
           "Empat hasil, bukan tiga."
-        ],
-        [
-          "1/2",
-          ""
         ]
       ]
     },
@@ -178,7 +178,7 @@
       "l": "C3",
       "c": "pasangan",
       "q": "Dua koin adil bebas, P(setidaknya satu angka)?",
-      "a": "C",
+      "a": "D",
       "e": "AA,AG,GA dari empat.",
       "o": [
         [
@@ -190,12 +190,12 @@
           "GG tidak memenuhi."
         ],
         [
-          "3/4",
-          ""
-        ],
-        [
           "1/4",
           "Ini peluang dua gambar atau dua angka saja."
+        ],
+        [
+          "3/4",
+          ""
         ]
       ]
     },
@@ -232,7 +232,7 @@
       "l": "C3",
       "c": "komplemen",
       "q": "Jika P(A)=0,28, P(bukan A)?",
-      "a": "B",
+      "a": "C",
       "e": "1−0,28=0,72.",
       "o": [
         [
@@ -240,12 +240,12 @@
           "A bukan kejadian pasti."
         ],
         [
-          "0,72",
-          ""
-        ],
-        [
           "1,28",
           "Peluang melebihi satu."
+        ],
+        [
+          "0,72",
+          ""
         ],
         [
           "0,28",
@@ -605,13 +605,9 @@
       "l": "C4",
       "c": "rasio",
       "q": "Percobaan A 6/10, B 54/100. Mana lebih dekat ke 1/2?",
-      "a": "A",
+      "a": "D",
       "e": "Selisih 0,04 vs 0,1.",
       "o": [
-        [
-          "B",
-          ""
-        ],
         [
           "Tidak bisa dibandingkan",
           "Keduanya rasio."
@@ -623,6 +619,10 @@
         [
           "A",
           "0,6 lebih jauh."
+        ],
+        [
+          "B",
+          ""
         ]
       ]
     },
@@ -632,7 +632,7 @@
       "l": "C3",
       "c": "harapan",
       "q": "Peluang angka dadu lebih dari 4 adalah 1/3. Dari 90 lemparan harapan berapa?",
-      "a": "B",
+      "a": "C",
       "e": "90×1/3=30.",
       "o": [
         [
@@ -640,12 +640,12 @@
           "Total."
         ],
         [
-          "30",
-          ""
-        ],
-        [
           "60",
           "Ini komplemen."
+        ],
+        [
+          "30",
+          ""
         ],
         [
           "3",
@@ -663,19 +663,19 @@
       "e": "Variasi masih mungkin.",
       "o": [
         [
-          "Hasil mustahil",
+          "Hasil ini mustahil terjadi pada koin yang adil",
           "110 mungkin."
         ],
         [
-          "Frekuensi empiris 0,55; belum membuktikan bias",
+          "Frekuensinya 0,55; belum membuktikan bias",
           ""
         ],
         [
-          "Koin pasti bias",
+          "Koinnya pasti bias karena gambar lebih dari 100",
           "Belum cukup."
         ],
         [
-          "Model teorinya otomatis 0,55",
+          "Peluang teoretisnya otomatis berubah menjadi 0,55",
           "Model berbeda dengan estimasi."
         ]
       ]
@@ -686,23 +686,23 @@
       "l": "C5",
       "c": "desain",
       "q": "Cara mencatat eksperimen dadu secara objektif?",
-      "a": "B",
+      "a": "C",
       "e": "Mencegah pilihan hasil menguntungkan.",
       "o": [
         [
-          "Catat hanya hasil pertama",
+          "Catat hanya hasil lemparan yang pertama",
           "Tidak menggunakan semua percobaan."
+        ],
+        [
+          "Buang semua angka 1 karena jarang muncul",
+          "Data bias."
         ],
         [
           "Catat semua lemparan sesuai rencana sebelum melihat hasil",
           ""
         ],
         [
-          "Buang semua angka 1",
-          "Data bias."
-        ],
-        [
-          "Hentikan saat angka target muncul",
+          "Hentikan percobaan saat angka target muncul",
           "Mengubah rencana berdasarkan hasil."
         ]
       ]
@@ -713,16 +713,16 @@
       "l": "C4",
       "c": "bebas",
       "q": "Setelah tiga angka 6 berturut-turut, pada dadu adil bebas P(6 berikut)?",
-      "a": "B",
+      "a": "A",
       "e": "Riwayat tidak mengubah peluang.",
       "o": [
         [
-          "3/6",
-          "Jumlah riwayat bukan peluang."
-        ],
-        [
           "1/6",
           ""
+        ],
+        [
+          "3/6",
+          "Jumlah riwayat bukan peluang."
         ],
         [
           "0",
@@ -1036,7 +1036,7 @@
       "l": "C3",
       "c": "gabungan",
       "q": "Dadu adil: A={1,2,3}, B={3,4,5}. P(A atau B)?",
-      "a": "C",
+      "a": "D",
       "e": "Gabungan lima hasil.",
       "o": [
         [
@@ -1048,12 +1048,12 @@
           "Angka 3 dihitung dua kali."
         ],
         [
-          "5/6",
-          ""
-        ],
-        [
           "3/6",
           "Hanya salah satu."
+        ],
+        [
+          "5/6",
+          ""
         ]
       ]
     },
@@ -1063,12 +1063,16 @@
       "l": "C3",
       "c": "tanpa",
       "q": "Kotak 4 kuning, 4 hijau. Pertama kuning tanpa kembali. P(kuning kedua)?",
-      "a": "D",
+      "a": "B",
       "e": "Tersisa 3 dari 7.",
       "o": [
         [
           "3/8",
           "Total juga berkurang."
+        ],
+        [
+          "3/7",
+          ""
         ],
         [
           "4/8",
@@ -1077,10 +1081,6 @@
         [
           "4/7",
           "Kuning juga berkurang."
-        ],
-        [
-          "3/7",
-          ""
         ]
       ]
     },
@@ -1090,7 +1090,7 @@
       "l": "C3",
       "c": "bebas",
       "q": "Dua koin adil bebas, P(angka pertama dan gambar kedua)?",
-      "a": "C",
+      "a": "D",
       "e": "1/2×1/2.",
       "o": [
         [
@@ -1102,12 +1102,12 @@
           "Bukan penjumlahan."
         ],
         [
-          "1/4",
-          ""
-        ],
-        [
           "1/2",
           "Hanya satu lemparan."
+        ],
+        [
+          "1/4",
+          ""
         ]
       ]
     },
@@ -1117,9 +1117,13 @@
       "l": "C3",
       "c": "kondisi",
       "q": "Ada 12 siswa ikut klub A, 5 dari mereka juga ikut B. Pemilihan seragam dari A, peluang juga B?",
-      "a": "D",
+      "a": "A",
       "e": "Kondisi membatasi ke A.",
       "o": [
+        [
+          "5/12",
+          ""
+        ],
         [
           "5",
           "Bukan peluang."
@@ -1131,10 +1135,6 @@
         [
           "5/17",
           "Total 17 tidak diketahui."
-        ],
-        [
-          "5/12",
-          ""
         ]
       ]
     },
@@ -1144,7 +1144,7 @@
       "l": "C3",
       "c": "komplemen",
       "q": "Dua koin adil bebas. Peluang minimal satu gambar?",
-      "a": "B",
+      "a": "C",
       "e": "Komplemen AA=1/4.",
       "o": [
         [
@@ -1152,12 +1152,12 @@
           "Ini tepat satu gambar."
         ],
         [
-          "3/4",
-          ""
-        ],
-        [
           "1/4",
           "Ini AA atau GG sendiri."
+        ],
+        [
+          "3/4",
+          ""
         ],
         [
           "1",

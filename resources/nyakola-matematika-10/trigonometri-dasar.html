@@ -328,18 +328,18 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Pada segitiga siku-siku, sin θ adalah rasio…",
     "opts": [
-      "Samping terhadap miring",
-      "Sisi depan sudut terhadap sisi miring",
-      "Depan terhadap samping",
-      "Miring terhadap depan"
+      "Sisi samping sudut terhadap sisi miring",
+      "Sisi depan sudut terhadap sisi samping",
+      "Sisi miring terhadap sisi depan sudut",
+      "Sisi depan sudut terhadap sisi miring"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Sinus adalah depan dibagi miring.",
     "why": [
       "Ini cosinus.",
-      "",
       "Ini tangen.",
-      "Ini kebalikan sinus."
+      "Ini kebalikan sinus.",
+      ""
     ]
   },
   {
@@ -388,17 +388,17 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Pada kuadran II, tanda sin dan cos adalah…",
     "opts": [
+      "Sin negatif, cos positif",
       "Sin positif, cos negatif",
       "Keduanya positif",
-      "Sin negatif, cos positif",
       "Keduanya negatif"
     ],
-    "ans": 0,
+    "ans": 1,
     "exp": "Koordinat y positif, x negatif.",
     "why": [
+      "Berlaku pada kuadran IV.",
       "",
       "Berlaku pada kuadran I.",
-      "Berlaku pada kuadran IV.",
       "Berlaku pada kuadran III."
     ]
   },
@@ -408,16 +408,16 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Sudut elevasi diukur dari…",
     "opts": [
-      "Garis vertikal menuju objek",
       "Garis horizontal ke arah objek di atasnya",
-      "Puncak objek ke tanah",
-      "Garis melengkung"
+      "Garis vertikal ke arah objek di atasnya",
+      "Puncak objek ke arah tanah di bawahnya",
+      "Garis melengkung dari mata ke objek"
     ],
-    "ans": 1,
+    "ans": 0,
     "exp": "Garis horizontal adalah acuan sudut elevasi.",
     "why": [
-      "Sudut terhadap vertikal bukan sudut elevasi.",
       "",
+      "Sudut terhadap vertikal bukan sudut elevasi.",
       "Itu bukan acuan dari pengamat.",
       "Acuan merupakan garis lurus horizontal."
     ]
@@ -463,11 +463,11 @@ const LESSONS = [
     "observe": "Amati sudut, perubahan tinggi, dan panjang mendatar.",
     "predQ": "Saat θ meningkat dengan miring tetap, sisi depan…",
     "predOpts": [
-      "Memanjang",
       "Memendek",
+      "Memanjang",
       "Tetap"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Sudut 30°",
       "desc": "Uji θ=30°; catat sisi depan dan samping."
@@ -478,16 +478,16 @@ const LESSONS = [
     },
     "cmpQ": "Bagaimana perubahan sisi depan dari A ke B?",
     "cmpOpts": [
-      "Naik dari 5 ke sekitar 8,660",
-      "Turun dari 8,660 ke 5",
-      "Tetap 10"
+      "Turun dari sekitar 8,660 ke 5",
+      "Tetap 10, sama dengan sisi miring",
+      "Naik dari 5 ke sekitar 8,660"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "sin 30°=1/2 dan sin 60°=√3/2. Karena miring tetap 10, sisi depan naik.",
     "cmpWhy": [
-      "",
       "Nilai itu menggambarkan perubahan sisi samping.",
-      "10 adalah sisi miring."
+      "10 adalah sisi miring.",
+      ""
     ],
     "takeaway": "Tentukan sinus, cosinus, dan tangen dari sisi terhadap sudut acuan.",
     "mission": {
@@ -517,17 +517,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Sisi depan θ=6 dan miring=10. Nilai sin θ?",
         "opts": [
-          "3/5",
           "5/3",
           "4/5",
+          "3/5",
           "3/4"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "6/10=3/5.",
         "why": [
-          "",
           "Pembilang dan penyebut terbalik.",
           "Ini rasio sisi samping 8 terhadap miring.",
+          "",
           "Ini tangen jika samping 8."
         ]
       },
@@ -557,17 +557,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Sisi depan θ=5 dan samping=12. Nilai tan θ?",
         "opts": [
+          "5/12",
           "12/5",
           "5/13",
-          "5/12",
           "12/13"
         ],
-        "ans": 2,
+        "ans": 0,
         "exp": "Tangen=depan/samping.",
         "why": [
+          "",
           "Rasio terbalik.",
           "Ini sinus.",
-          "",
           "Ini cosinus."
         ]
       },
@@ -579,16 +579,16 @@ const LESSONS = [
         "opts": [
           "3/5",
           "3/4",
-          "5/4",
-          "4/5"
+          "4/5",
+          "5/4"
         ],
-        "ans": 3,
+        "ans": 2,
         "exp": "Saat sudut acuan berubah, depan dan samping bertukar.",
         "why": [
           "Ini sinus sudut A.",
           "Ini tangen sudut A.",
-          "Sisi miring tidak menjadi pembilang sinus.",
-          ""
+          "",
+          "Sisi miring tidak menjadi pembilang sinus."
         ]
       },
       {
@@ -597,18 +597,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Segitiga 3-4-5 diperbesar menjadi 6-8-10 dengan sudut acuan tetap. Apa yang terjadi pada sin θ?",
         "opts": [
-          "Tetap 3/5 jika depan semula 3",
           "Menjadi 6/5",
           "Menjadi 3/10",
-          "Menjadi dua kali semula"
+          "Menjadi dua kali semula",
+          "Tetap 3/5 jika depan semula 3"
         ],
-        "ans": 0,
+        "ans": 3,
         "exp": "Kedua panjang dikalikan dua sehingga rasio tetap.",
         "why": [
-          "",
           "Sisi miring juga diperbesar.",
           "Sisi depan juga diperbesar.",
-          "Sudut tidak berubah, rasio tetap."
+          "Sudut tidak berubah, rasio tetap.",
+          ""
         ]
       }
     ]
@@ -652,11 +652,11 @@ const LESSONS = [
     "observe": "Amati posisi titik, tanda kedua koordinat, dan proyeksinya.",
     "predQ": "Jika sudut berada di kuadran II, koordinat x…",
     "predOpts": [
-      "Negatif",
       "Positif",
-      "Selalu nol"
+      "Selalu nol",
+      "Negatif"
     ],
-    "predAns": 0,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Sudut 30°",
       "desc": "Uji titik di kuadran I."
@@ -667,15 +667,15 @@ const LESSONS = [
     },
     "cmpQ": "Apa yang berubah dari 30° ke 150°?",
     "cmpOpts": [
+      "Sin berubah tanda, cos tetap sama",
       "Cos berubah tanda, sin tetap 1/2",
-      "Sin berubah tanda, cos tetap",
-      "Keduanya berubah tanda"
+      "Sin dan cos sama-sama berubah tanda"
     ],
-    "cmpAns": 0,
+    "cmpAns": 1,
     "cmpExp": "Kedua sudut memiliki acuan 30°. Sin keduanya positif 1/2, sementara cos berbeda tanda.",
     "cmpWhy": [
-      "",
       "Sin tetap positif; cos berubah tanda.",
+      "",
       "Hanya cos yang berubah tanda."
     ],
     "takeaway": "Gunakan koordinat lingkaran, kuadran, radian, dan identitas dasar.",
@@ -706,17 +706,17 @@ const LESSONS = [
         "level": "C3",
         "q": "Sudut 180° sama dengan…",
         "opts": [
-          "π radian",
           "2π radian",
           "π/2 radian",
+          "π radian",
           "1 radian"
         ],
-        "ans": 0,
+        "ans": 2,
         "exp": "Satu putaran 360° = 2π radian.",
         "why": [
-          "",
           "Ini 360°.",
           "Ini 90°.",
+          "",
           "Sekitar 57,3°."
         ]
       },
@@ -748,16 +748,16 @@ const LESSONS = [
         "opts": [
           "sin=−1/2, cos=√3/2",
           "sin=√3/2, cos=−1/2",
-          "sin=1/2, cos=−√3/2",
-          "sin=1/2, cos=√3/2"
+          "sin=1/2, cos=√3/2",
+          "sin=1/2, cos=−√3/2"
         ],
-        "ans": 2,
+        "ans": 3,
         "exp": "Sudut acuan 30°; kuadran II: sin +, cos −.",
         "why": [
           "Tanda kuadran IV.",
           "Magnitudo tertukar.",
-          "",
-          "Tanda cos salah."
+          "Tanda cos salah.",
+          ""
         ]
       },
       {
@@ -766,18 +766,18 @@ const LESSONS = [
         "level": "C4",
         "q": "Jika sin θ=3/5 dan θ di kuadran II, cos θ adalah…",
         "opts": [
+          "−4/5",
           "4/5",
           "−3/5",
-          "2/5",
-          "−4/5"
+          "2/5"
         ],
-        "ans": 3,
+        "ans": 0,
         "exp": "cos²θ=1−9/25=16/25; cos negatif di kuadran II.",
         "why": [
+          "",
           "Tanda harus negatif.",
           "Magnitudo berasal dari identitas kuadrat.",
-          "Tidak memenuhi sin²+cos²=1.",
-          ""
+          "Tidak memenuhi sin²+cos²=1."
         ]
       },
       {
@@ -786,16 +786,16 @@ const LESSONS = [
         "level": "C4",
         "q": "Mengapa tan 90° tidak terdefinisi?",
         "opts": [
+          "sin 90° = 0, jadi pembilangnya nol",
           "cos 90°=0 sehingga pembagian dengan nol",
-          "sin 90°=0",
-          "Sudut 90° tidak ada",
-          "Tan selalu nol di sumbu y"
+          "Sudut 90° tidak ada dalam trigonometri",
+          "Tan selalu bernilai nol di sumbu y"
         ],
-        "ans": 0,
+        "ans": 1,
         "exp": "Tan=sin/cos dan penyebut nol.",
         "why": [
-          "",
           "Sin 90°=1.",
+          "",
           "Sudut itu ada di lingkaran satuan.",
           "Tangen tidak terdefinisi di sumbu y."
         ]
@@ -841,11 +841,11 @@ const LESSONS = [
     "observe": "Perhatikan jarak mendatar, garis pandang, sudut, dan tinggi hasil perhitungan.",
     "predQ": "Jika jarak pengamat bertambah, sudut elevasi…",
     "predOpts": [
-      "Mengecil",
       "Membesar",
+      "Mengecil",
       "Tetap 45°"
     ],
-    "predAns": 0,
+    "predAns": 1,
     "testA": {
       "title": "Uji A — Dekat menara",
       "desc": "Jarak 4 m, amati elevasi."
@@ -856,16 +856,16 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa tinggi hasil hitung sama meskipun sudut berubah?",
     "cmpOpts": [
-      "d tan θ tetap 8 m pada model yang sama",
       "Sudut tetap walau d berubah",
-      "Tinggi mata berubah"
+      "Tinggi mata pengamatnya berubah",
+      "Nilai d tan θ tetap 8 m"
     ],
-    "cmpAns": 0,
+    "cmpAns": 2,
     "cmpExp": "Pada A, tan θ=2 sehingga 4×2=8. Pada B, tan θ=1 sehingga 8×1=8. Tambah 1,5 m pada keduanya.",
     "cmpWhy": [
-      "",
       "Elevasi berubah dari sekitar 63,435° menjadi 45°.",
-      "Tinggi mata tetap 1,5 m."
+      "Tinggi mata tetap 1,5 m.",
+      ""
     ],
     "takeaway": "Gunakan jarak horizontal dan elevasi untuk menaksir tinggi.",
     "mission": {
@@ -880,9 +880,9 @@ const LESSONS = [
       "hint": "Pada 45°, sisi depan sama panjang dengan sisi samping. Beda tinggi 9,5−1,5 m.",
       "refQ": "Mengapa jarak 8 m menghasilkan 45°?",
       "refOpts": [
-        "Beda tinggi 8 m sama dengan jarak 8 m",
-        "Tinggi total sama dengan 8 m",
-        "Tangen 45°=0"
+        "Beda tinggi sama dengan jarak 8 m",
+        "Tinggi total pohon sama dengan 8 m",
+        "Nilai tangen 45° sama dengan nol"
       ],
       "refAns": 0,
       "refExp": "tan θ=8/8=1, sehingga θ=45°.",
@@ -976,9 +976,9 @@ const LESSONS = [
         "q": "Dua pengukuran memberi tinggi berbeda walau objek tetap. Pemeriksaan paling tepat?",
         "opts": [
           "Periksa jarak horizontal, tinggi mata, sudut, dan kemiringan tanah",
-          "Abaikan tinggi mata",
-          "Pilih angka terbesar saja",
-          "Ganti tangen dengan sinus"
+          "Abaikan tinggi mata, karena pengaruhnya selalu sangat kecil",
+          "Pilih angka yang terbesar saja sebagai tinggi objek",
+          "Ganti tangen dengan sinus supaya kedua hasilnya sama"
         ],
         "ans": 0,
         "exp": "Kesalahan input atau asumsi model mengubah perkiraan.",
@@ -1000,17 +1000,17 @@ const POST_Q = [
     "q": "Segitiga siku-siku bersisi 8,15,17. Jika sisi depan A=8, nilai cos A?",
     "opts": [
       "8/17",
-      "15/17",
       "8/15",
-      "17/15"
+      "17/15",
+      "15/17"
     ],
-    "ans": 1,
+    "ans": 3,
     "exp": "Cos=samping/miring.",
     "why": [
       "Ini sinus A.",
-      "",
       "Ini tangen A.",
-      "Rasio terbalik."
+      "Rasio terbalik.",
+      ""
     ]
   },
   {
@@ -1019,17 +1019,17 @@ const POST_Q = [
     "level": "C3",
     "q": "Sisi miring 12 cm dan sudut lancip 30°. Panjang sisi depan?",
     "opts": [
+      "6 cm",
       "12 cm",
       "6√3 cm",
-      "6 cm",
       "24 cm"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "12 sin 30°=6.",
     "why": [
+      "",
       "Sin 30° bukan 1.",
       "Ini panjang samping.",
-      "",
       "Sisi depan tak melebihi sisi miring."
     ]
   },
@@ -1040,17 +1040,17 @@ const POST_Q = [
     "q": "Diketahui panjang sisi miring dan besar sudut lancip pada segitiga siku-siku. Rasio trigonometri manakah yang menghubungkan secara langsung antara sisi samping sudut tersebut dengan sisi miringnya?",
     "opts": [
       "Sinus",
+      "Cosinus",
       "Tangen",
-      "Tidak ada rasio yang sesuai",
-      "Cosinus"
+      "Tidak ada rasio yang sesuai"
     ],
-    "ans": 3,
+    "ans": 1,
     "exp": "cos=samping/miring.",
     "why": [
       "Sin menghubungkan sisi depan.",
+      "",
       "Tan memakai depan dan samping, tanpa miring.",
-      "Cos memberi sisi samping langsung.",
-      ""
+      "Cos memberi sisi samping langsung."
     ]
   },
   {
@@ -1059,17 +1059,17 @@ const POST_Q = [
     "level": "C3",
     "q": "Sudut π/3 radian sama dengan…",
     "opts": [
-      "60°",
       "30°",
       "90°",
+      "60°",
       "120°"
     ],
-    "ans": 0,
+    "ans": 2,
     "exp": "π radian = 180°, dibagi 3.",
     "why": [
-      "",
       "Ini π/6.",
       "Ini π/2.",
+      "",
       "Ini 2π/3."
     ]
   },
@@ -1099,17 +1099,17 @@ const POST_Q = [
     "level": "C4",
     "q": "Bandingkan titik pada 45° dan 405° di lingkaran satuan.",
     "opts": [
+      "Sama karena selisih 360°",
       "Berlawanan",
       "Koordinat x berbeda",
-      "Sama karena selisih 360°",
       "Koordinat y berbeda"
     ],
-    "ans": 2,
+    "ans": 0,
     "exp": "Satu putaran penuh kembali ke titik yang sama.",
     "why": [
+      "",
       "Berlawanan jika selisih 180°.",
       "Cos berperiode 360°.",
-      "",
       "Sin berperiode 360°."
     ]
   },
@@ -1139,16 +1139,16 @@ const POST_Q = [
     "level": "C3",
     "q": "Diketahui sudut elevasi puncak suatu objek adalah 30° dari jarak mendatar  6√3. Apabila tinggi mata pengamat dari tanah adalah 1 m, hitunglah tinggi total objek tersebut!",
     "opts": [
-      "7 m",
       "6 m",
+      "7 m",
       "19 m",
       "4 m"
     ],
-    "ans": 0,
+    "ans": 1,
     "exp": "6√3×tan 30°=6; tambah 1.",
     "why": [
-      "",
       "Belum menambah tinggi mata.",
+      "",
       "Menggunakan tan 60°.",
       "Beda tinggi bukan 3 m."
     ]
@@ -1159,17 +1159,17 @@ const POST_Q = [
     "level": "C4",
     "q": "Dari jarak 10 m, elevasi 45° dan tinggi mata 1,6 m. Teman melaporkan tinggi 10 m. Apa yang terlewat?",
     "opts": [
-      "Jarak harus dibagi dua",
-      "Tinggi mata 1,6 m; tinggi total 11,6 m",
-      "Tinggi mata dikurangkan",
-      "Tidak ada kesalahan"
+      "Jarak harus dibagi dua, jadi 5 m",
+      "Tinggi mata dikurangkan, jadi 8,4 m",
+      "Tinggi mata ditambahkan, jadi 11,6 m",
+      "Tidak ada, tan 45° = 1 jadi tetap 10 m"
     ],
-    "ans": 1,
+    "ans": 2,
     "exp": "10 m merupakan beda tinggi puncak relatif mata.",
     "why": [
       "Tan 45°=1.",
-      "",
       "Puncak lebih tinggi dari mata; tambah e.",
+      "",
       "Angka 10 hanya beda tinggi."
     ]
   },
@@ -1179,18 +1179,18 @@ const POST_Q = [
     "level": "C5",
     "q": "Untuk memperkirakan tinggi sebuah pohon yang berdiri di atas permukaan tanah datar menggunakan konsep trigonometri, rancangan pengukuran manakah yang paling masuk akal dan akurat dilakukan?",
     "opts": [
-      "Ukur panjang bayangan tanpa informasi lain",
-      "Catat elevasi tanpa jarak",
-      "Ukur jarak horizontal dan tinggi mata, catat elevasi dari posisi aman, lalu ulangi",
-      "Tebak tinggi dari foto tanpa acuan skala"
+      "Ukur panjang bayangan pohon sekali saja, lalu anggap sama dengan tingginya",
+      "Catat sudut elevasi puncak pohon dari dua orang tanpa mengukur jarak",
+      "Tebak tinggi pohon dari foto tanpa benda pembanding sebagai acuan skala",
+      "Ukur jarak horizontal dan tinggi mata, catat elevasi dari posisi aman, lalu ulangi"
     ],
-    "ans": 2,
+    "ans": 3,
     "exp": "Data sesuai model tangen dan pengulangan memeriksa konsistensi.",
     "why": [
       "Tidak cukup untuk model elevasi ini.",
       "Skala tinggi tidak dapat ditentukan.",
-      "",
-      "Tidak memberikan skala panjang yang diperlukan."
+      "Tidak memberikan skala panjang yang diperlukan.",
+      ""
     ]
   }
 ];

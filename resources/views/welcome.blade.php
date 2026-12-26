@@ -7,7 +7,7 @@
 
     // Cuplikan studio di hero. Hanya modul yang sudah terbit yang ditampilkan, supaya setiap cuplikan bisa langsung dibuka.
     $heroScenes = collect([
-        ['key' => 'surya', 'code' => 'E11-05', 'studio' => 'Studio Solar Cell', 'question' => 'Matahari bergeser, panelnya diam. Kenapa arus panel ikut turun?', 'readout' => 'Sudut datang 0° · arus 9,0 A'],
+        ['key' => 'surya', 'code' => 'E11-05', 'studio' => 'Studio Solar Cell', 'question' => 'Matahari bergeser, panelnya diam. Kenapa arus panel ikut turun?', 'readout' => 'Sudut datang 70° · arus 3,1 A'],
         ['key' => 'tuas', 'code' => 'E10-02', 'studio' => 'Studio pesawat sederhana', 'question' => 'Kenapa lengan yang panjang membuat beban terasa ringan?', 'readout' => 'Lengan kuasa 2× lebih panjang dari lengan beban'],
         ['key' => 'gerak', 'code' => 'S10-03', 'studio' => 'Studio kinematika', 'question' => 'Angkot dan motor tiba bersamaan. Apakah keduanya sama cepat sepanjang jalan?', 'readout' => 'Angkot tetap 10 m/s · motor 0 m/s'],
         ['key' => 'logika', 'code' => 'T10-04', 'studio' => 'Studio logika digital', 'question' => 'Lampu taman hanya menyala saat gelap dan ada orang. Gerbang apa yang dipakainya?', 'readout' => 'A = 0, B = 0 → lampu padam'],
@@ -25,11 +25,11 @@
 
     $newton = $published->get('S10-04');
 
-    // Tiga jenjang seperti sawah berundak. Isinya diambil dari modul yang terbit di tiap kelas.
+    // Tiga jenjang membentuk tangga naik di desktop: sejajar di bawah, makin tinggi ke kanan.
     $gradeLook = [
-        10 => ['surface' => 'bg-nyakola-mint lg:min-h-[19rem] rounded-[2rem] lg:rounded-r-none hc-panel', 'heading' => 'text-nyakola-forest hc-ink', 'text' => 'text-nyakola-forest/80 hc-muted', 'chip' => 'bg-nyakola-paper text-nyakola-forest hc-panel hc-ink', 'link' => 'text-nyakola-forest decoration-nyakola-forest/30 hover:decoration-nyakola-forest hc-ink'],
-        11 => ['surface' => 'bg-nyakola-leaf/35 lg:min-h-[23rem] rounded-[2rem] lg:rounded-b-none hc-panel', 'heading' => 'text-nyakola-forest hc-ink', 'text' => 'text-nyakola-forest/80 hc-muted', 'chip' => 'bg-nyakola-paper text-nyakola-forest hc-panel hc-ink', 'link' => 'text-nyakola-forest decoration-nyakola-forest/30 hover:decoration-nyakola-forest hc-ink'],
-        12 => ['surface' => 'bg-nyakola-forest lg:min-h-[27rem] rounded-[2rem] lg:rounded-bl-none', 'heading' => 'text-nyakola-cream', 'text' => 'text-nyakola-cream/85', 'chip' => 'bg-nyakola-cream/10 text-nyakola-cream', 'link' => 'text-nyakola-cream decoration-nyakola-cream/40 hover:decoration-nyakola-cream'],
+        10 => ['surface' => 'bg-nyakola-mint lg:min-h-[19rem] rounded-[2rem] lg:rounded-r-none hc-panel', 'heading' => 'text-nyakola-forest hc-ink', 'text' => 'text-nyakola-forest/80 hc-muted', 'link' => 'text-nyakola-forest decoration-nyakola-forest/30 hover:decoration-nyakola-forest hc-ink'],
+        11 => ['surface' => 'bg-[#CFE3C6] lg:min-h-[23rem] rounded-[2rem] lg:rounded-r-none lg:rounded-bl-none hc-panel', 'heading' => 'text-nyakola-forest hc-ink', 'text' => 'text-nyakola-forest/80 hc-muted', 'link' => 'text-nyakola-forest decoration-nyakola-forest/30 hover:decoration-nyakola-forest hc-ink'],
+        12 => ['surface' => 'bg-nyakola-forest lg:min-h-[27rem] rounded-[2rem] lg:rounded-bl-none', 'heading' => 'text-nyakola-cream', 'text' => 'text-nyakola-cream/85', 'link' => 'text-nyakola-cream decoration-nyakola-cream/40 hover:decoration-nyakola-cream'],
     ];
     $grades = collect(\App\Support\Curriculum::GRADES)
         ->map(fn ($meta, $grade) => $meta + $gradeLook[$grade] + [
@@ -52,10 +52,7 @@
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_72%_42%,rgba(233,242,223,0.95),transparent_70%)]"></div>
         <div class="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-14 lg:pt-6 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div class="lg:col-span-6 flex flex-col gap-6 lg:py-10">
-                <p class="self-start inline-flex items-center gap-2 rounded-full bg-nyakola-mint px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-nyakola-forest hc-panel hc-ink">
-                    <span class="w-1.5 h-1.5 rounded-full bg-nyakola-fresh" aria-hidden="true"></span>
-                    Gratis untuk pelajar SMA
-                </p>
+                <p class="self-start inline-flex items-center rounded-full bg-nyakola-mint px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-nyakola-forest hc-panel hc-ink">Gratis untuk pelajar SMA</p>
                 <h1 class="font-display font-extrabold text-[2.05rem] sm:text-5xl lg:text-[3rem] xl:text-[3.3rem] text-nyakola-forest leading-[1.04] text-balance hc-ink">
                     Coba sendiri, sampai <span class="whitespace-nowrap">benar-benar</span>
                     <span class="relative inline-block whitespace-nowrap">paham.<svg class="absolute left-0 top-[92%] w-full h-3 fill-nyakola-yellow -z-10 pointer-events-none" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 9C48 3.5 122 .6 196 1.6c3.8.3 4 4.4.4 4.8C128 6.6 62 8.6 4 11.8.8 12-.4 9.4 2 9Z"/></svg></span>
@@ -89,15 +86,14 @@
         </div>
     </section>
 
-    {{-- 2. Jenjang: kelas 10 sampai 12 seperti sawah berundak, berisi modul yang sudah terbit. --}}
+    {{-- 2. Jenjang: kelas 10 sampai 12 sebagai tangga naik. --}}
     @if($grades->isNotEmpty())
     <section class="pt-4 pb-16 lg:pb-24">
         <div class="max-w-7xl mx-auto px-5 sm:px-8">
             <div class="max-w-xl flex flex-col gap-3" data-aos="fade-up">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Belajar bertahap dari kelas 10 sampai kelas 12</h2>
-                <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Kelas hanya penanda. Semua modul terbuka untukmu, jadi kamu bisa mulai di kelasmu atau memperkuat fondasi dari kelas sebelumnya.</p>
             </div>
-            <ol class="mt-8 lg:-mt-10 grid grid-cols-1 {{ [1 => 'lg:grid-cols-1', 2 => 'lg:grid-cols-2', 3 => 'lg:grid-cols-3'][$grades->count()] }} gap-3 lg:gap-0 lg:items-end">
+            <ol class="mt-8 lg:-mt-6 grid grid-cols-1 {{ [1 => 'lg:grid-cols-1', 2 => 'lg:grid-cols-2', 3 => 'lg:grid-cols-3'][$grades->count()] }} gap-3 lg:gap-0 lg:items-end">
                 @foreach($grades as $i => $row)
                     <li class="flex flex-col gap-4 p-7 sm:p-9 {{ $row['surface'] }}" data-aos="fade-up" data-aos-delay="{{ $i * 150 }}">
                         <div>
@@ -105,15 +101,7 @@
                             <h3 class="font-display font-extrabold text-3xl {{ $row['heading'] }}">{{ $row['phase'] }}</h3>
                         </div>
                         <p class="text-[0.95rem] leading-relaxed {{ $row['text'] }}">{{ $row['focus'] }}</p>
-                        <ul class="flex flex-wrap gap-2 lg:mt-auto" aria-label="Modul kelas {{ $row['grade'] }}">
-                            @foreach($row['modules']->take(4) as $module)
-                                <li class="rounded-full px-3 py-1.5 text-xs font-semibold {{ $row['chip'] }}">{{ \Illuminate\Support\Str::before($module->title, ' — ') }}</li>
-                            @endforeach
-                            @if($row['modules']->count() > 4)
-                                <li class="rounded-full px-3 py-1.5 text-xs font-semibold {{ $row['chip'] }}">+{{ $row['modules']->count() - 4 }} lainnya</li>
-                            @endif
-                        </ul>
-                        <a href="{{ route('modules.index', ['kelas' => $row['grade']]) }}" class="self-start inline-flex items-center min-h-11 text-sm font-bold underline underline-offset-4 {{ $row['link'] }}">{{ $row['modules']->count() > 1 ? 'Lihat modul kelas '.$row['grade'] : 'Buka modul kelas '.$row['grade'] }} →</a>
+                        <a href="{{ route('modules.index', ['kelas' => $row['grade']]) }}" class="self-start lg:mt-auto inline-flex items-center min-h-11 text-sm font-bold underline underline-offset-4 {{ $row['link'] }}">{{ $row['modules']->count() > 1 ? 'Lihat modul kelas '.$row['grade'] : 'Buka modul kelas '.$row['grade'] }} →</a>
                     </li>
                 @endforeach
             </ol>
@@ -127,8 +115,8 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-10">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4" data-aos="fade-up">
                 <div class="max-w-2xl flex flex-col gap-3">
-                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Pilih dari mana kamu mulai</h2>
-                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">{{ $featuredModules->count() }} modul sudah bisa dipelajari, gratis dan tanpa urutan wajib. Setiap modul diperiksa tim kurasi sebelum terbit.</p>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Pilih modul yang ingin kamu pelajari</h2>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Semua {{ $featuredModules->count() }} modul gratis dan bebas kamu pilih sesuai kebutuhan. Materinya disusun dan diperiksa langsung oleh mentor.</p>
                 </div>
                 <a href="{{ route('modules.index') }}" class="shrink-0 self-start md:self-auto inline-flex items-center min-h-11 px-6 py-3 rounded-full border-2 border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:border-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Lihat semua modul →</a>
             </div>
@@ -203,7 +191,7 @@
                             </li>
                         @endforeach
                     </ol>
-                    <p class="mt-3 text-sm text-nyakola-forest/75 leading-relaxed max-w-xl hc-muted">Status naik dari bukti: Evaluasi dan misi untuk Paham, Ujian Ketuntasan untuk Tuntas, uji ingatan tiga hari kemudian untuk Kokoh.</p>
+                    <p class="mt-3 text-sm text-nyakola-forest/75 leading-relaxed max-w-xl hc-muted">Tiap tahap dicapai lewat pembuktian nyata—selesaikan evaluasi dan misi untuk Paham, lulus ujian untuk Tuntas, lalu uji ingatan tiga hari kemudian agar benar-benar Kokoh.</p>
                 </div>
             </div>
 
@@ -289,7 +277,7 @@
         <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col gap-8 lg:gap-10">
             <div class="max-w-2xl flex flex-col gap-4" data-aos="fade-up">
                 <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest leading-tight text-balance hc-ink">Sedikit setiap hari, dan tidak sendirian</h2>
-                <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Pemahaman tumbuh dari langkah kecil yang diulang, seperti tetes air yang lama-lama melubangi batu.</p>
+                <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Belajar tidak harus langsung lama. Cukup rutin selangkah tiap hari, pemahamanmu pelan-pelan makin kuat.</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 rounded-[2rem] bg-nyakola-paper border border-nyakola-forest/10 divide-y md:divide-y-0 md:divide-x divide-nyakola-forest/10 hc-panel" data-aos="fade-up" data-aos-delay="100">
                 <div class="p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
@@ -300,7 +288,7 @@
                         @endforeach
                     </div>
                     <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Runtut dan tetes</h3>
-                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Satu langkah belajar sehari menjaga runtutmu. Kalau absen sehari, hari jeda melindunginya.</p>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Selesaikan satu langkah belajar tiap hari untuk menjaga kebiasaanmu. Kalau sempat absen sehari, ada hari jeda supaya runtutmu tidak langsung putus.</p>
                 </div>
                 <div class="p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
                     <div class="mb-2 h-10 flex items-center gap-2 lg:gap-3" aria-hidden="true">
@@ -314,7 +302,7 @@
                         <span class="rounded-full bg-nyakola-mint/70 px-3.5 py-1.5 text-xs font-semibold text-nyakola-forest whitespace-nowrap">Sesi video</span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Ruang Bersama</h3>
-                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Belajar lewat panggilan video bersama mentor atau teman, dengan agenda yang jelas.</p>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Belajar bareng mentor atau teman lewat sesi video yang terarah, jadi lebih mudah fokus dan langsung tanya saat bingung.</p>
                     <a href="{{ route('sessions.index') }}" class="inline-flex items-center min-h-11 text-base font-bold text-nyakola-fresh hover:text-nyakola-forest underline underline-offset-4 hc-ink">Lihat jadwal sesi</a>
                 </div>
                 <div id="pendamping" class="scroll-mt-28 p-7 md:p-6 lg:p-9 flex flex-col items-start gap-3">
@@ -325,7 +313,7 @@
                         </span>
                     </div>
                     <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">Untuk orang tua dan kakak</h3>
-                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Lewat tautan pendamping dari pelajar, kemajuan belajar bisa dilihat tanpa akun dan tanpa harus menguasai materinya.</p>
+                    <p class="text-base text-nyakola-forest/80 leading-relaxed hc-muted">Cukup buka tautan dari pelajar untuk melihat perkembangan belajarnya—tanpa perlu bikin akun atau menguasai materinya dulu.</p>
                 </div>
             </div>
         </div>
@@ -341,7 +329,7 @@
                 <div class="flex items-start gap-4">
                     <x-nyakola-art name="aru-digital" alt="Aru si Cendrawasih" loading="lazy" class="w-16 h-16 shrink-0" />
                     <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
-                        Tanyakan bagian yang belum jelas, langsung dari modul yang sedang kamu pelajari. Teman dan mentor menjawab, dan jawaban yang diperiksa mentor diberi tanda supaya kamu tahu mana yang bisa dipegang.
+                        Kalau ada bagian materi yang belum jelas, langsung tanyakan di sini. Teman dan mentor siap bantu jawab, dan jawaban yang sudah dicek mentor ditandai khusus supaya kamu makin yakin.
                     </p>
                 </div>
                 <a href="{{ route('forum.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-secondary text-base">Buka Balai Karsa →</a>

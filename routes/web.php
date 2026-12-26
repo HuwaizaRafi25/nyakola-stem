@@ -93,15 +93,17 @@ Route::post('/panduan-belajar', [LearningController::class, 'guideSeen'])->middl
 
 Route::get('/modul/{slug}/bab/{order}', [LearningController::class, 'chapter'])->name('learn.chapter');
 // Modul topik (asal paket): membaca topik membuka studionya, latihan topik dinilai server per soal.
-Route::post('/modul/{slug}/topik/{topik}/baca', [TopicStepController::class, 'read'])->middleware(['auth', 'throttle:60,1,topik'])->whereNumber('topik')->name('learn.topic.read');
-Route::post('/modul/{slug}/topik/{topik}/latihan/{item}', [TopicStepController::class, 'quiz'])->middleware(['auth', 'throttle:60,1,latihan'])->whereNumber(['topik', 'item'])->name('learn.topic.quiz');
-// Langkah studio modul topik. Siswa: urutan dijaga dan progres ditulis server. Tamu dan staf: dinilai tanpa disimpan.
-Route::prefix('/modul/{slug}/topik/{topik}')->whereNumber('topik')->middleware('throttle:120,1,studio')->group(function () {
-    Route::post('/prediksi', [TopicStepController::class, 'predict'])->name('learn.topic.predict');
-    Route::post('/uji/{which}', [TopicStepController::class, 'trial'])->whereIn('which', ['A', 'B'])->name('learn.topic.trial');
-    Route::post('/bandingkan', [TopicStepController::class, 'compare'])->name('learn.topic.compare');
-    Route::post('/misi', [TopicStepController::class, 'mission'])->name('learn.topic.mission');
-    Route::post('/refleksi', [TopicStepController::class, 'reflect'])->name('learn.topic.reflect');
+Route::post('/modul/{slug}/topik/{topik}/baca', [TopicStepController::class, 'read'])->middleware('throttle:300|60,1,topik')->block(5, 5)->whereNumber('topik')->name('learn.topic.read');
+Route::post('/modul/{slug}/topik/{topik}/latihan/{item}', [TopicStepController::class, 'quiz'])->middleware('throttle:300|60,1,latihan')->block(5, 5)->whereNumber(['topik', 'item'])->name('learn.topic.quiz');
+// Langkah studio modul topik. Siswa dan tamu: urutan dijaga server; progres tamu hanya di sesi. Staf: dinilai tanpa disimpan.
+// Batas tamu lebih longgar karena dihitung per alamat IP, dan satu kelas biasanya berbagi satu jaringan.
+// block() mencegah dua langkah yang dikirim bersamaan saling menimpa progres tamu di sesi.
+Route::prefix('/modul/{slug}/topik/{topik}')->whereNumber('topik')->middleware('throttle:600|120,1,studio')->group(function () {
+    Route::post('/prediksi', [TopicStepController::class, 'predict'])->block(5, 5)->name('learn.topic.predict');
+    Route::post('/uji/{which}', [TopicStepController::class, 'trial'])->whereIn('which', ['A', 'B'])->block(5, 5)->name('learn.topic.trial');
+    Route::post('/bandingkan', [TopicStepController::class, 'compare'])->block(5, 5)->name('learn.topic.compare');
+    Route::post('/misi', [TopicStepController::class, 'mission'])->block(5, 5)->name('learn.topic.mission');
+    Route::post('/refleksi', [TopicStepController::class, 'reflect'])->block(5, 5)->name('learn.topic.reflect');
 });
 Route::post('/modul/{slug}/waktu', [LearningController::class, 'trackTime'])->middleware(['auth', 'throttle:30,1'])->name('learn.track-time');
 

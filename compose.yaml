@@ -26,7 +26,7 @@ services:
       MAIL_MAILER: log
       NYAKOLA_DEMO_LOGIN: ${NYAKOLA_DEMO_LOGIN:-true}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
     depends_on:
       db:
         condition: service_healthy

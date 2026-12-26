@@ -7,6 +7,7 @@ use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Support\Confidence;
+use App\Support\TrialReading;
 use Closure;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -27,12 +28,20 @@ class TopicFlow
         return max(1, count($module->topicTitles()));
     }
 
-    /** State siswa untuk modul ini, dilengkapi bentuk bawaan per topik. */
-    public function state(Module $module, User $user): array
+    /** State siswa untuk modul ini, dilengkapi bentuk bawaan per topik. Progres tamu dibaca dari sesi servernya. */
+    public function state(Module $module, ?User $user): array
     {
-        $saved = UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->value('package_state_json');
+        $saved = $user === null
+            ? session(self::guestKey($module), [])
+            : json_decode((string) UserModuleProgress::where('user_id', $user->id)->where('module_id', $module->id)->value('package_state_json'), true);
 
-        return $this->normalise(json_decode((string) $saved, true) ?: [], $this->topicCount($module));
+        return $this->normalise(is_array($saved) ? $saved : [], $this->topicCount($module));
+    }
+
+    /** Progres tamu hanya hidup di sesi server: tidak ada baris progres, tetes, runtut, atau penguasaan. */
+    private static function guestKey(Module $module): string
+    {
+        return 'progres_tamu.'.$module->id;
     }
 
     public function normalise(array $state, int $topics): array
@@ -49,9 +58,15 @@ class TopicFlow
         return $state;
     }
 
-    /** Ubah state lalu hitung ulang progres. Fungsi pengubah menerima dan mengembalikan state. */
-    public function apply(Module $module, User $user, Closure $mutate): UserModuleProgress
+    /** Ubah state lalu hitung ulang progres. Fungsi pengubah menerima dan mengembalikan state. Tamu: hanya disimpan di sesi. */
+    public function apply(Module $module, ?User $user, Closure $mutate): ?UserModuleProgress
     {
+        if ($user === null) {
+            session([self::guestKey($module) => $this->normalise($mutate($this->state($module, null)), $this->topicCount($module))]);
+
+            return null;
+        }
+
         return DB::transaction(function () use ($module, $user, $mutate) {
             $state = $this->normalise($mutate($this->state($module, $user)), $this->topicCount($module));
 
@@ -59,12 +74,12 @@ class TopicFlow
         });
     }
 
-    public function topicState(Module $module, User $user, int $k): array
+    public function topicState(Module $module, ?User $user, int $k): array
     {
         return $this->state($module, $user)['topics'][$k] ?? self::emptyTopic();
     }
 
-    public function read(Module $module, User $user, int $k): UserModuleProgress
+    public function read(Module $module, ?User $user, int $k): ?UserModuleProgress
     {
         return $this->apply($module, $user, function (array $s) use ($k) {
             $s['topics'][$k]['learnDone'] = true;
@@ -83,10 +98,95 @@ class TopicFlow
         return $chapter?->content()['studio'] ?? [];
     }
 
-    /** Siswa menulis progres. Staf dan tamu hanya melihat hasil penilaian. */
+    /** Siswa dan tamu mengikuti urutan belajar dan mencatat langkahnya (tamu: di sesi). Staf hanya melihat hasil penilaian. */
     public static function writes(?User $user): bool
     {
-        return $user !== null && ! $user->isStaff();
+        return $user === null || ! $user->isStaff();
+    }
+
+    /** Misi topik berhasil dan semua soal latihannya sudah diperiksa, benar maupun keliru. */
+    private static function complete(array $topic, array $quizIds): bool
+    {
+        return ! empty($topic['missionPassed']) && self::quizLeft($topic, $quizIds) === 0;
+    }
+
+    private static function quizLeft(array $topic, array $quizIds): int
+    {
+        $checked = (array) ($topic['quizChecked'] ?? []);
+
+        return count(array_filter($quizIds, fn ($id) => empty($checked[$id])));
+    }
+
+    /** @return array<int, list<string>> id soal latihan per topik */
+    private function quizIds(Module $module): array
+    {
+        return QuestionItem::where('module_id', $module->id)
+            ->where('source', 'package')->where('origin_phase', 'latihan')
+            ->orderBy('id')->get(['external_id', 'topic_index'])
+            ->groupBy('topic_index')->map(fn ($items) => $items->pluck('external_id')->all())->all();
+    }
+
+    /**
+     * Gembok antartopik, satu sumber untuk halaman materi, studio, ringkasan modul, dan rute server.
+     * Topik terbuka setelah semua topik sebelumnya selesai (misi berhasil dan semua soal latihan diperiksa).
+     * Topik yang pernah dibuka, dan semua topik modul yang Evaluasinya pernah dikerjakan, tetap terbuka untuk diulang.
+     *
+     * 'blocker' adalah indeks topik pertama yang belum selesai, null bila semua sudah (Evaluasi terbuka).
+     *
+     * @return array{topics: list<array{open: bool, complete: bool, mission: bool, left: int, total: int}>, blocker: ?int, evaluation: bool}
+     */
+    public function gates(Module $module, ?User $user, ?array $state = null): array
+    {
+        $staff = ! self::writes($user);
+        $state ??= $staff ? $this->normalise([], $this->topicCount($module)) : $this->state($module, $user);
+        $quizIds = $this->quizIds($module);
+        $evaluated = ! empty($state['post']['done']);
+        $blocker = null;
+        $topics = [];
+        foreach ($state['topics'] as $k => $t) {
+            $ids = $quizIds[$k] ?? [];
+            $complete = self::complete($t, $ids);
+            $topics[] = [
+                'open' => $staff || $evaluated || $blocker === null || ! empty($t['learnDone']) || ! empty($t['trialA']),
+                'complete' => $complete,
+                'mission' => ! empty($t['missionPassed']),
+                'left' => self::quizLeft($t, $ids),
+                'total' => count($ids),
+            ];
+            if (! $complete) {
+                $blocker ??= $k;
+            }
+        }
+
+        return ['topics' => $topics, 'blocker' => $blocker, 'evaluation' => $staff || $evaluated || $blocker === null];
+    }
+
+    public static function topicLabel(int $k): string
+    {
+        return 'Topik '.(['I', 'II', 'III', 'IV', 'V', 'VI'][$k] ?? $k + 1);
+    }
+
+    /** Pesan untuk topik yang masih terkunci. $target null berarti topiknya terbuka. */
+    public static function lockedText(array $gates, int $target): ?string
+    {
+        if ($gates['topics'][$target]['open'] ?? false) {
+            return null;
+        }
+        $first = $gates['blocker'] ?? 0;
+        $total = $gates['topics'][$first]['total'] ?? 0;
+
+        return 'Selesaikan '.self::topicLabel($first).' dulu: misi Studio berhasil'.($total > 0 ? " dan {$total} soal latihannya diperiksa" : '').'. '
+            .($first === $target - 1 ? 'Setelah itu '.self::topicLabel($target).' terbuka.' : self::topicLabel($target).' terbuka setelah semua topik sebelumnya selesai.');
+    }
+
+    /** Petunjuk di dekat tombol lanjut yang terkunci: apa yang masih kurang di topik ini. */
+    public static function nextHint(string $here, string $target, bool $missionPassed, int $left, int $total): string
+    {
+        return match (true) {
+            ! $missionPassed && $left > 0 => "Selesaikan misi Studio {$here} dan periksa semua {$total} soal di atas untuk membuka {$target}.",
+            ! $missionPassed => "Selesaikan misi Studio {$here} untuk membuka {$target}.",
+            default => "Periksa {$left} soal latihan lagi di atas untuk membuka {$target}.",
+        };
     }
 
     /** Prediksi sebelum Uji A. Setelah Uji A berjalan, prediksi tidak bisa diganti lagi. */
@@ -135,7 +235,7 @@ class TopicFlow
             });
         }
 
-        return ['result' => $test['result'] ?? ''];
+        return ['result' => $test['result'] ?? '', 'reading' => TrialReading::of($module, $k, $summary)];
     }
 
     /** Analisis hasil Uji A dan B. Kunci dan pembahasan baru dikirim setelah siswa memilih. */
@@ -262,21 +362,21 @@ class TopicFlow
     /**
      * Keadaan tiap topik untuk pilihan topik di studio.
      *
-     * @return list<array{read: bool, studio: bool, done: bool}>
+     * @return list<array{read: bool, studio: bool, done: bool, complete: bool, locked: ?string}>
      */
     public function topicStatuses(Module $module, ?User $user): array
     {
-        $count = $this->topicCount($module);
-        $topics = self::writes($user) ? $this->state($module, $user)['topics'] : array_fill(0, $count, self::emptyTopic());
+        $state = self::writes($user) ? $this->state($module, $user) : $this->normalise([], $this->topicCount($module));
+        $gates = $this->gates($module, $user, $state);
         $out = [];
-        foreach (array_slice($topics, 0, $count) as $k => $t) {
-            $studioDone = ! empty($t['missionPassed']) && ! empty($t['refChecked']);
-            $quiz = $studioDone ? $this->quizItems($module, $k) : collect();
-            $checked = (array) ($t['quizChecked'] ?? []);
+        foreach ($state['topics'] as $k => $t) {
+            $complete = $gates['topics'][$k]['complete'];
             $out[] = [
                 'read' => ! empty($t['learnDone']),
-                'studio' => $studioDone,
-                'done' => $studioDone && ! $quiz->contains(fn ($q) => empty($checked[$q->external_id])),
+                'studio' => ! empty($t['missionPassed']) && ! empty($t['refChecked']),
+                'done' => $complete && ! empty($t['refChecked']),
+                'complete' => $complete,
+                'locked' => self::lockedText($gates, $k),
             ];
         }
 
@@ -305,11 +405,16 @@ class TopicFlow
     /**
      * Menilai satu soal latihan topik lalu menyimpannya. Kunci dan pembahasan baru dikirim setelah jawaban tersimpan.
      *
-     * @return array{correct: bool, key: ?string, explanation: ?string, quadrant: string}
+     * @return array{correct: bool, key: ?string, explanation: ?string, quadrant: string, feedback: string}
      */
-    public function quiz(Module $module, User $user, int $k, QuestionItem $item, string $answer, string $confidence): array
+    public function quiz(Module $module, ?User $user, int $k, QuestionItem $item, string $answer, string $confidence): array
     {
-        $confidence = in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low';
+        $topic = $this->topicState($module, $user, $k);
+        $id = (string) $item->external_id;
+        if (! empty($topic['quizChecked'][$id]) && isset($topic['quizAns'][$id])) {
+            // Soal yang sudah diperiksa terkunci: hasil pertamanya yang berlaku.
+            return self::grade($item, (string) $topic['quizAns'][$id], (string) ($topic['quizConf'][$id] ?? 'low'));
+        }
         $result = self::grade($item, $answer, $confidence);
 
         $this->apply($module, $user, function (array $s) use ($k, $item, $answer, $confidence) {
@@ -327,28 +432,30 @@ class TopicFlow
     /**
      * Penilaian satu jawaban tanpa menyimpan apa pun (juga dipakai pratinjau staf dan soal yang sudah diperiksa).
      *
-     * @return array{correct: bool, key: ?string, explanation: ?string, quadrant: string}
+     * @return array{correct: bool, key: ?string, explanation: ?string, quadrant: string, feedback: string}
      */
     public static function grade(QuestionItem $item, string $answer, string $confidence): array
     {
         $key = $item->answer_json['key'] ?? null;
         $correct = $key !== null && $answer === $key;
+        $confidence = in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low';
 
         return [
             'correct' => $correct,
             'key' => $key,
             'explanation' => $item->explanation,
-            'quadrant' => Confidence::quadrant($correct, in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low'),
+            'quadrant' => Confidence::quadrant($correct, $confidence),
+            'feedback' => Confidence::feedback($correct, $confidence),
         ];
     }
 
-    /** Latihan topik terbuka setelah misi mandiri dan refleksinya selesai, sama seperti urutan studio paket. */
+    /** Latihan topik terbuka begitu misi mandirinya berhasil. Refleksi tetap ditawarkan studio, tetapi tidak menahan latihan. */
     public static function quizOpen(array $topic): bool
     {
-        return ! empty($topic['missionPassed']) && ! empty($topic['refChecked']);
+        return ! empty($topic['missionPassed']);
     }
 
-    public const EVALUATION_LOCKED = 'Evaluasi terbuka setelah misi mandiri di semua topik berhasil.';
+    public const EVALUATION_LOCKED = 'Evaluasi terbuka setelah misi mandiri di semua topik berhasil dan semua soal latihannya diperiksa.';
 
     /** Soal Cek awal ('diag') atau Evaluasi ('post') modul topik, urut sesuai paket, berkunci id. */
     public function assessmentItems(Module $module, string $phase): Collection
@@ -363,7 +470,7 @@ class TopicFlow
 
     /**
      * Menilai Cek awal atau Evaluasi. Jawaban dan keyakinan berkunci id QuestionItem.
-     * Siswa: jawaban disimpan ke state lalu dihitung ulang (skor, tetes, penguasaan). Tamu dan staf: hanya dinilai.
+     * Siswa: jawaban disimpan ke state lalu dihitung ulang (skor, tetes, penguasaan). Tamu: hanya di sesi. Staf: hanya dinilai.
      *
      * @return array{score: int, cbm: int, critical: array<int, string>, correct_count: int, total: int, feedback: array<int, array<string, mixed>>}
      */
@@ -377,7 +484,7 @@ class TopicFlow
             }
         }
 
-        if ($user !== null && ! $user->isStaff()) {
+        if (self::writes($user)) {
             $this->apply($module, $user, function (array $s) use ($phase, $bucket) {
                 $s[$phase] = $bucket;
 
@@ -418,22 +525,10 @@ class TopicFlow
         ];
     }
 
-    /** Evaluasi terbuka setelah misi mandiri di semua topik berhasil (syarat Paham yang sama). */
-    public function evaluationOpen(Module $module, User $user): bool
+    /** Evaluasi hanya untuk pengguna yang masuk, setelah semua topik selesai. Evaluasi yang pernah dikerjakan tetap bisa diulang. */
+    public function evaluationOpen(Module $module, ?User $user): bool
     {
-        return $this->firstOpenMission($module, $user) === null;
-    }
-
-    /** Nomor topik (mulai 1) pertama yang misinya belum berhasil, atau null bila semua sudah. */
-    public function firstOpenMission(Module $module, User $user): ?int
-    {
-        foreach ($this->state($module, $user)['topics'] as $k => $t) {
-            if (empty($t['missionPassed'])) {
-                return $k + 1;
-            }
-        }
-
-        return null;
+        return $user !== null && $this->gates($module, $user)['evaluation'];
     }
 
     /** Soal latihan topik k (soal paket fase latihan), urut sesuai paket. */

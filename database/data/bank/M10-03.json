@@ -146,7 +146,7 @@
       "l": "C4",
       "c": "relasi",
       "q": "A={1,2,3}, relasi {(1,5),(2,5),(3,5)}. Kesimpulan?",
-      "a": "C",
+      "a": "D",
       "e": "Tiap input tepat satu output.",
       "o": [
         [
@@ -158,12 +158,12 @@
           "Itu domain."
         ],
         [
-          "Fungsi konstan",
-          ""
-        ],
-        [
           "Bukan fungsi",
           "Output sama diperbolehkan."
+        ],
+        [
+          "Fungsi konstan",
+          ""
         ]
       ]
     },
@@ -173,7 +173,7 @@
       "l": "C3",
       "c": "range",
       "q": "f(x)=2x−1 pada {0,2,4}. Range?",
-      "a": "C",
+      "a": "B",
       "e": "Substitusi setiap input.",
       "o": [
         [
@@ -181,12 +181,12 @@
           "f(2)=3."
         ],
         [
-          "{0,2,4}",
-          "Ini domain."
-        ],
-        [
           "{−1,3,7}",
           ""
+        ],
+        [
+          "{0,2,4}",
+          "Ini domain."
         ],
         [
           "Semua real",
@@ -231,19 +231,19 @@
       "e": "Input berbeda boleh output sama.",
       "o": [
         [
-          "Bukan fungsi",
+          "Grafik itu pasti bukan fungsi",
           "Tidak melanggar keunikan input."
         ],
         [
-          "Domain hanya 4",
+          "Domain grafik itu hanya 4",
           "4 adalah output."
         ],
         [
-          "Keduanya dapat berada pada fungsi yang sama",
+          "Kedua titik bisa ada pada satu fungsi",
           ""
         ],
         [
-          "Pasti fungsi untuk seluruh grafik",
+          "Seluruh grafik itu pasti fungsi",
           "Dua titik belum cukup."
         ]
       ]
@@ -598,16 +598,16 @@
       "l": "C3",
       "c": "model",
       "q": "Tandon awal 12 L, diisi 4 L per menit. Model?",
-      "a": "B",
+      "a": "A",
       "e": "Awal 12, laju 4.",
       "o": [
         [
-          "V=12−4t",
-          "Ini pengosongan."
-        ],
-        [
           "V(t)=12+4t",
           ""
+        ],
+        [
+          "V=12−4t",
+          "Ini pengosongan."
         ],
         [
           "V=4t",
@@ -625,7 +625,7 @@
       "l": "C3",
       "c": "gradien",
       "q": "Garis melalui (−1,4),(2,−2) memiliki m?",
-      "a": "D",
+      "a": "C",
       "e": "Δy=−6, Δx=3.",
       "o": [
         [
@@ -637,12 +637,12 @@
           "Tanda negatif hilang."
         ],
         [
-          "−6",
-          "Belum dibagi 3."
-        ],
-        [
           "−2",
           ""
+        ],
+        [
+          "−6",
+          "Belum dibagi 3."
         ]
       ]
     },
@@ -652,12 +652,16 @@
       "l": "C4",
       "c": "tabel",
       "q": "x=0,2,4 memberi y=1,7,13. Model?",
-      "a": "D",
+      "a": "B",
       "e": "Kenaikan 6 per 2.",
       "o": [
         [
           "y=3x",
           "Intersep 1 hilang."
+        ],
+        [
+          "y=3x+1",
+          ""
         ],
         [
           "y=x+3",
@@ -666,10 +670,6 @@
         [
           "y=6x+1",
           "Gradien 6/2."
-        ],
-        [
-          "y=3x+1",
-          ""
         ]
       ]
     },
@@ -679,16 +679,16 @@
       "l": "C4",
       "c": "banding",
       "q": "Dua garis y=2x+3 dan y=2x+8. Pada setiap x, jarak vertikal?",
-      "a": "B",
+      "a": "A",
       "e": "Selisih y=5.",
       "o": [
         [
-          "2",
-          "Ini gradien."
-        ],
-        [
           "5",
           ""
+        ],
+        [
+          "2",
+          "Ini gradien."
         ],
         [
           "11",
@@ -706,7 +706,7 @@
       "l": "C5",
       "c": "interpretasi",
       "q": "Model suhu y=−2t+30 hanya diuji 0≤t≤5. Bolehkah pasti memprediksi t=100?",
-      "a": "C",
+      "a": "D",
       "e": "Laju mungkin berubah.",
       "o": [
         [
@@ -718,12 +718,12 @@
           "Model berguna di rentang uji."
         ],
         [
-          "Tidak pasti; di luar domain uji",
-          ""
-        ],
-        [
           "Ya selalu",
           "Asumsinya belum diuji."
+        ],
+        [
+          "Tidak pasti; di luar domain uji",
+          ""
         ]
       ]
     },
@@ -1023,13 +1023,9 @@
       "l": "C3",
       "c": "puncak",
       "q": "Puncak y=−3(x+2)²+8?",
-      "a": "A",
+      "a": "C",
       "e": "Kuadrat nol saat x=−2.",
       "o": [
-        [
-          "(−2,8)",
-          ""
-        ],
         [
           "(2,8)",
           "Tanda h salah."
@@ -1037,6 +1033,10 @@
         [
           "(0,8)",
           "y(0)=−4."
+        ],
+        [
+          "(−2,8)",
+          ""
         ],
         [
           "(−2,−8)",
@@ -1050,16 +1050,16 @@
       "l": "C3",
       "c": "akar",
       "q": "y=(x−4)²−9 memotong sumbu x di?",
-      "a": "B",
+      "a": "A",
       "e": "x−4=±3.",
       "o": [
         [
-          "x=4 saja",
-          "Ini sumbu simetri."
-        ],
-        [
           "x=1 dan x=7",
           ""
+        ],
+        [
+          "x=4 saja",
+          "Ini sumbu simetri."
         ],
         [
           "x=−3 dan 3",
@@ -1077,7 +1077,7 @@
       "l": "C4",
       "c": "banding",
       "q": "Fungsi y=2x² dan y=x². Untuk x bukan nol?",
-      "a": "B",
+      "a": "C",
       "e": "Koefisien dua menggandakan output.",
       "o": [
         [
@@ -1085,12 +1085,12 @@
           "Kuadrat positif."
         ],
         [
-          "2x² lebih tinggi",
-          ""
-        ],
-        [
           "Selalu sama",
           "Hanya sama saat x=0."
+        ],
+        [
+          "2x² lebih tinggi",
+          ""
         ],
         [
           "x² lebih tinggi",
@@ -1104,7 +1104,7 @@
       "l": "C3",
       "c": "model",
       "q": "Lengkungan y=−(x−5)²+25. Lebar antara akar?",
-      "a": "C",
+      "a": "B",
       "e": "Akar 0 dan 10.",
       "o": [
         [
@@ -1112,12 +1112,12 @@
           "Ini absis puncak."
         ],
         [
-          "0",
-          "Akar berbeda."
-        ],
-        [
           "10",
           ""
+        ],
+        [
+          "0",
+          "Akar berbeda."
         ],
         [
           "25",
@@ -1131,16 +1131,12 @@
       "l": "C4",
       "c": "simetri",
       "q": "Untuk y=−(x−4)²+16, pasangan x mana sama tinggi?",
-      "a": "B",
+      "a": "D",
       "e": "Keduanya berjarak 3 dari 4.",
       "o": [
         [
           "1 dan 5",
           "Jarak 3 dan 1."
-        ],
-        [
-          "1 dan 7",
-          ""
         ],
         [
           "2 dan 7",
@@ -1149,6 +1145,10 @@
         [
           "0 dan 4",
           "Akar dan puncak."
+        ],
+        [
+          "1 dan 7",
+          ""
         ]
       ]
     },

@@ -96,7 +96,7 @@ class TopicChapterTest extends TestCase
     {
         $module = $this->module();
         $user = $this->student();
-        $item = app(TopicFlow::class)->quizItems($module, 0)->first();
+        [$item, $second] = app(TopicFlow::class)->quizItems($module, 0)->all();
         $this->afterCekAwal($user, $module, ['learnDone' => true]);
 
         $this->actingAs($user)->postJson(route('learn.topic.quiz', [$module->slug, 1, $item->id]), ['answer' => $item->answer_json['key'], 'confidence' => 'high'])
@@ -107,10 +107,14 @@ class TopicChapterTest extends TestCase
             ->assertOk()
             ->assertJson(['correct' => true, 'quadrant' => 'mastery', 'explanation' => $item->explanation]);
 
-        $wrong = collect(['A', 'B', 'C', 'D'])->first(fn ($k) => $k !== $item->answer_json['key']);
-        $this->actingAs($user)->postJson(route('learn.topic.quiz', [$module->slug, 1, $item->id]), ['answer' => $wrong, 'confidence' => 'high'])
+        $wrong = fn ($q) => collect(['A', 'B', 'C', 'D'])->first(fn ($k) => $k !== $q->answer_json['key']);
+        $this->actingAs($user)->postJson(route('learn.topic.quiz', [$module->slug, 1, $second->id]), ['answer' => $wrong($second), 'confidence' => 'high'])
             ->assertOk()
-            ->assertJson(['correct' => false, 'quadrant' => 'critical_misconception', 'key' => $item->answer_json['key']]);
+            ->assertJson(['correct' => false, 'quadrant' => 'critical_misconception', 'key' => $second->answer_json['key']]);
+
+        // Soal yang sudah diperiksa terkunci: kiriman kedua tidak mengubah hasilnya.
+        $this->postJson(route('learn.topic.quiz', [$module->slug, 1, $item->id]), ['answer' => $wrong($item), 'confidence' => 'low'])
+            ->assertOk()->assertJson(['correct' => true, 'quadrant' => 'mastery']);
 
         $this->assertTrue(app(TopicFlow::class)->topicState($module, $user, 0)['quizChecked'][$item->external_id]);
     }

@@ -30,7 +30,7 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 
 ## Isi saat ini
 
-Kelas 10 lengkap untuk keempat rumpun (18 modul topik), ditambah dua modul bab untuk kelas 11 dan 12. Ke-20 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
+Kelas 10 lengkap untuk keempat rumpun (18 modul topik), ditambah dua modul bab untuk kelas 11 dan 12. Ke-20 modul ini adalah modul resmi buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor memakai mesin dan tampilan yang sama, tanpa badge pembeda di halaman siswa. Kolom `is_flagship` hanya penanda teknis internal untuk modul resmi.
 
 | Modul | Kode | Rumpun | Bentuk | Bank soal |
 | --- | --- | --- | --- | --- |

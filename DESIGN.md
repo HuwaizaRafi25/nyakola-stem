@@ -4,7 +4,7 @@ Dokumen ini berlaku untuk setiap halaman, komponen, teks, dan modul NYAKOLA. Bac
 
 ## 1. Lima prinsip
 
-1. **Siswa selalu bisa menjawab tiga pertanyaan:** *Aku sedang apa? Untuk apa? Setelah ini ke mana?* Setiap halaman belajar punya satu tombol utama (kuning) yang menjawab "ke mana". Kalau ada dua tombol kuning di satu layar, salah satunya salah.
+1. **Siswa selalu bisa menjawab tiga pertanyaan:** *Aku sedang apa? Untuk apa? Setelah ini ke mana?* Setiap halaman belajar punya satu tombol utama (kuning) yang menjawab "ke mana". Kalau ada dua tombol kuning di satu layar, salah satunya salah. Pengecualian: di Ringkasan Modul, tahap *Kamu di sini* pada Alur modul juga memakai tombol kuning, karena tujuannya sama dengan kartu *Langkahmu sekarang*.
 2. **Tidak ada gimik.** Tidak ada angka palsu, data contoh di akun nyata, tombol yang tidak ke mana-mana, fitur "segera hadir" yang tampil ke siswa, atau label teknis yang tidak berarti bagi siswa. Fitur yang belum selesai disembunyikan, bukan dipajang.
 3. **Nilai luhur dihidupi, tidak dipamerkan.** Kejujuran muncul sebagai pilihan "seberapa yakin" dan lencana *Jujur pada diri*. Ketekunan muncul sebagai runtut dan uji ingatan. Gotong royong muncul sebagai Balai Karsa dan Ruang Bersama. Jangan menulis slogan nilai di UI.
 4. **Satu atmosfer.** Semua halaman, termasuk paket modul di dalam iframe, Studio 3D, dan email, memakai palet, huruf, dan suara yang sama. Halaman yang "tiba-tiba terasa beda" dianggap bug.
@@ -22,8 +22,9 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Ujian Ketuntasan** | 20 soal acak dari bank, termasuk uraian. Lulus ≥75% dan tidak ada jawaban yang yakin tapi keliru. | Final test |
 | **Uji ingatan** | Ujian Ketuntasan ulang setelah ≥3 hari untuk status Kokoh. | Remedial |
 | **Latihan Asah** | Latihan dengan pembahasan langsung per soal. Tidak mengubah status. | Drill, Quiz |
-| **Seberapa yakin** | Pilihan *Masih ragu / Cukup yakin / Sangat yakin*. | CBM (di UI siswa) |
+| **Seberapa yakin** | Pilihan *Masih ragu / Cukup yakin / Sangat yakin*. Wajib dipilih siswa di setiap soal dan tidak pernah diisi otomatis. | CBM (di UI siswa) |
 | **Yakin tapi keliru** | Salah dengan "Sangat yakin". Menghalangi Paham dan Tuntas. | Miskonsepsi kritis (di UI siswa) |
+| **Perbandingan mandiri** | Uraian yang diperiksa siswa sendiri dengan jawaban model dan kriteria saat penilai AI tidak aktif. Tidak dihitung ke skor. | Belum dapat dinilai otomatis |
 | **Skor keyakinan** | Rata-rata poin keyakinan (0–100). | Indeks CBM |
 | **Misi mandiri** | Tantangan terukur di studio pada tiap topik. | Independent Mission |
 | **Tetes** | Poin belajar. Didapat dari langkah belajar nyata, satu kali per langkah. | XP, koin |
@@ -37,8 +38,6 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Ruang Bersama** | Sesi belajar video terjadwal. | Meet, kelas online |
 | **Studio** | Lab 3D interaktif di setiap topik atau bab: Amati, Uji A, Uji B, Bandingkan, Misi, Refleksi. | Lab, simulasi (boleh sebagai keterangan) |
 | **Topik** / **Bab** | Satuan belajar di dalam modul. Modul topik punya Topik I–III, modul bab punya Bab 1–N. | Lesson, Unit |
-| **Modul unggulan** | Modul resmi tim NYAKOLA: adegan khusus, misi diperiksa server, video pengiring atau Panduan Aru. | Modul premium, Featured |
-| **Disusun mentor** | Penanda modul biasa yang disusun mentor lewat Studio Modul. Mesinnya sama dengan modul unggulan. | Modul komunitas, UGC |
 | **Video pengiring** / **Panduan Aru** | Pemandu di studio: video tim per topik bila ada; selain itu Aru memperagakan langkah Amati. | Tutorial, Walkthrough |
 | **Studio Modul** | Tempat mentor menyusun dan mengajukan modul paket. | Studio Mentor, Studio Buat Modul |
 | **Ruang mentor** | Dasbor mentor: modul yang disusun, kelas, dan pertanyaan yang perlu diperiksa. | Studio Mentor |
@@ -62,9 +61,16 @@ Katalog modul ─► Halaman modul (alur + "Langkahmu sekarang")
 
 Aturan:
 
+- **Gerbang dijaga server.** Materi, Studio, dan Latihan Asah terbuka setelah Cek awal. Evaluasi modul topik terbuka setelah semua topik selesai; Evaluasi modul bab terbuka setelah Cek awal. Ujian Ketuntasan terbuka setelah Paham.
+- **Topik terbuka berurutan.** Di modul topik, topik berikutnya terbuka setelah misi studio topik ini berhasil dan semua soal latihannya diperiksa, benar maupun keliru. Refleksi ditawarkan, tetapi tidak menahan. Topik yang pernah dibuka tetap terbuka untuk diulang. Bab di modul bab tetap bebas dibuka.
+- **Soal dikirim lengkap.** *Periksa jawaban* dan *Selesai* menunggu jawaban dan tingkat keyakinan. Bila belum lengkap, halaman membuka soal pertama yang kurang, membingkai bagian yang kosong, menandai nomornya di daftar soal, dan menampilkan satu banner tipis yang bisa ditutup. Server menolak kiriman yang belum lengkap. Jawaban yang sudah diperiksa terkunci.
+- **Langkah terkunci tetap terlihat.** Tombol lanjut, daftar topik, ringkasan modul, dan strip topik di studio menampilkan gembok beserta apa yang masih kurang. Pada tombol, daftar, dan strip topik, penjelasannya menempel di tombolnya (`<x-lock-tip>`), bukan toast. Gembok terbuka langsung begitu syaratnya terpenuhi. Alamat topik yang terkunci diarahkan ke topik yang perlu diselesaikan.
+- **Tamu belajar dengan urutan yang sama.** Tamu bisa mengerjakan Cek awal, materi, studio, dan soal latihan topik. Progresnya hanya diingat sementara di sesi dan tidak pindah ke akun. Progres permanen, Latihan Asah, Evaluasi modul topik, Ujian Ketuntasan, tetes, runtut, dan bertanya di Balai Karsa butuh akun.
+- **Syarat Paham:** skor Evaluasi ≥70%, tidak ada jawaban yang yakin tapi keliru, dan misi berhasil. Skor keyakinan bukan syarat. Status yang sudah diraih tidak turun karena mengulang.
+- **Satu panduan otomatis.** Pengguna baru hanya melihat *Cara belajar di modul ini* saat Cek awal pertama. Panduan studio dibuka lewat tombol `?`.
 - **Satu sumber "langkah berikutnya":** `App\Services\LearningJourney`. Dasbor dan halaman modul membaca dari sana; langkah di dalam studio topik dibaca dari `TopicFlow`. Logika langkah tidak ditulis ulang di view.
 - **Kemajuan selalu tersimpan otomatis.** Jangan menambah tombol "Simpan" untuk progres belajar.
-- **Tidak ada jalan buntu.** Setiap halaman hasil berakhir dengan tombol ke langkah berikutnya. Setiap error menjelaskan apa yang bisa dilakukan.
+- **Tidak ada jalan buntu.** Setiap halaman hasil berakhir dengan tombol ke langkah berikutnya. Hasil Evaluasi mengarahkan ke Ujian Ketuntasan bila Paham, atau ke *Ulangi evaluasi* dan Latihan Asah bila belum (`LearningJourney::afterEvaluation`). Hasil Latihan Asah netral: *Latihan lagi* dan *Kembali ke ringkasan modul*. Setiap error menjelaskan apa yang bisa dilakukan.
 - **Halaman staf dibedakan jelas.** Mentor/admin yang membuka modul melihat bar pratinjau mint yang sama di semua tahap (`learn/partials/preview-strip`), semua tahap terbuka, dan tidak menghasilkan progres atau tetes.
 - **Satu pengalaman modul.** Semua modul dirender platform dengan halaman, kosakata, warna, bar pratinjau, dan Studio NYAKOLA yang sama. Modul topik ditulis sebagai paket HTML; platform mengurai isinya menjadi topik dan hanya mengambil adegan 3D-nya untuk studio. Dua modul bab (E11-05, E12-01) tetap modul bab dengan studio lengkapnya. Modul baru masuk lewat Studio Modul dan baru terbit setelah lolos `ModuleReadiness`; panel admin hanya bisa menarik modul dari katalog atau menghapus draf.
 - **Mutu hanya naik.** Bila dua bagian berbeda mutu, yang lemah dinaikkan. Studio, Bara, video pengiring, dan label benda tidak dikurangi demi keseragaman.
@@ -99,9 +105,9 @@ Aturan:
 | `.nyakola-input` | semua input |
 | `<x-password-input id>` | semua kolom kata sandi, dengan tombol mata untuk menampilkan isinya |
 | `<x-file-input name accept>` | semua unggahan berkas; tombol bawaan browser ("Choose File") tidak boleh tampil |
-| `<x-module-tier :module>` | penanda *Modul unggulan* (forest) atau *Disusun mentor* (mint) di katalog dan halaman modul |
 | `<x-module-art :module>` | ilustrasi kartu modul: pulau megamendung mini dengan satu benda dari isi modul (adegan di `App\Support\ModuleArt::SCENES`, modul resmi dipetakan per kode). Bila tidak ada adegan yang benar-benar ada di modul, pakai adegan umum rumpun (`ModuleArt::GENERIC`). Adegan baru ditambahkan pengembang, bukan digambar ulang per modul |
 | `errors/partials/body` | halaman galat 403/404/419/429: maskot, apa yang terjadi, apa yang bisa dilakukan, tombol forest. 500/503 berdiri sendiri tanpa basis data |
+| `<x-lock-tip id text live>` | penjelasan gembok yang menempel di atas tombol terkunci; muncul saat disorot, difokus, atau diketuk |
 | `<x-page-guide key title :steps>` | panduan "cara memakai halaman ini" pada kunjungan pertama, bisa dibuka ulang dengan tombol `?` |
 | `<x-tetes-icon>`, `<x-runtut-icon>`, `<x-lencana>` | ikon gamifikasi |
 | `<x-a11y-dock>` | widget aksesibilitas; satu bentuk untuk semua halaman, termasuk Ruang Belajar |
@@ -118,16 +124,16 @@ Aturan:
 4. **Adegan di panggung yang sama.** `public/js/nyakola-studio-look.js` memberi bahan toon tiga tingkat, kontur forest, tanah krem bundar dengan garis kontur, pepohonan di kiri-kanan (tidak di depan alat), dan langit krem berkabut tipis. Tidak ada tombol kamera: adegan diputar dengan seret dan didekatkan dengan cubit atau gulir. **Mode ringan** (gambar datar) dinyalakan dari tab *Tips & alat*, dan menyala sendiri saat hemat data aktif atau memori perangkat ≤ 2 GB. **Angka langsung** (`#statsRow`) ada di bawah adegan dengan angka yang dicari bertanda panel forest.
 5. **Label bagian** pada benda penting lewat `window.NYAKOLA_STUDIO.label(induk, teks, [x, y, z])`, tingginya ±22 px di semua ukuran. Benda yang disebut di materi wajib berlabel.
 6. **Panel kanan** dengan tab *Langkah* (Amati dan tebak → Uji A → Uji B → Bandingkan → Misi → Refleksi; tiap langkah diakhiri satu tombol kuning ke langkah berikutnya), *Kendali & data* (penggeser misi dan tabel percobaanmu), dan *Tips & alat* (rumus kunci, salah paham yang sering muncul, batas berlakunya, istilah, alat di studio, intisari).
-7. **Bara** di pojok kanan bawah adegan, membaca keadaan studio (topik, langkah, hasil uji, nilai misi). Tanpa Gemini, Bara menjawab dari isi topik yang sedang dibuka.
+7. **Bara** di pojok kanan bawah adegan, membaca keadaan studio (topik, langkah, hasil uji, nilai misi). Tanpa Gemini, Bara memakai *mode ringkas*: maksud pertanyaan dikenali, lalu dijawab dari isi topik yang sedang dibuka, dan panelnya menyebut mode itu.
 8. **Pemandu.** Video pengiring per topik tampil di pojok kiri bawah, berhenti saat topik berganti, dan diberi catatan bahwa angka di video bisa berbeda. Tanpa video, Panduan Aru memperagakan langkah Amati.
-9. **Strip topik** di bawah: status tiap topik (*Sedang dibuka*, *Selesai*, *Latihan menunggu*, *Buka studionya*, *Baca materinya dulu*) dan *← Ringkasan modul*.
+9. **Strip topik** di bawah: status tiap topik (*Sedang dibuka*, *Selesai*, *Latihan menunggu*, *Buka studionya*, *Baca materi dulu*, *Terkunci*), lalu *← Kembali ke materi Topik ini* dan *Ringkasan modul*. Topik yang materinya belum dibaca membuka halaman materinya, bukan studionya.
 10. **Perbesar studio** untuk layar penuh (Esc untuk keluar).
 
 Di ponsel, kepala studio dan bar tujuan berada di atas adegan (tidak menimpanya), adegan setinggi ±80% layar ditaruh di atas panel langkah, dan tombol uji menggulir kembali ke adegan saat uji berjalan. Adegan 2D (grafik Matematika, mode ringan) memakai panggung krem yang sama.
 
 Tombol hijau tua menjalankan langkah ("▶ Jalankan Uji A"); tombol kuning membawa ke langkah berikutnya. Misi bernilai dinilai server dari nilai lulus misi (`MissionCheck`).
 
-**Modul unggulan dan modul biasa.** Modul unggulan (20 modul resmi) punya adegan khusus buatan tim, label pada benda penting, nilai lulus misi yang diperiksa server, video pengiring atau Panduan Aru, materi pendalaman tiap topik, dan bank ≥100 soal. Modul biasa *Disusun mentor* memakai kerangka yang sama dan baru terbit bila setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi. Misinya dinilai dari putusan adegan sampai tim membuatkan nilai lulusnya. Misi pilihan (memilih urutan, gerbang, atau kombinasi) juga diperiksa server dari daftar pilihan yang lulus.
+**Modul resmi dan modul mentor.** Kartu katalog dan halaman modul tidak menampilkan badge tingkatan; siswa melihat semua modul setara. `is_flagship` murni penanda teknis internal untuk modul resmi. Pembagian berikut adalah pegangan tim. Modul resmi (20 modul) punya adegan khusus buatan tim, label pada benda penting, nilai lulus misi yang diperiksa server, video pengiring atau Panduan Aru, materi pendalaman tiap topik, dan bank ≥100 soal. Modul mentor memakai kerangka yang sama dan baru terbit bila setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi. Misinya dinilai dari putusan adegan sampai tim membuatkan nilai lulusnya. Misi pilihan (memilih urutan, gerbang, atau kombinasi) juga diperiksa server dari daftar pilihan yang lulus.
 
 Kerumitan adegan tidak wajib. Yang wajib adalah tujuan yang jelas, benda yang diberi nama, dan angka yang berubah langsung saat siswa mencoba.
 
@@ -158,11 +164,12 @@ Setiap adegan harus berasal dari isi modul yang sudah terbit. Jangan memamerkan 
 
 Beranda menunjukkan, lalu menjelaskan seperlunya. Urutan mata pembaca:
 1. **Hero.** Judul singkat dalam *sentence case*, satu kalimat yang menjelaskan isi, lalu panggung 3D yang memutar cuplikan studio dari modul yang sudah terbit (`<x-hero-world>`). Tiap cuplikan punya pertanyaan pemantik dan angka yang berubah langsung. Angka di hero diambil dari data (jumlah modul, jumlah soal), tidak ditulis tangan.
-2. **Cara belajar.** Tiga langkah modul dan satu contoh soal dengan *seberapa yakin* yang bisa dicoba tanpa akun.
+2. **Jenjang.** Kelas 10, 11, dan 12 sebagai tangga naik dari kiri ke kanan, rata bawah di desktop, tanpa daftar judul modul.
 3. **Isi per rumpun.** Judul modul yang benar-benar terbit. Kelas atau modul yang belum ada tidak dijanjikan.
-4. **Kebiasaan dan teman belajar**, lalu **Balai Karsa**.
+4. **Cara belajar.** Tiga langkah modul dan satu contoh soal dengan *seberapa yakin* yang bisa dicoba tanpa akun.
+5. **Kebiasaan dan teman belajar**, lalu **Balai Karsa**.
 
-Tombol kuning di beranda hanya "Daftar gratis" di navigasi. Di halaman lain tombol "Daftar gratis" tamu berwarna forest, karena halaman itu punya tombol utamanya sendiri. Tombol lain berwarna forest atau berupa tautan. Hindari klaim tanpa bukti ("terbaik", "paling lengkap", "revolusioner").
+Tombol "Daftar gratis" di navigasi selalu kuning, di beranda maupun halaman lain, supaya ajakan daftarnya konsisten. Ini satu-satunya pengecualian aturan satu tombol kuning: tombol itu milik navigasi tamu, dan isi halaman tetap hanya punya satu tombol kuning. Di beranda, tombol lain berwarna forest atau berupa tautan. Pil dan badge tidak memakai titik hias. Cuplikan hero tampil ±8 detik dan berganti dengan memudar. Selagi 3D dimuat, panggung menampilkan pratinjau 2D dari bingkai pertama adegan pertama, lalu 3D memudar masuk di atasnya. Panggung tidak pernah kosong dan tidak memakai gambar adegan lain. Hindari klaim tanpa bukti ("terbaik", "paling lengkap", "revolusioner").
 
 ## 5. Gamifikasi
 

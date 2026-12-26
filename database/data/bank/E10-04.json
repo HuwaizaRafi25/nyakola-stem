@@ -8,23 +8,23 @@
       "l": "C2",
       "c": "sumber energi",
       "q": "Apa perbedaan mendasar energi angin dan minyak bumi?",
-      "a": "A",
+      "a": "B",
       "e": "Terbarukan berkaitan dengan laju pemulihan sumber.",
       "o": [
         [
-          "Angin diperbarui secara alami pada skala waktu manusia, minyak bumi terbentuk sangat lama",
-          ""
-        ],
-        [
-          "Angin tidak mengandung energi",
+          "Angin tidak mengandung energi, sedangkan minyak bumi mengandung energi",
           "Gerak udara membawa energi kinetik."
         ],
         [
-          "Minyak selalu diperbarui dalam satu hari",
+          "Angin cepat pulih secara alami, minyak bumi butuh jutaan tahun",
+          ""
+        ],
+        [
+          "Minyak bumi diperbarui dalam satu hari, sedangkan angin tidak",
           "Pembentukannya memerlukan waktu geologis."
         ],
         [
-          "Angin tidak pernah berubah",
+          "Angin tidak pernah berubah, sedangkan minyak bumi selalu berubah",
           "Kecepatan angin bervariasi."
         ]
       ]
@@ -35,7 +35,7 @@
       "l": "C2",
       "c": "daya dan energi",
       "q": "Dua panel menghasilkan daya yang sama tetapi lama operasi berbeda. Apa yang dapat berbeda?",
-      "a": "D",
+      "a": "C",
       "e": "Energi adalah daya dikali durasi ekuivalen.",
       "o": [
         [
@@ -47,12 +47,12 @@
           "Tidak dapat disimpulkan."
         ],
         [
-          "Daya adalah energi total",
-          "Keduanya berbeda."
-        ],
-        [
           "Energi total yang dihasilkan",
           ""
+        ],
+        [
+          "Daya adalah energi total",
+          "Keduanya berbeda."
         ]
       ]
     },
@@ -62,7 +62,7 @@
       "l": "C4",
       "c": "profil energi",
       "q": "Panel A 100 W selama 6 jam ekuivalen, B 200 W selama 3 jam. Bandingkan energi ideal hariannya.",
-      "a": "C",
+      "a": "D",
       "e": "100×6=200×3=600 Wh.",
       "o": [
         [
@@ -74,12 +74,12 @@
           "Daya dan durasi diketahui."
         ],
         [
-          "Sama, 0,6 kWh",
-          ""
-        ],
-        [
           "B dua kali A",
           "Durasinya setengah."
+        ],
+        [
+          "Sama, 0,6 kWh",
+          ""
         ]
       ]
     },
@@ -89,16 +89,16 @@
       "l": "C4",
       "c": "data lokasi",
       "q": "Lokasi A 5 jam ekuivalen pada hari cerah dan 1 jam saat mendung. B 3 jam pada kedua hari. Panel sama. Apa kesimpulan dua hari itu?",
-      "a": "B",
+      "a": "A",
       "e": "Jumlah jam ekuivalen sama; variasinya berbeda.",
       "o": [
         [
-          "Keduanya punya profil identik",
-          "A bervariasi."
-        ],
-        [
           "Total sama, tetapi A lebih berubah-ubah",
           ""
+        ],
+        [
+          "Keduanya punya profil identik",
+          "A bervariasi."
         ],
         [
           "A selalu unggul",
@@ -116,24 +116,24 @@
       "l": "C5",
       "c": "evaluasi sumber",
       "q": "Sekolah memiliki data angin hanya dari satu sore kencang. Teman menyimpulkan angin selalu lebih andal daripada surya. Apa respons tepat?",
-      "a": "A",
+      "a": "D",
       "e": "Potensi dan keandalan membutuhkan data representatif.",
       "o": [
         [
-          "Kumpulkan profil angin dan surya lebih lama dengan kondisi sebanding",
-          ""
-        ],
-        [
-          "Setujui karena satu sore cukup",
+          "Setujui, karena data satu sore sudah cukup mewakili satu tahun",
           "Sampel tidak mewakili variasi harian."
         ],
         [
-          "Angin pasti tidak berguna",
+          "Tolak, karena angin pasti tidak berguna untuk listrik sekolah",
           "Belum cukup bukti."
         ],
         [
-          "Pilih sumber dengan nama paling modern",
+          "Pilih saja sumber yang namanya terdengar paling modern",
           "Tidak menilai potensi."
+        ],
+        [
+          "Kumpulkan profil angin dan surya lebih lama dengan kondisi sebanding",
+          ""
         ]
       ]
     },
@@ -143,7 +143,7 @@
       "l": "C4",
       "c": "kebutuhan energi",
       "q": "Lampu 40 W digunakan 5 jam, kipas 60 W digunakan 2 jam. Manakah memakai energi harian lebih besar?",
-      "a": "D",
+      "a": "C",
       "e": "Bandingkan energi, bukan daya saja.",
       "o": [
         [
@@ -155,12 +155,12 @@
           "Lampu 200 Wh, kipas 120 Wh."
         ],
         [
-          "Tidak dapat dihitung",
-          "Daya dan durasi tersedia."
-        ],
-        [
           "Lampu",
           ""
+        ],
+        [
+          "Tidak dapat dihitung",
+          "Daya dan durasi tersedia."
         ]
       ]
     },
@@ -170,17 +170,9 @@
       "l": "C5",
       "c": "kelayakan potensi",
       "q": "Panel A 150 W, 4 jam ekuivalen; B 250 W, 2 jam. Target 0,55 kWh per hari. Pilih berdasarkan data ideal.",
-      "a": "C",
+      "a": "A",
       "e": "Hitung P×t/1000 dan bandingkan kebutuhan.",
       "o": [
-        [
-          "Keduanya",
-          "B gagal target."
-        ],
-        [
-          "Tidak ada",
-          "A menghasilkan 0,6 kWh."
-        ],
         [
           "A",
           ""
@@ -188,6 +180,14 @@
         [
           "B",
           "0,5 kWh kurang dari target."
+        ],
+        [
+          "Keduanya",
+          "B gagal target."
+        ],
+        [
+          "Tidak ada",
+          "A menghasilkan 0,6 kWh."
         ]
       ]
     },
@@ -201,7 +201,7 @@
       "e": "Terbarukan tidak otomatis berarti tanpa dampak atau tak terbatas.",
       "o": [
         [
-          "Biomassa sama dengan panas bumi",
+          "Karena biomassa sama persis dengan panas bumi",
           "Sumbernya berbeda."
         ],
         [
@@ -209,11 +209,11 @@
           ""
         ],
         [
-          "Biomassa tidak pernah tumbuh lagi",
+          "Karena tanaman yang sudah dipanen tidak pernah tumbuh lagi",
           "Sumber biologis dapat tumbuh."
         ],
         [
-          "Biomassa selalu tanpa emisi",
+          "Karena pembakaran biomassa selalu tanpa emisi",
           "Pengolahan dan pembakaran bisa berdampak."
         ]
       ]
@@ -530,24 +530,24 @@
       "l": "C2",
       "c": "konversi",
       "q": "Pada mikrohidro, turbin berfungsi untuk?",
-      "a": "A",
+      "a": "D",
       "e": "Turbin meneruskan energi mekanik ke generator.",
       "o": [
         [
-          "Mengubah sebagian energi aliran air menjadi putaran mekanik",
-          ""
-        ],
-        [
-          "Menyimpan seluruh air",
+          "Menyimpan seluruh air sungai untuk musim kemarau",
           "Fungsi utamanya mengambil energi aliran."
         ],
         [
-          "Mengubah listrik menjadi cahaya",
+          "Mengubah energi listrik menjadi cahaya lampu",
           "Itu fungsi beban lampu."
         ],
         [
-          "Menciptakan air",
+          "Menciptakan air baru untuk memutar generator",
           "Air merupakan sumber energi."
+        ],
+        [
+          "Mengubah energi aliran air menjadi putaran",
+          ""
         ]
       ]
     },
@@ -557,7 +557,7 @@
       "l": "C4",
       "c": "debit dan tinggi",
       "q": "Dua model hidro: A Q=2 L/s, H=4 m; B Q=4 L/s, H=2 m. Efisiensi sama. Bandingkan daya listrik ideal.",
-      "a": "D",
+      "a": "C",
       "e": "Q×H sama untuk kedua model.",
       "o": [
         [
@@ -569,12 +569,12 @@
           "Tinggi B setengah."
         ],
         [
-          "Tidak bisa dibandingkan",
-          "ρ, g, η sama dan QH sama."
-        ],
-        [
           "Sama",
           ""
+        ],
+        [
+          "Tidak bisa dibandingkan",
+          "ρ, g, η sama dan QH sama."
         ]
       ]
     },
@@ -584,7 +584,7 @@
       "l": "C4",
       "c": "audit satuan",
       "q": "Siswa memasukkan debit 2 L/s sebagai 2 m³/s ke rumus SI. Apa dampaknya?",
-      "a": "C",
+      "a": "B",
       "e": "2 L/s=0,002 m³/s.",
       "o": [
         [
@@ -592,12 +592,12 @@
           "Satuan perlu dikonversi."
         ],
         [
-          "Daya jadi nol",
-          "Debit tidak nol."
-        ],
-        [
           "Daya terhitung 1000 kali terlalu besar",
           ""
+        ],
+        [
+          "Daya jadi nol",
+          "Debit tidak nol."
         ],
         [
           "Daya 1000 kali terlalu kecil",
@@ -611,13 +611,9 @@
       "l": "C5",
       "c": "batas aliran",
       "q": "Model A memerlukan 2 L/s untuk 36 W, B 3 L/s untuk 54 W. Target 35 W dan batas pengambilan 2,5 L/s. Pilih.",
-      "a": "B",
+      "a": "A",
       "e": "Pemilihan memperhatikan kebutuhan daya dan kendala aliran.",
       "o": [
-        [
-          "Tidak ada",
-          "A memenuhi kedua syarat."
-        ],
         [
           "A",
           ""
@@ -629,6 +625,10 @@
         [
           "Keduanya",
           "B gagal batas air."
+        ],
+        [
+          "Tidak ada",
+          "A memenuhi kedua syarat."
         ]
       ]
     },
@@ -638,13 +638,9 @@
       "l": "C4",
       "c": "rugi daya",
       "q": "Daya air dua model 100 W. A menghasilkan 55 W, B 75 W. Apa perbedaan yang didukung data?",
-      "a": "A",
+      "a": "D",
       "e": "Rugi daya = Pmasuk − Pkeluar.",
       "o": [
-        [
-          "Rugi daya A 45 W, B 25 W",
-          ""
-        ],
         [
           "A lebih efisien",
           "A menghasilkan porsi lebih kecil."
@@ -656,6 +652,10 @@
         [
           "Rugi keduanya sama",
           "Keluaran berbeda."
+        ],
+        [
+          "Rugi daya A 45 W, B 25 W",
+          ""
         ]
       ]
     },
@@ -665,12 +665,16 @@
       "l": "C4",
       "c": "pemilahan konsep",
       "q": "Pengamatan daya listrik 54 W selama 2 jam. Teman menulis hasil energi 54 Wh. Apa koreksi?",
-      "a": "D",
+      "a": "B",
       "e": "E=P×t=54×2.",
       "o": [
         [
           "Energi 27 Wh",
           "Durasi dikalikan, bukan dibagi."
+        ],
+        [
+          "Energi 108 Wh",
+          ""
         ],
         [
           "Energi tetap 54 W",
@@ -679,10 +683,6 @@
         [
           "Energi 0,54 kWh",
           "108 Wh=0,108 kWh."
-        ],
-        [
-          "Energi 108 Wh",
-          ""
         ]
       ]
     },
@@ -696,19 +696,19 @@
       "e": "120/100=120%, tidak sesuai neraca energi model.",
       "o": [
         [
-          "Hapus catatan masukan",
+          "Hapus catatan daya masukan supaya laporannya rapi",
           "Tidak menyelesaikan ketidaksesuaian."
         ],
         [
-          "Nyatakan pasti benar karena terbarukan",
+          "Terima, karena sumber terbarukan pasti selalu benar",
           "Sifat sumber tidak mengubah kekekalan energi."
         ],
         [
-          "Periksa perhitungan, satuan dan pengukuran karena efisiensi melebihi 100%",
+          "Periksa ulang datanya, karena efisiensinya di atas 100%",
           ""
         ],
         [
-          "Terima karena generator menambah energi",
+          "Terima, karena generator bisa menambah energi dari dalam",
           "Generator tidak menciptakan energi."
         ]
       ]
@@ -719,16 +719,16 @@
       "l": "C2",
       "c": "fotovoltaik",
       "q": "Panel fotovoltaik menghasilkan listrik dari energi apa?",
-      "a": "B",
+      "a": "A",
       "e": "Fotovoltaik mengonversi cahaya menjadi listrik.",
       "o": [
         [
-          "Energi suara",
-          "Bukan masukan utama panel."
-        ],
-        [
           "Energi cahaya",
           ""
+        ],
+        [
+          "Energi suara",
+          "Bukan masukan utama panel."
         ],
         [
           "Energi putaran turbin",
@@ -1036,16 +1036,12 @@
       "l": "C2",
       "c": "kebutuhan listrik",
       "q": "Mengapa kebutuhan kWh/hari saja belum cukup untuk menentukan pasokan listrik setiap saat?",
-      "a": "B",
+      "a": "D",
       "e": "Profil waktu membantu melihat kecocokan produksi dan kebutuhan.",
       "o": [
         [
           "Konsumsi selalu nol malam hari",
           "Beban dapat berjalan malam."
-        ],
-        [
-          "Waktu produksi dan konsumsi dapat berbeda",
-          ""
         ],
         [
           "Energi harian tidak bisa dihitung",
@@ -1054,6 +1050,10 @@
         [
           "Semua sumber menghasilkan konstan",
           "Keluaran dapat berubah."
+        ],
+        [
+          "Waktu produksi dan konsumsi dapat berbeda",
+          ""
         ]
       ]
     },
@@ -1090,24 +1090,24 @@
       "l": "C4",
       "c": "biaya miks",
       "q": "Model empat unit: surya 3 kredit, angin 2 kredit. Anggaran 9 kredit. Mengapa dua surya dan dua angin gagal?",
-      "a": "D",
+      "a": "C",
       "e": "6+4=10, kurang dana 1 kredit.",
       "o": [
         [
-          "Biaya 8 kredit",
+          "Biayanya hanya 8 kredit",
           "Dua surya biaya 6 dan angin 4."
         ],
         [
-          "Energi menjadi nol",
+          "Energi totalnya menjadi nol",
           "Campuran tetap menghasilkan energi."
-        ],
-        [
-          "Jumlah unit 5",
-          "Jumlah sebenarnya 4."
         ],
         [
           "Biaya 10 kredit melebihi anggaran",
           ""
+        ],
+        [
+          "Jumlah unitnya menjadi 5",
+          "Jumlah sebenarnya 4."
         ]
       ]
     },
@@ -1117,7 +1117,7 @@
       "l": "C5",
       "c": "target ganda",
       "q": "Model alternatif A 1,4 kWh, 7 kredit; B 1,8 kWh, 9 kredit; C 2 kWh, 11 kredit. Target ≥1,7 dan batas 10 kredit. Pilih.",
-      "a": "C",
+      "a": "B",
       "e": "B memenuhi energi dan anggaran.",
       "o": [
         [
@@ -1125,12 +1125,12 @@
           "Biaya melebihi batas."
         ],
         [
-          "Semua",
-          "A dan C gagal syarat berbeda."
-        ],
-        [
           "B",
           ""
+        ],
+        [
+          "Semua",
+          "A dan C gagal syarat berbeda."
         ],
         [
           "A",
@@ -1171,23 +1171,23 @@
       "l": "C5",
       "c": "dampak lokasi",
       "q": "Dua solusi memiliki energi dan biaya model sama. Salah satunya mengganggu penggunaan lahan bersama. Apa keputusan yang bertanggung jawab?",
-      "a": "A",
+      "a": "C",
       "e": "Evaluasi meliputi sosial dan lingkungan.",
       "o": [
         [
-          "Tinjau dampak dan kebutuhan masyarakat sebelum memilih",
-          ""
-        ],
-        [
-          "Pilih acak",
+          "Pilih secara acak, karena energi dan biayanya sama",
           "Ada perbedaan dampak relevan."
         ],
         [
-          "Abaikan pengguna lahan",
+          "Abaikan pengguna lahan supaya proyek cepat selesai",
           "Kebutuhan setempat penting."
         ],
         [
-          "Semua terbarukan pasti tanpa dampak",
+          "Tinjau dampaknya bersama warga sebelum memilih",
+          ""
+        ],
+        [
+          "Pilih mana saja, sebab energi terbarukan pasti tanpa dampak",
           "Teknologi tetap berdampak."
         ]
       ]
@@ -1202,15 +1202,15 @@
       "e": "Hitung produksi dikurangi kebutuhan per hari.",
       "o": [
         [
-          "Keduanya surplus",
+          "Cerah surplus 0,3 kWh, mendung surplus 1,5 kWh",
           "Hari mendung kurang."
         ],
         [
-          "Keduanya defisit",
+          "Cerah defisit 0,3 kWh, mendung defisit 0,3 kWh",
           "Hari cerah lebih."
         ],
         [
-          "Keluaran sama",
+          "Cerah dan mendung menghasilkan keluaran yang sama",
           "Nilainya berbeda."
         ],
         [
@@ -1225,23 +1225,23 @@
       "l": "C2",
       "c": "penyimpanan energi",
       "q": "Apa fungsi penyimpanan dalam konsep sistem energi?",
-      "a": "C",
+      "a": "A",
       "e": "Penyimpanan dapat membantu mengatasi perbedaan waktu pasokan dan kebutuhan.",
       "o": [
         [
-          "Menjamin tidak ada rugi",
-          "Penyimpanan memiliki rugi dan batas kapasitas."
-        ],
-        [
-          "Membuat sumber selalu konstan",
-          "Sumber masih bervariasi."
-        ],
-        [
-          "Menyediakan kemungkinan menggunakan energi yang disimpan pada waktu berbeda",
+          "Membuat energi bisa dipakai pada waktu yang berbeda",
           ""
         ],
         [
-          "Menciptakan listrik tanpa masukan",
+          "Menjamin sistem bekerja tanpa rugi energi sama sekali",
+          "Penyimpanan memiliki rugi dan batas kapasitas."
+        ],
+        [
+          "Membuat sumber seperti matahari dan angin selalu konstan",
+          "Sumber masih bervariasi."
+        ],
+        [
+          "Menciptakan listrik baru tanpa memerlukan energi masukan",
           "Perlu energi sebelumnya."
         ]
       ]

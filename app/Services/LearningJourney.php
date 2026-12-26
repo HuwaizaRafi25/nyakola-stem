@@ -5,10 +5,12 @@ namespace App\Services;
 use App\Models\AssessmentAttempt;
 use App\Models\LearningDay;
 use App\Models\Module;
+use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Models\UserTopicMastery;
 use App\Support\Curriculum;
+use App\Support\DiagnosticGate;
 use App\Support\LearnerProfile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -122,14 +124,14 @@ class LearningJourney
             return $this->step('onboarding', 'Kenalan dulu, yuk', 'Lima pertanyaan singkat supaya langkah pertamamu pas.', 'Mulai', route('onboarding.show'));
         }
 
+        $progress = $this->progressMap($user);
         $open = AssessmentAttempt::with('module')
             ->where('user_id', $user->id)->where('kind', 'mastery')->where('status', 'in_progress')
             ->latest()->first();
-        if ($open && $open->module) {
+        if ($open && $open->module && DiagnosticGate::examOpen($user, $progress->get($open->module_id))) {
             return $this->step('exam_resume', 'Lanjutkan Ujian Ketuntasan '.$open->module->code, 'Jawabanmu tersimpan. Teruskan dari soal yang belum kamu isi.', 'Lanjutkan ujian', route('assess.show', $open), $open->module);
         }
 
-        $progress = $this->progressMap($user);
         $modules = Module::where('status', 'published')->orderBy('grade')->orderBy('order_index')->get()->keyBy('id');
 
         if ($recall = $this->dueRecall($progress, $modules)) {
@@ -177,12 +179,80 @@ class LearningJourney
     {
         foreach ($progress as $p) {
             $m = $modules[$p->module_id] ?? null;
-            if ($m && $p->mastered_at && ! $p->durable_at && $p->mastered_at->lte(now()->subDays(Curriculum::DURABLE_GAP_DAYS))) {
-                return $this->step('recall', 'Uji ingatan: '.$m->title, 'Sudah '.(int) $p->mastered_at->diffInDays(now()).' hari sejak kamu tuntas. Ujian dengan soal lain akan menunjukkan apakah pemahamanmu masih kokoh.', 'Mulai uji ingatan', route('assess.start', [$m->slug, 'mastery']), $m);
+            if ($m && self::recallDue($p)) {
+                return $this->recallStep($m, $p);
             }
         }
 
         return null;
+    }
+
+    /** Uji ingatan terbuka beberapa hari setelah Tuntas, sampai statusnya Kokoh. */
+    public static function recallDue(?UserModuleProgress $p): bool
+    {
+        return $p !== null && $p->mastered_at && ! $p->durable_at && $p->mastered_at->lte(now()->subDays(Curriculum::DURABLE_GAP_DAYS));
+    }
+
+    private function recallStep(Module $m, UserModuleProgress $p): array
+    {
+        return $this->step('recall', 'Uji ingatan: '.$m->title, 'Sudah '.(int) $p->mastered_at->diffInDays(now()).' hari sejak kamu tuntas. Ujian dengan soal lain akan menunjukkan apakah pemahamanmu masih kokoh.', 'Mulai uji ingatan', route('assess.start', [$m->slug, 'mastery']), $m);
+    }
+
+    /**
+     * Arahan di halaman hasil Evaluasi, dihitung setelah progres siswa tersimpan.
+     *
+     * @param  int|null  $weakTopic  indeks topik dengan jawaban keliru terbanyak
+     * @return array{passed:bool, title:string, message:string, primary:array{label:string,url:string}, secondary:?array{label:string,url:string}}
+     */
+    public function afterEvaluation(Module $module, UserModuleProgress $p, int $score, bool $critical, ?int $weakTopic): array
+    {
+        $link = fn (string $label, string $url) => compact('label', 'url');
+        $overview = $link('Kembali ke ringkasan modul', route('learn.overview', $module->slug));
+        $good = $score >= 70 && ! $critical;
+        $stage = $p->stage();
+
+        if ($stage !== 'mulai') {
+            $label = Curriculum::stageMeta($stage)['label'];
+            $exam = $stage === 'paham' && AssessmentService::examReady($module);
+
+            return [
+                'passed' => true,
+                'title' => $good ? 'Statusmu '.$label : 'Statusmu tetap '.$label,
+                'message' => ($good ? '' : 'Mengulang Evaluasi tidak menurunkan status, tetapi baca lagi pembahasan soal yang keliru. ')
+                    .($exam ? 'Langkah berikutnya: Ujian Ketuntasan, soal acak dari bank soal untuk meraih status Tuntas.' : 'Lihat langkah berikutnya di ringkasan modul.'),
+                'primary' => $exam ? $link('Ujian Ketuntasan →', route('assess.start', [$module->slug, 'mastery'])) : $overview,
+                'secondary' => $exam ? $overview : null,
+            ];
+        }
+
+        $missionLeft = ! $module->isPackage() && ! $p->mission_completed;
+        if ($good && $missionLeft) {
+            return [
+                'passed' => false,
+                'title' => 'Tinggal misi studio',
+                'message' => 'Evaluasimu sudah memenuhi syarat. Status Paham diraih setelah misi di studio berhasil, tanpa mengulang Evaluasi.',
+                'primary' => $link('Buka studio →', route('learn.simulation', $module->slug)),
+                'secondary' => $overview,
+            ];
+        }
+
+        $why = collect([
+            $score < 70 ? 'skormu '.$score.'% dari minimal 70%' : null,
+            $critical ? 'masih ada jawaban yang yakin tapi keliru' : null,
+            $missionLeft ? 'misi studio belum berhasil' : null,
+        ])->filter()->join(', ', ', dan ');
+        $canDrill = QuestionItem::where('module_id', $module->id)->where('review_status', 'verified')->exists();
+        $topic = $weakTopic === null ? '' : ' '.($module->isPackage() ? TopicFlow::topicLabel($weakTopic) : 'Bab '.($weakTopic + 1));
+
+        return [
+            'passed' => false,
+            'title' => 'Belum Paham, dan bisa diulang',
+            'message' => ucfirst($why).'. '.($canDrill ? 'Perkuat'.($topic ?: ' bagian yang keliru').' lewat Latihan Asah, lalu ulangi Evaluasi.' : 'Baca pembahasannya, lalu ulangi Evaluasi.'),
+            'primary' => $link('Ulangi evaluasi', route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir'])),
+            'secondary' => $canDrill
+                ? $link('Latihan Asah'.$topic, route('assess.start', [$module->slug, 'drill']).($weakTopic === null ? '' : '?topik='.($weakTopic + 1)))
+                : $overview,
+        ];
     }
 
     /**
@@ -230,6 +300,17 @@ class LearningJourney
             return $this->step('start', $module->code.' · Cek awal', 'Beberapa soal singkat untuk memetakan yang sudah kamu tahu. Tidak dinilai.', 'Mulai cek awal', route('learn.diagnostic', $module->slug), $module);
         }
 
+        if (self::recallDue($p)) {
+            return $this->recallStep($module, $p);
+        }
+        if ($p->mastered_at) {
+            [$title, $detail] = $p->durable_at
+                ? [$module->code.' sudah Kokoh', 'Pemahamanmu sudah teruji dua kali. Latihan Asah menjaganya tetap segar.']
+                : ['Uji ingatan terbuka '.$p->mastered_at->copy()->addDays(Curriculum::DURABLE_GAP_DAYS)->translatedFormat('l, j F'), 'Kamu sudah Tuntas. Sambil menunggu, jaga ingatanmu lewat Latihan Asah.'];
+
+            return $this->step('done', $title, $detail, 'Buka Latihan Asah', route('assess.start', [$module->slug, 'drill']), $module);
+        }
+
         if (($p->module_passed || $p->mastery_level === 'nyakola_tuntas') && ! AssessmentService::examReady($module)) {
             return $this->step('done', $module->code.' sudah Paham', 'Ulangi bagian yang kamu ragukan, atau lanjut ke modul berikutnya.', 'Tinjau ulang modul', $learnUrl, $module);
         }
@@ -239,7 +320,10 @@ class LearningJourney
         }
 
         if ($module->isPackage()) {
-            return $this->topicStep($module, $p);
+            $flow = app(TopicFlow::class);
+            $state = $flow->normalise(json_decode((string) $p->package_state_json, true) ?: [], $flow->topicCount($module));
+
+            return $this->topicStep($module, $state, $p->pre_score !== null);
         }
 
         // Modul native (bab): cek awal → baca semua bab → misi studio → Evaluasi.
@@ -255,18 +339,25 @@ class LearningJourney
             return $this->step('learn', $module->code.' · Misi di studio', 'Semua bab sudah kamu baca. Tonton penjelasan mentor di studio, lalu selesaikan misinya sendiri.', 'Buka studio', route('learn.simulation', $module->slug), $module);
         }
 
-        return $this->step('learn', $module->code.' · Evaluasi', $p->post_score === null ? 'Bab dan misi selesai. Kerjakan Evaluasi untuk status Paham.' : 'Evaluasimu belum memenuhi syarat Paham. Baca lagi bab yang berkaitan dengan soal yang keliru, lalu ulangi.', 'Kerjakan evaluasi', route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']), $module);
+        return $this->step('learn', $module->code.' · Evaluasi', $p->post_score === null ? 'Bab dan misi selesai. Kerjakan Evaluasi untuk status Paham.' : 'Evaluasimu belum memenuhi syarat Paham. Baca lagi bab yang berkaitan dengan soal yang keliru, lalu ulangi.', $p->post_score === null ? 'Mulai evaluasi' : 'Ulangi evaluasi', route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']), $module);
+    }
+
+    /**
+     * Langkah berikutnya untuk tamu di modul topik yang Cek awalnya sudah selesai, dari progres sementara di sesinya.
+     */
+    public function guestTopicStep(Module $module): array
+    {
+        return $this->topicStep($module, app(TopicFlow::class)->state($module, null), true);
     }
 
     /**
      * Modul topik: Cek awal → per topik (baca → studio sampai misi dan refleksi → latihan topik) → Evaluasi.
      * Urutannya sama dengan gerbang di TopicFlow, jadi tombol ini tidak pernah mengarah ke langkah yang terkunci.
      */
-    private function topicStep(Module $module, UserModuleProgress $p): array
+    private function topicStep(Module $module, array $state, bool $cekDone): array
     {
         $flow = app(TopicFlow::class);
-        $state = $flow->normalise(json_decode((string) $p->package_state_json, true) ?: [], $flow->topicCount($module));
-        if (empty($state['diag']['done']) && $p->pre_score === null) {
+        if (empty($state['diag']['done']) && ! $cekDone) {
             return $this->step('learn', $module->code.' · Cek awal', 'Beberapa soal singkat untuk memetakan yang sudah kamu tahu. Tidak dinilai.', 'Mulai cek awal', route('learn.diagnostic', $module->slug), $module);
         }
 
@@ -297,7 +388,7 @@ class LearningJourney
 
         $evaluation = route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']);
         if (empty($state['post']['done'])) {
-            return $this->step('learn', $module->code.' · Evaluasi', 'Semua topik selesai. Kerjakan Evaluasi untuk status Paham.', 'Kerjakan evaluasi', $evaluation, $module);
+            return $this->step('learn', $module->code.' · Evaluasi', 'Semua topik selesai. Kerjakan Evaluasi untuk status Paham.', 'Mulai evaluasi', $evaluation, $module);
         }
 
         return $this->step('learn', $module->code.' · Evaluasi', 'Evaluasimu belum memenuhi syarat Paham. Baca lagi topik yang berkaitan dengan soal yang keliru, lalu ulangi.', 'Ulangi evaluasi', $evaluation, $module);

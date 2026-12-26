@@ -46,3 +46,7 @@ html body.nk-scene .nk-card > .scene canvas,
 html body.nk-scene .nk-card > .scene .flat-scene { width: 100% !important; height: 100% !important; max-height: none !important; min-height: 0 !important; }
 /* Tombol kamera dan mode ringan paket tidak tampil: adegan diputar dengan seret dan cubit, mode ringan diatur dari Studio NYAKOLA. */
 body.nk-scene .nk-cam { display: none !important; }
+
+/* Maju dan mundur satu langkah di kartu Aru: mudah diketuk di ponsel, dan jelas saat tidak bisa ditekan. */
+body.nk-scene .aru-ctrls .nk-aru-step { min-width: 44px; min-height: 44px; font-size: 16px; font-weight: 800; color: #123F30; }
+body.nk-scene .aru-ctrls .nk-aru-step:disabled { opacity: .4; cursor: not-allowed; }

@@ -27,6 +27,8 @@
         }
     }"
 >
+    {{-- Siswa kembali lewat menu Dasbor di navbar. --}}
+    @unless($user->isStudent())
     <div class="flex flex-wrap items-center justify-between gap-3">
         <a href="{{ $backUrl }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
             <span>← {{ $backLabel }}</span>
@@ -43,6 +45,7 @@
             </div>
         @endif
     </div>
+    @endunless
 
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-nyakola-forest/10 pb-8">
         <div class="flex items-center gap-4">

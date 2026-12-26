@@ -308,18 +308,18 @@ const DIAGNOSTIC_Q = [
     "id": "D1",
     "concept": "T1-kebutuhan",
     "q": "Siswa harus menyeberangi saluran air. Apa yang perlu diketahui sebelum memilih bentuk jembatan?",
-    "ans": 0,
+    "ans": 2,
     "opts": [
+      "Warna cat yang disukai para siswa",
+      "Nama pembuat jembatan sebelumnya",
       "Lebar saluran dan kebutuhan pengguna",
-      "Warna cat favorit",
-      "Nama pembuat",
-      "Harga cat saja"
+      "Harga cat dan jumlah kaleng yang dibeli"
     ],
     "exp": "Data pengguna dan lokasi menentukan fungsi serta ukuran.",
     "why": [
-      "",
       "Warna bukan kebutuhan utama penyeberangan.",
       "Nama tidak menentukan spesifikasi.",
+      "",
       "Harga cat saja mengabaikan fungsi."
     ]
   },
@@ -327,18 +327,18 @@ const DIAGNOSTIC_Q = [
     "id": "D2",
     "concept": "T1-batasan",
     "q": "Dana prototipe maksimal 54 kredit. Ini termasuk apa?",
-    "ans": 2,
+    "ans": 1,
     "opts": [
       "Nama produk",
-      "Hasil pengujian",
       "Batasan",
+      "Hasil pengujian",
       "Bentuk jembatan"
     ],
     "exp": "Batasan membatasi pilihan solusi.",
     "why": [
       "Nama bukan kendala.",
-      "Hasil uji adalah bukti.",
       "",
+      "Hasil uji adalah bukti.",
       "Bentuk adalah alternatif desain."
     ]
   },
@@ -346,17 +346,17 @@ const DIAGNOSTIC_Q = [
     "id": "D3",
     "concept": "T2-prototipe",
     "q": "Apa tujuan prototipe?",
-    "ans": 1,
+    "ans": 0,
     "opts": [
-      "Menjual produk jadi",
-      "Menguji gagasan sebelum membuat produk akhir",
-      "Menghilangkan semua batasan",
-      "Menentukan warna saja"
+      "Menguji gagasan sebelum produk akhir dibuat",
+      "Menjual produk yang sudah jadi kepada pembeli",
+      "Menghilangkan semua batasan dalam rancangan",
+      "Menentukan warna produk yang paling menarik"
     ],
     "exp": "Prototipe adalah representasi untuk menguji gagasan.",
     "why": [
-      "Prototipe belum tentu produk akhir.",
       "",
+      "Prototipe belum tentu produk akhir.",
       "Batasan tetap berlaku.",
       "Prototipe menguji fungsi, bukan hanya warna."
     ]
@@ -367,9 +367,9 @@ const DIAGNOSTIC_Q = [
     "q": "Agar pengaruh penguat dapat diketahui, apa yang harus dijaga sama?",
     "ans": 3,
     "opts": [
-      "Jumlah penguat",
-      "Hasil akhir",
-      "Kesimpulan",
+      "Jumlah penguat pada setiap model",
+      "Hasil akhir pada setiap pengujian",
+      "Kesimpulan dari setiap pengujian",
       "Beban dan kondisi uji lainnya"
     ],
     "exp": "Ubah penguat saja agar perbedaan dapat dikaitkan dengannya.",
@@ -384,18 +384,18 @@ const DIAGNOSTIC_Q = [
     "id": "D5",
     "concept": "T3-iterasi",
     "q": "Prototipe tidak memenuhi target. Apa langkah berikut yang tepat?",
-    "ans": 0,
+    "ans": 2,
     "opts": [
-      "Cari penyebab, perbaiki, uji ulang",
       "Abaikan hasil",
       "Langsung nyatakan berhasil",
+      "Cari penyebab, perbaiki, uji ulang",
       "Buang semua data"
     ],
     "exp": "Iterasi menggunakan bukti untuk memperbaiki rancangan.",
     "why": [
-      "",
       "Data menjadi dasar perbaikan.",
       "Keberhasilan membutuhkan bukti.",
+      "",
       "Data lama diperlukan sebagai pembanding."
     ]
   }
@@ -440,11 +440,11 @@ const LESSONS = [
     "observe": "Amati apakah ujung model mencapai dua area tumpuan.",
     "predQ": "Apakah panjang sama dengan celah cukup?",
     "predOpts": [
-      "Cukup",
-      "Belum cukup karena perlu tumpuan",
-      "Tidak perlu mengukur"
+      "Cukup karena celahnya sudah tertutup",
+      "Cukup, jadi tidak perlu mengukur",
+      "Belum cukup karena perlu tumpuan"
     ],
-    "predAns": 1,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Perkiraan",
       "desc": "Coba panjang 4 m untuk celah 4 m."
@@ -455,15 +455,15 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa rancangan B memenuhi cakupan?",
     "cmpOpts": [
-      "Lebarnya berubah",
-      "Panjang mencakup celah dan dua tumpuan",
-      "Biaya selalu nol"
+      "Panjangnya menutup celah dan tumpuan",
+      "Lebar jembatannya ditambah",
+      "Biayanya selalu nol, berapa pun panjangnya"
     ],
-    "cmpAns": 1,
+    "cmpAns": 0,
     "cmpExp": "5 m memenuhi 4 + 0,5 + 0,5 m.",
     "cmpWhy": [
-      "Celah tetap 4 m.",
       "",
+      "Celah tetap 4 m.",
       "Biaya tidak diuji di sini."
     ],
     "takeaway": "Ubah kebutuhan pengguna menjadi spesifikasi terukur.",
@@ -479,11 +479,11 @@ const LESSONS = [
       "hint": "Hitung 5 + 2 × 0,5; pilih panjang yang tidak melebihi 7.",
       "refQ": "Mengapa panjang 5 m gagal?",
       "refOpts": [
-        "Tumpuan belum tercakup",
-        "Celah menjadi nol",
-        "Biaya pasti mahal"
+        "Celahnya menjadi nol meter",
+        "Tumpuannya belum tercakup",
+        "Biayanya pasti terlalu mahal"
       ],
-      "refAns": 0,
+      "refAns": 1,
       "refExp": "Panjang 5 m hanya menutup celah. Kedua ujung masih perlu ruang tumpuan.",
       "success": "Konfigurasi memenuhi semua syarat virtual."
     },
@@ -492,17 +492,17 @@ const LESSONS = [
         "id": "T0-Q1",
         "concept": "kriteria",
         "q": "Manakah kriteria keberhasilan penyeberangan?",
-        "ans": 1,
+        "ans": 0,
         "opts": [
-          "Dana maksimal 50 kredit",
           "Panjang menutup celah dan kedua tumpuan",
-          "Bahan hanya kayu",
-          "Waktu kerja satu hari"
+          "Dana yang dipakai maksimal 50 kredit",
+          "Bahan yang boleh dipakai hanya kayu",
+          "Waktu kerja kelompok hanya satu hari"
         ],
         "exp": "Kriteria menunjukkan hasil yang harus dicapai.",
         "why": [
-          "Dana adalah batasan.",
           "",
+          "Dana adalah batasan.",
           "Bahan adalah batasan pilihan.",
           "Waktu adalah batasan."
         ]
@@ -530,57 +530,57 @@ const LESSONS = [
         "id": "T0-Q3",
         "concept": "kebutuhan",
         "q": "Mengapa mengamati pengguna sebelum merancang?",
-        "ans": 0,
+        "ans": 3,
         "opts": [
-          "Supaya solusi sesuai masalah mereka",
           "Supaya biaya selalu nol",
           "Supaya bentuk pasti sama",
-          "Supaya uji tidak diperlukan"
+          "Supaya uji tidak diperlukan",
+          "Supaya solusi sesuai masalah mereka"
         ],
         "exp": "Kebutuhan menjadi dasar keputusan.",
         "why": [
-          "",
           "Biaya tidak otomatis nol.",
           "Kebutuhan dapat berbeda.",
-          "Uji tetap diperlukan."
+          "Uji tetap diperlukan.",
+          ""
         ]
       },
       {
         "id": "T0-Q4",
         "concept": "batasan",
         "q": "Misi memakai celah 5 m, tumpuan 0,5 m tiap sisi, panjang maksimal 7 m. Mana yang memenuhi?",
-        "ans": 3,
+        "ans": 1,
         "opts": [
           "5 m",
+          "6,5 m",
           "5,5 m",
-          "8 m",
-          "6,5 m"
+          "8 m"
         ],
         "exp": "Panjang yang memenuhi adalah 6 hingga 7 m.",
         "why": [
           "Tidak cukup tumpuan.",
+          "",
           "Kurang 0,5 m.",
-          "Melebihi batas.",
-          ""
+          "Melebihi batas."
         ]
       },
       {
         "id": "T0-Q5",
         "concept": "rumusan",
         "q": "Rumusan masalah terbaik adalah...",
-        "ans": 1,
+        "ans": 3,
         "opts": [
-          "Bagaimana membuat jembatan paling cantik?",
-          "Bagaimana membuat model yang menutup celah dan memenuhi batas bahan?",
-          "Bagaimana meniru gambar tanpa data?",
-          "Bagaimana menghindari pengujian?"
+          "Bagaimana membuat jembatan paling cantik di sekolah tanpa batas biaya?",
+          "Bagaimana meniru gambar jembatan terkenal tanpa mengukur celahnya?",
+          "Bagaimana menyelesaikan jembatan tanpa perlu mengujinya?",
+          "Bagaimana membuat model yang menutup celah sesuai batas bahan?"
         ],
         "exp": "Rumusan memuat kebutuhan dan kendala yang dapat diuji.",
         "why": [
           "Cantik saja tidak menjamin fungsi.",
-          "",
           "Data sangat dibutuhkan.",
-          "Pengujian perlu dilakukan."
+          "Pengujian perlu dilakukan.",
+          ""
         ]
       }
     ]
@@ -624,11 +624,11 @@ const LESSONS = [
     "observe": "Hitung jumlah komponen, biaya dan skor model.",
     "predQ": "Apa yang terjadi bila ditambah penguat?",
     "predOpts": [
-      "Biaya turun",
-      "Biaya dan skor bertambah",
-      "Keduanya tetap"
+      "Biaya turun, skor bertambah",
+      "Biaya dan skor tetap",
+      "Biaya dan skor bertambah"
     ],
-    "predAns": 1,
+    "predAns": 2,
     "testA": {
       "title": "Uji A — Rangka dasar",
       "desc": "Gunakan 0 penguat."
@@ -640,8 +640,8 @@ const LESSONS = [
     "cmpQ": "Apa kompromi dari rancangan B?",
     "cmpOpts": [
       "Skor naik tetapi biaya naik",
-      "Skor turun",
-      "Biaya tidak berubah"
+      "Skor turun tetapi biaya naik",
+      "Skor naik tetapi biaya tetap"
     ],
     "cmpAns": 0,
     "cmpExp": "Skor naik dari 40 ke 70 dan biaya dari 30 ke 48.",
@@ -676,18 +676,18 @@ const LESSONS = [
         "id": "T1-Q1",
         "concept": "alternatif",
         "q": "Dua rancangan memenuhi semua syarat. Apa yang tepat?",
-        "ans": 2,
+        "ans": 1,
         "opts": [
           "Keduanya harus ditolak",
-          "Pilih yang namanya lebih panjang",
           "Bandingkan manfaat dan biaya",
+          "Pilih yang namanya lebih panjang",
           "Pilih yang paling mahal"
         ],
         "exp": "Beberapa solusi dapat valid; bandingkan komprominya.",
         "why": [
           "Valid tidak berarti harus ditolak.",
-          "Nama tidak menentukan kualitas.",
           "",
+          "Nama tidak menentukan kualitas.",
           "Mahal tidak otomatis lebih baik."
         ]
       },
@@ -695,55 +695,55 @@ const LESSONS = [
         "id": "T1-Q2",
         "concept": "biaya",
         "q": "Biaya dasar 30 kredit, tiap penguat 6 kredit. Biaya 3 penguat?",
-        "ans": 0,
+        "ans": 3,
         "opts": [
-          "48 kredit",
           "36 kredit",
           "18 kredit",
-          "90 kredit"
+          "90 kredit",
+          "48 kredit"
         ],
         "exp": "30 + 6 × 3 = 48.",
         "why": [
-          "",
           "Hanya satu penguat.",
           "Belum termasuk biaya dasar.",
-          "Biaya dasar tidak dikali jumlah penguat."
+          "Biaya dasar tidak dikali jumlah penguat.",
+          ""
         ]
       },
       {
         "id": "T1-Q3",
         "concept": "kinerja",
         "q": "Skor model = 40 + 10 × jumlah penguat. Skor 2 penguat?",
-        "ans": 3,
+        "ans": 1,
         "opts": [
           "42",
+          "60",
           "20",
-          "80",
-          "60"
+          "80"
         ],
         "exp": "40 + 10 × 2 = 60.",
         "why": [
           "Penguat menambah 10 per unit.",
+          "",
           "Belum termasuk skor dasar.",
-          "80 untuk empat penguat.",
-          ""
+          "80 untuk empat penguat."
         ]
       },
       {
         "id": "T1-Q4",
         "concept": "kompromi",
         "q": "Target skor minimal 70, biaya maksimal 54. Mana yang valid?",
-        "ans": 1,
+        "ans": 0,
         "opts": [
-          "2 penguat",
           "3 penguat",
+          "2 penguat",
           "5 penguat",
           "0 penguat"
         ],
         "exp": "3 penguat menghasilkan skor 70, biaya 48.",
         "why": [
-          "Skor 60 kurang.",
           "",
+          "Skor 60 kurang.",
           "Biaya 60 melebihi batas.",
           "Skor 40 kurang."
         ]
@@ -754,10 +754,10 @@ const LESSONS = [
         "q": "Mengapa merakit model sebelum produksi?",
         "ans": 2,
         "opts": [
-          "Agar tidak perlu data",
-          "Agar semua bahan pasti cocok",
+          "Agar perancang tidak perlu mengumpulkan data uji",
+          "Agar semua bahan pasti cocok saat produksi",
           "Untuk memeriksa gagasan dengan sumber daya terbatas",
-          "Agar desain tidak boleh diubah"
+          "Agar desainnya tidak boleh diubah lagi sesudahnya"
         ],
         "exp": "Prototipe memungkinkan belajar dari pengujian.",
         "why": [
@@ -808,11 +808,11 @@ const LESSONS = [
     "observe": "Amati perubahan bentuk ilustratif, indeks, dan biaya.",
     "predQ": "Pada beban sama, jika penguat bertambah, indeks...",
     "predOpts": [
+      "Turun",
       "Naik",
-      "Tetap",
-      "Turun"
+      "Tetap"
     ],
-    "predAns": 2,
+    "predAns": 0,
     "testA": {
       "title": "Uji A — Prototipe awal",
       "desc": "Uji 1 penguat pada beban virtual 60 poin."
@@ -823,9 +823,9 @@ const LESSONS = [
     },
     "cmpQ": "Mengapa indeks B lebih kecil?",
     "cmpOpts": [
-      "Beban turun",
-      "Penguat bertambah sementara beban tetap",
-      "Tabulasi berbeda"
+      "Beban virtualnya turun pada B",
+      "Penguatnya bertambah, bebannya tetap",
+      "Cara mencatat datanya berbeda dari Uji A"
     ],
     "cmpAns": 1,
     "cmpExp": "60/3=20, 60/5=12. Hanya jumlah penguat berubah.",
@@ -847,11 +847,11 @@ const LESSONS = [
       "hint": "Hitung 60/(2+n), lalu periksa 30+6n.",
       "refQ": "Mengapa uji B menjaga beban tetap?",
       "refOpts": [
-        "Untuk mengisolasi pengaruh penguat",
-        "Supaya hasil selalu sama",
-        "Supaya biaya tidak penting"
+        "Supaya hasil ujinya selalu sama",
+        "Supaya biayanya tidak penting",
+        "Untuk mengisolasi pengaruh penguat"
       ],
-      "refAns": 0,
+      "refAns": 2,
       "refExp": "Dengan beban sama, perubahan indeks pada model dapat dikaitkan dengan penguat.",
       "success": "Konfigurasi memenuhi semua syarat virtual."
     },
@@ -860,19 +860,19 @@ const LESSONS = [
         "id": "T2-Q1",
         "concept": "uji adil",
         "q": "Saat menguji pengaruh jumlah penguat, variabel mana yang diubah?",
-        "ans": 3,
+        "ans": 2,
         "opts": [
           "Beban saja",
           "Beban dan penguat sekaligus",
-          "Seluruh alat",
-          "Jumlah penguat saja"
+          "Jumlah penguat saja",
+          "Seluruh alat"
         ],
         "exp": "Perbandingan terkontrol mengubah satu faktor.",
         "why": [
           "Itu menguji beban.",
           "Pengaruh keduanya sulit dipisahkan.",
-          "Kondisi tidak sebanding.",
-          ""
+          "",
+          "Kondisi tidak sebanding."
         ]
       },
       {
@@ -917,18 +917,18 @@ const LESSONS = [
         "id": "T2-Q4",
         "concept": "iterasi",
         "q": "Setelah perbaikan, apa tindakan terbaik?",
-        "ans": 2,
+        "ans": 0,
         "opts": [
+          "Uji ulang dengan kondisi sama",
           "Langsung terbitkan produk",
           "Hapus hasil awal",
-          "Uji ulang dengan kondisi sama",
           "Ubah target agar lolos"
         ],
         "exp": "Uji ulang memberi bukti yang dapat dibandingkan.",
         "why": [
+          "",
           "Belum ada bukti baru.",
           "Hasil awal berguna.",
-          "",
           "Target tidak semestinya diubah demi kelulusan."
         ]
       },
@@ -938,10 +938,10 @@ const LESSONS = [
         "q": "Apa makna indeks 15 pada simulasi ini?",
         "ans": 3,
         "opts": [
-          "Jembatan nyata pasti aman",
-          "Beban nyata 15 kg",
-          "Lendutan nyata 15 mm",
-          "Nilai dalam aturan virtual pembelajaran"
+          "Jembatan nyata pasti aman dilewati",
+          "Beban pada jembatan nyata 15 kg",
+          "Lendutan jembatan nyata 15 mm",
+          "Nilai dalam aturan model virtual"
         ],
         "exp": "Indeks tidak memiliki satuan fisik dan tidak menyatakan keamanan konstruksi.",
         "why": [
@@ -959,18 +959,18 @@ const POST_Q = [
     "id": "P1",
     "concept": "T1-kebutuhan",
     "q": "Sekolah ingin jalur untuk kursi roda. Bukti mana paling relevan sebelum merancang?",
-    "ans": 2,
+    "ans": 0,
     "opts": [
-      "Warna seragam",
-      "Jumlah pohon",
       "Ukuran jalur dan kebutuhan akses pengguna",
-      "Nama sekolah"
+      "Warna seragam siswa yang memakai jalur",
+      "Jumlah pohon di sekitar halaman sekolah",
+      "Nama sekolah dan tahun berdirinya"
     ],
     "exp": "Akses pengguna dan ukuran menentukan spesifikasi.",
     "why": [
+      "",
       "Tidak terkait akses.",
       "Tidak langsung menentukan akses.",
-      "",
       "Nama tidak menentukan dimensi."
     ]
   },
@@ -978,18 +978,18 @@ const POST_Q = [
     "id": "P2",
     "concept": "T1-spesifikasi",
     "q": "Celah model 6 m, tumpuan 0,5 m di tiap sisi, panjang maksimum 8 m. Pilihan terpendek yang valid?",
-    "ans": 0,
+    "ans": 2,
     "opts": [
-      "7 m",
       "6 m",
       "6,5 m",
+      "7 m",
       "8 m"
     ],
     "exp": "Minimum 6+1=7 m.",
     "why": [
-      "",
       "Belum ada tumpuan.",
       "Kurang 0,5 m.",
+      "",
       "Valid tetapi bukan terpendek."
     ]
   },
@@ -999,9 +999,9 @@ const POST_Q = [
     "q": "Tim menentukan biaya maksimal 50 dan cakupan minimal 5 m. Pernyataan tepat?",
     "ans": 3,
     "opts": [
-      "Keduanya nama komponen",
-      "Keduanya hasil uji",
-      "Biaya adalah kriteria panjang",
+      "Biaya dan cakupan sama-sama nama komponen",
+      "Biaya dan cakupan sama-sama hasil uji",
+      "Biaya adalah kriteria panjang jembatan",
       "Biaya adalah batasan, cakupan adalah kriteria"
     ],
     "exp": "Batasan membatasi sumber daya; cakupan menyatakan fungsi.",
@@ -1038,16 +1038,16 @@ const POST_Q = [
     "ans": 2,
     "opts": [
       "A selalu",
-      "Keduanya ditolak",
+      "Tidak cukup data",
       "B",
-      "Tidak cukup data"
+      "Keduanya ditolak"
     ],
     "exp": "Keduanya valid, B lebih murah.",
     "why": [
       "A lebih mahal.",
-      "Keduanya memenuhi target.",
+      "Data biaya dan skor cukup.",
       "",
-      "Data biaya dan skor cukup."
+      "Keduanya memenuhi target."
     ]
   },
   {
@@ -1075,10 +1075,10 @@ const POST_Q = [
     "q": "Tim membuat dua model untuk membandingkan penggunaan material. Mengapa?",
     "ans": 1,
     "opts": [
-      "Supaya tidak perlu uji",
+      "Supaya kedua model tidak perlu diuji",
       "Agar keputusan didasarkan pada bukti",
-      "Supaya model sama persis",
-      "Agar tidak perlu kriteria"
+      "Supaya kedua modelnya sama persis",
+      "Agar tidak perlu menetapkan kriteria"
     ],
     "exp": "Alternatif prototipe memungkinkan perbandingan.",
     "why": [
@@ -1094,9 +1094,9 @@ const POST_Q = [
     "q": "Pada beban virtual 60, n=1 memberi indeks 20 dan n=3 memberi indeks 12. Kesimpulan terbatas yang tepat?",
     "ans": 3,
     "opts": [
-      "Semua jembatan nyata aman",
-      "Beban bertambah",
-      "Biaya turun",
+      "Semua jembatan nyata dengan tiga penguat pasti aman",
+      "Beban virtualnya bertambah saat penguat ditambah",
+      "Biaya model turun karena indeksnya lebih kecil",
       "Dalam model ini, penguat lebih banyak menurunkan indeks"
     ],
     "exp": "Data sesuai aturan 60/(2+n), bukan bukti keamanan nyata.",
@@ -1111,18 +1111,18 @@ const POST_Q = [
     "id": "P9",
     "concept": "T3-uji-adil",
     "q": "Uji A memakai beban 60 dan satu penguat. Uji B memakai beban 90 dan tiga penguat. Apa kelemahannya?",
-    "ans": 2,
+    "ans": 0,
     "opts": [
-      "Data pasti salah",
-      "Jumlah penguat sama",
-      "Dua variabel berubah sehingga pengaruh sulit dipisahkan",
-      "Tidak ada perubahan"
+      "Dua variabel berubah sekaligus dalam satu uji",
+      "Data uji pasti salah karena angkanya terlalu bulat",
+      "Jumlah penguat pada kedua uji ternyata sama",
+      "Tidak ada yang berubah di antara kedua uji"
     ],
     "exp": "Beban dan penguat sama-sama berubah.",
     "why": [
+      "",
       "Data belum tentu salah.",
       "Jumlahnya berbeda.",
-      "",
       "Ada dua perubahan."
     ]
   },
@@ -1130,19 +1130,19 @@ const POST_Q = [
     "id": "P10",
     "concept": "T3-iterasi",
     "q": "Target indeks ≤15 dan biaya ≤54. Untuk n=4, indeks 10 dan biaya 54. Apa keputusan?",
-    "ans": 0,
+    "ans": 3,
     "opts": [
-      "Memenuhi kedua target virtual",
       "Gagal karena biaya sama dengan batas",
       "Gagal karena indeks kurang dari 15",
-      "Pasti aman di dunia nyata"
+      "Pasti aman di dunia nyata",
+      "Memenuhi kedua target virtual"
     ],
     "exp": "Batas inklusif: 10≤15 dan 54≤54.",
     "why": [
-      "",
       "Sama dengan batas masih memenuhi.",
       "Lebih rendah memenuhi target.",
-      "Tidak boleh menyimpulkan keamanan nyata."
+      "Tidak boleh menyimpulkan keamanan nyata.",
+      ""
     ]
   }
 ];

@@ -129,7 +129,7 @@
 
         <section class="lg:col-span-6 space-y-6">
             <div class="nyakola-surface rounded-[2rem] p-7 space-y-5">
-                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Soal Cek awal ({{ $module->diagnosticQuestions->count() }})</h2>
+                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Soal Cek awal dan Evaluasi ({{ $module->diagnosticQuestions->count() }})</h2>
                 <div class="space-y-3">
                     @forelse($module->diagnosticQuestions as $q)
                         @php
@@ -141,7 +141,7 @@
                         <div x-data="{ editQ: false }" class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-3 hc-panel">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="space-y-1">
-                                    <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $q->order_index }} • Kunci: {{ $q->correct_option }} @if(! empty($firstWrong['misconception_tag'])) • Tag: {{ $qTag }} @endif</span>
+                                    <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $loop->iteration }} • {{ ['pre' => 'Cek awal', 'post' => 'Evaluasi'][$q->phase] ?? 'Cek awal dan Evaluasi' }} • Kunci: {{ $q->correct_option }} @if(! empty($firstWrong['misconception_tag'])) • Tag: {{ $qTag }} @endif</span>
                                     <p class="text-xs font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $q->question_text }}</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">

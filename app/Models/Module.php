@@ -60,7 +60,7 @@ class Module extends Model
             || ($user !== null && ($user->isAdmin() || ($user->isMentor() && $this->author_id === $user->id)));
     }
 
-    /** Modul resmi tim NYAKOLA: adegan khusus, misi diperiksa ulang di server, video pengiring atau panduan Aru. */
+    /** Penanda teknis internal untuk modul resmi tim NYAKOLA (dipakai seeder dan PackageImporter). Tidak ditampilkan ke siswa. */
     public function isFlagship(): bool
     {
         return (bool) $this->is_flagship;
@@ -123,6 +123,13 @@ class Module extends Model
     public function diagnosticQuestions()
     {
         return $this->hasMany(DiagnosticQuestion::class)->orderBy('order_index');
+    }
+
+    /** Soal modul bab untuk satu fase: 'pre' (Cek awal) atau 'post' (Evaluasi). Soal tanpa fase dipakai di keduanya. */
+    public function phaseQuestions(string $phase)
+    {
+        return $this->diagnosticQuestions()->where(fn ($q) => $q->whereNull('phase')->orWhere('phase', $phase))
+            ->reorder()->orderByRaw('topic_index IS NULL')->orderBy('topic_index')->orderBy('order_index');
     }
 
     public function discussions()

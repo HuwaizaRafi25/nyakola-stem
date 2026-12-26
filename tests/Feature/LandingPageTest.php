@@ -53,6 +53,19 @@ class LandingPageTest extends TestCase
         }
     }
 
+    public function test_hero_shows_a_preview_of_its_first_scene_while_3d_loads(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertSame(1, preg_match('~data-hw="scenes">(.*?)</script>~s', $html, $found));
+        $scenes = json_decode($found[1], true);
+
+        $this->assertMatchesRegularExpression('~<image href="[^"]*images/nyakola/hero/'.$scenes[0]['key'].'\.webp\?v=\d+"~', $html);
+        $this->assertStringContainsString($scenes[0]['readout'], $html);
+        foreach ($scenes as $scene) {
+            $this->assertFileExists(public_path("images/nyakola/hero/{$scene['key']}.webp"), 'Adegan mana pun bisa menjadi yang pertama.');
+        }
+    }
+
     #[DataProvider('workspaces')]
     public function test_authenticated_visitor_is_sent_to_a_workspace_their_role_can_open(string $email, string $path): void
     {

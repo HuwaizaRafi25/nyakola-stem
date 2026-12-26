@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 /**
- * Modul biasa buatan mentor lewat Studio Modul memakai mesin yang sama dengan modul unggulan:
+ * Modul biasa buatan mentor lewat Studio Modul memakai mesin yang sama dengan modul resmi:
  * paket diurai menjadi bab per topik, studio dibuka di Studio NYAKOLA, dan siap terbit hanya bila
  * setiap topik punya langkah studio lengkap.
  */
@@ -110,20 +110,33 @@ class ModuleStudioTest extends TestCase
         $this->assertStringContainsString('runStudentTrial', implode(' ', $report['errors']));
     }
 
-    public function test_catalog_marks_flagship_and_mentor_modules(): void
+    public function test_student_pages_do_not_show_module_tier(): void
     {
         $mentor = $this->mentor();
-        $this->draft($mentor, [
+        $module = $this->draft($mentor, [
             'status' => 'published', 'grade' => 10, 'strand' => 'science', 'category' => 'Sains',
             'package_path' => 'resources/nyakola-sains-10/hukum-newton.html', 'topics_json' => ['Satu', 'Dua', 'Tiga'],
         ]);
 
+        $official = Module::where('code', 'S10-04')->firstOrFail();
+        $this->assertFalse($module->isFlagship());
+        $this->assertTrue($official->isFlagship());
+
         $this->get(route('modules.index', ['kelas' => 10]))
             ->assertOk()
-            ->assertSee('Modul unggulan')
-            ->assertSee('Disusun mentor');
+            ->assertSee(route('learn.overview', $module->slug))
+            ->assertSee(route('learn.overview', $official->slug))
+            ->assertDontSee('Modul unggulan')
+            ->assertDontSee('Disusun mentor');
 
-        // Draf contoh mentor lama bukan modul unggulan; hanya E11-05 dan E12-01 yang resmi.
+        foreach ([$module, $official] as $shown) {
+            $this->get(route('learn.overview', $shown->slug))
+                ->assertOk()
+                ->assertDontSee('Modul unggulan')
+                ->assertDontSee('Disusun mentor');
+        }
+
+        // is_flagship tetap ada sebagai penanda internal modul resmi; draf contoh mentor lama bukan modul resmi.
         $this->assertFalse(Module::where('code', 'E11-06')->firstOrFail()->isFlagship());
         $this->assertTrue(Module::where('code', 'E12-01')->firstOrFail()->isFlagship());
     }

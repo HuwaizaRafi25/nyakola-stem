@@ -10,19 +10,19 @@
       "y": "mcq",
       "o": [
         [
-          "Buka pintu",
-          "Pintu tidak menyediakan nomor."
-        ],
-        [
           "Tetapkan nomor kursi",
           ""
+        ],
+        [
+          "Buka pintu",
+          "Pintu tidak menyediakan nomor."
         ],
         [
           "Hitung pengunjung setelah acara",
           "Data itu baru tersedia setelah tiket diperlukan."
         ]
       ],
-      "a": "B",
+      "a": "A",
       "e": "Nomor adalah masukan pencetakan. Tanpanya tiket tidak lengkap."
     },
     {
@@ -33,19 +33,19 @@
       "y": "mcq",
       "o": [
         [
-          "Satu formulir mungkin belum punya pasangan",
-          ""
-        ],
-        [
-          "Jumlah harus selalu berbeda",
+          "Jumlah formulir dan bukti harus selalu berbeda",
           "Jumlah sama sah bila semua cocok."
         ],
         [
-          "Berarti semua sudah membayar",
+          "Jumlahnya sama, berarti semua sudah membayar",
           "Satu orang menyumbang dua bukti."
+        ],
+        [
+          "Satu formulir mungkin belum punya pasangan",
+          ""
         ]
       ],
-      "a": "A",
+      "a": "C",
       "e": "Cocokkan identitas unik. Duplikat dapat menutupi bukti yang hilang."
     },
     {
@@ -79,19 +79,19 @@
       "y": "mcq",
       "o": [
         [
-          "Dahulukan yang pendek lalu yang panjang",
-          "Urutan ini memakan sepuluh menit."
-        ],
-        [
           "Mulai bersamaan",
           ""
+        ],
+        [
+          "Dahulukan yang pendek lalu yang panjang",
+          "Urutan ini memakan sepuluh menit."
         ],
         [
           "Selesaikan yang panjang baru mulai yang pendek",
           "Pekerja kedua menganggur selama enam menit."
         ]
       ],
-      "a": "B",
+      "a": "A",
       "e": "Tanpa ketergantungan keduanya selesai dalam enam menit."
     },
     {
@@ -102,19 +102,19 @@
       "y": "mcq",
       "o": [
         [
-          "Terlalu sedikit daftar",
+          "Jumlah daftar hadir yang dibuat masih terlalu sedikit",
           "Daftar sudah rangkap."
         ],
         [
-          "Tugas tumpang tindih dan ada hasil yang terlewat",
-          ""
+          "Tidak ada, karena semua tugas sudah tercakup",
+          "Kartu belum dikerjakan."
         ],
         [
-          "Semua tugas sudah tercakup",
-          "Kartu belum dikerjakan."
+          "Ada tugas yang dobel dan ada yang terlewat",
+          ""
         ]
       ],
-      "a": "B",
+      "a": "C",
       "e": "Daftar dibuat dua kali sementara kartu belum memiliki penanggung jawab."
     },
     {
@@ -125,19 +125,19 @@
       "y": "mcq",
       "o": [
         [
-          "Jumlah kotak yang sesuai",
-          ""
-        ],
-        [
           "Jumlah anggota",
           "Ukuran tim tidak menunjukkan kesesuaian."
+        ],
+        [
+          "Jumlah kotak yang sesuai",
+          ""
         ],
         [
           "Jumlah kotak tertutup",
           "Kotak tertutup masih bisa salah isi."
         ]
       ],
-      "a": "A",
+      "a": "B",
       "e": "Tim kedua unggul 18 lawan 15 kotak layak kirim."
     },
     {
@@ -152,15 +152,15 @@
           "Tagihan belum tersedia."
         ],
         [
-          "Uang diterima dan total belanja",
-          ""
-        ],
-        [
           "Nama kasir dan total",
           "Uang masuk belum diketahui."
+        ],
+        [
+          "Uang diterima dan total belanja",
+          ""
         ]
       ],
-      "a": "B",
+      "a": "C",
       "e": "Selisih keduanya menentukan kembalian."
     },
     {
@@ -175,11 +175,11 @@
           ""
         ],
         [
-          "Urutan nama petugas",
+          "Urutan nama petugas yang mencatat",
           "Urutan tidak mengubah satuan."
         ],
         [
-          "Warna seragam",
+          "Warna seragam kedua petugas",
           "Seragam tidak menjelaskan nilai."
         ]
       ],
@@ -198,15 +198,15 @@
           "Tanda tangan penerima memerlukan kedatangan."
         ],
         [
-          "Menimbang paket dan mencatat hasil timbangan itu sebelum ditimbang",
-          "Pencatatan bergantung pada hasil timbang."
-        ],
-        [
           "Mengambil barang dan menulis alamat",
           ""
+        ],
+        [
+          "Menimbang paket dan mencatat hasil timbangan itu sebelum ditimbang",
+          "Pencatatan bergantung pada hasil timbang."
         ]
       ],
-      "a": "C",
+      "a": "B",
       "e": "Keduanya hanya memerlukan pesanan yang sudah tersedia."
     },
     {
@@ -217,19 +217,19 @@
       "y": "mcq",
       "o": [
         [
-          "Jumlah siswa sama",
+          "Satu alat dibutuhkan bersamaan",
+          ""
+        ],
+        [
+          "Jumlah siswa kedua kelas sama",
           "Banyak siswa tidak menentukan ketersediaan alat."
         ],
         [
-          "Jamnya terlalu pagi",
+          "Jam pertama terlalu pagi untuk kelas",
           "Menggeser keduanya bersama tetap menimbulkan benturan."
-        ],
-        [
-          "Ada alat tunggal yang diperebutkan",
-          ""
         ]
       ],
-      "a": "C",
+      "a": "A",
       "e": "Tugas terpisah tetap bersaing memperebutkan sumber daya."
     },
     {
@@ -463,15 +463,15 @@
           "Akhir sama dapat menyembunyikan variasi."
         ],
         [
-          "Awal keduanya sama",
-          "Awal tidak menentukan seluruh selang."
-        ],
-        [
           "Selisih A sama, B berbeda",
           ""
+        ],
+        [
+          "Awal keduanya sama",
+          "Awal tidak menentukan seluruh selang."
         ]
       ],
-      "a": "C",
+      "a": "B",
       "e": "A memiliki dua selang 4. B memiliki 3 dan 5."
     },
     {
@@ -505,11 +505,11 @@
       "y": "mcq",
       "o": [
         [
-          "Hanya pilih hari ramai",
+          "Catat hanya hari-hari yang ramai, lalu hitung jumlah Jumatnya",
           "Pemilihan itu mengabaikan bukti yang berlawanan."
         ],
         [
-          "Amati satu Jumat lagi saja",
+          "Amati satu Jumat lagi, lalu langsung ambil kesimpulan",
           "Tanpa hari lain belum bisa membandingkan."
         ],
         [
@@ -528,19 +528,19 @@
       "y": "mcq",
       "o": [
         [
-          "Tukar posisi 5 dan 6",
-          ""
-        ],
-        [
           "Tukar posisi 3 dan 4",
           "Batas dua blok berubah tanpa memperbaiki akhir."
         ],
         [
           "Tukar posisi 1 dan 2",
           "Blok pertama yang semula benar rusak."
+        ],
+        [
+          "Tukar posisi 5 dan 6",
+          ""
         ]
       ],
-      "a": "A",
+      "a": "C",
       "e": "Blok kedua ACB kembali menjadi ABC."
     },
     {
@@ -551,19 +551,19 @@
       "y": "mcq",
       "o": [
         [
-          "Keduanya berangkat",
-          "B berangkat pada 10 dan 20."
+          "Hanya A berangkat",
+          ""
         ],
         [
           "Hanya B",
           "Lima belas tidak ada di jadwal B."
         ],
         [
-          "Hanya A berangkat",
-          ""
+          "Keduanya berangkat",
+          "B berangkat pada 10 dan 20."
         ]
       ],
-      "a": "C",
+      "a": "A",
       "e": "Lima belas kelipatan lima tetapi bukan kelipatan sepuluh."
     },
     {
@@ -574,15 +574,15 @@
       "y": "mcq",
       "o": [
         [
-          "Belum cukup, periksa juga kegiatan sekolah",
+          "Belum cukup, periksa juga penyebab lain",
           ""
         ],
         [
-          "Pasti benar sebab berulang",
+          "Pasti benar, sebab kejadiannya sudah berulang",
           "Pengulangan tidak mengisolasi penyebab."
         ],
         [
-          "Pasti tidak terkait",
+          "Pasti salah, cuaca tidak terkait penjualan es",
           "Keterkaitan masih mungkin ada."
         ]
       ],
@@ -597,19 +597,19 @@
       "y": "mcq",
       "o": [
         [
-          "XY",
-          ""
-        ],
-        [
           "XYXY",
           "Bisa diulang tetapi masih dapat dipendekkan."
+        ],
+        [
+          "XY",
+          ""
         ],
         [
           "X",
           "Huruf Y hilang."
         ]
       ],
-      "a": "A",
+      "a": "B",
       "e": "Dua huruf sudah cukup dan satu huruf tidak bisa menghasilkan keduanya."
     },
     {
@@ -670,15 +670,15 @@
           "Ini posisi keempat."
         ],
         [
-          "Siang",
-          "Ini posisi kedua."
-        ],
-        [
           "Sore",
           ""
+        ],
+        [
+          "Siang",
+          "Ini posisi kedua."
         ]
       ],
-      "a": "C",
+      "a": "B",
       "e": "Delapan hari membentuk dua putaran. Hari ke-11 berada di posisi ketiga."
     },
     {
@@ -903,15 +903,15 @@
           "Peminjam tidak menentukan edisi."
         ],
         [
-          "Tahun terbit tiap edisi",
-          ""
-        ],
-        [
           "Warna sampul",
           "Warna tidak menunjukkan urutan waktu."
+        ],
+        [
+          "Tahun terbit tiap edisi",
+          ""
         ]
       ],
-      "a": "B",
+      "a": "C",
       "e": "Bandingkan tahun untuk mencari yang lebih baru."
     },
     {
@@ -922,19 +922,19 @@
       "y": "mcq",
       "o": [
         [
-          "Kelas dan jumlah pemilihnya",
-          ""
-        ],
-        [
           "Total seluruh sekolah saja",
           "Perbedaan kelas hilang."
         ],
         [
           "Nama dan pilihan setiap siswa",
           "Rincian pribadi melampaui kebutuhan."
+        ],
+        [
+          "Kelas dan jumlah pemilihnya",
+          ""
         ]
       ],
-      "a": "A",
+      "a": "C",
       "e": "Ringkasan ini menjawab tujuan tanpa membuka pilihan individu."
     },
     {
@@ -945,19 +945,19 @@
       "y": "mcq",
       "o": [
         [
-          "Warna garis peta",
+          "Perkiraan waktu tempuh terkini",
+          ""
+        ],
+        [
+          "Warna garis kedua rute di peta",
           "Tanpa arti khusus warna tidak menunjukkan durasi."
         ],
         [
-          "Panjang rute saja",
+          "Panjang kedua rute dalam kilometer",
           "Keduanya sama panjang."
-        ],
-        [
-          "Perkiraan waktu tempuh terkini",
-          ""
         ]
       ],
-      "a": "C",
+      "a": "A",
       "e": "Waktu mencerminkan hambatan yang tidak tercakup oleh jarak."
     },
     {
@@ -991,19 +991,19 @@
       "y": "mcq",
       "o": [
         [
-          "Gunakan inisial saja",
+          "Gunakan inisial nama saja supaya datanya lebih singkat",
           "Inisial makin mudah sama."
         ],
         [
-          "Hapus semua nama yang berulang",
-          "Siswa berbeda ikut terhapus."
+          "Gunakan kode unik untuk setiap siswa",
+          ""
         ],
         [
-          "Gunakan kode siswa unik untuk memeriksa pengambilan",
-          ""
+          "Hapus semua nama yang muncul lebih dari satu kali",
+          "Siswa berbeda ikut terhapus."
         ]
       ],
-      "a": "C",
+      "a": "B",
       "e": "Nama sama belum berarti orang sama. Kode membedakan catatan."
     },
     {
@@ -1037,19 +1037,19 @@
       "y": "mcq",
       "o": [
         [
+          "Satuan kedua nilai mungkin berbeda",
+          ""
+        ],
+        [
           "Nilai berbeda tidak boleh dijumlah",
           "Nilai berbeda boleh dijumlah jika satuannya cocok."
         ],
         [
           "Hanya bilangan genap bisa dijumlah",
           "Ganjil atau genap tidak menjadi syarat."
-        ],
-        [
-          "Satuan kedua nilai mungkin berbeda",
-          ""
         ]
       ],
-      "a": "C",
+      "a": "A",
       "e": "Jika 500 gram dan 1 kilogram, samakan satuan sebelum menjumlah."
     },
     {
@@ -1060,19 +1060,19 @@
       "y": "mcq",
       "o": [
         [
-          "Hari apa yang paling ramai?",
-          ""
-        ],
-        [
           "Apakah rata-ratanya melebihi 20?",
           "Cukup bandingkan angka dengan 20."
+        ],
+        [
+          "Hari apa yang paling ramai?",
+          ""
         ],
         [
           "Berapa rata-rata pembeli harian?",
           "Angka itu sudah tersedia."
         ]
       ],
-      "a": "A",
+      "a": "B",
       "e": "Rata-rata tidak menyimpan hubungan hari dengan jumlah pembeli."
     },
     {
@@ -1083,19 +1083,19 @@
       "y": "mcq",
       "o": [
         [
-          "Bandingkan dua pesanan yang hanya berbeda ukuran",
-          ""
-        ],
-        [
           "Hitung panjang nama kolom",
           "Panjang nama tidak menunjukkan kegunaan."
         ],
         [
           "Pilih satu ukuran saja sebagai contoh",
           "Kasus itu menyembunyikan perbedaan."
+        ],
+        [
+          "Bandingkan dua pesanan yang hanya berbeda ukuran",
+          ""
         ]
       ],
-      "a": "A",
+      "a": "C",
       "e": "Jika pesanan terlihat sama tetapi barang harus berbeda, ukuran wajib dipertahankan."
     },
     {
@@ -1106,19 +1106,19 @@
       "y": "mcq",
       "o": [
         [
+          "Saat tersisa 4",
+          ""
+        ],
+        [
           "Saat tersisa 6",
           "Enam masih di atas batas."
         ],
         [
           "Saat tersisa 5",
           "Sama dengan batas belum di bawahnya."
-        ],
-        [
-          "Saat tersisa 4",
-          ""
         ]
       ],
-      "a": "C",
+      "a": "A",
       "e": "Empat kurang dari lima sehingga memicu pemesanan."
     },
     {

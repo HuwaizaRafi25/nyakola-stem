@@ -8,15 +8,15 @@
       "c": "Variabel dan ekspresi",
       "q": "input() menerima 8, lalu program mencoba menambah 1 langsung. Mengapa gagal?",
       "y": "mcq",
-      "a": "B",
+      "a": "A",
       "o": [
-        [
-          "Delapan terlalu besar",
-          "Tidak ada batas itu."
-        ],
         [
           "Masukan masih teks",
           ""
+        ],
+        [
+          "Delapan terlalu besar",
+          "Tidak ada batas itu."
         ],
         [
           "Satu harus negatif",
@@ -54,12 +54,8 @@
       "c": "Variabel dan ekspresi",
       "q": "stok pernah diisi 10. Instruksi stok = 2 mengganti stok padahal dua adalah kiriman. Pilih koreksi.",
       "y": "mcq",
-      "a": "A",
+      "a": "C",
       "o": [
-        [
-          "stok = stok + 2",
-          ""
-        ],
         [
           "stok + 2",
           "Hasil tidak disimpan."
@@ -67,6 +63,10 @@
         [
           "stok = 10",
           "Kiriman masih diabaikan."
+        ],
+        [
+          "stok = stok + 2",
+          ""
         ]
       ],
       "e": "Stok lama perlu dilibatkan."
@@ -77,19 +77,19 @@
       "c": "Variabel dan ekspresi",
       "q": "Program menghasilkan '34' padahal diharapkan 7 dari dua masukan digit. Apa masalahnya?",
       "y": "mcq",
-      "a": "B",
+      "a": "C",
       "o": [
         [
-          "Variabel kosong",
+          "Variabelnya masih kosong saat dijumlahkan",
           "Ada dua digit dalam hasil."
         ],
         [
-          "Keduanya digabung sebagai teks",
-          ""
+          "Kedua digitnya dikalikan, bukan dijumlahkan",
+          "Perkalian menghasilkan 12."
         ],
         [
-          "Angka dikalikan",
-          "Perkalian menghasilkan 12."
+          "Kedua digit digabung sebagai teks",
+          ""
         ]
       ],
       "e": "Ubah keduanya menjadi int sebelum +."
@@ -396,15 +396,15 @@
       "c": "Kondisi if dan else",
       "q": "Dua pesan muncul meski seharusnya tepat satu. Kondisi pertama x >= 0 dan kedua x <= 0. Kapan keduanya muncul?",
       "y": "mcq",
-      "a": "B",
+      "a": "A",
       "o": [
-        [
-          "Saat negatif satu",
-          "Syarat pertama salah."
-        ],
         [
           "Saat nol",
           ""
+        ],
+        [
+          "Saat negatif satu",
+          "Syarat pertama salah."
         ],
         [
           "Saat satu",
@@ -419,19 +419,19 @@
       "c": "Kondisi if dan else",
       "q": "Apa hasil 8 != 8?",
       "y": "mcq",
-      "a": "C",
+      "a": "B",
       "o": [
         [
           "8",
           "Hasilnya bertipe logika."
         ],
         [
-          "True",
-          "Itu hasil ==."
-        ],
-        [
           "False",
           ""
+        ],
+        [
+          "True",
+          "Itu hasil ==."
         ]
       ],
       "e": "Nilai sama sehingga pernyataan berbeda salah."
@@ -445,15 +445,15 @@
       "a": "A",
       "o": [
         [
-          "Penulisan kondisi tidak sah",
+          "Penulisan kondisinya tidak sah",
           ""
         ],
         [
-          "Selalu salah",
+          "Kondisinya selalu bernilai salah",
           "Program tidak sampai memilih cabang."
         ],
         [
-          "Selalu benar",
+          "Kondisinya selalu bernilai benar",
           "Penugasan biasa tidak menjadi syarat sah."
         ]
       ],
@@ -465,19 +465,19 @@
       "c": "Kondisi if dan else",
       "q": "Ketika stok 0 harus muncul KOSONG, untuk selain itu ADA. Pilih syarat cabang KOSONG.",
       "y": "mcq",
-      "a": "C",
+      "a": "B",
       "o": [
         [
           "stok < 0",
           "Nol tidak masuk."
         ],
         [
-          "stok != 0",
-          "Itu syarat ADA."
-        ],
-        [
           "stok == 0",
           ""
+        ],
+        [
+          "stok != 0",
+          "Itu syarat ADA."
         ]
       ],
       "e": "Hanya nol memenuhi syarat."
@@ -792,19 +792,19 @@
       "c": "Perulangan dan akumulator",
       "q": "Urutan yang dihasilkan range(2, 3)?",
       "y": "mcq",
-      "a": "C",
+      "a": "B",
       "o": [
         [
           "2 dan 3",
           "Tiga adalah batas akhir."
         ],
         [
-          "Tidak ada",
-          "Dua masih kurang dari tiga."
-        ],
-        [
           "2 saja",
           ""
+        ],
+        [
+          "Tidak ada",
+          "Dua masih kurang dari tiga."
         ]
       ],
       "e": "Mulai dua dan berhenti sebelum tiga."
@@ -838,8 +838,12 @@
       "c": "Perulangan dan akumulator",
       "q": "Bagaimana menguji bahwa program tidak hanya mengembalikan elemen terakhir?",
       "y": "mcq",
-      "a": "C",
+      "a": "A",
       "o": [
+        [
+          "Gunakan [5, 2] dan harapkan 7",
+          ""
+        ],
         [
           "Gunakan [2] saja",
           "Kedua cara menghasilkan dua."
@@ -847,10 +851,6 @@
         [
           "Gunakan [0, 2] saja",
           "Jumlah sama dengan dua."
-        ],
-        [
-          "Gunakan [5, 2] dan harapkan 7",
-          ""
         ]
       ],
       "e": "Hasil terakhir dua berbeda dari jumlah."

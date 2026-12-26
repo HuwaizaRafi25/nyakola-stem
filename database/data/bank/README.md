@@ -57,5 +57,6 @@ Bentuk `a` per tipe:
 4. **HOTS itu menganalisis, menilai, atau merancang** (data, kasus, keputusan, rancangan). Soal hitungan biasa tetap C3 walau angkanya rumit.
 5. **Uraian berkonteks Indonesia** (desa, sekolah, Posyandu, pasar) dan menuntut alasan, bukan definisi.
 6. **Bahasa:** kalimat pendek, istilah dijelaskan sekali, tanpa jebakan kata.
+7. **Kunci tidak bisa ditebak dari bentuknya.** Sebar huruf kunci merata, jangan tiga kali sama berturut-turut, dan buat panjang pengecoh setara dengan kunci. Pilihan angka tetap urut. "Keduanya" dan "Tidak ada" selalu terakhir.
 
 Sebelum mengirim file baru, jalankan `php artisan nyakola:bank-check` untuk memeriksa kunci, alasan, dan jumlahnya.
