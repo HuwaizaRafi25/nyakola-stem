@@ -1,0 +1,1616 @@
+{
+ "module": "S12-08",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T1-bekal",
+   "q": "Molekul pembawa kode genetik berbentuk heliks ganda di dalam inti sel eukariota disebut...",
+   "o": [
+    [
+     "DNA",
+     ""
+    ],
+    [
+     "Membran sel",
+     "Bagian luar sel itu mengatur lalu lintas zat masuk dan keluar, bukan menyimpan urutan basa genetik."
+    ],
+    [
+     "Dinding sel",
+     "Lapisan kaku pada tumbuhan ini berfungsi memberi bentuk serta perlindungan mekanis bagi sel."
+    ],
+    [
+     "Sitoplasma",
+     "Cairan di antara membran dan inti menjadi lokasi reaksi sel, bukan rantai heliks ganda penyimpan resep."
+    ]
+   ],
+   "a": "A",
+   "e": "DNA (deoxyribonucleic acid) membentuk heliks ganda yang menyimpan instruksi sifat makhluk hidup."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T1-bekal",
+   "q": "Bila siswa kelas XII mengamati irisan sel daun bawang, urutan skala yang tepat dari unit besar ke bagian penyusun kode sifat di dalamnya adalah...",
+   "o": [
+    [
+     "Gen, DNA, nukleus, sel",
+     "Susunan ini bergerak dari potongan kode terkecil ke wadah terluar sehingga arahnya terbalik."
+    ],
+    [
+     "Sel, nukleus, DNA, gen",
+     ""
+    ],
+    [
+     "Nukleus, sel, gen, DNA",
+     "Inti sel berada di dalam sel sehingga tidak mungkin ditempatkan sebelum sel."
+    ],
+    [
+     "DNA, nukleus, sel, gen",
+     "Molekul DNA tersimpan di dalam nukleus sehingga penempatan nukleus sesudah DNA keliru."
+    ]
+   ],
+   "a": "B",
+   "e": "Sel membungkus nukleus; di dalam nukleus terdapat DNA panjang yang mengandung banyak segmen gen."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T1-komplemen",
+   "q": "Pada untai ganda DNA, bila ditemukan 22% basa sitosin (C), maka persentase basa adenin (A) menurut aturan pasangan basa adalah...",
+   "o": [
+    [
+     "22%",
+     "Angka tersebut merupakan persentase basa guanin (G) yang berpasangan langsung dengan sitosin."
+    ],
+    [
+     "56%",
+     "Hasil itu merupakan jumlah gabungan adenin dan timin sebelum dibagi dua secara merata."
+    ],
+    [
+     "28%",
+     ""
+    ],
+    [
+     "44%",
+     "Perhitungan itu menjumlahkan sitosin dan guanin lalu mengiranya milik adenin."
+    ]
+   ],
+   "a": "C",
+   "e": "Sitosin berpasangan dengan guanin sehingga C + G = 44%. Sisa A + T = 56%, maka A = 56% / 2 = 28%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-transkripsi",
+   "q": "Suatu untai DNA cetakan memiliki urutan ATG-CCT-AGT. Hasil transkripsi mRNA yang akurat adalah...",
+   "o": [
+    [
+     "TAC-GGA-TCA",
+     "Setiap adenin belum diganti menjadi urasil sehingga pita masih mengandung basa khas DNA."
+    ],
+    [
+     "ATG-CCT-AGT",
+     "Urutan asli disalin ulang tanpa memasangkan basa dengan komplemennya."
+    ],
+    [
+     "UAG-GGA-UCA",
+     "Basa ketiga guanin pada triplet pertama seharusnya berpasangan dengan sitosin, bukan guanin."
+    ],
+    [
+     "UAC-GGA-UCA",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Aturan DNA cetakan ke mRNA: A→U, T→A, G→C, C→G, sehingga ATG-CCT-AGT menjadi UAC-GGA-UCA."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-kodon",
+   "q": "Pita mRNA model latihan sepanjang 33 basa nitrogen utuh sedang dibaca ribosom tanpa memperhitungkan kodon henti. Berapa triplet kodon yang terbentuk?",
+   "o": [
+    [
+     "11 kodon",
+     ""
+    ],
+    [
+     "99 kodon",
+     "Jumlah basa dikalikan 3 bukannya dikelompokkan tiap tiga basa menjadi satu triplet."
+    ],
+    [
+     "16,5 kodon",
+     "Angka 33 dibagi 2 akibat anggapan keliru bahwa satu kodon hanya memuat dua basa."
+    ],
+    [
+     "30 kodon",
+     "Angka tiga justru dikurangkan dari panjang basa alih-alih dipakai sebagai pembagi kelompok."
+    ]
+   ],
+   "a": "A",
+   "e": "Setiap triplet kodon memuat 3 basa mRNA, sehingga 33 basa / 3 basa per kodon = 11 kodon."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-translasi",
+   "q": "Berdasarkan tabel ringkas (AUG=Met, UUC=Phe, GCG=Ala, CAA=Gln), urutan asam amino dari mRNA AUG-UUC-GCG-CAA adalah...",
+   "o": [
+    [
+     "Met-Ala-Phe-Gln",
+     "Kodon kedua (UUC) dan ketiga (GCG) tertukar urutannya saat diterjemahkan ribosom."
+    ],
+    [
+     "Met-Phe-Ala-Gln",
+     ""
+    ],
+    [
+     "Phe-Met-Ala-Gln",
+     "Pembacaan justru dimulai dari kodon kedua sehingga urutan awal bergeser."
+    ],
+    [
+     "Met-Phe-Gln-Ala",
+     "Dua kodon terakhir tertukar posisinya ketika disusun menjadi rantai protein."
+    ]
+   ],
+   "a": "B",
+   "e": "Ribosom menerjemahkan berurutan: AUG→Met, UUC→Phe, GCG→Ala, CAA→Gln."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T1-mutasi",
+   "q": "Pada sebuah sampel gen latihan, triplet DNA berubah dari GAA (mRNA CUU, Leu) menjadi GAU (mRNA CUA, Leu). Analisis yang paling tepat adalah...",
+   "o": [
+    [
+     "Jumlah kodon pada pita mRNA berkurang satu karena ada penggantian huruf",
+     "Penggantian satu basa tidak menghapus huruf sehingga panjang pita tetap 3 basa."
+    ],
+    [
+     "Protein otomatis berhenti diproduksi karena setiap huruf U selalu menghentikan ribosom",
+     "Kodon henti hanya kombinasi tertentu seperti UAA, bukan semua triplet yang memuat urasil."
+    ],
+    [
+     "Terjadi mutasi substitusi satu basa namun asam amino tetap sama (mutasi diam)",
+     ""
+    ],
+    [
+     "Untai DNA berubah seluruhnya menjadi pita RNA tunggal permanen",
+     "Substitusi satu basa hanya mengubah satu pasangan huruf pada gen, bukan mengganti jenis molekul DNA."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena kode genetik bersifat degenerat (lebih dari satu kodon bisa mengode asam amino yang sama), perubahan CUU menjadi CUA tetap menghasilkan leusin."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-mutasi",
+   "q": "Siswa di laboratorium sekolah membandingkan dua segmen gen latihan: Gen X (21 basa mRNA, tanpa kodon henti) dan Gen Y (27 basa mRNA, tanpa kodon henti). Jika setiap asam amino memiliki massa rata-rata 110 satuan, berapa selisih massa rantai protein Y dibanding X?",
+   "o": [
+    [
+     "660 satuan",
+     "Selisih 6 basa langsung dikalikan 110 tanpa dibagi 3 basa per kodon terlebih dahulu."
+    ],
+    [
+     "330 satuan",
+     "Selisih 6 basa dibagi 2 sehingga menghasilkan tiga asam amino alih-alih dua."
+    ],
+    [
+     "1.760 satuan",
+     "Jumlah asam amino kedua gen dijumlahkan menjadi 16 lalu dikalikan 110."
+    ],
+    [
+     "220 satuan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Gen X = 21 / 3 = 7 asam amino; Gen Y = 27 / 3 = 9 asam amino. Selisih = (9 - 7) × 110 = 220 satuan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T1-komplemen",
+   "q": "Seorang siswa menulis pasangan DNA dari untai 5'-CGT-AAC-3' sebagai GCA-UUG. Letak kekeliruan siswa tersebut adalah...",
+   "o": [
+    [
+     "Memasukkan urasil ke pasangan DNA yang seharusnya timin",
+     ""
+    ],
+    [
+     "Menulis pasangan guanin sebagai sitosin pada basa kedua",
+     "Pasangan guanin dengan sitosin justru sudah sesuai aturan komplemen."
+    ],
+    [
+     "Menempatkan adenin pada posisi komplemen timin pertama",
+     "Timin pada DNA memang berpasangan secara tepat dengan adenin."
+    ],
+    [
+     "Mempertahankan jumlah enam basa pada untai pasangan",
+     "Panjang untai pasangan memang wajib sama dengan jumlah basa untai acuan."
+    ]
+   ],
+   "a": "A",
+   "e": "Molekul DNA tidak memiliki urasil. Pasangan DNA yang benar dari CGT-AAC adalah GCA-TTG."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T1-alur",
+   "q": "Sebuah klaim di media sosial menyatakan bahwa mengonsumsi susu tinggi protein akan langsung menulis ulang urutan gen di dalam inti sel kulit. Evaluasi berbasis alur ekspresi gen yang tepat adalah...",
+   "o": [
+    [
+     "Benar, sebab setiap protein yang masuk lewat pencernaan langsung menempel menjadi gen baru",
+     "Protein dicerna menjadi asam amino untuk bahan baku sel, bukan disisipkan sebagai urutan basa di kromosom."
+    ],
+    [
+     "Keliru, karena protein makanan dicerna menjadi asam amino tanpa mengubah DNA",
+     ""
+    ],
+    [
+     "Benar, asalkan protein tersebut dikonsumsi pada suhu dingin di pagi hari",
+     "Suhu konsumsi tidak mengubah arah alur informasi genetik di dalam sel tubuh."
+    ],
+    [
+     "Keliru, sebab kulit tidak memiliki DNA di dalam inti selnya",
+     "Sel kulit berinti justru menyimpan rangkaian DNA lengkap milik individu tersebut."
+    ]
+   ],
+   "a": "B",
+   "e": "Ekspresi gen berlangsung satu arah dari DNA → RNA → protein. Asupan protein menyuplai bahan baku asam amino, tidak mengubah resep DNA."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "T1-bekal",
+   "q": "Manakah pernyataan yang BENAR mengenai pasangan basa nitrogen pada asam nukleat?",
+   "o": [
+    [
+     "Pada molekul RNA, guanin berpasangan dengan urasil",
+     "Pasangan guanin tetap sitosin baik pada DNA maupun RNA."
+    ],
+    [
+     "Pada pita mRNA hasil transkripsi, tidak ditemukan basa timin",
+     ""
+    ],
+    [
+     "Pada molekul DNA, guanin selalu berpasangan dengan sitosin",
+     ""
+    ],
+    [
+     "Pada molekul DNA, adenin selalu berpasangan dengan timin",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Aturan komplemen: DNA memakai A-T dan G-C; RNA mengganti T dengan U sehingga G tetap berpasangan dengan C."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "T1-transkripsi",
+   "q": "Diberikan untai cetakan DNA: TTA-CGG-ACT. Pilih pernyataan yang BENAR tentang hasil ekspresinya!",
+   "o": [
+    [
+     "Tidak ada huruf timin pada pita mRNA tersebut",
+     ""
+    ],
+    [
+     "Urutan mRNA yang terbentuk adalah AAU-GCC-UGA",
+     ""
+    ],
+    [
+     "Urutan mRNA yang terbentuk adalah UUA-CGG-ACU",
+     "Basa T hanya diganti U tanpa memasangkan komplemennya."
+    ],
+    [
+     "Panjang pita mRNA tersebut adalah 9 basa atau 3 triplet kodon",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "T→A, A→U, C→G, G→C mengubah TTA-CGG-ACT menjadi AAU-GCC-UGA sepanjang 9 basa (3 kodon)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "T1-mutasi",
+   "q": "Faktor atau perubahan mana yang DAPAT mengubah urutan asam amino pada protein hasil translasi?",
+   "o": [
+    [
+     "Penggantian satu kodon oleh kodon lain yang tetap mengode asam amino identik",
+     "Mutasi diam tidak mengubah susunan asam amino pada rantai protein."
+    ],
+    [
+     "Penyisipan dua basa baru di awal daerah pengode gen",
+     ""
+    ],
+    [
+     "Mutasi substitusi basa DNA yang mengubah arti kodon mRNA",
+     ""
+    ],
+    [
+     "Penghapusan satu basa di tengah gen sehingga menggeser kerangka baca triplet",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Substitusi tak-sinonim, delesi, dan insersi mengubah urutan triplet kodon yang dibaca ribosom."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "T1-alur",
+   "q": "Manakah pernyataan yang TEPAT dalam membandingkan proses transkripsi dan translasi pada sel eukariota?",
+   "o": [
+    [
+     "Translasi membaca urutan mRNA setiap tiga basa berurutan",
+     ""
+    ],
+    [
+     "Transkripsi menyalin kode dari DNA menjadi mRNA di dalam inti sel",
+     ""
+    ],
+    [
+     "Translasi merakit rantai asam amino menjadi protein di ribosom",
+     ""
+    ],
+    [
+     "Transkripsi merakit asam amino langsung tanpa memakai pita RNA",
+     "Perakitan asam amino berlangsung pada translasi berdasarkan urutan mRNA."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Transkripsi memindahkan informasi dari DNA ke mRNA di nukleus, lalu translasi menerjemahkannya di ribosom."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T1-kodon",
+   "q": "Satu triplet kodon pada pita mRNA tersusun dari tiga basa nitrogen yang mengode satu asam amino atau tanda berhenti.",
+   "a": "B",
+   "e": "Tiga basa berurutan membentuk satu kodon pada pembacaan translasi di ribosom."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T1-komplemen",
+   "q": "Pada proses transkripsi dari DNA cetakan ke mRNA, huruf adenin (A) pada DNA dipasangkan dengan huruf timin (T) pada mRNA.",
+   "a": "S",
+   "e": "RNA tidak memiliki timin. Huruf adenin (A) pada DNA cetakan berpasangan dengan urasil (U) pada mRNA."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "T1-mutasi",
+   "q": "Setiap kali terjadi satu mutasi substitusi basa pada gen, urutan asam amino pada protein pasti berubah tanpa terkecuali.",
+   "a": "S",
+   "e": "Beberapa asam amino dikode oleh lebih dari satu triplet kodon, sehingga substitusi tertentu dapat menghasilkan asam amino yang sama (mutasi diam)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-kodon",
+   "q": "Sebuah pita mRNA model latihan memiliki panjang 27 basa nitrogen utuh. Berapa jumlah triplet kodon yang terbentuk?",
+   "a": {
+    "accepted": [
+     "9",
+     "9 kodon"
+    ],
+    "numeric": 9,
+    "tolerance": 0
+   },
+   "e": "Jumlah kodon = 27 basa / 3 basa per kodon = 9 kodon."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-kodon",
+   "q": "Suatu protein model tersusun dari 14 kodon mRNA utuh (tanpa menghitung kodon henti). Berapa jumlah basa nitrogen pada pita mRNA tersebut?",
+   "a": {
+    "accepted": [
+     "42",
+     "42 basa"
+    ],
+    "numeric": 42,
+    "tolerance": 0
+   },
+   "e": "Jumlah basa = 14 kodon × 3 basa per kodon = 42 basa."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-translasi",
+   "q": "Untai DNA cetakan sepanjang 36 basa ditranskripsikan menjadi mRNA. Jika triplet paling akhir adalah kodon henti (UAA) yang tidak mengode asam amino, berapa asam amino yang terbentuk?",
+   "a": {
+    "accepted": [
+     "11",
+     "11 asam amino"
+    ],
+    "numeric": 11,
+    "tolerance": 0
+   },
+   "e": "Total kodon = 36 / 3 = 12 kodon. Dikurangi 1 kodon henti tersisa 11 asam amino."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-komplemen",
+   "q": "Sepenggal molekul DNA untai ganda memiliki total 30 basa (gabungan dua untai). Jika 20% dari total basa tersebut adalah adenin (A), berapa jumlah basa guanin (G) pada segmen DNA itu?",
+   "a": {
+    "accepted": [
+     "9",
+     "9 basa",
+     "9 guanin"
+    ],
+    "numeric": 9,
+    "tolerance": 0
+   },
+   "e": "A = 20% × 30 = 6 basa, sehingga T = 6 basa. Sisa G + C = 30 - 12 = 18 basa, maka G = 18 / 2 = 9 basa."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "T1-mutasi",
+   "q": "Di sebuah posyandu, siswa SMA membantu membuat poster edukasi mengenai kelainan sel sabit yang disebabkan perubahan satu basa pada gen hemoglobin (DNA CTC menjadi CAC). Jelaskan alur dari DNA sampai protein mengapa perubahan satu huruf bisa memengaruhi fungsi sel darah merah, dan mengapa pasien tidak boleh disebut \"tertular\" dari orang lain.",
+   "a": {
+    "model_answer": "Pada DNA normal CTC ditranskripsikan menjadi mRNA GAG yang menghasilkan asam amino glutamat (Glu). Perubahan satu basa menjadi CAC mengubah kodon mRNA menjadi GUG yang mengode valin (Val). Perbedaan sifat kimia asam amino ini membuat bentuk protein hemoglobin mudah menggumpal sehingga sel darah merah melengkung seperti sabit dan kurang lancar mengalir di pembuluh. Karena kelainan berasal dari urutan gen yang diwariskan di dalam DNA (bukan infeksi virus atau bakteri), kondisi ini tidak menular lewat kontak sosial.",
+    "rubric": [
+     "Apakah jawaban menuliskan transkripsi DNA CTC→GAG dan CAC→GUG secara benar?",
+     "Apakah jawaban menjelaskan bahwa pergantian Glu ke Val mengubah sifat atau bentuk hemoglobin?",
+     "Apakah jawaban mengaitkan perubahan protein dengan bentuk sel darah merah atau aliran oksigen?",
+     "Apakah jawaban menegaskan kelainan genetik tidak menular karena berasal dari kode DNA bawaan?"
+    ]
+   },
+   "e": "Alur DNA → mRNA → protein menjelaskan dampak langsung mutasi titik pada struktur hemoglobin dan sifat tidak menularnya."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "T1-alur",
+   "q": "Kelompok belajar di sekolah menemukan dua catatan siswa tentang untai DNA cetakan TAC-GGC-ATT. Catatan A menulis mRNA ATG-CCG-TAA, sedangkan Catatan B menulis mRNA AUG-CCG-UAA. Evaluasilah kedua catatan tersebut dan tentukan mana yang benar beserta jumlah asam amino yang terbentuk jika UAA dianggap kodon henti.",
+   "a": {
+    "model_answer": "Catatan A keliru karena masih memuat huruf timin (T) khas DNA pada posisi pasangan adenin. Catatan B benar karena mengikuti aturan transkripsi lengkap (T→A, A→U, G→C, C→G) menghasilkan AUG-CCG-UAA. Karena UAA merupakan kodon henti yang mengakhiri translasi di ribosom, hanya dua kodon pertama (AUG dan CCG) yang diterjemahkan menjadi asam amino, sehingga terbentuk 2 asam amino.",
+    "rubric": [
+     "Apakah jawaban mengidentifikasi kesalahan huruf timin (T) pada Catatan A?",
+     "Apakah jawaban membenarkan urutan lengkap Catatan B yaitu AUG-CCG-UAA?",
+     "Apakah jawaban menyebutkan peran UAA sebagai kodon henti?",
+     "Apakah jawaban menyimpulkan jumlah asam amino yang dirakit sebanyak 2 buah?"
+    ]
+   },
+   "e": "Validasi transkripsi memeriksa ketiadaan huruf T, kebenaran komplemen, serta pemotongan kodon henti saat translasi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "T1-bekal",
+   "q": "Rancang sebuah analogi dapur atau rumah tangga khas Indonesia (maksimal 120 kata) untuk menjelaskan bekal dasar sel, DNA, gen, mRNA, ribosom, dan protein kepada siswa SMP yang baru pertama kali belajar Biologi. Pastikan analogimu menyertakan satu keterbatasan agar siswa tidak salah paham.",
+   "a": {
+    "model_answer": "Bayangkan rumah makan padang sebagai satu sel. Buku resep induk yang disimpan aman di ruang pemilik adalah DNA di dalam inti sel. Satu halaman resep khusus rendang adalah gen. Karena buku induk tidak boleh dibawa ke kompor, juru masak menyalin satu halaman resep itu ke secarik kertas catatan yang disebut mRNA. Kompor tempat memasak sesuai catatan adalah ribosom, sedangkan sepiring rendang siap saji adalah protein. Keterbatasannya: dalam sel nyata, kertas catatan mRNA dibaca tiap tiga huruf kode berurutan (triplet kodon) lewat pasangan basa kimia, bukan kalimat bahasa Indonesia.",
+    "rubric": [
+     "Apakah analogi memetakan sel, DNA, dan gen secara tepat dan mudah dipahami?",
+     "Apakah analogi menjelaskan perpindahan informasi melalui mRNA menuju ribosom untuk membentuk protein?",
+     "Apakah bahasa yang dipakai akrab, konteks Indonesia, dan bebas kesalahan konsep?",
+     "Apakah rancangan menyertakan minimal satu keterbatasan nyata dari analogi tersebut?"
+    ]
+   },
+   "e": "Analogi yang baik memperjelas alur ekspresi gen sekaligus jujur menyebut batas penyederhanaannya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T2-enzim",
+   "q": "Enzim yang berfungsi sebagai \"gunting molekuler\" untuk memotong untai DNA pada urutan basa pengenalan tertentu disebut...",
+   "o": [
+    [
+     "Enzim ligase",
+     "Enzim itu justru berperan sebagai lem penyambung ikatan tulang punggung DNA yang terputus."
+    ],
+    [
+     "Enzim katalase",
+     "Protein tersebut menguraikan hidrogen peroksida menjadi air dan oksigen di dalam sel hati."
+    ],
+    [
+     "Enzim restriksi",
+     ""
+    ],
+    [
+     "Enzim pepsin",
+     "Enzim pencernaan di lambung itu memecah protein makanan menjadi rantai peptida pendek."
+    ]
+   ],
+   "a": "C",
+   "e": "Enzim restriksi mengenali situs palindrom spesifik dan memotong kedua untai DNA secara presisi."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T2-plasmid",
+   "q": "Keunggulan utama plasmid bakteri sehingga sering dijadikan vektor pembawa gen target adalah...",
+   "o": [
+    [
+     "Selalu membawa seluruh kode organ tubuh manusia sejak dari alam",
+     "Plasmid alami bakteri hanya berisi sedikit gen tambahan seperti ketahanan terhadap zat tertentu."
+    ],
+    [
+     "Terbuat seluruhnya dari lemak sehingga tahan panas ekstrem seperti logam",
+     "Plasmid adalah molekul DNA yang tersusun dari gula, fosfat, dan basa nitrogen."
+    ],
+    [
+     "Tidak membutuhkan sel hidup apa pun untuk menghasilkan protein insulin",
+     "Ekspresi gen di plasmid tetap memerlukan mesin transkripsi dan ribosom di dalam sel inang."
+    ],
+    [
+     "Kecil, berbentuk cincin, dan mudah disisipi serta digandakan di sel inang",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Sifat plasmid yang ringkas dan mandiri bereplikasi di luar kromosom utama membuatnya ideal sebagai pembawa gen rekombinan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T2-pcr",
+   "q": "Tujuan utama teknik PCR (Polymerase Chain Reaction) dalam kajian bioteknologi modern adalah...",
+   "o": [
+    [
+     "Menggandakan segmen DNA tertentu menjadi jutaan salinan",
+     ""
+    ],
+    [
+     "Mengubah seluruh DNA tanaman menjadi protein pati di dalam daun",
+     "Sintesis pati adalah reaksi metabolisme sel tumbuhan, bukan proses siklus termal PCR."
+    ],
+    [
+     "Menjahit luka fisik pada kulit manusia tanpa benang operasi",
+     "PCR bekerja pada amplifikasi molekul asam nukleat di tabung reaksi, bukan penutupan jaringan tubuh."
+    ],
+    [
+     "Mengurangi kadar oksigen di dalam bejana fermentasi tempe rumah tangga",
+     "Fermentasi tempe adalah proses mikroba utuh yang tidak memanfaatkan reaksi PCR."
+    ]
+   ],
+   "a": "A",
+   "e": "PCR menggunakan siklus pemanasan dan pendinginan terkendali untuk memperbanyak salinan fragmen DNA sasaran."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-urutan",
+   "q": "Susunan tahapan konseptual perakitan DNA rekombinan penghasil insulin yang benar dari awal ke akhir adalah...",
+   "o": [
+    [
+     "Potong restriksi, isolasi bahan, sambung ligase, sisipkan gen, transformasi ke inang",
+     "Pemotongan mustahil dilakukan sebelum gen dan plasmid diisolasi, dan ligase harus bekerja sesudah penyisipan."
+    ],
+    [
+     "Isolasi gen dan plasmid, potong restriksi, sisipkan gen, sambung ligase, transformasi ke inang",
+     ""
+    ],
+    [
+     "Isolasi gen dan plasmid, sambung ligase, potong restriksi, transformasi ke inang, sisipkan gen",
+     "Penyambungan dengan ligase sebelum pemotongan dan penyisipan tidak menghasilkan DNA rekombinan."
+    ],
+    [
+     "Transformasi ke inang, isolasi gen, sisipkan gen, potong restriksi, sambung ligase",
+     "Plasmid kosong yang belum dimodifikasi tidak membawa gen target ke dalam bakteri."
+    ]
+   ],
+   "a": "B",
+   "e": "Alur logis perakitan DNA rekombinan: isolasi → restriksi → penyisipan → ligase → transformasi."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Sebuah tabung PCR konseptual memuat N0 = 5 salinan DNA target. Setelah 3 siklus ideal (N = N0 × 2^k), berapa jumlah salinan DNA yang dihasilkan?",
+   "o": [
+    [
+     "30 salinan",
+     "Jumlah siklus 3 dikalikan 2 lalu dikalikan 5 secara linier, padahal penggandaan bersifat pangkat."
+    ],
+    [
+     "15 salinan",
+     "Angka awal 5 hanya dikalikan 3 siklus tanpa faktor pelipatan dua kali tiap siklus."
+    ],
+    [
+     "40 salinan",
+     ""
+    ],
+    [
+     "8 salinan",
+     "Nilai 2 pangkat 3 sudah benar, namun belum dikalikan jumlah awal 5 salinan."
+    ]
+   ],
+   "a": "C",
+   "e": "N = 5 × 2^3 = 5 × 8 = 40 salinan DNA target."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Berapa jumlah siklus penggandaan PCR ideal yang diperlukan agar 1 salinan DNA awal berkembang menjadi tepat 64 salinan?",
+   "o": [
+    [
+     "32 siklus",
+     "Angka 64 dibagi 2 akibat anggapan pertumbuhan linier dua salinan per siklus."
+    ],
+    [
+     "5 siklus",
+     "Lima siklus baru menghasilkan 32 salinan DNA (2^5), masih setengah dari target."
+    ],
+    [
+     "7 siklus",
+     "Tujuh siklus menghasilkan 128 salinan (2^7), melebihi dua kali lipat target."
+    ],
+    [
+     "6 siklus",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena 2^6 = 64, maka dibutuhkan tepat 6 siklus penggandaan ideal."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-enzim",
+   "q": "Sebuah tim riset memeriksa hasil simulasi perakitan plasmid. Plasmid sudah terpotong terbuka dan gen target berada di dekatnya, tetapi setelah didiamkan fragmen tetap melayang terpisah. Penyebab paling mungkin adalah...",
+   "o": [
+    [
+     "Enzim ligase belum ditambahkan sehingga ikatan tulang punggung DNA tidak tertutup",
+     ""
+    ],
+    [
+     "Enzim restriksi memotong terlalu banyak salinan sehingga bakteri berubah menjadi ragi",
+     "Enzim restriksi tidak pernah mengubah spesies bakteri menjadi jamur ragi."
+    ],
+    [
+     "Plasmid tidak berbentuk cincin melainkan berubah menjadi asam amino bebas",
+     "Pemotongan restriksi hanya memutus ikatan tertentu pada DNA, bukan menghancurkannya menjadi asam amino."
+    ],
+    [
+     "Proses transformasi seharusnya dilakukan sebelum gen target dipotong",
+     "Memasukkan potongan yang belum tersambung ke bakteri justru mencegah terbentuknya plasmid stabil."
+    ]
+   ],
+   "a": "A",
+   "e": "Enzim ligase wajib menyambungkan ikatan gula-fosfat antara fragmen gen target dan celah plasmid agar cincin rekombinan utuh."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-pcr",
+   "q": "Tabel hasil PCR ideal mulai N0 = 2 mencatat: Siklus 1 = 4 salinan; Siklus 3 = 16 salinan; Siklus 4 = 32 salinan. Jika peneliti ingin memperoleh minimal 100 salinan untuk uji lanjutan, siklus bulat terkecil yang memenuhi syarat adalah...",
+   "o": [
+    [
+     "Siklus ke-5 (64 salinan)",
+     "Pada siklus ke-5 jumlah salinan baru mencapai 64, masih di bawah batas minimal 100."
+    ],
+    [
+     "Siklus ke-6 (128 salinan)",
+     ""
+    ],
+    [
+     "Siklus ke-7 (256 salinan)",
+     "Jumlah 256 memang memenuhi batas, tetapi bukan siklus bulat terkecil yang sudah mencukupi."
+    ],
+    [
+     "Siklus ke-4 (32 salinan)",
+     "Jumlah 32 masih jauh di bawah kebutuhan minimal 100 salinan."
+    ]
+   ],
+   "a": "B",
+   "e": "Siklus 5 = 2 × 2^5 = 64 (belum cukup); Siklus 6 = 2 × 2^6 = 128 (pertama kali melampaui 100)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-batas",
+   "q": "Balai riset di Indonesia merakit tanaman transgenik tahan hama. Mengapa seluruh pengujian awal dilakukan di rumah kaca tertutup (biosafety level sesuai aturan) sebelum boleh diuji di lahan terbuka?",
+   "o": [
+    [
+     "Karena tanaman rekayasa tidak bisa tumbuh jika terkena cahaya matahari luar",
+     "Tanaman tetap membutuhkan cahaya matahari untuk fotosintesis baik di rumah kaca maupun lahan terbuka."
+    ],
+    [
+     "Agar seluruh plasmid otomatis keluar dari daun tanaman selama satu malam",
+     "DNA rekombinan telah menyatu dalam genom sel tanaman dan tidak keluar hanya karena disimpan di ruangan."
+    ],
+    [
+     "Untuk mencegah gen asing menyebar ke tanaman liar sebelum terbukti aman",
+     ""
+    ],
+    [
+     "Supaya tanaman tidak perlu menjalani uji alergen maupun izin edar pangan",
+     "Uji keamanan pangan dan izin resmi tetap wajib sebelum produk dipasarkan kepada warga."
+    ]
+   ],
+   "a": "C",
+   "e": "Fasilitas terkawal menjaga keamanan hayati agar risiko silang gen atau gangguan ekosistem dievaluasi sebelum pelepasan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T2-batas",
+   "q": "Sebuah unggahan video pendek mengklaim \"Siapa pun bisa membuat insulin sendiri di garasi memakai kit sembarangan dari internet.\" Tanggapan ilmiah dan etis yang paling tepat adalah...",
+   "o": [
+    [
+     "Mendukung ide itu karena menghemat biaya berobat tanpa perlu pengujian apa pun",
+     "Obat suntik yang tidak murni dan tak teruji berisiko tinggi menimbulkan infeksi atau reaksi fatal."
+    ],
+    [
+     "Menyarankan agar memakai wadah kaleng bekas sebagai pengganti bioreaktor steril",
+     "Wadah tak steril memudahkan kontaminasi mikroba berbahaya dan membahayakan pengguna."
+    ],
+    [
+     "Menghitung jumlah siklus PCR dulu lalu langsung menyuntikkan hasilnya ke pasien",
+     "PCR hanya menggandakan DNA di tabung, bukan memproduksi hormon insulin siap pakai."
+    ],
+    [
+     "Menolak klaim itu karena perakitannya wajib memenuhi biosafety dan uji medis",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Materi sekolah hanya bersifat konseptual; produksi obat biologis menuntut fasilitas steril, izin etik, dan uji klinis ketat."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "T2-enzim",
+   "q": "Manakah pasangan alat molekuler dan fungsinya yang BENAR dalam perakitan DNA rekombinan?",
+   "o": [
+    [
+     "Enzim restriksi sebagai pemotong DNA pada situs urutan spesifik",
+     ""
+    ],
+    [
+     "Plasmid sebagai pembawa (vektor) gen target ke sel inang",
+     ""
+    ],
+    [
+     "PCR sebagai lem penyambung cincin plasmid di dalam bakteri hidup",
+     "PCR adalah teknik penggandaan DNA siklik di luar sel, bukan lem penyambung."
+    ],
+    [
+     "Enzim ligase sebagai penyambung ujung fragmen DNA yang terputus",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Plasmid membawa gen, restriksi memotong, ligase menyambung ikatan, dan PCR memperbanyak salinan DNA."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Pernyataan manakah yang BENAR tentang reaksi PCR ideal mulai dari N0 = 1 salinan?",
+   "o": [
+    [
+     "Setelah 5 siklus jumlah salinan hanya 10",
+     "Itu hitung linier 2 × 5; yang benar adalah 2^5 = 32 salinan."
+    ],
+    [
+     "Setiap tambahan 1 siklus menggandakan jumlah salinan sebelumnya",
+     ""
+    ],
+    [
+     "Setelah 4 siklus terbentuk 16 salinan DNA",
+     ""
+    ],
+    [
+     "Setelah 6 siklus jumlah salinan menjadi 64",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "PCR ideal mengikuti barisan geometri N = 2^k: 1, 2, 4, 8, 16, 32, 64."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "T2-transformasi",
+   "q": "Kondisi apa saja yang WAJIB terpenuhi agar bakteri inang berhasil menghasilkan insulin manusia secara konseptual?",
+   "o": [
+    [
+     "Gen insulin telah disisipkan ke celah plasmid yang sesuai",
+     ""
+    ],
+    [
+     "Ujung gen dan plasmid telah direkatkan stabil oleh enzim ligase",
+     ""
+    ],
+    [
+     "Plasmid rekombinan telah masuk ke dalam sel bakteri melalui transformasi",
+     ""
+    ],
+    [
+     "Seluruh kode genetik bakteri dikosongkan sebelum menerima plasmid",
+     "Bakteri tetap membutuhkan kromosom utamanya agar dapat hidup dan menjalankan ekspresi gen."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Plasmid utuh bermuatan gen target harus ditransformasikan ke bakteri hidup yang mampu menjalankan transkripsi dan translasi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "T2-batas",
+   "q": "Mengapa batas keamanan hayati ditekankan saat mempelajari rekayasa genetika di jenjang SMA?",
+   "o": [
+    [
+     "Membedakan pemahaman konsep di kelas dari panduan praktikum mandiri di rumah",
+     ""
+    ],
+    [
+     "Menekankan pentingnya izin etik dan fasilitas tertutup sebelum menguji organisme rekombinan",
+     ""
+    ],
+    [
+     "Membuktikan bahwa semua teknologi modern pasti dilarang di bidang kesehatan",
+     "Teknologi modern seperti insulin rekombinan justru sangat bermanfaat bila diawasi dengan baik."
+    ],
+    [
+     "Menyadarkan bahwa prosedur laboratorium biologis memiliki risiko kontaminasi bila di luar standar",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Literasi sains mencakup pemahaman konsep sekaligus kesadaran terhadap risiko, regulasi, dan etika penerapannya."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T2-enzim",
+   "q": "Enzim restriksi berfungsi menyambungkan ujung fragmen DNA yang terpisah menjadi cincin plasmid utuh.",
+   "a": "S",
+   "e": "Enzim restriksi berfungsi memotong DNA; tugas menyambungkan ikatan tulang punggung DNA dijalankan oleh enzim ligase."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Dalam reaksi PCR ideal dari 1 salinan awal, kenaikan dari siklus ke-4 ke siklus ke-5 menambah 16 salinan baru.",
+   "a": "B",
+   "e": "Siklus ke-4 = 16 salinan dan siklus ke-5 = 32 salinan, sehingga tambahannya 32 - 16 = 16 salinan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "T2-transformasi",
+   "q": "Penggunaan bakteri penghasil insulin rekombinan hanya dapat bekerja karena kode kodon mRNA manusia dapat dibaca pula oleh ribosom bakteri.",
+   "a": "B",
+   "e": "Sifat hampir universal kode genetik memungkinkan ribosom bakteri menerjemahkan mRNA gen insulin menjadi urutan asam amino yang sama."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Sebuah reaksi PCR ideal dimulai dari N0 = 1 salinan DNA. Berapa jumlah salinan setelah 6 siklus penuh?",
+   "a": {
+    "accepted": [
+     "64",
+     "64 salinan"
+    ],
+    "numeric": 64,
+    "tolerance": 0
+   },
+   "e": "N = 1 × 2^6 = 64 salinan DNA."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Jika reaksi PCR ideal dimulai dari N0 = 4 salinan DNA target, berapa jumlah salinan setelah 5 siklus?",
+   "a": {
+    "accepted": [
+     "128",
+     "128 salinan"
+    ],
+    "numeric": 128,
+    "tolerance": 0
+   },
+   "e": "N = 4 × 2^5 = 4 × 32 = 128 salinan DNA."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Sebuah sampel berawal dari 5 salinan DNA target dan setelah sejumlah siklus PCR ideal tercatat 80 salinan. Berapa jumlah siklus yang telah berlangsung?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 siklus"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "80 / 5 = 16 = 2^4, sehingga telah berlangsung 4 siklus."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-pcr",
+   "q": "Dua tabung PCR ideal sama-sama dimulai dari N0 = 2 salinan. Tabung P berhenti di siklus ke-3 sedangkan Tabung Q berlanjut sampai siklus ke-5. Berapa selisih jumlah salinan DNA antara Tabung Q dan Tabung P?",
+   "a": {
+    "accepted": [
+     "48",
+     "48 salinan"
+    ],
+    "numeric": 48,
+    "tolerance": 0
+   },
+   "e": "Tabung Q = 2 × 2^5 = 64 salinan; Tabung P = 2 × 2^3 = 16 salinan. Selisih = 64 - 16 = 48 salinan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "T2-enzim",
+   "q": "Dalam diskusi kelas tentang insulin rekombinan, seorang teman berkata: \"Asalkan gen insulin sudah diletakkan dekat plasmid yang terpotong, kita tidak perlu enzim ligase dan bisa langsung memasukkannya ke bakteri.\" Berikan sanggahan ilmiahmu dengan membandingkan Uji A (tanpa ligase) dan Uji B (dengan ligase) serta dampaknya bagi produksi insulin.",
+   "a": {
+    "model_answer": "Sanggahan ini tepat berdasarkan prinsip ikatan DNA: pemotongan dengan enzim restriksi meninggalkan celah pada tulang punggung gula-fosfat. Pada Uji A (tanpa ligase), gen insulin tidak menyatu secara kovalen sehingga fragmen mudah lepas dan cincin plasmid gagal menutup stabil. Pada Uji B (dengan ligase), kedua sambungan direkatkan menjadi DNA rekombinan utuh. Bila langsung ditransformasikan tanpa ligase, bakteri tidak akan membawa plasmid stabil bermuatan gen insulin sehingga protein insulin tidak diproduksi secara konsisten.",
+    "rubric": [
+     "Apakah jawaban menyebut perbedaan status ikatan pada kondisi tanpa ligase vs dengan ligase?",
+     "Apakah jawaban menjelaskan peran spesifik ligase dalam menyambungkan tulang punggung gula-fosfat DNA?",
+     "Apakah jawaban mengaitkan kegagalan penyambungan dengan lepasnya gen target saat transformasi?",
+     "Apakah jawaban menyimpulkan dampaknya terhadap ketidakmampuan bakteri memproduksi insulin secara stabil?"
+    ]
+   },
+   "e": "Enzim ligase merupakan langkah wajib untuk menjamin stabilitas molekul DNA rekombinan sebelum transformasi."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "T2-pcr",
+   "q": "Sebuah tim kesehatan desa membaca brosur tes PCR yang menyebut \"10 siklus penggandaan ideal menghasilkan sekitar 1.000 salinan dari 1 untai awal\", padahal seorang warga mengira hasilnya hanya 20 salinan. Evaluasilah kedua angka tersebut dengan perhitungan matematis dan jelaskan keterbatasan model PCR ideal dalam kenyataan.",
+   "a": {
+    "model_answer": "Angka warga (20 salinan) keliru karena menghitung secara linier 2 × 10 = 20. Nilai pada brosur (sekitar 1.000) mendekati hitungan eksponensial tepat, yakni 2^10 = 1.024 salinan dari 1 untai awal. Keterbatasannya, rumus N = 2^k hanya berlaku selama bahan baku nukleotida mencukupi, primer menempel sempurna, dan enzim polimerase masih aktif penuh. Pada siklus tinggi, kejenuhan bahan dan penurunan efisiensi enzim menyebabkan pertumbuhan melambat dan membentuk kurva mendatar.",
+    "rubric": [
+     "Apakah jawaban membedakan kesalahan hitung linier warga (2 × 10 = 20) dengan pangkat eksponensial?",
+     "Apakah jawaban menghitung tepat 2^10 = 1.024 salinan DNA?",
+     "Apakah jawaban menyatakan klaim brosur sekitar 1.000 salinan cukup akurat sebagai pembulatan?",
+     "Apakah jawaban menyebutkan minimal satu keterbatasan nyata yang membuat PCR tidak tumbuh tak terbatas?"
+    ]
+   },
+   "e": "Pemodelan eksponensial 2^k menjelaskan kekuatan amplifikasi PCR sekaligus batas fisiknya pada siklus lanjut."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "T2-batas",
+   "q": "Rancang sebuah infografik tertulis sederhana (4 bagian berurutan) untuk mading SMA yang menjelaskan konsep insulin rekombinan kepada pembaca awam, sekaligus menegaskan batas bahwa poster tersebut hanya bacaan konseptual dan bukan panduan praktikum mandiri.",
+   "a": {
+    "model_answer": "Bagian 1 (Masalah): Pasien diabetes memerlukan hormon insulin murni dan aman setiap hari. Bagian 2 (Alat molekuler): Ilmuwan memakai plasmid cincin bakteri sebagai pembawa, enzim restriksi sebagai gunting pemotong, dan enzim ligase sebagai lem penyambung. Bagian 3 (Alur konseptual): Gen insulin dan plasmid diisolasi, dipotong, disisipkan, direkatkan ligase, lalu dimasukkan ke bakteri inang di bioreaktor terkawal untuk menghasilkan insulin. Bagian 4 (Catatan batas): Infografik ini hanya penjelasan konsep Biologi kelas XII, bukan panduan kerja lab; produksi nyata wajib di fasilitas berizin dengan uji keamanan medis ketat.",
+    "rubric": [
+     "Apakah rancangan memuat 4 bagian logis yang runtut dan mudah dipahami pembaca awam?",
+     "Apakah rancangan menyebut peran plasmid, restriksi, ligase, dan transformasi secara tepat?",
+     "Apakah urutan tahap perakitan DNA rekombinan konsisten dari isolasi sampai transformasi?",
+     "Apakah rancangan mencantumkan penegasan tegas mengenai batas konseptual dan kewajiban keamanan hayati?"
+    ]
+   },
+   "e": "Komunikasi sains yang baik menjelaskan konsep inti secara runtut serta disiplin pada batas etis dan keselamatan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T3-jenis",
+   "q": "Bahan baku organik yang diolah oleh mikroba selama proses fermentasi berlangsung disebut...",
+   "o": [
+    [
+     "Substrat",
+     ""
+    ],
+    [
+     "Plasmid",
+     "Molekul DNA cincin itu berfungsi sebagai pembawa gen dalam rekayasa genetika, bukan bahan makanan ragi."
+    ],
+    [
+     "Bioetika",
+     "Istilah tersebut merujuk pada prinsip moral dalam menilai keamanan dan keadilan teknologi hayati."
+    ],
+    [
+     "Kodon",
+     "Kelompok tiga basa pada mRNA itu berperan dalam pembacaan asam amino di ribosom."
+    ]
+   ],
+   "a": "A",
+   "e": "Substrat (misalnya glukosa, kedelai, atau susu) merupakan bahan awal yang diubah mikroba menjadi produk fermentasi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T3-jenis",
+   "q": "Di dapur UMKM Indonesia, pembuatan tempe kedelai dan tapai singkong termasuk contoh bioteknologi konvensional karena...",
+   "o": [
+    [
+     "Memakai enzim restriksi untuk memotong kromosom kedelai di dapur",
+     "Pembuatan tempe tidak melibatkan enzim pemotong DNA atau rekayasa molekuler."
+    ],
+    [
+     "Memanfaatkan mikroba utuh secara langsung tanpa menyisipkan gen",
+     ""
+    ],
+    [
+     "Menggandakan gen singkong lewat mesin PCR sebelum dikukus",
+     "Singkong cukup dikukus lalu diberi ragi tradisional tanpa amplifikasi DNA."
+    ],
+    [
+     "Selalu menghasilkan insulin murni bagi penderita diabetes",
+     "Produk fermentasi pangan tradisional berupa makanan olahan, bukan hormon medis."
+    ]
+   ],
+   "a": "B",
+   "e": "Bioteknologi konvensional mengandalkan aktivitas alami mikroba utuh melalui fermentasi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T3-fermentasi",
+   "q": "Keuntungan utama penggunaan fermentasi dalam mengolah kedelai menjadi tempe dibandingkan merebus kedelai saja adalah...",
+   "o": [
+    [
+     "Menghilangkan seluruh kandungan protein kedelai menjadi air murni",
+     "Tempe justru tetap kaya protein nabati yang sebagian sudah dipecah menjadi peptida lebih sederhana."
+    ],
+    [
+     "Membuat kedelai menghasilkan gas oksigen dalam jumlah besar",
+     "Aktivitas kapang memakai sedikit oksigen dan melepas karbon dioksida, bukan memproduksi oksigen."
+    ],
+    [
+     "Kapang menguraikan sebagian zat sehingga lebih mudah dicerna",
+     ""
+    ],
+    [
+     "Menyisipkan gen hewan ke dalam biji kedelai selama perendaman",
+     "Proses alami ragi tempe tidak memindahkan gen hewan ke tanaman."
+    ]
+   ],
+   "a": "C",
+   "e": "Pertumbuhan hifa kapang Rhizopus meningkatkan daya cerna, aroma, dan tekstur gizi kedelai."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Pada simulasi bioetanol di laboratorium sekolah, target produk etanol teoretis adalah 60 g. Setelah penyaringan, etanol nyata yang tertampung sebanyak 45 g. Berapa rendemen proses tersebut?",
+   "o": [
+    [
+     "25%",
+     "Angka tersebut merupakan bagian yang hilang (15 g / 60 g), bukan persentase hasil nyata yang diperoleh."
+    ],
+    [
+     "133%",
+     "Pembilang dan penyebut rumus rendemen tertukar menjadi nilai teoretis dibagi hasil nyata."
+    ],
+    [
+     "15%",
+     "Selisih massa 60 g dikurangi 45 g langsung dituliskan sebagai persen tanpa dibagi target teoretis."
+    ],
+    [
+     "75%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rendemen = (45 g / 60 g) × 100% = 75%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Sebuah koperasi pangan merencanakan rendemen 80% terhadap target teoretis 125 g produk olahan. Berapa massa produk nyata yang diharapkan?",
+   "o": [
+    [
+     "100 g",
+     ""
+    ],
+    [
+     "156,25 g",
+     "Target teoretis dibagi 0,80 bukan dikalikan 0,80 sehingga hasilnya melebihi batas teoretis."
+    ],
+    [
+     "45 g",
+     "Angka 80 langsung dikurangkan dari 125 g alih-alih dihitung sebagai persentase."
+    ],
+    [
+     "25 g",
+     "Hasil tersebut hanya sebesar 20% kehilangan produk, bukan 80% hasil nyata."
+    ]
+   ],
+   "a": "A",
+   "e": "Massa nyata = 80% × 125 g = 0,80 × 125 g = 100 g."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-bioetika",
+   "q": "Pada sebuah pameran sains daerah, siswa memeriksa empat hal dari sebuah produk tanaman transgenik: uji alergen, manfaat bagi petani, keterjangkauan harga, dan label kemasan. Kerangka penilaian tersebut menerapkan prinsip...",
+   "o": [
+    [
+     "Aturan komplemen Chargaff pada DNA",
+     "Aturan Chargaff membahas rasio pasangan basa A-T dan G-C, bukan tata kelola dampak produk."
+    ],
+    [
+     "Bioetika dan keamanan hayati",
+     ""
+    ],
+    [
+     "Penggandaan eksponensial pada PCR",
+     "Rumus PCR menghitung jumlah salinan fragmen DNA di tabung, bukan risiko sosial."
+    ],
+    [
+     "Sifat aerob dan anaerob pada ragi",
+     "Kondisi oksigen mengatur jalur fermentasi sel mikroba, bukan keadilan harga benih."
+    ]
+   ],
+   "a": "B",
+   "e": "Bioetika menilai manfaat nyata, keamanan hayati, keadilan akses, dan transparansi informasi kepada konsumen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T3-fermentasi",
+   "q": "Data percobaan fermentasi 100 g substrat gula: Wadah 1 (tutup rapat, etanol 39 g, biomassa ragi 2 g); Wadah 2 (aerasi udara kuat, etanol 4 g, biomassa ragi 15 g). Mengapa biomassa ragi di Wadah 2 jauh lebih besar?",
+   "o": [
+    [
+     "Pada kondisi aerob, gula langsung menempel pada sel dan menambah massanya",
+     "Gula tidak menempel begitu saja. Ragi memecahnya untuk memperoleh energi pertumbuhan."
+    ],
+    [
+     "Pada kondisi aerob, etanol yang banyak memacu ragi untuk membelah",
+     "Lihat datanya: etanol di Wadah 2 hanya 4 g, dan etanol berlebih justru menghambat ragi."
+    ],
+    [
+     "Pada kondisi aerob, respirasi ragi menghasilkan lebih banyak energi untuk membelah",
+     ""
+    ],
+    [
+     "Pada wadah tertutup, ragi mati sejak awal karena tidak ada oksigen",
+     "Ragi di Wadah 1 tetap hidup dan menghasilkan 39 g etanol lewat fermentasi."
+    ]
+   ],
+   "a": "C",
+   "e": "Respirasi aerob menghasilkan energi per glukosa jauh lebih besar daripada fermentasi anaerob sehingga mendukung pertumbuhan sel ragi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-data",
+   "q": "Perhatikan data uji tiga batch fermentasi (target teoretis sama = 50 g etanol): Batch X = 35 g; Batch Y = 42,5 g; Batch Z = 27,5 g. Selisih rendemen antara batch tertinggi dan terendah adalah...",
+   "o": [
+    [
+     "15 poin persen",
+     "Selisih massa 15 g (42,5 g dikurangi 27,5 g) langsung ditulis sebagai persen tanpa dibagi 50 g."
+    ],
+    [
+     "85%",
+     "Angka itu merupakan rendemen Batch Y sendiri, belum dikurangi Batch Z."
+    ],
+    [
+     "55%",
+     "Angka tersebut merupakan rendemen Batch Z sendiri, bukan selisih terhadap Batch Y."
+    ],
+    [
+     "30 poin persen",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rendemen Y = (42,5 / 50) × 100% = 85%; Rendemen Z = (27,5 / 50) × 100% = 55%. Selisih = 85% - 55% = 30 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T3-bioetika",
+   "q": "Sebuah perusahaan merilis mikroba bioremediasi limbah minyak ke muara sungai tanpa kajian dampak pada ikan lokal dan tanpa izin dinas lingkungan, meski bertujuan membersihkan polusi. Penilaian paling tepat adalah...",
+   "o": [
+    [
+     "Melanggar bioetika dan keamanan hayati karena niat baik tidak menggantikan kewajiban uji risiko dan izin resmi",
+     ""
+    ],
+    [
+     "Sepenuhnya benar karena setiap langkah pembersihan limbah otomatis bebas risiko ekologis",
+     "Mikroba asing yang dilepas bebas dapat mengganggu rantai makanan atau ekosistem perairan."
+    ],
+    [
+     "Diterima asalkan produk itu memakai wadah kaca saat disimpan di gudang",
+     "Risiko muncul ketika organisme dilepas ke perairan terbuka tanpa kajian dampak."
+    ],
+    [
+     "Boleh diteruskan jika perusahaan hanya menyebarkannya di malam hari",
+     "Waktu pelepasan tidak mengurangi dampak ekologis organisme di lingkungan terbuka."
+    ]
+   ],
+   "a": "A",
+   "e": "Keamanan hayati menuntut uji dampak lingkungan dan persetujuan otoritas sebelum pelepasan organisme ke alam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T3-gabungan",
+   "q": "Tim peneliti mengembangkan padi tahan genangan lewat rekayasa genetika untuk petani pesisir rawan banjir. Sebelum bibit disebarkan luas, langkah terpadu paling etis dan ilmiah adalah...",
+   "o": [
+    [
+     "Langsung membagikan benih tanpa uji alergen agar petani segera panen bulan ini",
+     "Pelepasan tanpa uji keamanan berisiko menimbulkan dampak kesehatan atau lingkungan yang belum diketahui."
+    ],
+    [
+     "Menguji kestabilan gen, keamanan pangan, dan ekosistem, lalu memberi label jelas",
+     ""
+    ],
+    [
+     "Menjual benih tanpa menjelaskan bahwa tanaman berasal dari rekayasa genetika",
+     "Menyembunyikan asal teknologi melanggar prinsip transparansi informasi konsumen dan petani."
+    ],
+    [
+     "Membuang sisa percobaan laboratorium ke saluran irigasi sawah sekitar",
+     "Pembuangan limbah biologis tak terkendali bertentangan dengan protokol keamanan hayati."
+    ]
+   ],
+   "a": "B",
+   "e": "Tata kelola bioteknologi modern menyatukan bukti ilmiah keamanan, keterbukaan label, serta keadilan akses bagi petani."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "T3-jenis",
+   "q": "Manakah yang termasuk contoh penerapan bioteknologi KONVENSIONAL di Indonesia?",
+   "o": [
+    [
+     "Perakitan bakteri pembawa plasmid gen insulin manusia",
+     "Itu merupakan contoh bioteknologi modern berbasis DNA rekombinan."
+    ],
+    [
+     "Pengolahan susu menjadi yoghurt dengan bakteri asam laktat",
+     ""
+    ],
+    [
+     "Fermentasi kedelai menjadi tempe dengan kapang Rhizopus",
+     ""
+    ],
+    [
+     "Pembuatan tapai singkong menggunakan ragi tradisional",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Tempe, tapai, dan yoghurt mengandalkan mikroba utuh alami melalui fermentasi tanpa penyisipan gen."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "T3-fermentasi",
+   "q": "Pada fermentasi alkohol anaerob oleh ragi terhadap substrat glukosa, pernyataan mana yang BENAR?",
+   "o": [
+    [
+     "Menghasilkan etanol lebih banyak dibanding saat terpapar oksigen penuh",
+     ""
+    ],
+    [
+     "Berlangsung optimal dalam kondisi minim atau tanpa oksigen bebas",
+     ""
+    ],
+    [
+     "Menghasilkan oksigen murni sebagai produk samping utama",
+     "Gas yang dilepaskan ragi adalah karbon dioksida, bukan oksigen."
+    ],
+    [
+     "Menghasilkan etanol dan gelembung gas karbon dioksida",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Tanpa oksigen, ragi memfermentasi gula menjadi etanol, CO₂, dan energi dalam jumlah kecil."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "T3-bioetika",
+   "q": "Manakah situasi yang tergolong MELANGGAR prinsip bioetika dan keamanan hayati?",
+   "o": [
+    [
+     "Memproduksi yoghurt higienis berlabel jelas sesuai izin edar resmi",
+     "Produksi konvensional yang higienis, berizin, dan transparan memenuhi standar etika."
+    ],
+    [
+     "Melepas organisme hasil sunting gen ke alam terbuka tanpa izin dan kajian risiko",
+     ""
+    ],
+    [
+     "Menyembunyikan label pangan rekayasa genetika padahal regulasi mewajibkannya",
+     ""
+    ],
+    [
+     "Menjual produk modern tanpa melalui uji alergen maupun uji toksisitas",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Pelanggaran mencakup ketiadaan izin/uji keamanan hayati maupun penyembunyian informasi label."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "T3-data",
+   "q": "Sebuah pabrik bioetanol rakyat di Jawa membandingkan dua metode dengan bahan baku sama: Metode I menghasilkan rendemen 52% dan Metode II menghasilkan 78%. Kesimpulan yang tepat untuk dievaluasi adalah...",
+   "o": [
+    [
+     "Metode I pasti memiliki massa produk nyata lebih besar dari target teoretisnya",
+     "Rendemen di bawah 100% berarti hasil nyata lebih kecil dari target teoretis."
+    ],
+    [
+     "Perbedaan hasil perlu diperiksa dari kebocoran udara (paparan oksigen) dan kehilangan saat pemisahan",
+     ""
+    ],
+    [
+     "Kedua metode tetap perlu dinilai dari sisi biaya, keselamatan kerja, dan pengolahan limbah",
+     ""
+    ],
+    [
+     "Metode II memanfaatkan bahan baku lebih efisien sebesar 26 poin persen dibanding Metode I",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Evaluasi proses fermentasi menyandingkan efisiensi rendemen dengan faktor lingkungan, keselamatan, dan biaya."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T3-fermentasi",
+   "q": "Pada kondisi terbuka yang kaya oksigen (aerob), ragi cenderung menghasilkan etanol jauh lebih tinggi dibandingkan pada bejana tertutup rapat.",
+   "a": "S",
+   "e": "Kehadiran oksigen mengarahkan ragi ke respirasi aerob sehingga etanol turun tajam dan pertumbuhan biomassa meningkat."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Jika massa produk nyata fermentasi adalah 36 g dari massa produk teoretis 45 g, maka rendemennya sebesar 80%.",
+   "a": "B",
+   "e": "Perhitungan: (36 g / 45 g) × 100% = 0,80 × 100% = 80%."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "T3-bioetika",
+   "q": "Suatu produk pangan rekayasa genetika yang telah lulus uji keamanan pangan tetap dapat melanggar bioetika apabila informasi labelnya sengaja disembunyikan dari konsumen.",
+   "a": "B",
+   "e": "Bioetika juga menuntut transparansi pelabelan agar konsumen dapat menentukan pilihan secara sadar."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Sebuah uji fermentasi menghasilkan 34 g etanol nyata dari massa etanol teoretis 40 g. Berapa persen rendemennya? (Tulis angka saja.)",
+   "a": {
+    "accepted": [
+     "85",
+     "85%"
+    ],
+    "numeric": 85,
+    "tolerance": 0
+   },
+   "e": "Rendemen = (34 g / 40 g) × 100% = 85%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Jika target etanol teoretis sebesar 150 g dan rendemen yang tercapai adalah 60%, berapa gram massa etanol nyata yang diperoleh?",
+   "a": {
+    "accepted": [
+     "90",
+     "90 g"
+    ],
+    "numeric": 90,
+    "tolerance": 0
+   },
+   "e": "Massa nyata = 0,60 × 150 g = 90 g."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-fermentasi",
+   "q": "Dari substrat gula yang sama, bejana anaerob menghasilkan 42 g etanol sedangkan bejana aerob menghasilkan 7 g etanol. Berapa kali lipat massa etanol anaerob dibanding aerob?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 kali",
+     "6x"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "Perbandingan = 42 g / 7 g = 6 kali lipat."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-rendemen",
+   "q": "Sebuah unit percontohan UMKM mencatat perolehan produk nyata sebesar 43,2 g dari nilai teoretis 54 g. Berapa persen rendemennya?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "Rendemen = (43,2 g / 54 g) × 100% = 80%."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "T3-fermentasi",
+   "q": "Dua kelompok siswa membuat percobaan fermentasi tape ketan dan bioetanol cair dari bahan gula yang sama. Kelompok A menutup wadah rapat-rapat sehingga muncul banyak gelembung dan aroma alkohol kuat, sedangkan Kelompok B membiarkan wadah terbuka dan mendapati etanol sangat sedikit namun lapisan ragi menebal. Jelaskan penyebab perbedaan tersebut secara ilmiah.",
+   "a": {
+    "model_answer": "Perbedaan hasil dipicu satu variabel utama, yaitu ketersediaan oksigen. Pada Kelompok A (anaerob), ragi tidak memperoleh oksigen bebas sehingga menjalankan fermentasi alkohol yang menghasilkan etanol tinggi dan gas CO₂ sebagai gelembung. Pada Kelompok B (aerob), paparan oksigen membuat ragi beralih ke respirasi aerob yang menghasilkan energi per molekul gula jauh lebih besar, sehingga sel ragi banyak membelah (biomassa menebal) sementara pembentukan etanol ditekan.",
+    "rubric": [
+     "Apakah jawaban mengidentifikasi ketersediaan oksigen sebagai variabel pembeda utama?",
+     "Apakah jawaban menjelaskan kondisi anaerob memicu fermentasi menghasilkan etanol dan gas CO₂?",
+     "Apakah jawaban menjelaskan kondisi aerob mengarahkan ragi ke respirasi aerob sehingga etanol turun?",
+     "Apakah jawaban mengaitkan energi aerob yang lebih besar dengan pertumbuhan biomassa ragi?"
+    ]
+   },
+   "e": "Status oksigen mengatur perpindahan jalur metabolisme ragi antara fermentasi alkohol dan respirasi aerob."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "T3-bioetika",
+   "q": "Di sebuah daerah pertanian, muncul perdebatan mengenai benih jagung transgenik tahan hama. Sebagian warga mendukung karena panen meningkat, sebagian lain khawatir soal keamanan pangan dan ketergantungan harga benih pada satu perusahaan. Evaluasilah perdebatan tersebut menggunakan empat prinsip bioetika (keamanan hayati, manfaat, keadilan akses, dan transparansi).",
+   "a": {
+    "model_answer": "Dari sisi manfaat, panen lebih stabil dan pengurangan kerugian hama dapat meningkatkan pendapatan petani. Dari sisi keamanan hayati, benih wajib lulus uji alergen, toksisitas, dan kajian dampak pada serangga bukan sasaran sebelum ditanam luas. Dari sisi keadilan akses, regulasi atau kerja sama koperasi diperlukan agar petani kecil tidak terjebak harga benih monopoli. Dari sisi transparansi, asal produk perlu dicantumkan jujur pada kemasan serta disosialisasikan terbuka agar masyarakat memilih berdasarkan bukti ilmiah.",
+    "rubric": [
+     "Apakah jawaban membahas manfaat nyata bagi petani atau ketahanan pangan?",
+     "Apakah jawaban menekankan kewajiban uji keamanan pangan dan dampak lingkungan?",
+     "Apakah jawaban menyinggung keadilan harga atau akses bagi petani kecil?",
+     "Apakah jawaban menyertakan prinsip transparansi label atau informasi terbuka kepada masyarakat?"
+    ]
+   },
+   "e": "Keputusan bioteknologi modern menimbang bukti ilmiah dan nilai etika secara berimbang."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "T3-gabungan",
+   "q": "Rancang sebuah proyek kajian literasi sains (bukan praktik rekayasa) bagi siswa SMA di daerahmu yang mengaitkan potensi bioteknologi konvensional lokal (misalnya tempe, oncom, atau pengolahan limbah cair tahu menjadi biogas) dengan prinsip efisiensi rendemen dan sikap bertanggung jawab terhadap lingkungan.",
+   "a": {
+    "model_answer": "Siswa melakukan wawancara ke pengrajin tahu atau tempe lokal untuk mendata bahan baku, wadah tertutup atau terbuka, dan volume limbah. Tahap berikutnya, siswa mempelajari perbandingan data ilustrasi anaerob vs aerob, lalu menghitung persentase rendemen sederhana dari data pengrajin. Terakhir, siswa menyusun papan saran perbaikan higienitas, pengolahan limbah cair agar tidak mencemari sungai desa, serta label informasi gizi dan bahan yang jujur untuk dipresentasikan kepada pengrajin dan warga.",
+    "rubric": [
+     "Apakah rancangan memilih konteks bioteknologi konvensional lokal Indonesia yang relevan?",
+     "Apakah rancangan mengintegrasikan perhitungan efisiensi atau rendemen dari data sederhana?",
+     "Apakah rancangan memperhatikan aspek keselamatan, kebersihan, atau pengelolaan limbah lingkungan?",
+     "Apakah rancangan berupa kajian literasi/pendataan yang jelas bukan panduan praktikum rekayasa genetika?"
+    ]
+   },
+   "e": "Kajian bioteknologi lokal melatih literasi data sekaligus kepedulian lingkungan dan etika masyarakat."
+  }
+ ]
+}

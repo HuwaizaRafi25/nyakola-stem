@@ -1,0 +1,1612 @@
+{
+ "module": "S11-07",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep gelombang mekanik",
+   "q": "Gelombang mekanik merambatkan energi tanpa memindahkan partikel medium secara permanen.",
+   "a": "B",
+   "e": "Partikel medium hanya berosilasi di sekitar titik setimbangnya sementara gangguan dan energi merambat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep gelombang mekanik",
+   "q": "Di dermaga nelayan, sepotong gabus mengapung saat riak air melintas menuju pantai. Apa yang terjadi pada gabus itu?",
+   "o": [
+    [
+     "Naik-turun di sekitar posisi semula",
+     ""
+    ],
+    [
+     "Ikut terseret terus sampai menyentuh pasir pantai",
+     "Riak gelombang hanya menggetarkan air di tempat, bukan mengangkut seluruh volume air."
+    ],
+    [
+     "Diam sama sekali tanpa bergoyang",
+     "Energi gelombang tetap menggerakkan gabus naik dan turun."
+    ],
+    [
+     "Tenggelam ke dasar lalu muncul di belakang",
+     "Gelombang permukaan tidak menenggelamkan gabus secara permanen."
+    ]
+   ],
+   "a": "A",
+   "e": "Energi riak merambat ke pantai, tetapi gabus sebagai penanda permukaan air hanya bergetar naik-turun di tempat."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep gelombang mekanik",
+   "q": "Pilih semua pernyataan yang benar mengenai besaran gelombang transversal pada tali.",
+   "o": [
+    [
+     "Amplitudo adalah simpangan terbesar dari posisi setimbang.",
+     ""
+    ],
+    [
+     "Panjang gelombang adalah jarak antara dua puncak berurutan.",
+     ""
+    ],
+    [
+     "Semakin besar amplitudo, semakin cepat gelombang merambat di tali yang sama.",
+     "Cepat rambat ditentukan sifat medium, bukan amplitudo."
+    ],
+    [
+     "Periode adalah banyaknya gelombang yang lewat tiap detik.",
+     "Banyaknya gelombang tiap detik disebut frekuensi, bukan periode."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Amplitudo mengukur simpangan maksimum, panjang gelombang mengukur satu siklus penuh, dan frekuensi f = 1/T."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Dua puncak gelombang berdekatan di kolam ikan berjarak 80 cm. Berapa panjang gelombangnya dalam meter?",
+   "o": [
+    [
+     "0,4 m",
+     "Jarak satu puncak ke lembah berdekatan adalah setengah panjang gelombang, bukan jarak dua puncak."
+    ],
+    [
+     "1,6 m",
+     "Angka 0,8 m dikali dua, padahal jarak antar puncak sudah tepat satu siklus."
+    ],
+    [
+     "0,8 m",
+     ""
+    ],
+    [
+     "80 m",
+     "Satuan sentimeter belum diubah menjadi meter dengan membagi 100."
+    ]
+   ],
+   "a": "C",
+   "e": "Jarak dua puncak berurutan adalah tepat satu panjang gelombang: 80 cm = 0,8 m."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Jika periode gelombang pada tambang olahraga diperbesar menjadi dua kali, maka frekuensinya menjadi setengah semula.",
+   "a": "B",
+   "e": "Karena f = 1/T, memperbesar T dua kali otomatis membagi f dengan dua."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Gelombang air merambat dengan panjang gelombang 2,4 m dan frekuensi 5 Hz. Berapa cepat rambatnya dalam m/s?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 m/s"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "v = λf = 2,4 × 5 = 12 m/s."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Gelombang pada tali panjang bergetar dengan cepat rambat 18 m/s dan panjang gelombang 1,5 m. Berapa frekuensinya dalam Hz?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 Hz"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "f = v/λ = 18/1,5 = 12 Hz."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Sebuah pelampung di danau mencatat 10 puncak gelombang melintas dalam waktu 4 sekon. Jika jarak antar puncak 1,2 m, berapa cepat rambat gelombang itu?",
+   "o": [
+    [
+     "0,48 m/s",
+     "Frekuensi dihitung terbalik menjadi 4/10 = 0,4 Hz lalu dikali 1,2 m."
+    ],
+    [
+     "3 m/s",
+     ""
+    ],
+    [
+     "12 m/s",
+     "Banyak puncak 10 langsung dikali jarak 1,2 m tanpa dibagi waktu 4 s."
+    ],
+    [
+     "4,8 m/s",
+     "Waktu 4 s langsung dikali jarak 1,2 m tanpa membagi jumlah gelombang."
+    ]
+   ],
+   "a": "B",
+   "e": "f = 10/4 = 2,5 Hz. Cepat rambat v = λf = 1,2 × 2,5 = 3 m/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Cepat rambat, panjang gelombang, periode, dan frekuensi",
+   "q": "Sebuah tali berayun dengan persamaan simpangan y = 0,08 sin(20πt − 4πx) dalam satuan meter dan sekon. Berapa panjang gelombangnya?",
+   "o": [
+    [
+     "4 m",
+     "Nilai 4 adalah pengali π pada bilangan gelombang k, bukan panjang gelombang λ."
+    ],
+    [
+     "0,1 m",
+     "Hasil 2π/(20π) menghitung periode T dalam sekon, bukan panjang gelombang."
+    ],
+    [
+     "2 m",
+     "Hasil 20/10 tidak memakai rumus λ = 2π/k."
+    ],
+    [
+     "0,5 m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Bilangan gelombang k = 4π m⁻¹. Panjang gelombang λ = 2π/k = 2π/(4π) = 0,5 m."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Cepat rambat pada tali tegang",
+   "q": "Tali jemuran sepanjang 5 m bermassa 0,1 kg ditegangkan gaya 50 N. Berapa cepat rambat gelombang pada tali dalam m/s?",
+   "a": {
+    "accepted": [
+     "50",
+     "50 m/s"
+    ],
+    "numeric": 50,
+    "tolerance": 0.01
+   },
+   "e": "μ = 0,1/5 = 0,02 kg/m. v = √(F/μ) = √(50/0,02) = √2.500 = 50 m/s."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Cepat rambat pada tali tegang",
+   "q": "Sebuah tali memiliki rapat massa 0,04 kg/m. Berapa gaya tegangan tali (dalam N) agar cepat rambat gelombangnya 30 m/s?",
+   "a": {
+    "accepted": [
+     "36",
+     "36 N"
+    ],
+    "numeric": 36,
+    "tolerance": 0.01
+   },
+   "e": "Dari v² = F/μ diperoleh F = μv² = 0,04 × 900 = 36 N."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Cepat rambat pada tali tegang",
+   "q": "Pita senam sepanjang 2 m bermassa 0,05 kg diberi tegangan 10 N. Berapa cepat rambat gelombang transversal padanya?",
+   "o": [
+    [
+     "20 m/s",
+     ""
+    ],
+    [
+     "400 m/s",
+     "Nilai 400 berasal dari 10 dibagi 0,025. Itu nilai v² sehingga perhitungan masih memerlukan satu langkah akar."
+    ],
+    [
+     "14,1 m/s",
+     "Massa 0,05 kg langsung dipakai sebagai μ tanpa dibagi panjang 2 m."
+    ],
+    [
+     "200 m/s",
+     "Nilai F/μ dibagi dua, bukan diakarkan."
+    ]
+   ],
+   "a": "A",
+   "e": "μ = 0,05/2 = 0,025 kg/m. v = √(10/0,025) = √400 = 20 m/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Cepat rambat pada tali tegang",
+   "q": "Tali karet pada alat peraga sekolah memiliki rapat massa 0,09 kg/m dan tegangan 81 N. Jika frekuensi sumber 15 Hz, berapa panjang gelombangnya?",
+   "o": [
+    [
+     "30 m",
+     "Angka ini adalah cepat rambat v = 30 m/s, belum dibagi frekuensi 15 Hz."
+    ],
+    [
+     "0,5 m",
+     "Pembagian terbalik f/v = 15/30 = 0,5 m, padahal λ = v/f."
+    ],
+    [
+     "2 m",
+     ""
+    ],
+    [
+     "450 m",
+     "Cepat rambat dikali frekuensi, bukan dibagi frekuensi."
+    ]
+   ],
+   "a": "C",
+   "e": "v = √(81/0,09) = 30 m/s. Panjang gelombang λ = v/f = 30/15 = 2 m."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Pada seutas tali yang tegangannya tetap, menaikkan frekuensi penggetar akan menaikkan cepat rambat gelombang pada tali.",
+   "a": "S",
+   "e": "Cepat rambat tali v = √(F/μ) hanya bergantung pada tegangan dan rapat massa, bukan pada frekuensi sumber."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Tabel uji tali pada tegangan tetap: f = 3 Hz menghasilkan λ = 8 m; f = 6 Hz menghasilkan λ = 4 m; f = 12 Hz menghasilkan λ = 2 m. Jika frekuensi disetel 16 Hz, berapa panjang gelombang yang diprediksi?",
+   "o": [
+    [
+     "24 m",
+     "Nilai 24 m/s adalah cepat rambat v yang konstan, bukan panjang gelombang."
+    ],
+    [
+     "1,5 m",
+     ""
+    ],
+    [
+     "3 m",
+     "Panjang gelombang hanya dibagi dua dari 6 m tanpa memakai f = 16 Hz."
+    ],
+    [
+     "0,67 m",
+     "Pembagian terbalik f/v = 16/24, bukan λ = v/f."
+    ]
+   ],
+   "a": "B",
+   "e": "v = λf = 24 m/s konstan. Saat f = 16 Hz, λ = 24/16 = 1,5 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Tali X dan tali Y terbuat dari bahan sama dan bertegangan sama, tetapi diameter tali Y dua kali diameter tali X. Bagaimana cepat rambat gelombang pada tali Y dibanding tali X?",
+   "o": [
+    [
+     "Dua kali dari tali X",
+     "Rapat massa tali Y lebih besar, sehingga gelombang justru lebih lambat."
+    ],
+    [
+     "Seperempat dari tali X",
+     "Luas penampang dan μ menjadi 4 kali, tetapi karena diakarkan v menjadi setengah, bukan seperempat."
+    ],
+    [
+     "Sama dengan tali X",
+     "Tebal tali mengubah rapat massa μ, yang langsung masuk ke rumus v = √(F/μ)."
+    ],
+    [
+     "Setengah dari tali X",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Diameter 2 kali membuat luas dan μ menjadi 4 kali. Maka v_Y = √(F/(4μ)) = ½ v_X."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Seorang siswa ingin memperbesar cepat rambat gelombang pada tali yang sama menjadi 3 kali lipat. Tindakan mana yang harus dilakukan?",
+   "o": [
+    [
+     "Memperbesar tegangan tali menjadi 9 kali semula",
+     ""
+    ],
+    [
+     "Memperbesar tegangan tali menjadi 3 kali semula",
+     "Tegangan berada di dalam akar, sehingga 3F hanya menghasilkan √3 ≈ 1,73 kali cepat rambat."
+    ],
+    [
+     "Memperbesar amplitudo getaran menjadi 3 kali semula",
+     "Amplitudo tidak memengaruhi cepat rambat pada medium yang sama."
+    ],
+    [
+     "Memperbesar frekuensi sumber menjadi 3 kali semula",
+     "Frekuensi hanya memperpendek λ, tidak mengubah cepat rambat v."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena v sebanding dengan √F, untuk membuat v menjadi 3v diperlukan tegangan F baru = 3² F = 9F."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Gelombang merambat dari tali ringan (μ₁) ke tali berat (μ₂ > μ₁) yang tersambung dengan tegangan sama. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Cepat rambat di tali berat lebih kecil daripada di tali ringan.",
+     ""
+    ],
+    [
+     "Panjang gelombang di tali berat lebih pendek daripada di tali ringan.",
+     ""
+    ],
+    [
+     "Panjang gelombang di kedua tali selalu sama besar.",
+     "Karena v berubah dan f tetap, λ = v/f ikut berubah."
+    ],
+    [
+     "Frekuensi gelombang tetap saat berpindah tali.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Frekuensi ditentukan sumber (tetap). Pada tali berat μ lebih besar, sehingga v = √(F/μ) dan λ = v/f mengecil."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Seutas tali memiliki L = 2 m, m = 0,08 kg, dan F = 16 N. Penggetar disetel 10 Hz lalu diganti menjadi 20 Hz. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Rapat massa linear tali adalah 0,04 kg/m.",
+     ""
+    ],
+    [
+     "Panjang gelombang berubah dari 2 m menjadi 1 m.",
+     ""
+    ],
+    [
+     "Cepat rambat gelombang tetap 20 m/s pada kedua frekuensi.",
+     ""
+    ],
+    [
+     "Cepat rambat ikut naik dari 20 m/s menjadi 40 m/s.",
+     "Cepat rambat bergantung pada F dan μ, bukan frekuensi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "μ = 0,08/2 = 0,04 kg/m; v = √(16/0,04) = 20 m/s. Saat f = 10 Hz → λ = 2 m; saat f = 20 Hz → λ = 1 m."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Dalam praktikum di halaman sekolah, Dodi mengklaim bahwa memperbesar ayunan tangan (amplitudo) membuat gelombang pada tali sampai di ujung lebih cepat. Jelaskan secara fisika mengapa klaim itu keliru dan besaran apa yang sebenarnya berubah.",
+   "a": {
+    "model_answer": "Cepat rambat gelombang pada tali ditentukan oleh tegangan tali dan rapat massa linearnya melalui v = √(F/μ), bukan oleh amplitudo. Saat amplitudo diperbesar, gelombang tetap tiba di ujung dalam waktu yang sama. Yang sebenarnya berubah adalah energi yang dibawa gelombang (sebanding dengan kuadrat amplitudo) dan laju getar maksimum partikel tali ke atas-bawah.",
+    "rubric": [
+     "Menyebut bahwa cepat rambat tali ditentukan F dan μ lewat v = √(F/μ).",
+     "Menyatakan amplitudo tidak mengubah cepat rambat atau waktu tempuh.",
+     "Menjelaskan bahwa energi getaran gelombang bertambah saat amplitudo naik.",
+     "Menyimpulkan klaim Dodi keliru secara jelas."
+    ]
+   },
+   "e": "Uji A dan B di studio membuktikan amplitudo tidak mengubah cepat rambat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Kelompok A menyatakan cepat rambat tali naik jika frekuensi naik, sedangkan kelompok B menyatakan cepat rambat naik jika tegangan tali dinaikkan. Evaluasi mana yang benar?",
+   "o": [
+    [
+     "Kelompok A benar; v = λf berarti menaikkan f selalu menaikkan v",
+     "Saat f naik pada tali sama, λ otomatis turun sebanding sehingga hasil kali λf tetap."
+    ],
+    [
+     "Keduanya benar; menaikkan f atau F sama-sama melipatkan v",
+     "Frekuensi tidak muncul pada v = √(F/μ)."
+    ],
+    [
+     "Kelompok B benar; pada tali yang sama hanya tegangan yang mengubah cepat rambat",
+     ""
+    ],
+    [
+     "Keduanya keliru; cepat rambat selalu konstan untuk semua tali dan tegangan",
+     "Mengubah tegangan F atau jenis tali μ memang mengubah cepat rambat."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada tali tetap, v ditentukan oleh F dan μ. Jika f diperbesar, λ mengecil sehingga v tetap konstan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Dalam rancangan tali uji di laboratorium, siswa ingin memperkecil panjang gelombang dari 4 m menjadi 2 m tanpa mengganti bahan tali. Pilih semua cara yang berhasil.",
+   "o": [
+    [
+     "Menggandakan tegangan tali sambil menjaga frekuensi tetap.",
+     "Tegangan 2× membuat v naik √2× sehingga λ justru membesar."
+    ],
+    [
+     "Menggandakan frekuensi penggetar sambil menjaga tegangan tetap.",
+     ""
+    ],
+    [
+     "Menurunkan tegangan tali menjadi seperempat semula sambil menjaga frekuensi tetap.",
+     ""
+    ],
+    [
+     "Menggandakan amplitudo getaran saja.",
+     "Amplitudo tidak memengaruhi v maupun λ."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Dari λ = v/f = √(F/μ)/f, λ menjadi setengah jika f digandakan atau jika F dijadikan ¼ kali semula."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Sebuah laporan praktikum mencantumkan data: tali 1 m bermassa 0,04 kg, tegangan 25 N, frekuensi 5 Hz, dan hasil v = 625 m/s serta λ = 125 m. Evaluasi kesalahan laporan itu dan tuliskan nilai yang benar.",
+   "a": {
+    "model_answer": "Rapat massa tali μ = 0,04/1 = 0,04 kg/m. Nilai v = 625 m/s berasal dari F/μ = 25/0,04 tanpa diambil akar kuadratnya. Seharusnya v = √625 = 25 m/s. Akibat v salah, panjang gelombang ikut salah besar; seharusnya λ = v/f = 25/5 = 5 m.",
+    "rubric": [
+     "Menghitung μ = 0,04 kg/m dengan benar.",
+     "Mengidentifikasi kesalahan lupa menarik akar kuadrat pada F/μ.",
+     "Menghitung cepat rambat yang benar 25 m/s.",
+     "Menghitung panjang gelombang yang benar 5 m."
+    ]
+   },
+   "e": "Selalu periksa akar kuadrat pada v = √(F/μ)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis data dan evaluasi klaim tali",
+   "q": "Rancang percobaan sederhana memakai tali sepanjang 4 m dan penggetar untuk mendapatkan gelombang berpanjang gelombang 1 m dengan cepat rambat antara 20 m/s sampai 40 m/s. Jika tali bermassa 0,1 kg, tentukan rapat massa, satu pasang nilai frekuensi dan tegangan yang memenuhi, serta cara memverifikasinya.",
+   "a": {
+    "model_answer": "Rapat massa linear μ = 0,1/4 = 0,025 kg/m. Pilih cepat rambat tengah, misalnya v = 30 m/s (berada di rentang 20 sampai 40 m/s). Tegangan yang dibutuhkan F = μv² = 0,025 × 900 = 22,5 N. Agar λ = 1 m, atur frekuensi f = v/λ = 30/1 = 30 Hz. Verifikasi dengan mengukur jarak antar dua puncak berdekatan memakai penggaris dan memastikan tepat 1 m.",
+    "rubric": [
+     "Menghitung μ = 0,025 kg/m dengan benar.",
+     "Memilih nilai v dalam rentang 20 sampai 40 m/s.",
+     "Menghitung tegangan F = μv² yang konsisten dengan v.",
+     "Menghitung frekuensi f = v/λ dan menyebut cara ukur verifikasi λ."
+    ]
+   },
+   "e": "Rancangan sah selama v di rentang 20 sampai 40 m/s, F = μv², dan f = v/1."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Superposisi, simpul, dan perut",
+   "q": "Pada gelombang diam, titik yang selalu memiliki simpangan nol disebut simpul.",
+   "a": "B",
+   "e": "Simpul adalah titik interferensi destruktif tetap dengan simpangan selalu nol, sedangkan perut memiliki amplitudo maksimum."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Superposisi, simpul, dan perut",
+   "q": "Apa syarat terjadinya gelombang diam pada tali atau kolom udara?",
+   "o": [
+    [
+     "Satu gelombang berjalan searah dengan amplitudo makin besar",
+     "Gelombang tunggal berjalan terus tanpa membentuk simpul tetap."
+    ],
+    [
+     "Superposisi dua gelombang identik yang merambat berlawanan arah",
+     ""
+    ],
+    [
+     "Dua gelombang berbeda frekuensi yang berjalan searah",
+     "Perbedaan frekuensi menghasilkan pelayangan, bukan gelombang diam stasioner."
+    ],
+    [
+     "Satu gelombang yang berhenti memancar tanpa pantulan",
+     "Gelombang diam membutuhkan gelombang datang dan pantul yang berinterferensi."
+    ]
+   ],
+   "a": "B",
+   "e": "Gelombang diam terbentuk akibat superposisi gelombang datang dan gelombang pantul yang sama frekuensi dan amplitudonya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Superposisi, simpul, dan perut",
+   "q": "Pilih semua pernyataan yang benar mengenai jarak pada gelombang diam.",
+   "o": [
+    [
+     "Jarak dua simpul berdekatan adalah 1λ penuh.",
+     "Satu panjang gelombang penuh mencakup tiga simpul berurutan (dua perut)."
+    ],
+    [
+     "Jarak dua perut berdekatan adalah ½λ.",
+     ""
+    ],
+    [
+     "Jarak satu simpul ke perut terdekat adalah ¼λ.",
+     ""
+    ],
+    [
+     "Jarak dua simpul berdekatan adalah ½λ.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Satu siklus penuh λ terdiri dari jarak 2 × (½λ) antar simpul, sehingga jarak simpul-simpul adalah ½λ dan simpul-perut adalah ¼λ."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Superposisi, simpul, dan perut",
+   "q": "Pada pipa organa tertutup, ujung yang tertutup selalu menjadi perut getaran.",
+   "a": "S",
+   "e": "Di ujung tertutup partikel udara terhalang dinding sehingga tidak bebas bergerak; ujung itu selalu menjadi simpul."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Senar berujung tetap dan pipa terbuka",
+   "q": "Deret perbandingan frekuensi harmonik pada senar gitar (ujung tetap) dan pipa organa terbuka adalah?",
+   "o": [
+    [
+     "1 : 3 : 5 : 7",
+     "Deret bilangan ganjil hanya berlaku untuk pipa organa tertutup satu ujung."
+    ],
+    [
+     "1 : 2 : 4 : 8",
+     "Frekuensi harmonik bertambah linear 1, 2, 3, 4, bukan berlipat dua tiap tingkat."
+    ],
+    [
+     "1 : 4 : 9 : 16",
+     "Frekuensi harmonik tumbuh linear terhadap n, bukan kuadrat n."
+    ],
+    [
+     "1 : 2 : 3 : 4",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Untuk f_n = n v/(2L) dengan n = 1, 2, 3, 4, rasionya selalu 1 : 2 : 3 : 4."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Senar berujung tetap dan pipa terbuka",
+   "q": "Senar sepanjang 0,8 m memiliki cepat rambat gelombang 320 m/s. Berapa frekuensi nada dasarnya dalam Hz?",
+   "a": {
+    "accepted": [
+     "200",
+     "200 Hz"
+    ],
+    "numeric": 200,
+    "tolerance": 0
+   },
+   "e": "f₁ = v/(2L) = 320/(2 × 0,8) = 200 Hz."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Senar berujung tetap dan pipa terbuka",
+   "q": "Pipa organa terbuka sepanjang 0,68 m berada di udara (v = 340 m/s). Berapa frekuensi nada atas pertamanya dalam Hz?",
+   "a": {
+    "accepted": [
+     "500",
+     "500 Hz"
+    ],
+    "numeric": 500,
+    "tolerance": 0
+   },
+   "e": "f₁ = 340/(2 × 0,68) = 250 Hz. Nada atas pertama (n = 2): f₂ = 2 × 250 = 500 Hz."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Senar berujung tetap dan pipa terbuka",
+   "q": "Sebuah suling bambu menyerupai pipa organa terbuka sepanjang 0,425 m (v bunyi = 340 m/s). Berapa frekuensi nada dasarnya?",
+   "o": [
+    [
+     "400 Hz",
+     ""
+    ],
+    [
+     "200 Hz",
+     "Memakai rumus pipa tertutup v/(4L), padahal pipa terbuka memakai v/(2L)."
+    ],
+    [
+     "800 Hz",
+     "Menghitung nada atas pertama f₂ = 2f₁, bukan nada dasar."
+    ],
+    [
+     "1.200 Hz",
+     "Menghitung nada atas kedua f₃ = 3f₁."
+    ]
+   ],
+   "a": "A",
+   "e": "f₁ = v/(2L) = 340/(2 × 0,425) = 340/0,85 = 400 Hz."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Senar berujung tetap dan pipa terbuka",
+   "q": "Dawai rebab sepanjang 0,5 m bergetar membentuk 3 perut (nada atas kedua) dengan frekuensi 660 Hz. Berapa cepat rambat gelombang pada dawai itu?",
+   "o": [
+    [
+     "990 m/s",
+     "Menganggap 3 perut sama dengan 3λ (1,5 m), padahal 3 perut hanya 1,5λ."
+    ],
+    [
+     "330 m/s",
+     "Menganggap panjang dawai 0,5 m sama dengan tepat 1λ, bukan 1,5λ."
+    ],
+    [
+     "220 m/s",
+     ""
+    ],
+    [
+     "110 m/s",
+     "Menghitung λ = L/3 lalu langsung dikalikan f = 660 Hz."
+    ]
+   ],
+   "a": "C",
+   "e": "Tiga perut pada ujung tetap berarti n = 3 → L = 3/2 λ → λ = 2(0,5)/3 = 1/3 m. v = λf = (1/3) × 660 = 220 m/s."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pipa organa tertutup",
+   "q": "Pipa organa tertutup sepanjang 0,85 m di udara (v = 340 m/s) ditiup pada nada atas pertamanya. Berapa frekuensinya dalam Hz?",
+   "a": {
+    "accepted": [
+     "300",
+     "300 Hz"
+    ],
+    "numeric": 300,
+    "tolerance": 0
+   },
+   "e": "Pipa tertutup: f₁ = 340/(4 × 0,85) = 100 Hz. Nada atas pertama (n = 2 → 2n − 1 = 3): f₃ = 3 × 100 = 300 Hz."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pipa organa tertutup",
+   "q": "Berapa panjang pipa organa tertutup (dalam m) yang menghasilkan nada dasar 170 Hz di udara (v = 340 m/s)?",
+   "a": {
+    "accepted": [
+     "0,5",
+     "0.5",
+     "0,5 m",
+     "0.5 m"
+    ],
+    "numeric": 0.5,
+    "tolerance": 0.01
+   },
+   "e": "L = v/(4f₁) = 340/(4 × 170) = 0,5 m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pipa organa tertutup",
+   "q": "Tabung bambu tertutup satu ujung sepanjang 0,25 m ditiup di udara (v = 340 m/s). Berapa frekuensi nada dasarnya?",
+   "o": [
+    [
+     "340 Hz",
+     ""
+    ],
+    [
+     "680 Hz",
+     "Memakai rumus pipa terbuka v/(2L), padahal satu ujung tertutup."
+    ],
+    [
+     "170 Hz",
+     "Membagi dengan 8L, bukan 4L."
+    ],
+    [
+     "1.020 Hz",
+     "Ini nada atas pertama (3f₁), bukan nada dasar."
+    ]
+   ],
+   "a": "A",
+   "e": "f₁ = v/(4L) = 340/(4 × 0,25) = 340/1 = 340 Hz."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pipa organa tertutup",
+   "q": "Nada atas kedua sebuah pipa organa tertutup tercatat 1.000 Hz. Berapa frekuensi nada dasarnya?",
+   "o": [
+    [
+     "333,3 Hz",
+     "Membagi 1.000 dengan 3, mengira nada atas kedua adalah harmonik ke-3."
+    ],
+    [
+     "250 Hz",
+     "Membagi 1.000 dengan 4."
+    ],
+    [
+     "200 Hz",
+     ""
+    ],
+    [
+     "500 Hz",
+     "Membagi 1.000 dengan 2, seperti nada atas pertama pipa terbuka."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada pipa tertutup: nada dasar = f₁, nada atas pertama = 3f₁, nada atas kedua = 5f₁. Jadi f₁ = 1.000/5 = 200 Hz."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Sebuah pipa terbuka dan sebuah pipa tertutup sama panjang di udara yang sama akan memiliki nada dasar yang sama besar.",
+   "a": "S",
+   "e": "Pipa terbuka menghasilkan f₁ = v/(2L), sedangkan pipa tertutup menghasilkan f₁ = v/(4L), tepat separuhnya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Dua resonansi berurutan pada sebuah pipa organa di udara tercatat 240 Hz dan 400 Hz. Jenis pipa apa itu dan berapa frekuensi nada dasarnya?",
+   "o": [
+    [
+     "Pipa terbuka; nada dasar 160 Hz",
+     "Bila nada dasar 160 Hz, harmoniknya 160, 320, 480 Hz, tidak memuat 240 dan 400 Hz."
+    ],
+    [
+     "Pipa tertutup; nada dasar 160 Hz",
+     "Selisih 160 Hz pada pipa tertutup sama dengan 2f₁, sehingga f₁ = 80 Hz, bukan 160 Hz."
+    ],
+    [
+     "Pipa terbuka; nada dasar 80 Hz",
+     "Pipa terbuka berasio 1:2:3 sehingga antara 240 dan 400 Hz harus ada 320 Hz."
+    ],
+    [
+     "Pipa tertutup; nada dasar 80 Hz",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada pipa tertutup, selisih dua harmonik berurutan = 2f₁ = 400 − 240 = 160 Hz → f₁ = 80 Hz (240 = 3f₁, 400 = 5f₁)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Pipa terbuka P (panjang L) dan pipa tertutup Q menghasilkan nada dasar yang sama di udara sama. Berapa panjang pipa Q?",
+   "o": [
+    [
+     "2 L",
+     "Pipa tertutup justru harus lebih pendek untuk menghasilkan nada dasar setara pipa terbuka."
+    ],
+    [
+     "0,5 L",
+     ""
+    ],
+    [
+     "L",
+     "Panjang sama membuat nada dasar pipa tertutup separuh dari pipa terbuka."
+    ],
+    [
+     "0,25 L",
+     "Rasio panjangnya adalah 2L = 4L_Q → L_Q = 0,5L, bukan 0,25L."
+    ]
+   ],
+   "a": "B",
+   "e": "v/(2L) = v/(4L_Q) sehingga 4L_Q = 2L → L_Q = 0,5L."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Pada percobaan tabung resonansi air (kolom udara tertutup satu ujung), resonansi pertama muncul saat tinggi kolom 20 cm dan kedua saat 60 cm. Jika f garpu tala 425 Hz, berapa cepat rambat bunyi di udara?",
+   "o": [
+    [
+     "340 m/s",
+     ""
+    ],
+    [
+     "170 m/s",
+     "Menganggap jarak 40 cm sama dengan ¼λ, padahal jarak dua resonansi berurutan adalah ½λ."
+    ],
+    [
+     "680 m/s",
+     "Menganggap jarak 40 cm sama dengan 1λ penuh."
+    ],
+    [
+     "85 m/s",
+     "Hanya memakai 20 cm × 425 Hz tanpa faktor 4."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih dua resonansi berurutan ½λ = 60 − 20 = 40 cm = 0,4 m → λ = 0,8 m. Maka v = λf = 0,8 × 425 = 340 m/s."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Sebuah senar panjang 0,5 m bergetar dengan nada atas pertama (n = 2). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Panjang gelombang yang terbentuk sama dengan panjang senar 0,5 m.",
+     ""
+    ],
+    [
+     "Terbentuk tepat 3 simpul termasuk kedua penumpu.",
+     ""
+    ],
+    [
+     "Terbentuk tepat 2 perut getaran.",
+     ""
+    ],
+    [
+     "Frekuensinya sama dengan setengah frekuensi nada dasar.",
+     "Nada atas pertama berfrekuensi 2 kali nada dasar, bukan setengahnya."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pada n = 2: L = λ = 0,5 m, dengan susunan S–P–S–P–S (3 simpul, 2 perut) dan f₂ = 2f₁."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Sebuah pipa tertutup panjang 0,425 m ditiup di udara (v = 340 m/s). Pilih semua frekuensi yang dapat beresonansi pada pipa tersebut.",
+   "o": [
+    [
+     "200 Hz (nada dasar).",
+     ""
+    ],
+    [
+     "400 Hz (harmonik genap).",
+     "Pipa organa tertutup hanya menghasilkan harmonik ganjil (1, 3, 5, ...)."
+    ],
+    [
+     "600 Hz (nada atas pertama).",
+     ""
+    ],
+    [
+     "1.000 Hz (nada atas kedua).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "f₁ = 340/(4 × 0,425) = 200 Hz. Harmonik pipa tertutup: 200 Hz, 600 Hz, 1.000 Hz."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Mengapa dua pipa sama panjang 0,85 m di udara yang sama menghasilkan tinggi nada berbeda ketika satu dibiarkan terbuka dan satu lagi ditutup di ujung belakang? Jelaskan dengan posisi simpul-perut dan hitung kedua nada dasarnya (v = 340 m/s).",
+   "a": {
+    "model_answer": "Pipa terbuka memiliki perut di kedua ujung sehingga pada nada dasar panjang pipa menampung ½λ₁ (λ₁ = 2L = 1,7 m), memberi f₁ = 340/1,7 = 200 Hz. Pipa tertutup memiliki satu simpul di ujung tertutup dan satu perut di mulut terbuka, sehingga nada dasarnya hanya menampung ¼λ₁ (λ₁ = 4L = 3,4 m), memberi f₁ = 340/3,4 = 100 Hz. Karena panjang gelombang pipa tertutup dua kali lebih panjang, frekuensinya menjadi separuh.",
+    "rubric": [
+     "Menyebut syarat batas ujung terbuka (perut) dan tertutup (simpul).",
+     "Menulis L = ½λ untuk terbuka dan L = ¼λ untuk tertutup.",
+     "Menghitung 200 Hz untuk pipa terbuka dan 100 Hz untuk pipa tertutup.",
+     "Menyimpulkan bahwa perbedaan panjang gelombang membuat nadanya berbeda."
+    ]
+   },
+   "e": "Ujung pipa menentukan posisi simpul dan perut."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Teknisi instrumen mengusulkan memotong pipa terbuka 1 m menjadi setengahnya agar mendapat nada dasar yang sama dengan pipa tertutup 1 m. Nilai usulan itu.",
+   "o": [
+    [
+     "Benar; panjang lebih pendek menurunkan nada menjadi setengah",
+     "Memendekkan pipa menaikkan frekuensi karena f berbanding terbalik dengan L."
+    ],
+    [
+     "Benar; pipa terbuka 0,5 m setara pipa tertutup 1 m",
+     "Untuk menyamai pipa tertutup 1 m, pipa terbuka justru harus 2 m, bukan 0,5 m."
+    ],
+    [
+     "Keliru; pipa setengah panjang justru bernada dua kali lebih tinggi",
+     ""
+    ],
+    [
+     "Keliru; panjang pipa tidak memengaruhi nada dasar",
+     "Frekuensi bergantung langsung pada 1/L."
+    ]
+   ],
+   "a": "C",
+   "e": "Pipa tertutup 1 m punya λ₁ = 4 m. Pipa terbuka harus punya 2L = 4 m → L = 2 m, bukan 0,5 m."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Untuk menyamakan nada dasar senar (ujung tetap, L = 0,5 m, v = 200 m/s, f₁ = 200 Hz) dengan pipa organa di udara (v = 340 m/s), pilih semua rancangan pipa yang benar.",
+   "o": [
+    [
+     "Pipa organa tertutup sepanjang 0,425 m.",
+     ""
+    ],
+    [
+     "Pipa organa terbuka sepanjang 0,85 m.",
+     ""
+    ],
+    [
+     "Pipa organa terbuka sepanjang 0,425 m.",
+     "Ini menghasilkan 400 Hz, dua kali terlalu tinggi."
+    ],
+    [
+     "Pipa organa tertutup sepanjang 0,85 m.",
+     "Ini menghasilkan 100 Hz, setengah terlalu rendah."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Target f₁ = 200 Hz. Terbuka: L = 340/(2 × 200) = 0,85 m. Tertutup: L = 340/(4 × 200) = 0,425 m."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Sebuah laporan menyebut bahwa pipa organa tertutup memiliki nada dasar 120 Hz dan nada atas pertama 240 Hz. Evaluasi apakah laporan itu masuk akal secara fisika dan jelaskan koreksinya.",
+   "a": {
+    "model_answer": "Laporan itu tidak masuk akal untuk pipa organa tertutup. Pipa tertutup hanya menghasilkan harmonik ganjil (1 : 3 : 5), sehingga jika nada dasarnya 120 Hz, nada atas pertamanya seharusnya 3 × 120 = 360 Hz, bukan 240 Hz. Sebaliknya, frekuensi 120 Hz dan 240 Hz (rasio 1 : 2) merupakan ciri pipa organa terbuka atau senar berujung tetap.",
+    "rubric": [
+     "Menyatakan deret harmonik pipa tertutup hanya ganjil (1 : 3 : 5).",
+     "Menghitung nada atas pertama yang benar yaitu 360 Hz.",
+     "Mengidentifikasi bahwa rasio 120 : 240 = 1 : 2 adalah pipa terbuka atau senar.",
+     "Menyimpulkan laporan keliru dengan alasan yang jelas."
+    ]
+   },
+   "e": "Rasio frekuensi langsung mengungkap jenis ujung pipa."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Perbandingan dan analisis resonansi",
+   "q": "Rancang sepasang alat uji resonansi nada dasar 340 Hz untuk ruang praktikum (v bunyi = 340 m/s). Tersedia senar bertegangan 64 N dengan rapat massa 0,0025 kg/m, serta bahan pipa terbuka dan tertutup. Tentukan panjang senar, panjang pipa terbuka, atau panjang pipa tertutup yang sesuai (sebutkan dua pilihan pipa dan satu yang paling hemat ruang).",
+   "a": {
+    "model_answer": "Pertama hitung cepat rambat senar: v = √(64/0,0025) = √25.600 = 160 m/s. Agar nada dasar senar 340 Hz: L_senar = v/(2f₁) = 160/(2 × 340) = 160/680 ≈ 0,235 m (23,5 cm). Untuk pipa di udara (v = 340 m/s): pipa terbuka butuh L = 340/(2 × 340) = 0,5 m; pipa tertutup butuh L = 340/(4 × 340) = 0,25 m. Pilihan paling hemat ruang adalah pipa tertutup 0,25 m karena panjangnya setengah dari pipa terbuka.",
+    "rubric": [
+     "Menghitung cepat rambat senar 160 m/s dengan benar.",
+     "Menghitung panjang senar sekitar 0,235 m untuk f₁ = 340 Hz.",
+     "Menghitung panjang pipa terbuka 0,5 m dan pipa tertutup 0,25 m.",
+     "Memilih pipa tertutup 0,25 m sebagai rancangan paling hemat ruang."
+    ]
+   },
+   "e": "Pipa tertutup selalu menghemat setengah panjang pipa terbuka pada nada dasar sama."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Intensitas dan taraf intensitas bunyi",
+   "q": "Ambang dengar telinga normal manusia dinyatakan sebagai I₀ = 10⁻¹² W/m².",
+   "a": "B",
+   "e": "Nilai I₀ = 10⁻¹² W/m² menjadi acuan nol desibel (0 dB) pada rumus TI = 10 log(I/I₀)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Intensitas dan taraf intensitas bunyi",
+   "q": "Mengapa taraf intensitas bunyi dinyatakan dalam skala logaritmik desibel (dB)?",
+   "o": [
+    [
+     "Karena kecepatan bunyi selalu berubah terhadap logaritma suhu",
+     "Cepat rambat bunyi di udara tidak berubah secara logaritmik terhadap intensitas."
+    ],
+    [
+     "Karena rentang intensitas yang didengar telinga sangat lebar",
+     ""
+    ],
+    [
+     "Agar dua sumber 50 dB mudah dijumlahkan menjadi 100 dB",
+     "Justru karena logaritmik, 50 dB + 50 dB bukan 100 dB melainkan sekitar 53 dB."
+    ],
+    [
+     "Karena satuan W/m² tidak dapat diukur dengan alat fisika",
+     "Intensitas W/m² dapat dihitung langsung dari daya dibagi luas bola."
+    ]
+   ],
+   "a": "B",
+   "e": "Telinga manusia merespons intensitas dari 10⁻¹² sampai 1 W/m² secara mendekati logaritmik, sehingga skala dB lebih ringkas."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Intensitas dan taraf intensitas bunyi",
+   "q": "Pilih semua pernyataan yang benar mengenai intensitas bunyi dari sumber titik di ruang terbuka.",
+   "o": [
+    [
+     "Intensitas berbanding terbalik dengan kuadrat jarak dari sumber.",
+     ""
+    ],
+    [
+     "Jika jarak menjadi 10 kali lipat, taraf intensitas turun 20 dB.",
+     ""
+    ],
+    [
+     "Jika jarak menjadi 2 kali lipat, intensitas menjadi seperempat semula.",
+     ""
+    ],
+    [
+     "Jika jarak menjadi 2 kali lipat, taraf intensitas langsung turun menjadi setengah.",
+     "Penurunan taraf intensitas bersifat selisih logaritmik (−6 dB), bukan dibagi dua."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "I = P/(4πr²) memberi hukum kuadrat terbalik dan TI₂ = TI₁ − 20 log(r₂/r₁)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Intensitas dan taraf intensitas bunyi",
+   "q": "Dua peluit identik yang masing-masing menghasilkan 50 dB akan menghasilkan tepat 100 dB bila ditiup bersamaan di tempat yang sama.",
+   "a": "S",
+   "e": "Skala dB bersifat logaritmik. Dua sumber identik hanya menambah 10 log 2 ≈ 3 dB sehingga menjadi sekitar 53 dB."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan taraf intensitas",
+   "q": "Sebuah bunyi memiliki intensitas 10⁻⁵ W/m². Jika I₀ = 10⁻¹² W/m², berapa taraf intensitasnya dalam dB?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 dB"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "TI = 10 log(10⁻⁵/10⁻¹²) = 10 log(10⁷) = 70 dB."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan taraf intensitas",
+   "q": "Satu mesin jahit di konveksi menghasilkan 58 dB. Jika 10 mesin identik menyala bersama pada jarak sama, berapa taraf intensitasnya dalam dB?",
+   "a": {
+    "accepted": [
+     "68",
+     "68 dB"
+    ],
+    "numeric": 68,
+    "tolerance": 0.01
+   },
+   "e": "TI₁₀ = 58 + 10 log(10) = 58 + 10 = 68 dB."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan taraf intensitas",
+   "q": "Pada jarak 4 m dari toa mushola, taraf intensitas terbaca 82 dB. Berapa taraf intensitasnya pada jarak 40 m dalam dB?",
+   "a": {
+    "accepted": [
+     "62",
+     "62 dB"
+    ],
+    "numeric": 62,
+    "tolerance": 0.01
+   },
+   "e": "TI₂ = 82 − 20 log(40/4) = 82 − 20 = 62 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan taraf intensitas",
+   "q": "Satu pengeras suara panggung memiliki taraf intensitas 62 dB. Berapa taraf intensitas 100 pengeras suara identik yang menyala bersamaan?",
+   "o": [
+    [
+     "6.200 dB",
+     "Mengalikan angka desibel secara linear dengan 100."
+    ],
+    [
+     "72 dB",
+     "Hanya menambahkan 10 dB untuk 10 sumber, bukan 20 dB untuk 100 sumber."
+    ],
+    [
+     "64 dB",
+     "Hanya menambahkan log(100) = 2 tanpa mengalikan faktor 10."
+    ],
+    [
+     "82 dB",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "TI = 62 + 10 log(100) = 62 + 20 = 82 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan taraf intensitas",
+   "q": "Taraf intensitas di jarak 2 m dari pompa air desa adalah 74 dB. Berapa taraf intensitas di jarak 20 m (tanpa pantulan)?",
+   "o": [
+    [
+     "54 dB",
+     ""
+    ],
+    [
+     "64 dB",
+     "Memakai −10 log(r₂/r₁), lupa bahwa intensitas berkurang sebagai 1/r²."
+    ],
+    [
+     "94 dB",
+     "Tanda logaritma tertukar ditambah, padahal makin jauh bunyi makin lemah."
+    ],
+    [
+     "7,4 dB",
+     "Membagi angka desibel dengan perbandingan jarak 10 secara linear."
+    ]
+   ],
+   "a": "A",
+   "e": "TI₂ = 74 − 20 log(20/2) = 74 − 20 = 54 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Efek Doppler",
+   "q": "Saat ambulans bergerak mendekati pendengar yang diam, apa yang terjadi pada panjang gelombang dan frekuensi bunyi di posisi pendengar?",
+   "o": [
+    [
+     "Panjang gelombang memanjang sehingga frekuensi turun",
+     "Ini terjadi saat sumber menjauh, bukan mendekat."
+    ],
+    [
+     "Keduanya tetap karena cepat rambat bunyi tetap",
+     "Meski cepat rambat di udara tetap, muka gelombang merapat di depan sumber bergerak."
+    ],
+    [
+     "Panjang gelombang memendek sehingga frekuensi terdengar naik",
+     ""
+    ],
+    [
+     "Cepat rambat bunyi di udara menjadi dua kali lebih cepat",
+     "Cepat rambat bunyi ditentukan sifat udara, bukan kelajuan ambulans."
+    ]
+   ],
+   "a": "C",
+   "e": "Gerak sumber mendekat merapatkan muka gelombang di depannya sehingga λ′ memendek dan f_p naik."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Efek Doppler",
+   "q": "Mobil polisi bersirene 640 Hz mendekati pendengar diam dengan kelajuan 20 m/s (v bunyi = 340 m/s). Berapa frekuensi terdengar dalam Hz?",
+   "a": {
+    "accepted": [
+     "680",
+     "680 Hz"
+    ],
+    "numeric": 680,
+    "tolerance": 0
+   },
+   "e": "f_p = 640 × 340/(340 − 20) = 640 × 340/320 = 680 Hz."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efek Doppler",
+   "q": "Kereta membunyikan klakson 450 Hz sambil menjauhi penjaga palang yang diam dengan kelajuan 20 m/s (v bunyi = 340 m/s). Berapa frekuensi yang terdengar?",
+   "o": [
+    [
+     "478,1 Hz",
+     "Salah tanda pada penyebut: memakai 340 − 20 seperti kereta mendekat."
+    ],
+    [
+     "425 Hz",
+     ""
+    ],
+    [
+     "430 Hz",
+     "Langsung mengurangi 20 dari 450 tanpa rumus perbandingan kecepatan."
+    ],
+    [
+     "423,5 Hz",
+     "Rumus terbalik menjadi (v − v_s)/v, bukan v/(v + v_s)."
+    ]
+   ],
+   "a": "B",
+   "e": "Sumber menjauh: f_p = 450 × 340/(340 + 20) = 450 × 340/360 = 425 Hz."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efek Doppler",
+   "q": "Pengendara sepeda melaju 17 m/s menjauhi bel sekolah yang diam berfrekuensi 400 Hz (v bunyi = 340 m/s). Berapa frekuensi yang terdengar?",
+   "o": [
+    [
+     "420 Hz",
+     "Salah tanda di pembilang: memakai 340 + 17 seperti mendekati bel."
+    ],
+    [
+     "383 Hz",
+     "Mengurangi langsung 17 dari 400 tanpa rumus Doppler."
+    ],
+    [
+     "421,1 Hz",
+     "Memakai rumus sumber mendekat v/(v − v_p), bukan pendengar menjauh (v − v_p)/v."
+    ],
+    [
+     "380 Hz",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pendengar menjauh: f_p = 400 × (340 − 17)/340 = 400 × 323/340 = 380 Hz."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Pada efek Doppler, sumber yang bergerak mendekati pendengar diam selalu memberi frekuensi lebih tinggi dibanding sumber yang diam.",
+   "a": "B",
+   "e": "Karena v − v_s < v, rasio v/(v − v_s) > 1 sehingga f_p > f_s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Data alat ukur dB di ruang terbuka: jarak 1 m = 90 dB; jarak 10 m = 70 dB; jarak 100 m = 50 dB. Berapa perkiraan taraf intensitas pada jarak 1 km?",
+   "o": [
+    [
+     "30 dB",
+     ""
+    ],
+    [
+     "40 dB",
+     "Hanya mengurangi 10 dB padahal jarak bertambah 10 kali lipat."
+    ],
+    [
+     "5 dB",
+     "Membagi angka 50 dB dengan 10 secara linear."
+    ],
+    [
+     "10 dB",
+     "Mengurangi 40 dB seperti jarak bertambah 100 kali, padahal dari 100 m ke 1.000 m hanya 10 kali."
+    ]
+   ],
+   "a": "A",
+   "e": "Setiap kelipatan jarak 10× menurunkan TI sebesar 20 dB. Dari 100 m ke 1.000 m (10×): 50 − 20 = 30 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Seorang pekerja UMKM mendengar bising 85 dB saat 100 mesin sejenis menyala. Jika ia hanya menyalakan 1 mesin saja pada jarak yang sama, berapa taraf intensitasnya?",
+   "o": [
+    [
+     "0,85 dB",
+     "Membagi 85 dB dengan 100 secara linear."
+    ],
+    [
+     "75 dB",
+     "Hanya mengurangi 10 dB (untuk faktor 10), bukan 20 dB (untuk faktor 100)."
+    ],
+    [
+     "65 dB",
+     ""
+    ],
+    [
+     "105 dB",
+     "Menambahkan 20 dB padahal jumlah sumber dikurangi."
+    ]
+   ],
+   "a": "C",
+   "e": "TI₁ = TI₁₀₀ − 10 log(100) = 85 − 20 = 65 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Mobil pemadam kebakaran bersirene 760 Hz melaju 40 m/s mendekati pengendara motor yang juga melaju 20 m/s mendekati mobil itu (v bunyi = 340 m/s). Berapa frekuensi yang didengar pengendara motor?",
+   "o": [
+    [
+     "810,7 Hz",
+     "Salah tanda pembilang: memakai 340 − 20, bukan 340 + 20."
+    ],
+    [
+     "912 Hz",
+     ""
+    ],
+    [
+     "720 Hz",
+     "Salah tanda penyebut: memakai 340 + 40, bukan 340 − 40."
+    ],
+    [
+     "861,3 Hz",
+     "Kelajuan pengendara motor v_p = 20 m/s diabaikan."
+    ]
+   ],
+   "a": "B",
+   "e": "Saling mendekat: f_p = 760 × (340 + 20)/(340 − 40) = 760 × 360/300 = 912 Hz."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Dua sumber bunyi identik masing-masing berintensitas 10⁻⁶ W/m² dibunyikan bersama. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Taraf intensitas satu sumber adalah 60 dB.",
+     ""
+    ],
+    [
+     "Intensitas total kedua sumber menjadi 2 × 10⁻⁶ W/m².",
+     ""
+    ],
+    [
+     "Taraf intensitas total menjadi 120 dB.",
+     "Yang digandakan adalah intensitas I, bukan angka desibel."
+    ],
+    [
+     "Taraf intensitas total naik sekitar 3 dB menjadi 63 dB.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "I_tot = 2 × 10⁻⁶ W/m² memberi TI ≈ 60 + 10 log 2 ≈ 63 dB."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Pilih semua situasi di mana frekuensi terdengar f_p lebih rendah dari frekuensi sumber f_s (v bunyi = 340 m/s).",
+   "o": [
+    [
+     "Sumber bergerak menjauhi pendengar yang diam.",
+     ""
+    ],
+    [
+     "Sumber dan pendengar saling menjauh.",
+     ""
+    ],
+    [
+     "Sumber bergerak mendekati pendengar yang diam.",
+     "Mendekat merapatkan muka gelombang sehingga f_p lebih tinggi."
+    ],
+    [
+     "Pendengar bergerak menjauhi sumber yang diam.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Setiap gerak saling menjauh memperkecil pembilang atau memperbesar penyebut sehingga f_p < f_s."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Di panggung acara sekolah, panitia mengira 4 pengeras suara identik yang masing-masing 60 dB akan menghasilkan 240 dB. Evaluasi klaim itu dengan perhitungan yang benar (gunakan log 2 ≈ 0,3).",
+   "a": {
+    "model_answer": "Klaim 240 dB sangat keliru karena taraf intensitas memakai skala logaritmik, bukan penjumlahan linear. Intensitas memang menjadi 4 kali lipat, tetapi taraf intensitas dihitung TI = TI₁ + 10 log(n) = 60 + 10 log(4). Karena log(4) = 2 log(2) ≈ 0,6, diperoleh TI = 60 + 6 = 66 dB. Angka 240 dB secara fisis setara daya ledakan luar biasa yang tidak masuk akal untuk empat pengeras suara.",
+    "rubric": [
+     "Menyatakan dB tidak boleh dijumlahkan atau dikalikan secara linear.",
+     "Menulis rumus TI_n = TI₁ + 10 log(n).",
+     "Menghitung 60 + 10 log(4) ≈ 66 dB dengan langkah yang benar.",
+     "Menyimpulkan klaim 240 dB keliru secara jelas."
+    ]
+   },
+   "e": "Empat sumber identik menambah sekitar 6 dB."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Dua siswa menghitung frekuensi ambulans 500 Hz yang mendekat 20 m/s ke pendengar diam (v = 340 m/s). Siswa A menulis 531,3 Hz, siswa B menulis 472,2 Hz. Mana yang tepat?",
+   "o": [
+    [
+     "Siswa B benar karena sumber mendekat memakai penyebut v + v_s = 360 m/s",
+     "Penyebut v + v_s dipakai saat sumber menjauh, bukan mendekat."
+    ],
+    [
+     "Keduanya salah karena seharusnya 500 + 20 = 520 Hz",
+     "Efek Doppler memakai perbandingan kecepatan, bukan penjumlahan langsung."
+    ],
+    [
+     "Keduanya benar bergantung arah angin nol atau tidak",
+     "Pada udara diam, hanya satu jawaban yang benar yaitu 531,3 Hz."
+    ],
+    [
+     "Siswa A benar karena sumber mendekat memakai penyebut v − v_s = 320 m/s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "500 × 340/(340 − 20) = 531,25 Hz ≈ 531,3 Hz. Hasil siswa B (472,2 Hz) adalah kasus menjauh."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Warga dekat bengkel las mengeluh bising 80 dB pada jarak 5 m. Jika batas nyaman adalah 60 dB, pilih semua tindakan yang berhasil menurunkan kebisingan sampai batas nyaman (di ruang terbuka).",
+   "o": [
+    [
+     "Memindahkan bengkel atau posisi ukur ke jarak minimal 50 m.",
+     ""
+    ],
+    [
+     "Mengurangi jumlah mesin identik yang menyala bersamaan menjadi seperseratusnya (jika awalnya 100 mesin).",
+     ""
+    ],
+    [
+     "Mengurangi jumlah mesin dari 100 menjadi 50 mesin saja.",
+     "Mengurangi setengah hanya menurunkan sekitar 3 dB menjadi 77 dB."
+    ],
+    [
+     "Memindahkan posisi ukur menjadi 10 m saja.",
+     "Jarak 2× hanya menurunkan sekitar 6 dB menjadi 74 dB."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Untuk turun 20 dB: jarak harus 10× (5 m → 50 m) atau jumlah sumber menjadi 1/100."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Sebuah laporan pengukuran sirene menulis: f_s = 680 Hz, sumber diam, pendengar mendekat 20 m/s, v = 340 m/s, hasil f_p = 640 Hz. Evaluasi kekeliruan laporan itu dan tentukan nilai f_p yang benar.",
+   "a": {
+    "model_answer": "Secara logika fisis, pendengar yang bergerak mendekati sumber bunyi harus memotong lebih banyak muka gelombang tiap detik, sehingga frekuensi yang terdengar wajib lebih tinggi dari 680 Hz. Laporan menulis 640 Hz karena menukar tanda di pembilang menjadi (v − v_p) = 320 m/s (680 × 320/340 = 640 Hz). Perhitungan yang benar adalah f_p = 680 × (340 + 20)/340 = 680 × 360/340 = 720 Hz.",
+    "rubric": [
+     "Menyatakan pendengar mendekat harus mendengar frekuensi lebih tinggi dari 680 Hz.",
+     "Mengidentifikasi kesalahan tanda minus pada pembilang.",
+     "Menghitung nilai yang benar 720 Hz.",
+     "Menyimpulkan laporan keliru."
+    ]
+   },
+   "e": "Tanda pembilang Doppler adalah + bila pendengar mendekat."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan evaluasi kasus bunyi",
+   "q": "Rancang tata letak pengeras suara lapangan sekolah: satu pengeras menghasilkan 70 dB pada jarak 2 m. Jika panitia menginginkan taraf intensitas paling banyak 60 dB di gerbang sekolah sekaligus tidak lebih dari 80 dB di jarak 2 m saat beberapa pengeras identik digabung, tentukan jumlah maksimum pengeras identik dan jarak minimum gerbang dari pengeras.",
+   "a": {
+    "model_answer": "Agar di jarak 2 m taraf intensitas tidak melebihi 80 dB (tambahan maksimal 10 dB): 10 log(n) ≤ 10 → log(n) ≤ 1 → n ≤ 10. Jadi jumlah maksimum adalah 10 pengeras identik. Dengan 10 pengeras, taraf intensitas di 2 m tepat 80 dB. Agar di gerbang turun menjadi maksimal 60 dB (turun 20 dB): 20 log(r/2) ≥ 20 → log(r/2) ≥ 1 → r/2 ≥ 10 → r ≥ 20 m. Jadi gerbang harus berjarak minimal 20 m dari pengeras suara.",
+    "rubric": [
+     "Menentukan jumlah maksimum 10 pengeras identik dari batas +10 dB.",
+     "Menghitung taraf intensitas gabungan di jarak 2 m sebesar 80 dB.",
+     "Menghitung jarak minimum gerbang 20 m dari penurunan 20 dB.",
+     "Menyajikan rancangan utuh yang memenuhi kedua batas sekaligus."
+    ]
+   },
+   "e": "Aturan praktis: ×10 sumber = +10 dB; ×10 jarak = −20 dB."
+  }
+ ]
+}

@@ -1,0 +1,1619 @@
+{
+ "module": "S12-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Fluks magnetik dan konsep dasar",
+   "q": "Satuan SI untuk fluks magnetik adalah weber (Wb).",
+   "a": "B",
+   "e": "Fluks magnetik Φ = B A cos θ memiliki satuan T·m², yang diberi nama weber (Wb)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Fluks magnetik dan konsep dasar",
+   "q": "Dalam rumus fluks magnetik Φ = B A cos θ, terhadap garis apakah sudut θ diukur?",
+   "o": [
+    [
+     "Garis normal yang tegak lurus bidang kumparan",
+     ""
+    ],
+    [
+     "Permukaan bidang kumparan secara langsung",
+     "Jika sudut diukur dari bidang kumparan, rumus yang cocok memakai sin θ, bukan cos θ."
+    ],
+    [
+     "Arah arus listrik yang mengalir di kumparan",
+     "Fluks magnetik ditentukan orientasi bidang terhadap medan, bahkan sebelum arus mengalir."
+    ],
+    [
+     "Garis vertikal ruangan terhadap lantai laboratorium",
+     "Medan magnet dapat mengarah miring atau mendatar sehingga acuan sudutnya tetap normal bidang."
+    ]
+   ],
+   "a": "A",
+   "e": "Garis normal tegak lurus bidang kumparan. Saat medan sejajar normal, θ = 0° dan fluks mencapai nilai maksimum B A."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Fluks magnetik dan konsep dasar",
+   "q": "Tiga kegiatan dilakukan di ruang lab sekolah: (1) magnet kuat dibiarkan diam di dalam kumparan; (2) magnet digerakkan keluar; (3) kumparan diputar di dekat magnet diam. Kegiatan mana yang menghasilkan GGL induksi?",
+   "o": [
+    [
+     "Kegiatan 1 saja",
+     "Saat magnet diam di dalam kumparan, tidak ada perubahan fluks sehingga GGL bernilai nol."
+    ],
+    [
+     "Kegiatan 2 dan 3",
+     ""
+    ],
+    [
+     "Kegiatan 1 dan 2 saja",
+     "Kegiatan 1 tidak mengubah fluks, sedangkan memutar kumparan pada kegiatan 3 justru mengubah sudut θ."
+    ],
+    [
+     "Ketiganya tidak menghasilkan GGL",
+     "Selama fluks berubah karena gerak magnet atau putaran sudut, GGL induksi pasti muncul."
+    ]
+   ],
+   "a": "B",
+   "e": "Hukum Faraday mensyaratkan perubahan fluks (ΔΦ ≠ 0). Menggerakkan magnet atau memutar kumparan sama-sama mengubah fluks."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Fluks magnetik dan konsep dasar",
+   "q": "Pilih semua cara yang dapat mengubah fluks magnetik yang menembus sebuah kumparan.",
+   "o": [
+    [
+     "Mengubah kuat medan magnet B di sekitar kumparan.",
+     ""
+    ],
+    [
+     "Mengubah luas bidang efektif A kumparan di dalam medan.",
+     ""
+    ],
+    [
+     "Membiarkan kumparan diam dalam medan magnet kuat yang konstan.",
+     "Bila B, A, dan θ tetap konstan, fluksnya tidak berubah sehingga ΔΦ = 0."
+    ],
+    [
+     "Memutar kumparan sehingga sudut θ terhadap garis normal berubah.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Karena Φ = B A cos θ, perubahan pada salah satu faktor B, A, atau θ akan mengubah fluks."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Fluks magnetik dan konsep dasar",
+   "q": "GGL induksi dilambangkan dengan ε supaya tidak tertukar dengan lambang E untuk kuat medan listrik.",
+   "a": "B",
+   "e": "Pada S12-01, E melambangkan medan listrik (V/m). Pada induksi elektromagnetik dipakai ε untuk GGL induksi (V)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Medan magnet 0,30 T menembus tegak lurus bidang kumparan seluas 0,04 m² (θ = 0°). Berapa fluks magnetiknya dalam satuan mWb?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 mWb"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "Φ = B A cos 0° = 0,30 T × 0,04 m² × 1 = 0,012 Wb = 12 mWb."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Kumparan 100 lilitan mengalami kenaikan fluks dari 0,003 Wb menjadi 0,009 Wb dalam 0,15 s. Berapa besar GGL induksi rata-ratanya dalam volt?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 V",
+     "4,0 V"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "ΔΦ = 0,009 − 0,003 = 0,006 Wb. |ε| = 100 × 0,006 / 0,15 = 4 V."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Bingkai kawat 50 lilitan seluas 200 cm² ditembus medan 0,50 T yang membentuk sudut 60° terhadap garis normal (cos 60° = 0,50). Bila medan menghilang menjadi 0 dalam 0,10 s, berapa besar GGL induksi rata-ratanya dalam volt?",
+   "a": {
+    "accepted": [
+     "2,5",
+     "2.5",
+     "2,5 V"
+    ],
+    "numeric": 2.5,
+    "tolerance": 0.005
+   },
+   "e": "A = 200 cm² = 0,02 m². Φ₁ = 0,50 × 0,02 × 0,50 = 0,005 Wb. |ε| = 50 × 0,005 / 0,10 = 2,5 V."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Sebuah solenoida tipis 400 lilitan menghasilkan GGL rata-rata 8 V saat fluks berubah dalam 0,25 s. Berapa besar perubahan fluks |ΔΦ| dalam mWb?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 mWb"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "|ΔΦ| = |ε| × Δt / N = 8 × 0,25 / 400 = 0,005 Wb = 5 mWb."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Sebuah kawat persegi berluas 0,05 m² berada dalam medan magnet 0,60 T dengan sudut 53° terhadap garis normal (cos 53° = 0,60; sin 53° = 0,80). Berapa fluks magnetiknya?",
+   "o": [
+    [
+     "24 mWb",
+     "Nilai 0,60 × 0,05 dikalikan sin 53° (0,80), padahal sudut 53° sudah diukur terhadap garis normal."
+    ],
+    [
+     "30 mWb",
+     "Faktor sudut cos 53° belum ikut dikalikan sehingga dihitung seolah medan tegak lurus bidang."
+    ],
+    [
+     "18 mWb",
+     ""
+    ],
+    [
+     "50 mWb",
+     "Hasil kali B × A dibagi 0,60 bukannya dikalikan. Fluks tidak bisa lebih besar dari nilai maksimum 30 mWb."
+    ]
+   ],
+   "a": "C",
+   "e": "Φ = B A cos 53° = 0,60 T × 0,05 m² × 0,60 = 0,018 Wb = 18 mWb."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Fluks magnetik pada kumparan 300 lilitan turun dari 15 mWb menjadi 3 mWb dalam waktu 0,60 s. Berapa besar GGL induksi rata-ratanya?",
+   "o": [
+    [
+     "7,5 V",
+     "Fluks awal 15 mWb langsung dipakai sebagai ΔΦ tanpa dikurangi fluks akhir 3 mWb."
+    ],
+    [
+     "1,5 V",
+     "Angka 3 mWb dipakai sebagai ΔΦ, bukan selisih 15 − 3 = 12 mWb."
+    ],
+    [
+     "0,02 V",
+     "Faktor jumlah lilitan N = 300 belum dikalikan ke laju perubahan fluks 0,02 Wb/s."
+    ],
+    [
+     "6,0 V",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "|ΔΦ| = 15 mWb − 3 mWb = 12 mWb = 0,012 Wb. |ε| = 300 × 0,012 / 0,60 = 6,0 V."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Fluks pada kumparan 20 lilitan berubah mengikuti Φ(t) = 0,03 t² + 0,04 t (Wb, t dalam s). Berapa besar GGL induksi saat t = 3 s?",
+   "o": [
+    [
+     "4,4 V",
+     ""
+    ],
+    [
+     "7,8 V",
+     "Yang dimasukkan adalah nilai fluks Φ(3) = 0,39 Wb dikali 20, bukan turunannya dΦ/dt."
+    ],
+    [
+     "0,22 V",
+     "Turunan dΦ/dt = 0,22 Wb/s sudah tepat, tetapi belum dikalikan 20 lilitan."
+    ],
+    [
+     "2,6 V",
+     "Turunan suku 0,03 t² salah ditulis 0,03 t sehingga koefisien 2 terlewat."
+    ]
+   ],
+   "a": "A",
+   "e": "dΦ/dt = 0,06 t + 0,04. Pada t = 3 s, dΦ/dt = 0,22 Wb/s. |ε| = 20 × 0,22 = 4,4 V."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung fluks dan GGL induksi",
+   "q": "Kumparan seluas 0,02 m² berputar dari posisi bidang tegak lurus medan (θ = 0°) ke posisi sudut θ = 60° terhadap normal dalam 0,05 s. Bila B = 0,50 T dan N = 80 lilitan, berapa besar GGL induksi rata-ratanya?",
+   "o": [
+    [
+     "16,0 V",
+     "Perubahan cos θ dianggap 1 ke 0 sehingga ΔΦ dihitung 0,010 Wb, bukan 0,005 Wb."
+    ],
+    [
+     "8,0 V",
+     ""
+    ],
+    [
+     "0,10 V",
+     "Laju perubahan fluks 0,10 Wb/s belum dikalikan 80 lilitan."
+    ],
+    [
+     "2,1 V",
+     "Dipakai sin 60° ≈ 0,87 bukan cos 60° = 0,50 sehingga selisihnya hanya 0,13 bukan 0,50."
+    ]
+   ],
+   "a": "B",
+   "e": "Φ₁ = 0,50 × 0,02 × 1 = 0,010 Wb; Φ₂ = 0,50 × 0,02 × 0,50 = 0,005 Wb. |ε| = 80 × 0,005 / 0,05 = 8,0 V."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Sebuah sensor kartu tol (RFID) berisi kumparan datar tipis. Ketika kartu ditempelkan cepat dibanding lambat pada lintasan yang sama, mana pernyataan yang sesuai data fisika?",
+   "o": [
+    [
+     "Pulsa tegangan tetap sama karena chip di dalam kartu tidak berubah",
+     "Perubahan fluks memang sama, tetapi waktu tempuh Δt lebih singkat membuat laju ΔΦ/Δt naik."
+    ],
+    [
+     "Pulsa tegangan lebih tinggi saat kartu digerakkan lambat",
+     "Gerak lambat memperbesar penyebut Δt sehingga nilai |ε| justru mengecil."
+    ],
+    [
+     "Pulsa tegangan puncak lebih tinggi saat kartu digerakkan cepat",
+     ""
+    ],
+    [
+     "Tidak muncul tegangan karena kartu terbuat dari plastik berlapis",
+     "Di dalam kartu plastik tertanam kumparan tembaga halus yang menangkap perubahan fluks."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena ΔΦ sama, |ε| berbanding terbalik dengan Δt. Menempelkan lebih cepat memperbesar tegangan induksi sesaat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Grafik Φ(t) untuk kumparan 50 lilitan naik lurus dari 0 menjadi 0,016 Wb dalam 0,40 s (tahap I), tetap di 0,016 Wb selama 0,20 s (tahap II), lalu turun lurus ke 0 dalam 0,10 s (tahap III). Perbandingan besar GGL induksi tahap I, II, dan III adalah ...",
+   "o": [
+    [
+     "4 V : 4 V : 4 V",
+     "Kemiringan grafik berbeda pada tiap tahap dan tahap datar memberi GGL nol."
+    ],
+    [
+     "2 V : 8 V : 8 V",
+     "Bagian grafik yang datar (tahap II) memiliki ΔΦ = 0 sehingga GGL bernilai nol."
+    ],
+    [
+     "0,04 V : 0 V : 0,16 V",
+     "Ketiga laju perubahan fluks belum dikalikan jumlah lilitan N = 50."
+    ],
+    [
+     "2 V : 0 V : 8 V",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tahap I: 50 × 0,016 / 0,40 = 2 V. Tahap II: 0 V. Tahap III: 50 × 0,016 / 0,10 = 8 V."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Empat kumparan diuji dengan ΔΦ yang sama (0,004 Wb): P (100 lilitan; 0,20 s), Q (200 lilitan; 0,50 s), R (150 lilitan; 0,15 s), dan S (50 lilitan; 0,04 s). Kumparan mana yang menghasilkan GGL induksi terbesar?",
+   "o": [
+    [
+     "Kumparan S",
+     ""
+    ],
+    [
+     "Kumparan P",
+     "Besar GGL P adalah 2,0 V karena N/Δt = 500 s⁻¹."
+    ],
+    [
+     "Kumparan Q",
+     "Meski lilitannya paling banyak, waktunya lama sehingga GGL Q hanya 1,6 V."
+    ],
+    [
+     "Kumparan R",
+     "Besar GGL R adalah 4,0 V karena N/Δt = 1.000 s⁻¹, masih kalah dari S."
+    ]
+   ],
+   "a": "A",
+   "e": "Bandingkan N/Δt: P = 500 (2,0 V), Q = 400 (1,6 V), R = 1.000 (4,0 V), S = 1.250 (5,0 V). Terbesar adalah S."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Dalam uji alat peraga di lab fisika sekolah, sebuah kumparan berada pada medan seragam yang mengarah lurus ke atas (θ diukur dari normal). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Saat bidang kumparan mendatar, fluksnya maksimum.",
+     ""
+    ],
+    [
+     "Saat bidang kumparan mendatar, sudut θ terhadap garis normal adalah 90°.",
+     "Bidang mendatar memiliki garis normal tegak vertikal, jadi sejajar medan (θ = 0°)."
+    ],
+    [
+     "Saat bidang kumparan tegak vertikal, fluksnya nol.",
+     ""
+    ],
+    [
+     "Memutar kumparan dari mendatar ke sudut 30° terhadap bidang berarti θ = 60° terhadap normal.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Garis normal selalu tegak lurus bidang. Jadi bidang mendatar memiliki normal vertikal (θ = 0°), dan sudut 30° terhadap bidang sama dengan 60° terhadap normal."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Data dua kumparan uji dengan luas sama: kumparan K (100 lilitan) mengalami perubahan B dari 0,10 T ke 0,50 T dalam 0,20 s; kumparan L (200 lilitan) mengalami perubahan B dari 0,20 T ke 0,40 T dalam 0,20 s. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "GGL induksi L selalu dua kali K karena jumlah lilitannya dua kali.",
+     "Selisih ΔB pada L (0,20 T) hanya setengah ΔB pada K (0,40 T), sehingga N·ΔB bernilai sama."
+    ],
+    [
+     "Bila waktu perubahan L dipersingkat menjadi 0,10 s, GGL pada L menjadi dua kali GGL pada K.",
+     ""
+    ],
+    [
+     "Perubahan fluks tiap lilitan pada K dua kali lipat L.",
+     ""
+    ],
+    [
+     "Besar GGL induksi total pada K dan L sama besar.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Pada K: 100 × 0,40 = 40. Pada L: 200 × 0,20 = 40. Dengan Δt sama, keduanya menghasilkan |ε| yang sama besar."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Jika sudut antara garis medan magnet dan permukaan bidang kumparan adalah 30° (bukan terhadap normal), maka besar fluks magnetiknya adalah B A sin 30°.",
+   "a": "B",
+   "e": "Sudut terhadap garis normal adalah 90° − 30° = 60°, sehingga cos 60° = sin 30° = 0,50."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Tim ekskul sains membuat sensor getaran pintu kebun sekolah menggunakan magnet kecil dan kumparan 200 lilitan berluas 0,01 m². Saat pintu dibuka, medan di kumparan turun dari 0,40 T ke 0,10 T pada θ = 0° dalam 0,15 s. Hitung ΔΦ dan besar GGL induksi rata-rata, lalu jelaskan mengapa membuka pintu secara perlahan membuat alarm kurang peka.",
+   "a": {
+    "model_answer": "Perubahan medan ΔB = 0,10 − 0,40 = −0,30 T. Perubahan fluks ΔΦ = ΔB × A × cos 0° = −0,30 × 0,01 × 1 = −0,003 Wb (−3 mWb). Besar GGL induksi rata-rata |ε| = N |ΔΦ| / Δt = 200 × 0,003 / 0,15 = 4,0 V. Bila pintu dibuka perlahan, selang waktu Δt makin besar sementara |ΔΦ| tetap, sehingga laju perubahan fluks mengecil dan tegangan GGL yang dihasilkan bisa terlalu kecil untuk memicu alarm.",
+    "rubric": [
+     "Menghitung perubahan fluks −0,003 Wb (atau 3 mWb) dengan satuan benar.",
+     "Menghitung besar GGL induksi rata-rata 4,0 V.",
+     "Menghubungkan gerak perlahan dengan membesarnya selang waktu Δt.",
+     "Menyimpulkan bahwa tegangan mengecil sehingga sensitivitas alarm turun."
+    ]
+   },
+   "e": "Sensor induksi bergantung pada kecepatan perubahan fluks, bukan sekadar perubahan posisi akhir."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Siswa mengganti inti udara kumparan dengan besi lunak untuk percobaan pengukur laju putar sepeda mini di bengkel sekolah, lalu menyatakan GGL menjadi lebih besar karena jumlah lilitan bertambah. Evaluasi yang paling tepat adalah ...",
+   "o": [
+    [
+     "Evaluasi siswa tepat, sebab besi lunak otomatis menggandakan lilitan kawat",
+     "Inti besi tidak menambah jumlah lilitan tembaga yang digulung pada kumparan."
+    ],
+    [
+     "Hasilnya memang lebih besar, tetapi karena besi lunak memusatkan fluks sehingga ΔΦ membesar",
+     ""
+    ],
+    [
+     "Hasilnya tetap sama karena inti besi tidak mengubah waktu putar roda",
+     "Meskipun Δt sama, nilai ΔΦ yang menembus kumparan meningkat jauh."
+    ],
+    [
+     "Hasilnya justru nol karena besi menghalangi seluruh garis medan magnet",
+     "Besi lunak justru mudah ditembus dan memandu garis medan magnet ke dalam kumparan."
+    ]
+   ],
+   "a": "B",
+   "e": "Inti besi lunak memperbesar rapat fluks (B) di dalam kumparan sehingga ΔΦ meningkat tajam meskipun N dan Δt tidak berubah."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Sebuah dinamo sepeda kampung tidak mampu menyalakan lampu LED ketika dikayuh sangat pelan, padahal lampunya tidak putus. Pilih semua perbaikan yang secara fisika dapat menaikkan GGL pada kayuhan pelan.",
+   "o": [
+    [
+     "Menggunakan magnet yang lebih kuat sehingga B dan ΔΦ lebih besar.",
+     ""
+    ],
+    [
+     "Mengganti kawat dengan magnet diam di samping lampu tanpa kumparan.",
+     "Magnet diam tidak pernah menghasilkan perubahan fluks atau GGL."
+    ],
+    [
+     "Menambah jumlah lilitan kumparan di dalam dinamo.",
+     ""
+    ],
+    [
+     "Memperbesar ukuran roda pemutar sehingga rotor berputar lebih lambat.",
+     "Putaran lebih lambat memperbesar Δt dan menurunkan laju perubahan fluks."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Pada kayuhan pelan, untuk menaikkan |ε| = N |ΔΦ|/Δt kita perlu memperbesar N atau memperbesar ΔΦ (magnet lebih kuat atau luas lebih besar)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Dua rancangan sensor kecepatan roda sepeda listrik siswa diuji: Rancangan P memakai 100 lilitan seluas 0,01 m² dengan ΔB = 0,20 T dalam 0,05 s; Rancangan Q memakai 300 lilitan seluas 0,005 m² dengan ΔB = 0,10 T dalam 0,05 s. Evaluasi rancangan mana yang memberikan sinyal tegangan lebih besar dan jelaskan pertimbangan praktisnya.",
+   "a": {
+    "model_answer": "Pada Rancangan P: |ΔΦ_P| = 0,20 × 0,01 = 0,002 Wb, sehingga |ε_P| = 100 × 0,002 / 0,05 = 4,0 V. Pada Rancangan Q: |ΔΦ_Q| = 0,10 × 0,005 = 0,0005 Wb, sehingga |ε_Q| = 300 × 0,0005 / 0,05 = 3,0 V. Rancangan P lebih unggul karena menghasilkan sinyal lebih besar (4,0 V vs 3,0 V) dengan lilitan lebih sedikit sehingga hambatan kawat dan berat kumparan lebih kecil, meski ukuran fisiknya sedikit lebih lebar.",
+    "rubric": [
+     "Menghitung GGL Rancangan P sebesar 4,0 V dengan langkah benar.",
+     "Menghitung GGL Rancangan Q sebesar 3,0 V dengan langkah benar.",
+     "Memilih Rancangan P sebagai penghasil sinyal lebih besar.",
+     "Menyebutkan minimal satu pertimbangan praktis (ukuran, berat, atau jumlah lilitan/hambatan)."
+    ]
+   },
+   "e": "Membandingkan rancangan selalu memakai hasil hitung |ε| = N |ΔΦ|/Δt lalu mempertimbangkan keterbatasan fisik."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menganalisis dan merancang percobaan Faraday",
+   "q": "Rancang sebuah alat peringatan sederhana bagi penjaga pos ronda desa agar lampu LED kecil berkedip sesaat setiap kali pintu gerbang besi digeser terbuka. Tentukan empat komponen utama, jelaskan bagaimana perubahan fluks terjadi tanpa baterai tambahan di pintu, dan tuliskan satu batas kerja alat tersebut.",
+   "a": {
+    "model_answer": "Komponen utama: (1) magnet batang permanen yang ditempel pada daun pintu geser, (2) kumparan tembaga banyak lilitan (misalnya 300 lilitan berinti besi lunak) pada tiang diam gerbang, (3) kabel penghubung tertutup, dan (4) lampu LED kecil (atau dioda penyearah kecil) sebagai indikator. Saat pintu digeser, magnet melintas dekat kumparan sehingga fluks magnetik naik lalu turun dengan cepat, menimbulkan pulsa GGL induksi sesuai hukum Faraday yang menyalakan LED sesaat tanpa baterai. Batas kerjanya: bila pintu digeser terlalu pelan, Δt terlalu besar sehingga tegangan tidak cukup untuk menyalakan LED; selain itu bila pintu dibiarkan terbuka diam, LED segera padam karena ΔΦ = 0.",
+    "rubric": [
+     "Menyebutkan minimal empat komponen utama (magnet, kumparan, kabel, indikator LED).",
+     "Menjelaskan secara benar bagaimana gerak pintu mengubah fluks magnetik tanpa baterai.",
+     "Menyebutkan hubungan kecepatan geser pintu dengan besar tegangan GGL induksi.",
+     "Menjelaskan minimal satu batas kerja nyata (misalnya geser lambat atau lampu mati saat diam)."
+    ]
+   },
+   "e": "Desain memanfaatkan prinsip perubahan fluks Faraday secara langsung dengan keterbatasan yang realistis."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep hukum Lenz dan kekekalan energi",
+   "q": "Hukum Lenz menyatakan bahwa arah arus induksi menentang perubahan fluks magnetik yang menyebabkannya.",
+   "a": "B",
+   "e": "Tanda negatif pada hukum Faraday ε = −N ΔΦ/Δt merupakan perwujudan matematis hukum Lenz."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep hukum Lenz dan kekekalan energi",
+   "q": "Mengapa mendorong magnet kuat ke dalam kumparan tertutup yang memiliki banyak lilitan terasa lebih berat daripada mendorongnya ke kumparan terbuka?",
+   "o": [
+    [
+     "Karena kawat tertutup memiliki massa yang lebih berat daripada kawat terbuka",
+     "Menyambungkan ujung kawat tidak menambah massa secara berarti."
+    ],
+    [
+     "Karena udara terjebak lebih rapat saat kawat tersambung",
+     "Tekanan udara tidak dipengaruhi oleh sambungan listrik ujung kawat."
+    ],
+    [
+     "Karena arus induksi pada kumparan tertutup menghasilkan medan lawan yang menolak magnet",
+     ""
+    ],
+    [
+     "Karena magnet berubah menjadi nonmagnetik ketika kawat terbuka",
+     "Sifat magnet batang tetap ada meskipun kumparan di dekatnya terbuka."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada rangkaian tertutup arus induksi mengalir dan memicu gaya tolak Lenz. Pada rangkaian terbuka arus nol sehingga tidak ada gaya tolak."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep hukum Lenz dan kekekalan energi",
+   "q": "Sebuah magnet batang dengan kutub utara (U) di depan ditarik menjauh dari kumparan tertutup. Apa sifat gaya antara wajah depan kumparan dan magnet?",
+   "o": [
+    [
+     "Tolak-menolak karena wajah depan kumparan membentuk kutub utara",
+     "Kutub utara yang menolak terjadi saat kutub utara mendekat, bukan saat menjauh."
+    ],
+    [
+     "Tarik-menarik karena wajah depan kumparan membentuk kutub utara",
+     "Sesama kutub utara saling menolak, tidak saling menarik."
+    ],
+    [
+     "Tidak ada gaya karena magnet sedang bergerak keluar",
+     "Saat menjauh, fluks tetap berkurang sehingga arus induksi dan gaya Lenz tetap muncul."
+    ],
+    [
+     "Tarik-menarik karena wajah depan kumparan membentuk kutub selatan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Hukum Lenz menentang pengurangan fluks. Untuk menahan kutub U yang menjauh, wajah kumparan menjadi kutub S agar menariknya kembali."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep hukum Lenz dan kekekalan energi",
+   "q": "Pilih semua pernyataan yang sesuai dengan hukum Lenz.",
+   "o": [
+    [
+     "Medan lawan selalu berlawanan arah dengan medan magnet asal pada kondisi apa pun.",
+     "Saat magnet menjauh, medan induksi justru searah medan asal untuk mencegah fluks berkurang."
+    ],
+    [
+     "Jika magnet berhenti bergerak, gaya Lenz terhadap magnet menjadi nol.",
+     ""
+    ],
+    [
+     "Hukum Lenz merupakan akibat langsung dari hukum kekekalan energi.",
+     ""
+    ],
+    [
+     "Arah arus induksi berbalik jika arah gerak magnet dibalik.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Hukum Lenz menentang perubahan fluks, bukan arah medan magnet asal."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep hukum Lenz dan kekekalan energi",
+   "q": "Hukum Lenz dapat ditentukan arahnya dengan memadukan aturan tolak-tarik kutub dan kaidah tangan kanan pada kumparan.",
+   "a": "B",
+   "e": "Tentukan kutub wajah depan terlebih dahulu untuk melawan gerak magnet, lalu gunakan genggaman tangan kanan untuk menentukan arah arus (U = BAJ, S = SJ)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Kumparan 100 lilitan berhambatan 10 Ω mengalami kenaikan fluks dari 0,002 Wb menjadi 0,008 Wb dalam 0,30 s. Berapa kuat arus induksi yang mengalir dalam ampere?",
+   "a": {
+    "accepted": [
+     "0,2",
+     "0.2",
+     "0,2 A"
+    ],
+    "numeric": 0.2,
+    "tolerance": 0.005
+   },
+   "e": "|ε| = 100 × (0,008 − 0,002) / 0,30 = 2,0 V. Kuat arus induksi I = |ε| / R = 2,0 V / 10 Ω = 0,2 A."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Pada percobaan Lenz, magnet digerakkan masuk menempuh jarak 0,06 m dalam 0,20 s sehingga timbul gaya tahan rata-rata 0,50 N. Berapa usaha mekanik yang dilakukan tangan dalam satuan mJ?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 mJ"
+    ],
+    "numeric": 30,
+    "tolerance": 0
+   },
+   "e": "Usaha mekanik W = F × s = 0,50 N × 0,06 m = 0,030 J = 30 mJ. Usaha inilah yang menjadi sumber energi listrik induksi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Kumparan berhambatan 5 Ω mengalami GGL induksi konstan 2,5 V akibat gerak magnet selama 2 s. Berapa energi panas listrik yang muncul di kumparan dalam joule?",
+   "a": {
+    "accepted": [
+     "2,5",
+     "2.5",
+     "2,5 J"
+    ],
+    "numeric": 2.5,
+    "tolerance": 0.005
+   },
+   "e": "Daya P = ε² / R = (2,5)² / 5 = 1,25 W. Energi E_energi = P × t = 1,25 W × 2 s = 2,5 J."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Magnet batang menghasilkan GGL induksi 6 V pada kumparan tertutup berhambatan 12 Ω. Berapa kuat arus induksi yang mengalir dalam ampere?",
+   "a": {
+    "accepted": [
+     "0,5",
+     "0.5",
+     "0,5 A"
+    ],
+    "numeric": 0.5,
+    "tolerance": 0.005
+   },
+   "e": "Sesuai hukum Ohm: I = |ε| / R = 6 V / 12 Ω = 0,5 A."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Kutub selatan magnet didorong mendekati kumparan tertutup. Dilihat dari arah magnet menghadap wajah depan kumparan, apa kutub wajah depan dan arah arus induksinya?",
+   "o": [
+    [
+     "Kutub S dan arus searah jarum jam (SJ)",
+     ""
+    ],
+    [
+     "Kutub U dan arus berlawanan jarum jam (BAJ)",
+     "Kutub U akan menarik kutub S masuk lebih cepat, melanggar kekekalan energi."
+    ],
+    [
+     "Kutub S dan arus berlawanan jarum jam (BAJ)",
+     "Arah arus berlawanan jarum jam menghasilkan kutub U, bukan kutub S."
+    ],
+    [
+     "Kutub U dan arus searah jarum jam (SJ)",
+     "Kutub U tidak dapat menolak kutub S yang sedang mendekat."
+    ]
+   ],
+   "a": "A",
+   "e": "Kutub S mendekat ditolak oleh kutub S pada wajah depan kumparan. Dengan kaidah tangan kanan, ibu jari masuk berarti jari berputar searah jarum jam."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Kutub selatan magnet ditarik menjauh dari kumparan tertutup. Dilihat dari arah magnet, bagaimana kutub wajah depan dan arah arusnya?",
+   "o": [
+    [
+     "Kutub S dan arus searah jarum jam (SJ)",
+     "Kutub S justru menolak kutub S, padahal kumparan harus menahan magnet agar tidak menjauh."
+    ],
+    [
+     "Kutub U dan arus berlawanan jarum jam (BAJ)",
+     ""
+    ],
+    [
+     "Kutub U dan arus searah jarum jam (SJ)",
+     "Pada genggaman tangan kanan, arah masuk (SJ) adalah kutub S, bukan kutub U."
+    ],
+    [
+     "Tidak ada kutub dan arus nol",
+     "Saat magnet ditarik keluar, fluks berubah sehingga arus induksi tetap mengalir."
+    ]
+   ],
+   "a": "B",
+   "e": "Untuk menarik kembali kutub S yang menjauh, wajah depan menjadi kutub U. Ibu jari keluar wajah depan membuat jari berputar berlawanan jarum jam (BAJ)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Sebuah kawat logam lurus digeser ke kanan di atas rel logam berbentuk huruf U yang tertutup di kiri, berada dalam medan magnet seragam yang arahnya masuk ke bidang kertas. Ke mana arah arus induksi di kawat geser?",
+   "o": [
+    [
+     "Ke bawah pada bidang kertas",
+     "Arus ke bawah membuat gaya Lorentz ke kanan yang mempercepat kawat sendiri tanpa usaha luar."
+    ],
+    [
+     "Ke kiri sejajar arah rel",
+     "Arus hanya mengalir sepanjang kawat penghantar dan rel, bukan berbalik memotong arah geraknya."
+    ],
+    [
+     "Ke atas pada bidang kertas",
+     ""
+    ],
+    [
+     "Nol karena kawat lurus tidak melingkar",
+     "Luas loop tertutup bertambah saat kawat digeser ke kanan sehingga fluks bertambah."
+    ]
+   ],
+   "a": "C",
+   "e": "Fluks masuk bidang bertambah saat kawat bergeser ke kanan. Medan lawan harus keluar bidang; dengan kaidah tangan kanan, arus mengalir berlawanan jarum jam di loop sehingga naik ke atas pada kawat geser."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan kutub, arah arus, dan laju gerak",
+   "q": "Sebuah magnet batang didorong lurus menembus kumparan dari kiri ke kanan: ujung depan kutub U masuk dari kiri, diam sesaat di tengah, lalu ujung belakang kutub S keluar ke kanan. Bagaimana arah arus induksi pada kedua tahap gerak dilihat dari pengamat diam di sebelah kiri?",
+   "o": [
+    [
+     "Searah pada kedua tahap karena arah gerak magnet sama-sama ke kanan",
+     "Saat masuk fluks ke kanan bertambah, tetapi saat keluar fluks ke kanan justru berkurang sehingga arah arus berbalik."
+    ],
+    [
+     "Berlawanan arah: searah jarum jam saat masuk, berlawanan jarum jam saat keluar",
+     "Kutub U yang mendekat ditolak oleh wajah kiri berkutub U, yang menurut kaidah tangan kanan berpasangan dengan BAJ."
+    ],
+    [
+     "Nol saat keluar karena magnet sudah meninggalkan tengah kumparan",
+     "Ketika ujung belakang keluar di kanan, fluks di dalam kumparan menurun dari maksimum ke nol sehingga GGL tetap muncul."
+    ],
+    [
+     "Berlawanan arah: berlawanan jarum jam saat masuk, searah jarum jam saat keluar",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pengamat di kiri: saat U masuk (fluks ke kanan bertambah), wajah kiri membentuk kutub U (arus BAJ). Saat S keluar di kanan (fluks ke kanan berkurang), wajah kiri membentuk kutub S (arus SJ). Keduanya berlawanan arah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Cincin aluminium utuh dan cincin aluminium berbelah (ada celah kecil) masing-masing digantung dengan benang. Magnet batang kutub U didorong cepat mendekati keduanya. Apa yang teramati?",
+   "o": [
+    [
+     "Cincin utuh terdorong menjauh, cincin berbelah hampir tidak bergerak",
+     ""
+    ],
+    [
+     "Kedua cincin sama-sama tertarik kuat ke arah magnet",
+     "Aluminium tidak bersifat feromagnetik sehingga tidak tertarik oleh kutub magnet."
+    ],
+    [
+     "Cincin berbelah terdorong lebih jauh karena lebih ringan",
+     "Celah kecil memutus jalur arus induksi sehingga tidak ada medan lawan yang timbul."
+    ],
+    [
+     "Kedua cincin terdorong sama jauhnya karena sama-sama logam",
+     "Arus induksi membutuhkan lintasan tertutup agar dapat mengalir dan membentuk medan lawan."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada cincin utuh, arus induksi mengalir membentuk kutub U yang menolak magnet. Pada cincin berbelah, rangkaian terbuka sehingga arus induksi nol."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Dua magnet sama berat dijatuhkan bersamaan dari ketinggian yang sama: magnet P jatuh di dalam pipa tembaga tebal tertutup, magnet Q jatuh di dalam pipa tembaga yang memiliki belahan vertikal memanjang sepanjang pipa. Mana yang lebih dulu menyentuh lantai?",
+   "o": [
+    [
+     "Magnet P lebih dulu karena dinding utuh lebih licin",
+     "Kecepatan jatuh ditentukan gaya magnetik arus pusar, bukan kelicinan permukaan."
+    ],
+    [
+     "Magnet Q lebih dulu karena arus pusarnya terputus",
+     ""
+    ],
+    [
+     "Keduanya menyentuh lantai tepat bersamaan",
+     "Belahan vertikal menghambat terbentuknya arus pusar penuh sehingga rem magnetik Q jauh melemah."
+    ],
+    [
+     "Magnet Q tertahan melayang di tengah pipa",
+     "Tanpa arus pusar kuat, tidak ada gaya ke atas yang cukup untuk menahan magnet Q."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada pipa utuh P, arus pusar mengalir penuh mengitari dinding dan menahan laju jatuh. Belahan pada pipa Q memutus lintasan arus melingkar sehingga Q jatuh jauh lebih cepat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Pada percobaan rem piringan elektromagnetik, saat magnet permanen dimatikan diganti elektromagnet berarus dua kali lipat lebih kuat, apa yang terjadi pada pengereman piringan aluminium yang sedang berputar?",
+   "o": [
+    [
+     "Piringan berputar lebih lama karena medan kuat memperlicin putaran",
+     "Medan kuat justru memperbesar perubahan fluks dan gaya Lorentz penahan gerak."
+    ],
+    [
+     "Arah putar piringan langsung berbalik sebelum sempat berhenti",
+     "Hukum Lenz hanya menghambat perubahan dan gerak yang ada, tidak menciptakan putaran balik sendiri."
+    ],
+    [
+     "Piringan berhenti lebih cepat karena arus pusar dan gaya tahan membesar",
+     ""
+    ],
+    [
+     "Tidak berpengaruh karena aluminium tidak ditarik magnet diam",
+     "Rem elektromagnetik bekerja pada konduktor bergerak berkat arus pusar, bukan sifat feromagnetik."
+    ]
+   ],
+   "a": "C",
+   "e": "Medan lebih kuat memperbesar ΔΦ/Δt, sehingga arus pusar dan gaya tahan Lenz meningkat dan energi kinetik lebih cepat berubah menjadi panas."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Pilih semua situasi di mana hukum Lenz menghasilkan gaya yang menghambat gerak benda.",
+   "o": [
+    [
+     "Magnet dijatuhkan di dalam pipa PVC (plastik isolator).",
+     "Plastik tidak menghantarkan arus listrik sehingga arus pusar tidak terbentuk."
+    ],
+    [
+     "Piringan logam berputar melintasi celah kutub magnet permanen.",
+     ""
+    ],
+    [
+     "Magnet dijatuhkan ke dalam kumparan tembaga yang kedua ujungnya disambungkan.",
+     ""
+    ],
+    [
+     "Kawat geser ditarik di atas rel U tertutup dalam medan magnet tegak lurus.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Gaya Lenz muncul bila ada perubahan fluks pada penghantar tertutup."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Seorang guru mendemonstrasikan kompor induksi dengan menaruh panci baja di atas satu sisi tungku dan lembaran tisu di sisi lain yang menyala. Panci menjadi panas sedangkan tisu tidak terbakar langsung oleh elemen. Pilih semua pernyataan fisika yang tepat.",
+   "o": [
+    [
+     "Panas muncul akibat hambatan listrik dasar panci terhadap arus pusar (I²R).",
+     ""
+    ],
+    [
+     "Medan magnet bolak-balik di bawah kaca memicu arus pusar di dasar panci logam.",
+     ""
+    ],
+    [
+     "Kompor induksi memanaskan kaca terlebih dahulu memakai api biru tersembunyi.",
+     "Tidak ada api; panas kaca yang sedikit terasa hanya berasal dari rambatan panci panas."
+    ],
+    [
+     "Tisu tidak menjadi panas karena bukan penghantar logam tempat arus pusar dapat mengalir.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Kompor induksi bekerja memanfaatkan induksi Faraday dan arus pusar langsung pada bahan logam feromagnetik di dasar panci."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Gaya magnet yang timbul dari hukum Lenz dapat mempercepat gerak benda sendiri sehingga menghasilkan energi listrik gratis tanpa batas.",
+   "a": "S",
+   "e": "Jika itu terjadi, hukum kekekalan energi akan dilanggar. Energi listrik selalu berasal dari usaha mekanik melawan gaya Lenz."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Di laboratorium sekolah, Nara mendorong magnet U ke kumparan tertutup yang tersambung ke lampu kecil, lalu Bara menariknya kembali. Jelaskan langkah demi langkah perubahan kutub wajah depan kumparan, arah arus (dari sisi magnet), dan mengapa kedua gerakan terasa membutuhkan usaha lebih saat lampu menyala terang.",
+   "a": {
+    "model_answer": "Saat magnet didorong masuk (kutub U mendekat), fluks bertambah sehingga kumparan melawan dengan membentuk kutub U di wajah depan untuk menolak magnet; dengan kaidah tangan kanan arus mengalir berlawanan jarum jam (BAJ). Saat magnet ditarik keluar (kutub U menjauh), fluks berkurang sehingga kumparan membentuk kutub S di wajah depan untuk menarik magnet; arus berbalik searah jarum jam (SJ). Ketika lampu menyala terang, arus induksi besar sehingga medan lawan dan gaya tolak/tarik menjadi kuat. Akibatnya usaha mekanik yang harus dilakukan tangan makin besar, sesuai hukum kekekalan energi.",
+    "rubric": [
+     "Menentukan kutub U dan arus BAJ saat magnet didorong masuk.",
+     "Menentukan kutub S dan arus SJ saat magnet ditarik keluar.",
+     "Menjelaskan kaitan arus besar saat lampu terang dengan kuatnya gaya lawan.",
+     "Menghubungkan usaha tangan dengan kekekalan energi."
+    ]
+   },
+   "e": "Hukum Lenz menjamin tidak ada daya listrik yang muncul gratis tanpa kerja mekanik."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Tim siswa menyarankan membuat sepeda pembangkit listrik dengan kumparan yang selalu menolak putaran roda dari segala sisi, lalu berharap pedalnya terasa lebih ringan daripada sepeda biasa. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Benar, karena hukum Lenz membantu mengayuh roda saat magnet menjauh",
+     "Saat magnet menjauh, hukum Lenz justru menarik agar roda melambat, bukan memperingan."
+    ],
+    [
+     "Benar, asalkan memakai magnet neodimium yang sangat kuat",
+     "Magnet lebih kuat justru menghasilkan arus dan gaya tahan yang lebih berat."
+    ],
+    [
+     "Keliru, sebab daya listrik dari dinamo tidak bergantung pada gaya kayuh",
+     "Sesuai kekekalan energi, daya listrik berasal langsung dari kerja otot pengayuh."
+    ],
+    [
+     "Keliru, semakin besar listrik yang diambil maka semakin berat pedal dikayuh",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Saat listrik disalurkan ke beban, arus induksi menimbulkan torsi lawan Lenz yang harus dilawan oleh pengayuh."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Sebuah bengkel alat peraga ingin merancang rem tanpa gesekan untuk roda sepeda statis latihan. Pilih semua keputusan rancangan yang tepat.",
+   "o": [
+    [
+     "Memotong piringan menjadi beberapa celah jari-jari agar arus pusar hilang.",
+     "Celah jari-jari justru memutus arus pusar dan melemahkan daya pengereman."
+    ],
+    [
+     "Memasang piringan aluminium atau tembaga yang berputar bersama roda.",
+     ""
+    ],
+    [
+     "Mengganti piringan logam dengan piringan kayu padat agar tidak mudah panas.",
+     "Kayu adalah isolator sehingga arus pusar dan gaya rem Lenz tidak muncul."
+    ],
+    [
+     "Menempatkan elektromagnet yang kuatnya dapat diatur di dekat tepi piringan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Rem arus pusar efektif bila memakai cakram konduktor utuh dan medan magnet yang bisa diatur kuatnya."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Sebuah pabrik kecil memiliki motor alat yang kadang tergelincir karena rem kampas cepat aus di lingkungan lembap. Evaluasi apakah rem elektromagnetik berbasis hukum Lenz cocok ditambahkan, lalu jelaskan satu kelebihan dan satu keterbatasannya ketika kecepatan roda hampir nol.",
+   "a": {
+    "model_answer": "Rem elektromagnetik cocok ditambahkan sebagai pengereman utama tanpa kontak fisik. Kelebihannya: tidak terjadi gesekan mekanik kampas sehingga tidak cepat aus meski lingkungan lembap. Keterbatasannya: besar gaya rem bergantung pada laju perubahan fluks ΔΦ/Δt; ketika kecepatan roda hampir nol (berhenti), arus pusar menghilang sehingga gaya rem Lenz turun menjadi nol. Oleh karena itu tetap diperlukan rem mekanik pengunci untuk menahan roda agar benar-benar diam.",
+    "rubric": [
+     "Menilai kesesuaian rem elektromagnetik untuk mengurangi keausan kampas.",
+     "Menyebutkan satu kelebihan nyata (tanpa gesekan/aus atau tahan lembap).",
+     "Menjelaskan keterbatasan saat kecepatan roda mendekati nol (ΔΦ/Δt → 0).",
+     "Memberikan saran praktis tetap memakai rem pengunci mekanik saat berhenti."
+    ]
+   },
+   "e": "Rem arus pusar sangat baik untuk perlambatan, tetapi tidak bisa menahan beban diam."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menganalisis fenomena Lenz dan arus pusar",
+   "q": "Rancang eksperimen sederhana di kelas menggunakan bahan aman (magnet batang, pipa tembaga/aluminium, pipa plastik, dan stopwatch) untuk membuktikan hukum Lenz kepada teman-temanmu. Tuliskan variabel bebas, variabel terikat, variabel kontrol, serta prediksi hasil pengamatanmu.",
+   "a": {
+    "model_answer": "Variabel bebas: jenis bahan pipa (konduktor tembaga/aluminium vs isolator plastik). Variabel terikat: waktu tempuh magnet jatuh dari ujung atas hingga keluar di ujung bawah pipa. Variabel kontrol: panjang dan diameter dalam pipa sama, magnet yang sama dijatuhkan dari posisi diam dan orientasi kutub sama. Langkah: jatuhkan magnet di masing-masing pipa tiga kali lalu hitung waktu rata-rata dengan stopwatch. Prediksi: waktu jatuh di pipa tembaga/aluminium jauh lebih lama daripada di pipa plastik karena dinding logam mengalami arus pusar yang menurut hukum Lenz menahan gerak jatuh magnet.",
+    "rubric": [
+     "Menentukan variabel bebas (bahan pipa konduktor vs isolator).",
+     "Menentukan variabel terikat (waktu jatuh magnet).",
+     "Menyebutkan minimal dua variabel kontrol (panjang/diameter pipa atau magnet/ketinggian awal).",
+     "Menuliskan prediksi hasil lengkap dengan alasan hukum Lenz/arus pusar."
+    ]
+   },
+   "e": "Eksperimen pipa Lenz adalah pembuktian klasik yang aman dan terukur."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep generator AC dan transformator",
+   "q": "Transformator dapat menaikkan atau menurunkan tegangan listrik bolak-balik (AC) karena bekerja menggunakan perubahan fluks magnetik.",
+   "a": "B",
+   "e": "Hukum Faraday pada lilitan sekunder memerlukan perubahan fluks dari arus AC pada lilitan primer."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep generator AC dan transformator",
+   "q": "Bagian transformator yang berfungsi menyalurkan hampir seluruh fluks magnetik dari lilitan primer ke lilitan sekunder adalah ...",
+   "o": [
+    [
+     "Inti besi lunak berlapis",
+     ""
+    ],
+    [
+     "Kabel sambungan langsung antara kawat primer dan sekunder",
+     "Lilitan primer dan sekunder terpisah secara listrik; energi berpindah lewat medan magnet."
+    ],
+    [
+     "Casing plastik penutup luar transformator",
+     "Plastik bukan bahan feromagnetik sehingga tidak memandu garis fluks magnetik."
+    ],
+    [
+     "Sekering pengaman yang dipasang di sisi masukan",
+     "Sekering berfungsi memutus arus berlebih, bukan menyalurkan fluks."
+    ]
+   ],
+   "a": "A",
+   "e": "Inti besi lunak berlapis memandu fluks bolak-balik sambil menekan rugi arus pusar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep generator AC dan transformator",
+   "q": "Pada generator AC, kecepatan putar rotor kumparan digandakan menjadi dua kali semula sementara medan magnet, luas, dan jumlah lilitan tetap. Bagaimana GGL maksimumnya?",
+   "o": [
+    [
+     "Tetap sama karena magnet dan jumlah lilitan tidak berubah",
+     "GGL maksimum ε_maks = N B A ω juga bergantung langsung pada kecepatan sudut ω."
+    ],
+    [
+     "Menjadi dua kali semula karena ε_maks sebanding dengan ω",
+     ""
+    ],
+    [
+     "Menjadi empat kali semula karena ω dikuadratkan",
+     "Kecepatan sudut ω berpangkat satu pada rumus ε_maks = N B A ω."
+    ],
+    [
+     "Menjadi setengah semula karena putaran terlalu cepat",
+     "Putaran makin cepat memperpendek Δt sehingga GGL justru naik."
+    ]
+   ],
+   "a": "B",
+   "e": "Karena ε_maks = N B A ω, bila ω menjadi 2× maka ε_maks ikut menjadi 2×."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep generator AC dan transformator",
+   "q": "Pilih semua pernyataan yang benar mengenai transformator ideal (efisiensi 100%) dalam model latihan.",
+   "o": [
+    [
+     "Daya keluaran sekunder sama dengan daya masukan primer: Ps = Pp.",
+     ""
+    ],
+    [
+     "Perbandingan tegangan sama dengan perbandingan jumlah lilitan: Vp/Vs = Np/Ns.",
+     ""
+    ],
+    [
+     "Pada trafo penaik (Ns lebih besar dari Np), arus sekunder lebih besar daripada arus primer.",
+     "Justru arus sekunder turun agar hasil V × I tetap sama."
+    ],
+    [
+     "Trafo bekerja dengan sumber tegangan bolak-balik (AC).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Trafo ideal menjaga daya tetap, sehingga bila tegangan naik maka arus turun."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep generator AC dan transformator",
+   "q": "Transformator penaik tegangan mampu menambah daya listrik melebihi daya sumber primernya.",
+   "a": "S",
+   "e": "Daya keluar tidak pernah melampaui daya masuk; pada trafo ideal Ps = Pp dan pada trafo nyata Ps lebih kecil dari Pp."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Model generator AC memiliki 100 lilitan, luas 0,02 m², medan 0,25 T, dan berputar pada kecepatan sudut 40 rad/s. Berapa GGL maksimumnya dalam volt?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 V"
+    ],
+    "numeric": 20,
+    "tolerance": 0
+   },
+   "e": "ε_maks = N B A ω = 100 × 0,25 × 0,02 × 40 = 20 V."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Trafo ideal latihan memiliki Np = 500 lilitan, Ns = 200 lilitan, dan tegangan primer 50 V AC. Berapa tegangan sekundernya dalam volt?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 V"
+    ],
+    "numeric": 20,
+    "tolerance": 0
+   },
+   "e": "Vs = Vp × (Ns / Np) = 50 × (200 / 500) = 20 V."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Trafo ideal model latihan menerima tegangan primer 36 V dengan arus 2,5 A. Bila tegangan sekundernya 12 V, berapa arus sekundernya dalam ampere?",
+   "a": {
+    "accepted": [
+     "7,5",
+     "7.5",
+     "7,5 A"
+    ],
+    "numeric": 7.5,
+    "tolerance": 0.005
+   },
+   "e": "Is = Ip × (Vp / Vs) = 2,5 × (36 / 12) = 7,5 A."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Trafo model latihan menyerap daya primer 150 W dan menghasilkan daya sekunder 120 W. Berapa efisiensinya dalam persen?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%",
+     "80 %"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "η = (Ps / Pp) × 100% = (120 / 150) × 100% = 80%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Rotor generator model latihan (N = 200, A = 0,01 m², B = 0,30 T) berputar pada ω = 50 rad/s. Berapa besar GGL induksi saat ωt = 30° (sin 30° = 0,50)?",
+   "o": [
+    [
+     "30 V",
+     "Itu adalah nilai GGL maksimum ε_maks saat sin 90° = 1, belum dikalikan sin 30°."
+    ],
+    [
+     "26 V",
+     "Dikalikan cos 30° ≈ 0,87, padahal rumus sesaatnya ε(t) = ε_maks sin ωt."
+    ],
+    [
+     "15 V",
+     ""
+    ],
+    [
+     "0,30 V",
+     "Kecepatan sudut ω = 50 rad/s belum ikut dikalikan dalam ε_maks."
+    ]
+   ],
+   "a": "C",
+   "e": "ε_maks = 200 × 0,30 × 0,01 × 50 = 30 V. Saat ωt = 30°, ε = 30 × 0,50 = 15 V."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Sebuah trafo penaik ideal latihan memiliki rasio Np : Ns = 2 : 5. Bila tegangan primer 40 V dan arus sekunder 1,6 A, berapa tegangan sekunder dan arus primernya?",
+   "o": [
+    [
+     "Vs = 16 V dan Ip = 0,64 A",
+     "Rasio lilitan dibalik sehingga dikira trafo penurun."
+    ],
+    [
+     "Vs = 100 V dan Ip = 0,64 A",
+     "Tegangan sekunder benar, tetapi arus primer dihitung lebih kecil bukannya lebih besar."
+    ],
+    [
+     "Vs = 100 V dan Ip = 1,6 A",
+     "Arus primer dianggap sama dengan arus sekunder, padahal Pp = Ps."
+    ],
+    [
+     "Vs = 100 V dan Ip = 4,0 A",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Vs = 40 × (5 / 2) = 100 V. Ip = Is × (Ns / Np) = 1,6 × (5 / 2) = 4,0 A."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Trafo penurun model latihan memiliki Np = 1.000, Ns = 250, Vp = 80 V, Ip = 1,5 A, dan efisiensi 90%. Berapa besar daya keluar dan rugi panasnya?",
+   "o": [
+    [
+     "Ps = 108 W dan rugi 12 W",
+     ""
+    ],
+    [
+     "Ps = 120 W dan rugi 0 W",
+     "Itu hitungan trafo ideal (100%); efisiensi 90% belum dikalikan."
+    ],
+    [
+     "Ps = 90 W dan rugi 30 W",
+     "Persen 90% dibaca sebagai 90 W langsung, bukan 90% dari 120 W."
+    ],
+    [
+     "Ps = 27 W dan rugi 93 W",
+     "Dihitung memakai tegangan sekunder 20 V dan arus primer 1,5 A lalu dikali 0,90."
+    ]
+   ],
+   "a": "A",
+   "e": "Pp = 80 × 1,5 = 120 W. Ps = 0,90 × 120 = 108 W. Rugi = 120 − 108 = 12 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung generator AC dan transformator",
+   "q": "Saluran kabel model sepanjang lintasan membawa arus 4 A pada hambatan total 2,5 Ω. Bila tegangan dinaikkan dua kali lipat memakai trafo ideal sehingga arus turun menjadi 2 A untuk daya yang sama, berapa rugi panas I²R yang baru?",
+   "o": [
+    [
+     "40 W",
+     "Itu rugi panas awal sebelum tegangan dinaikkan (4² × 2,5 = 40 W)."
+    ],
+    [
+     "10 W",
+     ""
+    ],
+    [
+     "20 W",
+     "Rugi panas dianggap turun setengahnya saja, padahal bergantung pada kuadrat arus (I²)."
+    ],
+    [
+     "5 W",
+     "Rugi panas dibagi dua lagi secara tidak perlu dari nilai 10 W."
+    ]
+   ],
+   "a": "B",
+   "e": "Rugi panas baru = I² R = (2 A)² × 2,5 Ω = 4 × 2,5 = 10 W (turun menjadi seperempat rugi awal 40 W)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Sebuah generator kecil dihubungkan ke trafo penurun yang menyuplai lampu model. Data uji: frekuensi putar generator naik dua kali (dari 20 rad/s ke 40 rad/s), sedangkan rasio trafo tetap. Apa pengaruhnya terhadap tegangan sekunder Vs?",
+   "o": [
+    [
+     "Vs tetap sama karena lilitan trafo tidak diganti",
+     "Tegangan sekunder bergantung pada hasil Vp × (Ns/Np), dan Vp naik karena ω naik."
+    ],
+    [
+     "Vs naik menjadi empat kali lipat",
+     "Baik generator maupun trafo bersifat linear terhadap ω (pangkat satu)."
+    ],
+    [
+     "Vs ikut naik menjadi dua kali lipat",
+     ""
+    ],
+    [
+     "Vs turun menjadi setengah karena arus naik",
+     "Rasio tegangan ditentukan lilitan dan Vp, bukan turun akibat putaran cepat."
+    ]
+   ],
+   "a": "C",
+   "e": "ε_maks = Vp = N B A ω. Saat ω naik 2×, Vp naik 2×, sehingga Vs = Vp (Ns/Np) ikut naik 2×."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Tiga trafo model latihan diuji pada daya masuk Pp = 100 W: Trafo X (η = 75%), Trafo Y (η = 88%), Trafo Z (η = 92%). Bila casing Trafo X terasa paling panas, penjelasan fisika yang tepat adalah ...",
+   "o": [
+    [
+     "Trafo X menyalurkan daya paling besar ke beban lampu",
+     "Daya ke beban X paling kecil (75 W), bukan paling besar."
+    ],
+    [
+     "Trafo X memiliki efisiensi di atas 100% sehingga kelebihan panas",
+     "Efisiensi tidak pernah melewati 100%; panas adalah rugi daya."
+    ],
+    [
+     "Suhu tinggi menandakan arus pusar di Trafo X sudah nol",
+     "Arus pusar besar justru menyebabkan panas tinggi dan efisiensi rendah."
+    ],
+    [
+     "Trafo X mengubah 25 W daya masuk menjadi panas rugi inti dan kawat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rugi panas: X = 25 W, Y = 12 W, Z = 8 W. Makin rendah efisiensi, makin besar energi yang terbuang sebagai panas."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Seorang siswa mengukur trafo penurun model latihan: Np = 400, Ns = 100, Vp = 48 V AC, Ip = 1,0 A. Saat beban terhubung ia mencatat Vs = 12 V dan Is = 3,2 A. Kesimpulan yang didukung data adalah ...",
+   "o": [
+    [
+     "Efisiensi trafo tersebut 80% dengan rugi daya 9,6 W",
+     ""
+    ],
+    [
+     "Trafo tersebut ideal karena Vs tepat seperempat dari Vp",
+     "Arus idealnya 4,0 A; hasil ukur 3,2 A membuktikan ada rugi daya."
+    ],
+    [
+     "Efisiensi trafo 125% karena arus sekunder naik tajam",
+     "Kenaikan arus tidak menaikkan daya; Ps = 38,4 W tetap di bawah Pp = 48 W."
+    ],
+    [
+     "Rugi dayanya 36 W karena tegangan turun 36 V",
+     "Selisih tegangan tidak menyatakan rugi daya secara langsung; hitung Pp − Ps."
+    ]
+   ],
+   "a": "A",
+   "e": "Pp = 48 × 1,0 = 48 W. Ps = 12 × 3,2 = 38,4 W. η = 38,4 / 48 × 100% = 80%, rugi = 9,6 W."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Pilih semua pernyataan yang menjelaskan mengapa tegangan rumah tangga tidak dihubungkan langsung ke pembangkit listrik tanpa transformator.",
+   "o": [
+    [
+     "Trafo penurun diperlukan di dekat permukiman agar tegangan menjadi sesuai batas pakai peralatan rumah.",
+     ""
+    ],
+    [
+     "Menurunkan arus lewat trafo penaik membuat kabel pengiriman bisa lebih hemat ukuran.",
+     ""
+    ],
+    [
+     "Arus sangat besar akan memanaskan kabel transmisi jarak jauh akibat rugi I²R.",
+     ""
+    ],
+    [
+     "Trafo berfungsi membuat energi listrik baru di setiap gardu induk kecamatan.",
+     "Gardu induk hanya mengubah perbandingan tegangan dan arus, bukan menciptakan energi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Transmisi tegangan tinggi menekan rugi panas I²R di kabel panjang lalu diturunkan di gardu distribusi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Data model latihan PLTMH desa (tegangan rendah aman): generator menghasilkan 60 V AC dengan arus 2,0 A menuju kabel berhambatan 2 Ω. Dibandingkan mengirim langsung pada 60 V dengan menaikkan dulu ke 120 V lewat trafo ideal (lalu diturunkan lagi), pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Pada pengiriman 120 V, arus kabel turun menjadi 1,0 A.",
+     ""
+    ],
+    [
+     "Pada pengiriman 120 V, rugi panas kabel hanya turun menjadi 4 W.",
+     "Karena rugi bergantung pada I², arus setengah membuat rugi seperempat (8 W / 4 = 2 W)."
+    ],
+    [
+     "Pada pengiriman langsung 60 V, arus kabel 2,0 A dan rugi panas kabel 8 W.",
+     ""
+    ],
+    [
+     "Pada pengiriman 120 V, rugi panas di kabel turun menjadi 2 W.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Hitung P_rugi = I² R: saat I = 2 A → 8 W; saat I = 1 A → 2 W."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Jika pengisi daya nirkabel (wireless charger) ponsel memiliki dua kumparan yang dipasang jauh satu sama lain, maka fluks yang tertangkap kumparan sekunder turun drastis sehingga efisiensinya menurun.",
+   "a": "B",
+   "e": "Tanpa inti besi penyambung, sebagian besar fluks bocor ke udara bila jarak antar kumparan diperbesar."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Sebuah model latihan PLTMH desa mengirim daya 120 W melewati kabel model berhambatan total 4 Ω. Bandingkan rugi daya di kabel jika dikirim pada tegangan model 24 V AC dengan jika dinaikkan dulu menjadi 60 V AC memakai trafo ideal. (Catatan: ini model latihan, bukan panduan menyentuh jaringan PLN.)",
+   "a": {
+    "model_answer": "Pada tegangan 24 V AC: arus I₁ = P / V = 120 W / 24 V = 5,0 A. Rugi panas di kabel P_rugi1 = I₁² × R = (5,0)² × 4 Ω = 100 W (hampir semua daya habis di kabel). Pada tegangan 60 V AC: arus I₂ = 120 W / 60 V = 2,0 A. Rugi panas di kabel P_rugi2 = I₂² × R = (2,0)² × 4 Ω = 16 W. Jadi menaikkan tegangan menjadi 2,5 kali memangkas rugi panas kabel dari 100 W menjadi 16 W.",
+    "rubric": [
+     "Menghitung arus 5,0 A dan rugi kabel 100 W pada pengiriman 24 V.",
+     "Menghitung arus 2,0 A dan rugi kabel 16 W pada pengiriman 60 V.",
+     "Membandingkan kedua rugi panas secara jelas.",
+     "Menjelaskan mengapa pengiriman tegangan lebih tinggi jauh lebih hemat energi."
+    ]
+   },
+   "e": "Rugi transmisi sebanding dengan kuadrat arus (I²R)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Seorang siswa ingin menyalakan adaptor lampu LED 12 V dari aki mobil 12 V menggunakan trafo penurun 24 V ke 12 V. Ia berharap cukup menghubungkan aki ke sisi primer trafo agar keluarannya stabil. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Berhasil, karena aki mobil pasti memberi daya cukup besar",
+     "Kapasitas daya aki tidak mengatasi fakta bahwa trafo butuh perubahan fluks AC."
+    ],
+    [
+     "Tidak berhasil, karena arus searah tidak mengubah fluks trafo",
+     ""
+    ],
+    [
+     "Berhasil jika lilitan sekunder digandakan menjadi dua kali primer",
+     "Mengubah rasio lilitan tidak membuat arus DC mampu menginduksi tegangan kontinu."
+    ],
+    [
+     "Hanya menghasilkan tegangan 6 V secara terus-menerus",
+     "Setelah fluks stabil konstan, GGL induksi di sekunder turun ke nol."
+    ]
+   ],
+   "a": "B",
+   "e": "Trafo tidak bekerja pada arus DC tetap. Diperlukan rangkaian pengubah DC ke AC terlebih dahulu agar fluks di inti besi terus berubah."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Pada rancangan trafo model latihan untuk UMKM pengering mini (model tegangan rendah), teknisi ingin menekan rugi panas agar efisiensi mendekati optimal. Pilih semua tindakan perbaikan yang tepat.",
+   "o": [
+    [
+     "Merapatkan gulungan primer dan sekunder pada inti agar fluks bocor sekecil mungkin.",
+     ""
+    ],
+    [
+     "Menggunakan inti besi lunak berlapis tipis yang terisolasi satu sama lain.",
+     ""
+    ],
+    [
+     "Memilih kawat tembaga berhambatan kecil agar rugi I²R pada lilitan berkurang.",
+     ""
+    ],
+    [
+     "Menghubungkan trafo langsung ke baterai DC supaya tidak ada panas arus pusar.",
+     "Baterai DC membuat trafo tidak menghasilkan tegangan sekunder sama sekali."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Rugi utama trafo berasal dari arus pusar di inti, hambatan kawat, dan fluks bocor."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Sebuah charger ponsel terasa hangat saat dipakai, dan salah satu temanmu berkata bahwa membongkar adaptor untuk mendinginkannya langsung di dekat stopkontak PLN akan membuat pengisian lebih hemat listrik. Evaluasi klaim tersebut dari sisi fisika efisiensi dan keselamatan listrik.",
+   "a": {
+    "model_answer": "Rasa hangat pada charger berasal dari rugi daya wajar (efisiensi adaptor tidak 100%). Membongkar casing plastik adaptor yang terhubung ke jaringan listrik AC/PLN sangat berbahaya karena dapat menyebabkan sengatan listrik fatal maupun hubungan pendek arus. Secara fisika, membuka casing tidak menghilangkan rugi hambatan kawat atau inti besi secara signifikan. Cara aman dan tepat adalah memakai adaptor bersertifikat SNI, memastikan ventilasi ruang sekitar terbuka, dan mencabutnya saat tidak dipakai.",
+    "rubric": [
+     "Menjelaskan bahwa rasa hangat muncul akibat rugi efisiensi di bawah 100%.",
+     "Menolak keras saran membongkar adaptor karena bahaya sengatan listrik AC/PLN.",
+     "Menilai bahwa membuka casing tidak mengatasi sumber rugi fisika utama di dalam komponen.",
+     "Memberikan saran aman (ventilasi cukup, produk berstandar, cabut saat tidak dipakai)."
+    ]
+   },
+   "e": "Memahami fisika daya selalu berdampingan dengan keselamatan listrik nyata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menganalisis dan merancang sistem generator-trafo",
+   "q": "Rancang sebuah sistem model latihan penerangan kebun sekolah bertegangan rendah (bukan listrik PLN) yang terdiri dari generator AC mini dan trafo penurun. Targetnya: generator menghasilkan ε_maks = 36 V (dengan B = 0,20 T, A = 0,03 m², ω = 30 rad/s), trafo menurunkan tegangan ke 12 V (dengan Np = 600), dan efisiensi inti besi 80%. Tentukan nilai N generator, Ns trafo, arus sekunder saat Ip = 1,0 A, rugi panasnya, serta tuliskan satu peringatan keselamatan.",
+   "a": {
+    "model_answer": "Untuk generator: N = ε_maks / (B A ω) = 36 / (0,20 × 0,03 × 30) = 36 / 0,18 = 200 lilitan. Untuk trafo penurun: Ns = Np × (Vs / Vp) = 600 × (12 / 36) = 200 lilitan. Daya primer Pp = Vp × Ip = 36 V × 1,0 A = 36 W. Daya sekunder Ps = η × Pp = 0,80 × 36 W = 28,8 W. Arus sekunder Is = Ps / Vs = 28,8 W / 12 V = 2,4 A. Rugi panas = 36 W − 28,8 W = 7,2 W. Peringatan keselamatan: seluruh perhitungan adalah model latihan tegangan rendah dan tidak boleh diterapkan untuk menyentuh atau merakit langsung ke jaringan listrik AC/PLN.",
+    "rubric": [
+     "Menghitung N generator = 200 lilitan dengan benar.",
+     "Menghitung Ns trafo = 200 lilitan dengan benar.",
+     "Menghitung Ps = 28,8 W, Is = 2,4 A, dan rugi = 7,2 W.",
+     "Menyertakan peringatan keselamatan agar tidak menyentuh listrik AC/PLN."
+    ]
+   },
+   "e": "Perancangan memadukan generator AC, transformator penurun, efisiensi daya, dan keselamatan listrik."
+  }
+ ]
+}

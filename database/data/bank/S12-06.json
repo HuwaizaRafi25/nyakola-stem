@@ -1,0 +1,1616 @@
+{
+ "module": "S12-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep foton dan ambang fotolistrik",
+   "q": "Besaran energi satu foton cahaya berbanding lurus dengan frekuensinya melalui persamaan E = h × f.",
+   "a": "B",
+   "e": "Konstanta Planck h bersifat tetap, sehingga makin besar frekuensi cahaya makin besar pula energi tiap fotonnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep foton dan ambang fotolistrik",
+   "q": "Apa yang dimaksud dengan fungsi kerja (W₀) suatu pelat logam pada gejala efek fotolistrik?",
+   "o": [
+    [
+     "Energi minimum yang harus dimiliki satu foton untuk melepaskan satu elektron dari permukaan logam",
+     ""
+    ],
+    [
+     "Daya listrik terkecil yang dapat menyalakan lampu ultraviolet di laboratorium",
+     "Daya lampu berkaitan dengan jumlah energi per detik dari sumber, bukan ambang ikat elektron di dalam logam."
+    ],
+    [
+     "Jumlah total elektron bebas yang tersimpan di dalam satu sentimeter kubik logam",
+     "Banyaknya elektron bebas memengaruhi arus listrik, bukan besar energi minimum pelepasan tiap elektron."
+    ],
+    [
+     "Suhu lebur logam ketika dipanaskan menggunakan cahaya inframerah terus-menerus",
+     "Efek fotolistrik bukan proses peleburan termal, melainkan pelepasan elektron akibat tumbukan foton tunggal."
+    ]
+   ],
+   "a": "A",
+   "e": "Setiap logam memiliki ikatan elektron permukaan berbeda sehingga nilai W₀ bersifat khas bagi jenis logamnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep foton dan ambang fotolistrik",
+   "q": "Jika seberkas cahaya berfrekuensi di atas frekuensi ambang dibuat makin terang (intensitas dinaikkan), perubahan apa yang teramati?",
+   "o": [
+    [
+     "Energi kinetik maksimum tiap elektron ikut meningkat sebanding dengan terangnya lampu",
+     "Besar energi kinetik maksimum bergantung pada frekuensi cahaya, bukan pada intensitasnya."
+    ],
+    [
+     "Jumlah elektron yang terlepas per detik bertambah, sedangkan energi kinetik maksimum tiap elektron tetap",
+     ""
+    ],
+    [
+     "Frekuensi ambang logam otomatis turun agar lebih banyak cahaya dapat diserap",
+     "Ambang logam merupakan sifat tetap material dan tidak berubah oleh terang atau redupnya berkas."
+    ],
+    [
+     "Kecepatan elektron berkurang karena ruang vakum makin padat oleh gelombang cahaya",
+     "Elektron hanya menyerap satu foton yang datang; bertambahnya foton tidak menghambat gerak elektron."
+    ]
+   ],
+   "a": "B",
+   "e": "Intensitas tinggi berarti lebih banyak foton tiba tiap detik sehingga arus fotoelektron meningkat dengan Ek_maks tetap."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep foton dan ambang fotolistrik",
+   "q": "Pilih semua pernyataan yang tepat mengenai sifat kuantum cahaya pada efek fotolistrik.",
+   "o": [
+    [
+     "Cahaya merambat dalam paket energi diskrit yang disebut foton.",
+     ""
+    ],
+    [
+     "Menyinari logam selama berjam-jam dengan cahaya di bawah ambang akhirnya pasti melepas elektron.",
+     "Elektron tidak menumpuk energi dari banyak foton berenergi rendah secara perlahan."
+    ],
+    [
+     "Energi satu foton dapat dihitung memakai E = h × f.",
+     ""
+    ],
+    [
+     "Proses lepasnya elektron terjadi seketika jika frekuensi melebihi ambang.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Penjelasan Einstein menegaskan efek fotolistrik sebagai interaksi satu foton dengan satu elektron secara instan."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep foton dan ambang fotolistrik",
+   "q": "Satu elektron-volt (1 eV) bernilai lebih besar daripada satu joule (1 J).",
+   "a": "S",
+   "e": "Karena 1 eV = 1,6 × 10⁻¹⁹ J, satuan elektron-volt jauh lebih kecil daripada satu joule dan cocok untuk skala atom."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Satu foton memiliki energi 5,0 eV. Jika 1 eV = 1,6 × 10⁻¹⁹ J, berapakah nilai koefisien angkanya bila ditulis sebagai ___ × 10⁻¹⁹ J? (Tulis angka bulatnya saja.)",
+   "a": {
+    "accepted": [
+     "8",
+     "8,0"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "E = 5,0 eV × (1,6 × 10⁻¹⁹ J/eV) = 8,0 × 10⁻¹⁹ J."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Cahaya mengenai logam Kalium (W₀ = 2,30 eV) dengan energi foton 5,30 eV. Berapa energi kinetik maksimum elektron dalam eV?",
+   "a": {
+    "accepted": [
+     "3",
+     "3 eV",
+     "3,0 eV"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "Ek_maks = E − W₀ = 5,30 eV − 2,30 eV = 3,0 eV."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Sebuah foton berfrekuensi 2,0 × 10¹⁵ Hz mengenai permukaan logam. Dengan h = 4,14 × 10⁻¹⁵ eV·s, berapakah energi foton tersebut jika dibulatkan ke bilangan bulat terdekat dalam eV?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 eV"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "E = (4,14 × 10⁻¹⁵ eV·s) × (2,0 × 10¹⁵ s⁻¹) = 8,28 eV, dibulatkan ke bilangan bulat terdekat menjadi 8 eV."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Sebuah logam membutuhkan energi foton ambang sebesar 4,14 eV. Dengan h = 4,14 × 10⁻¹⁵ eV·s, berapa frekuensi ambangnya dalam satuan 10¹⁵ Hz? (Tulis angkanya saja.)",
+   "a": {
+    "accepted": [
+     "1",
+     "1,0"
+    ],
+    "numeric": 1,
+    "tolerance": 0
+   },
+   "e": "f₀ = W₀ / h = 4,14 eV / (4,14 × 10⁻¹⁵ eV·s) = 1,0 × 10¹⁵ Hz."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Sinar ultraviolet berfrekuensi 1,2 × 10¹⁵ Hz diarahkan ke pelat logam uji (h = 4,14 × 10⁻¹⁵ eV·s). Energi satu foton tersebut adalah ...",
+   "o": [
+    [
+     "3,45 eV",
+     "Hasil itu muncul bila tetapan Planck dibagi dengan frekuensi 1,2 bukannya dikalikan."
+    ],
+    [
+     "6,00 eV",
+     "Angka itu menganggap tetapan Planck sebesar 5,0 × 10⁻¹⁵ eV·s, terlalu besar dari 4,14."
+    ],
+    [
+     "4,97 eV",
+     ""
+    ],
+    [
+     "2,94 eV",
+     "Pecahan 1,2 dikalikan 2,45 bukan dengan nilai h = 4,14 × 10⁻¹⁵ eV·s."
+    ]
+   ],
+   "a": "C",
+   "e": "E = (4,14 × 10⁻¹⁵ eV·s) × (1,2 × 10¹⁵ s⁻¹) = 4,968 eV ≈ 4,97 eV."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Sebuah laser di ruang praktikum sekolah memancarkan foton berenergi 3,2 × 10⁻¹⁹ J. Jika 1 eV = 1,6 × 10⁻¹⁹ J, energi foton itu setara dengan ...",
+   "o": [
+    [
+     "5,1 eV",
+     "Nilai 3,2 dikalikan 1,6 bukan dibagi 1,6 saat mengonversi satuan joule ke elektron-volt."
+    ],
+    [
+     "0,5 eV",
+     "Pembagiannya terbalik menjadi 1,6 / 3,2 sehingga memberi setengah elektron-volt."
+    ],
+    [
+     "4,8 eV",
+     "Kedua koefisien 3,2 dan 1,6 dijumlahkan tanpa mengikuti hubungan proporsional satuan."
+    ],
+    [
+     "2,0 eV",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E = (3,2 × 10⁻¹⁹ J) / (1,6 × 10⁻¹⁹ J/eV) = 2,0 eV."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Foton berenergi 6,21 eV mengenai permukaan logam platina (W₀ = 5,65 eV). Energi kinetik maksimum elektron yang terlepas sebesar ...",
+   "o": [
+    [
+     "0,56 eV",
+     ""
+    ],
+    [
+     "11,86 eV",
+     "Energi foton dan fungsi kerja dijumlahkan, padahal W₀ justru dikurangkan sebagai biaya melepas elektron."
+    ],
+    [
+     "5,65 eV",
+     "Angka tersebut merupakan fungsi kerja logam platina, bukan sisa energi gerak elektron."
+    ],
+    [
+     "1,10 eV",
+     "Terjadi pembagian 6,21 dengan 5,65 alih-alih pengurangan E − W₀."
+    ]
+   ],
+   "a": "A",
+   "e": "Ek_maks = 6,21 eV − 5,65 eV = 0,56 eV (setara 8,96 × 10⁻²⁰ J)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi foton dan Ek_maks",
+   "q": "Logam Cesium memiliki fungsi kerja 2,14 eV. Berapa nilai fungsi kerja tersebut jika diubah ke satuan joule (1 eV = 1,6 × 10⁻¹⁹ J)?",
+   "o": [
+    [
+     "1,338 × 10⁻¹⁹ J",
+     "Perhitungan membagi 2,14 dengan 1,6 bukannya mengalikan keduanya."
+    ],
+    [
+     "3,424 × 10⁻¹⁹ J",
+     ""
+    ],
+    [
+     "2,14 × 10⁻¹⁹ J",
+     "Faktor pengali 1,6 belum diterapkan saat berpindah dari eV ke joule."
+    ],
+    [
+     "3,424 × 10⁻¹⁸ J",
+     "Terdapat kelebihan satu pangkat sepuluh sehingga sepuluh kali terlalu besar."
+    ]
+   ],
+   "a": "B",
+   "e": "W₀ = 2,14 eV × (1,6 × 10⁻¹⁹ J/eV) = 3,424 × 10⁻¹⁹ J."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Pada grafik hubungan Ek_maks (sumbu vertikal, eV) terhadap frekuensi cahaya f (sumbu mendatar, Hz) untuk dua logam berbeda A dan B, garis A dan garis B tampak sejajar tetapi titik potong sumbu-f garis B berada di kanan garis A. Kesimpulan yang benar adalah ...",
+   "o": [
+    [
+     "Logam B memiliki konstanta Planck yang lebih besar daripada logam A",
+     "Konstanta Planck h adalah tetapan semesta dan tidak bergantung pada jenis pelat logam."
+    ],
+    [
+     "Logam A memiliki frekuensi ambang lebih tinggi daripada logam B",
+     "Titik potong yang lebih ke kanan berarti frekuensi ambang B lebih tinggi daripada A."
+    ],
+    [
+     "Kedua garis memiliki kemiringan sama sebesar h, dan logam B memiliki fungsi kerja lebih besar dari logam A",
+     ""
+    ],
+    [
+     "Pada frekuensi sama di atas ambang, elektron dari B meluncur lebih cepat daripada dari A",
+     "Karena W₀ milik B lebih besar, sisa Ek_maks pada frekuensi sama justru lebih kecil untuk B."
+    ]
+   ],
+   "a": "C",
+   "e": "Persamaan garis lurus Ek_maks = hf − W₀ memiliki gradien tetap h dan titik potong sumbu-f pada f₀ = W₀ / h."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Sebuah sensor cahaya gerbang sekolah menggunakan logam Natrium (W₀ = 2,28 eV). Jika lampu hijau (f = 5,5 × 10¹⁴ Hz) dan lampu ungu (f = 7,5 × 10¹⁴ Hz) diuji bergantian dengan h = 4,14 × 10⁻¹⁵ eV·s, hasil yang paling tepat adalah ...",
+   "o": [
+    [
+     "Kedua lampu sama-sama gagal karena keduanya masih berada di pita cahaya tampak",
+     "Energi cahaya ungu mencapai 3,105 eV yang sudah jelas melampaui ambang Natrium 2,28 eV."
+    ],
+    [
+     "Kedua lampu berhasil karena 5,5 × 10¹⁴ Hz sudah melebihi 2,5 eV",
+     "5,5 × 10¹⁴ × 4,14 × 10⁻¹⁵ = 2,277 eV, bukan di atas 2,5 eV."
+    ],
+    [
+     "Hanya lampu hijau yang berhasil karena panjang gelombangnya lebih panjang dari ungu",
+     "Panjang gelombang lebih panjang berarti energi foton lebih kecil, bukan lebih besar."
+    ],
+    [
+     "Lampu hijau gagal karena sedikit di bawah ambang, lampu ungu berhasil",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Hijau: E = 2,277 eV (di bawah 2,28 eV). Ungu: E = 3,105 eV → Ek_maks = 3,105 − 2,28 = 0,825 eV ≈ 0,83 eV."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Perhatikan data dua lampu uji (h = 4,14 × 10⁻¹⁵ eV·s) terhadap logam X (W₀ = 3,00 eV): Lampu 1 berfrekuensi 6,0 × 10¹⁴ Hz dan Lampu 2 berfrekuensi 9,0 × 10¹⁴ Hz. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Energi foton Lampu 2 sebesar 3,726 eV sehingga elektron lepas dengan Ek_maks = 0,726 eV.",
+     ""
+    ],
+    [
+     "Menggandakan jumlah Lampu 1 menjadi empat buah bersamaan akan menaikkan energi satu foton di atas 3,00 eV.",
+     "Banyaknya lampu menambah jumlah foton datang, tidak menggabungkan energi dua foton menjadi satu."
+    ],
+    [
+     "Menaikkan terang Lampu 2 akan memperbesar arus fotolistrik.",
+     ""
+    ],
+    [
+     "Energi foton Lampu 1 sebesar 2,484 eV sehingga gagal melepas elektron.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Bandingkan tiap energi foton hf terhadap W₀ = 3,00 eV untuk memastikan status lepas dan besar Ek_maks."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Manakah pasangan tindakan berikut yang benar-benar mampu mengubah energi kinetik maksimum elektron pada percobaan fotolistrik?",
+   "o": [
+    [
+     "Menyalakan lampu dengan frekuensi di bawah ambang namun menaikkan daya listriknya 5 kali.",
+     "Daya lampu di bawah ambang tetap menghasilkan nol elektron lepas."
+    ],
+    [
+     "Mengganti cahaya dari warna hijau ke warna biru-ungu (menaikkan frekuensi).",
+     ""
+    ],
+    [
+     "Menggeser lampu agar dua kali lebih dekat ke tabung tanpa mengubah warnanya.",
+     "Mendekatkan lampu hanya menambah intensitas (jumlah foton per detik), bukan energi satu foton."
+    ],
+    [
+     "Mengganti pelat logam dari Seng (W₀ besar) ke Cesium (W₀ kecil).",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Berdasarkan Ek_maks = hf − W₀, hanya perubahan f dan jenis logam (W₀) yang menggeser Ek_maks."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Bila cahaya berfrekuensi di atas ambang mengenai pelat logam, mengubah jarak lampu menjadi lebih jauh akan menurunkan arus listrik tetapi tidak menurunkan Ek_maks.",
+   "a": "B",
+   "e": "Jarak lebih jauh menurunkan intensitas (jumlah foton tiba per detik → arus turun), sedangkan energi tiap foton hf tetap sama."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Dari persamaan Ek_maks = hf − W₀, jika seorang siswa secara keliru menghitung energi foton menggunakan h = 6,63 × 10⁻³⁴ J·s namun langsung mengurangkannya dengan W₀ = 2,28 eV tanpa konversi, kesalahan fatalnya adalah ...",
+   "o": [
+    [
+     "Mengurangkan joule dengan elektron-volt tanpa menyamakan satuannya",
+     ""
+    ],
+    [
+     "Menggunakan konstanta Planck milik gelombang bunyi di udara",
+     "Konstanta 6,63 × 10⁻³⁴ J·s adalah tetapan Planck sah untuk foton dalam satuan SI."
+    ],
+    [
+     "Lupa bahwa frekuensi cahaya berubah menjadi nol ketika mengenai logam",
+     "Perhitungan energi datang memakai frekuensi foton sebelum diserap elektron."
+    ],
+    [
+     "Tidak membagi konstanta Planck dengan kecepatan suara di ruang vakum",
+     "Rumus energi foton E = hf tidak melibatkan laju bunyi."
+    ]
+   ],
+   "a": "A",
+   "e": "Dalam perhitungan fisika, besaran yang dijumlah atau dikurangkan wajib memiliki satuan sama (keduanya J atau keduanya eV)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Tim siswa SMK di Makassar menguji sel fotolistrik dengan lampu berfrekuensi f = 1,0 × 10¹⁵ Hz (h = 4,14 × 10⁻¹⁵ eV·s) pada dua pelat pilihan: Kalium (W₀ = 2,30 eV) dan Seng (W₀ = 4,30 eV). Tentukan energi foton dalam eV dan joule (1 eV = 1,6 × 10⁻¹⁹ J), pilih pelat mana yang berhasil melepas elektron, dan hitung Ek_maks elektronnya.",
+   "a": {
+    "model_answer": "Energi foton dalam eV: E = h × f = (4,14 × 10⁻¹⁵ eV·s) × (1,0 × 10¹⁵ s⁻¹) = 4,14 eV. Dalam joule: E = 4,14 eV × (1,6 × 10⁻¹⁹ J/eV) = 6,624 × 10⁻¹⁹ J. Dibandingkan fungsi kerja masing-masing: untuk Kalium (W₀ = 2,30 eV), E lebih besar dari W₀ sehingga elektron lepas dengan Ek_maks = 4,14 eV − 2,30 eV = 1,84 eV (setara 2,944 × 10⁻¹⁹ J). Untuk Seng (W₀ = 4,30 eV), E berada di bawah W₀ sehingga tidak ada elektron yang lepas.",
+    "rubric": [
+     "Menghitung energi foton 4,14 eV dengan rumus E = h × f.",
+     "Mengonversi energi foton menjadi 6,624 × 10⁻¹⁹ J memakai 1 eV = 1,6 × 10⁻¹⁹ J.",
+     "Menyimpulkan hanya Kalium yang melepas elektron sedangkan Seng gagal.",
+     "Menghitung Ek_maks Kalium = 1,84 eV dengan satuan benar."
+    ]
+   },
+   "e": "Memeriksa kesamaan satuan sebelum mengurangkan W₀ memastikan putusan fotolistrik akurat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Sebuah artikel populer mengeklaim bahwa panel surya akan berhenti bekerja sama sekali jika langit agak mendung tipis meskipun cahaya biru-ungu tetap menembus awan. Penilaian ilmiah yang paling tepat adalah ...",
+   "o": [
+    [
+     "Klaim benar karena awan tipis langsung mematikan seluruh frekuensi di atas ambang",
+     "Awan tipis meredam intensitas cahaya, tidak menghapus foton berfrekuensi cukup."
+    ],
+    [
+     "Klaim keliru: arus tetap terbentuk selama energi foton melebihi celah energi",
+     ""
+    ],
+    [
+     "Klaim benar karena panel surya hanya bekerja dengan cahaya inframerah panas",
+     "Efek fotovoltaik dipicu energi foton yang melampaui celah pita semikonduktor, bukan panas semata."
+    ],
+    [
+     "Klaim keliru karena mendung justru melipatgandakan energi tiap foton yang lewat",
+     "Awan tidak menaikkan frekuensi atau energi tiap foton cahaya Matahari."
+    ]
+   ],
+   "a": "B",
+   "e": "Mendung menurunkan jumlah foton per detik (arus berkurang), namun tidak menghentikan pembebasan elektron bila energi foton mencukupi."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Pilih semua argumentasi yang sah untuk menyanggah pendapat \"cahaya merah berdaya sangat besar pasti bisa mengalahkan fungsi kerja logam perak\".",
+   "o": [
+    [
+     "Eksperimen efek fotolistrik menunjukkan pelepasan elektron dikunci oleh frekuensi ambang f₀.",
+     ""
+    ],
+    [
+     "Cahaya merah selalu gagal memantul di permukaan logam perak mengkilap.",
+     "Cahaya merah justru terpantul sangat baik oleh perak, tetapi kegagalan fotolistrik disebabkan rendahnya energi foton."
+    ],
+    [
+     "Energi satu foton merah terlalu kecil (sekitar 1,8 eV) dibandingkan fungsi kerja perak (sekitar 4,7 eV).",
+     ""
+    ],
+    [
+     "Daya besar hanya berarti lebih banyak foton per detik, bukan lebih besar energi tiap foton.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Gagasan foton memisahkan dengan tegas antara intensitas (banyak foton) dan frekuensi (energi satu foton)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Di sebuah lomba karya ilmiah remaja di Surabaya, sebuah tim mengusulkan alat pendeteksi kebocoran lampu UV dengan memakai pelat logam Magnesium (W₀ = 3,68 eV). Evaluasi mengapa logam ini cocok untuk membedakan radiasi UV dari cahaya tampak biasa (energi sekitar 1,8 eV sampai 3,1 eV), lalu sebutkan satu keterbatasannya.",
+   "a": {
+    "model_answer": "Pemilihan Magnesium sangat masuk akal secara fisika karena fungsi kerjanya 3,68 eV berada di atas rentang energi foton cahaya tampak (1,8 eV sampai 3,1 eV). Akibatnya, cahaya lampu ruangan atau sinar tampak Matahari tidak memicu arus palsu pada detektor. Hanya foton ultraviolet yang berenergi di atas 3,68 eV yang mampu melepas elektron sehingga memunculkan sinyal. Keterbatasannya, sinar UV dekat yang berenergi antara 3,1 eV sampai 3,68 eV belum terdeteksi oleh pelat ini.",
+    "rubric": [
+     "Menunjukkan bahwa W₀ = 3,68 eV lebih tinggi dari energi foton cahaya tampak (1,8–3,1 eV).",
+     "Menjelaskan bahwa lampu tampak ruangan tidak menimbulkan deteksi palsu.",
+     "Menjelaskan bahwa hanya foton UV berenergi di atas 3,68 eV yang memicu arus.",
+     "Menyebutkan keterbatasan tidak mendeteksi UV dekat (3,1–3,68 eV) secara logis."
+    ]
+   },
+   "e": "Menempatkan nilai fungsi kerja tepat di atas pita pengganggu adalah strategi desain sensor fotolistrik."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan evaluasi efek fotolistrik",
+   "q": "Rancang langkah percobaan sederhana di laboratorium virtual (minimal 4 langkah terukur) untuk membuktikan kepada teman kelas bahwa frekuensi cahaya, bukan intensitas, yang menentukan ada atau tidaknya elektron lepas serta besar Ek_maks. Sertakan variabel bebas, variabel kontrol, dan kriteria bukti keberhasilannya.",
+   "a": {
+    "model_answer": "Rancangan percobaan: (1) Tetapkan variabel kontrol yaitu jenis pelat logam yang sama (misal Kalium, W₀ = 2,30 eV) dan jarak lampu tetap; (2) Uji pertama: atur frekuensi di bawah ambang (misal f = 4,0 × 10¹⁴ Hz) dengan intensitas rendah lalu naikkan ke intensitas maksimum, catat bahwa arus dan Ek_maks tetap nol; (3) Uji kedua: ubah variabel bebas frekuensi ke atas ambang (misal f = 7,0 × 10¹⁴ Hz) pada intensitas redup, catat bahwa elektron langsung lepas dengan Ek_maks ≈ 0,60 eV; (4) Uji ketiga: naikkan intensitas di frekuensi 7,0 × 10¹⁴ Hz dan bandingkan Ek_maks (tetap) dengan arus (naik). Kriteria bukti: elektron hanya muncul di f di atas f₀ dan nilai Ek_maks bergeser saat f berubah, bukan saat terang diubah.",
+    "rubric": [
+     "Menetapkan jenis pelat logam sebagai variabel kontrol dan frekuensi/intensitas sebagai variabel uji.",
+     "Menyusun langkah uji di bawah ambang dengan variasi intensitas tinggi.",
+     "Menyusun langkah uji di atas ambang dengan intensitas redup untuk membandingkan Ek_maks.",
+     "Merumuskan kriteria bukti hasil percobaan secara tepat."
+    ]
+   },
+   "e": "Pengendalian satu variabel pada satu waktu menghasilkan kesimpulan eksperimen yang kokoh."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Struktur kulit dan energi Bohr",
+   "q": "Menurut model atom hidrogen Bohr, energi elektron pada kulit ke-n dihitung menggunakan rumus E_n = −13,6 / n² eV.",
+   "a": "B",
+   "e": "Nilai energi pada tiap kulit hidrogen bersifat terkuantisasi dengan tanda negatif yang menyatakan elektron terikat pada inti."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Struktur kulit dan energi Bohr",
+   "q": "Apa makna tanda negatif pada tingkat energi E₁ = −13,60 eV atom hidrogen?",
+   "o": [
+    [
+     "Elektron memiliki massa yang bernilai negatif selama berada di dalam atom",
+     "Massa elektron selalu positif; tanda negatif hanya berkaitan dengan tingkat energi potensial ikatan."
+    ],
+    [
+     "Atom hidrogen hanya dapat menyerap foton yang massanya negatif",
+     "Foton tidak bermassa diam negatif dan selalu membawa energi positif sebesar hf."
+    ],
+    [
+     "Elektron terikat oleh inti sehingga perlu energi dari luar untuk melepaskannya",
+     ""
+    ],
+    [
+     "Kulit n = 1 memiliki energi lebih tinggi daripada kulit n = 4 karena angkanya 13,6",
+     "Pada bilangan negatif, −13,60 jauh lebih kecil (lebih rendah) dibanding −0,85."
+    ]
+   ],
+   "a": "C",
+   "e": "Tingkat nol didefinisikan saat elektron tepat bebas dari tarikan inti; selama masih terikat, energinya bernilai negatif."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Struktur kulit dan energi Bohr",
+   "q": "Saat elektron atom hidrogen berpindah dari lintasan kulit luar ke lintasan kulit yang lebih dekat ke inti, apa yang terjadi?",
+   "o": [
+    [
+     "Atom menyerap sebuah foton agar lintasan barunya tetap stabil",
+     "Penyerapan foton terjadi ketika elektron naik ke kulit yang lebih luar, bukan turun mendekati inti."
+    ],
+    [
+     "Muatan listrik elektron hilang sementara selama berada di antara dua kulit",
+     "Muatan elektron bersifat kekal dan tidak pernah hilang saat transisi energi."
+    ],
+    [
+     "Inti atom membelah diri menjadi dua bagian lebih kecil secara spontan",
+     "Perpindahan elektron hanya melibatkan kulit atom, bukan peluruhan inti atom."
+    ],
+    [
+     "Atom memancarkan sebuah foton dengan energi sebesar selisih kedua kulit tersebut",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena kulit lebih dalam berenergi lebih rendah, kelebihan energi elektron dilepas sebagai satu foton."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Struktur kulit dan energi Bohr",
+   "q": "Pilih semua pernyataan yang benar mengenai model atom hidrogen Bohr.",
+   "o": [
+    [
+     "Transisi antar kulit menghasilkan garis-garis spektrum yang khas bagi hidrogen.",
+     ""
+    ],
+    [
+     "Selama mengelilingi inti pada satu lintasan stasioner tetap, elektron memancarkan cahaya terus-menerus.",
+     "Pada lintasan stasioner Bohr, elektron tidak memancarkan radiasi sebelum berpindah kulit."
+    ],
+    [
+     "Keadaan dasar (paling stabil) terletak pada kulit n = 1.",
+     ""
+    ],
+    [
+     "Elektron hanya boleh berada pada kulit-kulit energi tertentu (terkuantisasi).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Postulat Bohr menjaga stabilitas atom sekaligus menjelaskan kemunculan garis spektrum diskrit."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Struktur kulit dan energi Bohr",
+   "q": "Jarak energi antara kulit n = 1 dan n = 2 pada atom hidrogen jauh lebih sempit daripada jarak energi antara kulit n = 3 dan n = 4.",
+   "a": "S",
+   "e": "Selisih n = 1 ke n = 2 adalah 10,20 eV, jauh lebih lebar daripada selisih n = 3 ke n = 4 yang hanya 0,66 eV."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Elektron hidrogen berpindah dari kulit n = 4 (−0,85 eV) ke kulit n = 1 (−13,60 eV). Berapakah energi foton yang dipancarkan jika dibulatkan ke bilangan bulat terdekat dalam eV?",
+   "a": {
+    "accepted": [
+     "13",
+     "13 eV"
+    ],
+    "numeric": 13,
+    "tolerance": 0
+   },
+   "e": "ΔE = (−0,85 eV) − (−13,60 eV) = 12,75 eV, dibulatkan ke bilangan bulat terdekat menjadi 13 eV."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Elektron hidrogen berpindah dari n = 2 (−3,40 eV) ke n = 1 (−13,60 eV). Jika energi foton 10,20 eV dibulatkan ke bilangan bulat terdekat, berapa eV?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 eV"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "ΔE = (−3,40 eV) − (−13,60 eV) = 10,20 eV, dibulatkan ke bilangan bulat terdekat menjadi 10 eV."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Berapa bilangan kulit n jika energi elektron atom hidrogen tercatat −1,51 eV?",
+   "a": {
+    "accepted": [
+     "3",
+     "n=3",
+     "n = 3"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "n² = −13,6 / (−1,51) ≈ 9,0, sehingga n = 3."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Sebuah atom hidrogen melepas foton 1,89 eV saat elektronnya jatuh ke kulit n = 2. Dari kulit n berapakah elektron itu bermula?",
+   "a": {
+    "accepted": [
+     "3",
+     "n=3",
+     "n = 3"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "E_awal = E₂ + ΔE = −3,40 eV + 1,89 eV = −1,51 eV, yang merupakan kulit n = 3."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Berapa energi yang diperlukan agar elektron atom hidrogen terionisasi (lepas bebas ke n → ∞, E = 0 eV) dari keadaan dasarnya n = 1?",
+   "o": [
+    [
+     "13,60 eV",
+     ""
+    ],
+    [
+     "3,40 eV",
+     "Nilai 3,40 eV adalah energi ionisasi bila elektron sudah berada di kulit kedua n = 2."
+    ],
+    [
+     "10,20 eV",
+     "Energi 10,20 eV hanya mengangkat elektron dari n = 1 ke n = 2, belum melepaskannya."
+    ],
+    [
+     "1,51 eV",
+     "Angka 1,51 eV adalah energi ionisasi dari kulit ketiga n = 3."
+    ]
+   ],
+   "a": "A",
+   "e": "ΔE = 0 eV − (−13,60 eV) = 13,60 eV."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Sebuah foton berenergi 2,55 eV diserap oleh atom hidrogen yang sedang berada di kulit n = 2 (−3,40 eV). Ke kulit manakah elektron berpindah?",
+   "o": [
+    [
+     "n = 1",
+     "Penyerapan foton menaikkan energi elektron ke kulit lebih luar, bukan menurunkannya ke n = 1."
+    ],
+    [
+     "n = 4",
+     ""
+    ],
+    [
+     "n = 3",
+     "Lompatan ke n = 3 (−1,51 eV) hanya memerlukan energi 1,89 eV."
+    ],
+    [
+     "n = 5",
+     "Untuk mencapai n = 5 (−0,54 eV) dibutuhkan foton 2,86 eV, lebih besar dari 2,55 eV."
+    ]
+   ],
+   "a": "B",
+   "e": "E_akhir = −3,40 eV + 2,55 eV = −0,85 eV. Karena −13,6 / 4² = −0,85 eV, elektron naik ke n = 4."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Konversikan energi transisi atom hidrogen n = 3 ke n = 2 sebesar 1,89 eV ke dalam satuan joule (1 eV = 1,6 × 10⁻¹⁹ J).",
+   "o": [
+    [
+     "1,181 × 10⁻¹⁹ J",
+     "Hasil itu didapat jika 1,89 dibagi dengan 1,6, bukan dikalikan."
+    ],
+    [
+     "1,89 × 10⁻¹⁹ J",
+     "Nilai pengali konversi 1,6 belum diterapkan pada angka energi."
+    ],
+    [
+     "3,024 × 10⁻¹⁹ J",
+     ""
+    ],
+    [
+     "3,024 × 10⁻¹⁸ J",
+     "Terdapat kelebihan satu pangkat sepuluh sehingga sepuluh kali terlalu besar."
+    ]
+   ],
+   "a": "C",
+   "e": "ΔE = 1,89 eV × (1,6 × 10⁻¹⁹ J/eV) = 3,024 × 10⁻¹⁹ J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung tingkat energi dan transisi Bohr",
+   "q": "Besar selisih energi saat elektron hidrogen melompat dari n = 3 (−1,51 eV) ke n = 1 (−13,60 eV) adalah ...",
+   "o": [
+    [
+     "12,09 eV (diserap)",
+     "Lompatan turun dari kulit 3 menuju kulit 1 melepas energi sebagai foton pancar, bukan serap."
+    ],
+    [
+     "15,11 eV (dipancarkan)",
+     "Nilai mutlak 13,60 dan 1,51 dijumlahkan tanpa menghitung selisih bertanda."
+    ],
+    [
+     "10,20 eV (dipancarkan)",
+     "Angka 10,20 eV merupakan energi transisi n = 2 ke n = 1."
+    ],
+    [
+     "12,09 eV (dipancarkan)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ΔE = (−1,51 eV) − (−13,60 eV) = +12,09 eV. Karena turun kulit, foton 12,09 eV dipancarkan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Jika dua transisi emisi atom hidrogen menghasilkan foton 1,89 eV (garis merah) dan 2,55 eV (garis biru-hijau), perbandingan frekuensi keduanya (f_biru-hijau : f_merah) adalah sekitar ...",
+   "o": [
+    [
+     "1,35 : 1",
+     ""
+    ],
+    [
+     "0,74 : 1",
+     "Perbandingan tersebut membalik posisi merah dan biru-hijau sehingga energi besar diberi angka lebih kecil."
+    ],
+    [
+     "1,82 : 1",
+     "Rasio kuadrat dari 1,35 dipakai secara keliru padahal E = hf bersifat linier terhadap frekuensi."
+    ],
+    [
+     "1 : 1",
+     "Frekuensi foton tidak mungkin sama karena selisih energinya berbeda."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena E = h × f, rasio f sama dengan rasio energi: 2,55 / 1,89 ≈ 1,35."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Sebuah atom hidrogen berada pada keadaan eksitasi n = 3. Jika elektron boleh turun melalui satu atau dua langkah ke n = 1, berapa banyak jenis energi foton berbeda yang mungkin dipancarkan?",
+   "o": [
+    [
+     "1 jenis foton saja karena titik akhir akhirnya selalu kulit n = 1",
+     "Elektron bisa singgah dulu di n = 2 sehingga muncul dua foton tambahan."
+    ],
+    [
+     "3 jenis foton (n = 3 ke 2, n = 2 ke 1, dan n = 3 ke 1)",
+     ""
+    ],
+    [
+     "2 jenis foton karena n = 3 tidak mungkin langsung meloncat ke n = 1",
+     "Transisi langsung dari n = 3 ke n = 1 tetap diizinkan dan memancarkan 12,09 eV."
+    ],
+    [
+     "6 jenis foton karena seluruh kombinasi naik dan turun ikut memancarkan cahaya",
+     "Loncatan naik menyerap energi dari luar, bukan memancarkan foton."
+    ]
+   ],
+   "a": "B",
+   "e": "Dari n = 3 turun tersedia tiga pasangan: (3→2) = 1,89 eV, (2→1) = 10,20 eV, dan (3→1) = 12,09 eV."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Perhatikan data energi foton yang diarahkan ke gas hidrogen pada keadaan dasar (n = 1, −13,60 eV). Pilih semua energi foton yang DAPAT menyebabkan elektron berpindah ke kulit terikat lebih tinggi atau tepat lepas.",
+   "o": [
+    [
+     "12,09 eV (eksitasi ke n = 3).",
+     ""
+    ],
+    [
+     "10,20 eV (eksitasi ke n = 2).",
+     ""
+    ],
+    [
+     "13,60 eV (tepat terionisasi ke E = 0).",
+     ""
+    ],
+    [
+     "5,50 eV (tidak cocok selisih mana pun dari n = 1).",
+     "Energi minimum dari n = 1 ke n = 2 saja sudah 10,20 eV sehingga 5,50 eV lewat begitu saja."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Hanya energi foton yang pas dengan selisih ke kulit lain (atau ≥ 13,60 eV untuk ionisasi) yang diserap dari keadaan dasar."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Manakah pernyataan yang benar saat membandingkan transisi n = 4 ke n = 3 (0,66 eV) dan transisi n = 2 ke n = 1 (10,20 eV) pada atom hidrogen?",
+   "o": [
+    [
+     "Keduanya sama-sama memancarkan foton karena elektron bergerak ke kulit lebih rendah.",
+     ""
+    ],
+    [
+     "Foton dari n = 4 ke n = 3 memiliki panjang gelombang jauh lebih panjang.",
+     ""
+    ],
+    [
+     "Foton dari n = 2 ke n = 1 memiliki frekuensi jauh lebih tinggi.",
+     ""
+    ],
+    [
+     "Foton dari n = 4 ke n = 3 berada di pita sinar-X berenergi amat besar.",
+     "Energi 0,66 eV justru berada di pita inframerah, jauh lebih rendah dari cahaya tampak."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Selisih kecil menghasilkan frekuensi rendah dan panjang gelombang panjang (inframerah), sedangkan selisih besar menghasilkan ultraviolet."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Dua foton masing-masing berenergi 6,00 eV yang datang terpisah berurutan dapat diserap sedikit demi sedikit untuk menaikkan elektron hidrogen dari n = 1 ke n = 2 (selisih 10,20 eV).",
+   "a": "S",
+   "e": "Eksitasi atom Bohr berlangsung satu foton per transisi tepat; energi 6,00 eV tidak cocok dengan tingkat mana pun sehingga tidak diserap."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Mengapa pada lampu jalan atau spektrometer laboratorium, gas hidrogen hanya memancarkan beberapa garis cahaya tampak tertentu meski dipanaskan kuat?",
+   "o": [
+    [
+     "Karena elektron hidrogen hanya ada dua buah sehingga warnanya terbatas",
+     "Atom hidrogen netral hanya memiliki satu elektron yang berpindah antar banyak tingkat kulit."
+    ],
+    [
+     "Karena semua transisi ke n = 1 menghasilkan warna merah dan kuning saja",
+     "Transisi ke n = 1 berenergi 10,20 eV ke atas sehingga berada di pita ultraviolet, tak terlihat mata."
+    ],
+    [
+     "Karena hanya transisi tertentu yang selisih energinya jatuh di pita tampak",
+     ""
+    ],
+    [
+     "Karena kaca prisma hanya mengizinkan tiga frekuensi tertentu melewati ruang vakum",
+     "Prisma memisahkan semua warna yang datang; garis hilang memang tidak dipancarkan oleh gas hidrogen."
+    ]
+   ],
+   "a": "C",
+   "e": "Deret transisi ke n = 1 jatuh di UV dan ke n = 3 jatuh di IR, sehingga mata hanya melihat sebagian garis menuju n = 2."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Seorang siswa SMA di Bandung mengamati spektrum cahaya gas hidrogen dan menghitung dua transisi: (A) n = 4 ke n = 2 dan (B) n = 3 ke n = 2. Hitung masing-masing energi foton ΔE dalam eV dan joule (1 eV = 1,6 × 10⁻¹⁹ J), lalu tentukan garis mana yang memiliki panjang gelombang lebih pendek beserta alasannya.",
+   "a": {
+    "model_answer": "Transisi A (n = 4 ke n = 2): E₄ = −0,85 eV, E₂ = −3,40 eV → ΔE_A = (−0,85 eV) − (−3,40 eV) = 2,55 eV. Konversi: 2,55 eV × (1,6 × 10⁻¹⁹ J/eV) = 4,08 × 10⁻¹⁹ J. Transisi B (n = 3 ke n = 2): E₃ = −1,51 eV → ΔE_B = (−1,51 eV) − (−3,40 eV) = 1,89 eV. Konversi: 1,89 eV × (1,6 × 10⁻¹⁹ J/eV) = 3,024 × 10⁻¹⁹ J. Karena E = hc / λ, energi lebih besar berarti panjang gelombang lebih pendek. Jadi transisi A (2,55 eV, biru-hijau) memiliki panjang gelombang lebih pendek daripada transisi B (1,89 eV, merah).",
+    "rubric": [
+     "Menghitung ΔE_A = 2,55 eV dan ΔE_B = 1,89 eV dengan benar.",
+     "Mengonversi kedua nilai eV ke satuan joule (4,08 × 10⁻¹⁹ J dan 3,024 × 10⁻¹⁹ J).",
+     "Menentukan transisi A memiliki panjang gelombang lebih pendek.",
+     "Menjelaskan hubungan terbalik antara ΔE dan panjang gelombang λ."
+    ]
+   },
+   "e": "Memahami E_n dan λ membantu kamu membaca spektrum cahaya bintang dan lampu gas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Sebuah diagram buku latihan menulis: \"Transisi dari n = 2 ke n = 1 memancarkan foton merah berenergi 1,89 eV.\" Penilaian paling tepat terhadap keterangan itu adalah ...",
+   "o": [
+    [
+     "Keterangan benar karena setiap lompatan satu tingkat kulit selalu menghasilkan cahaya merah",
+     "Jarak energi antar kulit tidak sama lebar; makin ke dalam selisihnya makin besar."
+    ],
+    [
+     "Keterangan keliru karena n = 2 ke n = 1 seharusnya menyerap 1,89 eV",
+     "Turun dari kulit 2 ke kulit 1 memancarkan foton sebesar 10,20 eV."
+    ],
+    [
+     "Keterangan benar asalkan lampu berada di suhu ruang 25 °C",
+     "Suhu luar tidak mengubah besar tingkat energi elektron atom hidrogen."
+    ],
+    [
+     "Keterangan keliru: n = 2 ke n = 1 memancarkan 10,20 eV (ultraviolet), sedangkan 1,89 eV milik n = 3 ke n = 2",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Selisih kulit 2 ke 1 adalah −3,40 − (−13,60) = 10,20 eV yang jauh melampaui pita merah tampak."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Pilih semua kritik atau batasan ilmiah yang tepat terhadap model atom Bohr.",
+   "o": [
+    [
+     "Sangat berhasil menjelaskan spektrum garis atom hidrogen berelektron tunggal.",
+     ""
+    ],
+    [
+     "Belum mampu menjelaskan secara tepat spektrum atom berelektron banyak yang lebih rumit.",
+     ""
+    ],
+    [
+     "Memperkenalkan gagasan tingkat energi terkuantisasi yang menjadi jembatan menuju fisika modern.",
+     ""
+    ],
+    [
+     "Telah membuktikan bahwa atom tidak mempunyai inti bermuatan positif di tengah.",
+     "Model Bohr justru menempatkan inti positif padat di pusat atom seperti model Rutherford."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Model Bohr adalah model klasik-kuantum transisional yang hebat untuk hidrogen namun punya batas pada atom majemuk."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Sebuah poster astronomi di planetarium Jakarta menulis: \"Para ilmuwan mengetahui kandungan gas hidrogen di bintang jauh hanya dengan mengambil sampel debunya memakai roket.\" Evaluasi klaim tersebut menggunakan prinsip garis spektrum energi Bohr.",
+   "a": {
+    "model_answer": "Klaim tersebut keliru. Jarak bintang-bintang jauh mencapai puluhan hingga jutaan tahun cahaya sehingga roket tidak mungkin mengambil sampel debunya. Ilmuwan mengidentifikasi kandungan unsur melalui analisis cahaya bintang menggunakan spektrometer. Karena setiap unsur memiliki tingkat energi kulit unik, transisi elektron atom hidrogen meninggalkan pola garis spektrum emisi atau serapan (sidik jari) pada panjang gelombang tertentu. Dengan mencocokkan garis tersebut terhadap data laboratorium di Bumi, komposisi gas bintang dapat diketahui tanpa menyentuhnya.",
+    "rubric": [
+     "Menilai klaim pengambilan sampel bintang jauh dengan roket tidak tepat.",
+     "Menjelaskan peran spektrometer mengurai cahaya bintang menjadi garis spektrum.",
+     "Menghubungkan pola garis unik dengan selisih energi kulit ΔE tiap unsur.",
+     "Menyimpulkan bahwa spektrum cahaya menjadi sidik jari jarak jauh suatu unsur."
+    ]
+   },
+   "e": "Fisika atom menjembatani fenomena mikroskopik dengan pengamatan alam semesta yang amat luas."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan evaluasi model Bohr",
+   "q": "Rancang sebuah kartu ringkas panduan (berisi 4 langkah sistematis) bagi teman kelasmu yang sering keliru menghitung transisi energi atom Bohr (terutama lupa tanda negatif dan tertukar serap vs pancar). Sertakan satu contoh uji buatanmu sendiri selain n = 3 ke 2 dan n = 4 ke 2.",
+   "a": {
+    "model_answer": "Kartu panduan: (1) Tuliskan dulu nilai energi kedua kulit beserta tanda minusnya menggunakan E_n = −13,6 / n² eV; (2) Bandingkan nomor kulit awal dan akhir: jika nomor kulit turun maka tulis label \"memancar\", jika naik tulis label \"menyerap\"; (3) Hitung besar selisih mutlak |E_awal − E_akhir| dengan hati-hati pada tanda negatif agar tidak berubah menjadi penjumlahan; (4) Jika diminta joule, kalikan hasil eV dengan 1,6 × 10⁻¹⁹ J/eV. Contoh uji: elektron naik dari n = 2 (−3,40 eV) ke n = 5 (−0,54 eV). Karena nomor kulit naik → menyerap. ΔE = |−3,40 − (−0,54)| = 2,86 eV (setara 4,576 × 10⁻¹⁹ J).",
+    "rubric": [
+     "Menyertakan langkah penulisan energi kulit bertanda negatif.",
+     "Menyertakan aturan praktis membedakan memancar vs menyerap dari arah kulit.",
+     "Menyertakan pencegahan salah hitung tanda negatif dan langkah konversi eV ke J.",
+     "Memberi contoh uji valid beserta hasil ΔE dan jenis transisi benar."
+    ]
+   },
+   "e": "Menulis prosedur langkah demi langkah membantu meminimalkan salah tanda saat berhitung."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Susunan inti atom dan defek massa",
+   "q": "Nomor atom (Z) suatu unsur menyatakan jumlah proton yang terdapat di dalam inti atomnya.",
+   "a": "B",
+   "e": "Jumlah proton (Z) menentukan identitas suatu unsur dalam tabel periodik."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Susunan inti atom dan defek massa",
+   "q": "Dua atom memiliki nomor atom Z sama tetapi nomor massa A berbeda. Pasangan atom seperti ini disebut ...",
+   "o": [
+    [
+     "Ion positif",
+     "Ion terbentuk ketika atom melepas elektron di kulit luar, bukan karena beda jumlah neutron inti."
+    ],
+    [
+     "Isotop",
+     ""
+    ],
+    [
+     "Isobar",
+     "Isobar adalah nuklida yang nomor massa A sama namun nomor atom Z berbeda."
+    ],
+    [
+     "Foton",
+     "Foton merupakan paket energi gelombang elektromagnetik tanpa massa diam, bukan pasangan atom."
+    ]
+   ],
+   "a": "B",
+   "e": "Isotop (seperti karbon-12 dan karbon-14) memiliki jumlah proton sama tetapi jumlah neutron berbeda."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Susunan inti atom dan defek massa",
+   "q": "Apa penyebab munculnya defek massa pada sebuah inti atom stabil?",
+   "o": [
+    [
+     "Seluruh elektron kulit luar ikut hilang ketika inti ditimbang di laboratorium",
+     "Defek massa dihitung dari selisih massa nukleon bebas terhadap massa inti saja, bukan awan elektron."
+    ],
+    [
+     "Inti atom kehilangan separuh neutronnya secara acak saat proses pengukuran",
+     "Pada inti stabil, jumlah proton dan neutron tetap utuh dan tidak hilang separuh."
+    ],
+    [
+     "Sebagian kecil massa nukleon berubah menjadi energi ikat inti",
+     ""
+    ],
+    [
+     "Alat ukur massa selalu membulatkan ke bawah pada semua benda padat",
+     "Selisih massa terukur konsisten dan dapat dijelaskan secara kuantum oleh energi ikat inti."
+    ]
+   ],
+   "a": "C",
+   "e": "Energi ikat inti berasal dari kesetaraan massa-energi yang tampak sebagai sedikit pengurangan massa inti (defek massa)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Susunan inti atom dan defek massa",
+   "q": "Pilih semua pernyataan yang benar mengenai peluruhan radioaktif dan waktu paruh.",
+   "o": [
+    [
+     "Kurva jumlah sisa zat terhadap waktu berbentuk melengkung eksponensial.",
+     ""
+    ],
+    [
+     "Inti induk yang meluruh berubah menjadi inti anak yang berbeda.",
+     ""
+    ],
+    [
+     "Setelah tiga waktu paruh, seluruh zat radioaktif pasti tersisa nol gram.",
+     "Setelah 3 waktu paruh masih tersisa 1/8 (12,5%) bagian awal."
+    ],
+    [
+     "Setiap satu selang waktu paruh, jumlah inti induk berkurang menjadi setengahnya.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Peluruhan selalu mengikuti N(t) = N₀(1/2)^(t/T_1/2), sehingga sisa berkurang berlipat dua setiap periode."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Susunan inti atom dan defek massa",
+   "q": "Memanaskan sepotong isotop radioaktif hingga suhu mendidih akan mempercepat waktu paruhnya menjadi dua kali lebih cepat.",
+   "a": "S",
+   "e": "Peluruhan ditentukan oleh gaya di dalam inti atom sehingga laju waktu paruh tidak dipengaruhi suhu atau reaksi kimia luar."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Inti atom nitrogen-15 memiliki Z = 7 dan A = 15. Berapakah jumlah neutron di dalam intinya?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 neutron"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "Jumlah neutron = A − Z = 15 − 7 = 8."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Sampel isotop model bermassa awal 128 g memiliki waktu paruh 4 hari. Berapa gram sisa massa zat tersebut setelah 12 hari?",
+   "a": {
+    "accepted": [
+     "16",
+     "16 g"
+    ],
+    "numeric": 16,
+    "tolerance": 0
+   },
+   "e": "n = 12 hari / 4 hari = 3. Sisa = 128 g × (1/2)³ = 128 g / 8 = 16 g."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Sebuah zat radioaktif meluruh dari 240 g hingga tersisa 30 g dalam waktu 18 jam. Berapa jam waktu paruh zat tersebut?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 jam"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "Sisa 30 / 240 = 1/8 = (1/2)³, berarti lewat 3 waktu paruh. T_1/2 = 18 jam / 3 = 6 jam."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Setelah berapa kali waktu paruh sisa sebuah zat radioaktif tinggal 1/32 dari massa awalnya?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 kali"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "1/32 = (1/2)⁵, sehingga telah berlangsung 5 kali waktu paruh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Inti atom uranium-235 dilambangkan dengan Z = 92 dan A = 235. Jumlah proton dan neutron berturut-turut adalah ...",
+   "o": [
+    [
+     "92 proton dan 235 neutron",
+     "Angka 235 adalah jumlah gabungan proton dan neutron, bukan jumlah neutron saja."
+    ],
+    [
+     "143 proton dan 92 neutron",
+     "Nomor atom Z selalu menunjukkan jumlah proton sehingga keduanya tertukar."
+    ],
+    [
+     "92 proton dan 327 neutron",
+     "Terjadi penjumlahan A + Z bukannya pengurangan A − Z."
+    ],
+    [
+     "92 proton dan 143 neutron",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Proton = Z = 92, neutron = A − Z = 235 − 92 = 143."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Suatu sampel teknesium model memiliki waktu paruh 6 jam. Bila massa awalnya 96 g, berapakah massa inti induk yang sudah meluruh (menjadi inti anak) setelah 12 jam?",
+   "o": [
+    [
+     "72 g",
+     ""
+    ],
+    [
+     "24 g",
+     "Nilai 24 g adalah massa yang masih tersisa sebagai inti induk, bukan yang sudah meluruh."
+    ],
+    [
+     "48 g",
+     "Angka 48 g baru meluruh setelah 1 waktu paruh (6 jam)."
+    ],
+    [
+     "96 g",
+     "Zat tidak habis seluruhnya setelah 2 waktu paruh; masih tersisa 25%."
+    ]
+   ],
+   "a": "A",
+   "e": "n = 12/6 = 2. Sisa inti induk = 96 g × (1/2)² = 24 g. Yang sudah meluruh = 96 g − 24 g = 72 g."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Jika sisa sampel karbon-14 pada sebuah fosil tulang tercatat tinggal 6,25% dari kadar awal (T_1/2 ≈ 5.730 tahun), berapa perkiraan umurnya?",
+   "o": [
+    [
+     "17.190 tahun",
+     "Angka itu memakai 3 waktu paruh yang semestinya menyisakan 12,5%, bukan 6,25%."
+    ],
+    [
+     "22.920 tahun",
+     ""
+    ],
+    [
+     "28.650 tahun",
+     "Perkiraan itu setara 5 waktu paruh yang menyisakan 3,125%."
+    ],
+    [
+     "11.460 tahun",
+     "Waktu paruh baru dikalikan 2 yang masih menyisakan 25%."
+    ]
+   ],
+   "a": "B",
+   "e": "6,25% = 1/16 = (1/2)⁴ → 4 waktu paruh. Umur ≈ 4 × 5.730 tahun = 22.920 tahun."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nukleon dan waktu paruh",
+   "q": "Berapa persen sisa inti induk radioaktif setelah disimpan selama tepat 3 kali waktu paruhnya?",
+   "o": [
+    [
+     "25%",
+     "Persentase 25% adalah sisa setelah 2 kali waktu paruh."
+    ],
+    [
+     "33,3%",
+     "Pembagian linier 100% dibagi 3 tidak berlaku untuk hukum peluruhan eksponensial."
+    ],
+    [
+     "12,5%",
+     ""
+    ],
+    [
+     "6,25%",
+     "Nilai 6,25% baru tercapai sesudah 4 kali waktu paruh."
+    ]
+   ],
+   "a": "C",
+   "e": "(1/2)³ = 1/8 = 0,125 = 12,5%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Tabel pengukuran mencatat sisa sampel radioaktif: hari ke-0 = 400 g, hari ke-5 = 200 g, hari ke-10 = 100 g. Jika aturan ruang lab mengharuskan sisa massa berada di bawah 30 g sebelum pembersihan, pada hari ke berapa minimal sampel aman dipindahkan (pilih kelipatan waktu paruh)?",
+   "o": [
+    [
+     "Hari ke-15 (sisa 50 g)",
+     "Pada hari ke-15 sisa masih 50 g, masih di atas batas 30 g."
+    ],
+    [
+     "Hari ke-10 (sisa 100 g)",
+     "Pada hari ke-10 sisa masih 100 g sehingga terlalu tinggi untuk dipindahkan."
+    ],
+    [
+     "Hari ke-25 (sisa 12,5 g)",
+     "Hari ke-25 memang memenuhi batas, tetapi bukan kelipatan minimal karena hari ke-20 sudah turun ke 25 g."
+    ],
+    [
+     "Hari ke-20 (sisa 25 g)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "T_1/2 = 5 hari. Hari ke-15: 50 g; hari ke-20 (4 T_1/2): 25 g (sudah di bawah 30 g)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Dua sampel berbeda memiliki massa awal sama 80 g. Sampel P memiliki T_1/2 = 3 hari dan sampel Q memiliki T_1/2 = 6 hari. Setelah 12 hari, selisih sisa massa (N_Q − N_P) adalah ...",
+   "o": [
+    [
+     "15 g",
+     ""
+    ],
+    [
+     "5 g",
+     "Angka 5 g hanya merupakan sisa sampel P sendiri, belum dikurangkan dari sisa Q."
+    ],
+    [
+     "20 g",
+     "Angka 20 g adalah sisa sampel Q sebelum dikurangi sisa sampel P."
+    ],
+    [
+     "35 g",
+     "Perhitungan tersebut memakai sisa sampel Q pada hari ke-6 (40 g), bukan hari ke-12."
+    ]
+   ],
+   "a": "A",
+   "e": "P: 12/3 = 4 paruh → 80/16 = 5 g. Q: 12/6 = 2 paruh → 80/4 = 20 g. Selisih: 20 g − 5 g = 15 g."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Seorang peneliti mengamati dua isotop unsur yang sama: Isotop A (Z = 19, A = 39) dan Isotop B (Z = 19, A = 40). Pilih semua kesimpulan yang tepat.",
+   "o": [
+    [
+     "Isotop B memiliki jumlah proton 20 sehingga menjadi unsur Kalsium.",
+     "Nomor atom Z sama-sama 19 sehingga keduanya tetap unsur Kalium."
+    ],
+    [
+     "Isotop B memiliki 1 neutron lebih banyak daripada Isotop A.",
+     ""
+    ],
+    [
+     "Keduanya memiliki jumlah proton sama yaitu 19.",
+     ""
+    ],
+    [
+     "Keduanya tergolong pasangan isotop dari unsur yang sama (Kalium).",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Isotop berbeda pada jumlah neutron (20 vs 21), bukan jumlah protonnya."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Pada grafik sisa massa radioaktif N(t) terhadap waktu t, pilih semua ciri yang pasti muncul pada peluruhan normal tanpa penambahan sampel baru.",
+   "o": [
+    [
+     "Selang waktu dari N₀ ke N₀/2 sama panjang dengan selang dari N₀/2 ke N₀/4.",
+     ""
+    ],
+    [
+     "Garis grafik berupa garis lurus miring ke bawah yang memotong nol di t = 2 T_1/2.",
+     "Peluruhan bukan garis lurus dan tidak habis nol pada 2 T_1/2."
+    ],
+    [
+     "Nilai awal grafik pada t = 0 berada tepat di N₀.",
+     ""
+    ],
+    [
+     "Kurva menurun curam di awal lalu semakin melandai mendekati sumbu mendatar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Sifat khas kurva eksponensial peluruhan adalah kelandaian konstan menurut pecahan separuh tiap T_1/2."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Jika massa inti anak ditambah massa partikel yang dipancarkan dalam suatu reaksi inti sedikit lebih kecil dari massa inti induk awal, energi telah dilepaskan keluar.",
+   "a": "B",
+   "e": "Selisih massa (defek massa reaksi) yang hilang berubah menjadi energi kinetik partikel hasil reaksi dan/atau foton gamma."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Sebuah tim arkeologi membandingkan dua kayu purba: Sampel 1 masih memiliki 50% karbon-14 awal, sedangkan Sampel 2 tinggal 12,5%. Kesimpulan perbandingan usia keduanya adalah ...",
+   "o": [
+    [
+     "Usia Sampel 2 sekitar 4 kali usia Sampel 1",
+     "Rasio kadar memang 1/4, tetapi umur dihitung dari jumlah waktu paruh (3 banding 1), bukan pembagian persen langsung."
+    ],
+    [
+     "Usia Sampel 2 sekitar 3 kali usia Sampel 1",
+     ""
+    ],
+    [
+     "Usia Sampel 1 lebih tua daripada Sampel 2",
+     "Makin lama waktu berlalu, sisa karbon-14 justru makin sedikit."
+    ],
+    [
+     "Usia keduanya sama karena sama-sama berasal dari kayu",
+     "Sisa karbon-14 yang berbeda menunjukkan selisih usia sekitar dua waktu paruh."
+    ]
+   ],
+   "a": "B",
+   "e": "Sampel 1 = 1 waktu paruh (~5.730 thn). Sampel 2 = 3 waktu paruh (~17.190 thn). Perbandingan usia = 3 : 1."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Dalam kajian model di sebuah laboratorium rumah sakit di Yogyakarta, disediakan 160 g isotop perunut dengan waktu paruh T_1/2 = 4 hari. Hitung berapa sisa massa isotop pada hari ke-8 dan hari ke-16, lalu hitung berapa gram inti induk yang berubah menjadi inti anak antara hari ke-8 sampai hari ke-16.",
+   "a": {
+    "model_answer": "Pada hari ke-8: n = 8 hari / 4 hari = 2 waktu paruh → N(8) = 160 g × (1/2)² = 40 g. Pada hari ke-16: n = 16 hari / 4 hari = 4 waktu paruh → N(16) = 160 g × (1/2)⁴ = 10 g. Jumlah inti induk yang meluruh menjadi inti anak antara hari ke-8 sampai hari ke-16 adalah selisih sisa keduanya: 40 g − 10 g = 30 g.",
+    "rubric": [
+     "Menghitung sisa pada hari ke-8 sebesar 40 g.",
+     "Menghitung sisa pada hari ke-16 sebesar 10 g.",
+     "Menghitung jumlah yang meluruh antara hari ke-8 dan ke-16 sebesar 30 g.",
+     "Menyertakan langkah rumus N(t) = N₀(1/2)^(t/T_1/2) dengan satuan benar."
+    ]
+   },
+   "e": "Membandingkan dua waktu berbeda menyoroti melambatnya laju massa yang meluruh seiring waktu."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Sebuah berita daring menyebut: \"Jika sebuah situs sejarah memakai karbon-14 untuk penanggalan, maka kayu berusia 100 tahun pasti mudah diukur sampai ketelitian 1 hari.\" Penilaian yang paling kritis adalah ...",
+   "o": [
+    [
+     "Klaim benar karena karbon-14 selalu meluruh tepat 1 gram setiap pagi",
+     "Laju peluruhan bergantung jumlah sampel dan mengikuti eksponensial lambat selama ribuan tahun."
+    ],
+    [
+     "Klaim kurang tepat karena karbon-14 hanya bisa mengukur benda dari logam besi",
+     "Metode karbon-14 khusus dipakai untuk sisa makhluk hidup organik seperti kayu atau tulang."
+    ],
+    [
+     "Klaim kurang tepat karena dalam 100 tahun karbon-14 baru sedikit meluruh",
+     ""
+    ],
+    [
+     "Klaim benar asalkan kayu direndam air laut selama 1 minggu terlebih dahulu",
+     "Perendaman air tidak mempercepat laju peluruhan inti dan justru dapat mengontaminasi sampel."
+    ]
+   ],
+   "a": "C",
+   "e": "Alat ukur peluruhan paling peka saat umur benda sebanding dengan kisaran waktu paruh isotop yang digunakan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Pilih semua pernyataan yang akurat dan bertanggung jawab terkait pemanfaatan isotop radioaktif di Indonesia.",
+   "o": [
+    [
+     "Siapa pun boleh menyimpan dan mengolah zat radioaktif medis di gudang rumah tanpa izin asal ditutup plastik hitam.",
+     "Plastik hitam tidak menahan radiasi ionisasi dan penanganan bahan radioaktif wajib berizin resmi."
+    ],
+    [
+     "Pemanfaatan radioisotop medis di rumah sakit dilakukan tenaga ahli di bawah pengawasan resmi seperti BAPETEN.",
+     ""
+    ],
+    [
+     "Setiap pengelolaan limbah radioaktif wajib mengikuti prosedur penyimpanan waktu paruh dan perisai sesuai aturan.",
+     ""
+    ],
+    [
+     "Penanggalan karbon-14 berguna bagi arkeolog memperkirakan usia artefak kayu kuno Nusantara.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Keselamatan nuklir dan medis memadukan pengetahuan waktu paruh, perisai, serta regulasi resmi."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Seorang petugas simulasi mengusulkan menyimpan sampel isotop model bermasa paruh 8 hari selama 16 hari saja dengan alasan \"setelah 16 hari zat pasti nol persen sehingga aman dibuang sebagai sampah biasa\". Evaluasi klaim tersebut dari prinsip fisika inti dan dampaknya terhadap keselamatan lingkungan.",
+   "a": {
+    "model_answer": "Klaim tersebut keliru dan berbahaya jika diterapkan di dunia nyata. Setelah 16 hari (2 waktu paruh), jumlah inti induk tidak menjadi nol, melainkan masih tersisa (1/2)² = 25% dari massa awalnya. Membuang zat yang masih mengandung 25% inti aktif sebagai sampah biasa berpotensi mencemari lingkungan dan memberi paparan radiasi yang tidak diinginkan. Dalam praktik nyata, penyimpanan peluruhan harus menunggu banyak waktu paruh hingga aktivitas turun di bawah ambang aman resmi sesuai pengawasan BAPETEN.",
+    "rubric": [
+     "Menolak klaim bahwa 2 waktu paruh membuat zat habis 0%.",
+     "Menunjukkan perhitungan sisa setelah 16 hari masih 25%.",
+     "Menilai bahaya pembuangan sembarangan terhadap keselamatan lingkungan.",
+     "Menegaskan perlunya ambang resmi dan pengawasan berwenang (BAPETEN)."
+    ]
+   },
+   "e": "Memahami beda konsep \"separuh lalu separuh\" dengan \"habis nol\" penting untuk keselamatan nyata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan evaluasi fisika inti",
+   "q": "Rancang lembar ringkas pengelolaan limbah model (berisi 4 aturan jelas) untuk sebuah laboratorium pelatihan yang memakai isotop simulasi bermasa paruh 6 hari. Jelaskan alasan fisika di balik setiap aturan, termasuk kapan sampel boleh dianggap turun di bawah 10% massa awal.",
+   "a": {
+    "model_answer": "Lembar aturan model: (1) Catat massa awal N₀ dan tanggal mulai penyimpanan agar jumlah waktu paruh t / T_1/2 selalu dapat dihitung tepat; (2) Pisahkan sampel ke wadah berlabel jelas dengan perisai sesuai jenis radiasinya untuk meminimalkan paparan luar; (3) Tunggu minimal 4 waktu paruh (4 × 6 hari = 24 hari) agar sisa turun menjadi (1/2)⁴ = 6,25% (sudah di bawah 10%), karena pada 3 waktu paruh (18 hari) sisa masih 12,5%; (4) Lakukan verifikasi akhir sebelum pemindahan dan ingat bahwa pengelolaan limbah radioaktif nyata hanya boleh dilakukan fasilitas berizin di bawah pengawasan BAPETEN.",
+    "rubric": [
+     "Menyertakan pencatatan N₀ dan waktu untuk menghitung t / T_1/2.",
+     "Menyertakan pelabelan wadah dan perisai keselamatan.",
+     "Menghitung waktu tepat turun di bawah 10% yaitu 24 hari (6,25%, bukan 18 hari yang 12,5%).",
+     "Menegaskan batas model latihan dan kewajiban pengawasan resmi pada zat nyata."
+    ]
+   },
+   "e": "Merancang prosedur berdasarkan hitung eksponensial mencegah kesalahan penaksiran sisa zat aktif."
+  }
+ ]
+}

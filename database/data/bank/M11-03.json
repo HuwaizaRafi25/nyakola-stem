@@ -334,11 +334,11 @@
       "e": "Perpindahan seragam menjadi ciri translasi. Rotasi juga bisa menjaga luas dan jumlah titik.",
       "o": [
         [
-          "Jumlah titik tetap",
+          "Banyak titik sudutnya tetap sama",
           "Refleksi, rotasi, dan dilatasi juga mempertahankan jumlah titik sudut."
         ],
         [
-          "Luas tetap",
+          "Luas poligon sebelum dan sesudahnya sama",
           "Rotasi dan refleksi juga menjaga luas, jadi luas saja tidak membuktikan geseran."
         ],
         [
@@ -693,7 +693,7 @@
           "Titik di luar sumbu berpindah ke pasangannya. Yang tampak sama adalah bentuk keseluruhannya."
         ],
         [
-          "Sebagai himpunan titik lambang simetris",
+          "Himpunan titiknya simetris",
           ""
         ],
         [

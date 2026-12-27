@@ -80,7 +80,7 @@
       "a": "B",
       "o": [
         [
-          "Variabel kosong",
+          "Salah satu variabelnya kosong",
           "Ada dua digit dalam hasil."
         ],
         [
@@ -192,7 +192,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C2",
       "c": "Variabel dan ekspresi",
       "q": "Ekspresi 2 + 5 * 3 sama dengan 2 + (5 * 3).",
       "y": "truefalse",
@@ -255,7 +255,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Variabel dan ekspresi",
       "q": "Stok seharusnya bertambah 6 namun malah dikurangi 6 dari awal yang sama. Berapa besar selisih kedua hasil?",
       "y": "short",
@@ -300,7 +300,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Variabel dan ekspresi",
       "q": "x = 5 dan y = 9. Jalankan x = y lalu y = x. Berapa jumlah akhir keduanya?",
       "y": "short",
@@ -330,7 +330,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Variabel dan ekspresi",
       "q": "Total biaya dicetak 45 setelah harga dikali 5 lalu dikurangi 5. Berapa harga awal?",
       "y": "short",
@@ -449,7 +449,7 @@
           ""
         ],
         [
-          "Selalu salah",
+          "Kondisinya selalu salah",
           "Program tidak sampai memilih cabang."
         ],
         [
@@ -628,7 +628,7 @@
     },
     {
       "t": 1,
-      "l": "C4",
+      "l": "C3",
       "c": "Kondisi if dan else",
       "q": "Jika x = 4, jalankan dua if terpisah. Jika x < 5 tambah 3 lalu jika x > 6 kurangi 2. Nilai akhir?",
       "y": "short",
@@ -718,7 +718,7 @@
     },
     {
       "t": 1,
-      "l": "C4",
+      "l": "C3",
       "c": "Kondisi if dan else",
       "q": "Awal stok 5. Jika stok < 6 tambah 2, jika tidak tambah 4. Sesudah itu kurangi 3 di luar blok. Hasil?",
       "y": "short",
@@ -845,7 +845,7 @@
           "Kedua cara menghasilkan dua."
         ],
         [
-          "Gunakan [0, 2] saja",
+          "Gunakan [0, 2], harapkan 2",
           "Jumlah sama dengan dua."
         ],
         [
@@ -1046,7 +1046,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan dan akumulator",
       "q": "Jumlah akhir 22 setelah menambah [4, 7, 5]. Berapa total awal?",
       "y": "short",
@@ -1076,7 +1076,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan dan akumulator",
       "q": "Cetak sekali di dalam setiap putaran range(4) dan sekali sesudahnya. Berapa cetakan?",
       "y": "short",

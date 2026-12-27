@@ -1,0 +1,1653 @@
+{
+ "module": "M12-01",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Limit dari tabel",
+   "q": "Dalam membaca limit fungsi dari tabel, kita memperhatikan nilai f(x) saat x makin dekat ke titik yang dituju, bukan hanya satu baris paling jauh.",
+   "a": "B",
+   "e": "Limit menjelaskan kecenderungan nilai fungsi di sekitar titik a ketika x semakin mendekati a dari kedua sisi."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Limit dari tabel",
+   "q": "Tabel fungsi g(x) di sekitar x = 6 menunjukkan: g(5,9) = 11,8; g(5,99) = 11,98; g(6,01) = 12,02; g(6,1) = 12,2. Dugaan paling tepat untuk lim g(x) saat x → 6 adalah...",
+   "o": [
+    [
+     "6",
+     "Angka 6 adalah masukan x yang didekati, bukan nilai g(x)."
+    ],
+    [
+     "12",
+     ""
+    ],
+    [
+     "11,98",
+     "Nilai 11,98 masih berada di x = 5,99, belum angka tujuan saat mendekati 6."
+    ],
+    [
+     "24",
+     "Kedua angka dekat 12 dijumlahkan, padahal limit membaca tujuan yang sama dari kedua sisi."
+    ]
+   ],
+   "a": "B",
+   "e": "Dari kiri naik mendekati 12 dan dari kanan turun mendekati 12, sehingga dugaan limitnya 12."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Limit dari tabel",
+   "q": "Fungsi linear p(x) memiliki nilai p(4,9) = −2,2; p(4,99) = −2,02; p(5,01) = −1,98; p(5,1) = −1,8. Berapa nilai lim p(x) saat x → 5?",
+   "a": {
+    "accepted": [
+     "-2",
+     "−2"
+    ],
+    "numeric": -2,
+    "tolerance": 0.01
+   },
+   "e": "Selisih tiap langkah mendekati −2 dari kiri (−2,2; −2,02) dan dari kanan (−1,8; −1,98). Maka limitnya −2."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Limit dari tabel",
+   "q": "Sebuah fungsi mulus k(x) menghasilkan k(2,9) = −5,7; k(2,99) = −5,97; k(3,01) = −6,03; k(3,1) = −6,3. Dugaan lim k(x) untuk x → 3 adalah...",
+   "o": [
+    [
+     "−3",
+     "Selisih langkah 0,3 dipakai sebagai hasil akhir alih-alih nilai yang didekati."
+    ],
+    [
+     "−5,97",
+     "Itu masih nilai pada x = 2,99, belum bilangan bulat yang dituju."
+    ],
+    [
+     "6",
+     "Tanda negatif terlewat; seluruh nilai tabel berada di bawah nol."
+    ],
+    [
+     "−6",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Dari kiri turun menuju −6 dan dari kanan naik menuju −6, jadi lim k(x) = −6."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Limit dari tabel",
+   "q": "Perhatikan data di sekitar x = 0: f(−0,1) = 4,9; f(−0,01) = 4,99; f(−0,001) = 4,999; f(0,001) = 5,001; f(0,01) = 5,01; f(0,1) = 5,1. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Tabel saja belum membuktikan tidak ada lonjakan tersembunyi antara −0,001 dan 0,001.",
+     ""
+    ],
+    [
+     "Limitnya pasti 0 karena x mendekati 0.",
+     "Limit membaca nilai f(x), bukan nilai x yang didekati."
+    ],
+    [
+     "Karena f(0) tidak dicantumkan, limit di x = 0 pasti tidak ada.",
+     "Keberadaan limit tidak mensyaratkan f(0) tercantum atau terdefinisi."
+    ],
+    [
+     "Data tabel mendukung dugaan bahwa limit di x = 0 adalah 5.",
+     ""
+    ],
+    [
+     "Nilai dari kiri dan kanan sama-sama mengarah ke 5.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Tabel makin dekat menunjukkan arah 5 dari kedua sisi, namun kepastian mutlak tetap membutuhkan rumus atau alasan aljabar."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Limit kiri dan kanan",
+   "q": "Jika limit kiri di x = 4 bernilai 7 dan limit kanan di x = 4 bernilai 3, maka limit fungsi di x = 4 adalah 5.",
+   "a": "S",
+   "e": "Limit ada hanya jika limit kiri sama dengan limit kanan. Nilai yang berbeda tidak boleh dirata-ratakan."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Limit kiri dan kanan",
+   "q": "Diketahui f(x) = 4x − 5 untuk x < 3 dan f(x) = 12 − x untuk x ≥ 3. Berapa nilai limit kiri f(x) di x = 3?",
+   "a": {
+    "accepted": [
+     "7"
+    ],
+    "numeric": 7,
+    "tolerance": 0.01
+   },
+   "e": "Untuk limit kiri dipakai cabang x < 3: 4(3) − 5 = 12 − 5 = 7."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Limit kiri dan kanan",
+   "q": "Diketahui h(x) = x² + 2 untuk x < 1 dan h(x) = 5x − 2 untuk x ≥ 1. Berapa limit kanan h(x) di x = 1 dan apakah limit di x = 1 ada?",
+   "o": [
+    [
+     "Limit kanan 3; limit di x = 1 ada",
+     ""
+    ],
+    [
+     "Limit kanan 2; limit di x = 1 tidak ada",
+     "Nilai 2 didapat bila lupa mengurangkan 2 pada 5(1) − 2; cek ulang cabang kanan."
+    ],
+    [
+     "Limit kanan 3; limit di x = 1 tidak ada",
+     "Hitung juga limit kirinya: 1² + 2 = 3, sehingga kiri dan kanan sama."
+    ],
+    [
+     "Limit kanan 5; limit di x = 1 ada",
+     "Pada 5x − 2 di x = 1, suku −2 harus ikut dihitung sehingga hasilnya 3."
+    ]
+   ],
+   "a": "A",
+   "e": "Limit kiri: 1² + 2 = 3. Limit kanan: 5(1) − 2 = 3. Keduanya sama, jadi limit di x = 1 ada dan bernilai 3."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Limit kiri dan kanan",
+   "q": "Tiga fungsi diuji di x = 2. Fungsi A punya limit kiri 4 dan kanan 4. Fungsi B punya limit kiri 4 dan kanan 6. Fungsi C punya limit kiri −1 dan kanan −1 dengan f(2) = 5. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Fungsi C memiliki limit di x = 2 sebesar −1.",
+     ""
+    ],
+    [
+     "Fungsi B tidak memiliki limit di x = 2.",
+     ""
+    ],
+    [
+     "Fungsi B memiliki limit di x = 2 sebesar 5.",
+     "Rata-rata dari 4 dan 6 bukan nilai limit karena kedua sisi berbeda."
+    ],
+    [
+     "Fungsi C tidak memiliki limit karena nilai f(2) berbeda dari −1.",
+     "Nilai f(2) tidak memengaruhi ada atau tidaknya limit."
+    ],
+    [
+     "Fungsi A memiliki limit di x = 2 sebesar 4.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Limit ada bila kedua sisi sepakat pada satu nilai (A dan C), tidak bergantung pada f(2)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Limit kiri dan kanan",
+   "q": "Sebuah sensor ketinggian merekam pola: untuk t < 5 detik tingginya 2t meter, sedangkan tepat mulai t ≥ 5 detik pintu dibuka sehingga rumusnya menjadi t + 8 meter. Apa yang terjadi pada limit di t = 5?",
+   "o": [
+    [
+     "Limit ada sebesar 13 m karena memakai nilai saat t = 5",
+     "Cabang kiri menuju 10 m, berbeda dari 13 m di cabang kanan."
+    ],
+    [
+     "Limit ada sebesar 10 m karena muncul lebih dulu",
+     "Keberadaan limit mensyaratkan kedua sisi menuju nilai yang sama."
+    ],
+    [
+     "Limit tidak ada karena kiri menuju 10 m, kanan 13 m",
+     ""
+    ],
+    [
+     "Limit ada sebesar 11,5 m sebagai titik tengah lompatan",
+     "Lompatan 10 ke 13 tidak memiliki satu nilai tujuan tunggal."
+    ]
+   ],
+   "a": "C",
+   "e": "Limit kiri 2(5) = 10 m dan limit kanan 5 + 8 = 13 m. Karena 10 ≠ 13, limit di t = 5 tidak ada."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Nilai limit dan nilai fungsi",
+   "q": "Fungsi konstan q(x) = 12 untuk semua bilangan real. Manakah pernyataan yang benar tentang lim q(x) untuk x → 4?",
+   "o": [
+    [
+     "Limitnya 12, dan limit memang boleh tercapai oleh fungsi",
+     ""
+    ],
+    [
+     "Limitnya 4 karena mengikuti arah x menuju 4",
+     "Nilai x yang didekati bukan hasil limit; keluaran q(x) selalu 12."
+    ],
+    [
+     "Limitnya tidak ada karena q(x) tidak pernah bergerak naik atau turun",
+     "Fungsi tetap justru memiliki limit yang sama dengan nilai tetapnya."
+    ],
+    [
+     "Limitnya 0 karena perubahan nilai q(x) sama dengan nol",
+     "Perubahan memang nol, tetapi nilai yang dituju tetap 12."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada fungsi tetap q(x) = 12, nilai di kiri maupun kanan x = 4 selalu 12, jadi limitnya 12 dan tercapai."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Nilai limit dan nilai fungsi",
+   "q": "Diketahui f(x) = (x² − 64)/(x − 8) untuk x ≠ 8 dan f(8) = 2. Berapa nilai lim f(x) saat x → 8?",
+   "a": {
+    "accepted": [
+     "16"
+    ],
+    "numeric": 16,
+    "tolerance": 0.01
+   },
+   "e": "Untuk x ≠ 8, f(x) = x + 8. Saat x → 8, nilai limitnya 8 + 8 = 16; nilai f(8) = 2 tidak mengubahnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Nilai limit dan nilai fungsi",
+   "q": "Grafik y = r(x) berupa garis lurus yang lewat dekat titik berlubang (3, 7), sementara titik penuhnya diletakkan di (3, 1). Berapa lim r(x) untuk x → 3 dan r(3)?",
+   "o": [
+    [
+     "Limitnya 1 dan r(3) = 1",
+     "Nilai 1 hanya milik titik penuh r(3), sedangkan garisnya menuju 7."
+    ],
+    [
+     "Limitnya 7 dan r(3) = 1",
+     ""
+    ],
+    [
+     "Limitnya 7 dan r(3) = 7",
+     "Koordinat titik penuh adalah (3, 1), jadi r(3) = 1, bukan 7."
+    ],
+    [
+     "Limitnya tidak ada dan r(3) = 1",
+     "Lubang pada satu titik tidak menghilangkan limit selama kedua sisi menuju 7."
+    ]
+   ],
+   "a": "B",
+   "e": "Garis lurus menuju tinggi 7 dari kedua sisi sehingga limitnya 7, sementara titik penuhnya memberi r(3) = 1."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Nilai limit dan nilai fungsi",
+   "q": "Pada fungsi v(x), diketahui v(2) tidak ada, namun untuk semua x ≠ 2 berlaku v(x) = 3x + 4. Pilih pernyataan yang paling tepat.",
+   "o": [
+    [
+     "Limit v(x) tidak ada karena v(2) tidak terdefinisi",
+     "Ketidakterdefinisi di x = 2 tidak menghalangi keberadaan limit di x = 2."
+    ],
+    [
+     "Limit v(x) bernilai 0 sebagai pengganti nilai yang hilang",
+     "Nilai kosong tidak otomatis diganti nol; ikuti rumus 3x + 4 di sekitar 2."
+    ],
+    [
+     "Limit v(x) bernilai 2 sesuai titik x yang diuji",
+     "Substitusikan x = 2 ke 3x + 4 sehingga diperoleh 10, bukan 2."
+    ],
+    [
+     "Limit v(x) saat x → 2 tetap ada dan bernilai 10",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Di sekitar x = 2 (x ≠ 2), 3x + 4 menuju 3(2) + 4 = 10 dari kiri dan kanan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Nilai limit dan nilai fungsi",
+   "q": "Raka menguji fungsi f pada x = 1, x = 1,5, x = 2,5, dan x = 3, lalu mendapat semua nilainya sama dengan 4. Ia menyimpulkan: \"Pasti lim f(x) saat x → 2 sama dengan 4.\" Nilailah kesimpulan Raka dan jelaskan apa yang kurang.",
+   "a": {
+    "model_answer": "Kesimpulan Raka belum sah. Jarak titik uji 1,5 dan 2,5 terlalu jauh dari x = 2 sehingga bisa melewatkan lompatan atau puncak tajam di selang (1,5; 2,5), misalnya fungsi bernilai 10 di antara 1,8 dan 2,2. Untuk dugaan yang lebih baik diperlukan titik makin dekat (1,9; 1,99; 2,01; 2,1), dan kepastian tetap harus datang dari rumus atau alasan aljabar.",
+    "rubric": [
+     "Menyatakan bahwa kesimpulan Raka belum sah atau belum pasti.",
+     "Menunjukkan bahwa jarak titik uji 1,5 dan 2,5 terlalu jauh dari x = 2.",
+     "Memberi contoh perilaku tersembunyi di dekat x = 2 yang bisa menggagalkan dugaan itu.",
+     "Menegaskan bahwa kepastian limit membutuhkan rumus atau alasan aljabar, bukan tabel saja."
+    ]
+   },
+   "e": "Uraian patokan Topik I: tabel yang kasar hanya memberi dugaan lemah dan tidak boleh dijadikan bukti."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Setiap fungsi sepotong-sepotong yang berganti rumus di x = a pasti tidak memiliki limit di x = a.",
+   "a": "S",
+   "e": "Limit tetap ada jika nilai cabang kiri dan cabang kanan sama saat x menuju a."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Diketahui f(x) = 3x + 1 untuk x < 2 dan f(x) = x + p untuk x ≥ 2. Berapa nilai p supaya lim f(x) di x = 2 ada?",
+   "a": {
+    "accepted": [
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "Limit kiri di x = 2 adalah 3(2) + 1 = 7. Limit kanan adalah 2 + p. Agar sama, 2 + p = 7 sehingga p = 5."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Diketahui g(x) = 9 − x untuk x < 4 dan g(x) = 2x − 3 untuk x ≥ 4. Bagaimana keadaan limit g(x) di x = 4?",
+   "o": [
+    [
+     "Tidak ada karena dua rumus berbeda",
+     "Perubahan rumus tetap punya limit bila kedua cabangnya bertemu di tinggi sama."
+    ],
+    [
+     "Bernilai 9 karena konstanta cabang kiri",
+     "Substitusikan x = 4 ke 9 − x, jangan hanya mengambil konstantanya."
+    ],
+    [
+     "Ada dan bernilai 5",
+     ""
+    ],
+    [
+     "Bernilai −3 karena konstanta cabang kanan",
+     "Substitusikan x = 4 ke 2x − 3, jangan hanya mengambil konstantanya."
+    ]
+   ],
+   "a": "C",
+   "e": "Limit kiri: 9 − 4 = 5. Limit kanan: 2(4) − 3 = 5. Keduanya sama, jadi limitnya 5."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Fungsi tiga cabang: h(x) = 2 untuk x < 1; h(x) = x + 1 untuk 1 ≤ x < 3; h(x) = 10 − 2x untuk x ≥ 3. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Limit h(x) di x = 1 tidak ada.",
+     "Dari kiri 2 dan dari kanan 1 + 1 = 2; keduanya sama sehingga limit ada."
+    ],
+    [
+     "Limit h(x) di x = 1 ada dan bernilai 2.",
+     ""
+    ],
+    [
+     "Nilai h(3) sama dengan limitnya di x = 3.",
+     ""
+    ],
+    [
+     "Limit h(x) di x = 3 ada dan bernilai 4.",
+     ""
+    ],
+    [
+     "Limit kanan di x = 3 bernilai 10.",
+     "Substitusikan x = 3 ke 10 − 2x sehingga didapat 4, bukan 10."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Di x = 1: kiri 2, kanan 1 + 1 = 2. Di x = 3: kiri 3 + 1 = 4, kanan 10 − 6 = 4, dan h(3) = 4."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Diketahui m(x) = |x|/x untuk x ≠ 0 dan m(0) = 0. Berapa lim m(x) saat x → 0?",
+   "o": [
+    [
+     "0 karena m(0) = 0",
+     "Untuk x negatif nilainya −1 dan untuk x positif nilainya 1, tidak menuju 0."
+    ],
+    [
+     "1 karena nilai absolut selalu positif",
+     "Nilai |x| memang positif, tetapi penyebut x masih bernilai negatif di kiri 0."
+    ],
+    [
+     "−1 karena di sebelah kiri 0 bernilai −1",
+     "Sisi kanan menuju 1, berbeda dari sisi kiri yang menuju −1."
+    ],
+    [
+     "Tidak ada karena kiri −1 dan kanan 1",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Untuk x < 0, |x|/x = −x/x = −1. Untuk x > 0, |x|/x = x/x = 1. Karena −1 ≠ 1, limit di x = 0 tidak ada."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Fungsi sepotong-sepotong",
+   "q": "Dina memiliki f(x) = 2x + 3 untuk x < 1, f(1) = 9, dan f(x) = 6 − x untuk x > 1. Dina berkata: \"Karena f(1) = 9 tidak sama dengan cabang lainnya, maka limit di x = 1 tidak ada.\" Nilailah pendapat Dina.",
+   "a": {
+    "model_answer": "Pendapat Dina keliru. Limit kiri di x = 1 adalah 2(1) + 3 = 5, dan limit kanan di x = 1 adalah 6 − 1 = 5. Karena limit kiri sama dengan limit kanan, lim f(x) di x = 1 tetap ada dan bernilai 5. Nilai f(1) = 9 yang terpisah hanya membuat fungsi tidak kontinu di x = 1, bukan menghilangkan limitnya.",
+    "rubric": [
+     "Menyatakan bahwa pendapat Dina keliru.",
+     "Menghitung limit kiri 2(1) + 3 = 5 dan limit kanan 6 − 1 = 5.",
+     "Menyimpulkan bahwa limit di x = 1 ada dan bernilai 5 karena kedua sisi sama.",
+     "Menjelaskan bahwa f(1) = 9 hanya memengaruhi kekontinuan, bukan keberadaan limit."
+    ]
+   },
+   "e": "Nilai fungsi di titik x = 1 terpisah dari perhitungan limit kiri dan kanan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Merancang grafik dengan syarat limit",
+   "q": "Kamu ingin menggambar grafik yang punya limit 4 di x = 3, tetapi tidak kontinu di x = 3. Kombinasi mana yang memenuhi syarat itu?",
+   "o": [
+    [
+     "Cabang kiri menuju 4, cabang kanan menuju 6, dan f(3) = 4",
+     "Dengan cabang berbeda, limit di x = 3 tidak ada sehingga syarat pertama gagal."
+    ],
+    [
+     "Kedua cabang menuju tinggi 4 di x = 3, lalu titik penuhnya diletakkan di (3, 1)",
+     ""
+    ],
+    [
+     "Kedua cabang menuju tinggi 4 di x = 3, dan titik penuhnya di (3, 4)",
+     "Itu membuat fungsi kontinu di x = 3, melanggar syarat kedua."
+    ],
+    [
+     "Cabang kiri menuju 4, cabang kanan berhenti jauh di (4, 8), dan f(3) tidak ada",
+     "Arah kanan tidak menuju 4 sehingga limitnya gagal terbentuk."
+    ]
+   ],
+   "a": "B",
+   "e": "Limit ada bernilai 4 butuh kedua sisi menuju 4. Tidak kontinu butuh f(3) berbeda dari 4 atau tidak ada."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Merancang grafik dengan syarat limit",
+   "q": "Sebuah rancangan grafik fungsi f harus memenuhi: lim f(x) = 3 saat x → 2, f(2) tidak ada, dan f(5) = 1. Pilih semua rancangan yang mungkin.",
+   "o": [
+    [
+     "Grafik boleh melewati (5, 1) sebagai titik penuh yang terpisah dari kurva di x = 2.",
+     ""
+    ],
+    [
+     "Pada x = 2 harus ada titik penuh di (2, 0).",
+     "Syarat meminta f(2) tidak ada, jadi tidak boleh ada titik penuh di x = 2."
+    ],
+    [
+     "Limit kiri dan limit kanan di x = 2 harus sama-sama bernilai 3.",
+     ""
+    ],
+    [
+     "Limit kiri di x = 2 boleh 2 asalkan limit kanannya 4.",
+     "Nilai limit kiri dan kanan yang berbeda membuat limit di x = 2 tidak ada."
+    ],
+    [
+     "Ada lingkaran kosong di titik (2, 3) dengan kedua sisi kurva menyambung ke situ.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Syarat f(2) tidak ada berarti titik x = 2 kosong (lubang), sementara kedua sisi tetap harus mengarah ke tinggi 3."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang grafik dengan syarat limit",
+   "q": "Rancanglah satu rumus fungsi sepotong-sepotong f(x) di sekitar x = 3 yang memenuhi ketiga syarat: (1) limit kiri di x = 3 bernilai 2, (2) limit kanan di x = 3 bernilai 6, dan (3) f(3) = 4. Tunjukkan pemeriksaan ketiga syaratnya.",
+   "a": {
+    "model_answer": "Contoh rancangan: f(x) = x − 1 untuk x < 3; f(x) = 4 untuk x = 3; dan f(x) = x + 3 untuk x > 3. Pemeriksaan: (1) limit kiri = 3 − 1 = 2; (2) limit kanan = 3 + 3 = 6; (3) f(3) = 4 tepat sesuai rumus cabang tengah. Karena limit kiri ≠ limit kanan, fungsi tidak punya limit di x = 3.",
+    "rubric": [
+     "Menuliskan rumus cabang x < 3 yang menuju 2 di x = 3.",
+     "Menuliskan rumus cabang x > 3 yang menuju 6 di x = 3.",
+     "Menetapkan f(3) = 4 secara tegas.",
+     "Menunjukkan pemeriksaan ketiga syarat dengan substitusi x = 3 yang benar."
+    ]
+   },
+   "e": "Banyak fungsi yang bisa memenuhi syarat ini selama ketiga bagian x < 3, x = 3, dan x > 3 diuji benar."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Substitusi langsung",
+   "q": "Jika substitusi langsung pada sebuah pecahan menghasilkan bentuk 0/0, berarti nilai limitnya sudah pasti 0.",
+   "a": "S",
+   "e": "0/0 adalah bentuk tak tentu. Pekerjaan belum selesai dan perlu disederhanakan terlebih dahulu."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Substitusi langsung",
+   "q": "Kapan substitusi langsung x = a boleh langsung dipakai sebagai nilai akhir lim f(x) untuk x → a pada fungsi rasional?",
+   "o": [
+    [
+     "Saat pembilangnya bernilai nol di x = a",
+     "Jika penyebut ikut nol, muncul 0/0 sehingga belum bisa langsung disimpulkan."
+    ],
+    [
+     "Hanya saat a lebih besar dari nol",
+     "Bilangan negatif dan nol tetap boleh disubstitusi selama penyebut tidak nol."
+    ],
+    [
+     "Saat penyebutnya tidak bernilai nol di x = a",
+     ""
+    ],
+    [
+     "Setiap kali soal berbentuk pecahan kuadrat",
+     "Jika penyebut nol di x = a, pecahan harus diperiksa ulang dan disederhanakan dulu."
+    ]
+   ],
+   "a": "C",
+   "e": "Jika fungsi rasional terdefinisi di x = a (penyebut ≠ 0), substitusi langsung sah memberi nilai limitnya."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Substitusi langsung",
+   "q": "Hitung lim (2x² − 3x + 5) untuk x → 3.",
+   "a": {
+    "accepted": [
+     "14"
+    ],
+    "numeric": 14,
+    "tolerance": 0.01
+   },
+   "e": "Substitusi langsung: 2(3²) − 3(3) + 5 = 18 − 9 + 5 = 14."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Substitusi langsung",
+   "q": "Hitung lim (3x + 4)/(x + 2) untuk x → 2.",
+   "o": [
+    [
+     "2,5",
+     ""
+    ],
+    [
+     "2",
+     "Pembilang 10 dibagi 5 bukan 4; periksa kembali nilai penyebut di x = 2."
+    ],
+    [
+     "5",
+     "Nilai pembilang dihitung 10 lalu dibagi 2, bukan dibagi 2 + 2 = 4."
+    ],
+    [
+     "1,5",
+     "Konstanta 4 di pembilang tidak ikut ditambahkan (6/4 = 1,5)."
+    ]
+   ],
+   "a": "A",
+   "e": "Penyebut di x = 2 adalah 4 (tidak nol), jadi substitusi langsung: (6 + 4)/(2 + 2) = 10/4 = 2,5."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Substitusi langsung",
+   "q": "Manakah limit berikut yang hasilnya membesar tanpa batas (tidak memiliki limit berhingga) saat disubstitusi x = 4?",
+   "o": [
+    [
+     "lim (x − 4)/(x + 3) untuk x → 4",
+     "Penyebut bernilai 7 bukan nol; limitnya 0/7 = 0."
+    ],
+    [
+     "lim (x + 3)/(x − 4) untuk x → 4",
+     ""
+    ],
+    [
+     "lim (x² − 16)/(x − 4) untuk x → 4",
+     "Menghasilkan 0/0 sehingga faktor (x − 4) dapat dicoret dan limitnya 8."
+    ],
+    [
+     "lim (2x + 1)/(x − 1) untuk x → 4",
+     "Penyebut bernilai 3 bukan nol; limitnya 9/3 = 3."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada (x + 3)/(x − 4), pembilang menuju 7 (≠ 0) sedangkan penyebut menuju 0, sehingga nilainya membesar tanpa batas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Memfaktorkan",
+   "q": "Mencoret faktor (x − 5) pada pembilang dan penyebut dalam lim (x − 5)(x + 1)/(x − 5) untuk x → 5 adalah sah karena x mendekati 5 tanpa sama dengan 5.",
+   "a": "B",
+   "e": "Karena x ≠ 5, nilai (x − 5) bukan nol sehingga pembagiannya sah secara aljabar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Memfaktorkan",
+   "q": "Dengan memfaktorkan selisih dua kuadrat pada pembilang, tentukan nilai lim (x² − 100)/(x − 10) untuk x → 10.",
+   "a": {
+    "accepted": [
+     "20"
+    ],
+    "numeric": 20,
+    "tolerance": 0.01
+   },
+   "e": "Untuk x ≠ 10: (x − 10)(x + 10)/(x − 10) = x + 10. Saat x → 10, nilainya menuju 20."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Memfaktorkan",
+   "q": "Hitung lim (x² + x − 12)/(x − 3) untuk x → 3.",
+   "o": [
+    [
+     "−1",
+     "Faktor x + 4 tertukar tandanya menjadi x − 4 sehingga 3 − 4 = −1."
+    ],
+    [
+     "1",
+     "Angka 3 dan 4 dikurangkan (4 − 3 = 1) bukan dijumlahkan."
+    ],
+    [
+     "4",
+     "Hanya konstanta 4 dari faktor (x + 4) yang dibaca, belum dijumlahkan dengan nilai x yang didekati."
+    ],
+    [
+     "7",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Faktorkan x² + x − 12 = (x − 3)(x + 4). Untuk x ≠ 3 tersisa x + 4, yang menuju 3 + 4 = 7."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Memfaktorkan",
+   "q": "Pilih semua pecahan yang pembilangnya habis dibagi (x − 2) sehingga menghasilkan 0/0 dan punya limit berhingga saat x → 2.",
+   "o": [
+    [
+     "(x² − 7x + 10)/(x − 2)",
+     ""
+    ],
+    [
+     "(x² + 2x − 4)/(x − 2)",
+     "Di x = 2 pembilangnya 4 + 4 − 4 = 4 ≠ 0, jadi tidak punya limit berhingga."
+    ],
+    [
+     "(x² − 5)/(x − 2)",
+     "Di x = 2 pembilangnya 4 − 5 = −1 ≠ 0, jadi tidak punya limit berhingga."
+    ],
+    [
+     "(x² + 3x − 10)/(x − 2)",
+     ""
+    ],
+    [
+     "(x² − 2x)/(x − 2)",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Pembilang habis dibagi (x − 2) bila bernilai 0 saat x = 2: cek masing-masing dengan substitusi x = 2."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Memfaktorkan",
+   "q": "Hitung lim (x² − 15x + 36)/(x² − 5x + 6) untuk x → 3.",
+   "o": [
+    [
+     "9",
+     "Tanda pembilang (x − 12) keliru dibaca positif sehingga 9/1 = 9."
+    ],
+    [
+     "−9",
+     ""
+    ],
+    [
+     "−3",
+     "Faktor x − 12 dihitung 3 − 6 bukan 3 − 12."
+    ],
+    [
+     "0",
+     "Hasil substitusi 0/0 belum difaktorkan di kedua sisi pecahan."
+    ]
+   ],
+   "a": "B",
+   "e": "Faktorkan: (x − 3)(x − 12)/((x − 3)(x − 2)) = (x − 12)/(x − 2) untuk x ≠ 3. Saat x → 3: −9/1 = −9."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Mengalikan sekawan",
+   "q": "Untuk menyederhanakan lim (√(x + 1) − 1)/x saat x → 0, pengali sekawan yang tepat adalah...",
+   "o": [
+    [
+     "(√(x + 1) + 1)/(√(x + 1) + 1)",
+     ""
+    ],
+    [
+     "(√(x + 1) − 1)/(√(x + 1) − 1)",
+     "Mengalikan bentuk sama tidak menghilangkan tanda akar; masih menyisakan −2√(x + 1)."
+    ],
+    [
+     "(√(x − 1) + 1)/(√(x − 1) + 1)",
+     "Isi di dalam akar ikut diubah dari x + 1 menjadi x − 1 sehingga bukan sekawannya."
+    ],
+    [
+     "(√(x + 1) + 1)/x",
+     "Pembilang dan penyebut tidak dikali faktor yang sama sehingga mengubah nilai pecahan."
+    ]
+   ],
+   "a": "A",
+   "e": "Sekawan dari √A − B ialah √A + B, dipasang di atas dan bawah agar nilainya tetap 1."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Mengalikan sekawan",
+   "q": "Hitung lim (√(x + 36) − 6)/x untuk x → 0. Tulis sebagai pecahan paling sederhana.",
+   "a": {
+    "accepted": [
+     "1/12",
+     "0,0833",
+     "0.0833"
+    ],
+    "numeric": 0.08333333333333333,
+    "tolerance": 0.0005
+   },
+   "e": "Kalikan sekawan menjadi 1/(√(x + 36) + 6). Di x → 0 diperoleh 1/(6 + 6) = 1/12."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Mengalikan sekawan",
+   "q": "Hitung lim (√(4x + 9) − 3)/x untuk x → 0.",
+   "o": [
+    [
+     "1/6",
+     "Koefisien 4 di depan x terlewat sehingga pembilang dianggap 1, bukan 4."
+    ],
+    [
+     "1/3",
+     "Pembilang 4 hanya dibagi 12 atau faktor 2 terpotong satu kali."
+    ],
+    [
+     "2/3",
+     ""
+    ],
+    [
+     "4/3",
+     "Penyebut hanya memakai satu angka 3, padahal √9 + 3 = 6 sehingga 4/6 = 2/3."
+    ]
+   ],
+   "a": "C",
+   "e": "Pembilang: (4x + 9) − 9 = 4x. Coret x tersisa 4/(√(4x + 9) + 3). Di x → 0: 4/6 = 2/3."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Mengalikan sekawan",
+   "q": "Perhatikan langkah pengerjaan lim (√(x + 100) − 10)/x saat x → 0. Pilih semua langkah yang benar.",
+   "o": [
+    [
+     "Hasil akhirnya adalah 1/20.",
+     ""
+    ],
+    [
+     "Hasil akhirnya adalah 1/10.",
+     "Penyebutnya adalah √100 + 10 = 20, bukan 10."
+    ],
+    [
+     "Bentuk awalnya adalah 0/0 sehingga perlu dikalikan sekawan.",
+     ""
+    ],
+    [
+     "Setelah dikali sekawan dan x ≠ 0 dicoret, bentuknya menjadi 1/(√(x + 100) + 10).",
+     ""
+    ],
+    [
+     "Hasil perkalian (√(x + 100) − 10)(√(x + 100) + 10) sama dengan x + 200.",
+     "Identitas selisih kuadrat mengurangkan 10² = 100, sehingga (x + 100) − 100 = x."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Sekawan menghasilkan x/(x(√(x + 100) + 10)), lalu coret x dan substitusi x = 0 memberi 1/20."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Mengalikan sekawan",
+   "q": "Saat menghitung lim (√(x + 49) − 7)/x untuk x → 0, Bayu menulis: \"Pembilang menjadi x, lalu x dicoret, jadi jawabannya 1.\" Temukan kesalahan Bayu dan tunjukkan pengerjaan yang benar.",
+   "a": {
+    "model_answer": "Bayu lupa menyertakan faktor sekawan (√(x + 49) + 7) di penyebut. Pengerjaan yang benar: kalikan atas dan bawah dengan √(x + 49) + 7 sehingga menjadi x/(x(√(x + 49) + 7)). Setelah mencoret x untuk x ≠ 0, tersisa 1/(√(x + 49) + 7). Saat x → 0, hasilnya 1/(7 + 7) = 1/14, bukan 1.",
+    "rubric": [
+     "Menunjukkan bahwa Bayu lupa mengalikan atau menuliskan faktor sekawan di penyebut.",
+     "Menuliskan bentuk hasil rasionalisasi yang benar x/(x(√(x + 49) + 7)).",
+     "Menyederhanakan menjadi 1/(√(x + 49) + 7) dengan syarat x ≠ 0.",
+     "Memperoleh hasil akhir yang tepat yaitu 1/14."
+    ]
+   },
+   "e": "Pengali sekawan harus dikalikan pada pembilang dan penyebut sekaligus."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Parameter supaya limit ada",
+   "q": "Agar pecahan (x² + ax + b)/(x − 4) memiliki limit berhingga di x = 4, nilai pembilang di x = 4 wajib sama dengan 0.",
+   "a": "B",
+   "e": "Jika pembilang tidak 0 di x = 4, hasilnya konstanta bukan nol dibagi nol yang membesar tanpa batas."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Parameter supaya limit ada",
+   "q": "Agar lim (x² + kx − 15)/(x − 3) untuk x → 3 bernilai berhingga, berapa nilai k?",
+   "a": {
+    "accepted": [
+     "2"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Pembilang harus nol di x = 3: 3² + 3k − 15 = 0 → 9 + 3k − 15 = 0 → 3k = 6 → k = 2."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Parameter supaya limit ada",
+   "q": "Jika lim (x² + ax − 18)/(x − 6) untuk x → 6 bernilai berhingga, berapa nilai a dan nilai limitnya?",
+   "o": [
+    [
+     "a = 3 dan limitnya 15",
+     "Di x = 6, 36 + 18 − 18 = 36 ≠ 0, jadi pembilang tidak nol."
+    ],
+    [
+     "a = −3 dan limitnya 3",
+     "Faktornya (x − 6)(x + 3); saat x = 6 hasilnya 6 + 3 = 9, bukan 3."
+    ],
+    [
+     "a = −3 dan limitnya 9",
+     ""
+    ],
+    [
+     "a = 9 dan limitnya 15",
+     "Di x = 6, 36 + 54 − 18 = 72 ≠ 0."
+    ]
+   ],
+   "a": "C",
+   "e": "Pembilang di x = 6: 36 + 6a − 18 = 0 → 6a = −18 → a = −3. Maka x² − 3x − 18 = (x − 6)(x + 3), limitnya 6 + 3 = 9."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Parameter supaya limit ada",
+   "q": "Agar (x² + ax + b)/(x − 1) punya limit berhingga di x = 1, pasangan (a, b) harus memenuhi 1 + a + b = 0. Pilih semua pasangan yang benar.",
+   "o": [
+    [
+     "a = 3, b = −2",
+     "Di x = 1 nilainya 1 + 3 − 2 = 2 ≠ 0."
+    ],
+    [
+     "a = 0, b = −1",
+     ""
+    ],
+    [
+     "a = −5, b = 4",
+     ""
+    ],
+    [
+     "a = 2, b = −3",
+     ""
+    ],
+    [
+     "a = −4, b = 1",
+     "Di x = 1 nilainya 1 − 4 + 1 = −2 ≠ 0."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Substitusikan x = 1 ke pembilang: 1 + a + b harus sama dengan 0."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Parameter supaya limit ada",
+   "q": "Agar lim (√(x + p) − 3)/x untuk x → 0 berbentuk 0/0 dan bernilai berhingga, nilai p harus...",
+   "o": [
+    [
+     "3",
+     "Jika p = 3, pembilang di x = 0 adalah √3 − 3 ≠ 0 sehingga membesar tanpa batas."
+    ],
+    [
+     "6",
+     "Jika p = 6, pembilang di x = 0 adalah √6 − 3 ≠ 0."
+    ],
+    [
+     "0",
+     "Jika p = 0, pembilang di x = 0 adalah −3 ≠ 0."
+    ],
+    [
+     "9",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pembilang harus nol di x = 0: √p − 3 = 0 → √p = 3 → p = 9."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Parameter supaya limit ada",
+   "q": "Pada fungsi f(x) = (x² − 3x + k)/(x − 1), nilai k awalnya 2 lalu diganti menjadi 3. Apa perubahan paling mendasar pada grafik di x = 1?",
+   "o": [
+    [
+     "Awalnya membesar tanpa batas, berubah menjadi berlubang dengan limit 1",
+     "Saat k = 2 pembilang nol (1 − 3 + 2 = 0), jadi justru awalnya yang berlubang."
+    ],
+    [
+     "Awalnya berlubang dengan limit berhingga −1, berubah menjadi putus membesar tanpa batas",
+     ""
+    ],
+    [
+     "Keduanya tetap memiliki lubang yang sama, hanya tinggi lubangnya naik 1",
+     "Untuk k = 3 pembilang bernilai 1 ≠ 0 sehingga faktor (x − 1) tidak ada lagi."
+    ],
+    [
+     "Keduanya otomatis kontinu asal f(1) diisi 0",
+     "Mengisi f(1) tidak bisa menambal fungsi yang membesar tanpa batas."
+    ]
+   ],
+   "a": "B",
+   "e": "Saat k = 2: (x − 1)(x − 2)/(x − 1) = x − 2 → limit −1. Saat k = 3: pembilang 1 ≠ 0 dibagi nol → membesar tanpa batas."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai langkah pengerjaan teman",
+   "q": "Sari mengerjakan lim (x² − 81)/(x − 9) saat x → 9. Pilih semua langkah atau pernyataan yang benar.",
+   "o": [
+    [
+     "Syarat x ≠ 9 harus diingat saat mencoret faktor (x − 9).",
+     ""
+    ],
+    [
+     "Langkah memfaktorkan menjadi (x − 9)(x + 9)/(x − 9) adalah sah.",
+     ""
+    ],
+    [
+     "Nilai limit akhirnya adalah 18.",
+     ""
+    ],
+    [
+     "Sari boleh menulis 0/0 = 1 lalu langsung berhenti.",
+     "Bentuk 0/0 bukan 1 dan tidak boleh dijadikan hasil akhir."
+    ],
+    [
+     "Nilai limit akhirnya adalah 0 karena pembilang nol di x = 9.",
+     "Faktor tersisa x + 9 menuju 18, bukan 0."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Sederhanakan dengan faktorisasi dan syarat x ≠ 9 agar diperoleh x + 9 → 18."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai langkah pengerjaan teman",
+   "q": "Rani menulis: \"(x² − 25)/(x − 5) = 0/0 = 0 di x = 5, jadi limitnya 0.\" Bimo menulis: \"Fungsinya tidak ada di 5, jadi limitnya tidak ada.\" Nilailah keduanya.",
+   "a": {
+    "model_answer": "Keduanya keliru. Untuk x ≠ 5, fungsi (x² − 25)/(x − 5) sama dengan (x − 5)(x + 5)/(x − 5) = x + 5, yang menuju 10 saat x → 5. Bentuk 0/0 bukan bilangan sehingga tidak boleh disamakan dengan 0 seperti tulis Rani, dan limit tidak memerlukan nilai di titik x = 5 sehingga alasan Bimo juga salah.",
+    "rubric": [
+     "Menyederhanakan menjadi x + 5 dengan syarat x ≠ 5.",
+     "Memperoleh nilai limit 10.",
+     "Menjelaskan mengapa 0/0 bukan 0 (menilai kesalahan Rani).",
+     "Menjelaskan mengapa fungsi yang tidak ada di titik itu tetap bisa punya limit (menilai kesalahan Bimo)."
+    ]
+   },
+   "e": "Uraian patokan Topik II dari brief bagian 10."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai langkah pengerjaan teman",
+   "q": "Rancanglah satu fungsi rasional berbentuk (x² + ax + b)/(x − 4) yang menghasilkan 0/0 saat substitusi x = 4, namun memiliki limit bernilai 10 untuk x → 4. Tunjukkan pembuktian aljabarnya.",
+   "a": {
+    "model_answer": "Kita butuh faktor (x − 4) dan faktor sisa (x + c) yang bernilai 10 saat x = 4. Maka 4 + c = 10 sehingga c = 6. Kalikan kedua faktor: (x − 4)(x + 6) = x² + 2x − 24. Jadi fungsinya f(x) = (x² + 2x − 24)/(x − 4), dengan a = 2 dan b = −24. Pemeriksaan: di x = 4 memberi (16 + 8 − 24)/0 = 0/0; untuk x ≠ 4 disederhanakan menjadi x + 6 yang menuju 4 + 6 = 10.",
+    "rubric": [
+     "Menentukan faktor kedua (x + 6) dari syarat 4 + c = 10.",
+     "Mengalikan (x − 4)(x + 6) dengan tepat menjadi x² + 2x − 24.",
+     "Menuliskan bentuk fungsi lengkap (x² + 2x − 24)/(x − 4).",
+     "Membuktikan bahwa substitusi memberi 0/0 dan limitnya 10 untuk x ≠ 4."
+    ]
+   },
+   "e": "Rancangan ini memanfaatkan hubungan langsung antara faktor bersama dan faktor sisa."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Limit di tak hingga",
+   "q": "Karena ∞/∞ tampak seperti bilangan dibagi dirinya sendiri, hasilnya selalu sama dengan 1.",
+   "a": "S",
+   "e": "Tak hingga (∞) bukan bilangan. Nilai limit bergantung pada seberapa cepat pembilang dan penyebut tumbuh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Limit di tak hingga",
+   "q": "Arti dari lim C(t) = 15 saat t → ∞ untuk kadar zat di kolam adalah...",
+   "o": [
+    [
+     "Kadar zat pasti berhenti di angka 15 pada jam ke-15",
+     "Notasi t → ∞ berbicara tentang waktu yang sangat besar, bukan t = 15."
+    ],
+    [
+     "Kadar zat terus bertambah sebesar 15 setiap jam",
+     "Limit 15 berarti kadar stabil mendekati 15, bukan naik 15 tiap jam."
+    ],
+    [
+     "Kadar zat awal kolam saat t = 0 adalah 15",
+     "Kadar awal adalah C(0), bukan limit saat t → ∞."
+    ],
+    [
+     "Saat waktu makin lama tanpa batas, kadar zat makin mendekati 15",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Limit di tak hingga menjelaskan nilai tujuan jangka panjang ketika t membesar tanpa batas."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Limit di tak hingga",
+   "q": "Hitung lim (18t − 5)/(3t + 7) untuk t → ∞.",
+   "a": {
+    "accepted": [
+     "6"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "Pangkat tertinggi pembilang dan penyebut sama (t¹). Bagi keduanya dengan t: hasilnya 18/3 = 6."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Limit di tak hingga",
+   "q": "Hitung lim (4t² − 9)/(8t² + t) untuk t → ∞.",
+   "o": [
+    [
+     "0,5",
+     ""
+    ],
+    [
+     "2",
+     "Perbandingan dibalik menjadi 8/4 = 2, bukan 4/8 = 0,5."
+    ],
+    [
+     "4",
+     "Koefisien pembilang belum dibagi koefisien utama penyebut."
+    ],
+    [
+     "0",
+     "Derajat pembilang dan penyebut sama-sama 2, jadi tidak menuju 0."
+    ]
+   ],
+   "a": "A",
+   "e": "Bagi pembilang dan penyebut dengan t²: (4 − 9/t²)/(8 + 1/t) menuju 4/8 = 0,5."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Limit di tak hingga",
+   "q": "Tabel kadar zat P(t) menunjukkan: P(10) = 16,7; P(100) = 19,6; P(1.000) = 19,96; P(10.000) = 19,996. Rumus mana yang cocok dengan perilaku itu?",
+   "o": [
+    [
+     "20t/(t² + 2)",
+     "Penyebut berderajat lebih tinggi sehingga kadarnya menuju 0, bukan 20."
+    ],
+    [
+     "20t²/(t + 2)",
+     "Pembilang berderajat lebih tinggi sehingga nilainya membesar tanpa batas."
+    ],
+    [
+     "20t/(t + 2)",
+     ""
+    ],
+    [
+     "10t/(t + 2)",
+     "Perbandingan koefisien utamanya 10, bukan 20."
+    ]
+   ],
+   "a": "C",
+   "e": "Data mendekati 20 saat t besar. Cek P(10) = 200/12 ≈ 16,7 dan P(100) = 2000/102 ≈ 19,6."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Membandingkan pangkat",
+   "q": "Saat x → ∞, pecahan 5000x/(x² + 1) membesar tanpa batas karena koefisien 5.000 jauh lebih besar dari 1.",
+   "a": "S",
+   "e": "Pada x sangat besar, x² mengalahkan 5.000x sehingga pecahan itu justru menuju 0."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membandingkan pangkat",
+   "q": "Hitung lim 25/(t³ + 4t) untuk t → ∞.",
+   "a": {
+    "accepted": [
+     "0"
+    ],
+    "numeric": 0,
+    "tolerance": 0.01
+   },
+   "e": "Pangkat tertinggi pembilang 0 (konstanta) lebih kecil daripada penyebut 3, sehingga limitnya 0."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membandingkan pangkat",
+   "q": "Hitung lim (5x + 9x³)/(2x² + 3x³) untuk x → ∞.",
+   "o": [
+    [
+     "2,5",
+     "Suku pertama dibandingkan langsung (5/2), padahal suku pangkat tertingginya x³."
+    ],
+    [
+     "3",
+     ""
+    ],
+    [
+     "0",
+     "Pangkat tertinggi pembilang dan penyebut sama-sama x³, bukan lebih kecil di pembilang."
+    ],
+    [
+     "9",
+     "Koefisien 9 belum dibagi koefisien 3 di depan x³ pada penyebut."
+    ]
+   ],
+   "a": "B",
+   "e": "Urutkan menurut pangkat tertinggi: (9x³ + 5x)/(3x³ + 2x²). Perbandingan koefisien utamanya 9/3 = 3."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membandingkan pangkat",
+   "q": "Pilih semua pecahan yang nilainya menuju 0 saat t → ∞.",
+   "o": [
+    [
+     "(2t + 9t²)/(t² + 5t³)",
+     ""
+    ],
+    [
+     "(0,5t³)/(t² + 100)",
+     "Derajat pembilang lebih besar, jadi membesar tanpa batas."
+    ],
+    [
+     "(80t + 5)/(t² + 3)",
+     ""
+    ],
+    [
+     "(3t² + 1)/(6t² + 10)",
+     "Derajat sama (t²), jadi menuju 3/6 = 0,5, bukan 0."
+    ],
+    [
+     "(4t² + 1)/(t³ + 2)",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Suatu pecahan polinomial menuju 0 saat t → ∞ bila pangkat tertinggi pembilang lebih kecil dari penyebut."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan pangkat",
+   "q": "Model A: 200t/(t² + 4). Model B: 0,5t²/(t + 20). Untuk nilai t yang sangat besar (misal t = 10.000), perbandingan yang benar adalah...",
+   "o": [
+    [
+     "Model A tetap lebih besar karena koefisien 200 jauh di atas 0,5",
+     "Pada t = 10.000, Model A mendekati 0,02 sedangkan Model B mendekati 5.000."
+    ],
+    [
+     "Keduanya sama-sama menuju 1",
+     "Model A menuju 0, sedangkan Model B membesar tanpa batas."
+    ],
+    [
+     "Model B jauh lebih besar karena derajat pembilangnya lebih tinggi",
+     ""
+    ],
+    [
+     "Keduanya menuju 0 karena penyebut sama-sama memuat konstanta",
+     "Yang menentukan adalah pangkat tertinggi, bukan adanya konstanta."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada t besar, derajat pembilang > penyebut (Model B) tumbuh tanpa batas, sedangkan derajat pembilang < penyebut (Model A) mengecil ke 0."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tiga syarat kontinu",
+   "q": "Jika kita bisa menggambar suatu fungsi tanpa mengangkat pensil hanya di satu potongan pendek, itu otomatis membuktikan fungsinya kontinu di semua bilangan real.",
+   "a": "S",
+   "e": "Kekontinuan harus diperiksa di tiap titik dengan tiga syarat: f(a) ada, lim f(x) ada, dan lim f(x) = f(a)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Tiga syarat kontinu",
+   "q": "Diketahui g(x) = (x² − 121)/(x − 11) untuk x ≠ 11. Berapa nilai g(11) yang harus diisi agar g kontinu di x = 11?",
+   "a": {
+    "accepted": [
+     "22"
+    ],
+    "numeric": 22,
+    "tolerance": 0.01
+   },
+   "e": "Limitnya lim (x + 11) = 22 saat x → 11. Agar kontinu, nilai g(11) harus sama dengan limitnya, yaitu 22."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tiga syarat kontinu",
+   "q": "Fungsi f(x) = 3x untuk x < 2, f(2) = 9, dan f(x) = x + 4 untuk x > 2. Syarat kekontinuan mana yang GAGAL di x = 2?",
+   "o": [
+    [
+     "Syarat pertama: f(2) tidak ada",
+     "Nilai f(2) ada dan tertulis jelas sama dengan 9."
+    ],
+    [
+     "Syarat kedua: limit di x = 2 tidak ada",
+     "Limit kiri 3(2) = 6 dan limit kanan 2 + 4 = 6 sama, jadi limitnya ada."
+    ],
+    [
+     "Tidak ada yang gagal; fungsi ini kontinu di x = 2",
+     "Karena 6 ≠ 9, titiknya terpisah sehingga tidak kontinu."
+    ],
+    [
+     "Syarat ketiga: limitnya 6 tidak sama dengan f(2) = 9",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "f(2) = 9 ada dan limitnya 6 ada, tetapi 6 ≠ 9 sehingga syarat ketiga gagal."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tiga syarat kontinu",
+   "q": "Pilih semua fungsi yang kontinu di x = 2.",
+   "o": [
+    [
+     "g(x) = 4x untuk x < 2 dan g(x) = 8 untuk x ≥ 2",
+     ""
+    ],
+    [
+     "p(x) = 1/(x − 2)",
+     "Di x = 2 penyebut nol sehingga p(2) tidak ada dan nilainya membesar tanpa batas."
+    ],
+    [
+     "q(x) = 2x untuk x < 2 dan q(x) = 2x + 1 untuk x ≥ 2",
+     "Limit kiri 4 dan limit kanan 5 berbeda, sehingga limit di x = 2 tidak ada."
+    ],
+    [
+     "h(x) = (x² − 6x + 8)/(x − 2) untuk x ≠ 2 dan h(2) = −2",
+     ""
+    ],
+    [
+     "f(x) = x² + 3",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Fungsi kontinu di x = 2 jika f(2) ada, limit kiri = limit kanan, dan nilai limit sama dengan f(2)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Tiga syarat kontinu",
+   "q": "Lina berkata: \"Fungsi yang punya satu lubang saja tetap kontinu karena lubangnya sangat kecil.\" Gunakan tiga syarat kekontinuan untuk menilai pernyataan Lina.",
+   "a": {
+    "model_answer": "Pernyataan Lina keliru. Sekecil apa pun sebuah lubang di x = a, nilai f(a) tidak terdefinisi sehingga syarat pertama kekontinuan (f(a) ada) langsung gagal. Akibatnya syarat ketiga (lim f(x) = f(a)) juga tidak dapat dipenuhi. Agar kontinu, lubang harus ditutup dengan nilai f(a) yang tepat sama dengan nilai limitnya.",
+    "rubric": [
+     "Menyatakan bahwa pernyataan Lina keliru.",
+     "Menyebutkan tiga syarat kekontinuan secara benar.",
+     "Menunjukkan syarat pertama (f(a) ada) gagal karena adanya lubang.",
+     "Menjelaskan bahwa lubang harus diisi tepat sebesar nilai limit agar menjadi kontinu."
+    ]
+   },
+   "e": "Uraian menguji pemahaman bahwa \"kecil\" tidak menggantikan syarat formal kekontinuan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Parameter supaya kontinu",
+   "q": "Agar fungsi sepotong-sepotong dengan cabang x < a dan x ≥ a menjadi kontinu di x = a, langkah utamanya adalah...",
+   "o": [
+    [
+     "Menyamakan limit kiri dengan nilai cabang kanan di x = a",
+     ""
+    ],
+    [
+     "Menyamakan kedua rumus untuk semua nilai x",
+     "Kedua rumus tidak harus identik; cukup bertemu di titik x = a."
+    ],
+    [
+     "Menjadikan kedua cabangnya sama dengan nol di x = a",
+     "Titik sambungnya boleh di bilangan mana saja, tidak harus nol."
+    ],
+    [
+     "Memilih parameter supaya turunan kedua cabang bernilai nol",
+     "Kekontinuan tidak mensyaratkan turunan nol."
+    ]
+   ],
+   "a": "A",
+   "e": "Cabang x ≥ a memberi limit kanan sekaligus f(a). Menyamakannya dengan limit kiri memenuhi ketiga syarat kontinu."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Parameter supaya kontinu",
+   "q": "Diketahui f(x) = 5x − 3 untuk x < 2 dan f(x) = k untuk x ≥ 2. Berapa nilai k supaya f kontinu di x = 2?",
+   "a": {
+    "accepted": [
+     "7"
+    ],
+    "numeric": 7,
+    "tolerance": 0.01
+   },
+   "e": "Limit kiri di x = 2 adalah 5(2) − 3 = 7. Cabang kanan memberi f(2) = k. Agar kontinu, k = 7."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Parameter supaya kontinu",
+   "q": "Diketahui g(x) = x² + 1 untuk x < 3 dan g(x) = ax + 4 untuk x ≥ 3. Berapa nilai a agar g kontinu di x = 3?",
+   "o": [
+    [
+     "10",
+     "Angka 10 adalah limit kirinya (9 + 1 = 10), belum dikurangi 4 dan dibagi 3."
+    ],
+    [
+     "2",
+     ""
+    ],
+    [
+     "6",
+     "Setelah dikurangi 4 diperoleh 6, tetapi belum dibagi koefisien 3 di depan a."
+    ],
+    [
+     "3",
+     "Jika a = 3, cabang kanan bernilai 3(3) + 4 = 13 ≠ 10."
+    ]
+   ],
+   "a": "B",
+   "e": "Limit kiri: 3² + 1 = 10. Cabang kanan: 3a + 4. Maka 3a + 4 = 10 → 3a = 6 → a = 2."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Parameter supaya kontinu",
+   "q": "Fungsi h(x) = 2x untuk x < 1; h(x) = ax + b untuk 1 ≤ x < 3; h(x) = 8 untuk x ≥ 3. Supaya kontinu di x = 1 dan x = 3 sekaligus, pilih semua persamaan syarat dan nilai yang benar.",
+   "o": [
+    [
+     "a = 1 dan b = 1",
+     "Pada x = 3, 1(3) + 1 = 4 ≠ 8."
+    ],
+    [
+     "3a + b = 8",
+     ""
+    ],
+    [
+     "a + b = 2",
+     ""
+    ],
+    [
+     "a = 2 dan b = 0",
+     "Pada x = 3, 2(3) + 0 = 6 ≠ 8."
+    ],
+    [
+     "a = 3 dan b = −1",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Di x = 1: a(1) + b = 2(1) = 2. Di x = 3: 3a + b = 8. Eliminasi menghasilkan 2a = 6 → a = 3 dan b = −1."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Parameter supaya kontinu",
+   "q": "Diketahui p(x) = (x² − 144)/(x − 12) untuk x ≠ 12 dan p(12) = 2k − 2. Berapa nilai k supaya p kontinu di x = 12?",
+   "o": [
+    [
+     "24",
+     "Angka 24 adalah nilai limitnya, belum menyelesaikan persamaan 2k − 2 = 24."
+    ],
+    [
+     "11",
+     "Persamaan dihitung 2k + 2 = 24 sehingga 2k = 22 dan k = 11."
+    ],
+    [
+     "12",
+     "Nilai k tertukar dengan titik x = 12."
+    ],
+    [
+     "13",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Limit di x = 12 adalah lim (x + 12) = 24. Syarat kontinu: 2k − 2 = 24 → 2k = 26 → k = 13."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Parameter supaya kontinu",
+   "q": "Diberikan f(x) = x² + k untuk x < 2, f(2) = 5, dan f(x) = 3x + k untuk x > 2. Apakah ada nilai k yang membuat f kontinu di x = 2?",
+   "o": [
+    [
+     "Ada, yaitu k = 1 agar cabang kiri bernilai 5",
+     "Jika k = 1, limit kanan menjadi 3(2) + 1 = 7 ≠ 5 sehingga tetap putus."
+    ],
+    [
+     "Ada, yaitu k = −1 agar cabang kanan bernilai 5",
+     "Jika k = −1, limit kiri menjadi 4 − 1 = 3 ≠ 5 sehingga tetap putus."
+    ],
+    [
+     "Tidak ada, karena 4 + k selalu berbeda dari 6 + k",
+     ""
+    ],
+    [
+     "Ada, yaitu k = 0 karena semua suku bebas hilang",
+     "Jika k = 0, limit kiri 4 dan limit kanan 6 tetap berbeda."
+    ]
+   ],
+   "a": "C",
+   "e": "Limit kiri 4 + k dan limit kanan 6 + k berselisih 2 untuk semua nilai k, sehingga limit di x = 2 tidak pernah ada."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai model jangka panjang",
+   "q": "Tiga model jumlah algae (gram/m³) setelah t hari: A(t) = 12t/(t + 4), B(t) = 50t/(t² + 1), C(t) = 0,04t²/(t + 15). Pilih semua tafsiran yang benar.",
+   "o": [
+    [
+     "Model B menuju 50 g/m³ karena ada angka 50 di pembilang.",
+     "Derajat penyebut 2 lebih besar dari pembilang 1, sehingga menuju 0."
+    ],
+    [
+     "Model C membesar tanpa batas secara aljabar sehingga hanya berlaku pada selang waktu terbatas.",
+     ""
+    ],
+    [
+     "Model B menunjukkan algae perlahan hilang menuju 0 g/m³.",
+     ""
+    ],
+    [
+     "Model C akan stabil di 0,04 g/m³ karena itu koefisien t².",
+     "Derajat pembilang lebih besar dari penyebut sehingga tidak menuju 0,04."
+    ],
+    [
+     "Model A menuju kadar stabil 12 g/m³.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Bandingkan derajat pembilang dan penyebut tiap model untuk menilai perilaku jangka panjangnya."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai model jangka panjang",
+   "q": "Petugas sekolah memakai rumus C(t) = 0,05t²/(t + 20) untuk memodelkan kadar garam kolam ikan setelah t jam, lalu menyatakan: \"Seminggu lagi kadarnya akan melampaui 100 kali batas aman.\" Nilailah pernyataan itu secara matematis dan nyata.",
+   "a": {
+    "model_answer": "Secara matematis, derajat pembilang (2) lebih besar dari penyebut (1), sehingga saat t membesar tanpa batas, C(t) memang membesar tanpa batas (di t = 168 jam sekitar 7,5). Namun secara nyata, kolam ikan memiliki volume terbatas, kelarutan garam punya batas jenuh, dan ada pergantian air. Jadi pernyataan petugas tidak masuk akal untuk jangka sangat panjang karena model itu hanya berlaku sementara pada selang waktu terbatas.",
+    "rubric": [
+     "Menilai derajat pembilang (2) lebih besar dari penyebut (1) sehingga model membesar tanpa batas.",
+     "Menghitung atau memperkirakan nilai pada t besar (mis. t = 168 → ≈ 7,5).",
+     "Menyebutkan keterbatasan fisik kolam nyata (volume, kelarutan, atau pergantian air).",
+     "Menyimpulkan bahwa model tidak berlaku selamanya dan hanya layak pada rentang terbatas."
+    ]
+   },
+   "e": "Limit tak hingga membantu mendeteksi batas keberlakuan model dunia nyata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai model jangka panjang",
+   "q": "Rancanglah satu rumus fungsi rasional kadar zat C(t) untuk t ≥ 0 yang memenuhi dua syarat: (1) bernilai 0 pada saat awal (t = 0), dan (2) menuju 20 untuk waktu yang sangat lama (t → ∞). Tunjukkan pemeriksaan kedua syaratnya.",
+   "a": {
+    "model_answer": "Contoh rancangan: C(t) = 20t/(t + 5) (konstanta penyebut bisa bilangan positif lain, misal 2 atau 10). Pemeriksaan syarat (1): pada t = 0, C(0) = 20(0)/(0 + 5) = 0/5 = 0. Pemeriksaan syarat (2): derajat pembilang dan penyebut sama (t¹), sehingga saat t → ∞ nilainya menuju perbandingan koefisien utama 20/1 = 20.",
+    "rubric": [
+     "Menuliskan rumus rasional dengan pembilang nol saat t = 0 (misal 20t).",
+     "Memilih penyebut yang tidak nol saat t = 0 dan berderajat sama dengan pembilang.",
+     "Membuktikan C(0) = 0 secara langsung.",
+     "Membuktikan lim C(t) = 20 saat t → ∞ melalui perbandingan koefisien pangkat tertinggi."
+    ]
+   },
+   "e": "Uraian patokan Topik III dari brief bagian 10."
+  }
+ ]
+}

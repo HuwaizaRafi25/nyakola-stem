@@ -34,7 +34,7 @@
       "e": "Pesan bisa tiba terlambat. Waktu ukur menunjukkan kapan kejadiannya, bukan kapan pesannya sampai.",
       "o": [
         [
-          "Menambah presisi sensor",
+          "Menambah presisi sensor di lapangan",
           "Mencatat waktu tidak membuat angka ukurnya lebih teliti. Ketelitian ditentukan sensornya."
         ],
         [
@@ -80,7 +80,7 @@
       "e": "Alat menyimpan nilai maksimum sendiri, lalu mengirim satu ringkasan. Tujuannya terpenuhi dengan data lebih sedikit.",
       "o": [
         [
-          "Kirim nilai terakhir saja",
+          "Kirim nilai terakhir saja setiap menit",
           "Nilai terakhir bisa lebih kecil daripada puncaknya. Yang wajib dilaporkan adalah nilai tertinggi."
         ],
         [
@@ -172,7 +172,7 @@
       "e": "Bacaan pertama harus menunggu sampai menitnya selesai sebelum dikirim, jadi umurnya paling tua.",
       "o": [
         [
-          "Selalu lebih segar",
+          "Selalu tiba lebih segar",
           "Bacaan pertama harus menunggu sampai menitnya selesai. Umurnya bertambah selama menunggu."
         ],
         [
@@ -222,7 +222,7 @@
           "Delapan laporan sudah tercatat. Kehilangan yang terjadi hanya sebagian."
         ],
         [
-          "Dua sensor rusak",
+          "Dua sensor pasti rusak",
           "Laporan yang hilang tidak menunjukkan jumlah sensor rusak. Satu sensor yang sehat pun bisa kehilangan pesan di jalan."
         ],
         [
@@ -697,7 +697,7 @@
           "Warna ikon tidak berhubungan dengan jumlah pesan. Proporsi membutuhkan pembanding."
         ],
         [
-          "Nama petugas",
+          "Nama petugas pencatat",
           "Nama petugas tidak menunjukkan berapa pesan yang dikirim. Cari angka untuk penyebutnya."
         ]
       ]
@@ -1168,7 +1168,7 @@
           ""
         ],
         [
-          "Reset waktu setiap detik",
+          "Reset waktu di layar setiap detik",
           "Waktu yang selalu diatur ulang membuat data lama tampak baru. Itu menyesatkan pembaca."
         ]
       ]

@@ -532,7 +532,7 @@
           "Rerata yang sama tidak menjamin median yang sama. Median bergantung pada letak nilai tengahnya."
         ],
         [
-          "Skor A lebih terkonsentrasi menurut simpangan baku",
+          "Skor A lebih terpusat di rerata",
           ""
         ],
         [
@@ -953,7 +953,7 @@
       "e": "Gradien menyatakan perubahan prediksi per satuan masukan.",
       "o": [
         [
-          "Prediksi naik 2,4 cm setiap tambahan satu hari",
+          "Prediksi naik 2,4 cm tiap hari",
           ""
         ],
         [
@@ -1099,7 +1099,7 @@
           "Cocok pada data latih belum menjamin cocok pada data baru."
         ],
         [
-          "A lebih cocok menurut ukuran tersebut pada data latih",
+          "A lebih cocok pada data latih tersebut",
           ""
         ]
       ]
@@ -1137,7 +1137,7 @@
       "e": "Hari kedelapan berada di luar rentang data sehingga pola belum terverifikasi.",
       "o": [
         [
-          "Ekstrapolasi dengan catatan ketidakpastian",
+          "Ekstrapolasi yang tak pasti",
           ""
         ],
         [

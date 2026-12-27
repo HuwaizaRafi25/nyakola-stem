@@ -1,0 +1,1671 @@
+{
+ "module": "E11-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Langkah dan syarat pindah",
+   "q": "Pada kendali urutan, syarat pindah adalah kondisi yang wajib terpenuhi sebelum mesin bergeser ke langkah berikutnya.",
+   "a": "B",
+   "e": "Setiap langkah kerja memiliki perintah dan syarat pindah agar langkah berikutnya dimulai pada kondisi yang benar."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Langkah dan syarat pindah",
+   "q": "Mengapa tiap langkah dalam urutan mesin otomatis membutuhkan syarat pindah yang jelas?",
+   "o": [
+    [
+     "Agar langkah berikutnya mulai sesudah langkah sebelumnya siap",
+     ""
+    ],
+    [
+     "Agar mesin dapat melompati langkah yang tidak disukai operator",
+     "Urutan kerja dirancang agar semua tahap wajib terpenuhi, bukan dilompati."
+    ],
+    [
+     "Agar seluruh motor menyala bersamaan sejak awal",
+     "Banyak gerak harus bergiliran agar tidak bertabrakan."
+    ],
+    [
+     "Agar catatan waktu siklus selalu bernilai nol",
+     "Waktu siklus tetap merupakan lama seluruh tahap dari awal sampai akhir."
+    ]
+   ],
+   "a": "A",
+   "e": "Syarat pindah memastikan posisi atau hasil tahap sebelumnya sudah tercapai sebelum tahap berikutnya bekerja."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Langkah dan syarat pindah",
+   "q": "Stasiun pemasangan tutup memiliki syarat pindah memakai sensor jarak. Jika satu siklus terdiri dari 5 langkah dan tiap langkah butuh 1 syarat pindah, berapa syarat pindah total yang diperiksa dalam 4 siklus penuh?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 syarat"
+    ],
+    "numeric": 20,
+    "tolerance": 0.01
+   },
+   "e": "Tiap siklus memeriksa 5 syarat pindah, sehingga dalam 4 siklus diperiksa 5 × 4 = 20 syarat pindah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Langkah dan syarat pindah",
+   "q": "Awalnya pendorong mundur, klem terbuka, dan stempel di atas. Pada urutan yang sah, syarat apa yang wajib benar tepat sebelum pendorong boleh maju membawa kotak ke bawah stempel?",
+   "o": [
+    [
+     "Klem menjepit dan stempel di atas",
+     "Bila klem sudah menjepit, kotak tidak dapat masuk ke area jepit."
+    ],
+    [
+     "Klem terbuka dan stempel di atas",
+     ""
+    ],
+    [
+     "Klem terbuka dan stempel di bawah",
+     "Stempel yang sedang di bawah akan menghalangi atau merusak kotak."
+    ],
+    [
+     "Klem menjepit dan stempel di bawah",
+     "Kedua bagian justru menutup ruang masuk kotak."
+    ]
+   ],
+   "a": "B",
+   "e": "Kotak baru boleh didorong ke bawah stempel ketika klem masih terbuka dan kepala stempel masih di atas."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Langkah dan syarat pindah",
+   "q": "Periksa tiga syarat kerja mesin bor otomatis berikut: (1) bor turun hanya saat klem menjepit benda, (2) klem membuka hanya saat bor sudah naik penuh, (3) meja geser berpindah hanya saat bor di atas dan klem terbuka. Manakah pernyataan yang benar?",
+   "o": [
+    [
+     "Jika bor masih turun, meja geser dilarang berpindah.",
+     ""
+    ],
+    [
+     "Klem boleh mulai membuka ketika mata bor baru setengah naik.",
+     "Syarat nomor 2 mengharuskan bor sudah naik penuh sebelum klem membuka."
+    ],
+    [
+     "Bor boleh langsung turun saat benda baru didorong meja geser.",
+     "Benda harus sudah berhenti dan dijepit klem terlebih dahulu."
+    ],
+    [
+     "Benda harus sudah dijepit klem sebelum mata bor mulai turun.",
+     ""
+    ],
+    [
+     "Meja geser boleh membawa benda baru sesudah klem terbuka dan bor di atas.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Ketiga syarat mencegah benturan mekanik dan menjamin benda tidak bergeser selama pengeboran."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Sensor atau pewaktu",
+   "q": "Pewaktu lebih tepat daripada sensor batas berat untuk mengisi karung beras ketika aliran dari corong sering berubah-ubah.",
+   "a": "S",
+   "e": "Bila debit berubah-ubah, pewaktu tetap menghasilkan berat karung yang tidak seragam; yang dibutuhkan adalah sensor berat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Sensor atau pewaktu",
+   "q": "Sebuah pengisi minyak goreng disetel pewaktu 5 s untuk target 1.000 mL. Saat debit normal 200 mL/s, berapa isi bila debit mendadak turun menjadi 170 mL/s selama 5 s?",
+   "o": [
+    [
+     "1.000 mL",
+     "Nilai 1.000 mL hanya terjadi pada debit normal 200 mL/s selama 5 s."
+    ],
+    [
+     "1.150 mL",
+     "Selisih 150 mL ditambahkan padahal debit turun sehingga isi berkurang."
+    ],
+    [
+     "850 mL",
+     ""
+    ],
+    [
+     "170 mL",
+     "Debit per detik langsung dipakai sebagai volume total, lupa dikalikan 5 s."
+    ]
+   ],
+   "a": "C",
+   "e": "Isi = debit × waktu = 170 mL/s × 5 s = 850 mL, kurang 150 mL dari target."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Sensor atau pewaktu",
+   "q": "Pemasak uap susu memerlukan pemanasan 18 s sesuai resep. Apabila debit uap stabil dan operator ingin memproses 20 wadah berurutan tanpa jeda antarwadah, berapa detik total waktu pemanasan uap saja?",
+   "a": {
+    "accepted": [
+     "360",
+     "360 s",
+     "360 detik"
+    ],
+    "numeric": 360,
+    "tolerance": 0.01
+   },
+   "e": "Total waktu = 20 × 18 s = 360 s."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Sensor atau pewaktu",
+   "q": "Pilih semua proses yang lebih tepat memakai SENSOR daripada pewaktu sebagai syarat pindah langkah.",
+   "o": [
+    [
+     "Menahan cetakan kue di dalam oven pemanggang selama durasi resep yang pasti.",
+     "Durasi resep pemanggangan membutuhkan pewaktu, bukan sekadar sensor posisi."
+    ],
+    [
+     "Memastikan klem sudah benar-benar menjepit benda sebelum bor turun.",
+     ""
+    ],
+    [
+     "Menghentikan sabuk saat kotak sudah tiba tepat di bawah sensor stempel.",
+     ""
+    ],
+    [
+     "Menunggu pendinginan lem selama 45 detik sebelum penutup ditekan.",
+     "Lama pengeringan lem adalah bagian dari resep waktu sehingga cocok memakai pewaktu."
+    ],
+    [
+     "Menutup katup pengisi air minum saat botol tepat penuh walaupun tekanan pipa naik-turun.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Sensor dipakai ketika yang penting bukti hasil fisik; pewaktu dipakai ketika selang waktu itu sendiri bagian dari resep."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Sensor atau pewaktu",
+   "q": "Suatu pengisi botol memakai pewaktu 4 s untuk 600 mL (debit normal 150 mL/s). Catatan tiga jam terakhir menunjukkan botol berturut-turut berisi 600 mL, 560 mL, dan 520 mL. Langkah perbaikan mana yang paling tepat?",
+   "o": [
+    [
+     "Memperpanjang pewaktu menjadi 5 s untuk semua kondisi",
+     "Saat tekanan air kembali normal 150 mL/s, 5 s akan membuat botol meluap menjadi 750 mL."
+    ],
+    [
+     "Mengganti tombol mulai menjadi kontak normalnya tertutup",
+     "Tombol mulai tidak mengatur volume cairan yang keluar dari katup."
+    ],
+    [
+     "Mengurangi waktu pewaktu menjadi 3 s",
+     "Mengurangi waktu katup justru membuat botol makin kurang isi."
+    ],
+    [
+     "Memasang sensor batas penuh pada leher botol untuk menutup katup",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Isi yang terus turun menandakan debit mengecil. Sensor batas penuh atau sensor aliran menutup katup berdasarkan bukti volume tercapai."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Waktu siklus dan langkah bersamaan",
+   "q": "Dua gerak yang tidak saling membutuhkan dapat dijalankan bersamaan untuk memperpendek waktu siklus.",
+   "a": "B",
+   "e": "Penggabungan langkah sah dan menghemat waktu selama tidak melanggar syarat posisi atau keselamatan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Waktu siklus dan langkah bersamaan",
+   "q": "Empat langkah dikerjakan satu per satu: 4 s, 2 s, 6 s, dan 3 s tanpa jeda antarkotak. Berapa kotak per jam yang selesai diproses?",
+   "o": [
+    [
+     "240 kotak per jam",
+     ""
+    ],
+    [
+     "300 kotak per jam",
+     "Langkah 3 s terlewat sehingga siklus dihitung 12 s (3.600 / 12 = 300)."
+    ],
+    [
+     "400 kotak per jam",
+     "Langkah 6 s terlewat sehingga siklus dihitung 9 s (3.600 / 9 = 400)."
+    ],
+    [
+     "4 kotak per jam",
+     "Hasil 60 / 15 = 4 adalah jumlah kotak per menit, lupa diubah ke per jam."
+    ]
+   ],
+   "a": "A",
+   "e": "Siklus = 4 + 2 + 6 + 3 = 15 s. Dalam 1 jam (3.600 s): 3.600 / 15 = 240 kotak per jam."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Waktu siklus dan langkah bersamaan",
+   "q": "Suatu stasiun kerja menjalankan langkah A (3 s), lalu B (4 s) dan C (7 s) bersamaan, diakhiri D (2 s). Berapa detik waktu siklus totalnya?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 s",
+     "12 detik"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "Langkah bersamaan mengambil yang terlama: maks(4, 7) = 7 s. Total = 3 + 7 + 2 = 12 s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Waktu siklus dan langkah bersamaan",
+   "q": "Lini pelabelan memiliki empat langkah berurutan: masuk 3 s, tahan 1 s, tempel label 4 s, geser keluar 2 s. Target baru adalah 450 kotak per jam (waktu siklus maks 8 s). Jika tempel label dan geser keluar tidak bisa digabung, perubahan mana yang memenuhi target?",
+   "o": [
+    [
+     "Menambah durasi tempel label menjadi 5 s agar lebih rapi",
+     "Menambah waktu menjadi 11 s menurunkan kapasitas menjadi 327 kotak per jam."
+    ],
+    [
+     "Menjalankan masuk bersamaan dengan pembersihan awal, hemat 2 s",
+     ""
+    ],
+    [
+     "Mengurangi waktu semua langkah menjadi 1 s tanpa memperhatikan alat",
+     "Durasi mesin tidak bisa dipaksa lebih pendek dari batas fisik prosesnya."
+    ],
+    [
+     "Membiarkan siklus 10 s dan berharap tercapai 450 kotak per jam",
+     "Pada 10 s kapasitas hanya 360 kotak per jam, kurang 90 kotak per jam."
+    ]
+   ],
+   "a": "B",
+   "e": "Siklus sekarang 3 + 1 + 4 + 2 = 10 s (360/jam). Memangkas 2 s membuat siklus menjadi 8 s, tepat 3.600 / 8 = 450 kotak per jam."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Waktu siklus dan langkah bersamaan",
+   "q": "Perhatikan rancangan waktu siklus stasiun stempel dengan batas paling lama 10 s: langkah 1 dorong maju (3 s), langkah 2 jepit (2 s), langkah 3 cap turun (2 s) sambil dorong mundur (2 s), langkah 4 cap naik (2 s), langkah 5 buka klem (1 s). Evaluasi semua pernyataan yang benar.",
+   "o": [
+    [
+     "Total waktu siklus tepat 10 s sehingga memenuhi batas waktu.",
+     ""
+    ],
+    [
+     "Jika dorong mundur dipisahkan menjadi langkah sendiri selama 2 s, total siklus menjadi 12 s dan melewati batas.",
+     ""
+    ],
+    [
+     "Langkah dorong maju (3 s) boleh digabung dengan jepit (2 s) agar menghemat waktu.",
+     "Klem tidak boleh menjepit sebelum kotak masuk ke posisi stempel."
+    ],
+    [
+     "Membuka klem bersamaan dengan stempel naik melanggar syarat kotak terjepit sampai stempel selesai naik.",
+     ""
+    ],
+    [
+     "Pendorong boleh mundur saat stempel turun karena kotak sudah terjepit klem.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Waktu total = 3 + 2 + 2 + 2 + 1 = 10 s. Penggabungan hanya sah antara dorong mundur dan stempel turun sesudah kotak terjepit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Sebuah urutan selesai tanpa menabrak, tetapi pendorong tertinggal di posisi maju. Mengapa siklus berikutnya akan bermasalah?",
+   "o": [
+    [
+     "Pewaktu akan berhenti selamanya tanpa alasan",
+     "Masalahnya adalah posisi mekanik pendorong yang tidak kembali ke awal."
+    ],
+    [
+     "Klem akan berubah fungsi menjadi stempel",
+     "Bagian mesin tidak berubah fungsi hanya karena posisi pendorong."
+    ],
+    [
+     "Kotak berikutnya terhalang pendorong yang masih maju",
+     ""
+    ],
+    [
+     "Waktu siklus otomatis berkurang separuhnya",
+     "Kegagalan kembali ke awal mengganggu urutan dan tidak menghemat waktu."
+    ]
+   ],
+   "a": "C",
+   "e": "Setiap siklus wajib mengembalikan seluruh bagian ke keadaan awal agar tidak menghalangi siklus berikutnya."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Satu baris lini pengemasan menargetkan 120 karton dalam 20 menit. Agar target tercapai tanpa jeda antarkarton, paling lama berapa detik waktu siklus yang diizinkan?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 s",
+     "10 detik"
+    ],
+    "numeric": 10,
+    "tolerance": 0.01
+   },
+   "e": "20 menit = 1.200 s. Waktu siklus maksimal = 1.200 / 120 = 10 s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Seorang siswa menyusun urutan: Dorong maju → Klem menjepit → Stempel turun sambil pendorong mundur → Klem membuka → Stempel naik. Kesalahan apa yang terjadi pada urutan tersebut?",
+   "o": [
+    [
+     "Pendorong tidak pernah kembali ke posisi awal",
+     "Pendorong sudah mundur bersamaan saat stempel turun."
+    ],
+    [
+     "Stempel turun sebelum kotak berada di bawahnya",
+     "Dorong maju dan klem menjepit sudah dijalankan sebelum stempel turun."
+    ],
+    [
+     "Klem menjepit sebelum kotak masuk ke bawah stempel",
+     "Dorong maju dilakukan paling awal sebelum klem menjepit."
+    ],
+    [
+     "Klem dibuka sebelum stempel selesai naik",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Aturan mengharuskan kotak tetap terjepit sampai stempel selesai naik. Urutan yang benar menaikkan stempel dulu, baru membuka klem."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Data gangguan stasiun penutup botol: Step 1 botol masuk (sensor S1 = 1); Step 2 klem jepit (sensor S2 = 1); Step 3 tutup turun (pewaktu 2 s selesai); Step 4 klem lepas (sensor S3 = 1). Hari ini mesin berhenti terus di Step 2 walau botol terlihat sudah terjepit rapat. Bagian mana yang paling dulu perlu diperiksa?",
+   "o": [
+    [
+     "Sensor S2 yang mendeteksi klem di Step 2",
+     ""
+    ],
+    [
+     "Sensor S1 di pintu masuk",
+     "Botol sudah masuk dan mesin sudah melewati Step 1 menuju Step 2."
+    ],
+    [
+     "Pewaktu 2 s pada Step 3",
+     "Step 3 belum pernah dijalankan karena syarat pindah Step 2 belum terpenuhi."
+    ],
+    [
+     "Sensor S3 untuk membuka klem di Step 4",
+     "Step 4 belum tercapai; gangguan berada di syarat pindah Step 2."
+    ]
+   ],
+   "a": "A",
+   "e": "Mesin berhenti menunggu syarat pindah Step 2. Bila secara fisik klem sudah menjepit tetapi langkah tidak pindah, periksa sensor S2 atau kabelnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Sebuah pengisi jus memakai sensor ketinggian di bagian atas botol. Suatu hari busa tebal terbentuk saat menuang sehingga botol baru terisi 75% tetapi katup sudah menutup. Apa penjelasan paling masuk akal?",
+   "o": [
+    [
+     "Sensor otomatis berubah menjadi pewaktu pendek",
+     "Sensor tetap bekerja membaca permukaan, hanya terpicu oleh busa."
+    ],
+    [
+     "Busa lebih dulu memicu sensor batas penuh sebelum waktunya",
+     ""
+    ],
+    [
+     "Katup tertutup karena tombol berhenti ditekan otomatis",
+     "Tidak ada indikasi tombol berhenti aktif; katup menutup tepat saat sensor terpicu."
+    ],
+    [
+     "Konveyor berputar mundur sehingga jus tumpah",
+     "Isi kurang 25% disebabkan penutupan dini akibat busa, bukan konveyor."
+    ]
+   ],
+   "a": "B",
+   "e": "Sensor ketinggian permukaan tidak dapat membedakan cairan asli dan busa di atasnya, sehingga katup berhenti sebelum cairan mencapai 100%."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Membaca urutan dan gangguan",
+   "q": "Sebuah mesin stempel di pabrik kue tiba-tiba menghasilkan kotak yang cap tanggalnya miring dan berbayang. Operator melaporkan bahwa langkah \"stempel naik sambil klem membuka\" dipakai agar siklus turun dari 8 s menjadi 6 s. Nilailah rancangan operator tersebut berdasarkan aturan kendali urutan dan syarat pindah, lalu berikan perbaikan yang benar.",
+   "a": {
+    "model_answer": "Langkah \"stempel naik sambil klem membuka\" melanggar syarat bahwa kotak harus tetap terjepit sampai stempel selesai naik. Saat klem terbuka lebih dini, kotak bergeser atau tertarik stempel sehingga hasil cap miring dan berbayang. Perbaikannya adalah memisahkan keduanya menjadi dua langkah berurutan: stempel naik sampai sensor atas aktif, baru klem membuka. Penghematan waktu boleh diambil dengan menggabungkan gerak yang tidak saling membutuhkan, seperti pendorong mundur saat stempel turun (total tetap 8 s).",
+    "rubric": [
+     "Mengidentifikasi bahwa membuka klem saat stempel naik melanggar syarat pindah atau syarat jepit.",
+     "Menghubungkan pelanggaran tersebut dengan gejala cap miring dan berbayang karena kotak bergeser.",
+     "Menyarankan pemisahan langkah: stempel selesai naik dulu, baru klem membuka.",
+     "Menjelaskan alternatif penghematan waktu yang sah (langkah yang tidak saling membutuhkan seperti pendorong mundur saat stempel turun)."
+    ]
+   },
+   "e": "Penghematan waktu tidak boleh mengorbankan syarat posisi. Pisahkan stempel naik dan klem membuka agar mutu cap terjaga."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang atau menilai urutan",
+   "q": "Untuk merancang urutan pengisi galon air yang aman dan tepat isi, pilih semua prinsip yang harus dipenuhi.",
+   "o": [
+    [
+     "Gunakan sensor batas penuh atau sensor aliran untuk menutup katup agar tahan terhadap perubahan debit.",
+     ""
+    ],
+    [
+     "Pastikan galon terdeteksi di bawah keran sebelum katup dibuka.",
+     ""
+    ],
+    [
+     "Gunakan pewaktu tetap saja walau debit pompa pasokan sering naik-turun.",
+     "Pewaktu tetap membuat isi galon tidak seragam saat debit berubah."
+    ],
+    [
+     "Mulai menggeser galon ke luar saat katup masih separuh membuka demi menghemat 1 s.",
+     "Air akan tumpah dan galon tidak terisi penuh."
+    ],
+    [
+     "Tunggu katup benar-benar tertutup sebelum konveyor menggeser galon keluar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Prinsip utama urutan pengisi adalah memastikan posisi, memakai bukti sensor untuk hasil isi, dan melarang perpindahan sebelum katup tertutup."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang atau menilai urutan",
+   "q": "Dua usulan urutan pengisian kaleng cat diajukan untuk debit yang sering berubah: Usulan X (masuk → buka katup sampai sensor penuh → tutup katup dan tunggu tiris 1 s → geser keluar) dan Usulan Y (masuk → buka katup pewaktu 6 s → geser keluar bersamaan saat katup menutup). Nilailah kedua usulan tersebut dan tentukan mana yang lebih baik beserta alasannya.",
+   "a": {
+    "model_answer": "Usulan X lebih baik daripada Usulan Y. Karena debit cat sering berubah, memakai sensor penuh pada Usulan X menjamin isi setiap kaleng tetap seragam, sedangkan pewaktu 6 s pada Usulan Y membuat kaleng kurang isi atau meluap. Selain itu, jeda tiris 1 s setelah katup menutup mencegah cat menetes ke konveyor saat kaleng digeser. Usulan Y yang menggeser kaleng bersamaan dengan penutupan katup justru berisiko menumpahkan cat dan membuat konveyor kotor.",
+    "rubric": [
+     "Menolak Usulan Y karena pewaktu tetap gagal menjaga keseragaman isi saat debit berubah.",
+     "Menolak penggeseran kaleng bersamaan dengan penutupan katup karena berisiko menumpahkan cat.",
+     "Memilih Usulan X karena memakai sensor penuh sebagai bukti hasil.",
+     "Menyebut manfaat jeda tiris setelah katup tertutup sebelum kaleng digeser keluar."
+    ]
+   },
+   "e": "Sensor penuh menjamin isi konsisten meski debit berubah, dan jeda tiris menjaga kebersihan dan ketepatan proses."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang atau menilai urutan",
+   "q": "Rancanglah urutan langkah untuk mesin pengisi galon air minum otomatis yang mencakup: galon masuk di konveyor, pengisian 19 L (debit pipa sering berubah), pencucian bilas singkat (harus tepat 3 s sesuai resep sanitasi), dan galon keluar. Tentukan minimal lima langkah berurutan, pilih apakah syarat pindah tiap langkah memakai sensor atau pewaktu beserta alasannya, serta pastikan tidak ada air tumpah.",
+   "a": {
+    "model_answer": "Contoh rancangan 5 langkah: (1) Dorong/jalankan konveyor membawa galon masuk sampai tepat di bawah nozel (syarat pindah: sensor posisi galon, karena bukti kedatangan lebih pasti). (2) Semprot bilas bagian dalam galon (syarat pindah: pewaktu 3 s, karena lama sanitasi bagian dari resep). (3) Buka katup pengisi utama 19 L (syarat pindah: sensor aliran atau sensor batas penuh 19 L, karena debit pipa sering berubah). (4) Tutup katup dan tunggu tiris singkat (syarat pindah: sensor katup tertutup atau pewaktu tiris 1 s, agar tidak ada air tumpah). (5) Jalankan konveyor mengeluarkan galon penuh sampai melewati ujung keluar (syarat pindah: sensor keluar, sehingga ruang kosong untuk galon berikutnya).",
+    "rubric": [
+     "Menyusun minimal 5 langkah berurutan yang logis mulai dari masuk, bilas, isi, tutup, sampai keluar.",
+     "Memilih pewaktu untuk langkah bilas 3 s dengan alasan durasi merupakan bagian dari resep.",
+     "Memilih sensor (aliran atau batas penuh) untuk pengisian 19 L dengan alasan debit pipa berubah.",
+     "Menyertakan syarat yang mencegah air tumpah (katup tertutup sebelum galon digeser keluar)."
+    ]
+   },
+   "e": "Perpaduan sensor (bukti hasil) dan pewaktu (resep waktu) menjaga galon bersih, tepat 19 L, dan konveyor kering."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pengunci motor",
+   "q": "Pada rangkaian berpengunci, keadaan motor yang sedang berjalan dipakai kembali sebagai syarat ATAU untuk menahan dirinya sendiri.",
+   "a": "B",
+   "e": "Pengunci motor ditulis sebagai (Mulai ATAU Motor) sehingga tombol mulai cukup ditekan sesaat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pengunci motor",
+   "q": "Apa yang terjadi pada motor berpengunci jika satu syarat aman seperti pintu pelindung dibuka sebentar lalu ditutup kembali?",
+   "o": [
+    [
+     "Motor langsung hidup kembali otomatis begitu pintu ditutup",
+     "Saat pintu dibuka pengunci lepas menjadi 0, jadi setelah ditutup Motor tetap 0."
+    ],
+    [
+     "Motor terus berputar walau pintu sedang terbuka",
+     "Membuka pintu memutus syarat DAN sehingga motor wajib berhenti."
+    ],
+    [
+     "Tombol mulai menjadi rusak dan harus diganti",
+     "Tombol mulai tidak rusak, hanya perlu ditekan ulang untuk menghidupkan pengunci."
+    ],
+    [
+     "Motor berhenti dan tetap mati sampai tombol mulai ditekan lagi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Syarat DAN gagal saat pintu terbuka membuat Motor = 0. Ketika pintu kembali tertutup, Mulai = 0 dan Motor = 0 sehingga motor menunggu perintah baru."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengunci motor",
+   "q": "Pada logika Motor = (Mulai ATAU Motor) DAN Pintu DAN Berhenti, berapa nilai Motor bila Mulai = 0, Motor sebelumnya = 1, Pintu = 1, dan Berhenti = 1? Jawab dengan angka 0 atau 1.",
+   "a": {
+    "accepted": [
+     "1",
+     "satu"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "(0 ATAU 1) DAN 1 DAN 1 = 1 DAN 1 DAN 1 = 1. Pengunci menahan motor tetap jalan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengunci motor",
+   "q": "Pada logika Motor = (Mulai ATAU Motor) DAN Pintu DAN Beban, diketahui sebelumnya Motor = 1. Sesaat kemudian Beban berubah menjadi 0 (beban lebih) sementara Mulai = 0 dan Pintu = 1. Berapa nilai baru Motor?",
+   "o": [
+    [
+     "0 karena syarat DAN gagal akibat beban lebih",
+     ""
+    ],
+    [
+     "1 karena pengunci menahan beban lebih",
+     "Pengunci berada sebelum gerbang DAN sehingga tidak bisa mengalahkan syarat aman yang bernilai 0."
+    ],
+    [
+     "1 karena pintu masih tertutup rapat",
+     "Semua syarat aman harus bernilai 1; satu saja bernilai 0 membuat hasil DAN menjadi 0."
+    ],
+    [
+     "Tetap tidak berubah sampai pintu dibuka",
+     "Hilangnya satu syarat aman mana pun langsung melepaskan pengunci."
+    ]
+   ],
+   "a": "A",
+   "e": "(0 ATAU 1) DAN 1 DAN 0 = 0. Pengunci lepas seketika saat beban lebih terjadi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pengunci motor",
+   "q": "Bandingkan mesin tanpa pengunci dan mesin berpengunci ketika tombol mulai ditekan 3 s lalu dilepas (semua syarat aman terpenuhi). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Dengan pengunci, motor tetap tidak bisa berhenti walaupun kabel tombol berhenti putus.",
+     "Jalur berhenti tetap memutus syarat DAN sehingga motor langsung berhenti."
+    ],
+    [
+     "Tanpa pengunci, motor mengingat tekanan mulai selamanya.",
+     "Tanpa pengunci tidak ada umpan balik keadaan motor sehingga motor berhenti begitu tombol dilepas."
+    ],
+    [
+     "Baik tanpa maupun dengan pengunci, menekan tombol berhenti langsung mematikan motor.",
+     ""
+    ],
+    [
+     "Dengan pengunci, motor terus berputar sesudah 3 s sampai tombol berhenti ditekan atau syarat aman hilang.",
+     ""
+    ],
+    [
+     "Tanpa pengunci, motor hanya berputar selama 3 s saat tombol ditekan.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Perbedaan keduanya hanya pada umpan balik ATAU yang menjaga motor tetap menyala sesudah tombol mulai dilepas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tombol berhenti dan kabel putus",
+   "q": "Kabel tombol berhenti yang putus tidak berpengaruh pada motor karena tombolnya tidak sedang ditekan.",
+   "a": "S",
+   "e": "Pada kontak normalnya tertutup, kabel putus terbaca persis sama seperti tombol berhenti ditekan sehingga motor langsung berhenti."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tombol berhenti dan kabel putus",
+   "q": "Sebuah panel memiliki tombol berhenti bertipe normalnya tertutup (NC). Kondisi jalur mana yang memberi nilai logika 1 (aman) ke gerbang DAN?",
+   "o": [
+    [
+     "Tombol ditekan dan kabel utuh",
+     "Menekan kontak NC membuka jalur sehingga nilainya 0."
+    ],
+    [
+     "Tombol tidak ditekan dan kabel utuh",
+     ""
+    ],
+    [
+     "Tombol tidak ditekan tetapi kabel putus",
+     "Kabel putus memutus rangkaian sehingga nilainya 0."
+    ],
+    [
+     "Tombol ditekan dan kabel putus",
+     "Keduanya membuat jalur terbuka sehingga nilainya 0."
+    ]
+   ],
+   "a": "B",
+   "e": "Kontak normalnya tertutup mengalirkan sinyal 1 hanya bila tombol tidak ditekan dan kabelnya tersambung utuh."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Tombol berhenti dan kabel putus",
+   "q": "Suatu jalur berhenti darurat memasang 3 tombol berhenti normalnya tertutup secara seri. Berapa jumlah tombol yang harus ditekan agar jalur bernilai 0 dan motor berhenti?",
+   "a": {
+    "accepted": [
+     "1",
+     "satu",
+     "1 tombol"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "Karena dirangkai seri (logika DAN), cukup 1 tombol saja ditekan (atau 1 kabel putus) untuk membuat jalur bernilai 0."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Tombol berhenti dan kabel putus",
+   "q": "Dalam pemeriksaan bengkel, dua lampu status menunjukkan Pintu tertutup = 1 dan Beban normal = 1, tetapi motor tidak mau menyala saat tombol mulai ditekan. Pemeriksaan lanjutan menunjukkan kabel tombol berhenti terlepas dari bautnya. Mengapa motor menolak menyala?",
+   "o": [
+    [
+     "Karena motor terlalu dingin sehingga menunggu pemanasan",
+     "Tidak ada syarat pemanasan dalam logika dasar pengaman."
+    ],
+    [
+     "Karena tombol mulai harus ditekan dua kali berturut-turut",
+     "Selama syarat berhenti bernilai 0, berapa kali pun mulai ditekan hasilnya tetap 0."
+    ],
+    [
+     "Jalur berhenti terputus sehingga syarat DAN bernilai 0",
+     ""
+    ],
+    [
+     "Karena pintu pelindung harus dibuka dulu baru ditutup",
+     "Pintu sudah bernilai 1; penyebabnya adalah kabel berhenti yang terlepas."
+    ]
+   ],
+   "a": "C",
+   "e": "Kabel yang terlepas memutus jalur tombol berhenti normalnya tertutup, sehingga logika gagal ke arah aman dan mencegah motor jalan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tombol berhenti dan kabel putus",
+   "q": "Pilih semua keuntungan merancang tombol berhenti dengan kontak normalnya tertutup (NC).",
+   "o": [
+    [
+     "Kabel yang terputus akibat getaran langsung terbaca sebagai perintah berhenti.",
+     ""
+    ],
+    [
+     "Jika satu dari beberapa tombol darurat seri bermasalah, mesin langsung menolak beroperasi.",
+     ""
+    ],
+    [
+     "Terminal yang longgar dan lepas tidak membuat mesin jalan tanpa kendali.",
+     ""
+    ],
+    [
+     "Operator tidak perlu memasang pintu pelindung mesin.",
+     "Tombol berhenti NC tidak menggantikan pelindung fisik mesin."
+    ],
+    [
+     "Mesin tetap bisa berjalan normal walaupun kabel tombol berhenti digigit tikus.",
+     "Justru pada NC mesin akan berhenti saat kabel putus demi keselamatan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Prinsip gagal ke arah aman memastikan kerusakan jalur kendali menghentikan mesin, bukan membiarkannya hidup terus."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Saling kunci dan syarat aman",
+   "q": "Saling kunci bertujuan mencegah dua keadaan yang tidak boleh terjadi bersama, misalnya motor maju dan motor mundur.",
+   "a": "B",
+   "e": "Saling kunci (interlock) memastikan dua perintah yang bertentangan tidak aktif pada waktu yang sama."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Saling kunci dan syarat aman",
+   "q": "Sebuah pintu garasi otomatis memakai logika Naik = (TombolNaik ATAU Naik) DAN (TIDAK Turun) DAN Berhenti. Bila Turun = 1, Berhenti = 1, dan TombolNaik = 1, berapa nilai Naik?",
+   "o": [
+    [
+     "1",
+     "Karena Turun = 1, bagian (TIDAK Turun) bernilai 0 sehingga menggugurkan syarat DAN."
+    ],
+    [
+     "2",
+     "Keluaran logika hanya 0 atau 1."
+    ],
+    [
+     "Bergantung pada lama penekanan tombol",
+     "Selama Turun masih bernilai 1, perintah Naik tetap diblokir."
+    ],
+    [
+     "0",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "(1 ATAU 0) DAN (TIDAK 1) DAN 1 = 1 DAN 0 DAN 1 = 0."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Saling kunci dan syarat aman",
+   "q": "Sebuah sistem pemanas memiliki 4 syarat aman yang dihubungkan dengan gerbang DAN: suhu normal, tekanan normal, pintu tutup, dan jalur berhenti utuh. Berapa syarat yang harus bernilai 1 agar pemanas boleh menyala?",
+   "a": {
+    "accepted": [
+     "4",
+     "empat",
+     "4 syarat"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "Gerbang DAN mengharuskan seluruh 4 syarat bernilai 1 secara bersamaan agar keluaran bernilai 1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Saling kunci dan syarat aman",
+   "q": "Seorang siswa berpendapat, \"Jika semua tombol darurat berstatus aman, kita bisa menghapus syarat beban lebih agar mesin tidak sering berhenti.\" Bagaimana penilaianmu?",
+   "o": [
+    [
+     "Keliru, karena beban lebih bisa merusak motor dan melukai pekerja",
+     ""
+    ],
+    [
+     "Benar, selama operator berdiri di dekat panel tombol",
+     "Manusia tidak selalu sempat bereaksi secepat pengaman otomatis."
+    ],
+    [
+     "Benar, karena beban lebih hanya terjadi saat pintu terbuka",
+     "Beban lebih dapat terjadi kapan saja saat mesin macet atau terlalu berat."
+    ],
+    [
+     "Keliru hanya jika mesin tidak punya pengunci motor",
+     "Baik dengan maupun tanpa pengunci, pengaman beban lebih tetap wajib ada."
+    ]
+   ],
+   "a": "A",
+   "e": "Setiap syarat aman melindungi risiko yang berbeda; menghapus pengaman beban lebih menghilangkan perlindungan terhadap kerusakan motor dan kebakaran."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Saling kunci dan syarat aman",
+   "q": "Evaluasi penerapan saling kunci dan syarat aman pada mesin pemotong kayu dua arah berikut. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Pintu pelindung yang terbuka harus memutus kedua arah motor sekaligus.",
+     ""
+    ],
+    [
+     "Tombol berhenti darurat hanya perlu memutus arah maju, tidak perlu arah mundur.",
+     "Kedua arah sama-sama berbahaya dan harus diputus oleh tombol berhenti."
+    ],
+    [
+     "Perintah maju boleh aktif saat motor masih berputar mundur untuk mengerem cepat.",
+     "Pada model latihan ini, dua arah dilarang aktif bersamaan karena berisiko merusak mekanisme."
+    ],
+    [
+     "Setelah beban lebih pulih, operator harus menekan tombol mulai ulang agar mesin bergerak.",
+     ""
+    ],
+    [
+     "Motor arah maju dan arah mundur harus saling mengunci agar tidak aktif bersamaan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Saling kunci dan syarat aman wajib melindungi seluruh arah gerak berbahaya dan memutus pengunci saat terjadi gangguan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca rekaman kejadian",
+   "q": "Pada akhir sebuah rekaman, nilai Motor = 0, pintu tertutup = 1, beban normal = 1, dan jalur berhenti = 1. Label keadaan mana yang tepat?",
+   "o": [
+    [
+     "Motor jalan",
+     "Motor = 0 berarti motor dalam keadaan berhenti."
+    ],
+    [
+     "Motor berhenti dan siap dijalankan",
+     ""
+    ],
+    [
+     "Motor berhenti dan belum bisa dijalankan",
+     "Semua syarat aman bernilai 1 sehingga mesin sebenarnya sudah siap menerima tombol mulai."
+    ],
+    [
+     "Motor rusak permanen",
+     "Tidak ada tanda kerusakan; mesin hanya menunggu perintah mulai."
+    ]
+   ],
+   "a": "B",
+   "e": "Siap dijalankan berarti motor sedang mati tetapi seluruh syarat aman terpenuhi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca rekaman kejadian",
+   "q": "Dalam suatu rekaman 5 kejadian berurutan: awal semua aman dan motor mati. (1) Mulai tekan-lepas; (2) Pintu buka; (3) Pintu tutup; (4) Mulai tekan-lepas; (5) Beban lebih aktif. Berapa kali motor sempat berpindah dari mati menjadi jalan selama rekaman itu?",
+   "a": {
+    "accepted": [
+     "2",
+     "dua",
+     "2 kali"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Motor berubah dari 0 ke 1 pada kejadian (1) dan kejadian (4), lalu kembali ke 0 pada (2) dan (5). Total 2 kali menyala."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca rekaman kejadian",
+   "q": "Rekaman mesin giling: awal motor mati dan semua aman. (1) Pintu dibuka; (2) Mulai ditekan lalu dilepas; (3) Beban lebih aktif; (4) Pintu ditutup; (5) Mulai ditekan lalu dilepas. Apa keadaan akhir motor?",
+   "o": [
+    [
+     "Motor jalan",
+     "Beban lebih masih aktif sehingga syarat DAN bernilai 0."
+    ],
+    [
+     "Motor berhenti dan siap dijalankan",
+     "Walaupun pintu sudah ditutup pada (4), beban lebih dari (3) belum pulih."
+    ],
+    [
+     "Motor berhenti dan belum bisa dijalankan",
+     ""
+    ],
+    [
+     "Motor jalan sesaat lalu berhenti",
+     "Motor tidak pernah bernilai 1 sepanjang rekaman karena selalu ada syarat aman yang 0."
+    ]
+   ],
+   "a": "C",
+   "e": "Di akhir rekaman, Pintu = 1 tetapi Beban = 0 sehingga Motor = 0 dan mesin belum bisa dijalankan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca rekaman kejadian",
+   "q": "Rekaman mesin bor: awal semua aman, motor mati. (1) Mulai ditekan dan ditahan; (2) Pintu dibuka; (3) Pintu ditutup sementara Mulai masih ditahan; (4) Mulai dilepas. Apa keadaan akhir motor pada logika pengunci sederhana?",
+   "o": [
+    [
+     "Motor berhenti dan siap dijalankan",
+     "Karena tombol mulai masih ditahan saat pintu ditutup, (1 ATAU 0) DAN 1 = 1 sehingga pengunci langsung menyala."
+    ],
+    [
+     "Motor berhenti dan belum bisa dijalankan",
+     "Semua syarat aman kembali 1 di kejadian (3)."
+    ],
+    [
+     "Motor otomatis putus selamanya",
+     "Logika sederhana tidak memiliki fitur anti-macet untuk tombol mulai."
+    ],
+    [
+     "Motor jalan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada logika sederhana, tombol mulai yang masih tertekan saat syarat aman pulih langsung mengaktifkan Motor = 1. Inilah kelemahan yang butuh pengaman tambahan pada mesin nyata."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca rekaman kejadian",
+   "q": "Bandingkan dua rekaman mesin potong yang diawali semua aman dan motor mati. Rekaman P: Mulai tekan-lepas → Berhenti tekan-lepas → Mulai tekan-lepas. Rekaman Q: Mulai tekan-lepas → Kabel berhenti putus → Mulai tekan-lepas. Bagaimana hasil akhir P dan Q?",
+   "o": [
+    [
+     "P motor jalan; Q berhenti dan belum bisa jalan",
+     ""
+    ],
+    [
+     "P dan Q sama-sama motor jalan",
+     "Pada Q kabel berhenti putus permanen sehingga perintah mulai kedua gagal."
+    ],
+    [
+     "P motor berhenti siap jalan; Q motor jalan",
+     "Hasil keduanya terbalik; pada P tombol berhenti sudah dilepas sebelum mulai ditekan ulang."
+    ],
+    [
+     "P dan Q sama-sama berhenti dan siap jalan",
+     "Pada P mulai terakhir menghidupkan motor, pada Q kabel masih putus."
+    ]
+   ],
+   "a": "A",
+   "e": "Di P, jalur berhenti kembali 1 lalu Mulai ditekan sehingga Motor = 1. Di Q, kabel putus membuat jalur berhenti tetap 0 sehingga Motor = 0 dan belum bisa jalan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Membaca rekaman kejadian",
+   "q": "Seorang teknisi baru mengusulkan mengganti tombol berhenti normalnya tertutup (NC) menjadi normalnya terbuka (NO) pada mesin potong bengkel dengan alasan \"supaya kabel yang longgar tidak mengganggu jadwal kerja.\" Nilailah usul tersebut dari segi logika pengaman, akibat saat kabel putus, dan prinsip gagal ke arah aman.",
+   "a": {
+    "model_answer": "Usul tersebut berbahaya dan harus ditolak. Pada tombol berhenti normalnya terbuka (NO), jalur hanya tertutup saat tombol ditekan; bila kabel putus atau terminal longgar, sistem tidak mengetahuinya dan motor terus berputar walau terjadi keadaan darurat. Sebaliknya, tombol berhenti normalnya tertutup (NC) bekerja gagal ke arah aman (fail-safe): kabel putus terbaca sama dengan perintah berhenti sehingga motor langsung mati. Gangguan jadwal kerja akibat kabel longgar jauh lebih aman untuk diperbaiki dibanding risiko kecelakaan operator.",
+    "rubric": [
+     "Menolak usul mengganti tombol berhenti NC menjadi NO.",
+     "Menjelaskan akibat berbahaya saat kabel tombol NO putus (motor tidak bisa dihentikan dalam keadaan darurat).",
+     "Menjelaskan cara kerja tombol NC yang gagal ke arah aman (kabel putus terbaca sebagai perintah berhenti).",
+     "Menimbang bahwa keselamatan operator harus didahulukan dibanding gangguan jadwal akibat perbaikan kabel."
+    ]
+   },
+   "e": "Tombol berhenti wajib gagal ke arah aman (NC), bukan membiarkan mesin jalan saat kabelnya putus."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai atau merancang pengaman",
+   "q": "Dari pengujian rekaman mesin di modul ini, pilih semua kesimpulan keselamatan yang benar.",
+   "o": [
+    [
+     "Menulis logika (Mulai ATAU Motor) di kertas saja sudah memenuhi standar keselamatan pabrik.",
+     "Logika sederhana masih rentan terhadap tombol mulai macet dan kegagalan perangkat keras."
+    ],
+    [
+     "Mesin nyata membutuhkan pengaman tambahan agar tombol mulai yang macet tidak langsung menyalakan motor.",
+     ""
+    ],
+    [
+     "Pintu pelindung bisa dihapus bila sudah ada satu tombol berhenti.",
+     "Pengaman berlapis diperlukan karena operator tidak selalu sempat menekan tombol."
+    ],
+    [
+     "Rangkaian pengunci di modul adalah model latihan, bukan panduan membuat pengaman mesin industri nyata.",
+     ""
+    ],
+    [
+     "Pengaman mesin industri memakai komponen khusus, mengikuti standar, dan dipasang orang berwenang.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Logika dasar membantu memahami konsep pengaman, tetapi keselamatan mesin nyata menuntut standar dan komponen khusus."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai atau merancang pengaman",
+   "q": "Di bengkel sekolah, sebuah mesin gergaji listrik memiliki kelemahan: bila pintu pelindung dibuka lalu tombol mulai diganjal korek api, mesin langsung berputar begitu pintu ditutup. Nilailah bahaya tersebut dan jelaskan perbaikan rancangan yang tepat.",
+   "a": {
+    "model_answer": "Keadaan ini sangat berbahaya karena mesin dapat menyala mendadak tepat saat pekerja menutup pintu, berisiko menyebabkan cedera serius. Penyebabnya adalah logika pengunci sederhana langsung aktif selama nilai Mulai = 1 ketika semua syarat aman pulih. Perbaikan yang tepat adalah menambahkan rangkaian pengaman (deteksi sisi naik/reset) yang menolak perintah mulai kecuali tombol mulai dilepas lebih dulu sesudah semua syarat aman kembali bernilai 1. Sebagai catatan keselamatan, mesin industri nyata wajib memakai pengaman berstandar khusus dan dipasang orang yang berwenang.",
+    "rubric": [
+     "Menjelaskan bahaya menyala mendadak saat pintu ditutup ketika tombol mulai terganjal atau macet.",
+     "Mengidentifikasi penyebabnya pada logika pengunci sederhana yang langsung menerima nilai Mulai = 1 saat syarat aman pulih.",
+     "Mengusulkan perbaikan agar sistem menuntut tombol mulai dilepas dulu (atau reset terpisah) setelah syarat aman kembali.",
+     "Menegaskan bahwa perbaikan mesin nyata harus mengikuti standar keselamatan dan bukan sekadar logika latihan."
+    ]
+   },
+   "e": "Mesin nyata perlu deteksi sisi naik (re-arm/reset) agar tombol mulai yang macet tidak pernah mengaktifkan motor mendadak."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang pengaman",
+   "q": "Rancanglah aturan logika pengaman dengan kata (beserta penjelasan kontak tombol berhenti dan saling kunci) untuk sebuah mesin press kecil bermotor dua arah (Turun menekan dan Naik kembali). Mesin memiliki pintu pelindung, pengaman beban lebih, tombol mulai turun, tombol naik, dan tombol berhenti. Pastikan mesin tidak bisa berjalan bila pintu terbuka, kedua arah tidak bisa aktif bersamaan, dan kabel tombol berhenti putus langsung menghentikan mesin.",
+   "a": {
+    "model_answer": "Logika dengan kata: JalurBerhenti memakai kontak normalnya tertutup (bernilai 1 bila utuh dan tidak ditekan, 0 bila ditekan atau kabel putus). SyaratAman = PintuTertutup DAN BebanNormal DAN JalurBerhenti. Turun = (MulaiTurun ATAU Turun) DAN (TIDAK Naik) DAN SyaratAman. Naik = (TombolNaik ATAU Naik) DAN (TIDAK Turun) DAN SyaratAman. Bila pintu terbuka atau beban lebih, SyaratAman menjadi 0 sehingga kedua pengunci lepas dan menunggu perintah baru. Saling kunci (TIDAK Naik / TIDAK Turun) mencegah kedua arah aktif bersamaan. Sebagai model latihan, mesin press nyata wajib memakai pengaman berstandar khusus (seperti kendali dua tangan dan relai pengaman) yang dipasang ahli berwenang.",
+    "rubric": [
+     "Menetapkan tombol berhenti bertipe normalnya tertutup (NC) sehingga kabel putus menghentikan kedua arah.",
+     "Menyusun syarat aman gabungan (pintu tertutup, beban normal, dan jalur berhenti utuh) untuk memutus pengunci.",
+     "Memasang saling kunci (TIDAK Naik pada jalur Turun dan sebaliknya) agar dua arah tidak aktif bersamaan.",
+     "Mencantumkan batas keselamatan bahwa ini adalah model latihan, bukan rancangan mesin press industri nyata."
+    ]
+   },
+   "e": "Penggabungan pengunci, syarat aman bersama, NC, dan saling kunci membentuk logika pengaman dasar yang utuh."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Satu ambang dan dua ambang",
+   "q": "Kendali dua ambang memisahkan batas menyala dan batas mati agar alat tidak terlalu sering bereaksi terhadap perubahan kecil.",
+   "a": "B",
+   "e": "Jarak antara dua ambang memberi waktu istirahat bagi aktuator sehingga siklus tidak terlalu rapat."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Satu ambang dan dua ambang",
+   "q": "Apa akibat yang paling sering muncul bila sebuah pompa tandon hanya memakai satu ambang (misalnya nyala di bawah 500 L dan mati di 500 L)?",
+   "o": [
+    [
+     "Pompa menyala sekali dalam sehari penuh",
+     "Justru tanpa jarak ambang, pompa bereaksi sangat sering."
+    ],
+    [
+     "Air di dalam tandon tidak pernah bisa berkurang",
+     "Pemakaian tetap mengalir keluar dari tandon."
+    ],
+    [
+     "Pompa menyala-mati terlalu sering akibat riak air",
+     ""
+    ],
+    [
+     "Debit pompa langsung turun menjadi nol",
+     "Ambang hanya mengatur sakelar pompa, bukan ukuran debit."
+    ]
+   ],
+   "a": "C",
+   "e": "Perubahan kecil di sekitar satu ambang memicu penyalaan dan pemadaman terus-menerus yang mempercepat keausan pompa."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Satu ambang dan dua ambang",
+   "q": "Sebuah pompa air memiliki ambang bawah 320 L dan ambang atas 580 L. Berapa liter jarak kedua ambang (ΔV)?",
+   "a": {
+    "accepted": [
+     "260",
+     "260 L",
+     "260 liter"
+    ],
+    "numeric": 260,
+    "tolerance": 0.01
+   },
+   "e": "ΔV = 580 − 320 = 260 L."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Satu ambang dan dua ambang",
+   "q": "Suatu kendali suhu ruang memiliki ambang nyala 27,5 °C dan ambang mati 25,5 °C. Jika saat ini suhu sedang naik dari 24,0 °C menuju 26,8 °C, bagaimana keadaan pendingin?",
+   "o": [
+    [
+     "Sudah menyala sejak melewati 25,5 °C",
+     "Ambang 25,5 °C adalah batas mati saat suhu sedang turun, bukan batas nyala."
+    ],
+    [
+     "Langsung menyala karena rata-rata ambang 26,5 °C sudah terlewati",
+     "Kendali dua ambang tidak memakai nilai rata-rata, melainkan masing-masing ambangnya."
+    ],
+    [
+     "Menyala setengah daya",
+     "Kendali nyala-mati hanya mengenal keadaan menyala penuh atau mati."
+    ],
+    [
+     "Masih mati karena belum mencapai ambang nyala 27,5 °C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Di antara kedua ambang (25,5 °C sampai 27,5 °C), alat mempertahankan keadaan sebelumnya. Karena sedang mati, ia tetap mati hingga menyentuh 27,5 °C."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Satu ambang dan dua ambang",
+   "q": "Pilih semua pernyataan yang benar mengenai akibat memperlebar jarak dua ambang pada tandon air (debit pompa dan pemakaian tetap).",
+   "o": [
+    [
+     "Lama waktu pengisian per satu kali nyala bertambah panjang.",
+     ""
+    ],
+    [
+     "Pompa menjadi lebih jarang menyala.",
+     ""
+    ],
+    [
+     "Konsumsi total air oleh pengguna otomatis berkurang.",
+     "Jarak ambang hanya mengatur pompa, bukan membatasi pemakaian pengguna."
+    ],
+    [
+     "Batas atas tandon boleh melewati kapasitas penuh selama jaraknya lebar.",
+     "Air akan meluap bila batas atas melewati kapasitas tandon."
+    ],
+    [
+     "Tinggi permukaan air menjadi lebih banyak naik-turun.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Memperlebar ΔV memperpanjang siklus (kompresi keausan berkurang), namun memperbesar ayunan volume dan tetap dibatasi kapasitas tandon."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Lama siklus",
+   "q": "Saat pompa mengisi tandon sambil keran pemakaian tetap mengalir, laju kenaikan isi tandon sama dengan debit pompa dikurangi pemakaian.",
+   "a": "B",
+   "e": "Air yang masuk dari pompa dikurangi air yang keluar lewat keran menentukan laju kenaikan bersih volume tandon."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Lama siklus",
+   "q": "Pompa 36 L/menit menyala di 240 L dan mati di 480 L. Pemakaian tetap 12 L/menit tanpa jeda. Berapa lama satu siklus nyala-mati pompa?",
+   "o": [
+    [
+     "30 menit",
+     ""
+    ],
+    [
+     "26,67 menit",
+     "Lama pengisian dibagi debit pompa penuh (240 / 36 ≈ 6,67) lalu ditambah 20 menit, lupa mengurangi pemakaian."
+    ],
+    [
+     "20 menit",
+     "Hanya menghitung lama turun (240 / 12 = 20 menit)."
+    ],
+    [
+     "10 menit",
+     "Hanya menghitung lama naik (240 / 24 = 10 menit)."
+    ]
+   ],
+   "a": "A",
+   "e": "ΔV = 480 − 240 = 240 L. Lama turun = 240 / 12 = 20 menit. Lama naik = 240 / (36 − 12) = 10 menit. Siklus = 30 menit."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Lama siklus",
+   "q": "Sebuah tangki punya ΔV = 180 L, pemakaian tetap 15 L/menit, dan debit pompa 45 L/menit tanpa jeda. Berapa menit lama air naik dari ambang bawah ke ambang atas?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 menit"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "Laju naik bersih = 45 − 15 = 30 L/menit. Lama naik = 180 / 30 = 6 menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Lama siklus",
+   "q": "Dengan ΔV tetap 240 L dan pemakaian tetap 15 L/menit, pompa A berdebit 35 L/menit dibandingkan pompa B berdebit 55 L/menit. Manakah perbandingan lama siklus keduanya yang tepat (tanpa jeda)?",
+   "o": [
+    [
+     "Pompa B punya siklus lebih panjang karena debitnya lebih besar",
+     "Debit lebih besar mempercepat pengisian sehingga siklus menjadi lebih pendek."
+    ],
+    [
+     "Pompa A punya siklus 28 menit, lebih panjang daripada pompa B (22 menit)",
+     ""
+    ],
+    [
+     "Keduanya sama karena ΔV dan pemakaian sama",
+     "Lama naik bergantung pada (debit − pemakaian), sehingga berubah saat debit berubah."
+    ],
+    [
+     "Pompa A 16 menit dan pompa B 16 menit",
+     "Nilai 16 menit hanya lama turun (240 / 15), lupa menambahkan lama naik."
+    ]
+   ],
+   "a": "B",
+   "e": "Turun = 240/15 = 16 menit. Pompa A naik = 240/(35−15) = 12 menit (total 28 menit). Pompa B naik = 240/(55−15) = 6 menit (total 22 menit)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Lama siklus",
+   "q": "Sebuah tandon memakai pompa 40 L/menit, pemakaian biasa 10 L/menit, ambang bawah 200 L, dan ambang atas 500 L (tanpa jeda). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Jika pemakaian naik menjadi 20 L/menit, lama turun bertambah panjang.",
+     "Pemakaian lebih besar justru mempercepat turun dari 30 menit menjadi 15 menit."
+    ],
+    [
+     "Selisih kedua ambang ΔV = 300 L.",
+     ""
+    ],
+    [
+     "Dalam 2 jam (120 menit) pompa menyala tepat 4 kali.",
+     "Satu siklus 30 + 10 = 40 menit; dalam 120 menit tepat 3 siklus, bukan 4."
+    ],
+    [
+     "Lama air turun dari 500 L ke 200 L adalah 30 menit.",
+     ""
+    ],
+    [
+     "Lama pompa mengisi dari 200 L ke 500 L adalah 10 menit.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "ΔV = 300 L; turun = 300/10 = 30 menit; naik = 300/(40−10) = 10 menit; siklus = 40 menit (3 kali dalam 2 jam)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Jeda dan keadaan terburuk",
+   "q": "Saat memeriksa isi tertinggi tandon pada keadaan terburuk selama jeda mati, kita harus mengandaikan pemakaian sedang berada di nilai paling kecil (nol).",
+   "a": "B",
+   "e": "Pemakaian nol membuat seluruh debit pompa masuk menambah isi tandon sehingga lompatan volume menjadi paling tinggi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Jeda dan keadaan terburuk",
+   "q": "Ambang bawah pompa disetel di 310 L dengan jeda nyala 2 menit. Jika pemakaian puncak 28 L/menit, berapa isi terendah tandon pada keadaan terburuk?",
+   "o": [
+    [
+     "282 L",
+     "Pemakaian puncak dikurangkan sekali saja tanpa dikalikan jeda 2 menit."
+    ],
+    [
+     "366 L",
+     "Air yang terpakai selama jeda (56 L) justru ditambahkan ke ambang bawah."
+    ],
+    [
+     "254 L",
+     ""
+    ],
+    [
+     "296 L",
+     "Pemakaian diambil setengahnya (14 L/menit) tanpa dikalikan jeda 2 menit (310 − 14 = 296 L)."
+    ]
+   ],
+   "a": "C",
+   "e": "Isi terendah = 310 − (28 × 2) = 310 − 56 = 254 L."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Jeda dan keadaan terburuk",
+   "q": "Ambang atas tandon 720 L, debit pompa 35 L/menit, dan jeda mati 2 menit. Pada keadaan terburuk (pemakaian nol), berapa liter isi tertinggi tandon?",
+   "a": {
+    "accepted": [
+     "790",
+     "790 L",
+     "790 liter"
+    ],
+    "numeric": 790,
+    "tolerance": 0.01
+   },
+   "e": "Isi tertinggi = 720 + (35 × 2) = 720 + 70 = 790 L."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Jeda dan keadaan terburuk",
+   "q": "Sebuah pompa berdebit 50 L/menit baru mati 3 menit sesudah ambang atas terlewati. Tandon penuhnya 900 L. Ambang atas tertinggi mana yang masih aman bila pemakaian bisa nol?",
+   "o": [
+    [
+     "800 L",
+     "Pada 800 L isi tertinggi mencapai 800 + 150 = 950 L sehingga meluap 50 L."
+    ],
+    [
+     "850 L",
+     "Hanya menyisakan 50 L untuk satu menit debit pompa, padahal jedanya 3 menit."
+    ],
+    [
+     "900 L",
+     "Tidak menyisakan ruang sama sekali untuk lompatan air 150 L selama jeda."
+    ],
+    [
+     "750 L",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Selama jeda 3 menit tanpa pemakaian, air naik 50 × 3 = 150 L. Maka ambang atas maks = 900 − 150 = 750 L."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Jeda dan keadaan terburuk",
+   "q": "Kipas kandang ayam menyala saat suhu naik ke 29,1 °C dan mati di 28,9 °C. Saat kipas menyala suhu turun 0,2 °C tiap menit, dan saat mati naik 0,1 °C tiap menit. Kipas boleh menyala paling banyak 6 kali per jam, dan suhu kandang harus 28–30 °C. Temanmu mengusulkan kipas menyala di 31 °C dan mati di 28 °C. Nilailah, lalu usulkan ambang yang lebih baik. Jeda diabaikan.",
+   "a": {
+    "model_answer": "Sekarang jarak ambangnya 0,2 °C, jadi satu siklus 0,2/0,2 + 0,2/0,1 = 1 + 2 = 3 menit atau 60/3 = 20 kali per jam, terlalu sering. Usul teman memberi jarak 3 °C sehingga siklus 15 + 30 = 45 menit (1,33 kali per jam), tetapi suhunya mencapai 31 °C, di luar batas 28–30 °C. Ambang yang baik misalnya menyala di 29,5 °C dan mati di 28,5 °C (jarak 1 °C), memberi siklus 5 + 10 = 15 menit atau 4 kali per jam (≤ 6 kali per jam), dan suhunya tetap berada di dalam batas 28–30 °C.",
+    "rubric": [
+     "Menghitung bahwa pengaturan sekarang menyala 20 kali per jam.",
+     "Menolak usul teman karena suhunya melewati batas 30 °C.",
+     "Mengusulkan dua ambang di antara 28 °C dan 30 °C dengan jarak minimal 0,67 °C.",
+     "Membuktikan dengan hitungan bahwa usulnya paling banyak 6 kali per jam."
+    ]
+   },
+   "e": "Ambang yang tepat wajib menjaga suhu tetap di dalam rentang 28–30 °C sekaligus memberi siklus minimal 10 menit (jarak minimal 0,67 °C)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Pada grafik isi tandon terhadap waktu, bagian garis yang miring turun lurus menandakan apa?",
+   "o": [
+    [
+     "Pompa mati dan air berkurang karena pemakaian",
+     ""
+    ],
+    [
+     "Pompa sedang mengisi melebihi pemakaian",
+     "Bila pompa mengisi melebihi pemakaian, garisnya harus miring naik."
+    ],
+    [
+     "Pompa rusak dan tidak ada pemakaian",
+     "Bila tidak ada pemakaian dan pompa mati, garisnya mendatar."
+    ],
+    [
+     "Tandon sedang meluap",
+     "Saat meluap volume tertahan di batas atas, tidak turun lurus."
+    ]
+   ],
+   "a": "A",
+   "e": "Garis turun lurus menunjukkan pengurangan volume pada laju tetap akibat keran pemakaian saat pompa berhenti."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Dari grafik pemantauan tandon, terlihat air turun dari 650 L ke 350 L dalam 20 menit saat pompa mati. Berapa L/menit laju pemakaian rata-ratanya?",
+   "a": {
+    "accepted": [
+     "15",
+     "15 L/menit"
+    ],
+    "numeric": 15,
+    "tolerance": 0.01
+   },
+   "e": "Pemakaian = (650 − 350) / 20 = 300 / 20 = 15 L/menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Grafik tandon memperlihatkan saat pompa menyala (pemakaian tetap 10 L/menit), isi naik dari 400 L ke 640 L dalam 12 menit. Berapa debit pompa tersebut?",
+   "o": [
+    [
+     "20 L/menit",
+     "Nilai 240 / 12 = 20 L/menit adalah laju kenaikan bersih, belum ditambah pemakaian 10 L/menit."
+    ],
+    [
+     "30 L/menit",
+     ""
+    ],
+    [
+     "10 L/menit",
+     "Nilai 10 L/menit hanya laju pemakaian, bukan debit pompa."
+    ],
+    [
+     "12 L/menit",
+     "Angka 12 adalah lama waktu dalam menit, bukan debit."
+    ]
+   ],
+   "a": "B",
+   "e": "Kenaikan bersih = (640 − 400) / 12 = 20 L/menit. Karena pemakaian 10 L/menit tetap jalan, debit pompa = 20 + 10 = 30 L/menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Grafik tinggi air tandon memperlihatkan satu puncak tinggi mencapai 830 L tepat sesudah garis melewati ambang mati 740 L. Bila debit pompa 30 L/menit dan saat itu pemakaian nol, berapa menit jeda mati pompa tersebut?",
+   "o": [
+    [
+     "1 menit",
+     "Pada jeda 1 menit air hanya bertambah 30 L sehingga puncak 770 L."
+    ],
+    [
+     "9 menit",
+     "Kenaikan 90 L dibagi 10 bukan dibagi debit pompa 30 L/menit."
+    ],
+    [
+     "3 menit",
+     ""
+    ],
+    [
+     "24,67 menit",
+     "Ambang 740 L dibagi debit 30 L/menit (740 / 30 ≈ 24,67), tidak memakai lompatan 90 L."
+    ]
+   ],
+   "a": "C",
+   "e": "Lompatan volume saat jeda = 830 − 740 = 90 L. Jeda = 90 / 30 = 3 menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Data grafik tandon selama 2 jam memperlihatkan 4 puncak identik yang lebih tinggi daripada pagi hari, padahal ambang atas dan debit pompa tidak berubah. Mengapa puncak itu tiba-tiba naik?",
+   "o": [
+    [
+     "Sensor ambang atas bergeser turun",
+     "Bila ambang turun, puncak justru menjadi lebih rendah."
+    ],
+    [
+     "Jeda mati berubah menjadi nol",
+     "Jeda nol membuat puncak tepat di ambang atas tanpa melompat naik."
+    ],
+    [
+     "Pompa berubah menjadi dua ambang tunggal",
+     "Bentuk siklus berulang tetap menandakan dua ambang."
+    ],
+    [
+     "Pemakaian air mendekati nol selama jeda mati",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Saat jeda mati, kenaikan bersih = (debit − pemakaian) × jeda. Pemakaian makin kecil membuat lompatan volume makin tinggi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Membaca grafik nyala-mati",
+   "q": "Sebuah grafik mencatat isi tandon: ambang bawah 300 L, lembah terendah 240 L saat pemakaian puncak 20 L/menit. Ambang atas 650 L, puncak tertinggi 770 L saat pemakaian nol. Lama jeda nyala dan mati sama. Periksa semua pernyataan yang benar.",
+   "o": [
+    [
+     "Debit pompa adalah 40 L/menit karena naik 120 L dalam 3 menit tanpa pemakaian.",
+     ""
+    ],
+    [
+     "Nilai lembah 240 L terjadi karena pemakaian nol selama jeda.",
+     "Lembah 240 L terjadi karena pemakaian puncak 20 L/menit selama jeda 3 menit."
+    ],
+    [
+     "Lama jeda sistem adalah 3 menit.",
+     ""
+    ],
+    [
+     "Jarak kedua ambang ΔV adalah 530 L.",
+     "ΔV = 650 − 300 = 350 L, bukan 770 − 240 = 530 L."
+    ],
+    [
+     "Tandon berkapasitas 750 L akan meluap 20 L pada puncak tertinggi.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Lompatan bawah 300 − 240 = 60 L → jeda = 60/20 = 3 menit. Lompatan atas 770 − 650 = 120 L → debit pompa = 120/3 = 40 L/menit."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang ambang dengan batas",
+   "q": "Seorang siswa ingin menyetel pompa tandon dengan syarat batas aman dan jarak antar-nyala tertentu. Pilih semua langkah perancangan yang benar.",
+   "o": [
+    [
+     "Pastikan debit pompa melebihi pemakaian puncak agar tandon tidak terus menyusut.",
+     ""
+    ],
+    [
+     "Hitung ambang atas maksimal dari batas maksimum dikurangi debit pompa × jeda.",
+     ""
+    ],
+    [
+     "Gunakan pemakaian rata-rata saja untuk memeriksa batas atas dan bawah.",
+     "Keadaan terburuk wajib memakai puncak saat turun dan nol saat naik."
+    ],
+    [
+     "Pilih pompa terbesar yang dijual di toko tanpa memeriksa jeda dan siklus.",
+     "Pompa terlalu besar memperbesar lompatan jeda dan memperpendek siklus."
+    ],
+    [
+     "Hitung ambang bawah minimal dari batas minimum ditambah pemakaian puncak × jeda.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Perancangan aman menguji ketiga batas sekaligus: bawah terburuk, atas terburuk, debit > puncak, dan jarak antar-nyala."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang ambang dengan batas",
+   "q": "Tandon kecil berbatas aman 200–700 L dengan pemakaian biasa 10 L/menit, puncak 20 L/menit, dan minimum nol. Jeda nyala dan mati masing-masing 2 menit, serta jarak antar-nyala minimal 40 menit (tanpa jeda). Dua calon setelan diajukan: P (nyala 250 L, mati 600 L, debit 30 L/menit) dan Q (nyala 250 L, mati 600 L, debit 60 L/menit). Nilailah kedua setelan tersebut dan tentukan mana yang lulus.",
+   "a": {
+    "model_answer": "Setelan P lulus seluruh syarat: isi terendah = 250 − (20 × 2) = 210 L (≥ 200 L), isi tertinggi = 600 + (30 × 2) = 660 L (≤ 700 L), debit 30 L/menit > puncak 20 L/menit, dan jarak antar-nyala = 350/10 + 350/(30 − 10) = 35 + 17,5 = 52,5 menit (≥ 40 menit). Setelan Q memiliki isi terendah 210 L dan siklus 350/10 + 350/(60 − 10) = 35 + 7 = 42 menit (keduanya aman), tetapi isi tertingginya mencapai 600 + (60 × 2) = 720 L yang melebihi batas 700 L sehingga meluap 20 L. Maka hanya setelan P yang lulus.",
+    "rubric": [
+     "Menghitung isi terendah kedua setelan (210 L) dan memeriksa terhadap batas 200 L.",
+     "Menghitung isi tertinggi P (660 L, aman) dan Q (720 L, meluap 20 L melewati 700 L).",
+     "Menghitung jarak antar-nyala P (52,5 menit) dan Q (42 menit) pada pemakaian biasa.",
+     "Menyimpulkan dengan tepat bahwa hanya setelan P yang lulus semua syarat."
+    ]
+   },
+   "e": "Meskipun siklus Q masih di atas 40 menit, debitnya yang terlalu besar membuat isi melompat ke 720 L saat jeda mati."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang ambang dengan batas",
+   "q": "Rancanglah setelan ambang nyala, ambang mati, dan debit pompa untuk tandon asrama dengan data latihan berikut: batas aman 300–900 L, pemakaian biasa 15 L/menit, puncak 25 L/menit, minimum nol, jeda nyala dan mati 2 menit, dan jarak antar-nyala minimal 40 menit (tanpa jeda). Pilihan debit pompa yang tersedia: 30 L/menit atau 50 L/menit. Tunjukkan perhitungan pembuktiannya.",
+   "a": {
+    "model_answer": "Pilih debit pompa 30 L/menit (> puncak 25 L/menit; lebih aman terhadap lompatan jeda dibanding 50 L/menit). Ambang bawah minimal = 300 + 25 × 2 = 350 L; ambang atas maksimal = 900 − 30 × 2 = 840 L. Pilih misalnya ambang nyala 350 L dan ambang mati 800 L (ΔV = 450 L). Pemeriksaan: (1) isi terendah = 350 − 50 = 300 L (aman ≥ 300 L); (2) isi tertinggi = 800 + 60 = 860 L (aman ≤ 900 L); (3) siklus biasa = 450/15 + 450/(30 − 15) = 30 + 30 = 60 menit (aman ≥ 40 menit). (Alternatif dengan pompa 50 L/menit juga boleh selama ambang atas ≤ 800 L dan siklus ≥ 40 menit.)",
+    "rubric": [
+     "Menentukan batas ambang bawah minimal 350 L dengan memperhitungkan pemakaian puncak × jeda.",
+     "Menentukan batas ambang atas maksimal sesuai debit pompa pilihannya (840 L untuk 30 L/menit atau 800 L untuk 50 L/menit).",
+     "Memilih pasangan ambang dan debit (> 25 L/menit) yang berada di dalam batas aman.",
+     "Membuktikan dengan hitungan bahwa jarak antar-nyala pada pemakaian biasa mencapai minimal 40 menit."
+    ]
+   },
+   "e": "Uji selalu ketiga syarat sekaligus: batas bawah terburuk, batas atas terburuk, dan lama siklus biasa."
+  }
+ ]
+}

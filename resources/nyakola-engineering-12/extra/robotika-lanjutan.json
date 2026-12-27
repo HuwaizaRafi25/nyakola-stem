@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kinematika invers lebih sulit daripada kinematika maju?",
+     "p": [
+      "Pada kinematika maju, kamu cukup memasukkan dua sudut sendi ke fungsi sinus dan kosinus untuk mendapatkan tepat satu posisi ujung efektor (x, y). Perhitungannya selalu menghasilkan satu jawaban tunggal.",
+      "Sebaliknya, pada kinematika invers kamu harus menyelesaikan persamaan trigonometri terbalik. Satu titik target bisa memiliki dua solusi berbeda (siku atas dan siku bawah), tepat satu solusi (batas singular), atau tidak memiliki solusi sama sekali."
+     ]
+    },
+    {
+     "h": "Mengapa nilai cos θ₂ harus selalu berada di antara −1 dan +1?",
+     "p": [
+      "Nilai fungsi kosinus untuk semua sudut nyata selalu terletak pada rentang −1 sampai +1. Jika hasil pecahan hukum kosinus lebih besar dari +1, artinya jarak target lebih jauh dari jumlah panjang kedua batang lengan.",
+      "Jika hasilnya lebih kecil dari −1, artinya target jatuh di dalam lubang mati dekat pangkal bahu yang tidak dapat disentuh kedua batang saat terlipat."
+     ]
+    },
+    {
+     "h": "Mengapa robot pemilah tetap membutuhkan kedua solusi siku atas dan siku bawah?",
+     "p": [
+      "Dua konfigurasi itu sama-sama mengantarkan ujung penjepit ke titik target yang sama, tetapi letak sendi sikunya berseberangan sisi.",
+      "Saat di sisi atas ada sekat kaca, lampu meja, atau tumpukan wadah, pengendali cukup memilih konfigurasi siku bawah agar siku terhindar dari benturan tanpa mengubah lokasi target."
+     ]
+    },
+    {
+     "h": "Mengapa posisi batas singular sebaiknya dihindari pada lintasan gerak cepat?",
+     "p": [
+      "Di titik rentang lurus penuh (cos θ₂ = +1) atau lipat penuh (cos θ₂ = −1), kedua batang berada pada satu garis lurus sehingga lengan kehilangan satu arah gerak bebas sesaat.",
+      "Akibatnya, perintah perpindahan kecil di dekat titik singular dapat memaksa motor sendi berputar sangat cepat dan membuat gerak tersendat."
+     ]
+    },
+    {
+     "h": "Mengapa model lengan planar di modul ini belum mencakup rotasi tiga dimensi?",
+     "p": [
+      "Di tingkat pengantar lanjutan, fokus utama adalah membangun intuisi geometri hukum kosinus, dua cabang solusi, dan lubang mati tanpa membebani kamu dengan matriks rotasi tiga dimensi.",
+      "Setelah menguasai bidang datar 2-DOF ini, memperluas ke lengan 6-DOF di perkuliahan atau bengkel industri akan jauh lebih mudah."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Lengan planar memiliki L₁ = 30 cm dan L₂ = 10 cm. Hitung koordinat ujung efektor saat θ₁ = 0° dan θ₂ = 90°.",
+     "steps": [
+      "Hitung sudut gabungan batang kedua: θ₁ + θ₂ = 0° + 90° = 90°.",
+      "x = 30 cos 0° + 10 cos 90° = 30 × 1 + 10 × 0 = 30 cm.",
+      "y = 30 sin 0° + 10 sin 90° = 30 × 0 + 10 × 1 = 10 cm."
+     ],
+     "ans": "(30 cm, 10 cm)"
+    },
+    {
+     "q": "Tentukan nilai cos θ₂ untuk lengan L₁ = 15 cm dan L₂ = 20 cm yang menuju titik target (15 cm, 20 cm).",
+     "steps": [
+      "Hitung r² = 15² + 20² = 225 + 400 = 625 cm².",
+      "Hitung L₁² + L₂² = 225 + 400 = 625 cm² dan 2 L₁ L₂ = 600 cm².",
+      "cos θ₂ = (625 − 625) / 600 = 0, sehingga θ₂ = ±90° (dua solusi siku atas dan siku bawah)."
+     ],
+     "ans": "cos θ₂ = 0 (θ₂ = ±90°)"
+    },
+    {
+     "q": "Periksa keterjangkauan titik (24 cm, 32 cm) pada lengan L₁ = 22 cm dan L₂ = 13 cm.",
+     "steps": [
+      "Hitung jarak lurus: r = √(24² + 32²) = √(576 + 1024) = √1600 = 40 cm.",
+      "Hitung batas luar maksimum: L₁ + L₂ = 22 + 13 = 35 cm.",
+      "Karena 40 cm melebihi 35 cm, nilai cos θ₂ lebih besar dari +1 sehingga titik tak terjangkau."
+     ],
+     "ans": "Tak terjangkau (r = 40 cm melebihi 35 cm)"
+    }
+   ],
+   "life": "Di pabrik perakitan elektronik maupun bengkel otomasi UMKM di Indonesia, lengan robot pemilah komponen memakai perhitungan kinematika invers di dalam mikrokontrolernya agar ujung vakum selalu tepat menyedot chip atau tutup botol pada posisi koordinat kamera, sembari memilih tekukan siku yang tidak menyenggol dinding wadah."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa peta gudang sering dimodelkan sebagai grid berpetak?",
+     "p": [
+      "Memecah lantai gudang menjadi kotak-kotak sama besar memudahkan komputer menyimpan informasi mana petak kosong, mana posisi rak penghalang, dan berapa bobot biaya melewati setiap petak.",
+      "Dengan bentuk peta seperti ini, perhitungan jarak dan pencarian rute aman dapat dijalankan sangat cepat bahkan pada komputer kecil."
+     ]
+    },
+    {
+     "h": "Mengapa jarak Manhattan berbeda dari jarak Euclidean?",
+     "p": [
+      "Jarak Euclidean menarik garis lurus memotong diagonal antar titik, sedangkan jarak Manhattan menghitung jumlah langkah tegak lurus sejajar sumbu grid.",
+      "Untuk robot gudang yang hanya bergerak empat arah mengikuti lorong rak, jarak Manhattan memberi perkiraan jarak nyata yang jauh lebih akurat."
+     ]
+    },
+    {
+     "h": "Mengapa jarak bebas penghalang diperiksa lebih dulu sebelum biaya jalur?",
+     "p": [
+      "Rute yang melewati celah tipis tepat di samping rak mungkin terlihat paling singkat dan murah, tetapi menyenggol rak barang dapat merusak produk serta mencederai pekerja.",
+      "Dalam perencanaan jalur teknik, keselamatan dan kelayakan fisik selalu menjadi saringan pertama; penghematan biaya baru dipilih di antara jalur yang sudah lolos aman."
+     ]
+    },
+    {
+     "h": "Mengapa segmen jalur tidak boleh hanya mengecek koordinat ujungnya saja?",
+     "p": [
+      "Sebuah garis miring bisa saja memiliki titik awal dan titik akhir di tempat aman, tetapi bagian tengah garisnya memotong sudut rak barang.",
+      "Karena itu, pemeriksaan jarak bebas wajib menilai titik-titik di sepanjang keseluruhan segmen lintasan agar tidak ada bagian yang menyerempet penghalang."
+     ]
+    },
+    {
+     "h": "Mengapa bobot lantai perlu dimasukkan ke dalam biaya jalur?",
+     "p": [
+      "Tidak semua lantai gudang memiliki kondisi yang sama: ada jalur datar mulus, ada tanjakan yang menguras baterai, dan ada area ramai pekerja.",
+      "Memberi angka biaya lebih besar pada area berat membuat perencana jalur secara otomatis lebih menyukai jalur rata dan aman meski jaraknya sedikit lebih jauh."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah robot gudang bergerak 4 arah tanpa halangan dari (2, 2) menuju (8, 10). Hitung jarak Manhattan dan jarak Euclidean.",
+     "steps": [
+      "Hitung selisih koordinat: Δx = |8 − 2| = 6 dan Δy = |10 − 2| = 8.",
+      "Jarak Manhattan: d_M = 6 + 8 = 14 satuan grid.",
+      "Jarak Euclidean: d_E = √(6² + 8²) = √100 = 10 satuan grid."
+     ],
+     "ans": "d_M = 14 satuan; d_E = 10 satuan"
+    },
+    {
+     "q": "Hitung total biaya rute yang melintasi 4 petak biasa (biaya 1) dan 3 petak tanjakan (biaya 2).",
+     "steps": [
+      "Biaya petak biasa = 4 × 1 = 4.",
+      "Biaya petak tanjakan = 3 × 2 = 6.",
+      "Total biaya jalur C = 4 + 6 = 10."
+     ],
+     "ans": "Total biaya 10"
+    },
+    {
+     "q": "Rute A memiliki biaya 7 dengan jarak bebas 1 satuan ke rak. Rute B memiliki biaya 10 dengan jarak bebas 2 satuan. Bila aturan mewajibkan minimal 2 satuan, rute mana yang layak?",
+     "steps": [
+      "Periksa syarat jarak bebas: Rute A (1 satuan) gagal memenuhi batas minimum 2 satuan.",
+      "Rute B (2 satuan) lolos syarat jarak bebas di seluruh segmennya.",
+      "Walaupun biayanya lebih besar 3 satuan, Rute B wajib dipilih."
+     ],
+     "ans": "Rute B (biaya 10, jarak bebas 2 satuan)"
+    }
+   ],
+   "life": "Pusat pemilah paket logistik dan gudang belanja daring di kota-kota besar Indonesia mulai memakai robot pengangkut otomatis yang berjalan mengikuti penanda lantai grid. Robot ini memutari rak penyimpanan barang sambil menjaga jarak bebas dari lorong pejalan kaki dan mengutamakan jalur rata demi menghemat baterai."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa robot tidak bisa berhenti seketika saat manusia terdeteksi?",
+     "p": [
+      "Pertama, sensor dan pengendali memerlukan waktu respons singkat sebelum sinyal perintah mencapai rem. Selama waktu tunda itu, robot tetap melaju pada kecepatan penuh.",
+      "Kedua, lengan robot memiliki massa dan kelembaman sehingga setelah rem bekerja pun ia masih memerlukan jarak pengereman tertentu hingga kecepatannya turun menjadi nol."
+     ]
+    },
+    {
+     "h": "Mengapa suku pengereman sangat sensitif terhadap perubahan kecepatan?",
+     "p": [
+      "Di dalam rumus jarak henti aman, suku pengereman adalah v² dibagi 2a. Kecepatan muncul dalam bentuk kuadrat, sehingga kenaikan kecil saja pada kecepatan membuat jarak pengereman melonjak cepat.",
+      "Sebaliknya, menurunkan kecepatan menjadi setengahnya langsung memangkas jarak pengereman menjadi seperempat dari nilai semula."
+     ]
+    },
+    {
+     "h": "Mengapa ruang kerja bersama dibagi menjadi zona hijau, kuning, dan merah?",
+     "p": [
+      "Pembagian tiga zona menjaga keseimbangan antara keamanan dan kelancaran kerja. Robot tidak perlu langsung berhenti total setiap kali seseorang melintas agak jauh.",
+      "Di zona hijau robot bekerja normal, di zona kuning kecepatan diturunkan agar jarak henti menyusut, dan zona merah menjadi batas henti darurat penuh sebelum terjadi kontak."
+     ]
+    },
+    {
+     "h": "Mengapa cadangan margin tetap wajib ditambahkan pada hasil hitungan?",
+     "p": [
+      "Dalam kenyataan, kondisi lantai, keausan kampas rem, keterlambatan komunikasi, dan gerak refleks tubuh manusia tidak pernah seragam persis seperti angka buku.",
+      "Suku d_margin menjadi bantalan tambahan agar robot tetap berhenti dengan aman meskipun muncul variasi kecil yang tak terduga."
+     ]
+    },
+    {
+     "h": "Mengapa model kelas tidak boleh menggantikan standar keselamatan industri resmi?",
+     "p": [
+      "Model d_aman = v·t_respons + v²/(2a) + d_margin dibuat sederhana agar mudah dihitung tangan untuk memahami hubungan antar besaran.",
+      "Pada pabrik nyata, robot kolaboratif wajib diuji terhadap batas gaya tumbuk, sertifikasi sensor pengaman, dan dokumen penilaian risiko resmi seperti standar ISO/TS 15066."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung jarak henti aman model robot dengan v = 1,2 m/s, t_respons = 0,25 s, a = 3,6 m/s², dan d_margin = 0,20 m.",
+     "steps": [
+      "Jarak respons = 1,2 × 0,25 = 0,30 m.",
+      "Jarak pengereman = 1,2² / (2 × 3,6) = 1,44 / 7,2 = 0,20 m.",
+      "Total d_aman = 0,30 + 0,20 + 0,20 = 0,70 m."
+     ],
+     "ans": "0,70 m"
+    },
+    {
+     "q": "Bandingkan jarak pengereman v² / (2a) saat kecepatan v = 2,0 m/s dan v = 1,0 m/s dengan perlambatan tetap a = 4,0 m/s².",
+     "steps": [
+      "Pada v = 2,0 m/s: d_rem = 4,0 / 8,0 = 0,50 m.",
+      "Pada v = 1,0 m/s: d_rem = 1,0 / 8,0 = 0,125 m.",
+      "Rasio: 0,50 / 0,125 = 4 (kecepatan setengah memangkas jarak rem menjadi seperempatnya)."
+     ],
+     "ans": "0,50 m dibanding 0,125 m (4 kali lipat)"
+    },
+    {
+     "q": "Robot memiliki d_aman = 0,70 m dan radius sensor hadir R = 0,85 m. Hitung sisa ruang cadangan dan tentukan status keselamatannya.",
+     "steps": [
+      "Bandingkan d_aman terhadap R: 0,70 m lebih kecil dari 0,85 m.",
+      "Hitung selisih ruang cadangan: 0,85 m − 0,70 m = 0,15 m = 15 cm.",
+      "Karena tidak melampaui batas radius sensor, status model latihan adalah aman."
+     ],
+     "ans": "Aman, sisa cadangan 0,15 m (15 cm)"
+    }
+   ],
+   "life": "Di industri otomotif, makanan, dan elektronik di Indonesia, robot kolaboratif bekerja berdampingan dengan operator perakitan memakai pemindai laser lantai yang membentuk zona hijau, kuning, dan merah. Saat teknisi masuk mengambil sampel, kecepatan lengan otomatis melambat halus atau berhenti penuh untuk melindungi pekerja."
+  }
+ ]
+}

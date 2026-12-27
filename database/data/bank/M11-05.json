@@ -1246,7 +1246,7 @@
       "e": "Deret geometri bersuku awal tak nol memerlukan nilai mutlak rasio kurang dari satu.",
       "o": [
         [
-          "2 − 2 + 2 − ...",
+          "2 − 2 + 2 − ... dengan rasio −1",
           "Jumlahnya bergantian 2 dan 0, tidak pernah menuju satu nilai."
         ],
         [
@@ -1254,7 +1254,7 @@
           ""
         ],
         [
-          "1 + 1 + 1 + ...",
+          "1 + 1 + 1 + ... dengan rasio satu",
           "Setiap suku menambah satu, jadi jumlahnya terus membesar."
         ],
         [

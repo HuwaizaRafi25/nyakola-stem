@@ -474,7 +474,7 @@
    "q": "Siswa menghitung E = 90 GPa dari satu titik di luar daerah lurus, sedangkan gradien daerah lurusnya 120 GPa. Penilaian mana yang tepat?",
    "o": [
     [
-     "Pakai 90 GPa, karena data terakhir paling baru",
+     "Pakai 90 GPa, karena data yang diambil terakhir paling baru",
      "Urutan pengambilan data tidak menentukan titik mana yang linear."
     ],
     [
@@ -1576,7 +1576,7 @@
      "Data jarak antarpuncak tidak berubah."
     ],
     [
-     "Tepat, periode berbanding lurus amplitudo",
+     "Tepat, sebab periode berbanding lurus amplitudo",
      "T = 2π√(m/k) tidak memuat amplitudo."
     ],
     [

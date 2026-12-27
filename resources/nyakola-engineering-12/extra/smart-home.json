@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa alat berdaya watt tinggi tidak selalu menyumbang tagihan listrik terbesar?",
+     "p": [
+      "Tagihan listrik dihitung dari energi (kWh), yaitu hasil perkalian daya dengan lama pemakaian, bukan dari angka watt saja. Setrika 900 W yang hanya menyala 20 menit menghasilkan energi jauh lebih kecil daripada AC 450 W yang bekerja 8 jam setiap malam.",
+      "Meski begitu, alat berdaya tinggi tetap penting diperhatikan untuk keamanan daya puncak agar tidak melewati batas MCB saat menyala bersamaan."
+     ]
+    },
+    {
+     "h": "Mengapa beban siaga yang kecil tetap perlu dipetakan di rumah Indonesia?",
+     "p": [
+      "Televisi, dekoder, pengisi daya, dan pemutar musik sering dibiarkan menancap 24 jam penuh. Daya siaga masing-masing tampak sepele (5 W sampai 20 W), tetapi ketika dijumlahkan dan dikalikan 720 jam sebulan, sumbangannya menjadi belasan kWh.",
+      "Memetakan beban siaga membantu keluarga memilih titik stopkontak pintar yang benar-benar memberi dampak penghematan nyata."
+     ]
+    },
+    {
+     "h": "Mengapa satuan Wh harus diubah menjadi kWh sebelum menghitung tagihan latihan?",
+     "p": [
+      "Satuan tagihan listrik PLN menggunakan kilowatt-jam (kWh), di mana 1 kWh sama dengan 1.000 Wh. Angka watt-jam untuk pemakaian harian rumah bisa mencapai belasan ribu sehingga lebih mudah dibaca setelah dibagi 1.000.",
+      "Pengubahan yang keliru sebesar sepuluh atau seratus kali lipat akan membuat perkiraan biaya dan waktu balik modal menjadi meleset jauh."
+     ]
+    },
+    {
+     "h": "Mengapa batas MCB diperiksa memakai daya bersama, bukan energi harian?",
+     "p": [
+      "MCB (pemutus arus otomatis) bertugas melindungi kabel instalasi dari panas berlebih akibat arus sesaat yang terlalu besar. Jadi MCB bereaksi terhadap jumlah watt semua alat yang hidup pada saat yang sama.",
+      "Mengatur jadwal bergantian untuk pemanas air, mesin cuci, dan setrika menjaga daya bersama tetap di bawah batas MCB simulasi tanpa perlu mematikan kulkas."
+     ]
+    },
+    {
+     "h": "Mengapa pemetaan awal rumah harus disertai catatan keselamatan 220 V?",
+     "p": [
+      "Siswa dan penghuni rumah dapat menghitung energi dari label daya alat atau memakai meteran colok berstandar aman, tetapi tidak boleh membongkar panel MCB, stopkontak dinding, atau kabel 220 V PLN sendiri.",
+      "Semua pemasangan sakelar pintar yang terhubung langsung ke instalasi tembok wajib dikerjakan teknisi listrik berlisensi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dispenser air panas memakai daya pemanasan 350 W dengan akumulasi aktif 2 jam per hari. Berapa kWh pemakaian dalam 30 hari dan perkiraan biayanya pada tarif latihan Rp1.500/kWh?",
+     "steps": [
+      "Energi harian: 350 W × 2 jam = 700 Wh = 0,7 kWh/hari.",
+      "Energi 30 hari: 0,7 kWh/hari × 30 hari = 21 kWh.",
+      "Perkiraan biaya latihan: 21 kWh × Rp1.500/kWh = Rp31.500."
+     ],
+     "ans": "21 kWh (Rp31.500)"
+    },
+    {
+     "q": "Tiga alat di ruang tamu terus terhubung 24 jam dengan daya siaga 12 W, 3 W, dan 10 W. Jika total pemakaian rumah 12 kWh/hari, berapa persen porsi beban siaga gabungan itu?",
+     "steps": [
+      "Jumlah daya siaga: 12 W + 3 W + 10 W = 25 W.",
+      "Energi siaga harian: 25 W × 24 jam = 600 Wh = 0,6 kWh.",
+      "Porsi beban: (0,6 kWh / 12 kWh) × 100% = 5%."
+     ],
+     "ans": "5%"
+    },
+    {
+     "q": "Sebuah rumah memiliki beban dasar 450 W dan batas MCB simulasi 1.300 W. Bandingkan daya bersama saat oven mini 900 W menyala versus saat pemanggang roti 700 W menyala.",
+     "steps": [
+      "Dengan oven mini: 450 W + 900 W = 1.350 W (melewati batas MCB 1.300 W sebesar 50 W).",
+      "Dengan pemanggang roti: 450 W + 700 W = 1.150 W (aman di bawah 1.300 W).",
+      "Karena itu oven mini 900 W tidak boleh menyala bersama beban besar lainnya."
+     ],
+     "ans": "Oven 1.350 W (lewat); pemanggang 1.150 W (aman)"
+    }
+   ],
+   "life": "Pada rumah tinggal sederhana dan kamar kos tropis Indonesia (daya listrik 900 VA atau 1.300 VA), banyak keluarga pernah mengalami MCB turun saat penanak nasi, pompa air, dan setrika hidup bersamaan. Memetakan beban di tiga zona rumah membantu mengatur giliran pemakaian sekaligus menurunkan tagihan bulanan."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa tidak semua data sensor rumah cerdas boleh diunggah ke server awan?",
+     "p": [
+      "Rekaman video kamar tidur, audio ruang keluarga, dan jadwal keberadaan penghuni merupakan data pribadi sensitif. Mengirimnya terus-menerus ke server luar meningkatkan risiko kebocoran privasi bila akun diretas atau kebijakan layanan berubah.",
+      "Sesuai prinsip minimisasi data, kirim hanya ringkasan paling kecil yang benar-benar diperlukan oleh fitur rumah."
+     ]
+    },
+    {
+     "h": "Mengapa gerbang lokal membuat rumah tetap nyaman saat internet padam?",
+     "p": [
+      "Di banyak daerah Indonesia, koneksi internet rumah bisa melambat atau putus saat hujan lebat dan pemeliharaan jaringan. Jika lampu lorong bergantung pada server luar, penghuni harus menunggu sinyal pulih hanya untuk menyalakan lampu.",
+      "Gerbang lokal memproses aturan otomatis di jaringan rumah sendiri sehingga lampu, kipas, dan sensor gerak tetap bereaksi cepat tanpa internet."
+     ]
+    },
+    {
+     "h": "Mengapa syarat KECUALI harus diberi prioritas tertinggi dalam aturan otomatis?",
+     "p": [
+      "Aturan sederhana seperti bila ada gerak maka lampu nyala sering menyalahi kebutuhan manusia, misalnya saat seseorang sedang tidur, sedang memperbaiki sakelar, atau siang hari masih terang.",
+      "Dengan menempatkan klausa KECUALI sebagai pengaman terakhir (seperti mode tidur atau mode perawatan), sistem dapat menahan aksi otomatis secara aman."
+     ]
+    },
+    {
+     "h": "Mengapa enkripsi data dan izin pengguna tetap wajib pada pesan ringkas ke awan?",
+     "p": [
+      "Walaupun sebuah fitur hanya mengirim teks singkat seperti suhu kulkas atau peringatan pintu terbuka, informasi itu tetap bisa dibaca atau dipalsukan pihak lain di jalur internet jika dikirim tanpa sandi.",
+      "Enkripsi data melindungi isi pesan selama perjalanan, sedangkan izin pengguna memastikan pemilik rumah sadar data apa yang dibagikan keluar."
+     ]
+    },
+    {
+     "h": "Mengapa prakiraan cuaca publik boleh diakses dari jaringan luar?",
+     "p": [
+      "Data prakiraan suhu dan hujan kota bersifat umum dan tidak mengandung identitas pribadi, rekaman wajah, maupun kebiasaan harian penghuni rumah.",
+      "Membedakan data publik dari data sensitif membuat sistem rumah cerdas tetap hemat fitur sekaligus aman privasinya."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Satu kamera teras memantau 10 jam per hari. Jika diunggah penuh, data keluar 180 MB/jam. Jika diproses lokal dan hanya mengirim pesan teks ringkas 0,3 MB/hari, berapa MB kuota yang dihemat per hari dan berapa kali lebih kecil volumenya?",
+     "steps": [
+      "Data awan per hari: 180 MB/jam × 10 jam = 1.800 MB/hari.",
+      "Kuota yang dihemat: 1.800 MB − 0,3 MB = 1.799,7 MB/hari.",
+      "Rasio pengecilan: 1.800 MB / 0,3 MB = 6.000 kali lebih kecil."
+     ],
+     "ans": "Hemat 1.799,7 MB/hari (6.000 kali lebih kecil)"
+    },
+    {
+     "q": "Aturan lampu kamar mandi berbunyi: BILA ada gerak DAN cahaya redup MAKA nyala KECUALI tombol matikan paksa aktif. Tentukan keluaran lampu pada tiga kasus: (a) siang terang ada gerak, (b) malam gelap tanpa gerak, (c) malam gelap ada gerak tetapi tombol matikan paksa aktif.",
+     "steps": [
+      "Kasus (a): syarat cahaya redup bernilai salah sehingga lampu mati.",
+      "Kasus (b): syarat gerak bernilai salah sehingga lampu mati.",
+      "Kasus (c): pengecualian matikan paksa aktif sehingga lampu tetap mati."
+     ],
+     "ans": "Ketiganya: lampu mati"
+    },
+    {
+     "q": "Kelompokkan 4 fitur berikut ke lokal penuh, awan terenkripsi dengan izin, atau awan publik: bel pintu lokal, jadwal kipas tidur, peringatan gas ke ponsel orang tua, dan prakiraan suhu kota.",
+     "steps": [
+      "Bel pintu lokal dan jadwal kipas tidur tidak perlu internet sehingga memakai lokal penuh (2 fitur).",
+      "Peringatan gas ke ponsel butuh jaringan luar dan menyangkut data rumah sehingga memakai awan terenkripsi dengan izin (1 fitur).",
+      "Prakiraan suhu kota tidak berisi data pribadi sehingga boleh memakai awan publik (1 fitur)."
+     ],
+     "ans": "2 lokal penuh, 1 awan terenkripsi, 1 awan publik"
+    }
+   ],
+   "life": "Keluarga di perumahan padat maupun penghuni kos Indonesia kini banyak memasang kamera teras untuk keamanan paket kiriman. Dengan membatasi arah kamera hanya ke halaman sendiri, mengaktifkan deteksi lokal, dan menjaga sandi jaringan Wi-Fi, keamanan rumah tercapai tanpa mengorbankan privasi tetangga maupun anggota keluarga."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa klaim hemat listrik harus diuji pada hari cuaca serupa?",
+     "p": [
+      "Di negara tropis, pemakaian AC dan kipas sangat dipengaruhi suhu udara luar. Membandingkan tagihan bulan kemarau yang panas dengan bulan hujan yang sejuk dapat membuat alat biasa tampak sangat hemat padahal penurunan dipicu cuaca.",
+      "Pengukuran pada hari cuaca serupa memastikan perbedaan kWh benar-benar berasal dari aturan otomasi, bukan perubahan musim."
+     ]
+    },
+    {
+     "h": "Mengapa penyebut persen penghematan selalu memakai pemakaian awal?",
+     "p": [
+      "Persentase penghematan menjawab seberapa besar penurunan dibandingkan kondisi sebelum alat dipasang. Karena itu selisih energi wajib dibagi angka kWh awal, bukan angka kWh akhir.",
+      "Menggunakan angka akhir sebagai penyebut akan menggelembungkan persentase hemat seolah kinerja alat lebih baik daripada kenyataan."
+     ]
+    },
+    {
+     "h": "Mengapa biaya langganan awan sering memperlambat waktu balik modal?",
+     "p": [
+      "Beberapa perangkat pintar dijual murah di awal, tetapi mewajibkan biaya rutin bulanan untuk fitur jadwal dan penyimpanan data. Biaya rutin itu langsung memotong penghematan listrik setiap bulan.",
+      "Jika biaya langganan sama besar atau melebihi hemat listrik kotornya, sistem tersebut tidak pernah mencapai titik balik modal."
+     ]
+    },
+    {
+     "h": "Mengapa skor kenyamanan harus dihitung bersama target penghematan kWh?",
+     "p": [
+      "Penghematan ekstrem mudah dicapai jika AC dan seluruh lampu dimatikan paksa sepanjang malam, tetapi rumah menjadi gerah, gelap, dan tidak aman bagi penghuni.",
+      "Evaluasi rumah cerdas yang baik mencari keseimbangan antara hemat energi terukur, kenyamanan penghuni, dan keamanan aktivitas."
+     ]
+    },
+    {
+     "h": "Mengapa tarif listrik dan harga alat di modul ini bersifat latihan?",
+     "p": [
+      "Di lapangan, tarif PLN mengikuti golongan daya serta dapat berubah sesuai kebijakan pemerintah, sedangkan harga sensor berbeda antar merek dan toko. Penurunan tagihan nyata juga dipengaruhi disiplin pemakaian keluarga.",
+      "Angka tarif datar latihan Rp1.500/kWh dipakai agar siswa bisa membandingkan antar rancangan secara adil dan transparan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah rumah kos memakai 250 kWh/bulan sebelum otomasi dan turun menjadi 205 kWh/bulan sesudah pemasangan sensor lampu serta timer AC pada cuaca serupa. Berapa persen penghematannya?",
+     "steps": [
+      "Selisih penghematan: 250 kWh − 205 kWh = 45 kWh/bulan.",
+      "Persen penghematan: (45 kWh / 250 kWh) × 100% = 18%.",
+      "Pemakaian kos turun 18% dibanding kondisi awal."
+     ],
+     "ans": "18%"
+    },
+    {
+     "q": "Paket otomasi rumah menghemat 48 kWh/bulan pada tarif latihan Rp1.500/kWh, tetapi membutuhkan biaya langganan dan perawatan Rp12.000/bulan. Hitung hemat bersih bulanannya.",
+     "steps": [
+      "Hemat kotor: 48 kWh × Rp1.500/kWh = Rp72.000/bulan.",
+      "Kurangkan biaya rutin: Rp72.000 − Rp12.000 = Rp60.000/bulan.",
+      "Hemat bersih nyata adalah Rp60.000 setiap bulan."
+     ],
+     "ans": "Rp60.000/bulan"
+    },
+    {
+     "q": "Paket sensor cahaya, stopkontak pintar, dan gerbang lokal berbiaya awal total Rp840.000 serta menghasilkan hemat bersih Rp60.000/bulan. Berapa bulan waktu balik modalnya?",
+     "steps": [
+      "Gunakan rumus waktu balik modal = biaya awal / hemat bersih per bulan.",
+      "Hitung: Rp840.000 / Rp60.000 per bulan = 14 bulan.",
+      "Biaya pembelian alat tertutup kembali setelah 14 bulan."
+     ],
+     "ans": "14 bulan"
+    }
+   ],
+   "life": "Pemilik usaha kos-kosan dan pengelola masjid atau sekolah di Indonesia sering memasang lampu koridor bersensor gerak dan pengatur waktu AC agar tidak lupa dimatikan saat ruangan kosong. Dengan mencatat meteran kWh prabayar atau pascabayar setiap bulan pada cuaca serupa, mereka dapat membuktikan kapan biaya pemasangan benar-benar kembali."
+  }
+ ]
+}

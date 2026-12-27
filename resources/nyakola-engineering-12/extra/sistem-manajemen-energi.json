@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kW dan kWh tidak boleh ditukar?",
+     "p": [
+      "Daya dalam kW memberi tahu seberapa cepat energi dipakai pada satu saat. Energi dalam kWh memberi tahu jumlah yang terpakai selama selang waktu tertentu.",
+      "Pompa 2 kW yang menyala setengah jam memakai 1 kWh. Lampu 0,1 kW yang menyala sepuluh jam juga memakai 1 kWh. Energinya sama, tetapi kabel dan inverter untuk pompa harus sanggup menahan daya yang jauh lebih besar."
+     ]
+    },
+    {
+     "h": "Mengapa luas di bawah kurva daya sama dengan energi?",
+     "p": [
+      "Pada satu blok waktu, tinggi balok adalah daya dan lebar balok adalah lama pemakaian. Luas balok adalah hasil kali keduanya, yaitu energi blok itu.",
+      "Menjumlahkan luas semua balok memberi energi harian. Bila dayanya berubah halus, balok dibuat makin sempit sampai mendekati luas di bawah kurva."
+     ]
+    },
+    {
+     "h": "Mengapa rata-rata harian bisa menyesatkan?",
+     "p": [
+      "Daya rata-rata meratakan seluruh hari menjadi satu angka. Jam sibuk dan jam sepi bercampur, sehingga lonjakan tidak terlihat.",
+      "Itulah gunanya faktor beban. Angka ini membandingkan rata-rata dengan puncak, jadi segera terlihat apakah pemakaian menumpuk pada jam tertentu."
+     ]
+    },
+    {
+     "h": "Mengapa menggeser beban tidak mengurangi kWh?",
+     "p": [
+      "Mesin yang sama dengan lama kerja yang sama memakai energi yang sama, jam berapa pun dinyalakan. Yang berubah hanya letak baloknya di papan 24 jam.",
+      "Manfaatnya ada pada puncak. Bila balok dipindah ke jam sepi, daya tertinggi turun dan alat yang lebih kecil sudah mencukupi."
+     ]
+    },
+    {
+     "h": "Mengapa blok 4 jam bisa menyembunyikan lonjakan?",
+     "p": [
+      "Daya pada satu blok adalah rata-rata selama empat jam. Lonjakan beberapa menit, misalnya saat motor pompa mulai berputar, ikut diratakan.",
+      "Untuk memilih pengaman dan inverter yang sebenarnya, teknisi memakai catatan yang lebih rapat, misalnya setiap 15 menit, dan memeriksa arus saat motor mulai menyala."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Profil enam blok × 4 jam sebuah koperasi adalah 1, 4, 9, 9, 5, dan 2 kW. Berapa energi harian dan daya rata-ratanya?",
+     "steps": [
+      "Jumlah daya = 1 + 4 + 9 + 9 + 5 + 2 = 30 kW.",
+      "E = 30 kW × 4 jam = 120 kWh.",
+      "P rata = 120 kWh / 24 jam = 5 kW."
+     ],
+     "ans": "120 kWh dan 5 kW"
+    },
+    {
+     "q": "Koperasi yang sama berpuncak 9 kW. Berapa faktor bebannya?",
+     "steps": [
+      "Faktor beban = P rata / P puncak.",
+      "Faktor beban = 5 / 9.",
+      "Hasilnya sekitar 0,56."
+     ],
+     "ans": "0,56"
+    },
+    {
+     "q": "Mesin pengering 3 kW dipindah dari blok ketiga (9 kW) ke blok pertama (1 kW). Blok keempat tetap 9 kW. Berapa beban puncak yang baru?",
+     "steps": [
+      "Blok ketiga menjadi 9 − 3 = 6 kW.",
+      "Blok pertama menjadi 1 + 3 = 4 kW.",
+      "Blok keempat masih 9 kW, jadi puncaknya belum turun. Periksa semua blok sesudah menggeser."
+     ],
+     "ans": "9 kW"
+    }
+   ],
+   "life": "Di banyak rumah kos, pemutus arus jatuh saat penanak nasi, setrika, dan pompa air menyala bersamaan, padahal pemakaian kWh sebulan kecil. Penghuni biasanya mengatasinya dengan bergantian memakai alat. Itulah geser beban dalam bentuk paling sederhana: energinya sama, puncaknya turun."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa daya masuk dan keluar bus harus selalu sama?",
+     "p": [
+      "Bus hanyalah jalur penghubung. Bus tidak punya ruang untuk menyimpan energi, sehingga setiap daya yang masuk harus langsung keluar ke beban, baterai, atau jaringan.",
+      "Bila beban tiba-tiba naik, salah satu sumber harus menambah daya. Pengatur energi melakukan penyesuaian ini terus-menerus."
+     ]
+    },
+    {
+     "h": "Mengapa baterai muncul di dua sisi neraca?",
+     "p": [
+      "Baterai bisa berperan sebagai beban saat diisi dan sebagai sumber saat dilepas. Karena itu P chg ditulis di sisi keluar dan P dis di sisi masuk.",
+      "Dalam satu saat hanya satu yang bernilai lebih dari nol. Mengisi dan melepas bersamaan hanya membuang energi sebagai panas."
+     ]
+    },
+    {
+     "h": "Mengapa perencanaan dimulai dari malam hari?",
+     "p": [
+      "Malam hari tidak ada produksi surya, jadi pilihan sumbernya paling sedikit. Kebutuhan malam menentukan energi yang harus tersedia pada sore hari.",
+      "Dari energi sore itu, daya isi siang dihitung mundur. Cara ini mencegah rencana siang yang tampak bagus tetapi tidak cukup untuk malam."
+     ]
+    },
+    {
+     "h": "Mengapa ada dua batas pada isi baterai?",
+     "p": [
+      "Batas atas adalah kapasitas penuh. Sesudah SoC 100%, tambahan daya tidak bisa disimpan dan harus dialihkan.",
+      "Batas bawah adalah SoC minimum. Batas ini menjaga sel dan menyisakan cadangan bila gangguan datang tanpa peringatan."
+     ]
+    },
+    {
+     "h": "Mengapa surplus paling baik dipakai langsung?",
+     "p": [
+      "Setiap kali energi masuk dan keluar baterai, sebagian hilang sebagai panas. Beban yang dijalankan saat matahari terik memakai energi surya tanpa kehilangan itu.",
+      "Karena itu pengelola gedung mengisi tandon air dan mendinginkan ruang penyimpanan pada siang hari, lalu menyimpan sisanya di baterai."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Pukul 10.00 surya memberi 8 kW dan beban 5 kW. Impor 0 kW. Berapa daya isi baterai bila semua surplus disimpan?",
+     "steps": [
+      "Tulis neraca: 8 + 0 = 5 + P chg.",
+      "P chg = 8 − 5.",
+      "P chg = 3 kW."
+     ],
+     "ans": "3 kW"
+    },
+    {
+     "q": "Baterai 28 kWh berisi 9 kWh diisi 3 kW selama 5 jam tanpa rugi. Berapa energi akhirnya, dan apakah melampaui kapasitas?",
+     "steps": [
+      "Energi tambahan = 3 × 5 = 15 kWh.",
+      "Energi akhir = 9 + 15 = 24 kWh.",
+      "24 kWh masih di bawah 28 kWh, jadi aman."
+     ],
+     "ans": "24 kWh"
+    },
+    {
+     "q": "Beban malam 11 kW selama 3 jam. Baterai boleh melepas paling banyak 21 kWh. Berapa impor jaringan paling kecil?",
+     "steps": [
+      "Daya lepas terbesar = 21 / 3 = 7 kW.",
+      "P grid = 11 − 7.",
+      "P grid = 4 kW."
+     ],
+     "ans": "4 kW"
+    }
+   ],
+   "life": "Beberapa desa kepulauan memakai panel surya, baterai, dan genset pada satu jaringan kecil. Operatornya menjadwalkan pompa air dan mesin es pada siang hari ketika matahari terik, lalu menjaga isi baterai untuk lampu dan pengisian telepon pada malam hari. Angka daya tiap desa berbeda, tetapi neraca busnya selalu sama."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa beban dibagi menjadi kritis, penting, dan tunda?",
+     "p": [
+      "Saat energi terbatas, tidak semua alat bisa dilayani. Pembagian kelas dibuat sebelum gangguan, supaya keputusan tidak diambil dalam keadaan panik.",
+      "Kelas ditentukan oleh akibatnya bila padam. Kulkas vaksin termasuk kritis karena isinya rusak, sedangkan pendingin ruang rapat dapat menunggu."
+     ]
+    },
+    {
+     "h": "Mengapa SoC minimum dikurangkan lebih dulu?",
+     "p": [
+      "Bagian di bawah SoC minimum tidak boleh dipakai. Kalau ikut dihitung, waktu bertahan tampak lebih panjang daripada yang aman.",
+      "Karena itu langkah pertama selalu SoC sekarang dikurangi SoC minimum, baru dikalikan kapasitas."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi dikalikan, bukan dibagi?",
+     "p": [
+      "Energi berjalan dari baterai ke beban. Sebagian hilang di inverter, jadi yang sampai lebih kecil: energi tersedia dikali efisiensi.",
+      "Arah sebaliknya memakai pembagian. Bila yang diketahui adalah kebutuhan beban, energi yang harus dikeluarkan baterai adalah kebutuhan dibagi efisiensi."
+     ]
+    },
+    {
+     "h": "Mengapa melepas sedikit beban bisa menambah waktu banyak?",
+     "p": [
+      "Waktu otonomi berbanding terbalik dengan daya. Bila daya tersisa setengahnya, waktunya menjadi dua kali.",
+      "Itu sebabnya memutus satu beban tunda yang besar jauh lebih berguna daripada mematikan banyak lampu kecil."
+     ]
+    },
+    {
+     "h": "Mengapa laju turun SoC perlu dipantau?",
+     "p": [
+      "Hitungan otonomi memakai daya yang dianggap tetap. Kenyataannya, orang bisa menyalakan alat baru atau baterai sudah menua.",
+      "Dengan membandingkan SoC tiap jam terhadap perkiraan, petugas tahu lebih awal bila energi habis lebih cepat dan sempat melepas beban berikutnya."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Baterai 35 kWh berada pada SoC 60% dengan SoC minimum 20%. Berapa energi tersedianya?",
+     "steps": [
+      "Selisih SoC = 60% − 20% = 40%.",
+      "E tersedia = 0,40 × 35.",
+      "E tersedia = 14 kWh."
+     ],
+     "ans": "14 kWh"
+    },
+    {
+     "q": "Energi tersedia 14 kWh melewati inverter berefisiensi 0,90 untuk beban 2,1 kW. Berapa waktu otonominya?",
+     "steps": [
+      "E berguna = 14 × 0,90 = 12,6 kWh.",
+      "t = 12,6 / 2,1.",
+      "t = 6 jam."
+     ],
+     "ans": "6 jam"
+    },
+    {
+     "q": "Beban 2,1 kW itu harus bertahan 9 jam. Berapa daya yang perlu dilepas?",
+     "steps": [
+      "Daya yang boleh = 12,6 / 9 = 1,4 kW.",
+      "Daya yang dilepas = 2,1 − 1,4.",
+      "Hasilnya 0,7 kW."
+     ],
+     "ans": "0,7 kW"
+    }
+   ],
+   "life": "Puskesmas dan menara telepon biasanya memasang baterai cadangan. Saat listrik padam, pengatur otomatis menjaga kulkas vaksin, lampu tindakan, dan alat komunikasi, sementara pendingin ruang tunggu dimatikan. Petugas tetap mencatat sisa baterai, karena lama padam sering tidak diketahui."
+  }
+ ]
+}

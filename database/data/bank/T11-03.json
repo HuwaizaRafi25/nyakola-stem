@@ -61,7 +61,7 @@
           "LED menampilkan keluaran. Tegangan yang ingin dibaca harus masuk ke papan."
         ],
         [
-          "Keluaran digital",
+          "Keluaran digital biasa",
           "Keluaran digital mengirim, bukan membaca. Selain itu, tingkatnya hanya dua."
         ],
         [
@@ -126,7 +126,7 @@
       "e": "Tiap sensor bisa punya hubungan suhu dan tegangan yang berbeda. Bandingkan hasil konversinya, bukan voltasenya.",
       "o": [
         [
-          "Jumlah huruf nama sensor",
+          "Jumlah huruf pada nama tiap sensor",
           "Panjang nama tidak mengubah tegangan. Pikirkan bagaimana tiap sensor mengubah kondisi menjadi volt."
         ],
         [
@@ -199,7 +199,7 @@
           "Kodenya berubah jauh, berarti sensornya merespons. Periksa aturan yang menyalakan lampunya."
         ],
         [
-          "ADC tak membaca",
+          "ADC tidak membaca kode",
           "Perubahan kode adalah bukti ADC membaca. Bandingkan kedua kode dengan ambang."
         ],
         [
@@ -1095,7 +1095,7 @@
           ""
         ],
         [
-          "Memori pasti gagal",
+          "Memori pasti gagal menyimpan",
           "Hitungannya tetap naik, jadi memori bekerja. Lihat bagaimana target ditentukan dari hitungan."
         ],
         [
@@ -1114,7 +1114,7 @@
       "e": "Bila hitungan dikosongkan di setiap putaran, nilainya tidak pernah mencapai batas tiga.",
       "o": [
         [
-          "Batas terlalu rendah",
+          "Batas tekanan palang dipasang terlalu rendah",
           "Ambang yang rendah membuat palang lebih cepat terbuka. Gejalanya justru sebaliknya."
         ],
         [

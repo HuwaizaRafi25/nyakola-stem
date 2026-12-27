@@ -1,0 +1,1648 @@
+{
+ "module": "S11-08",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Molaritas menyatakan jumlah mol zat yang terlarut atau berada dalam tiap satu liter volume wadah.",
+   "a": "B",
+   "e": "Molaritas dirumuskan sebagai M = n/V dengan n dalam mol dan V dalam liter (L)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Dalam tabung tertutup 2 L terdapat gas O₂. Jika volume wadah diperbesar menjadi 4 L tanpa menambah atau mengurangi gas, bagaimana molaritas O₂?",
+   "o": [
+    [
+     "Menjadi dua kali semula",
+     "Molaritas berbanding terbalik dengan volume, bukan sebanding."
+    ],
+    [
+     "Menjadi setengah semula",
+     ""
+    ],
+    [
+     "Tetap sama karena jumlah mol gas tidak berubah",
+     "Molaritas bergantung pada mol dan volume; volume membesar menurunkan kepekatan."
+    ],
+    [
+     "Menjadi seperempat semula",
+     "Volume naik dua kali, sehingga molaritas dibagi 2, bukan dibagi 4."
+    ]
+   ],
+   "a": "B",
+   "e": "M = n/V. Saat V menjadi 2V pada n tetap, M menjadi setengahnya."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Di laboratorium sekolah, 0,9 mol garam dilarutkan hingga volume larutan 3 L. Berapa molaritasnya dalam M?",
+   "a": {
+    "accepted": [
+     "0,3",
+     "0.3",
+     "0,3 M"
+    ],
+    "numeric": 0.3,
+    "tolerance": 0.01
+   },
+   "e": "M = 0,9 / 3 = 0,3 M."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Konsentrasi zat X turun dari 1,4 M menjadi 0,6 M dalam waktu 8 detik. Berapa besar laju berkurangnya zat X dalam M/s?",
+   "a": {
+    "accepted": [
+     "0,1",
+     "0.1",
+     "0,1 M/s"
+    ],
+    "numeric": 0.1,
+    "tolerance": 0.01
+   },
+   "e": "v = (1,4 − 0,6) / 8 = 0,8 / 8 = 0,1 M/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Untuk membuat 2,5 L larutan gula berkonsentrasi 0,4 M di dapur praktikum, berapa mol gula yang diperlukan?",
+   "o": [
+    [
+     "0,16 mol",
+     "Molaritas dibagi volume, padahal mol adalah molaritas dikali volume."
+    ],
+    [
+     "6,25 mol",
+     "Volume dibagi molaritas; urutan pembagian terbalik."
+    ],
+    [
+     "1 mol",
+     ""
+    ],
+    [
+     "2,9 mol",
+     "Volume dan molaritas dijumlahkan, bukan dikalikan."
+    ]
+   ],
+   "a": "C",
+   "e": "n = M × V = 0,4 × 2,5 = 1 mol."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bekal mol, molaritas, dan laju",
+   "q": "Sebanyak 1,6 mol gas CO₂ disimpan dalam tangki 4 L. Jika 0,4 mol gas dilepas dari tangki, berapa molaritas sisanya?",
+   "o": [
+    [
+     "0,3 M",
+     ""
+    ],
+    [
+     "0,4 M",
+     "Jumlah mol awal 1,6 belum dikurangi 0,4 mol yang dilepas."
+    ],
+    [
+     "0,1 M",
+     "Yang dihitung adalah molaritas gas yang dilepas, bukan yang tersisa."
+    ],
+    [
+     "1,2 M",
+     "Jumlah mol sisa 1,2 belum dibagi volume tangki 4 L."
+    ]
+   ],
+   "a": "A",
+   "e": "Mol sisa = 1,6 − 0,4 = 1,2 mol. M = 1,2 / 4 = 0,3 M."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Saat reaksi dua arah mencapai kesetimbangan dinamis, laju reaksi maju dan laju reaksi balik sama-sama bernilai nol.",
+   "a": "S",
+   "e": "Pada kesetimbangan dinamis, kedua reaksi tetap berlangsung aktif dengan v maju = v balik > 0."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Pilih semua ciri keadaan setimbang dinamis pada sistem tertutup.",
+   "o": [
+    [
+     "Konsentrasi reaktan selalu sama persis dengan konsentrasi produk.",
+     "Nilai keduanya konstan, tetapi tidak wajib sama besar."
+    ],
+    [
+     "Konsentrasi reaktan dan produk tidak berubah terhadap waktu.",
+     ""
+    ],
+    [
+     "Laju reaksi maju sama dengan laju reaksi balik.",
+     ""
+    ],
+    [
+     "Wadah harus terbuka agar gas berlebih bisa keluar.",
+     "Sistem terbuka membuat gas lepas sehingga kesetimbangan tidak tercapai."
+    ],
+    [
+     "Reaksi mikroskopik tetap berlangsung pada kedua arah.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Kesetimbangan dinamis menuntut sistem tertutup serta v maju = v balik > 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Pada botol minuman soda tertutup di atas meja, tekanan gas di atas cairan tetap stabil. Pernyataan mana yang benar tentang molekul CO₂?",
+   "o": [
+    [
+     "Molekul CO₂ berhenti bergerak keluar dari cairan",
+     "Penghentian gerak tidak terjadi; hanya laju bersihnya yang nol."
+    ],
+    [
+     "Seluruh CO₂ sudah pindah ke ruang udara di atas cairan",
+     "Sebagian besar CO₂ tetap terlarut dalam cairan."
+    ],
+    [
+     "Tekanan naik terus tanpa batas selama botol ditutup",
+     "Saat setimbang, tekanan gas CO₂ konstan."
+    ],
+    [
+     "Molekul CO₂ keluar dan larut kembali dengan laju yang sama",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Terjadi kesetimbangan dinamis pelarutan dan pelepasan gas CO₂ di dalam botol tertutup."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Dalam sistem setimbang tertutup, terukur laju reaksi maju sebesar 0,42 M/s. Berapa laju reaksi baliknya dalam M/s?",
+   "a": {
+    "accepted": [
+     "0,42",
+     "0.42",
+     "0,42 M/s"
+    ],
+    "numeric": 0.42,
+    "tolerance": 0.01
+   },
+   "e": "Pada kesetimbangan dinamis, v balik = v maju = 0,42 M/s."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Pada t = 0, sebuah wadah berisi 2,0 M gas P dan 0,0 M gas Q untuk reaksi P ⇌ 2Q. Jika saat setimbang [P] = 1,4 M, berapa [Q] dalam M?",
+   "a": {
+    "accepted": [
+     "1,2",
+     "1.2",
+     "1,2 M"
+    ],
+    "numeric": 1.2,
+    "tolerance": 0.01
+   },
+   "e": "P berkurang 2,0 − 1,4 = 0,6 M. Karena koefisien Q dua kali P, [Q] bertambah 2 × 0,6 = 1,2 M."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Dalam wadah 1 L reaksi A(g) ⇌ B(g), awalnya ada 1,0 mol A dan 0,2 mol B. Pada setimbang, 0,4 mol A telah bereaksi. Berapa mol B saat setimbang?",
+   "o": [
+    [
+     "0,4 mol",
+     "Mol B awal sebesar 0,2 belum ditambahkan ke hasil reaksi."
+    ],
+    [
+     "0,8 mol",
+     "Hasil 0,4 × 2 dipakai seolah koefisien B adalah 2."
+    ],
+    [
+     "0,6 mol",
+     ""
+    ],
+    [
+     "1,2 mol",
+     "Seluruh mol awal A dan B dijumlahkan tanpa pengurangan."
+    ]
+   ],
+   "a": "C",
+   "e": "Mol B setimbang = 0,2 + 0,4 = 0,6 mol."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep kesetimbangan dinamis",
+   "q": "Reaksi 2X(g) ⇌ Y(g) dimulai dari 1,2 M gas X tanpa Y. Saat setimbang tersisa 0,4 M gas X. Berapa molaritas gas Y?",
+   "o": [
+    [
+     "0,4 M",
+     ""
+    ],
+    [
+     "0,8 M",
+     "Pengurangan [X] sebesar 0,8 M belum dibagi koefisien 2."
+    ],
+    [
+     "0,2 M",
+     "Nilai sisa [X] = 0,4 M yang dibagi 2, bukan [X] yang bereaksi."
+    ],
+    [
+     "1,6 M",
+     "Perubahan [X] dikalikan 2, padahal perbandingan X : Y adalah 2 : 1."
+    ]
+   ],
+   "a": "A",
+   "e": "X bereaksi = 1,2 − 0,4 = 0,8 M. Maka [Y] = ½ × 0,8 = 0,4 M."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Data reaksi di ruang tertutup (t = 0, 10, 20, 30 s): [M] = 1,5; 1,0; 0,7; 0,7 M dan [N] = 0,0; 0,5; 0,8; 0,8 M. Pilih semua pernyataan yang didukung data.",
+   "o": [
+    [
+     "Pada t = 30 s, laju maju sama dengan laju balik.",
+     ""
+    ],
+    [
+     "Pada kesetimbangan, [N] lebih besar daripada [M].",
+     ""
+    ],
+    [
+     "Kesetimbangan belum tercapai karena [M] tidak sama dengan [N].",
+     "Nilai konstan berbeda tidak menghalangi status setimbang."
+    ],
+    [
+     "Pada t = 10 s reaksi sudah berhenti karena [M] sudah turun.",
+     "Dari t = 10 s ke t = 20 s konsentrasi masih berubah."
+    ],
+    [
+     "Kesetimbangan tercapai antara t = 10 s dan t = 20 s atau mulai t = 20 s.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Data konstan pada t = 20 s dan 30 s menunjukkan kesetimbangan dinamis dengan [M] = 0,7 M dan [N] = 0,8 M."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Budi membandingkan dua percobaan: (1) pembakaran pita magnesium di udara terbuka; (2) penguraian N₂O₄ dalam labu kaca tertutup. Pilih semua simpulan yang benar.",
+   "o": [
+    [
+     "Pada percobaan 2, warna stabil berarti seluruh N₂O₄ telah habis.",
+     "Kedua gas N₂O₄ dan NO₂ tetap ada berdampingan."
+    ],
+    [
+     "Pada percobaan 2, saat warna gas stabil reaksi tetap berjalan dua arah.",
+     ""
+    ],
+    [
+     "Percobaan 1 mencapai setimbang dinamis saat api padam.",
+     "Api padam karena pereaksi habis atau suhu turun, bukan karena laju balik sama."
+    ],
+    [
+     "Percobaan 2 dapat mencapai kesetimbangan dinamis.",
+     ""
+    ],
+    [
+     "Percobaan 1 berjalan searah karena gas panas dan oksida tidak membentuk sistem tertutup.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Sistem tertutup mendukung kesetimbangan dinamis; pembakaran terbuka berlangsung searah."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Tabel uji dua waktu pada satu wadah tertutup: t₁: v maju 0,30 M/s, v balik 0,30 M/s, [R] 0,5 M, [P] 1,1 M; t₂: v maju 0,30 M/s, v balik 0,30 M/s, [R] 0,5 M, [P] 1,1 M. Pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Reaksi mikroskopik tetap berlangsung pada laju 0,30 M/s di kedua arah.",
+     ""
+    ],
+    [
+     "Perubahan bersih [R] dan [P] di antara t₁ dan t₂ adalah nol.",
+     ""
+    ],
+    [
+     "Wadah berada dalam kesetimbangan dinamis.",
+     ""
+    ],
+    [
+     "Reaksi balik tidak terjadi karena [R] tidak bertambah.",
+     "Reaksi balik berlangsung pada 0,30 M/s tetapi diimbangi reaksi maju."
+    ],
+    [
+     "Wadah belum setimbang karena [P] lebih dari dua kali [R].",
+     "Rasio [P]/[R] tidak perlu bernilai satu."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Kesetimbangan dinamis ditandai kesamaan laju (> 0) dan konsentrasi tetap."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Jika pada suatu detik kebetulan tercatat [reaktan] = 0,5 M dan [produk] = 0,5 M, maka sistem pasti sudah setimbang dinamis.",
+   "a": "S",
+   "e": "Persamaan [R] = [P] bisa terjadi sesaat sebelum setimbang; syarat setimbang adalah v maju = v balik > 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Pada grafik laju terhadap waktu di wadah tertutup, kurva v maju turun lalu mendatar di 0,25 M/s, sedangkan kurva v balik naik dari nol lalu menyatu di 0,25 M/s sejak t = 15 s. Apa artinya?",
+   "o": [
+    [
+     "Pada t = 15 s reaksi terhenti karena kedua garis menjadi datar",
+     "Garis mendatar di 0,25 M/s bukan di nol, jadi reaksi tetap aktif."
+    ],
+    [
+     "Sebelum t = 15 s hanya reaksi maju yang terjadi",
+     "Kurva v balik sudah naik sejak lewat t = 0 s."
+    ],
+    [
+     "Setelah t = 15 s konsentrasi reaktan pasti menjadi nol",
+     "Karena v maju > 0, reaktan masih tersedia dalam jumlah konstan."
+    ],
+    [
+     "Sejak t = 15 s sistem setimbang dinamis pada laju dua arah 0,25 M/s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Bertemunya kurva laju pada nilai > 0 menandai awal kesetimbangan dinamis."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Hasil pencatatan wadah di lab: t₁ menunjukkan v maju = 0,40 M/s dan v balik = 0,00 M/s; t₂ menunjukkan v maju = 0,00 M/s dan v balik = 0,00 M/s serta [R] = 0,0 M. Klasifikasi wadah tersebut adalah?",
+   "o": [
+    [
+     "Setimbang dinamis karena v maju dan v balik sama-sama nol",
+     "Pada setimbang dinamis kedua laju harus lebih besar daripada nol."
+    ],
+    [
+     "Reaksi searah yang telah habis",
+     ""
+    ],
+    [
+     "Belum setimbang yang akan segera bergerak ke kiri",
+     "Reaksi balik selalu nol sehingga tidak ada arah balik."
+    ],
+    [
+     "Setimbang dinamis dengan produk sangat sedikit",
+     "Produk justru terbentuk sampai reaktan habis."
+    ]
+   ],
+   "a": "B",
+   "e": "Laju balik selalu nol dan reaktan habis menunjukkan reaksi searah yang selesai."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Membaca grafik dan data kesetimbangan",
+   "q": "Grafik percobaan di botol tertutup menampilkan dua garis konsentrasi: [R] turun dari 1,2 M ke 0,4 M dan mendatar; [P] naik dari 0,0 M ke 0,8 M dan mendatar. Jelaskan mengapa garis yang tidak berpotongan di 0,6 M tetap menunjukkan kesetimbangan dinamis.",
+   "a": {
+    "model_answer": "Kesetimbangan dinamis mensyaratkan laju maju sama dengan laju balik (> 0), bukan [R] sama dengan [P]. Ketika [R] mendatar di 0,4 M dan [P] mendatar di 0,8 M, perubahan bersih keduanya menjadi nol karena molekul R berubah menjadi P secepat molekul P berubah kembali menjadi R. Posisi mendatar yang berbeda menandakan tetapan kesetimbangan lebih condong ke produk.",
+    "rubric": [
+     "Menyatakan syarat setimbang adalah v maju = v balik > 0, bukan [R] = [P].",
+     "Menghubungkan garis konsentrasi mendatar dengan laju bersih nol.",
+     "Menjelaskan bahwa reaksi mikroskopik tetap berjalan dua arah.",
+     "Menyimpulkan data 0,4 M dan 0,8 M memang wajar dan sah sebagai setimbang dinamis."
+    ]
+   },
+   "e": "Perhatikan apakah grafik menjadi mendatar dan kedua laju sama, bukan apakah garis [R] dan [P] berpotongan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi dan rancangan percobaan kesetimbangan",
+   "q": "Rina berkata, \"Di akuarium ikan, kadar oksigen terlarut selalu tetap. Berarti tidak ada oksigen yang masuk atau dipakai ikan.\" Evaluasi yang paling tepat?",
+   "o": [
+    [
+     "Keliru, laju masuknya oksigen sama dengan laju pemakaiannya",
+     ""
+    ],
+    [
+     "Benar, karena angka yang tetap berarti tidak ada perpindahan zat",
+     "Stabilitas makroskopik bisa muncul dari dua proses berlawanan yang lajunya sama."
+    ],
+    [
+     "Keliru, ikan sama sekali tidak memakai oksigen terlarut",
+     "Ikan bernapas memakai oksigen terlarut di air."
+    ],
+    [
+     "Benar, asalkan airnya tidak berubah warna",
+     "Warna air tidak menghentikan proses respirasi maupun aerasi."
+    ]
+   ],
+   "a": "A",
+   "e": "Keadaan tunak atau setimbang dinamis terjadi saat laju suplai sama dengan laju konsumsi."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi dan rancangan percobaan kesetimbangan",
+   "q": "Seorang siswa ingin membuktikan bahwa reaksi pemanasan kapur CaCO₃(s) ⇌ CaO(s) + CO₂(g) dapat mencapai kesetimbangan. Rancangan wadah manakah yang paling tepat?",
+   "o": [
+    [
+     "Cawan terbuka di atas pembakar bunsen",
+     "Gas CO₂ akan lepas ke udara sehingga reaksi menjadi searah."
+    ],
+    [
+     "Gelas kimia tanpa tutup di dalam lemari asam",
+     "Aliran udara lemari asam langsung menyapu gas CO₂ keluar."
+    ],
+    [
+     "Tabung tertutup rapat bermanometer pada suhu konstan",
+     ""
+    ],
+    [
+     "Corong kaca terbalik tanpa sumbat di ruang kelas",
+     "Gas CO₂ tetap lolos sehingga reaksi balik tidak terjaga."
+    ]
+   ],
+   "a": "C",
+   "e": "Wadah tertutup rapat menahan gas CO₂ sehingga reaksi balik bisa terjadi hingga setimbang."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi dan rancangan percobaan kesetimbangan",
+   "q": "Di kantin sekolah, air teh panas disimpan dalam termos tertutup hingga sebagian uap mengembun di tutup bagian dalam. Temanmu berpendapat jika tutup dibuka sebentar lalu ditutup kembali, jumlah air cair tidak akan berubah dalam jangka panjang. Nilailah pendapat itu.",
+   "a": {
+    "model_answer": "Pendapat itu keliru. Saat tutup dibuka, sebagian uap air lepas ke luar termos sehingga sistem menjadi terbuka sementara dan laju pengembunan turun di bawah laju penguapan. Selama terbuka, air cair berkurang karena uap kabur. Setelah ditutup lagi, sistem kembali mencapai kesetimbangan baru dengan jumlah total air cair yang lebih sedikit.",
+    "rubric": [
+     "Menilai pendapat teman sebagai keliru.",
+     "Menjelaskan bahwa membuka tutup membuat sistem terbuka sehingga uap air keluar.",
+     "Menjelaskan gangguan sementara pada kesetimbangan laju penguapan dan pengembunan.",
+     "Menyimpulkan total air cair berkurang sedikit sebelum mencapai setimbang baru."
+    ]
+   },
+   "e": "Pembukaan wadah menggeser sistem menjadi terbuka sementara sehingga massa total air menurun."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi dan rancangan percobaan kesetimbangan",
+   "q": "Rancang percobaan sederhana di laboratorium sekolah menggunakan dua wadah kaca identik berisi air berwarna sama banyak (satu terbuka, satu tertutup rapat) untuk membedakan penguapan searah dari kesetimbangan dinamis. Sebutkan variabel tetap, variabel bebas, data yang dicatat, dan tanda keberhasilannya.",
+   "a": {
+    "model_answer": "Variabel bebas: kondisi penutup (terbuka vs tertutup rapat). Variabel tetap: volume air awal, luas permukaan wadah, suhu ruang, dan pencahayaan. Data yang dicatat: tinggi atau massa air tiap hari selama 5 hari serta ada tidaknya tetesan embun di dinding/tutup. Tanda keberhasilan: wadah terbuka kehilangan air terus sampai habis (searah), sedangkan wadah tertutup mempertahankan tinggi air tetap dengan embun yang terus terbentuk ulang (kesetimbangan dinamis).",
+    "rubric": [
+     "Menentukan variabel bebas (tertutup vs terbuka) secara jelas.",
+     "Menetapkan minimal dua variabel tetap (volume awal, suhu, atau luas wadah).",
+     "Menentukan data terukur berkala (tinggi atau massa air).",
+     "Membedakan hasil pengamatan wadah terbuka (habis) dan tertutup (konstan dan berembun)."
+    ]
+   },
+   "e": "Uji terkontrol hanya mengubah penutup wadah agar penyebab perbedaan mudah disimpulkan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Dalam penulisan rumus tetapan kesetimbangan Kc, zat berfase padatan murni (s) dan cairan murni (l) tidak dimasukkan.",
+   "a": "B",
+   "e": "Aktivitas padatan dan cairan murni dianggap tetap (bernilai 1), jadi hanya fase gas (g) dan larutan (aq) yang masuk."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Untuk reaksi heterogen NH₄HS(s) ⇌ NH₃(g) + H₂S(g), manakah ekspresi Kc yang benar?",
+   "o": [
+    [
+     "Kc = [NH₃][H₂S] / [NH₄HS]",
+     "Padatan NH₄HS(s) tidak boleh muncul di penyebut."
+    ],
+    [
+     "Kc = 1 / ([NH₃][H₂S])",
+     "Kedua gas adalah produk sehingga harus di pembilang."
+    ],
+    [
+     "Kc = [NH₃] + [H₂S]",
+     "Ekspresi Kc memakai perkalian molaritas, bukan penjumlahan."
+    ],
+    [
+     "Kc = [NH₃][H₂S]",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Padatan murni diabaikan; kedua produk gas dikalikan di pembilang."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Pilih semua fase zat yang WAJIB dimasukkan ke dalam rumus tetapan kesetimbangan Kc.",
+   "o": [
+    [
+     "Cairan murni (l).",
+     "Pelarut/cairan murni memiliki aktivitas mendekati tetap sehingga dikecualikan."
+    ],
+    [
+     "Padatan murni (s).",
+     "Konsentrasi padatan murni dianggap tetap dan tidak masuk rumus Kc."
+    ],
+    [
+     "Gas (g).",
+     ""
+    ],
+    [
+     "Larutan dalam air (aq).",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D"
+   ],
+   "e": "Hanya fase (g) dan (aq) yang konsentrasinya berubah berarti selama reaksi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Untuk reaksi N₂O₄(g) ⇌ 2NO₂(g), berapakah nilai Δn_g (koefisien gas kanan dikurangi kiri)?",
+   "a": {
+    "accepted": [
+     "1",
+     "+1"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "Δn_g = 2 − 1 = 1."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Untuk reaksi 2HI(g) ⇌ H₂(g) + I₂(g), berapakah nilai Δn_g?",
+   "a": {
+    "accepted": [
+     "0"
+    ],
+    "numeric": 0,
+    "tolerance": 0.01
+   },
+   "e": "Δn_g = (1 + 1) − 2 = 0, sehingga Kp = Kc."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menulis ekspresi Kc dan Kp",
+   "q": "Jika reaksi 2A(g) + B(g) ⇌ 3C(g) memiliki nilai Kc = 12 pada 400 K, berapa nilai Kp pada suhu yang sama?",
+   "o": [
+    [
+     "12",
+     ""
+    ],
+    [
+     "12 × RT",
+     "Nilai Δn_g bukan 1; jumlah koefisien gas kiri 3 dan kanan 3."
+    ],
+    [
+     "12 / RT",
+     "Nilai Δn_g bukan −1 karena 3 − (2 + 1) = 0."
+    ],
+    [
+     "36",
+     "Koefisien 3 dikalikan Kc tanpa alasan rumus Kp."
+    ]
+   ],
+   "a": "A",
+   "e": "Δn_g = 3 − (2 + 1) = 0, sehingga Kp = Kc(RT)⁰ = 12."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Menghitung nilai Kc dari data mol dan volume",
+   "q": "Untuk reaksi A(g) ⇌ B(g), jika Kc = 0,01 pada suhu ruang, perbandingan [B]/[A] saat setimbang berarti apa?",
+   "o": [
+    [
+     "Pada setimbang, konsentrasi produk B seratus kali lebih besar dari A",
+     "Kc = 0,01 = 1/100 berarti [A] = 100 [B]."
+    ],
+    [
+     "Pada setimbang, konsentrasi reaktan A jauh lebih besar daripada produk B",
+     ""
+    ],
+    [
+     "Reaksi tidak bisa berlangsung ke kanan sama sekali",
+     "Reaksi tetap memiliki produk B meski jumlahnya kecil."
+    ],
+    [
+     "Laju reaksi ke kiri seratus kali lebih cepat dari ke kanan saat setimbang",
+     "Saat setimbang, kedua laju selalu sama besar."
+    ]
+   ],
+   "a": "B",
+   "e": "Kc kecil (< 1) menunjukkan reaktan mendominasi campuran setimbang."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nilai Kc dari data mol dan volume",
+   "q": "Reaksi A(g) + B(g) ⇌ C(g) setimbang dalam wadah 2 L dengan 2 mol A, 1 mol B, dan 2 mol C. Berapa nilai Kc?",
+   "a": {
+    "accepted": [
+     "2"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "[A]=1 M, [B]=0,5 M, [C]=1 M. Kc = 1 / (1 × 0,5) = 2."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung nilai Kc dari data mol dan volume",
+   "q": "Pada wadah 4 L, kesetimbangan CaCO₃(s) ⇌ CaO(s) + CO₂(g) memuat 8 mol CaCO₃(s), 4 mol CaO(s), dan 2 mol CO₂(g). Berapa nilai Kc?",
+   "a": {
+    "accepted": [
+     "0,5",
+     "0.5"
+    ],
+    "numeric": 0.5,
+    "tolerance": 0.01
+   },
+   "e": "Hanya CO₂(g) yang dihitung: Kc = [CO₂] = 2 / 4 = 0,5."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nilai Kc dari data mol dan volume",
+   "q": "Dalam wadah 2 L setimbang reaksi 2NO(g) ⇌ N₂(g) + O₂(g), terdapat 1 mol NO, 2 mol N₂, dan 2 mol O₂. Berapa nilai Kc?",
+   "o": [
+    [
+     "2",
+     "Koefisien 2 pada NO di penyebut belum dipangkatkan."
+    ],
+    [
+     "16",
+     "Hanya mol NO yang dibagi volume 2 L, sedangkan N₂ dan O₂ masih berupa mol langsung."
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "0,25",
+     "Rumus Kc terbalik menjadi [reaktan]/[produk]."
+    ]
+   ],
+   "a": "C",
+   "e": "[NO]=0,5 M, [N₂]=1 M, [O₂]=1 M. Kc = (1 × 1) / (0,5)² = 1 / 0,25 = 4."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung nilai Kc dari data mol dan volume",
+   "q": "Sebanyak 0,4 mol gas NH₃ berada dalam kesetimbangan dengan 0,2 mol N₂ dan 0,2 mol H₂ dalam wadah 1 L pada reaksi 2NH₃(g) ⇌ N₂(g) + 3H₂(g). Berapa Kc?",
+   "o": [
+    [
+     "0,25",
+     "Koefisien 3 pada H₂ tidak dipangkatkan."
+    ],
+    [
+     "0,01",
+     ""
+    ],
+    [
+     "0,004",
+     "Koefisien 2 pada NH₃ tidak dipangkatkan menjadi kuadrat."
+    ],
+    [
+     "100",
+     "Rumus Kc terbalik menjadi [reaktan]/[produk]."
+    ]
+   ],
+   "a": "B",
+   "e": "Kc = (0,2 × 0,2³) / 0,4² = (0,2 × 0,008) / 0,16 = 0,0016 / 0,16 = 0,01."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Jika pada suatu saat nilai hasil bagi reaksi Qc lebih besar daripada tetapan Kc, reaksi akan bergerak ke kiri membentuk lebih banyak reaktan.",
+   "a": "B",
+   "e": "Qc > Kc berarti rasio produk terlalu tinggi terhadap kesetimbangan sehingga reaksi berjalan balik ke kiri."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Untuk reaksi H₂(g) + I₂(g) ⇌ 2HI(g) dengan Kc = 25, ke dalam wadah 2 L dimasukkan 1 mol H₂, 1 mol I₂, dan 4 mol HI. Berapa nilai Qc dan arahnya?",
+   "o": [
+    [
+     "Qc = 8, reaksi ke kanan",
+     "Koefisien 2 pada HI belum dikuadratkan."
+    ],
+    [
+     "Qc = 64, reaksi ke kiri",
+     "Hanya mol HI yang tidak dibagi volume 2 L sehingga pembilang terlalu besar."
+    ],
+    [
+     "Qc = 0,0625, reaksi ke kanan",
+     "Rumus Qc terbalik menjadi [H₂][I₂] / [HI]²."
+    ],
+    [
+     "Qc = 16, reaksi ke kanan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "[H₂]=0,5 M, [I₂]=0,5 M, [HI]=2 M. Qc = 2² / (0,5 × 0,5) = 16 < 25, ke kanan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Reaksi CO(g) + H₂O(g) ⇌ CO₂(g) + H₂(g) memiliki Kc = 4. Di wadah 1 L ada 0,5 mol CO, 0,5 mol H₂O, 1 mol CO₂, dan 1 mol H₂. Lalu ditambah 0,5 mol CO secara tiba-tiba. Bagaimana perubahan Qc?",
+   "o": [
+    [
+     "Qc turun dari 4 menjadi 2 sehingga reaksi bergeser ke kanan",
+     ""
+    ],
+    [
+     "Qc naik dari 4 menjadi 8 sehingga reaksi bergeser ke kiri",
+     "Penambahan reaktan CO memperbesar penyebut sehingga Qc turun, bukan naik."
+    ],
+    [
+     "Qc tetap 4 karena nilai Kc selalu 4 pada suhu tetap",
+     "Yang tetap adalah Kc, bukan Qc sesaat setelah zat ditambah."
+    ],
+    [
+     "Qc turun menjadi 0 karena CO bertambah",
+     "Penambahan CO tidak membuat pembilang bernilai nol."
+    ]
+   ],
+   "a": "A",
+   "e": "Awal: Qc = (1×1)/(0,5×0,5) = 4. Setelah +0,5 mol CO ([CO]=1 M): Qc = 1/(1×0,5) = 2 < 4, ke kanan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Reaksi C(s) + CO₂(g) ⇌ 2CO(g) memiliki Kc = 2 dalam wadah 2 L. Di dalamnya ada 5 mol C(s), 2 mol CO₂(g), dan 2 mol CO(g). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Nilai Qc = 1.",
+     ""
+    ],
+    [
+     "Molaritas [CO₂] = 1 M dan [CO] = 1 M.",
+     ""
+    ],
+    [
+     "Reaksi sudah setimbang karena mol CO dan CO₂ sama-sama 2 mol.",
+     "Kesetimbangan ditentukan oleh perbandingan Qc = Kc, bukan mol sama."
+    ],
+    [
+     "Padatan C(s) wajib dimasukkan sebagai 2,5 M di penyebut.",
+     "Padatan murni C(s) tidak masuk ke rumus Qc maupun Kc."
+    ],
+    [
+     "Reaksi bergerak ke kanan membentuk lebih banyak CO.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Qc = [CO]² / [CO₂] = 1² / 1 = 1 < Kc (2), jadi reaksi berjalan ke kanan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Tabel uji 3 wadah untuk reaksi 2X(g) ⇌ Y(g) (Kc = 4, suhu sama, wadah 1 L): Wadah I (1 mol X, 4 mol Y); Wadah II (1 mol X, 2 mol Y); Wadah III (0,5 mol X, 2 mol Y). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Wadah III bergeser ke kiri.",
+     ""
+    ],
+    [
+     "Wadah II bergeser ke kanan.",
+     ""
+    ],
+    [
+     "Wadah I sudah setimbang.",
+     ""
+    ],
+    [
+     "Wadah III juga setimbang karena perbandingan Y/X tetap 4.",
+     "Penyebut [X] berpangkat dua sehingga rasio Y/X bukan rumus Qc."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Qc = [Y]/[X]²: Wadah I = 4 (=Kc), Wadah II = 2 (<Kc, ke kanan), Wadah III = 8 (>Kc, ke kiri)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Untuk reaksi asam lemah di air CH₃COOH(aq) + H₂O(l) ⇌ CH₃COO⁻(aq) + H₃O⁺(aq), pilih semua pernyataan yang tepat tentang Kc.",
+   "o": [
+    [
+     "Ketiga spesi ion dan molekul berfase (aq) dimasukkan.",
+     ""
+    ],
+    [
+     "Air murni H₂O(l) tidak dimasukkan ke rumus Kc.",
+     ""
+    ],
+    [
+     "Air H₂O(l) wajib masuk di penyebut dengan konsentrasi sekitar 1 M.",
+     "Sebagai pelarut murni (l), H₂O tidak ditulis dalam ekspresi Kc."
+    ],
+    [
+     "Nilai Qc akan membandingkan saat ini dengan Kc pada suhu yang sama.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Fase (aq) masuk ekspresi Kc; pelarut murni (l) dikeluarkan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Pada reaksi AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq), menambah jumlah padatan AgCl dari 1 g menjadi 10 g di dasar wadah yang sudah jenuh akan menaikkan nilai Kc.",
+   "a": "S",
+   "e": "Padatan murni (s) tidak muncul dalam ekspresi Kc sehingga menambah jumlahnya tidak mengubah Kc maupun konsentrasi ion jenuh."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Mengapa memasukkan konsentrasi padatan Fe(s) ke rumus Kc pada reaksi 3Fe(s) + 4H₂O(g) ⇌ Fe₃O₄(s) + 4H₂(g) menyebabkan kesalahan besar dalam meramal arah reaksi?",
+   "o": [
+    [
+     "Karena padatan Fe(s) tidak mempunyai massa jenis",
+     "Padatan memiliki massa jenis yang tetap selama berada di wadah."
+    ],
+    [
+     "Karena padatan Fe(s) tidak ikut bereaksi sama sekali",
+     "Padatan tetap ikut bereaksi secara stoikiometri, hanya tidak masuk ekspresi Kc."
+    ],
+    [
+     "Karena konsentrasi molar padatan murni bernilai konstan",
+     ""
+    ],
+    [
+     "Karena gas H₂ selalu habis jika Fe ditambah",
+     "Penambahan padatan Fe tidak mengubah rasio [H₂]⁴/[H₂O]⁴."
+    ]
+   ],
+   "a": "C",
+   "e": "Ekspresi Kc reaksi tersebut hanya memuat rasio [H₂]⁴ / [H₂O]⁴."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Membandingkan Qc dengan Kc dan meramal arah",
+   "q": "Sebuah tabung reaksi 2 L berisi reaksi A(g) + 2B(g) ⇌ C(g) dengan Kc = 2. Di dalam tabung terdapat 1 mol A, 2 mol B, dan 1 mol C. Tunjukkan apakah tabung sudah setimbang atau ke mana arah reaksinya beserta alasan tiap langkahnya.",
+   "a": {
+    "model_answer": "Langkah 1: ubah mol ke molaritas (V = 2 L): [A] = 0,5 M, [B] = 1 M, [C] = 0,5 M. Langkah 2: tulis Qc = [C] / ([A][B]²) = 0,5 / (0,5 × 1²) = 1. Langkah 3: bandingkan Qc = 1 dengan Kc = 2. Karena Qc < Kc, tabung belum setimbang dan reaksi bergerak ke kanan membentuk lebih banyak produk C.",
+    "rubric": [
+     "Menghitung molaritas tiap zat dengan membagi volume 2 L.",
+     "Menulis rumus Qc lengkap dengan pangkat koefisien [B]².",
+     "Menghasilkan nilai Qc = 1 dengan tepat.",
+     "Menyimpulkan reaksi bergeser ke kanan karena Qc < Kc."
+    ]
+   },
+   "e": "Ubah ke molaritas dulu, pangkatkan koefisien, baru bandingkan Qc terhadap Kc."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi hubungan K dan rancangan analisis",
+   "q": "Siswa membandingkan dua reaksi pada 25 °C: reaksi P punya Kc = 10⁵ dan reaksi Q punya Kc = 10⁻⁴. Ia menyimpulkan \"reaksi P pasti selesai dalam 1 detik, sedangkan Q butuh berjam-jam\". Penilaian tepat?",
+   "o": [
+    [
+     "Benar, karena Kc besar selalu berbanding lurus dengan laju maju",
+     "Laju bergantung pada energi aktivasi, bukan besar kecilnya Kc."
+    ],
+    [
+     "Keliru, reaksi Q justru selalu lebih cepat dari reaksi P",
+     "Kc tidak bisa dipakai membandingkan laju dua reaksi berbeda."
+    ],
+    [
+     "Benar, asalkan kedua reaksi melibatkan gas",
+     "Fase gas tidak membuat Kc menjadi ukuran laju."
+    ],
+    [
+     "Keliru, nilai Kc menyatakan kecenderungan posisi setimbang, bukan laju reaksi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Termodinamika (Kc) tidak menentukan kinetika (laju reaksi)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Evaluasi hubungan K dan rancangan analisis",
+   "q": "Pada 500 K, reaksi A(g) ⇌ B(g) punya Kc = 3. Jika persamaan ditulis balik menjadi B(g) ⇌ A(g) dan dikali dua menjadi 2B(g) ⇌ 2A(g), berapa nilai Kc barunya?",
+   "o": [
+    [
+     "9",
+     "Persamaan tidak dibalik; hanya dikuadratkan saja."
+    ],
+    [
+     "1/9",
+     ""
+    ],
+    [
+     "1/6",
+     "Persamaan dibalik lalu dibagi 2, padahal koefisien dikali dua memangkatkan Kc dengan 2."
+    ],
+    [
+     "−6",
+     "Nilai Kc tidak pernah bernilai negatif."
+    ]
+   ],
+   "a": "B",
+   "e": "Membalik reaksi memberi 1/Kc = 1/3; mengalikan dua memangkatkan: (1/3)² = 1/9."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi hubungan K dan rancangan analisis",
+   "q": "Seorang siswa memasukkan reaksi NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq) ke rumus Qc dengan ikut menuliskan [H₂O] = 55,5 M di penyebut. Ia lalu menyimpulkan reaksi bergeser ke kanan padahal seharusnya ke kiri. Jelaskan letak kesalahannya dan mengapa mengecualikan air murni penting.",
+   "a": {
+    "model_answer": "H₂O(l) adalah cairan murni atau pelarut yang konsentrasinya hampir tidak berubah selama reaksi berlangsung di larutan encer. Karena itu [H₂O] disatukan ke dalam nilai tetap Kc dan tidak boleh ditulis lagi pada rumus Qc. Ketika siswa membagi lagi dengan 55,5, nilai Qc menjadi puluhan kali lebih kecil daripada nilai sebenarnya sehingga ramalan arahnya keliru menjadi ke kanan.",
+    "rubric": [
+     "Menyatakan bahwa H₂O(l) berfase cairan murni / pelarut dengan konsentrasi konstan.",
+     "Menjelaskan bahwa [H₂O] sudah diserap ke dalam nilai Kc.",
+     "Menunjukkan akibat matematis membagi Qc dengan 55,5 membuat Qc terlalu kecil.",
+     "Menyimpulkan bahwa arah reaksi salah terbaca akibat kesalahan ekspresi Qc."
+    ]
+   },
+   "e": "Nilai Qc harus dihitung dengan rumus yang sama persis dengan definisi Kc."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi hubungan K dan rancangan analisis",
+   "q": "Rancang kondisi mol awal dalam wadah 2 L untuk reaksi P(g) + Q(g) ⇌ R(g) yang memiliki Kc = 2 agar nilai Qc awalnya tepat 0,5 (sehingga reaksi berjalan ke kanan). Sertakan satu contoh lengkap dan buktikan dengan hitungan.",
+   "a": {
+    "model_answer": "Kita butuh Qc = [R] / ([P][Q]) = 0,5. Misalkan kita memilih [P] = 1 M, [Q] = 1 M, dan [R] = 0,5 M. Untuk wadah 2 L, mol awalnya adalah: n P = 1 × 2 = 2 mol, n Q = 1 × 2 = 2 mol, dan n R = 0,5 × 2 = 1 mol. Pembuktian: [P]=2/2=1 M, [Q]=2/2=1 M, [R]=1/2=0,5 M, sehingga Qc = 0,5 / (1 × 1) = 0,5 < Kc (2), terbukti berjalan ke kanan.",
+    "rubric": [
+     "Menentukan hubungan [R] / ([P][Q]) = 0,5 dengan benar.",
+     "Mengubah molaritas menjadi mol memakai volume 2 L.",
+     "Menyajikan satu kombinasi mol positif yang konsisten.",
+     "Membuktikan kembali Qc = 0,5 < 2 sehingga reaksi ke kanan."
+    ]
+   },
+   "e": "Banyak pasangan mol yang sah; pastikan hitungan ulang n/V memberi Qc = 0,5."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Asas Le Chatelier dan faktor konsentrasi",
+   "q": "Asas Le Chatelier menyatakan bahwa jika sistem setimbang diganggu, sistem akan bergeser untuk mengurangi pengaruh gangguan tersebut.",
+   "a": "B",
+   "e": "Itu adalah rumusan dasar asas Le Chatelier untuk meramal arah pergeseran."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Asas Le Chatelier dan faktor konsentrasi",
+   "q": "Pada kesetimbangan Fe³⁺(aq, kuning) + SCN⁻(aq) ⇌ FeSCN²⁺(aq, merah darah), Nadia menambahkan sedikit larutan Fe³⁺. Apa yang tampak pada warna larutan?",
+   "o": [
+    [
+     "Makin merah darah karena bergeser ke kanan",
+     ""
+    ],
+    [
+     "Makin kuning pucat karena bergeser ke kiri",
+     "Penambahan reaktan Fe³⁺ justru menggeser reaksi ke kanan membentuk produk merah."
+    ],
+    [
+     "Tidak berubah karena keduanya sudah setimbang",
+     "Gangguan konsentrasi membuat Qc < Kc sehingga reaksi bergeser."
+    ],
+    [
+     "Menjadi bening karena ion SCN⁻ habis seketika",
+     "Reaksi dua arah tidak menghabiskan salah satu zat sampai nol."
+    ]
+   ],
+   "a": "A",
+   "e": "Penambahan reaktan menggeser kesetimbangan ke kanan sehingga [FeSCN²⁺] bertambah."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Asas Le Chatelier dan faktor konsentrasi",
+   "q": "Pada kesetimbangan PCl₅(g) ⇌ PCl₃(g) + Cl₂(g), tentukan Δn_g (koefisien gas kanan dikurangi kiri) untuk meramal efek tekanan.",
+   "a": {
+    "accepted": [
+     "1",
+     "+1"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "Δn_g = (1 + 1) − 1 = +1."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Asas Le Chatelier dan faktor konsentrasi",
+   "q": "Untuk reaksi pembakaran arang pada kesetimbangan C(s) + CO₂(g) ⇌ 2CO(g), berapa Δn_g yang digunakan saat menganalisis perubahan tekanan?",
+   "a": {
+    "accepted": [
+     "1",
+     "+1"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "Padatan C(s) diabaikan. Δn_g = 2 − 1 = +1."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Pada reaksi N₂(g) + O₂(g) ⇌ 2NO(g) di suhu tetap, wadah dikecilkan sehingga tekanan naik menjadi tiga kali. Bagaimana pergeserannya?",
+   "o": [
+    [
+     "Bergeser ke kanan karena NO hanya satu jenis molekul",
+     "Jumlah koefisien gas total di kedua sisi sama: 1 + 1 = 2 dan 2."
+    ],
+    [
+     "Bergeser ke kiri karena tekanan menyukai pereaksi",
+     "Tekanan hanya bergeser ke sisi koefisien gas lebih kecil."
+    ],
+    [
+     "Tidak bergeser karena jumlah mol gas kiri dan kanan sama",
+     ""
+    ],
+    [
+     "Nilai Kc naik menjadi tiga kali",
+     "Tekanan tidak pernah mengubah nilai Kc."
+    ]
+   ],
+   "a": "C",
+   "e": "Δn_g = 2 − (1 + 1) = 0, jadi perubahan tekanan tidak menggeser kesetimbangan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Pilih semua tindakan yang akan menggeser kesetimbangan reaksi eksoterm N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = −92 kJ) ke arah KANAN (memperbanyak NH₃).",
+   "o": [
+    [
+     "Menurunkan suhu reaksi.",
+     ""
+    ],
+    [
+     "Menaikkan tekanan dengan memperkecil volume wadah.",
+     ""
+    ],
+    [
+     "Menambahkan katalis besi (Fe).",
+     "Katalis mempercepat laju maju dan balik sama besar, tidak menggeser."
+    ],
+    [
+     "Menyuntikkan gas helium pada volume tetap.",
+     "Gas inert pada volume tetap tidak mengubah konsentrasi parsial pereaksi."
+    ],
+    [
+     "Menambahkan gas N₂ ke dalam reaktor.",
+     ""
+    ],
+    [
+     "Mengeluarkan gas NH₃ secara berkala.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E",
+    "F"
+   ],
+   "e": "Sisi kanan punya mol gas lebih kecil (Δn_g = −2) dan bersifat eksoterm."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Pada suhu 300 K, reaksi eksoterm A ⇌ B memiliki Kc = 10. Bila suhu dinaikkan ke 500 K, Kc turun menjadi 2. Berapa persen penurunan nilai Kc terhadap nilai awalnya?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Penurunan = (10 − 2) / 10 × 100% = 80%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Pada model latihan Haber-Bosch (dasar 36%, efek P 200 atm = +12%, efek T 450 °C = 0%, umpan tambah N₂ = +8%, katalis = 0%), berapa rendemen NH₃ yang diperoleh dalam persen?",
+   "a": {
+    "accepted": [
+     "56",
+     "56%"
+    ],
+    "numeric": 56,
+    "tolerance": 0.01
+   },
+   "e": "Rendemen = 36 + 12 + 0 + 8 + 0 = 56%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Untuk reaksi endoterm CaCO₃(s) ⇌ CaO(s) + CO₂(g) (ΔH = +178 kJ), pasangan tindakan mana yang memperbanyak gas CO₂?",
+   "o": [
+    [
+     "Menurunkan suhu dan memperkecil volume wadah",
+     "Keduanya menggeser reaksi ke kiri."
+    ],
+    [
+     "Menaikkan suhu dan memperkecil volume wadah",
+     "Volume kecil menaikkan tekanan sehingga menggeser ke kiri (0 mol gas)."
+    ],
+    [
+     "Menambah padatan CaCO₃ dan menambah katalis",
+     "Padatan murni dan katalis tidak menggeser kesetimbangan."
+    ],
+    [
+     "Menaikkan suhu dan memperbesar volume wadah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Suhu tinggi menguntungkan reaksi endoterm; volume besar (tekanan rendah) menguntungkan sisi gas CO₂."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Pada proses Kontak 2SO₂(g) + O₂(g) ⇌ 2SO₃(g) (ΔH = −198 kJ), jika suhu reaktor diturunkan dari 600 °C menjadi 450 °C, bagaimana perubahan nilai Kc?",
+   "o": [
+    [
+     "Nilai Kc berkurang karena suhu turun",
+     "Untuk reaksi eksoterm, menurunkan suhu justru menggeser ke kanan dan menaikkan Kc."
+    ],
+    [
+     "Nilai Kc bertambah besar karena reaksi maju bersifat eksoterm",
+     ""
+    ],
+    [
+     "Nilai Kc tetap sama karena komposisi gasnya tetap",
+     "Suhu adalah faktor yang selalu mengubah nilai Kc."
+    ],
+    [
+     "Nilai Kc menjadi nol karena gas SO₂ membeku",
+     "Pada 450 °C semua spesi tetap dalam fase gas."
+    ]
+   ],
+   "a": "B",
+   "e": "Penurunan suhu menggeser reaksi eksoterm ke kanan (produk bertambah), sehingga Kc meningkat."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pengaruh tekanan, volume, dan suhu",
+   "q": "Mengubah tekanan dengan menekan piston pada suhu tetap akan mengubah nilai tetapan kesetimbangan Kc bila Δn_g ≠ 0.",
+   "a": "S",
+   "e": "Perubahan tekanan dapat menggeser posisi setimbang bila Δn_g ≠ 0, tetapi nilai Kc hanya berubah bila suhu berubah."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Peran katalis dan gas inert",
+   "q": "Sebuah pabrik menggunakan katalis V₂O₅ pada sintesis SO₃. Jika waktu mencapai setimbang semula 40 menit tanpa katalis lalu turun menjadi 10 menit dengan katalis, bagaimana perubahan rendemen setimbang SO₃?",
+   "o": [
+    [
+     "Naik menjadi empat kali semula",
+     "Katalis mempercepat laju empat kali, bukan melipatgandakan rendemen."
+    ],
+    [
+     "Naik sedikit sekitar 25%",
+     "Katalis tidak menggeser posisi kesetimbangan sama sekali."
+    ],
+    [
+     "Tetap sama seperti semula (perubahan 0%)",
+     ""
+    ],
+    [
+     "Turun menjadi seperempat karena reaksi berlangsung terlalu singkat",
+     "Rendemen pada setimbang ditentukan oleh termodinamika suhu dan tekanan."
+    ]
+   ],
+   "a": "C",
+   "e": "Katalis menurunkan energi aktivasi reaksi maju dan balik secara sama besar sehingga hasil setimbang tidak berubah."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Peran katalis dan gas inert",
+   "q": "Untuk reaksi H₂(g) + Cl₂(g) ⇌ 2HCl(g) (ΔH = −185 kJ), gas argon (inert) disuntikkan ke dalam wadah bervolume TETAP pada suhu 300 °C. Apa akibatnya terhadap jumlah HCl?",
+   "o": [
+    [
+     "Tetap, karena konsentrasi parsial H₂, Cl₂, dan HCl tidak berubah",
+     ""
+    ],
+    [
+     "Bertambah, karena tekanan total menjadi jauh lebih besar",
+     "Tekanan total memang naik, tetapi volume wadah tetap sehingga molaritas pereaksi tidak berubah."
+    ],
+    [
+     "Berkurang, karena argon mengganggu tumbukan H₂ dan Cl₂",
+     "Argon tidak mengubah Qc maupun Kc."
+    ],
+    [
+     "Nilai Kc turun karena tercampur gas asing",
+     "Kc hanya berubah apabila suhu diubah."
+    ]
+   ],
+   "a": "A",
+   "e": "Gas inert pada volume tetap tidak mengubah posisi kesetimbangan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Data efek perlakuan pada reaksi 2NO₂(g, cokelat) ⇌ N₂O₄(g, tak berwarna) dengan ΔH = −58 kJ. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Saat dicelupkan ke air es, warna cokelat memudar.",
+     ""
+    ],
+    [
+     "Saat piston ditekan pada suhu tetap, warna cokelat akhirnya memudar dibanding sesaat setelah ditekan.",
+     ""
+    ],
+    [
+     "Nilai Kc pada air panas lebih besar daripada di air es.",
+     "Reaksi ke kanan eksoterm, sehingga pemanasan menurunkan Kc."
+    ],
+    [
+     "Menambah katalis memudarkan warna cokelat menjadi bening.",
+     "Katalis tidak mengubah komposisi setimbang NO₂ dan N₂O₄."
+    ],
+    [
+     "Saat dicelupkan ke air panas, warna cokelat makin pekat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Suhu rendah dan tekanan tinggi menggeser ke kanan membentuk N₂O₄ yang tak berwarna."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Bandingkan penyuntikan gas inert (neon) pada reaksi N₂(g) + 3H₂(g) ⇌ 2NH₃(g): (I) pada VOLUME tetap; (II) pada TEKANAN total tetap (piston naik). Pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Pada kondisi I, jumlah mol NH₃ tidak berubah.",
+     ""
+    ],
+    [
+     "Pada kondisi II, kesetimbangan bergeser ke kiri (sisi 4 mol gas).",
+     ""
+    ],
+    [
+     "Pada kondisi I, kesetimbangan bergeser ke kanan karena tekanan total naik.",
+     "Konsentrasi tiap gas pereaksi tidak berubah pada volume tetap."
+    ],
+    [
+     "Pada kondisi II, volume wadah membesar sehingga konsentrasi semua gas turun.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pada tekanan total tetap, gas inert memperbesar volume sehingga efeknya seperti menurunkan tekanan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Pada tabel uji 3 suhu untuk reaksi gas A ⇌ B: 300 K (Kc = 0,2), 400 K (Kc = 1,0), 500 K (Kc = 5,0). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Untuk memperbanyak B secara setimbang, suhu sebaiknya dinaikkan.",
+     ""
+    ],
+    [
+     "Reaksi maju (A → B) bersifat endoterm (ΔH > 0).",
+     ""
+    ],
+    [
+     "Reaksi balik (B → A) bersifat eksoterm (ΔH < 0).",
+     ""
+    ],
+    [
+     "Pada suhu 400 K, konsentrasi A dan B pasti sama-sama nol.",
+     "Kc = 1 artinya [B] = [A] > 0, bukan nol."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Kenaikan suhu memperbesar Kc, tanda pasti bahwa arah maju endoterm."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Dalam reaksi industri Haber-Bosch, suhu dibuat sedang-tinggi (sekitar 450 °C) walaupun suhu rendah memberi rendemen setimbang lebih tinggi, demi mempercepat laju reaksi.",
+   "a": "B",
+   "e": "Suhu terlalu rendah membuat laju amat lambat sehingga pabrik harus berkompromi memakai suhu sedang dan katalis besi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Reaksi P(g) + 2Q(g) ⇌ R(g) bersifat eksoterm. Jika pada kondisi setimbang dilakukan DUA gangguan: volume diperbesar dan suhu dinaikkan, apa arah pergeserannya?",
+   "o": [
+    [
+     "Pasti bergeser ke kanan karena suhu dan volume saling menghilangkan",
+     "Volume besar menggeser ke sisi 3 mol gas (kiri), suhu tinggi menggeser ke endoterm (kiri)."
+    ],
+    [
+     "Pasti bergeser ke kiri karena kedua gangguan mendorong arah yang sama",
+     ""
+    ],
+    [
+     "Tidak dapat ditentukan tanpa mengetahui nilai numerik Kc",
+     "Kedua gangguan searah ke kiri sehingga hasilnya pasti."
+    ],
+    [
+     "Nilai Kc naik akibat volume diperbesar",
+     "Volume tidak mengubah Kc; suhu tinggi menurunkan Kc eksoterm."
+    ]
+   ],
+   "a": "B",
+   "e": "Δn_g = 1 − 3 = −2 (V naik → kiri) dan ΔH < 0 (T naik → kiri). Keduanya kompak ke kiri."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Mengapa pada pembakaran batu kapur di industri pembuatan kapur tohor (CaCO₃(s) ⇌ CaO(s) + CO₂(g), ΔH = +178 kJ), aliran udara terus menerus dialirkan melewati tungku panas?",
+   "o": [
+    [
+     "Untuk mendinginkan tungku agar reaksi berjalan lebih cepat",
+     "Pendinginan justru menggeser reaksi endoterm ke kiri."
+    ],
+    [
+     "Untuk menaikkan tekanan parsial gas CO₂",
+     "Udara yang mengalir menurunkan tekanan parsial CO₂ di sekitar kapur."
+    ],
+    [
+     "Karena udara berperan sebagai katalis padat",
+     "Udara berfungsi menyapu produk gas, bukan sebagai katalis."
+    ],
+    [
+     "Untuk membuang gas CO₂ agar kesetimbangan bergeser ke kanan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pembuangan CO₂ menjaga Qc < Kc sehingga penguraian CaCO₃ berlanjut ke kanan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Peran katalis dan gas inert",
+   "q": "Pada proses Kontak (2SO₂(g) + O₂(g) ⇌ 2SO₃(g), ΔH = −198 kJ), operator menghadapi dilema: pada 250 °C rendemen teori tinggi tetapi laju sangat lambat; pada 700 °C laju sangat cepat tetapi rendemen turun drastis. Jelaskan alasan ilmiah kedua kondisi itu dan cara industri menyelesaikannya.",
+   "a": {
+    "model_answer": "Karena reaksi eksoterm, suhu rendah (250 °C) memperbesar Kc sehingga rendemen teori tinggi, tetapi energi tumbukan partikel kecil sehingga laju amat lambat. Sebaliknya, pada 700 °C laju tinggi namun Kc mengecil drastis sehingga kesetimbangan bergeser ke kiri. Industri memilih suhu kompromi sekitar 450 °C, memakai katalis V₂O₅ untuk mempercepat laju tanpa menurunkan Kc, serta memisahkan produk SO₃.",
+    "rubric": [
+     "Menghubungkan suhu rendah dengan Kc besar namun laju lambat.",
+     "Menghubungkan suhu tinggi dengan laju cepat namun geser ke kiri (eksoterm).",
+     "Menyebut pemakaian suhu sedang sekitar 450 °C sebagai kompromi.",
+     "Menjelaskan peran katalis V₂O₅ yang mempercepat laju tanpa menggeser kesetimbangan."
+    ]
+   },
+   "e": "Rancangan industri selalu menyeimbangkan posisi setimbang (termodinamika) dan laju reaksi (kinetika)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan industri",
+   "q": "Seorang insinyur muda mengusulkan membangun reaktor Haber-Bosch pada tekanan 1.000 atm tanpa katalis agar rendemen tinggi tanpa biaya katalis. Evaluasi terbaik?",
+   "o": [
+    [
+     "Tepat sekali karena katalis jauh lebih mahal daripada kompresor 1.000 atm",
+     "Tekanan ekstrem menuntut dinding baja amat tebal dan energi kompresi raksasa."
+    ],
+    [
+     "Kurang tepat: biaya dan risikonya tinggi, dan tanpa katalis lajunya lambat",
+     ""
+    ],
+    [
+     "Kurang tepat karena tekanan tinggi justru menggeser reaksi Haber-Bosch ke kiri",
+     "Reaksi memiliki Δn_g = −2 sehingga tekanan tinggi menggeser ke kanan."
+    ],
+    [
+     "Kurang tepat karena katalis wajib untuk menaikkan nilai Kc",
+     "Katalis tidak mengubah nilai Kc."
+    ]
+   ],
+   "a": "B",
+   "e": "Industri memakai tekanan sedang-tinggi (sekitar 150–300 atm) ditambah katalis Fe dan suhu ~450 °C."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan industri",
+   "q": "Dalam botol minuman berkarbonasi, seorang siswa mengocok botol dingin lalu membukanya di ruang panas. Ia berkata \"gas berdesis keluar karena suhu panas bertindak sebagai katalis\". Penilaian tepat?",
+   "o": [
+    [
+     "Benar, karena semua bentuk panas adalah katalis kimia",
+     "Panas mengubah posisi kesetimbangan dan nilai Kc, bukan sekadar katalis."
+    ],
+    [
+     "Keliru, suhu panas justru membuat lebih banyak CO₂ larut di dalam air",
+     "Kelarutan gas umumnya turun saat suhu naik."
+    ],
+    [
+     "Keliru: tekanan gas turun dan suhu panas menggeser ke arah gas lepas",
+     ""
+    ],
+    [
+     "Benar, karena membuka tutup menaikkan tekanan di atas permukaan air",
+     "Membuka tutup justru menurunkan tekanan gas ke tekanan udara luar."
+    ]
+   ],
+   "a": "C",
+   "e": "Penurunan tekanan dan kenaikan suhu menggeser kesetimbangan CO₂(g) ⇌ CO₂(aq) eksoterm ke kiri (keluar sebagai gas)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan industri",
+   "q": "Di unit produksi kecil, seorang pekerja mengklaim bahwa mengganti katalis serbuk menjadi bongkahan besar pada suhu sama akan menggeser kesetimbangan ke kanan sehingga hasil produk bertambah. Nilailah klaim itu secara ilmiah.",
+   "a": {
+    "model_answer": "Klaim tersebut keliru dalam dua hal. Pertama, katalis dalam bentuk apa pun (serbuk atau bongkahan) tidak pernah menggeser kesetimbangan maupun menambah hasil produk pada keadaan setimbang; ia hanya mempercepat laju maju dan balik sama besar. Kedua, bongkahan besar memiliki luas permukaan lebih kecil daripada serbuk sehingga laju menuju setimbang justru menjadi lebih lambat, bukan lebih cepat.",
+    "rubric": [
+     "Menolak klaim bahwa katalis menggeser kesetimbangan.",
+     "Menjelaskan katalis mempercepat kedua arah reaksi sama besar.",
+     "Membandingkan luas permukaan serbuk vs bongkahan terhadap laju reaksi.",
+     "Menyimpulkan bongkahan memperlambat tercapainya setimbang tanpa mengubah rendemen."
+    ]
+   },
+   "e": "Katalis dan luas permukaan hanya memengaruhi laju (kinetika), bukan komposisi akhir setimbang."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi klaim dan rancangan industri",
+   "q": "Rancang empat setelan operasional (tekanan, suhu, katalis, dan penanganan produk/umpan) untuk pabrik metanol CO(g) + 2H₂(g) ⇌ CH₃OH(g) yang bersifat eksoterm (ΔH = −91 kJ). Jelaskan alasan tiap setelan berdasarkan asas Le Chatelier dan pertimbangan laju serta biaya.",
+   "a": {
+    "model_answer": "1) Tekanan sedang-tinggi (sekitar 50–100 atm): Δn_g = 1 − 3 = −2, sehingga tekanan tinggi menggeser ke kanan tanpa membuat biaya reaktor melambung ekstrem. 2) Suhu sedang (sekitar 250–300 °C): cukup rendah agar reaksi eksoterm tetap condong ke kanan, tetapi cukup tinggi agar laju reaksi ekonomis. 3) Katalis (Cu/ZnO/Al₂O₃): mempercepat laju maju dan balik tanpa mengubah Kc. 4) Pemisahan produk metanol cair berkala serta resirkulasi gas CO/H₂: menjaga Qc < Kc sehingga reaksi terus bergeser ke kanan.",
+    "rubric": [
+     "Memilih tekanan tinggi atau sedang-tinggi dengan alasan Δn_g = −2.",
+     "Memilih suhu sedang sebagai kompromi antara arah eksoterm dan laju.",
+     "Menyertakan katalis dengan alasan mempercepat laju tanpa menggeser kesetimbangan.",
+     "Menyertakan pengeluaran produk atau kelebihan umpan untuk menjaga Qc < Kc."
+    ]
+   },
+   "e": "Pola kompromi industri berlaku serupa pada hampir semua reaksi sintesis gas eksoterm dengan Δn_g < 0."
+  }
+ ]
+}

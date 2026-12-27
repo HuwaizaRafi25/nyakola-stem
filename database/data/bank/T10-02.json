@@ -140,11 +140,11 @@
           ""
         ],
         [
-          "Lihat warna tombol",
+          "Bandingkan warna tombol di layar",
           "Warna tidak menelusuri data."
         ],
         [
-          "Hapus catatan uji",
+          "Hapus catatan uji yang lama",
           "Bukti lokasi kesalahan hilang."
         ],
         [
@@ -255,7 +255,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Urutan langkah",
       "q": "Target akhir 19 setelah dikali dua lalu ditambah 3. Berapa masukan yang diperlukan?",
       "y": "short",
@@ -285,7 +285,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Urutan langkah",
       "q": "Dari 6, bandingkan tambah 4 lalu kali 3 dengan kali 3 lalu tambah 4. Berapa selisih mutlak?",
       "y": "short",
@@ -1016,7 +1016,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan",
       "q": "Perlu 17 buah. Muat maksimal 4 per perjalanan, terakhir boleh kurang. Berapa perjalanan minimal?",
       "y": "short",
@@ -1046,7 +1046,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan",
       "q": "Mulai 1. Selama kurang dari 13 tambahkan 5. Nilai akhir?",
       "y": "short",
@@ -1076,7 +1076,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan",
       "q": "Penghitung mulai 5, turun satu selama ≥ 1. Berapa nilai setelah berhenti?",
       "y": "short",
@@ -1091,7 +1091,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Perulangan",
       "q": "Dari 0 tambah 2 sampai minimal 9. Berapa selisih hasil terhadap target?",
       "y": "short",

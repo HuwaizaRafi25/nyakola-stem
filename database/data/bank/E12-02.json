@@ -1,0 +1,1618 @@
+{
+ "module": "E12-02",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Beban dasar, puncak, dan faktor beban",
+   "q": "Beban puncak adalah daya tertinggi yang muncul pada satu blok waktu dalam sehari.",
+   "a": "B",
+   "e": "Beban puncak dibaca dari blok dengan daya tertinggi, sedangkan beban dasar dari blok dengan daya terendah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Beban dasar, puncak, dan faktor beban",
+   "q": "Satuan mana yang tepat untuk beban puncak dan energi harian sebuah gedung?",
+   "o": [
+    [
+     "Beban puncak dalam kW, energi harian dalam kWh",
+     ""
+    ],
+    [
+     "Beban puncak dalam kWh, energi harian dalam kW",
+     "Kedua satuan tertukar. kW mengukur daya sesaat, kWh mengukur energi selama selang waktu."
+    ],
+    [
+     "Keduanya dalam kWh karena sama-sama listrik",
+     "Daya sesaat tidak memuat lama waktu, jadi tidak memakai kWh."
+    ],
+    [
+     "Keduanya dalam kW karena diukur pada hari yang sama",
+     "Energi harian adalah daya dikali waktu, jadi satuannya memuat jam."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya menyatakan laju pemakaian (kW). Energi adalah daya dikali lama pemakaian (kWh)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Beban dasar, puncak, dan faktor beban",
+   "q": "Faktor beban sebuah gedung mendekati 1. Apa artinya?",
+   "o": [
+    [
+     "Energi hariannya sekitar 1 kWh",
+     "Faktor beban adalah perbandingan tanpa satuan, bukan besar energi."
+    ],
+    [
+     "Pemakaian dayanya hampir merata sepanjang hari",
+     ""
+    ],
+    [
+     "Daya puncaknya jauh di atas daya rata-ratanya",
+     "Puncak yang jauh di atas rata-rata justru membuat faktor beban kecil."
+    ],
+    [
+     "Gedung itu hanya memakai listrik selama satu jam",
+     "Pemakaian yang menumpuk pada satu jam membuat faktor beban sangat kecil."
+    ]
+   ],
+   "a": "B",
+   "e": "Faktor beban = P rata / P puncak. Nilainya mendekati 1 bila daya rata-rata hampir sama dengan daya puncak."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Beban dasar, puncak, dan faktor beban",
+   "q": "Pilih semua pernyataan yang benar tentang profil beban harian.",
+   "o": [
+    [
+     "Beban dasar adalah daya terendah pada profil itu.",
+     ""
+    ],
+    [
+     "Luas di bawah kurva daya terhadap waktu menyatakan energi.",
+     ""
+    ],
+    [
+     "Faktor beban bisa bernilai 2 bila pemakaiannya besar.",
+     "Daya rata-rata tidak pernah melebihi daya puncak, jadi faktor beban paling besar 1."
+    ],
+    [
+     "Dua profil berbeda bisa memiliki energi harian yang sama.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Energi dibaca dari luas, beban dasar dari titik terendah, dan bentuk profil bisa berbeda meski luasnya sama."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Beban dasar, puncak, dan faktor beban",
+   "q": "Jika energi harian dua gedung sama, daya rata-rata 24 jam keduanya juga sama.",
+   "a": "B",
+   "e": "P rata = E / 24 jam. Energi yang sama dibagi lama yang sama memberi daya rata-rata yang sama, walaupun puncaknya bisa berbeda."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Profil enam blok × 4 jam sebuah madrasah adalah 2, 3, 7, 9, 6, dan 3 kW. Berapa energi hariannya dalam kWh?",
+   "a": {
+    "accepted": [
+     "120",
+     "120 kWh"
+    ],
+    "numeric": 120,
+    "tolerance": 0
+   },
+   "e": "Jumlah daya = 2 + 3 + 7 + 9 + 6 + 3 = 30 kW. Setiap blok berlangsung 4 jam, jadi E = 30 × 4 = 120 kWh."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Sebuah pasar ikan memakai 216 kWh dalam 24 jam. Berapa daya rata-ratanya dalam kW?",
+   "a": {
+    "accepted": [
+     "9",
+     "9 kW"
+    ],
+    "numeric": 9,
+    "tolerance": 0.01
+   },
+   "e": "Daya rata-rata adalah energi dibagi lamanya: P rata = E / t = 216 / 24 = 9 kW."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Daya rata-rata kantor koperasi 4,5 kW dan beban puncaknya 12,5 kW. Berapa faktor bebannya? Tulis dalam bentuk desimal.",
+   "a": {
+    "accepted": [
+     "0,36",
+     "0.36"
+    ],
+    "numeric": 0.36,
+    "tolerance": 0.005
+   },
+   "e": "Faktor beban = P rata / P puncak = 4,5 / 12,5 = 0,36."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Faktor beban sebuah gudang beku 0,60 dan beban puncaknya 20 kW. Berapa energi hariannya dalam kWh?",
+   "a": {
+    "accepted": [
+     "288",
+     "288 kWh"
+    ],
+    "numeric": 288,
+    "tolerance": 0
+   },
+   "e": "P rata = 0,60 × 20 = 12 kW, sehingga E = 12 × 24 = 288 kWh."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Profil tiga blok × 8 jam sebuah masjid adalah 2 kW, 7 kW, dan 3 kW. Berapa energi hariannya?",
+   "o": [
+    [
+     "12 kWh",
+     "Ketiga daya hanya dijumlahkan, belum dikalikan lama tiap blok 8 jam."
+    ],
+    [
+     "168 kWh",
+     "Daya puncak 7 kW dikalikan 24 jam, seolah puncaknya berlangsung sepanjang hari."
+    ],
+    [
+     "96 kWh",
+     ""
+    ],
+    [
+     "48 kWh",
+     "Lama tiap blok dianggap 4 jam, padahal 24 jam dibagi tiga blok adalah 8 jam."
+    ]
+   ],
+   "a": "C",
+   "e": "E = (2 + 7 + 3) × 8 = 12 × 8 = 96 kWh."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Sebuah balai warga memakai 84 kWh per hari dengan beban puncak 14 kW. Berapa faktor bebannya?",
+   "o": [
+    [
+     "4,00",
+     "Pembagiannya terbalik: P puncak 14 kW dibagi P rata 3,5 kW."
+    ],
+    [
+     "6,00",
+     "Energi 84 kWh langsung dibagi daya puncak 14 kW, padahal daya rata-ratanya belum dicari."
+    ],
+    [
+     "0,17",
+     "Daya puncak 14 kW dibagi energi 84 kWh, dua besaran yang tidak sejenis."
+    ],
+    [
+     "0,25",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "P rata = 84 / 24 = 3,5 kW. Faktor beban = 3,5 / 14 = 0,25."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Daya rata-rata sebuah asrama 6 kW dan faktor bebannya 0,40. Berapa beban puncaknya?",
+   "o": [
+    [
+     "15 kW",
+     ""
+    ],
+    [
+     "2,4 kW",
+     "Daya rata-rata dikalikan faktor beban, sehingga puncaknya malah lebih kecil daripada rata-rata."
+    ],
+    [
+     "6,4 kW",
+     "Faktor beban dijumlahkan ke daya rata-rata, padahal hubungannya pembagian."
+    ],
+    [
+     "10 kW",
+     "Pembaginya memakai sisa 1 − 0,40 = 0,60, bukan faktor bebannya."
+    ]
+   ],
+   "a": "A",
+   "e": "Dari faktor beban = P rata / P puncak, diperoleh P puncak = 6 / 0,40 = 15 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi dan faktor beban",
+   "q": "Blok puncak sebuah penjahitan 16 kW, blok tertinggi kedua 11 kW, dan blok sepi 5 kW. Mesin 3 kW dipindah penuh dari blok puncak ke blok sepi yang sama panjang. Berapa beban puncak yang baru?",
+   "o": [
+    [
+     "19 kW",
+     "Daya mesin ditambahkan ke blok puncak, padahal mesin itu dipindah keluar dari blok puncak."
+    ],
+    [
+     "13 kW",
+     ""
+    ],
+    [
+     "16 kW",
+     "Puncak dianggap tidak berubah, padahal 3 kW sudah keluar dari blok itu."
+    ],
+    [
+     "8 kW",
+     "Itu daya blok sepi sesudah menerima mesin (5 + 3), bukan daya blok tertinggi."
+    ]
+   ],
+   "a": "B",
+   "e": "Blok puncak menjadi 16 − 3 = 13 kW, blok sepi menjadi 5 + 3 = 8 kW, dan blok kedua tetap 11 kW. Yang tertinggi 13 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Data harian tiga gedung: P (96 kWh, puncak 8 kW), Q (120 kWh, puncak 20 kW), dan R (144 kWh, puncak 10 kW). Urutan faktor beban dari yang terbesar adalah ...",
+   "o": [
+    [
+     "R, Q, P",
+     "Urutan ini mengikuti energi harian, tanpa membandingkannya dengan daya puncak."
+    ],
+    [
+     "Q, R, P",
+     "Urutan ini mengikuti daya puncak, padahal puncak yang besar justru memperkecil faktor beban."
+    ],
+    [
+     "R, P, Q",
+     ""
+    ],
+    [
+     "Q, P, R",
+     "Ini urutan dari yang terkecil: Q 0,25 lalu P 0,50 lalu R 0,60."
+    ]
+   ],
+   "a": "C",
+   "e": "P: (96/24)/8 = 0,50. Q: (120/24)/20 = 0,25. R: (144/24)/10 = 0,60. Jadi R, P, Q."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Puncak beban sebuah puskesmas terjadi pukul 12.00-16.00. Beban mana yang paling tepat digeser ke pukul 04.00-08.00?",
+   "o": [
+    [
+     "Kulkas penyimpan vaksin 0,3 kW",
+     "Kulkas vaksin harus menyala terus, dan dayanya kecil sehingga puncak nyaris tidak berubah."
+    ],
+    [
+     "Lampu ruang periksa siang 1 kW",
+     "Lampu diperlukan saat pasien diperiksa, jadi waktunya tidak bebas dipindah."
+    ],
+    [
+     "Komputer pendaftaran pasien 0,8 kW",
+     "Pendaftaran berlangsung pada jam layanan, sehingga pemakaiannya tidak bisa menunggu."
+    ],
+    [
+     "Pompa pengisi tandon air 4 kW",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Beban yang baik digeser berdaya besar dan hasilnya bisa disimpan. Air di tandon dapat diisi pagi lalu dipakai siang."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Pengelola gedung menulis: \"Energi harian kami turun 20%, jadi inverter boleh diganti yang 20% lebih kecil.\" Data apa yang wajib diperiksa sebelum menerima kalimat itu?",
+   "o": [
+    [
+     "Beban puncak sesudah penghematan",
+     ""
+    ],
+    [
+     "Tarif listrik per kWh yang baru",
+     "Tarif menentukan biaya, bukan kemampuan inverter menahan daya sesaat."
+    ],
+    [
+     "Jumlah kWh pada bulan sebelumnya",
+     "Data kWh lama tetap tidak menunjukkan daya tertinggi yang harus dilayani."
+    ],
+    [
+     "Luas atap untuk panel surya",
+     "Luas atap berkaitan dengan produksi energi, bukan ukuran inverter untuk beban ini."
+    ]
+   ],
+   "a": "A",
+   "e": "Inverter harus sanggup melayani daya puncak. Energi bisa turun tanpa mengubah puncak, misalnya bila yang dihemat hanya pemakaian malam."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Profil enam blok × 4 jam sebuah sanggar adalah 2, 3, 8, 10, 5, dan 2 kW. Pilih semua kesimpulan yang didukung data.",
+   "o": [
+    [
+     "Faktor beban 0,50.",
+     ""
+    ],
+    [
+     "Energi harian 120 kWh.",
+     ""
+    ],
+    [
+     "Beban dasarnya 5 kW.",
+     "5 kW adalah daya rata-rata. Beban dasar dibaca dari blok terendah, yaitu 2 kW."
+    ],
+    [
+     "Memindahkan 2 kW dari blok keempat ke blok pertama menurunkan puncak menjadi 8 kW.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Jumlah daya 30 kW, jadi E = 30 × 4 = 120 kWh, P rata = 5 kW, dan faktor beban 5/10 = 0,50. Sesudah 2 kW dipindah, blok tertinggi 8 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Sebuah bengkel ingin menurunkan puncak pukul 08.00-12.00 tanpa mengurangi hasil kerja. Pilih semua tindakan yang sesuai.",
+   "o": [
+    [
+     "Mengisi baterai kendaraan listrik pada malam hari.",
+     ""
+    ],
+    [
+     "Menyalakan semua mesin las bersamaan supaya cepat selesai.",
+     "Menyalakan mesin bersamaan menumpuk daya, sehingga puncaknya naik."
+    ],
+    [
+     "Mengganti nama blok puncak di laporan.",
+     "Mengubah nama di laporan tidak mengubah daya yang mengalir."
+    ],
+    [
+     "Menjalankan kompresor pengisi tangki udara sebelum bengkel buka.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Beban yang hasilnya bisa disimpan, seperti muatan baterai dan udara bertekanan, dapat dipindah ke jam sepi."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Sebuah toko berpuncak 9 kW memakai 54 kWh per hari. Toko lain berpuncak 6 kW juga memakai 54 kWh. Faktor beban toko pertama lebih besar.",
+   "a": "S",
+   "e": "P rata keduanya 54/24 = 2,25 kW. Faktor beban toko pertama 2,25/9 = 0,25, sedangkan toko kedua 2,25/6 = 0,375. Toko kedua lebih besar."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Dua kios memakai energi harian sama, 72 kWh. Kios Mawar berpuncak 5 kW dan Kios Melati berpuncak 12 kW. Bandingkan faktor beban keduanya, lalu jelaskan akibatnya pada ukuran inverter.",
+   "a": {
+    "model_answer": "Daya rata-rata keduanya 72 / 24 = 3 kW. Faktor beban Kios Mawar = 3 / 5 = 0,60 dan Kios Melati = 3 / 12 = 0,25. Inverter harus sanggup menahan daya puncak, jadi Kios Melati memerlukan inverter sekurangnya 12 kW, sedangkan Kios Mawar 5 kW. Energi hariannya sama, tetapi ukuran alatnya berbeda.",
+    "rubric": [
+     "Menghitung daya rata-rata 3 kW untuk kedua kios.",
+     "Menghitung faktor beban 0,60 dan 0,25.",
+     "Menyebut inverter dipilih dari daya puncak, bukan dari kWh.",
+     "Menyimpulkan Kios Melati perlu inverter yang lebih besar."
+    ]
+   },
+   "e": "Kunci perbandingannya adalah daya puncak yang dibandingkan dengan daya rata-rata yang sama."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Profil enam blok × 4 jam sebuah sekolah adalah 4, 6, 10, 16, 8, dan 4 kW. Usul 1: geser 4 kW dari blok keempat ke blok pertama. Usul 2: hemat 1 kW di setiap blok. Inverter yang tersedia 12 kW. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Usul 2 memenuhi batas inverter, Usul 1 belum",
+     "Usul 2 masih menyisakan puncak 15 kW, sedangkan Usul 1 menurunkannya menjadi 12 kW."
+    ],
+    [
+     "Usul 1 memenuhi batas inverter, Usul 2 belum",
+     ""
+    ],
+    [
+     "Keduanya memenuhi karena energinya sama-sama turun",
+     "Usul 1 tidak menurunkan energi, dan yang dibatasi inverter adalah daya puncak."
+    ],
+    [
+     "Keduanya belum memenuhi karena puncaknya tetap 16 kW",
+     "Usul 1 mengeluarkan 4 kW dari blok puncak, jadi puncaknya tidak lagi 16 kW."
+    ]
+   ],
+   "a": "B",
+   "e": "Usul 1: profil menjadi 8, 6, 10, 12, 8, 4 dengan puncak 12 kW. Usul 2: puncak 16 − 1 = 15 kW, masih di atas 12 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Sebuah hotel berpuncak 30 kW mengusulkan memindahkan mesin cuci 6 kW dari jam puncak ke pukul 00.00-04.00. Pilih semua hal yang perlu ada supaya usul itu layak diterima.",
+   "o": [
+    [
+     "Daya pukul 00.00-04.00 sesudah ditambah 6 kW tetap di bawah puncak baru.",
+     ""
+    ],
+    [
+     "Cucian masih selesai tepat waktu bagi tamu.",
+     ""
+    ],
+    [
+     "Ada petugas atau pengatur waktu yang menjalankan mesin pada jam itu.",
+     ""
+    ],
+    [
+     "Energi harian hotel harus turun 6 kWh.",
+     "Menggeser beban tidak mengurangi energi. Yang diharapkan turun adalah daya puncaknya."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pergeseran layak bila tidak membuat puncak baru, layanan tetap berjalan, dan ada cara menjalankannya."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Kepala sekolah berkata, \"Tagihan kWh kita kecil, jadi pemutus arus yang sering jatuh pasti rusak.\" Data: energi harian 60 kWh, beban puncak 13 kW, batas daya langganan 10 kW. Nilai pendapat itu dan beri saran.",
+   "a": {
+    "model_answer": "Pendapat itu belum tentu benar. Daya rata-rata sekolah hanya 60 / 24 = 2,5 kW, tetapi puncaknya 13 kW melebihi batas langganan 10 kW, sehingga wajar pemutus arus jatuh pada jam puncak. Tagihan kWh yang kecil tidak menunjukkan daya sesaat. Saran: catat alat yang menyala saat pemutus jatuh, lalu pindahkan sekurangnya 3 kW ke jam sepi sebelum mengganti alat.",
+    "rubric": [
+     "Menghitung daya rata-rata 2,5 kW.",
+     "Membandingkan puncak 13 kW dengan batas 10 kW.",
+     "Menjelaskan kWh kecil tidak menjamin puncak kecil.",
+     "Memberi saran menurunkan puncak sekurangnya 3 kW."
+    ]
+   },
+   "e": "Pemutus arus bereaksi terhadap daya sesaat, sedangkan tagihan dihitung dari energi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai profil dan pergeseran beban",
+   "q": "Rancang jadwal enam blok × 4 jam untuk sebuah asrama. Total energi 192 kWh, beban puncak paling besar 11 kW, dan beban dasar sekurangnya 4 kW. Tulis daya tiap blok, buktikan energinya, hitung faktor bebannya, dan sebutkan satu beban yang kamu geser.",
+   "a": {
+    "model_answer": "Salah satu jadwal: 5, 7, 8, 9, 11, dan 8 kW. Jumlahnya 48 kW, jadi E = 48 × 4 = 192 kWh. Daya terendah 5 kW sudah di atas 4 kW dan puncaknya 11 kW. P rata = 192 / 24 = 8 kW, sehingga faktor beban = 8 / 11 ≈ 0,73. Pompa air dipindah dari blok malam ke blok pagi karena airnya bisa disimpan di tandon. Jadwal lain diterima bila jumlah dayanya 48 kW dan semua batas terpenuhi.",
+    "rubric": [
+     "Menulis enam nilai daya berjumlah 48 kW.",
+     "Semua nilai berada antara 4 kW dan 11 kW.",
+     "Menghitung faktor beban dari 8 kW dibagi puncak pilihannya.",
+     "Menyebut satu beban yang digeser beserta alasannya."
+    ]
+   },
+   "e": "Mulailah dari jumlah daya yang diperlukan, yaitu 192 / 4 = 48 kW, lalu bagi ke enam blok sesuai batas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Neraca daya pada bus",
+   "q": "Pada bus daya, jumlah daya yang masuk harus sama dengan jumlah daya yang keluar setiap saat.",
+   "a": "B",
+   "e": "Bus hanya menghubungkan sumber, baterai, dan beban. Bus tidak menyimpan energi, jadi daya masuk dan keluar harus seimbang."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Neraca daya pada bus",
+   "q": "Baterai sedang diisi. Di sisi mana P chg ditulis pada neraca daya bus?",
+   "o": [
+    [
+     "Sisi daya masuk, bersama P PV",
+     "Saat diisi, baterai mengambil daya dari bus, bukan memberi daya."
+    ],
+    [
+     "Sisi daya masuk, bersama P dis",
+     "P dis adalah daya lepas. Mengisi dan melepas berada di sisi yang berlawanan."
+    ],
+    [
+     "Sisi daya keluar, bersama P beban",
+     ""
+    ],
+    [
+     "Tidak ditulis karena baterai bukan beban",
+     "Daya pengisian tetap diambil dari bus, jadi harus ikut dihitung."
+    ]
+   ],
+   "a": "C",
+   "e": "Pengisian menyerap daya dari bus. Karena itu P PV + P grid + P dis = P beban + P chg."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Neraca daya pada bus",
+   "q": "Mengapa panel surya yang besar belum menjamin beban malam terpenuhi?",
+   "o": [
+    [
+     "Panel surya mengambil daya dari beban pada malam hari",
+     "Pada malam hari panel tidak memasok daya. Panel bukan beban utama gedung."
+    ],
+    [
+     "Energi siang otomatis tersimpan di dalam kabel bus",
+     "Kabel dan bus tidak menyimpan energi untuk dipakai berjam-jam kemudian."
+    ],
+    [
+     "Beban malam selalu lebih besar daripada kapasitas panel",
+     "Walaupun beban malam kecil, panel tetap tidak menghasilkan daya tanpa cahaya matahari."
+    ],
+    [
+     "Produksi panel nol saat malam, jadi perlu simpanan atau sumber lain",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Waktu produksi dan waktu pemakaian berbeda. Baterai atau jaringan luar menjembatani selisih waktu itu."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Neraca daya pada bus",
+   "q": "Pilih semua yang termasuk daya masuk ke bus.",
+   "o": [
+    [
+     "Daya impor dari jaringan luar.",
+     ""
+    ],
+    [
+     "Daya lepas baterai.",
+     ""
+    ],
+    [
+     "Daya pengisian baterai.",
+     "Pengisian mengambil daya dari bus, jadi termasuk daya keluar."
+    ],
+    [
+     "Daya keluaran panel surya.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Sumber dan baterai yang melepas memberi daya ke bus. Beban dan baterai yang diisi mengambil daya dari bus."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Neraca daya pada bus",
+   "q": "Baterai 20 kWh yang sudah penuh tetap boleh diisi 5 kW asalkan mataharinya terik.",
+   "a": "S",
+   "e": "Baterai penuh berada pada SoC 100%, jadi tidak ada ruang tersisa. Surplus harus dipakai beban, dikirim ke jaringan, atau produksinya dibatasi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Panel surya menghasilkan 9 kW, beban 5,5 kW, dan jaringan luar 0 kW. Semua surplus masuk ke baterai. Berapa daya isi baterai dalam kW?",
+   "a": {
+    "accepted": [
+     "3,5",
+     "3.5",
+     "3,5 kW"
+    ],
+    "numeric": 3.5,
+    "tolerance": 0.01
+   },
+   "e": "Surplus adalah daya panel yang tidak dipakai beban: P chg = P PV − P beban = 9 − 5,5 = 3,5 kW."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Malam hari beban klinik 10,5 kW dan baterai melepas 6 kW. Berapa daya yang harus diimpor dari jaringan luar dalam kW?",
+   "a": {
+    "accepted": [
+     "4,5",
+     "4.5",
+     "4,5 kW"
+    ],
+    "numeric": 4.5,
+    "tolerance": 0.01
+   },
+   "e": "Panel surya nol pada malam hari, jadi P grid = P beban − P dis = 10,5 − 6 = 4,5 kW."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Baterai 20 kWh berisi 7 kWh diisi 2,5 kW selama 4 jam tanpa rugi. Berapa persen SoC akhirnya?",
+   "a": {
+    "accepted": [
+     "85",
+     "85%",
+     "85 %"
+    ],
+    "numeric": 85,
+    "tolerance": 0.01
+   },
+   "e": "Energi akhir = 7 + 2,5 × 4 = 17 kWh. SoC = 17 / 20 = 85%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Baterai berisi 22 kWh dan tidak boleh turun di bawah 5 kWh. Daya lepasnya tetap selama 5 jam tanpa rugi. Berapa daya lepas terbesar yang aman dalam kW?",
+   "a": {
+    "accepted": [
+     "3,4",
+     "3.4",
+     "3,4 kW"
+    ],
+    "numeric": 3.4,
+    "tolerance": 0.01
+   },
+   "e": "Energi yang boleh dilepas = 22 − 5 = 17 kWh. P dis = 17 / 5 = 3,4 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Pukul 09.00 panel surya memberi 6 kW, jaringan luar 3 kW, dan beban memakai 5 kW. Berapa daya isi baterai?",
+   "o": [
+    [
+     "4 kW",
+     ""
+    ],
+    [
+     "14 kW",
+     "Ketiga daya dijumlahkan, padahal beban mengambil daya dari bus."
+    ],
+    [
+     "1 kW",
+     "Daya jaringan luar 3 kW tidak ikut dihitung sebagai daya masuk."
+    ],
+    [
+     "2 kW",
+     "Yang dihitung hanya selisih beban dan jaringan (5 − 3), daya panel surya terlewat."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya masuk 6 + 3 = 9 kW. Beban mengambil 5 kW, jadi sisa untuk baterai P chg = 9 − 5 = 4 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Beban sore sebuah pasar 14 kW. Panel surya memberi 3 kW dan jaringan luar dibatasi 5 kW. Berapa daya lepas baterai yang diperlukan?",
+   "o": [
+    [
+     "11 kW",
+     "Bantuan jaringan luar 5 kW belum dikurangkan dari kebutuhan."
+    ],
+    [
+     "6 kW",
+     ""
+    ],
+    [
+     "9 kW",
+     "Bantuan panel surya 3 kW belum dikurangkan dari kebutuhan."
+    ],
+    [
+     "22 kW",
+     "Semua daya dijumlahkan tanpa membedakan sumber dan beban."
+    ]
+   ],
+   "a": "B",
+   "e": "Baterai menutup kekurangan sesudah kedua sumber lain dipakai: P dis = 14 − 3 − 5 = 6 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Baterai 24 kWh berisi 6 kWh diisi 3 kW tanpa rugi. Berapa lama sampai penuh?",
+   "o": [
+    [
+     "8 jam",
+     "Kapasitas penuh 24 kWh dibagi 3 kW, seolah baterainya kosong."
+    ],
+    [
+     "2 jam",
+     "Yang dibagi isi awal 6 kWh, padahal yang dicari adalah ruang kosongnya."
+    ],
+    [
+     "6 jam",
+     ""
+    ],
+    [
+     "10 jam",
+     "Isi awal ditambahkan ke kapasitas (24 + 6), padahal seharusnya dikurangkan."
+    ]
+   ],
+   "a": "C",
+   "e": "Ruang kosong = 24 − 6 = 18 kWh. Waktu = 18 / 3 = 6 jam."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung aliran dan isi baterai",
+   "q": "Baterai 36 kWh berisi 30 kWh dengan batas aman 9 kWh. Baterai melepas 3,5 kW tanpa rugi. Berapa lama sampai batas aman?",
+   "o": [
+    [
+     "8,57 jam",
+     "Seluruh isi 30 kWh dipakai habis, batas aman 9 kWh diabaikan."
+    ],
+    [
+     "10,29 jam",
+     "Yang dibagi kapasitas 36 kWh, bukan energi yang ada di atas batas aman."
+    ],
+    [
+     "2,57 jam",
+     "Yang dibagi justru batas aman 9 kWh, yaitu energi yang harus disisakan."
+    ],
+    [
+     "6 jam",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Energi yang boleh dilepas = 30 − 9 = 21 kWh. Waktu = 21 / 3,5 = 6 jam."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Catatan operator (kW): 10.00 surya 9, beban 6, isi 3, impor 0; 13.00 surya 11, beban 7, isi 5, impor 0; 16.00 surya 4, beban 8, lepas 2, impor 2; 19.00 surya 0, beban 9, lepas 6, impor 3. Catatan jam berapa yang pasti keliru?",
+   "o": [
+    [
+     "Pukul 13.00",
+     ""
+    ],
+    [
+     "Pukul 10.00",
+     "Daya masuk 9 kW sama dengan daya keluar 6 + 3 = 9 kW, jadi catatannya seimbang."
+    ],
+    [
+     "Pukul 16.00",
+     "Daya masuk 4 + 2 + 2 = 8 kW sama dengan beban 8 kW, jadi catatannya seimbang."
+    ],
+    [
+     "Pukul 19.00",
+     "Daya masuk 6 + 3 = 9 kW sama dengan beban 9 kW, jadi catatannya seimbang."
+    ]
+   ],
+   "a": "A",
+   "e": "Pukul 13.00 daya masuk 11 kW, tetapi daya keluar 7 + 5 = 12 kW. Neraca tidak seimbang, jadi ada angka yang salah catat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Pukul 11.00 baterai desa sudah 100% dan surplus surya masih 4 kW. Ekspor ke jaringan tidak diizinkan. Tindakan yang paling bermanfaat adalah ...",
+   "o": [
+    [
+     "Menaikkan daya isi baterai menjadi 8 kW",
+     "Baterai sudah penuh, jadi tidak ada ruang untuk energi tambahan."
+    ],
+    [
+     "Menyalakan pompa pengisi tandon 4 kW sekarang",
+     ""
+    ],
+    [
+     "Mengimpor 4 kW dari jaringan luar",
+     "Impor menambah daya masuk, padahal masalahnya kelebihan daya."
+    ],
+    [
+     "Menunda semua beban sampai malam hari",
+     "Mengurangi beban siang memperbesar surplus yang terbuang."
+    ]
+   ],
+   "a": "B",
+   "e": "Surplus paling baik dipakai langsung oleh beban yang bisa dimajukan waktunya. Air di tandon menjadi simpanan untuk nanti."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Surplus siang 10 kWh dapat diekspor seharga Rp700 per kWh atau disimpan untuk menggantikan impor malam seharga Rp1.800 per kWh. Rugi baterai diabaikan. Berapa keuntungan menyimpan dibandingkan mengekspor?",
+   "o": [
+    [
+     "Rp25.000",
+     "Kedua nilai dijumlahkan, padahal surplus yang sama hanya dapat dipakai untuk satu pilihan."
+    ],
+    [
+     "Rp18.000",
+     "Itu nilai impor malam yang dihemat, belum dikurangi hasil ekspor yang dilepas."
+    ],
+    [
+     "Rp11.000",
+     ""
+    ],
+    [
+     "Rp7.000",
+     "Itu hasil bila surplus diekspor, bukan selisih kedua pilihan."
+    ]
+   ],
+   "a": "C",
+   "e": "Menyimpan menghemat 10 × Rp1.800 = Rp18.000. Mengekspor memberi 10 × Rp700 = Rp7.000. Selisihnya Rp11.000."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Baterai 32 kWh berisi 12 kWh dengan batas aman 8 kWh. Siang diisi 4 kW selama 4 jam, malam dilepas 5 kW selama 4 jam. Rugi diabaikan. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Baterai masih bisa diisi 6 kW selama 4 jam pada siang itu.",
+     "Isi 6 × 4 = 24 kWh membuat energi 36 kWh, melampaui kapasitas 32 kWh."
+    ],
+    [
+     "Melepas 6 kW selama 4 jam akan melanggar batas aman.",
+     ""
+    ],
+    [
+     "Energi akhir 8 kWh, tepat di batas aman.",
+     ""
+    ],
+    [
+     "Energi sore 28 kWh dan belum melampaui kapasitas.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Energi sore = 12 + 16 = 28 kWh. Energi akhir = 28 − 20 = 8 kWh. Bila dilepas 6 kW, energi akhir 4 kWh di bawah batas."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Malam nanti diperkirakan ada beban 9 kW selama 3 jam, sedangkan impor jaringan paling besar 4 kW. Pilih semua data yang perlu untuk memutuskan apakah baterai mencukupi.",
+   "o": [
+    [
+     "Batas SoC minimum baterai.",
+     ""
+    ],
+    [
+     "Warna kabel penghubung baterai.",
+     "Warna kabel tidak mengubah energi yang tersedia maupun yang dibutuhkan."
+    ],
+    [
+     "Energi baterai saat sore.",
+     ""
+    ],
+    [
+     "Kapasitas penuh baterai dalam kWh.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Baterai harus memberi 5 kW selama 3 jam atau 15 kWh di atas batas minimum. Batas dalam kWh dihitung dari kapasitas dan SoC minimum."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Beban malam 7 kW selama 4 jam dapat dipenuhi seluruhnya oleh baterai berisi 34 kWh dengan batas aman 8 kWh bila rugi diabaikan.",
+   "a": "S",
+   "e": "Energi yang boleh dilepas 34 − 8 = 26 kWh, sedangkan kebutuhan 7 × 4 = 28 kWh. Masih kurang 2 kWh."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Siang hari selama 5 jam panel surya memberi 13 kW dan beban 9 kW. Baterai 45 kWh berisi 20 kWh. Tentukan energi baterai pada sore hari bila semua surplus disimpan, lalu jelaskan apakah ada surplus yang terbuang.",
+   "a": {
+    "model_answer": "Surplus = 13 − 9 = 4 kW. Selama 5 jam terkumpul 4 × 5 = 20 kWh, sehingga energi sore = 20 + 20 = 40 kWh. Kapasitas baterai 45 kWh, jadi masih ada ruang 5 kWh dan tidak ada surplus yang terbuang.",
+    "rubric": [
+     "Menghitung surplus 4 kW.",
+     "Menghitung energi tambahan 20 kWh.",
+     "Menghitung energi sore 40 kWh.",
+     "Membandingkan dengan kapasitas 45 kWh dan menyimpulkan tidak ada yang terbuang."
+    ]
+   },
+   "e": "Hitung surplus daya, ubah menjadi energi, lalu bandingkan dengan ruang kosong baterai."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Beban malam 10 kW selama 4 jam. Energi sore 27 kWh, batas aman 6 kWh, impor paling besar 4 kW. Rencana 1: lepas 6 kW, impor 4 kW. Rencana 2: lepas 5 kW, impor 5 kW. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Rencana 1 layak karena impornya tepat pada batas 4 kW",
+     "Melepas 6 kW selama 4 jam menyisakan 27 − 24 = 3 kWh, di bawah batas aman 6 kWh."
+    ],
+    [
+     "Rencana 2 layak karena energi akhirnya masih di atas batas aman",
+     "Energi akhirnya memang 7 kWh, tetapi impor 5 kW melewati batas 4 kW."
+    ],
+    [
+     "Keduanya layak karena jumlah dayanya sama dengan beban",
+     "Neraca yang seimbang belum cukup. Batas impor dan batas aman juga harus dipenuhi."
+    ],
+    [
+     "Keduanya melanggar batas, jadi beban malam perlu dikurangi 1 kW",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rencana 1 melanggar batas aman dan Rencana 2 melanggar batas impor. Bila beban turun menjadi 9 kW, lepas 5 kW dan impor 4 kW memenuhi semuanya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Operator mengusulkan mengisi baterai dari jaringan pada siang hari supaya impor malam berkurang. Pilih semua pertimbangan yang tepat untuk menilai usul itu.",
+   "o": [
+    [
+     "Pastikan ruang kosong baterai masih cukup.",
+     ""
+    ],
+    [
+     "Bandingkan tarif impor siang dan malam.",
+     ""
+    ],
+    [
+     "Perhitungkan energi yang hilang saat mengisi dan melepas.",
+     ""
+    ],
+    [
+     "Anggap baterai menghasilkan energi baru setiap kali diisi.",
+     "Baterai hanya memindahkan waktu pemakaian energi. Baterai tidak menciptakan energi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Mengisi dari jaringan berguna bila selisih tarif atau batas impor malam lebih penting daripada energi yang hilang."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Sebuah balai desa punya dua usul. Usul A: menambah panel surya 6 kW. Usul B: menambah baterai 24 kWh. Saat ini setiap siang ada surplus 24 kWh yang terbuang, dan setiap malam balai mengimpor 20 kWh. Nilai usul mana yang lebih menolong impor malam, beserta satu batasannya.",
+   "a": {
+    "model_answer": "Usul B lebih menolong. Masalahnya bukan kurang produksi, sebab 24 kWh sudah terbuang setiap siang. Menambah panel hanya memperbesar surplus siang dan tetap tidak menghasilkan daya malam. Baterai 24 kWh dapat memindahkan surplus itu ke malam sehingga impor 20 kWh berpeluang tertutup. Batasannya: SoC minimum dan rugi pengisian membuat energi yang sampai ke beban lebih kecil dari 24 kWh. Bila SoC minimum 20%, yang boleh dipakai paling banyak 19,2 kWh, jadi impor belum tentu nol.",
+    "rubric": [
+     "Memilih Usul B.",
+     "Menunjuk surplus 24 kWh yang terbuang sebagai bukti.",
+     "Menjelaskan panel tidak berproduksi pada malam hari.",
+     "Menyebut satu batasan baterai, misalnya SoC minimum atau rugi energi."
+    ]
+   },
+   "e": "Kenali dulu letak masalahnya: produksi kurang atau waktunya tidak cocok."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai dan merancang dispatch",
+   "q": "Rancang dispatch dua periode, masing-masing 4 jam, untuk sebuah pesantren. Siang: surya 14 kW, beban 9 kW. Malam: surya 0, beban 8 kW. Baterai 40 kWh berisi 14 kWh, batas aman 10 kWh, dan impor paling besar 3 kW. Tulis daya tiap sumber, buktikan neracanya, dan periksa energi baterai.",
+   "a": {
+    "model_answer": "Siang: surplus 14 − 9 = 5 kW, semuanya mengisi baterai dan impor 0 kW. Neraca 14 = 9 + 5. Energi sore = 14 + 5 × 4 = 34 kWh, masih di bawah 40 kWh. Malam: lepas 6 kW dan impor 2 kW. Neraca 6 + 2 = 8. Energi akhir = 34 − 6 × 4 = 10 kWh, tepat pada batas aman, dan impor 2 kW di bawah 3 kW. Rancangan lain, misalnya lepas 5 kW dan impor 3 kW, juga diterima.",
+    "rubric": [
+     "Menulis neraca siang yang seimbang.",
+     "Menghitung energi sore dan membandingkannya dengan 40 kWh.",
+     "Menulis neraca malam yang seimbang dengan impor paling besar 3 kW.",
+     "Membuktikan energi akhir sekurangnya 10 kWh."
+    ]
+   },
+   "e": "Ada beberapa rancangan yang benar. Yang dinilai adalah neraca di tiap periode dan semua batasnya."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Prioritas beban dan SoC",
+   "q": "Beban kritis adalah beban yang paling akhir boleh dilepas saat listrik terbatas.",
+   "a": "B",
+   "e": "Beban kritis menyangkut keselamatan dan layanan utama, jadi dipertahankan paling lama."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Prioritas beban dan SoC",
+   "q": "Baterai menunjukkan SoC 35% dengan SoC minimum 20%. Bagian mana yang boleh dipakai saat gangguan?",
+   "o": [
+    [
+     "Hanya 15% di atas batas minimum",
+     ""
+    ],
+    [
+     "Seluruh 35% yang masih tersisa",
+     "Memakai semuanya mengosongkan baterai sampai 0% dan melewati batas aman."
+    ],
+    [
+     "Hanya 20% yang disebut batas minimum",
+     "Bagian 20% itu justru cadangan yang harus disisakan."
+    ],
+    [
+     "Sebanyak 65% yang belum terisi",
+     "Bagian 65% itu ruang kosong, bukan energi yang tersimpan."
+    ]
+   ],
+   "a": "A",
+   "e": "Yang boleh dipakai adalah selisih SoC sekarang dan SoC minimum: 35% − 20% = 15% dari kapasitas."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Prioritas beban dan SoC",
+   "q": "Mengapa waktu otonomi harus dihitung dengan efisiensi inverter?",
+   "o": [
+    [
+     "Inverter menambah energi yang tersimpan di baterai",
+     "Inverter mengubah bentuk listrik dan selalu kehilangan sebagian energi."
+    ],
+    [
+     "Sebagian energi baterai hilang sebagai panas",
+     ""
+    ],
+    [
+     "Efisiensi membuat daya beban berubah menjadi nol",
+     "Daya beban ditentukan alat yang menyala, bukan oleh angka efisiensi."
+    ],
+    [
+     "SoC minimum selalu sama dengan angka efisiensi",
+     "SoC minimum adalah batas isi baterai. Efisiensi adalah perbandingan energi keluar dan masuk."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi berguna = energi tersedia × η. Tanpa η, waktu bertahan akan tampak lebih lama daripada kenyataannya."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Prioritas beban dan SoC",
+   "q": "Pilih semua beban yang wajar digolongkan sebagai beban tunda di sebuah puskesmas saat listrik padam.",
+   "o": [
+    [
+     "Pemanas air untuk ruang istirahat.",
+     ""
+    ],
+    [
+     "Kulkas penyimpan vaksin.",
+     "Suhu vaksin harus terjaga, jadi kulkasnya termasuk beban kritis."
+    ],
+    [
+     "Pendingin ruang rapat yang kosong.",
+     ""
+    ],
+    [
+     "Lampu ruang tindakan darurat.",
+     "Tindakan darurat memerlukan penerangan, jadi lampunya termasuk beban kritis."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Beban tunda dapat dimatikan tanpa mengancam keselamatan atau layanan utama."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Prioritas beban dan SoC",
+   "q": "Melepas sebagian beban menambah energi yang tersimpan di baterai.",
+   "a": "S",
+   "e": "Melepas beban hanya memperkecil daya yang diambil. Energi tersimpan tidak bertambah, tetapi habisnya lebih lama."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Baterai 30 kWh berada pada SoC 80% dengan SoC minimum 30%. Berapa energi tersedia sebelum efisiensi dalam kWh?",
+   "a": {
+    "accepted": [
+     "15",
+     "15 kWh"
+    ],
+    "numeric": 15,
+    "tolerance": 0.01
+   },
+   "e": "E tersedia = (80 − 30)/100 × 30 = 0,50 × 30 = 15 kWh."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Energi tersedia baterai 10 kWh dan efisiensi inverter 90%. Berapa energi berguna yang sampai ke beban dalam kWh?",
+   "a": {
+    "accepted": [
+     "9",
+     "9 kWh"
+    ],
+    "numeric": 9,
+    "tolerance": 0.01
+   },
+   "e": "Inverter meneruskan 90% energi yang masuk: E berguna = 10 × 0,90 = 9 kWh."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Energi berguna 10,5 kWh dipakai beban 3 kW. Berapa waktu otonominya dalam jam?",
+   "a": {
+    "accepted": [
+     "3,5",
+     "3.5",
+     "3,5 jam"
+    ],
+    "numeric": 3.5,
+    "tolerance": 0.01
+   },
+   "e": "Waktu otonomi adalah energi berguna dibagi daya beban: t = 10,5 / 3 = 3,5 jam."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Energi berguna 13 kWh harus cukup untuk 5 jam. Berapa daya beban terbesar yang boleh tersambung dalam kW?",
+   "a": {
+    "accepted": [
+     "2,6",
+     "2.6",
+     "2,6 kW"
+    ],
+    "numeric": 2.6,
+    "tolerance": 0.01
+   },
+   "e": "Energi dibagi lama yang diminta memberi daya terbesar: P = 13 / 5 = 2,6 kW."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Baterai 25 kWh berada pada SoC 60%, SoC minimum 20%, efisiensi 0,90, dan melayani beban 1,5 kW. Berapa waktu otonominya?",
+   "o": [
+    [
+     "9 jam",
+     "SoC minimum diabaikan, sehingga 60% isi baterai dianggap boleh habis."
+    ],
+    [
+     "6,67 jam",
+     "Efisiensi 0,90 belum dikalikan ke energi tersedia."
+    ],
+    [
+     "6 jam",
+     ""
+    ],
+    [
+     "3 jam",
+     "Yang dipakai bagian 20% yang harus disisakan, bukan 40% di atasnya."
+    ]
+   ],
+   "a": "C",
+   "e": "E tersedia = 0,40 × 25 = 10 kWh. E berguna = 10 × 0,90 = 9 kWh. t = 9 / 1,5 = 6 jam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Baterai 40 kWh pada SoC 70% melayani beban 3 kW selama 2 jam dengan efisiensi 0,75. Berapa SoC akhirnya?",
+   "o": [
+    [
+     "55%",
+     "Rugi inverter diabaikan, energi keluar dianggap hanya 6 kWh."
+    ],
+    [
+     "58,75%",
+     "Energi beban dikalikan efisiensi, padahal baterai harus mengeluarkan lebih banyak daripada yang diterima beban."
+    ],
+    [
+     "20%",
+     "Itu besar penurunan SoC, belum dikurangkan dari SoC awal 70%."
+    ],
+    [
+     "50%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Energi beban 3 × 2 = 6 kWh. Energi keluar dari baterai 6 / 0,75 = 8 kWh, atau 20% dari 40 kWh. SoC akhir = 70% − 20% = 50%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Sebuah menara radio memerlukan 2 kW selama 3 jam. Baterainya 50 kWh dengan SoC minimum 20% dan efisiensi 0,80. Berapa SoC paling rendah saat gangguan mulai?",
+   "o": [
+    [
+     "35%",
+     ""
+    ],
+    [
+     "32%",
+     "Efisiensi 0,80 diabaikan, energi keluar dianggap 6 kWh."
+    ],
+    [
+     "15%",
+     "Hanya bagian untuk beban yang dihitung, SoC minimum 20% belum ditambahkan."
+    ],
+    [
+     "29,6%",
+     "Energi beban dikalikan 0,80, padahal seharusnya dibagi 0,80."
+    ]
+   ],
+   "a": "A",
+   "e": "Energi keluar = (2 × 3) / 0,80 = 7,5 kWh atau 15% dari 50 kWh. SoC awal = 20% + 15% = 35%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung energi berguna dan otonomi",
+   "q": "Beban kritis 0,9 kW harus bertahan 8 jam. Efisiensi 0,90, dan baterai hanya boleh dipakai dari SoC 80% sampai 30%. Berapa kapasitas baterai terkecil?",
+   "o": [
+    [
+     "7,2 kWh",
+     "Itu energi yang diterima beban, belum memperhitungkan efisiensi dan rentang SoC."
+    ],
+    [
+     "16 kWh",
+     ""
+    ],
+    [
+     "8 kWh",
+     "Efisiensi sudah dipakai, tetapi rentang SoC 50% belum diperhitungkan."
+    ],
+    [
+     "14,4 kWh",
+     "Rentang SoC sudah dipakai, tetapi efisiensi 0,90 belum diperhitungkan."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi beban 0,9 × 8 = 7,2 kWh. Energi keluar 7,2 / 0,90 = 8 kWh. Rentang yang boleh dipakai 50%, jadi kapasitas 8 / 0,50 = 16 kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Energi berguna klinik 8 kWh dan listrik diperkirakan padam 5 jam. Beban kritis 0,9 kW, penting 0,6 kW, tunda 1,2 kW. Keputusan yang paling tepat adalah ...",
+   "o": [
+    [
+     "Pertahankan semua beban",
+     "Totalnya 2,7 kW, hanya bertahan 8 / 2,7 ≈ 3 jam."
+    ],
+    [
+     "Lepas beban penting, pertahankan beban tunda",
+     "Beban tunda harus dilepas lebih dulu, dan sisa 2,1 kW hanya bertahan 3,8 jam."
+    ],
+    [
+     "Lepas beban tunda, pertahankan kritis dan penting",
+     ""
+    ],
+    [
+     "Lepas beban penting dan tunda",
+     "Kritis dan penting bersama masih bertahan 5,3 jam, jadi beban penting tidak perlu dikorbankan."
+    ]
+   ],
+   "a": "C",
+   "e": "Kritis + penting = 1,5 kW, bertahan 8 / 1,5 ≈ 5,3 jam. Cukup untuk 5 jam, jadi hanya beban tunda yang dilepas."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Catatan SoC saat padam: 18.00 60%, 19.00 52%, 20.00 44%. SoC minimum 20% dan bebannya tetap. Berapa lama lagi sejak pukul 20.00 sampai batas minimum?",
+   "o": [
+    [
+     "5,5 jam",
+     "SoC 44% dianggap boleh habis sampai 0%, padahal batasnya 20%."
+    ],
+    [
+     "7,5 jam",
+     "Perhitungannya memakai SoC pukul 18.00, bukan SoC terakhir, dan batas minimumnya diabaikan."
+    ],
+    [
+     "2,5 jam",
+     "Yang dibagi angka 20% itu sendiri, bukan selisih 44% − 20%."
+    ],
+    [
+     "3 jam",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "SoC turun 8% tiap jam. Sisa di atas batas = 44% − 20% = 24%, jadi waktunya 24 / 8 = 3 jam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Laju turun SoC sebuah posko tiba-tiba menjadi dua kali lipat, padahal daftar beban yang menyala tidak berubah. Pemeriksaan pertama yang paling tepat adalah ...",
+   "o": [
+    [
+     "Mengukur daya tiap jalur untuk mencari beban yang tidak tercatat",
+     ""
+    ],
+    [
+     "Menurunkan SoC minimum menjadi 0% supaya waktunya cukup",
+     "Cara itu tidak menemukan penyebabnya dan membahayakan baterai."
+    ],
+    [
+     "Mengganti kapasitas baterai di lembar catatan",
+     "Mengubah angka catatan tidak mengubah energi yang benar-benar keluar."
+    ],
+    [
+     "Menunggu sampai baterai habis lalu menghitung ulang",
+     "Menunggu membuat beban kritis ikut padam sebelum masalahnya ditemukan."
+    ]
+   ],
+   "a": "A",
+   "e": "Laju turun SoC sebanding dengan daya yang keluar. Bila lajunya naik, periksa beban atau rugi yang belum tercatat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Energi berguna 12,6 kWh. Beban kritis 1,4 kW, penting 1,4 kW, tunda 2,2 kW. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Tanpa beban tunda, sistem bertahan 4,5 jam.",
+     ""
+    ],
+    [
+     "Untuk target 6 jam cukup melepas beban tunda.",
+     "Kritis dan penting bersama hanya bertahan 4,5 jam, kurang dari 6 jam."
+    ],
+    [
+     "Semua beban bersama bertahan sekitar 2,5 jam.",
+     ""
+    ],
+    [
+     "Beban kritis saja bertahan 9 jam.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Semua: 12,6 / 5,0 = 2,52 jam. Tanpa tunda: 12,6 / 2,8 = 4,5 jam. Kritis saja: 12,6 / 1,4 = 9 jam."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Sebuah sekolah punya baterai 20 kWh, SoC 65%, SoC minimum 25%, efisiensi 0,75. Pilih semua langkah hitung yang benar untuk mencari waktu otonomi.",
+   "o": [
+    [
+     "Energi tersedia = 0,40 × 20 = 8 kWh.",
+     ""
+    ],
+    [
+     "Waktu = energi berguna dibagi daya beban yang menyala.",
+     ""
+    ],
+    [
+     "Energi berguna = 8 ÷ 0,75 ≈ 10,7 kWh.",
+     "Membagi dengan efisiensi membuat energi yang sampai ke beban lebih besar daripada yang keluar dari baterai."
+    ],
+    [
+     "Energi berguna = 8 × 0,75 = 6 kWh.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Kurangi SoC minimum lebih dulu, kalikan kapasitas, kalikan efisiensi, lalu bagi dengan daya beban."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Energi berguna 9,6 kWh cukup untuk beban 2,5 kW selama 4 jam.",
+   "a": "S",
+   "e": "Kebutuhan 2,5 × 4 = 10 kWh, lebih besar dari 9,6 kWh. Waktu bertahannya 9,6 / 2,5 = 3,84 jam."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Posko banjir memiliki baterai 80 kWh dengan SoC 45%, SoC minimum 25%, dan efisiensi 0,90. Beban kritis 2 kW, penting 1,6 kW, dan tunda 1,2 kW. Posko harus bertahan 4 jam. Tentukan beban yang dilepas dan buktikan dengan hitungan.",
+   "a": {
+    "model_answer": "E tersedia = (45 − 25)/100 × 80 = 16 kWh. E berguna = 16 × 0,90 = 14,4 kWh. Semua beban 4,8 kW hanya bertahan 14,4 / 4,8 = 3 jam. Tanpa beban tunda, daya 3,6 kW bertahan 14,4 / 3,6 = 4 jam, tepat sesuai target. Jadi yang dilepas hanya beban tunda.",
+    "rubric": [
+     "Menghitung energi berguna 14,4 kWh.",
+     "Menghitung semua beban bertahan 3 jam.",
+     "Menghitung kritis dan penting bertahan 4 jam.",
+     "Memutuskan hanya beban tunda yang dilepas."
+    ]
+   },
+   "e": "Uji mulai dari pilihan yang paling sedikit melepas beban, lalu lanjutkan bila target belum tercapai."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Teknisi mengusulkan mengubah SoC minimum dari 20% menjadi 0% supaya waktu otonomi dari SoC 40% menjadi dua kali lipat. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Hitungannya salah karena SoC minimum tidak memengaruhi otonomi",
+     "Energi tersedia naik dari 20% menjadi 40% kapasitas, jadi otonomi memang dua kali lipat."
+    ],
+    [
+     "Hitungannya benar, tetapi usulnya merusak umur baterai",
+     ""
+    ],
+    [
+     "Usulnya tepat karena baterai dirancang untuk selalu dikosongkan",
+     "Pengosongan penuh berulang mempercepat kerusakan sel dan menghapus cadangan terakhir."
+    ],
+    [
+     "Usulnya tepat asalkan efisiensi inverter juga dianggap 100%",
+     "Mengubah anggapan di hitungan tidak mengurangi rugi inverter yang sebenarnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi tersedia menjadi (40 − 0)% dibanding (40 − 20)%, yaitu dua kali. Namun batas minimum melindungi sel, jadi melepas beban adalah pilihan yang lebih aman."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Dua aturan otomatis diusulkan. Aturan 1: semua beban dilepas saat SoC 25%. Aturan 2: beban tunda dilepas saat jaringan padam, beban penting saat SoC 35%, kritis sampai SoC 20%. Pilih semua alasan yang mendukung Aturan 2.",
+   "o": [
+    [
+     "Urutan pelepasannya mengikuti prioritas layanan.",
+     ""
+    ],
+    [
+     "Beban kritis menyala lebih lama daripada beban lain.",
+     ""
+    ],
+    [
+     "Aturan 2 membuat kapasitas baterai bertambah.",
+     "Kapasitas baterai tetap. Yang berubah hanya daya yang diambil dan urutan pelepasannya."
+    ],
+    [
+     "Daya berkurang sejak awal, jadi SoC turun lebih lambat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pelepasan bertahap menjaga layanan kritis dan memperlambat turunnya SoC tanpa mengubah baterai."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Petugas menulis laporan: \"Baterai 50 kWh, SoC 70%, beban 5 kW, jadi kita aman 7 jam.\" SoC minimum 30% dan efisiensi 0,85. Nilai laporan itu, perbaiki hitungannya, dan beri satu saran.",
+   "a": {
+    "model_answer": "Laporan itu keliru karena memakai seluruh isi 0,70 × 50 = 35 kWh dan membaginya dengan 5 kW. Energi tersedia sebenarnya (70 − 30)/100 × 50 = 20 kWh. Sesudah efisiensi, energi berguna = 20 × 0,85 = 17 kWh, jadi waktunya 17 / 5 = 3,4 jam. Saran: lepas beban tunda. Bila target 7 jam tetap diperlukan, beban harus diturunkan menjadi sekitar 17 / 7 ≈ 2,4 kW.",
+    "rubric": [
+     "Menunjukkan SoC minimum diabaikan.",
+     "Menunjukkan efisiensi diabaikan.",
+     "Menghitung waktu yang benar 3,4 jam.",
+     "Memberi saran mengurangi beban yang dapat dijalankan."
+    ]
+   },
+   "e": "Angka 7 jam berasal dari 35 / 5. Dua koreksi, yaitu SoC minimum dan efisiensi, memangkasnya menjadi 3,4 jam."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Memutuskan pelepasan beban",
+   "q": "Rancang aturan pelepasan beban untuk sebuah puskesmas yang harus melindungi beban kritis 1,2 kW selama 6 jam. Baterai 60 kWh, SoC saat padam 40%, SoC minimum 20%, efisiensi 0,80. Beban lain: penting 1,0 kW dan tunda 1,8 kW. Tulis urutan pelepasan, hitungan pendukung, dan satu tanda yang dipantau petugas.",
+   "a": {
+    "model_answer": "E tersedia = (40 − 20)/100 × 60 = 12 kWh, E berguna = 12 × 0,80 = 9,6 kWh. Kebutuhan kritis 6 jam = 1,2 × 6 = 7,2 kWh, jadi tersisa 2,4 kWh untuk beban lain. Aturan: (1) lepas beban tunda begitu jaringan padam; (2) beban penting 1,0 kW boleh menyala paling lama 2,4 / 1,0 = 2,4 jam, lalu dilepas; (3) beban kritis menyala sampai jam keenam. Petugas memantau SoC tiap jam dan melepas beban penting lebih awal bila SoC turun lebih cepat dari perkiraan. Aturan lain diterima bila energi kritis 7,2 kWh tetap terjamin.",
+    "rubric": [
+     "Menghitung energi berguna 9,6 kWh.",
+     "Menyisihkan 7,2 kWh untuk beban kritis selama 6 jam.",
+     "Menulis urutan: tunda, lalu penting, lalu kritis.",
+     "Menyebut satu tanda yang dipantau, misalnya laju turun SoC."
+    ]
+   },
+   "e": "Amankan dulu energi untuk beban kritis, baru bagikan sisanya."
+  }
+ ]
+}

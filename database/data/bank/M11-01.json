@@ -195,7 +195,7 @@
       "e": "Pada satu perjalanan kursi terisi memiliki satu penumpang.",
       "o": [
         [
-          "Batasi kursi terisi dalam satu perjalanan bernomor unik",
+          "Batasi satu perjalanan",
           ""
         ],
         [
@@ -203,7 +203,7 @@
           "Kursi yang sama dipakai orang berbeda sepanjang hari. Tanpa jadwal, satu nomor kursi tetap punya banyak hasil."
         ],
         [
-          "Tambah penumpang",
+          "Tambah penumpang per kursi",
           "Lebih banyak penumpang membuat satu kursi punya lebih banyak pasangan. Persempit masukannya, bukan memperbanyak hasil."
         ]
       ]
@@ -1007,7 +1007,7 @@
           "Ukuran bilangan tidak berpengaruh, sebab bilangan kecil pun mengalaminya. Cari dua masukan yang menghasilkan bilangan bulat sama."
         ],
         [
-          "1,1 dan 1,2 sama-sama menjadi 1",
+          "1,1 dan 1,2 jadi 1",
           ""
         ]
       ]

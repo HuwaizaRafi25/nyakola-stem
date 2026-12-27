@@ -1,0 +1,1646 @@
+{
+ "module": "E12-03",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Kinematika maju menghitung koordinat ujung efektor (x, y) dari nilai sudut sendi dan panjang batang yang diketahui.",
+   "a": "B",
+   "e": "Benar; kinematika maju memetakan ruang sendi (θ₁, θ₂) menuju ruang kerja (x, y), sedangkan kinematika invers melakukan arah sebaliknya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Pada lengan robot pemilah botol plastik di bengkel SMK, apa perbedaan utama antara kinematika maju dan kinematika invers?",
+   "o": [
+    [
+     "Kinematika maju mencari posisi ujung dari sudut sendi, sedangkan kinematika invers mencari sudut sendi dari posisi target",
+     ""
+    ],
+    [
+     "Kinematika maju hanya bekerja pada lengan beroda, sedangkan kinematika invers hanya untuk derek menara",
+     "Keduanya diterapkan pada lengan bersendi yang sama, hanya arah perhitungan masuk dan keluarannya yang berbeda."
+    ],
+    [
+     "Kinematika maju membutuhkan sensor warna, sedangkan kinematika invers tidak membutuhkan sudut maupun koordinat",
+     "Kedua perhitungan murni menggunakan geometri panjang batang, sudut sendi, dan koordinat posisi."
+    ],
+    [
+     "Kinematika invers selalu menghasilkan tepat satu nilai sudut untuk semua titik di dalam ruang kerja",
+     "Titik di bagian dalam ruang kerja justru umumnya memiliki dua solusi sudut yaitu siku atas dan siku bawah."
+    ]
+   ],
+   "a": "A",
+   "e": "Arah pemetaan maju adalah (θ₁, θ₂) ke (x, y), sedangkan arah pemetaan invers adalah (x, y) ke (θ₁, θ₂)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Jika panjang batang pertama lebih besar daripada batang kedua, sebuah lengan planar dua sendi dapat menyentuh tepat pangkal bahunya sendiri di koordinat (0, 0).",
+   "a": "S",
+   "e": "Salah; ketika kedua batang terlipat rapat berlawanan arah, ujung efektor paling dekat hanya berada pada jarak |L₁ − L₂| lebih dari nol."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Mengapa konfigurasi siku atas dan siku bawah sama-sama mampu menyentuh titik target di tengah ruang kerja?",
+   "o": [
+    [
+     "Karena panjang batang kedua memendek otomatis saat arah tekukan dibalik",
+     "Panjang batang logam bersifat kaku dan tidak berubah saat sendi berputar."
+    ],
+    [
+     "Karena sendi pangkal bahu berpindah ke sisi seberang meja kerja",
+     "Model planar lengan tetap bertumpu pada satu poros pangkal bahu yang diam."
+    ],
+    [
+     "Karena kosinus sudut siku bernilai sama untuk +θ₂ dan −θ₂",
+     ""
+    ],
+    [
+     "Karena koordinat y pada titik target selalu dianggap bernilai nol",
+     "Dua konfigurasi berlaku untuk sembarang titik (x, y) di dalam daerah antara batas dalam dan luar."
+    ]
+   ],
+   "a": "C",
+   "e": "Sifat genap fungsi kosinus cos(−θ₂) = cos(+θ₂) membuat dua tekukan berlawanan tanda tetap memiliki jarak r yang sama ke pangkal bahu."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Apa arti fisik ketika hasil perhitungan invers memberi nilai cos θ₂ tepat sama dengan −1?",
+   "o": [
+    [
+     "Lengan terentang lurus ke arah luar pada jarak maksimum L₁ + L₂",
+     "Rentang lurus maksimum menghasilkan sudut tekuk θ₂ = 0° sehingga cos θ₂ bernilai +1."
+    ],
+    [
+     "Lengan terlipat penuh ke arah dalam pada jarak minimum |L₁ − L₂|",
+     ""
+    ],
+    [
+     "Ujung efektor berada di luar jangkauan meja kerja",
+     "Titik di luar jangkauan menghasilkan nilai cos θ₂ lebih besar dari +1."
+    ],
+    [
+     "Kedua batang lengan membentuk sudut siku-siku 90°",
+     "Sudut tekuk 90° memberi nilai cos θ₂ = 0, bukan −1."
+    ]
+   ],
+   "a": "B",
+   "e": "cos θ₂ = −1 berarti θ₂ = 180°, yaitu kedua batang saling berlawanan arah tepat di batas lubang mati dalam."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan pemilah komponen memiliki L₁ = 15 cm dan L₂ = 10 cm. Jika θ₁ = 0° dan θ₂ = 0° (lurus mendatar), berapa sentimeter koordinat x ujung efektor?",
+   "a": {
+    "accepted": [
+     "25",
+     "25 cm"
+    ],
+    "numeric": 25,
+    "tolerance": 0
+   },
+   "e": "x = 15 cos 0° + 10 cos 0° = 15 + 10 = 25 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan planar memiliki L₁ = 18 cm dan L₂ = 12 cm. Jika θ₁ = 90° dan θ₂ = 0°, berapa sentimeter koordinat y ujung efektor?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 cm"
+    ],
+    "numeric": 30,
+    "tolerance": 0
+   },
+   "e": "y = 18 sin 90° + 12 sin 90° = 18 + 12 = 30 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Pada lengan L₁ = 24 cm dan L₂ = 14 cm, berapakah jari-jari lubang mati dalam (jarak minimum |L₁ − L₂|) dalam sentimeter?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 cm"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "Jangkauan minimum r_min = |24 − 14| = 10 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan dua sendi memiliki L₁ = 25 cm dan L₂ = 25 cm. Untuk menyentuh titik target pada jarak r = 25 cm dari pangkal bahu, berapa nilai cos θ₂ (tulis desimal dengan tanda minus bila negatif)?",
+   "a": {
+    "accepted": [
+     "-0,5",
+     "−0,5",
+     "-0.5",
+     "-0,50",
+     "−0,50"
+    ],
+    "numeric": -0.5,
+    "tolerance": 0.01
+   },
+   "e": "cos θ₂ = (25² − 25² − 25²) / (2 × 25 × 25) = −625 / 1250 = −0,5."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Sebuah lengan pemindah kartu memiliki L₁ = 30 cm dan L₂ = 15 cm. Saat θ₁ = 0° dan θ₂ = 90° relatif terhadap batang pertama, di manakah posisi ujung efektor?",
+   "o": [
+    [
+     "(45 cm, 0 cm)",
+     "Angka 45 cm mengandaikan lengan tetap lurus tanpa tekukan θ₂ = 90°."
+    ],
+    [
+     "(15 cm, 30 cm)",
+     "Proyeksi kedua batang tertukar antara arah mendatar x dan arah tegak y."
+    ],
+    [
+     "(30 cm, 30 cm)",
+     "Panjang batang kedua keliru disalin sama dengan batang pertama sebesar 30 cm."
+    ],
+    [
+     "(30 cm, 15 cm)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "x = 30 cos 0° + 15 cos 90° = 30 cm. y = 30 sin 0° + 15 sin 90° = 15 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan meja lab memiliki L₁ = 40 cm dan L₂ = 30 cm. Target terletak di (0 cm, 50 cm). Berapakah nilai cos θ₂?",
+   "o": [
+    [
+     "0",
+     ""
+    ],
+    [
+     "1",
+     "Penyebut 2 L₁ L₂ terlewat saat melihat r = 50 cm, padahal 50² = 2500 tepat sama dengan 40² + 30²."
+    ],
+    [
+     "0,5",
+     "Jarak r = 50 cm dikira memberi pembilang positif 1200, padahal 2500 − 1600 − 900 = 0."
+    ],
+    [
+     "−0,5",
+     "Tanda pembilang dianggap negatif karena koordinat x bernilai nol."
+    ]
+   ],
+   "a": "A",
+   "e": "r² = 0² + 50² = 2500. L₁² + L₂² = 1600 + 900 = 2500. cos θ₂ = (2500 − 2500) / 2400 = 0 (θ₂ = ±90°)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan robot UMKM pengemasan keripik memakai L₁ = 20 cm dan L₂ = 15 cm. Bila target berada di (24 cm, 32 cm), berapa kuadrat jarak r² yang dimasukkan ke rumus invers?",
+   "o": [
+    [
+     "56 cm²",
+     "Kedua koordinat hanya dijumlahkan langsung (24 + 32) tanpa dikuadratkan terlebih dahulu."
+    ],
+    [
+     "1.024 cm²",
+     "Hanya nilai 32² yang dihitung sementara 24² terlewat dari penjumlahan."
+    ],
+    [
+     "1.600 cm²",
+     ""
+    ],
+    [
+     "448 cm²",
+     "Nilai 24² dikurangkan dari 32² alih-alih dijumlahkan sesuai teorema Pythagoras."
+    ]
+   ],
+   "a": "C",
+   "e": "r² = x² + y² = 24² + 32² = 576 + 1024 = 1.600 cm² (sehingga r = 40 cm, melebihi batas maksimum 35 cm)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Lengan L₁ = 26 cm dan L₂ = 10 cm diarahkan ke (24 cm, 18 cm). Berapa jarak lurus r dan apakah titik tersebut masih di antara batas minimum dan maksimum?",
+   "o": [
+    [
+     "r = 42 cm, di luar batas maksimum 36 cm",
+     "Koordinat 24 dan 18 dijumlahkan menjadi 42 alih-alih dicari akar jumlah kuadratnya."
+    ],
+    [
+     "r = 30 cm, berada di dalam lubang mati 16 cm",
+     "Angka 30 lebih besar daripada 16, sehingga bukan lubang mati."
+    ],
+    [
+     "r = 18 cm, tepat pada batas luar lurus",
+     "Batas luar lurus lengan ini adalah 26 + 10 = 36 cm, bukan 18 cm."
+    ],
+    [
+     "r = 30 cm, di dalam rentang 16–36 cm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "r = √(24² + 18²) = √(576 + 324) = 30 cm. Karena 16 lebih kecil dari 30 dan 30 lebih kecil dari 36, titik terjangkau dengan dua solusi."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Jika program pengendali lengan L₁ = 20 cm dan L₂ = 12 cm menerima nilai cos θ₂ = 1,25, operator cukup mengganti tanda minus pada θ₂ agar target dapat dijangkau.",
+   "a": "S",
+   "e": "Salah; nilai cos θ₂ di luar rentang −1 sampai +1 berarti target berada secara geometris di luar ruang kerja sehingga tidak punya solusi sudut real."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Pilih semua pernyataan yang tepat mengenai ruang kerja lengan planar L₁ = 30 cm dan L₂ = 18 cm.",
+   "o": [
+    [
+     "Titik (48 cm, 0 cm) memiliki dua konfigurasi siku yang terpisah jauh",
+     "Pada batas luar maksimum 48 cm hanya ada satu solusi singular dengan θ₂ = 0°."
+    ],
+    [
+     "Terdapat lubang mati berjari-jari 12 cm di sekeliling pangkal bahu",
+     ""
+    ],
+    [
+     "Jangkauan maksimum tercapai saat kedua batang lurus searah pada radius 48 cm",
+     ""
+    ],
+    [
+     "Titik (30 cm, 0 cm) berada di dalam daerah dua solusi",
+     ""
+    ],
+    [
+     "Titik (6 cm, 8 cm) dapat dijangkau dengan konfigurasi siku bawah",
+     "Jarak titik (6, 8) adalah 10 cm yang lebih kecil dari lubang mati 12 cm."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Batas ruang kerja berada pada 12 cm sampai 48 cm. Titik 30 cm memberi dua solusi, 48 cm singular luar, dan 10 cm di dalam lubang mati."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Sebuah titik target memiliki dua solusi invers pada lengan 2-DOF. Faktor praktis mana yang wajar dipakai untuk memilih antara siku atas dan siku bawah?",
+   "o": [
+    [
+     "Batas sudut maksimum kabel dan mekanik sendi bahu atau siku",
+     ""
+    ],
+    [
+     "Ada tidaknya tiang atau penutup kaca di jalur gerak sendi siku",
+     ""
+    ],
+    [
+     "Menebak secara acak tanpa memeriksa lingkungan di sekitar meja kerja",
+     "Pemilihan konfigurasi harus mempertimbangkan tabrakan dan batas mekanik."
+    ],
+    [
+     "Jarak perpindahan sudut sendi dari posisi lengan sebelumnya agar lebih hemat waktu",
+     ""
+    ],
+    [
+     "Mengubah panjang batang logam dengan cepat selama robot bergerak",
+     "Panjang batang kaku tidak bisa berubah saat robot beroperasi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Dua solusi secara ujung sama persis, jadi pemilihannya ditentukan oleh penghindaran tabrakan, batas sudut sendi, dan efisiensi transisi sudut."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Pada lini perakitan elektronik sekolah, lengan L₁ = 28 cm dan L₂ = 21 cm memiliki batas sudut siku hanya antara −120° sampai +120° (tidak boleh terlipat lebih rapat). Mengapa titik pada jarak r = 10 cm menjadi tidak layak walau lebih besar dari |28 − 21| = 7 cm?",
+   "o": [
+    [
+     "Karena titik 10 cm berada di luar jangkauan maksimum 49 cm",
+     "Nilai 10 cm jauh di bawah 49 cm, bukan melampaui batas luar."
+    ],
+    [
+     "Karena untuk menyentuh r = 10 cm dibutuhkan sudut tekuk siku melebihi batas mekanik 120°",
+     ""
+    ],
+    [
+     "Karena nilai cos θ₂ pada r = 10 cm tepat bernilai nol",
+     "cos θ₂ = (100 − 784 − 441) / 1176 = −0,957, jauh dari nol."
+    ],
+    [
+     "Karena kedua batang harus memiliki panjang sama persis agar boleh menekuk 120°",
+     "Batang berbeda panjang tetap dapat menekuk hingga 120°; batasnya ada pada kemampuan sendi."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada θ₂ = 120° (cos θ₂ = −0,5), jarak minimum mekanik menjadi √(28² + 21² − 28×21) = √637 ≈ 25,2 cm, sehingga r = 10 cm tak boleh dituju."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Ketika ujung lengan L₁ = 30 cm dan L₂ = 20 cm bergerak perlahan menyentuh sebuah papan tepat pada garis lingkaran luar r = 50 cm, perintah gerak sedikit lagi menjauh ke r = 51 cm membuat perangkat lunak berhenti. Apa diagnosis terbaiknya?",
+   "o": [
+    [
+     "Lengan di batas singular luar, tidak ada solusi untuk 51 cm",
+     ""
+    ],
+    [
+     "Motor sendi bahu mengalami pembalikan kabel sensor suhu",
+     "Kegagalan berasal dari geometri ruang kerja, bukan kesalahan sensor suhu."
+    ],
+    [
+     "Sudut θ₂ berayun liar antara −90° dan +90° di jarak 51 cm",
+     "Tidak ada sudut real yang memenuhi jarak lebih dari L₁ + L₂ = 50 cm."
+    ],
+    [
+     "Target 51 cm berada tepat di tengah lubang mati dalam",
+     "Lubang mati berada pada jarak kurang dari 10 cm, bukan 51 cm."
+    ]
+   ],
+   "a": "A",
+   "e": "Di r = 50 cm nilai cos θ₂ = +1. Di r = 51 cm nilai cos θ₂ = (2601 − 1300) / 1200 = 1,084 melampaui domain fungsi arccos."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Periksa kasus mana saja yang merupakan posisi singular pada lengan dua sendi planar L₁ = 22 cm dan L₂ = 14 cm.",
+   "o": [
+    [
+     "Nilai cos θ₂ hasil perhitungan sama dengan 0",
+     "cos θ₂ = 0 berarti θ₂ = ±90° yang memiliki dua solusi jelas."
+    ],
+    [
+     "Target berada pada jarak 25 cm dengan dua tekukan berbeda",
+     "Jarak 25 cm terletak di tengah ruang kerja sehingga bukan batas singular."
+    ],
+    [
+     "Target berada pada jarak 36 cm dari pangkal bahu",
+     ""
+    ],
+    [
+     "Nilai cos θ₂ hasil perhitungan tepat bernilai +1",
+     ""
+    ],
+    [
+     "Target berada pada jarak 8 cm dari pangkal bahu",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Batas singular terjadi saat cos θ₂ = ±1, yaitu pada jarak luar 22 + 14 = 36 cm dan jarak dalam |22 − 14| = 8 cm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Saat melakukan pengujian kinematika maju di laboratorium, besaran apa saja yang harus tercatat agar koordinat (x, y) dapat diverifikasi ulang?",
+   "o": [
+    [
+     "Panjang batang pertama L₁ dan panjang batang kedua L₂",
+     ""
+    ],
+    [
+     "Sudut siku θ₂ relatif terhadap arah batang pertama",
+     ""
+    ],
+    [
+     "Warna cat pelindung rangka besi pada lengan robot",
+     "Warna rangka tidak memengaruhi perhitungan geometri kinematika."
+    ],
+    [
+     "Sudut bahu θ₁ terhadap sumbu mendatar positif",
+     ""
+    ],
+    [
+     "Harga pembelian meja kerja kayu tempat robot dipasang",
+     "Biaya meja tidak masuk dalam persamaan posisi ujung efektor."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Persamaan x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂) dan y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂) membutuhkan L₁, L₂, θ₁, dan θ₂."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Siswa ingin merancang stasiun pengambilan benda di meja persegi agar selalu dihindari dari posisi singular dan lubang mati untuk lengan L₁ = 30 cm, L₂ = 20 cm. Rentang jarak radial manakah yang paling layak dijadikan area meja aktif?",
+   "o": [
+    [
+     "Radius 8 cm sampai 52 cm supaya meja mencakup seluruh ruang kerja seluas mungkin",
+     "Rentang ini memuat lubang mati (8–10 cm) serta area tak terjangkau (50–52 cm)."
+    ],
+    [
+     "Radius 10 cm sampai 50 cm tanpa jarak cadangan dari batas singular",
+     "Menaruh target tepat di 10 cm dan 50 cm memaksa lengan bekerja di posisi singular."
+    ],
+    [
+     "Radius 15 cm sampai 45 cm agar aman dari batas dalam 10 cm maupun batas luar 50 cm",
+     ""
+    ],
+    [
+     "Radius 48 cm sampai 60 cm karena gerak lurus memaksimalkan kecepatan",
+     "Sebagian besar rentang di atas 50 cm berada di luar jangkauan fisik lengan."
+    ]
+   ],
+   "a": "C",
+   "e": "Memberi jarak cadangan 5 cm dari batas dalam (10 cm) dan batas luar (50 cm) menjaga agar semua titik memiliki dua solusi aman tanpa singular."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Sebuah lengan pemilah barang sekolah memiliki L₁ = 25 cm dan L₂ = 15 cm. Jelaskan dengan hitungan mengapa titik target (20 cm, 15 cm) memiliki dua solusi sementara titik (4 cm, 3 cm) tidak terjangkau.",
+   "a": {
+    "model_answer": "Untuk (20 cm, 15 cm): r² = 400 + 225 = 625, sehingga r = 25 cm. cos θ₂ = (625 − 625 − 225) / 750 = −0,30. Karena berada di antara −1 dan +1, terdapat dua solusi yaitu siku atas dan siku bawah. Untuk (4 cm, 3 cm): r² = 16 + 9 = 25, sehingga r = 5 cm. Batas dalam |25 − 15| = 10 cm (cos θ₂ = (25 − 850) / 750 = −1,10), sehingga titik berada di dalam lubang mati dan tak terjangkau.",
+    "rubric": [
+     "Menghitung jarak atau r² kedua titik dengan benar (25 cm dan 5 cm).",
+     "Menghitung nilai cos θ₂ untuk kedua titik menggunakan hukum kosinus (−0,30 dan −1,10).",
+     "Menyimpulkan titik (20, 15) memiliki dua solusi karena cos θ₂ berada di antara −1 dan +1.",
+     "Menyimpulkan titik (4, 3) tak terjangkau karena berada di dalam lubang mati kurang dari 10 cm."
+    ]
+   },
+   "e": "Menilai penerapan rumus kosinus dan penafsiran fisik domain [−1, 1] untuk dua kasus berbeda."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Dua konfigurasi (siku atas dan siku bawah) selalu menyentuh titik target yang sama pada lengan 2-DOF. Berikan analisis kapan memilih salah satu konfigurasi jauh lebih menguntungkan pada meja kerja di bengkel atau UMKM Indonesia.",
+   "a": {
+    "model_answer": "Meskipun ujung efektor mencapai titik (x, y) yang sama, posisi sendi siku berbeda jauh. Pada meja pengemasan keripik atau pemilahan komponen elektronik yang memiliki sekat kaca, tiang lampu, atau tumpukan wadah di sisi atas garis bahu ke target, konfigurasi siku bawah menjaga sendi siku tetap jauh dari rintangan. Selain itu, memilih konfigurasi yang sudut sendinya paling dekat dengan posisi awal sebelumnya menghemat waktu tempuh dan keausan motor.",
+    "rubric": [
+     "Menjelaskan bahwa kedua konfigurasi sama-sama mencapai ujung efektor (x, y) namun posisi sikunya berbeda.",
+     "Memberi contoh nyata rintangan di sisi kerja (sekat, lampu, atau wadah) yang menentukan pilihan siku.",
+     "Menyinggung keuntungan efisiensi gerak atau batas kabel/sudut mekanik sendi.",
+     "Mengaitkan dengan konteks bengkel sekolah atau UMKM secara jelas dan logis."
+    ]
+   },
+   "e": "Menilai kemampuan mengevaluasi solusi ganda invers berdasarkan hambatan ruang dan efisiensi mekanik."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Kinematika lengan robot 2-DOF",
+   "q": "Rancang sebuah prosedur 4 langkah bagi teknisi pemula untuk memverifikasi keamanan koordinat target baru sebelum menjalankannya pada lengan planar dua sendi L₁ dan L₂.",
+   "a": {
+    "model_answer": "Langkah 1: ukur jarak lurus target r = √(x² + y²) dari pangkal bahu. Langkah 2: hitung cos θ₂ = (r² − L₁² − L₂²) / (2 L₁ L₂) dan pastikan berada di selang ketat di antara −1 dan +1 (beri cadangan dari batas singular). Langkah 3: periksa kedua solusi sudut (siku atas dan siku bawah) terhadap batas putaran mekanik sendi serta potensi tabrakan sendi siku dengan benda di meja. Langkah 4: uji lintasan pada simulasi komputer lebih dulu pada kecepatan rendah di bawah pengawasan guru.",
+    "rubric": [
+     "Mencantumkan perhitungan jarak r dari pangkal bahu menuju target.",
+     "Mencantumkan pemeriksaan nilai cos θ₂ agar jauh dari batas singular ±1 dan luar jangkauan.",
+     "Mencantumkan pemeriksaan tabrakan siku dan batas sudut mekanik kedua konfigurasi.",
+     "Mencantumkan uji simulasi kecepatan rendah dan pengawasan guru/prosedur aman."
+    ]
+   },
+   "e": "Menilai sintesis prosedur verifikasi kinematika yang utuh dan aman."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Jarak Manhattan pada peta grid empat arah dihitung dengan menjumlahkan selisih mutlak koordinat mendatar dan selisih mutlak koordinat tegak.",
+   "a": "B",
+   "e": "Benar; d_M = |x₂ − x₁| + |y₂ − y₁| menyatakan jumlah langkah minimum ketika gerak hanya diperbolehkan mendatar atau tegak."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Mengapa jarak Euclidean antara dua petak yang tidak segaris selalu lebih pendek daripada jarak Manhattan-nya?",
+   "o": [
+    [
+     "Karena jarak Euclidean menghitung setiap petak setengah biaya",
+     "Jarak Euclidean adalah besaran panjang geometri murni, bukan pengubah bobot biaya."
+    ],
+    [
+     "Karena jarak Manhattan ikut menghitung penghalang di jalurnya",
+     "Jarak Manhattan dihitung tanpa penghalang sekalipun tetap lebih besar dari garis lurus."
+    ],
+    [
+     "Karena jarak Euclidean mengabaikan selisih posisi pada sumbu y",
+     "Jarak Euclidean memakai selisih x dan selisih y sekaligus."
+    ],
+    [
+     "Karena Euclidean mengikuti garis lurus, Manhattan berbelok di sumbu grid",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada segitiga siku-siku dengan sisi Δx dan Δy, sisi miring √(Δx² + Δy²) selalu lebih pendek dari jumlah dua sisi siku-sikunya Δx + Δy."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Pada peta gudang berpetak, rute dengan jumlah langkah paling sedikit selalu aman meskipun melewati area yang menempel langsung pada dinding rak barang.",
+   "a": "S",
+   "e": "Salah; keselamatan jalur ditentukan oleh syarat jarak bebas penghalang terlebih dahulu, bukan sekadar sedikitnya jumlah langkah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Apa fungsi menambahkan bobot biaya lebih besar pada petak lantai basah atau tanjakan dalam peta perencanaan jalur?",
+   "o": [
+    [
+     "Membuat robot melaju lebih cepat di atas lantai yang basah",
+     "Bobot biaya tinggi justru berfungsi menghindarkan robot dari petak berisiko tersebut."
+    ],
+    [
+     "Mengarahkan algoritma ke rute kering atau datar yang lebih aman",
+     ""
+    ],
+    [
+     "Mengubah lantai basah menjadi rak penghalang permanen tanpa perhitungan",
+     "Petak berbiaya tinggi masih boleh dilalui bila benar-benar tidak ada alternatif lain."
+    ],
+    [
+     "Menghapus keperluan sensor jarak pada bagian depan robot",
+     "Perencanaan jalur peta tetap wajib dipadukan dengan sensor penghindar rintangan."
+    ]
+   ],
+   "a": "B",
+   "e": "Total biaya jalur C = ∑ c_i mendorong robot mencari kompromi antara panjang rute dan kondisi permukaan lantai."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Dalam sistem penyambungan beberapa segmen jalur berurutan, syarat dasar apa yang wajib dipenuhi agar lintasan tidak melompat?",
+   "o": [
+    [
+     "Titik akhir segmen sama persis dengan titik awal berikutnya",
+     ""
+    ],
+    [
+     "Semua segmen wajib memiliki nilai biaya yang sama persis",
+     "Biaya tiap segmen boleh berbeda selama total biayanya masih dalam batas."
+    ],
+    [
+     "Semua segmen wajib bergerak hanya ke arah kanan positif",
+     "Jalur sering perlu berbelok ke atas, bawah, atau kiri untuk menghindari rak."
+    ],
+    [
+     "Titik awal segmen terakhir harus kembali ke titik mulai",
+     "Jalur menuju tujuan berakhir di titik tujuan G, bukan kembali ke titik mulai S."
+    ]
+   ],
+   "a": "A",
+   "e": "Konektivitas berantai memastikan robot berpindah secara kontinu dari satu titik ke titik berikutnya tanpa celah koordinat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Robot pemilah paket di gudang logistik bergerak 4 arah tanpa halangan dari petak (2, 3) ke (7, 6). Berapa petak jarak Manhattan antara kedua titik?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 petak"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "d_M = |7 − 2| + |6 − 3| = 5 + 3 = 8 petak."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Hitung jarak Euclidean (satuan grid) antara titik (0, 0) dan titik (9, 12).",
+   "a": {
+    "accepted": [
+     "15",
+     "15 satuan"
+    ],
+    "numeric": 15,
+    "tolerance": 0
+   },
+   "e": "d_E = √(9² + 12²) = √(81 + 144) = √225 = 15 satuan."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Sebuah lintasan gudang terdiri atas tiga segmen berbiaya 3, 4, dan 5. Berapakah total biaya jalur tersebut?",
+   "a": {
+    "accepted": [
+     "12"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "C = 3 + 4 + 5 = 12."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Jarak pusat robot di petak (4, 4) terhadap sudut rak penghalang di petak (2, 2) dihitung memakai jarak selisih maksimum sumbu (Chebyshev). Berapa satuan grid jarak bebasnya?",
+   "a": {
+    "accepted": [
+     "2",
+     "2 satuan",
+     "2 petak"
+    ],
+    "numeric": 2,
+    "tolerance": 0
+   },
+   "e": "max(|4 − 2|, |4 − 2|) = max(2, 2) = 2 satuan grid."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Robot pengantar obat rumah sakit bergerak 4 arah dari (1, 2) ke (5, 5) dengan biaya 1,5 per petak biasa. Berapakah jarak Manhattan dan total biayanya?",
+   "o": [
+    [
+     "5 petak dan total biaya 7,5",
+     "Angka 5 adalah jarak lurus Euclidean √(4² + 3²), bukan jarak langkah 4 arah."
+    ],
+    [
+     "7 petak dan total biaya 7",
+     "Banyaknya petak belum dikalikan bobot biaya 1,5 per petak."
+    ],
+    [
+     "7 petak dan total biaya 10,5",
+     ""
+    ],
+    [
+     "12 petak dan total biaya 18",
+     "Selisih Δx = 4 dan Δy = 3 dikalikan menjadi 12 alih-alih dijumlahkan."
+    ]
+   ],
+   "a": "C",
+   "e": "d_M = |5 − 1| + |5 − 2| = 4 + 3 = 7 petak. Total biaya C = 7 × 1,5 = 10,5."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Dua titik pada peta gudang adalah A(2, 1) dan B(10, 7). Berapakah selisih antara jarak Manhattan dan jarak Euclidean dari A ke B?",
+   "o": [
+    [
+     "14 satuan grid",
+     "Angka 14 adalah nilai jarak Manhattan saja sebelum dikurangi jarak Euclidean 10."
+    ],
+    [
+     "4 satuan grid",
+     ""
+    ],
+    [
+     "10 satuan grid",
+     "Angka 10 adalah nilai jarak Euclidean saja √(8² + 6²)."
+    ],
+    [
+     "24 satuan grid",
+     "Kedua jarak malah dijumlahkan (14 + 10), bukan dicari selisihnya."
+    ]
+   ],
+   "a": "B",
+   "e": "d_M = |10 − 2| + |7 − 1| = 8 + 6 = 14. d_E = √(64 + 36) = 10. Selisih = 14 − 10 = 4 satuan grid."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Suatu rute melalui 5 petak datar (biaya 1/petak) dan 2 petak berkerikil (biaya 3/petak). Berapa total biaya rute tersebut?",
+   "o": [
+    [
+     "7",
+     "Seluruh 7 petak dianggap berbiaya 1 sehingga tambahan bobot kerikil terlewat."
+    ],
+    [
+     "21",
+     "Ketujuh petak semuanya dikalikan biaya kerikil 3, bukan 5 petak biasa dan 2 kerikil."
+    ],
+    [
+     "9",
+     "Tambahan biaya kerikil hanya dihitung 2 per petak alih-alih 3 per petak."
+    ],
+    [
+     "11",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "C = (5 × 1) + (2 × 3) = 5 + 6 = 11."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Sebuah segmen jalur menghubungkan titik (3, 5) ke (3, 2) sementara rak berada di (1, 3). Berapakah jarak terdekat segmen terhadap rak menurut ukuran selisih maksimum sumbu?",
+   "o": [
+    [
+     "0 satuan grid",
+     "Nilai x segmen adalah 3 sedangkan rak di x = 1, sehingga tidak mungkin bertabrakan."
+    ],
+    [
+     "1 satuan grid",
+     "Jarak tegak dari y = 3 ke y = 3 memang nol, tetapi jarak mendatarnya |3 − 1| = 2."
+    ],
+    [
+     "2 satuan grid",
+     ""
+    ],
+    [
+     "3 satuan grid",
+     "Nilai y ujung segmen 5 dikurangi y rak 2 tidak menunjukkan jarak terdekat ke rak (1, 3)."
+    ]
+   ],
+   "a": "C",
+   "e": "Sepanjang x = 3, jarak mendatar ke rak x = 1 selalu |3 − 1| = 2 satuan, sehingga jarak bebas minimumnya 2 satuan grid."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Jika terdapat dua rak penghalang berdekatan, segmen diagonal dari (0, 2) ke (2, 3) pasti aman asalkan kedua titik ujungnya tidak menimpa pusat rak (2, 2).",
+   "a": "S",
+   "e": "Salah; titik tengah segmen dan titik ujung (2, 3) justru melintas terlalu dekat (jarak 0,75 sampai 1 satuan) dari rak (2, 2)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Pilih semua hal yang wajib diperiksa oleh sistem perencana jalur sebelum menerima sebuah daftar segmen sebagai rute valid.",
+   "o": [
+    [
+     "Semua koordinat tujuan harus selalu bernilai lebih besar dari 10",
+     "Nilai koordinat bergantung pada ukuran peta gudang, tidak ada aturan harus lebih dari 10."
+    ],
+    [
+     "Titik akhir segmen terakhir cocok dengan posisi tujuan G",
+     ""
+    ],
+    [
+     "Setiap pasangan segmen berurutan tersambung tanpa loncatan koordinat",
+     ""
+    ],
+    [
+     "Titik awal segmen pertama cocok dengan posisi mulai S",
+     ""
+    ],
+    [
+     "Total biaya jalur tidak melampaui anggaran yang ditetapkan",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Kelayakan jalur memadukan konektivitas S ke G, tanpa tabrakan/jarak bebas aman, dan total biaya dalam batas."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Sebuah gudang distribusi sayur memakai robot troli. Bandingkan dua jalur dari S ke G: Jalur P memiliki biaya 8 tetapi menyerempet sudut rak pendingin; Jalur Q memiliki biaya 10 dengan jarak bebas 1 petak penyangga penuh. Manakah alasan tepat memilih Jalur Q?",
+   "o": [
+    [
+     "Karena Jalur Q pasti memiliki jarak Euclidean lebih kecil",
+     "Titik mulai dan tujuan sama sehingga jarak Euclidean kedua jalur identik."
+    ],
+    [
+     "Menurunkan risiko benturan dengan rak pendingin dan tumpahnya muatan",
+     ""
+    ],
+    [
+     "Memenuhi prinsip keselamatan terlebih dahulu sebelum efisiensi jarak",
+     ""
+    ],
+    [
+     "Memberi ruang toleransi bila roda troli sedikit selip di lantai dingin",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Tambahan biaya 2 satuan sangat sepadan dibanding risiko kerusakan barang dan penghentian operasi gudang."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Peta gudang berukuran 6 × 5 mewajibkan robot menjaga jarak bebas minimal 2 satuan grid (1 petak penyangga kosong) dari rak di (2, 2). Manakah titik yang masih aman dilalui?",
+   "o": [
+    [
+     "(0, 3)",
+     ""
+    ],
+    [
+     "(1, 2)",
+     "Jarak mendatar ke rak (2, 2) hanya |1 − 2| = 1 satuan, masih berada di zona mepet rak."
+    ],
+    [
+     "(2, 3)",
+     "Jarak tegak ke rak (2, 2) hanya |3 − 2| = 1 satuan, tanpa petak penyangga kosong."
+    ],
+    [
+     "(3, 3)",
+     "Selisih koordinat mendatar dan tegak masing-masing 1 satuan, tepat di sudut mepet rak."
+    ]
+   ],
+   "a": "A",
+   "e": "Titik (0, 3) memiliki selisih mendatar |0 − 2| = 2 dan tegak |3 − 2| = 1, sehingga jarak bebas Chebyshev = 2 satuan (aman)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Tim lomba robotika SMA merangkai tiga segmen: (0, 0) → (0, 3), lalu (0, 3) → (4, 3), lalu (4, 3) → (4, 0). Bila ada tiang di (2, 1), mengapa jalur itu dapat dianggap aman?",
+   "o": [
+    [
+     "Karena panjang segmen mendatarnya hanya 1 satuan",
+     "Panjang segmen dari x = 0 ke x = 4 adalah 4 satuan, bukan 1 satuan."
+    ],
+    [
+     "Karena titik akhir (4, 0) berada tepat di atas posisi tiang (2, 1)",
+     "Titik (4, 0) berjarak 2 satuan ke kanan dan 1 ke bawah dari tiang."
+    ],
+    [
+     "Karena jarak Euclidean dari (0, 0) ke (4, 0) sama dengan nol",
+     "Jarak lurus dari (0, 0) ke (4, 0) adalah 4 satuan, bukan nol."
+    ],
+    [
+     "Karena semua segmen berjarak minimal 2 satuan dari tiang",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Jarak dari garis x = 0 ke (2, 1) = 2; garis y = 3 ke (2, 1) = 2; garis x = 4 ke (2, 1) = 2. Semua terhubung kontinu dan aman."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Amati daftar segmen jalur: S1 (0, 2)→(0, 4), S2 (0, 4)→(2, 4), S3 (2, 4)→(4, 4), S4 (4, 4)→(5, 4), S5 (5, 4)→(5, 2). Pernyataan mana yang benar tentang lintasan ini?",
+   "o": [
+    [
+     "Titik awal lintasan berada di (0, 2) dan berakhir di (5, 2)",
+     ""
+    ],
+    [
+     "Jarak Manhattan dari titik mulai (0, 2) ke tujuan (5, 2) juga bernilai 9",
+     "Jarak Manhattan langsung dari (0, 2) ke (5, 2) hanya 5 satuan, bukan 9."
+    ],
+    [
+     "Total panjang langkah seluruh segmen adalah 9 satuan grid",
+     ""
+    ],
+    [
+     "Setiap titik akhir segmen menyambung persis ke titik awal segmen berikutnya",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Lintasan memutar di y = 4 sehingga total langkah = 2 + 2 + 2 + 1 + 2 = 9, lebih besar 4 langkah dari jarak Manhattan lurus 5."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Kapan sebaiknya sebuah gudang memakai jarak Manhattan alih-alih jarak Euclidean sebagai perkiraan awal jarak tempuh?",
+   "o": [
+    [
+     "Saat robot hanya dapat bergerak empat arah tanpa memotong diagonal",
+     ""
+    ],
+    [
+     "Saat lorong rak membentuk jalur tegak lurus seperti kotak catur",
+     ""
+    ],
+    [
+     "Saat robot bebas terbang lurus melintasi bagian atas rak barang",
+     "Gerak terbang lurus tanpa belok lebih cocok memakai jarak Euclidean."
+    ],
+    [
+     "Saat ingin memperkirakan jumlah langkah minimum pada grid tanpa rintangan",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Jarak Manhattan mencerminkan kendala gerak ortogonal empat arah pada grid gudang."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Seorang siswa mengusulkan jalur robot pemilah melewati genangan air (biaya 5) demi menghemat 1 langkah biasa (biaya 1). Jalur alternatif memutar menambah 2 langkah biasa. Mana evaluasi paling tepat?",
+   "o": [
+    [
+     "Pilih jalur genangan air karena selalu lebih pendek satu petak",
+     "Satu langkah lebih pendek namun menanggung tambahan biaya 5 membuat totalnya lebih mahal."
+    ],
+    [
+     "Pilih jalur memutar karena biayanya lebih rendah 3 satuan dan aman",
+     ""
+    ],
+    [
+     "Keduanya memiliki biaya persis sama sehingga bebas dipilih acak",
+     "Tambahan jalur memutar hanya 2 satuan, sedangkan genangan bernilai 5 satuan."
+    ],
+    [
+     "Hapus seluruh perhitungan biaya agar robot berjalan tanpa rencana",
+     "Perencanaan biaya justru membantu mencegah kerusakan dan pemborosan energi."
+    ]
+   ],
+   "a": "B",
+   "e": "Tambahan biaya memutar (+2) jauh lebih kecil daripada bobot risiko genangan air (+5), sehingga memutar lebih hemat dan aman."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Jelaskan mengapa pada peta grid dengan rak penghalang, jarak Manhattan dan jarak Euclidean dari titik mulai ke tujuan sama-sama tidak dapat langsung dipakai sebagai biaya jalur akhir.",
+   "a": {
+    "model_answer": "Jarak Euclidean hanya mengukur garis lurus tanpa mempedulikan gerak 4 arah maupun keberadaan rak. Jarak Manhattan sudah mengikuti gerak 4 arah tetapi tetap mengabaikan rak penghalang, syarat jarak bebas aman (clearance), dan bobot permukaan lantai seperti tanjakan atau area basah. Oleh sebab itu, keduanya hanya menjadi batas bawah perkiraan awal, sementara biaya akhir harus menjumlahkan seluruh ruas jalur layak yang benar-benar memutari penghalang.",
+    "rubric": [
+     "Menjelaskan keterbatasan jarak Euclidean (garis lurus, abaikan rak dan arah grid).",
+     "Menjelaskan keterbatasan jarak Manhattan (abaikan rak, jarak bebas, dan bobot lantai).",
+     "Menyebut bahwa keduanya berfungsi sebagai perkiraan awal atau batas bawah jarak.",
+     "Menjelaskan cara memperoleh biaya akhir yaitu menjumlahkan bobot tiap ruas jalur yang lolos syarat aman."
+    ]
+   },
+   "e": "Menilai pemahaman konseptual perbedaan metrik jarak ideal dan perencanaan jalur nyata pada grid."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Di sebuah koperasi pengemasan pangan daerah, robot troli memindahkan kardus di antara dua baris rak besi. Susunlah alasan teknis mengapa manajemen harus mengorbankan sedikit waktu tempuh demi menetapkan satu petak penyangga kosong dari rak.",
+   "a": {
+    "model_answer": "Lebar fisik badan troli, muatan kardus yang sedikit menonjol, serta ketidakpastian sensor roda saat berbelok dapat menyebabkan pergeseran beberapa sentimeter. Tanpa petak penyangga kosong, sedikit selip sudah membuat troli menyerempet rak besi sehingga merusak barang, mencederai pekerja di lorong, dan menghentikan operasi. Tambahan beberapa langkah memutar hanya menambah sedikit waktu tempuh tetapi secara nyata meningkatkan keselamatan dan keandalan proses.",
+    "rubric": [
+     "Menyebut faktor lebar badan robot atau tonjolan muatan kardus.",
+     "Menyebut faktor selip roda, radius belok, atau galat bacaan sensor posisi.",
+     "Membandingkan kerugian serempetan/berhenti operasi dengan sedikit tambahan waktu tempuh.",
+     "Menggunakan konteks koperasi atau gudang pangan lokal secara masuk akal."
+    ]
+   },
+   "e": "Menilai kemampuan mengambil keputusan rekayasa antara kecepatan dan jarak bebas aman."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Perencanaan jalur grid dan keselamatan rak",
+   "q": "Rancang aturan penilaian sederhana berbasis grid (minimal tiga kriteria berurutan) untuk memilih satu jalur terbaik di antara tiga kandidat rute robot pemilah paket sekolah.",
+   "a": {
+    "model_answer": "Kriteria 1 (konektivitas dan tabrakan): tolak semua rute yang terputus, tidak mulai di S, tidak berakhir di G, atau memotong petak rak. Kriteria 2 (jarak bebas aman): tolak rute yang memiliki jarak kurang dari batas penyangga minimum terhadap rak atau area pekerja. Kriteria 3 (biaya total minimum): di antara rute yang lolos kriteria 1 dan 2, hitung C = ∑ c_i dengan memasukkan bobot lantai berat, lalu pilih rute dengan nilai C terkecil. Bila masih seri, pilih rute dengan belokan lebih sedikit.",
+    "rubric": [
+     "Menempatkan pemeriksaan konektivitas dari titik mulai ke tujuan dan bebas tabrak sebagai syarat awal.",
+     "Menempatkan syarat jarak bebas penghalang (clearance) sebagai penyaring sebelum efisiensi.",
+     "Menggunakan perhitungan total biaya jalur berbobot C = ∑ c_i untuk memilih rute terbaik.",
+     "Menyertakan aturan pemecah seri yang logis (misal belokan lebih sedikit atau jarak bebas lebih besar)."
+    ]
+   },
+   "e": "Menilai kemampuan merancang algoritma keputusan perencanaan jalur berlapis yang runtut."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Jarak henti aman total adalah penjumlahan jarak selama waktu respons, jarak pengereman, dan jarak cadangan margin.",
+   "a": "B",
+   "e": "Benar; rumus model latihan adalah d_aman = v·t_respons + v²/(2a) + d_margin."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Pada sistem tiga zona kerja bersama manusia dan robot, apa fungsi utama zona kuning (zona lambat)?",
+   "o": [
+    [
+     "Mematikan listrik gedung seluruhnya begitu seseorang berjalan di koridor luar",
+     "Pemutusan darurat penuh terjadi di zona merah atau saat tombol e-stop ditekan, bukan peringatan awal."
+    ],
+    [
+     "Memberi sinyal agar robot mempercepat gerak untuk menyelesaikan tugas lebih dulu",
+     "Mempercepat gerak saat manusia mendekat justru melanggar prinsip keselamatan."
+    ],
+    [
+     "Menurunkan kecepatan robot saat manusia mendekat sehingga jarak henti menyusut",
+     ""
+    ],
+    [
+     "Menonaktifkan rem mekanik supaya lengan robot mudah didorong",
+     "Rem tetap siap bekerja penuh dalam keadaan siaga saat manusia masuk zona kuning."
+    ]
+   ],
+   "a": "C",
+   "e": "Zona kuning menjadi lapis peringatan menengah yang menekan nilai kecepatan v agar suku pengereman v²/(2a) turun drastis."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Jika kecepatan robot diturunkan menjadi setengahnya, maka jarak pengereman v² / (2a) juga hanya berkurang menjadi setengahnya.",
+   "a": "S",
+   "e": "Salah; karena kecepatan dikuadratkan, kecepatan setengah membuat jarak pengereman berkurang menjadi seperempat dari nilai semula."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Komponen manakah yang berperan sebagai sensor hadir pada ruang kerja bersama robot?",
+   "o": [
+    [
+     "Pemindai laser atau tirai cahaya di zona kerja",
+     ""
+    ],
+    [
+     "Motor listrik servo di pangkal lengan robot",
+     "Motor adalah aktuator penggerak lengan, bukan pendeteksi kehadiran manusia."
+    ],
+    [
+     "Rangka besi penyangga meja kerja",
+     "Rangka statik tidak menghasilkan sinyal saat seseorang memasuki zona kerja."
+    ],
+    [
+     "Tombol pemilihan warna lampu ruangan",
+     "Sakelar lampu manual tidak mendeteksi keberadaan orang di sekitar robot."
+    ]
+   ],
+   "a": "A",
+   "e": "Sensor hadir seperti tirai cahaya atau pemindai area mengirimkan sinyal peringatan ke pengendali keselamatan saat zona terpotong."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Mengapa angka kecepatan dan jarak henti pada modul ini disertai peringatan agar tidak menggantikan dokumen standar industri resmi?",
+   "o": [
+    [
+     "Karena rumus fisika gerak lurus berubah saat masuk ke dalam gedung pabrik",
+     "Hukum fisika tetap berlaku, tetapi faktor energi tumbuk, batas gaya, dan sertifikasi perangkat lebih kompleks."
+    ],
+    [
+     "Karena robot pabrik sungguhan tidak memakai rem saat berhenti darurat",
+     "Instalasi robot nyata justru memiliki sistem rem pengaman ganda yang tersertifikasi."
+    ],
+    [
+     "Karena jarak henti di dunia nyata selalu tepat bernilai nol sentimeter",
+     "Tidak ada benda bergerak bermassa yang dapat berhenti seketika pada jarak nol."
+    ],
+    [
+     "Karena banyak faktor nyata hanya dicakup penilaian risiko resmi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Keselamatan nyata menuntut analisis risiko mendalam, perangkat tersertifikasi, dan standar resmi seperti ISO/TS 15066."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah robot bergerak 1,4 m/s dengan waktu respons sensor 0,25 s. Berapa meter jarak yang ditempuh selama waktu respons?",
+   "a": {
+    "accepted": [
+     "0,35",
+     "0,35 m",
+     "0.35"
+    ],
+    "numeric": 0.35,
+    "tolerance": 0.01
+   },
+   "e": "d_respons = v × t_respons = 1,4 × 0,25 = 0,35 m."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah robot bergerak 1,6 m/s lalu mengerem dengan perlambatan tetap 3,2 m/s². Berapa meter jarak pengeremannya saja?",
+   "a": {
+    "accepted": [
+     "0,4",
+     "0,40",
+     "0,4 m",
+     "0,40 m",
+     "0.4"
+    ],
+    "numeric": 0.4,
+    "tolerance": 0.01
+   },
+   "e": "d_rem = v² / (2a) = 2,56 / (2 × 3,2) = 2,56 / 6,4 = 0,40 m."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Hitung jarak henti aman d_aman (dalam cm) bila v = 1,0 m/s, t_respons = 0,20 s, a = 5,0 m/s², dan d_margin = 0,20 m.",
+   "a": {
+    "accepted": [
+     "50",
+     "50 cm"
+    ],
+    "numeric": 50,
+    "tolerance": 0
+   },
+   "e": "d_aman = 0,20 + 1/(10) + 0,20 = 0,50 m = 50 cm."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Radius sensor ruang kerja bersama adalah 0,85 m. Jika jarak henti robot terhitung 0,72 m, berapa sentimeter sisa ruang cadangan di antara titik henti dan batas sensor?",
+   "a": {
+    "accepted": [
+     "13",
+     "13 cm"
+    ],
+    "numeric": 13,
+    "tolerance": 0
+   },
+   "e": "Sisa cadangan = 0,85 m − 0,72 m = 0,13 m = 13 cm."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Hitung d_aman untuk model latihan dengan v = 1,0 m/s, t_respons = 0,30 s, a = 2,5 m/s², dan d_margin = 0,20 m.",
+   "o": [
+    [
+     "0,50 m",
+     "Cadangan d_margin 0,20 m terlewat sehingga hanya menjumlahkan d_respons dan d_rem."
+    ],
+    [
+     "0,70 m",
+     ""
+    ],
+    [
+     "0,90 m",
+     "Faktor pembagi 2 pada rumus pengereman lupa dipakai sehingga d_rem dihitung 0,40 m bukan 0,20 m."
+    ],
+    [
+     "0,30 m",
+     "Hanya menghitung jarak selama waktu respons saja tanpa pengereman dan margin."
+    ]
+   ],
+   "a": "B",
+   "e": "d_aman = 1,0 × 0,30 + 1,0² / (2 × 2,5) + 0,20 = 0,30 + 0,20 + 0,20 = 0,70 m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah robot pemilah bergerak 1,8 m/s dengan a = 4,0 m/s². Berapa jarak pengeremannya saja (suku v² / 2a)?",
+   "o": [
+    [
+     "0,810 m",
+     "Pembagi 2 pada rumus 2a tidak dimasukkan sehingga hasilnya dua kali lipat terlalu besar."
+    ],
+    [
+     "0,225 m",
+     "Kecepatan 1,8 lupa dikuadratkan sehingga hanya menghitung 1,8 / 8 = 0,225 m."
+    ],
+    [
+     "0,405 m",
+     ""
+    ],
+    [
+     "0,900 m",
+     "Kecepatan 1,8 hanya dibagi dua alih-alih dikuadratkan dan dibagi 2a."
+    ]
+   ],
+   "a": "C",
+   "e": "d_rem = 1,8² / (2 × 4,0) = 3,24 / 8,0 = 0,405 m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Jika waktu respons sensor meningkat dari 0,15 s menjadi 0,35 s pada kecepatan tetap v = 1,5 m/s, berapa tambahan jarak henti yang muncul?",
+   "o": [
+    [
+     "0,30 m",
+     ""
+    ],
+    [
+     "0,20 m",
+     "Hanya menghitung selisih waktu 0,35 − 0,15 tanpa mengalikannya dengan kecepatan 1,5 m/s."
+    ],
+    [
+     "0,525 m",
+     "Nilai tersebut adalah seluruh jarak respons baru (1,5 × 0,35), bukan tambahannya saja."
+    ],
+    [
+     "0,15 m",
+     "Hasil kali 1,5 × 0,20 masih dibagi dua padahal gerak selama waktu respons berlangsung pada kecepatan tetap."
+    ]
+   ],
+   "a": "A",
+   "e": "Tambahan Δd = v × Δt = 1,5 × (0,35 − 0,15) = 1,5 × 0,20 = 0,30 m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Pada batas radius deteksi R = 0,80 m, t_respons = 0,20 s, d_margin = 0,20 m, dan a = 2,0 m/s², bagaimana status jarak henti pada kecepatan v = 1,2 m/s?",
+   "o": [
+    [
+     "Tidak aman karena jarak henti 1,16 m melebihi batas sangat jauh",
+     "Suku pengereman adalah 1,44 / 4 = 0,36 m, bukan 0,72 m."
+    ],
+    [
+     "Tepat menyentuh batas (0,80 m) tanpa menyisakan ruang cadangan tambahan",
+     ""
+    ],
+    [
+     "Sangat aman karena jarak henti hanya 0,44 m",
+     "Suku pengereman 0,36 m belum dijumlahkan sehingga terlalu kecil."
+    ],
+    [
+     "Gagal hitung karena kecepatan 1,2 m/s lebih kecil dari perlambatan 2,0 m/s²",
+     "Perbandingan besaran kecepatan dan perlambatan memiliki satuan berbeda dan sah dihitung."
+    ]
+   ],
+   "a": "B",
+   "e": "d_aman = 1,2 × 0,20 + 1,44 / 4 + 0,20 = 0,24 + 0,36 + 0,20 = 0,80 m (tepat menempel batas R = 0,80 m)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Menaikkan kemampuan perlambatan rem a hingga sangat ekstrem selalu aman bagi semua jenis robot tanpa dampak terhadap kekuatan rangka atau muatan.",
+   "a": "S",
+   "e": "Salah; perlambatan terlalu tinggi menghasilkan gaya kejut besar yang dapat merusak rangka, sendi, atau melempar muatan dari penjepit."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Pilih semua tindakan yang secara langsung memperkecil jarak henti aman d_aman pada model keselamatan robot.",
+   "o": [
+    [
+     "Menambah panjang lengan robot dua kali lipat tanpa mengubah rem",
+     "Menambah panjang lengan justru menaikkan kecepatan ujung dan inersia gerak."
+    ],
+    [
+     "Mempercepat waktu respons sensor dan pengendali rem",
+     ""
+    ],
+    [
+     "Meningkatkan kemampuan perlambatan rem dalam batas aman rangka",
+     ""
+    ],
+    [
+     "Mengurangi ketebalan kabel listrik tanpa memedulikan sinyal sensor",
+     "Ketebalan kabel daya tidak mengecilkan waktu respons maupun jarak pengereman."
+    ],
+    [
+     "Menurunkan kecepatan kerja robot saat manusia berada di dekatnya",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Rumus d_aman = v·t_respons + v²/(2a) + d_margin mengecil bila v turun, t_respons turun, atau a naik."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah bengkel SMK memiliki keterbatasan ruang sehingga radius sensor hadir tidak boleh melebihi 0,75 m. Apabila d_aman terhitung 0,82 m, solusi teknis mana yang masuk akal untuk dievaluasi?",
+   "o": [
+    [
+     "Mengganti sensor dengan model yang memiliki waktu respons lebih cepat",
+     ""
+    ],
+    [
+     "Menghapus suku d_margin dari lembar perhitungan supaya angkanya turun",
+     "Menghapus margin tidak memperpendek jarak henti fisik dan justru menipu laporan keamanan."
+    ],
+    [
+     "Menurunkan kecepatan kerja robot di area bersama",
+     ""
+    ],
+    [
+     "Meningkatkan kemampuan pengereman rem bila rangka masih kuat",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Keselamatan harus diperbaiki pada parameter fisiknya (v, t_respons, atau a), bukan dengan memanipulasi angka perhitungan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Pada uji dua sensor di kecepatan v = 1,4 m/s (a = 4,0 m/s², d_margin = 0,25 m), Sensor X bertipe lambat (t_respons = 0,30 s) sedangkan Sensor Y bertipe cepat (t_respons = 0,15 s). Berapakah perbedaan jarak henti total antara keduanya?",
+   "o": [
+    [
+     "Sensor Y berhenti 0,15 m lebih dekat daripada Sensor X",
+     "Selisih waktu 0,15 s belum dikalikan kecepatan 1,4 m/s."
+    ],
+    [
+     "Sensor X berhenti 0,21 m lebih dekat daripada Sensor Y",
+     "Arah perbandingannya terbalik; sensor lebih lambat justru meluncur lebih jauh."
+    ],
+    [
+     "Keduanya berhenti di titik yang sama karena rem a sama besar",
+     "Waktu tunda sebelum rem aktif tetap menambah jarak tempuh sebesar v × t_respons."
+    ],
+    [
+     "Sensor Y berhenti 0,21 m lebih dekat daripada Sensor X",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Δd = v × (0,30 − 0,15) = 1,4 × 0,15 = 0,21 m lebih pendek pada Sensor Y."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah meja perakitan elektronik memakai v = 1,2 m/s, t_respons = 0,20 s, a = 4,0 m/s², dan d_margin = 0,28 m. Bila suatu saat rem aus sehingga perlambatannya turun menjadi separuh (2,0 m/s²), apa akibatnya pada d_aman?",
+   "o": [
+    [
+     "Jarak henti tetap 0,70 m karena kecepatan dan sensor tidak berubah",
+     "Turunnya perlambatan rem langsung menggandakan suku pengereman v² / (2a)."
+    ],
+    [
+     "Jarak henti naik menjadi 0,88 m sehingga melampaui radius sensor",
+     ""
+    ],
+    [
+     "Jarak henti turun menjadi 0,61 m karena rem bekerja lebih halus",
+     "Rem yang melemah justru membutuhkan jarak lebih panjang untuk menghentikan robot."
+    ],
+    [
+     "Jarak henti naik menjadi 1,40 m tepat dua kali lipat totalnya",
+     "Hanya suku pengereman (0,18 → 0,36 m) yang berlipat dua, bukan jarak respons atau margin."
+    ]
+   ],
+   "a": "B",
+   "e": "Awal: 0,24 + 0,18 + 0,28 = 0,70 m. Saat a = 2,0: 0,24 + 0,36 + 0,28 = 0,88 m (naik 0,18 m)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Apa saja alasan penting tetap mencantumkan cadangan jarak aman d_margin di dalam rumus keselamatan manusia dan robot?",
+   "o": [
+    [
+     "Menampung keterlambatan kecil jaringan komunikasi atau keausan rem",
+     ""
+    ],
+    [
+     "Mengantisipasi variasi beban benda yang sedang dibawa ujung robot",
+     ""
+    ],
+    [
+     "Sebagai angka acak untuk membuat ruangan kerja terasa jauh lebih sempit",
+     "d_margin ditetapkan berdasarkan ketidakpastian nyata, bukan angka acak."
+    ],
+    [
+     "Memberi batas gerak tambahan terhadap gerak refleks tubuh manusia",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "d_margin berfungsi sebagai jaring pengaman terhadap ketidakpastian perangkat, beban, dan gerakan manusia."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Periksa tindakan operator yang tepat ketika lampu peringatan tombol henti darurat (e-stop) aktif di ruang kerja bersama.",
+   "o": [
+    [
+     "Memeriksa penyebab penghentian dan melapor kepada guru atau teknisi berwenang",
+     ""
+    ],
+    [
+     "Menjalankan ulang pada mode uji pelan setelah area dinyatakan aman",
+     ""
+    ],
+    [
+     "Menahan tombol reset terus-menerus agar robot segera bekerja normal kembali",
+     "Memaksa restart tanpa memeriksa penyebab dapat memicu kecelakaan ulang."
+    ],
+    [
+     "Memastikan seluruh bagian tubuh manusia keluar dari zona berbahaya terlebih dahulu",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Prosedur e-stop menuntut pengecekan sumber bahaya sebelum sistem boleh diaktifkan kembali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Sebuah UMKM ingin memasang lengan robot pemindah kardus di samping meja pekerja dengan batas ruang sempit 0,75 m. Rancangan awal (v = 1,5 m/s, a = 4,0 m/s², t_respons = 0,20 s, d_margin = 0,28 m) memberi d_aman = 0,86 m. Usulan manakah yang paling seimbang untuk memenuhi batas ruang sekaligus menjaga keselamatan?",
+   "o": [
+    [
+     "Memaksa memperluas batas ruang dengan membongkar dinding sambil menaikkan kecepatan",
+     "Menaikkan kecepatan memperbesar risiko tumbuk dan menambah biaya bangunan besar."
+    ],
+    [
+     "Mematikan sensor hadir agar robot tidak pernah berhenti saat pekerja melintas",
+     "Menghilangkan sensor sangat membahayakan keselamatan pekerja manusia."
+    ],
+    [
+     "Menurunkan kecepatan ke 1,2 m/s sehingga d_aman turun menjadi 0,70 m di dalam batas 0,75 m",
+     ""
+    ],
+    [
+     "Menghapus cadangan d_margin 0,28 m sehingga angkanya tampak menjadi 0,58 m",
+     "Menghapus margin di atas kertas tidak mengubah jarak henti fisik yang berbahaya."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada v = 1,2 m/s: d_aman = 0,24 + 0,18 + 0,28 = 0,70 m, aman di dalam radius 0,75 m tanpa mengorbankan margin maupun sensor."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Mengapa pada pengujian keselamatan manusia dan robot, mengurangi kecepatan gerak menjadi lebih efektif untuk memangkas jarak pengereman dibandingkan sekadar memperbesar perlambatan rem sedikit?",
+   "a": {
+    "model_answer": "Pada rumus d_rem = v² / (2a), kecepatan berada dalam pangkat dua sedangkan perlambatan hanya berpangkat satu di penyebut. Menurunkan kecepatan sebesar setengah langsung memangkas jarak pengereman menjadi seperempatnya sekaligus ikut menurunkan jarak respons v·t_respons menjadi setengahnya. Sebaliknya, menaikkan perlambatan rem terus-menerus terbatas oleh kekuatan rangka, cengkeraman beban, dan kenyamanan gerak sehingga tidak dapat diperbesar tanpa batas.",
+    "rubric": [
+     "Menjelaskan peran kuadrat kecepatan v² terhadap perlambatan pangkat satu a.",
+     "Menyebut bahwa menurunkan v juga ikut memperpendek suku jarak respons v·t_respons.",
+     "Menjelaskan keterbatasan fisik memperbesar perlambatan rem (gaya kejut, rangka, atau beban lepas).",
+     "Menyimpulkan alasan rekayasa mengapa pembatasan kecepatan di zona kuning sangat efektif."
+    ]
+   },
+   "e": "Menilai kemampuan menganalisis sensitivitas kuadrat pada rumus keselamatan henti robot."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Jelaskan bagaimana sistem tiga zona (aman, lambat, henti darurat) membantu pabrik logistik di Indonesia menjaga produktivitas sekaligus melindungi operator manusia.",
+   "a": {
+    "model_answer": "Jika robot hanya memakai satu batas henti darurat besar, setiap pekerja yang lewat di dekat jalur langsung menghentikan seluruh produksi sehingga pekerjaan melambat. Dengan membagi tiga zona, robot tetap bekerja pada kecepatan nominal di zona hijau saat tidak ada orang. Saat operator mendekat ke zona kuning, kecepatan diturunkan sehingga jarak henti menyusut tanpa menghentikan kerja sama sekali. Zona merah (e-stop) tetap siaga untuk menghentikan penuh robot sebelum terjadi kontak.",
+    "rubric": [
+     "Menjelaskan kelemahan bila hanya menggunakan satu zona henti darurat besar (sering berhenti).",
+     "Menjelaskan peran zona hijau untuk menjaga kecepatan produksi saat area bebas manusia.",
+     "Menjelaskan peran zona kuning menurunkan kecepatan agar jarak henti menyusut sebelum berhenti penuh.",
+     "Menjelaskan peran zona merah sebagai pengaman akhir sebelum terjadi kontak fisik dengan operator."
+    ]
+   },
+   "e": "Menilai kemampuan mengaitkan model zona keselamatan dengan kebutuhan operasional industri lokal."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Keselamatan manusia dan robot kolaboratif",
+   "q": "Rancang daftar periksa keselamatan 4 poin untuk uji coba prototipe robot lengan sederhana bersama siswa di ruang kelas atau bengkel SMK.",
+   "a": {
+    "model_answer": "Poin 1: hitung jarak henti aman model latihan (d_aman = v·t_respons + v²/(2a) + d_margin) dan pastikan lebih kecil dari batas meja pengaman yang diberi pita penanda tiga zona. Poin 2: uji fungsi tombol henti darurat (e-stop) serta sensor hadir sebelum mode otomatis dijalankan. Poin 3: pastikan catu daya bertegangan aman, kabel tidak menjerat sendi, dan tidak ada siswa di dalam zona merah saat lengan bergerak. Poin 4: lakukan seluruh uji di bawah pengawasan guru serta catat bahwa model kelas bukan pengganti standar industri resmi (ISO/TS 15066).",
+    "rubric": [
+     "Mencantumkan perhitungan jarak henti aman dan penandaan batas zona kerja.",
+     "Mencantumkan pengujian tombol e-stop dan sensor sebelum operasi otomatis.",
+     "Mencantumkan pengamanan kelistrikan/kabel dan larangan berada di zona merah saat bergerak.",
+     "Mencantumkan pengawasan guru serta catatan batas model latihan dibanding standar resmi."
+    ]
+   },
+   "e": "Menilai sintesis protokol keselamatan kerja bengkel berbasis teori robotika lanjutan."
+  }
+ ]
+}

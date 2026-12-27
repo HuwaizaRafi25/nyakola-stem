@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa air di tempat tinggi bisa menghasilkan daya?",
+     "p": [
+      "Setiap kilogram air yang berada di bak penenang memiliki energi potensial gravitasi sebesar mgh. Saat air mengalir turun melalui pipa pesat menuju turbin, debit air membawa energi itu setiap detik.",
+      "Jika massa per detik adalah ρQ, maka daya gravitasi air menjadi ρgQH. Makin besar debit atau tinggi jatuh, makin besar tenaga air yang tersedia."
+     ]
+    },
+    {
+     "h": "Mengapa debit L/s wajib diubah menjadi m³/s?",
+     "p": [
+      "Rumus P = ρgQH memakai satuan SI: massa jenis kg/m³, percepatan gravitasi m/s², dan tinggi jatuh m. Jika debit masih dalam liter per detik, hasilnya akan meleset seribu kali terlalu besar.",
+      "Karena 1 m³ sama dengan 1.000 liter, bagilah nilai L/s dengan 1.000 sebelum dikalikan ke rumus."
+     ]
+    },
+    {
+     "h": "Mengapa tinggi jatuh efektif lebih kecil dari tinggi jatuh kotor?",
+     "p": [
+      "Di sepanjang pipa pesat, air bergesekan dengan dinding pipa dan kehilangan energi saat melewati belokan, sambungan, atau katup. Kehilangan itu biasanya dinyatakan sebagai rugi tinggi tekan h f dalam meter.",
+      "Tinggi jatuh efektif H ef = H kotor − h f adalah bagian energi yang benar-benar sampai di ujung pipa untuk memutar turbin."
+     ]
+    },
+    {
+     "h": "Mengapa pipa panjang dan sempit merugikan pembangkit?",
+     "p": [
+      "Pada debit yang sama, pipa yang lebih sempit memaksa air bergerak lebih cepat. Kelajuan yang tinggi bersama jalur yang panjang membuat rugi gesekan meningkat tajam.",
+      "Karena itu perancang PLTMH memilih jalur pipa sependek mungkin dan diameter yang cukup lebar agar h f tetap kecil."
+     ]
+    },
+    {
+     "h": "Mengapa istilah \"tekanan kinetik tinggi\" itu keliru?",
+     "p": [
+      "Catatan arsip lama sempat menyebut air di pipa pesat memiliki \"tekanan kinetik tinggi\". Istilah itu mencampuradukkan dua besaran fisika yang berbeda.",
+      "Yang benar: energi potensial gravitasi air di tempat tinggi berubah menjadi energi tekanan (saat tertahan di dalam pipa tertutup) dan energi kinetik (ketika air memancar cepat di nosel atau sudu turbin)."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Pipa pesat menyalurkan 40 L/s dengan H kotor 26 m dan rugi pipa 6 m (g = 10 m/s²). Berapa daya airnya?",
+     "steps": [
+      "Q = 40 / 1.000 = 0,04 m³/s.",
+      "H ef = 26 − 6 = 20 m.",
+      "P air = 1.000 × 10 × 0,04 × 20 = 8.000 W = 8 kW."
+     ],
+     "ans": "8 kW"
+    },
+    {
+     "q": "Sebuah saluran irigasi punya debit 180 L/s dan tinggi jatuh efektif 15 m (g = 10 m/s²). Berapa daya airnya?",
+     "steps": [
+      "Q = 180 / 1.000 = 0,18 m³/s.",
+      "P air = 1.000 × 10 × 0,18 × 15 = 27.000 W.",
+      "Ubah ke kilowatt: 27 kW."
+     ],
+     "ans": "27 kW"
+    },
+    {
+     "q": "Daya air di mulut turbin 14 kW dengan debit 70 L/s (g = 10 m/s²). Berapa tinggi jatuh efektifnya?",
+     "steps": [
+      "P air = 14.000 W dan Q = 0,07 m³/s.",
+      "H ef = 14.000 / (1.000 × 10 × 0,07).",
+      "H ef = 20 m."
+     ],
+     "ans": "20 m"
+    }
+   ],
+   "life": "Di daerah pegunungan Sumatra, Jawa Barat, Sulawesi, dan Papua, banyak desa membangun bak penenang di tebing di atas sungai lalu menarik pipa pesat miring ke lembah. Pengukuran rugi pipa sangat penting sebelum membeli pipa agar listrik yang dihasilkan tidak mengecewakan."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa daya listrik selalu lebih kecil dari daya air?",
+     "p": [
+      "Tidak ada mesin nyata yang mengubah seratus persen energi tanpa rugi. Di turbin ada gesekan air dan bantalan, di generator ada rugi lilitan dan inti besi, dan di kabel jaringan ada rugi panas.",
+      "Karena itu daya listrik yang tiba di rumah warga selalu lebih kecil daripada daya air di ujung pipa pesat."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi berantai harus dikalikan?",
+     "p": [
+      "Daya keluaran turbin menjadi masukan bagi generator, dan keluaran generator menjadi masukan bagi jaringan kabel. Setiap tahap hanya meneruskan sebagian kecil dari tahap sebelumnya.",
+      "Mengalikan η t × η g × η j memastikan rugi di tiap tahap terhitung berurutan. Menjumlahkan efisiensi bisa menghasilkan angka di atas 100%, yang mustahil terjadi."
+     ]
+    },
+    {
+     "h": "Mengapa satu jenis turbin tidak cocok untuk semua sungai?",
+     "p": [
+      "Sungai pegunungan curam berdebit kecil tetapi tinggi jatuhnya besar, sedangkan sungai dataran rendah berdebit besar tetapi tinggi jatuhnya kecil. Bentuk sudu turbin harus menyesuaikan kedua sifat itu.",
+      "Pelton dan Turgo efektif di head tinggi, Crossflow tangguh di head menengah-rendah dan air keruh, sedangkan Kaplan unggul di head rendah dengan debit besar."
+     ]
+    },
+    {
+     "h": "Mengapa poros dan pengatur beban itu penting?",
+     "p": [
+      "Poros menghubungkan putaran turbin langsung atau lewat sabuk ke generator. Sementara itu, pengatur beban (ELC) menjaga agar beban total pada generator selalu stabil.",
+      "Saat warga mematikan lampu di malam hari, ELC mengalihkan sisa listrik ke beban pengalih supaya tegangan tidak melonjak dan merusak peralatan rumah."
+     ]
+    },
+    {
+     "h": "Mengapa rugi pipa tetap memengaruhi pemilihan turbin?",
+     "p": [
+      "Pemilihan turbin bergantung pada tinggi jatuh efektif yang benar-benar tiba di nosel atau sudu turbin, bukan angka H kotor hasil ukur peta.",
+      "Lokasi yang di peta tampak cocok untuk Turgo bisa turun ke rentang Crossflow bila rugi pipa pesatnya terlalu besar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "PLTMH memakai turbin 80%, generator 85%, dan jaringan 95%. Berapa efisiensi totalnya?",
+     "steps": [
+      "η tot = 0,80 × 0,85 × 0,95.",
+      "η tot = 0,68 × 0,95 = 0,646.",
+      "Dalam persen: 64,6%."
+     ],
+     "ans": "64,6%"
+    },
+    {
+     "q": "Daya air masuk 30 kW melewati turbin 0,70, generator 0,90, dan jaringan 0,90. Berapa daya listrik di beban desa?",
+     "steps": [
+      "η tot = 0,70 × 0,90 × 0,90 = 0,567.",
+      "P listrik = 30 × 0,567.",
+      "P listrik = 17,01 kW."
+     ],
+     "ans": "17,01 kW"
+    },
+    {
+     "q": "Sebuah desa memerlukan daya listrik 18 kW. Jika η tot = 0,60 dan H ef = 25 m (g = 10 m/s²), berapa debit turbin minimumnya?",
+     "steps": [
+      "P air = 18 / 0,60 = 30 kW = 30.000 W.",
+      "Q = 30.000 / (1.000 × 10 × 25) = 0,12 m³/s.",
+      "Ubah ke liter per detik: 120 L/s."
+     ],
+     "ans": "120 L/s"
+    }
+   ],
+   "life": "Banyak PLTMH rakyat di Indonesia memakai turbin Crossflow buatan bengkel lokal karena mudah dirawat dan suku cadangnya tersedia. Pengatur beban (ELC) biasanya terhubung ke elemen pemanas air sederhana agar frekuensi tetap stabil sepanjang malam."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa perancang memakai debit andalan musim kemarau?",
+     "p": [
+      "Debit sungai berubah sepanjang tahun antara musim hujan dan musim kemarau. Jika pembangkit dirancang memakai debit banjir, turbin akan kekurangan air dan listrik padam saat kemarau tiba.",
+      "Debit andalan menggambarkan aliran air yang tersedia secara stabil hampir sepanjang tahun sehingga pasokan listrik desa lebih dapat diandalkan."
+     ]
+    },
+    {
+     "h": "Mengapa sebagian air wajib disisakan di sungai asli?",
+     "p": [
+      "Ruas sungai antara bendung dan titik keluarnya air turbin tetap menjadi habitat ikan, serangga air, serta sumber air mandi, minum, dan irigasi warga hilir.",
+      "Debit lingkungan adalah batas minimum yang tidak boleh diambil untuk turbin, sehingga Q turbin ≤ Q andalan − Q lingkungan."
+     ]
+    },
+    {
+     "h": "Mengapa beban puncak menentukan daya minimum PLTMH?",
+     "p": [
+      "Pemakaian listrik desa tidak datar sepanjang hari. Pagi dan siang biasanya rendah, lalu memuncak pada pukul enam sampai sembilan malam saat lampu, televisi, dan peralatan rumah menyala bersamaan.",
+      "Daya rancangan harus cukup melewati beban puncak agar tidak terjadi pemadaman, sementara kelebihan daya di jam sepi dikelola pengatur beban."
+     ]
+    },
+    {
+     "h": "Mengapa kompromi biaya dan efisiensi selalu muncul?",
+     "p": [
+      "Pipa pesat yang sangat lebar, turbin berefisiensi puncak, dan generator kelas tinggi memang menghasilkan daya lebih besar, tetapi harganya melonjak tajam.",
+      "Rekayasa yang baik mencari kombinasi paling seimbang: memenuhi target daya, menjaga debit lingkungan, dan tetap berada di dalam anggaran yang tersedia."
+     ]
+    },
+    {
+     "h": "Mengapa angka modul ini bukan dokumen konstruksi nyata?",
+     "p": [
+      "Dalam proyek PLTMH sungguhan, survei hidrologi dilakukan bertahun-tahun, konstruksi bendung memperhitungkan banjir 50 tahunan, dan keselamatan listrik serta tanah longsor diuji ahli sipil dan elektro.",
+      "Angka rugi pipa, efisiensi, debit, dan poin biaya di modul ini adalah angka latihan untuk melatih penalaran desain dasar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sungai desa memiliki Q andalan 250 L/s dan Q lingkungan wajib 70 L/s. Berapa debit maksimum yang boleh diambil turbin?",
+     "steps": [
+      "Q turbin maks = Q andalan − Q lingkungan.",
+      "Q turbin maks = 250 − 70.",
+      "Q turbin maks = 180 L/s."
+     ],
+     "ans": "180 L/s"
+    },
+    {
+     "q": "Diketahui Q andalan 190 L/s, Q lingkungan 40 L/s, H ef 16 m, dan η tot 0,55 (g = 10 m/s²). Berapa daya listrik maksimum yang aman?",
+     "steps": [
+      "Q turbin = 190 − 40 = 150 L/s = 0,15 m³/s.",
+      "P air = 1.000 × 10 × 0,15 × 16 = 24 kW.",
+      "P listrik = 24 × 0,55 = 13,2 kW."
+     ],
+     "ans": "13,2 kW"
+    },
+    {
+     "q": "Beban puncak desa 16 kW dengan η tot 0,64, H ef 25 m, dan Q lingkungan 35 L/s (g = 10 m/s²). Berapa Q andalan minimum yang dibutuhkan?",
+     "steps": [
+      "P air = 16 / 0,64 = 25 kW.",
+      "Q turbin = 25.000 / (1.000 × 10 × 25) = 0,10 m³/s = 100 L/s.",
+      "Q andalan min = 100 + 35 = 135 L/s."
+     ],
+     "ans": "135 L/s"
+    }
+   ],
+   "life": "Di banyak desa adat Indonesia, pengelolaan PLTMH dilakukan lewat koperasi atau badan usaha milik desa. Aturan pembagian air saat kemarau disepakati bersama petani agar irigasi sawah dan listrik balai desa sama-sama berjalan tanpa konflik."
+  }
+ ]
+}

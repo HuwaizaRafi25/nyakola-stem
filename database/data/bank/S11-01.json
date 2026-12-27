@@ -128,7 +128,7 @@
           ""
         ],
         [
-          "Kamera lantai rusak",
+          "Kamera lantai rusak sebab kotak diam",
           "Kotak dapat ikut bergerak bersama sabuk."
         ],
         [
@@ -197,7 +197,7 @@
           ""
         ],
         [
-          "Bisa, pakai jarak dibagi waktu",
+          "Bisa, pakai jarak dibagi waktu tempuh",
           "Itu kelajuan rata-rata."
         ],
         [
@@ -538,7 +538,7 @@
       "q": "Dua troli terpisah setelah bertumbukan. Hanya massa dan kecepatan awal yang diketahui, impuls luar nol. Mengapa v akhir keduanya belum unik?",
       "o": [
         [
-          "Keduanya wajib memiliki v sama",
+          "Keduanya wajib memiliki v akhir yang sama",
           "Mereka tidak menyatu."
         ],
         [
@@ -592,7 +592,7 @@
           "Energi kinetik akan nol."
         ],
         [
-          "Semua bergerak searah",
+          "Semua benda bergerak searah dengan laju sama",
           "Momentum tidak saling meniadakan."
         ]
       ],
@@ -789,11 +789,11 @@
       "q": "Data troli bermassa tetap menunjukkan p berturut-turut −8, −4, 0, +4 kg·m/s tiap sekon. Pilih kesimpulan yang didukung.",
       "o": [
         [
-          "Momentum selalu positif",
+          "Momentum selalu bernilai positif",
           "Dua sampel pertama negatif."
         ],
         [
-          "Kelajuan selalu bertambah",
+          "Kelajuan bertambah di setiap selang",
           "Besar p mula-mula turun."
         ],
         [
@@ -883,11 +883,11 @@
           ""
         ],
         [
-          "Gunakan gaya puncak saja",
+          "Pakai gaya puncak sebagai pengganti seluruh rekaman",
           "Durasi dan profil belum terwakili."
         ],
         [
-          "Abaikan tanda kedua hasil",
+          "Bandingkan besarnya saja tanpa tanda arah",
           "Kesalahan arah sensor bisa tersembunyi."
         ],
         [

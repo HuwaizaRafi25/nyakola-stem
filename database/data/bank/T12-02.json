@@ -1,0 +1,1638 @@
+{
+ "module": "T12-02",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T1-definisi-latih",
+   "q": "Bagian dataset berlabel yang dipakai algoritma untuk menemukan pola dan menyetel parameter model disebut ...",
+   "o": [
+    [
+     "Data latih",
+     ""
+    ],
+    [
+     "Data uji",
+     "Data uji dikunci sampai tahap akhir untuk menilai kemampuan generalisasi, bukan dipakai menyetel parameter."
+    ],
+    [
+     "Data tersembunyi",
+     "Istilah baku dalam pemisahan dataset adalah data latih, validasi, dan uji."
+    ],
+    [
+     "Data acuan nol",
+     "Tidak ada nama baku data acuan nol untuk tahap pembelajaran model."
+    ]
+   ],
+   "a": "A",
+   "e": "Data latih berisi pasangan fitur dan target yang dibaca model saat proses belajar."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T1-fungsi-validasi",
+   "q": "Mengapa banyak proyek menambahkan kantong data validasi di antara data latih dan data uji?",
+   "o": [
+    [
+     "Untuk menggandakan ukuran dataset menjadi dua kali lipat secara otomatis",
+     "Memecah dataset menjadi tiga bagian justru membagi baris yang ada, tidak menambah jumlah baris baru."
+    ],
+    [
+     "Untuk membandingkan kandidat model tanpa menyentuh data uji akhir",
+     ""
+    ],
+    [
+     "Untuk menghapus kebutuhan membersihkan baris duplikat pada data awal",
+     "Duplikat lintas bagian tetap memicu kebocoran sehingga wajib dibersihkan sejak awal."
+    ],
+    [
+     "Untuk menggantikan seluruh proses pengumpulan data di lapangan",
+     "Validasi tetap berasal dari data yang sudah dikumpulkan dan tidak menggantikan pengujian lapangan nyata."
+    ]
+   ],
+   "a": "B",
+   "e": "Data validasi dipakai saat memilih model atau ambang terbaik sehingga data uji benar-benar bersih untuk evaluasi terakhir."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T1-ciri-bocor",
+   "q": "Manakah tindakan berikut yang secara langsung menyebabkan kebocoran data pada tahap persiapan dataset?",
+   "o": [
+    [
+     "Menghapus baris duplikat identik sebelum membagi dataset menjadi latih dan uji",
+     "Membersihkan duplikat sebelum pemisahan justru mencegah salinan identik menyeberang ke dua sisi."
+    ],
+    [
+     "Mengunci 20% data uji pada berkas terpisah sejak awal proyek",
+     "Mengunci data uji sejak awal adalah praktik baku untuk menjaga isolasi evaluasi."
+    ],
+    [
+     "Melakukan normalisasi min-maks memakai seluruh baris dataset sebelum memisahkan data uji",
+     ""
+    ],
+    [
+     "Mencatat sumber pengambilan data dan tanggal pencatatan setiap baris",
+     "Dokumentasi asal data membantu audit keterwakilan sampel dan tidak membocorkan target."
+    ]
+   ],
+   "a": "C",
+   "e": "Statistik min-maks gabungan membawa informasi sebaran data uji ke dalam data latih."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-hitung-split-1",
+   "q": "Klinik desa mengumpulkan 360 rekaman antrean pasien. Bila dipakai pembagian 75% data latih dan 25% data uji, berapa jumlah rekaman di data uji?",
+   "o": [
+    [
+     "270 rekaman",
+     "270 adalah porsi data latih (75% dari 360), bukan porsi 25% data uji."
+    ],
+    [
+     "120 rekaman",
+     "120 adalah sepertiga dari 360 (33,3%), bukan seperempatnya."
+    ],
+    [
+     "75 rekaman",
+     "75 adalah nilai persentase data latih, bukan hasil perkalian 0,25 dengan 360."
+    ],
+    [
+     "90 rekaman",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Data uji = 0,25 × 360 = 90 rekaman (dan data latih = 0,75 × 360 = 270 rekaman)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-hitung-norm-1",
+   "q": "Pada data latih suhu mesin roasting kopi, nilai minimum 160 °C dan maksimum 210 °C. Berapa hasil normalisasi rentang (x − min) / (maks − min) untuk sampel uji 185 °C?",
+   "o": [
+    [
+     "0,50",
+     ""
+    ],
+    [
+     "0,88",
+     "0,88 muncul bila membagi 185 langsung dengan 210 tanpa mengurangkan nilai minimum 160 °C."
+    ],
+    [
+     "0,25",
+     "0,25 muncul bila salah membagi selisih 25 °C dengan pembagi 100 °C, padahal rentangnya 50 °C."
+    ],
+    [
+     "0,40",
+     "0,40 terjadi bila memakai selisih 20 °C dibagi rentang 50 °C, bukan selisih 25 °C."
+    ]
+   ],
+   "a": "A",
+   "e": "Rentang latih = 210 − 160 = 50 °C. Nilai normalisasi = (185 − 160) / 50 = 25 / 50 = 0,50."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T1-hitung-split-3way",
+   "q": "Sekolah memiliki 600 data kehadiran siswa dan membaginya 70% latih, 15% validasi, dan 15% uji. Berapa jumlah data latih dan data validasi berturut-turut?",
+   "o": [
+    [
+     "420 latih dan 180 validasi",
+     "180 adalah gabungan validasi dan uji (30% dari 600), bukan validasi saja (15%)."
+    ],
+    [
+     "420 latih dan 90 validasi",
+     ""
+    ],
+    [
+     "450 latih dan 75 validasi",
+     "450 dari 600 adalah 75%, sehingga proporsi ini tidak mengikuti skema 70/15/15."
+    ],
+    [
+     "360 latih dan 120 validasi",
+     "360 dari 600 adalah 60% dan 120 adalah 20%, berbeda dari ketentuan soal."
+    ]
+   ],
+   "a": "B",
+   "e": "Data latih = 0,70 × 600 = 420 data; data validasi = 0,15 × 600 = 90 data; sisanya data uji 90 data."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T1-audit-duplikat",
+   "q": "Data ulasan pembeli UMKM memiliki 800 baris, tetapi 200 baris di antaranya adalah salinan persis dari transaksi yang diunggah dua kali. Setelah diacak 80/20, skor uji naik menjadi 94% padahal skor data bulan berikutnya hanya 66%. Penyebab paling tepat adalah ...",
+   "o": [
+    [
+     "Ukuran 800 baris terlalu besar sehingga model gagal mempelajari pola",
+     "800 baris tergolong dataset kecil dan mudah diolah; masalah utamanya adalah keberadaan baris ganda."
+    ],
+    [
+     "Bagian uji 20% terlalu kecil sehingga skornya selalu lebih tinggi",
+     "Bagian uji yang kecil membuat skor kurang stabil, tetapi tidak selalu menaikkannya. Periksa baris yang kembar."
+    ],
+    [
+     "Baris duplikat tersebar di data latih dan uji sehingga model mengenalinya",
+     ""
+    ],
+    [
+     "Ulasan bulan berikutnya lebih sedikit sehingga skornya turun",
+     "Jumlah baris bulan berikutnya tidak disebut. Bandingkan isi data latih dan data uji."
+    ]
+   ],
+   "a": "C",
+   "e": "Keberadaan salinan identik lintas latih dan uji menciptakan kebocoran data yang mendongkrak skor uji secara semu."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T1-audit-representatif",
+   "q": "Tim OSIS melatih model prediksi keramaian kantin dari data bulan ujian saja. Saat dipakai pada minggu belajar biasa, tebakannya sering meleset jauh. Kesimpulan paling tepat adalah ...",
+   "o": [
+    [
+     "Terjadi kebocoran normalisasi karena nilai minimum diambil dari minggu biasa",
+     "Data minggu biasa bahkan belum dipakai saat pelatihan, jadi bukan kasus kebocoran dari minggu biasa."
+    ],
+    [
+     "Model harus menggunakan proporsi 99% latih dan 1% uji agar jadwal ujian terhapus",
+     "Memperkecil data uji menjadi 1% tidak menambah keragaman kondisi minggu belajar biasa."
+    ],
+    [
+     "Data kantin wajib diubah menjadi gambar hitam putih sebelum dibagi",
+     "Format gambar tidak relevan terhadap keterwakilan waktu pengambilan data catatan keramaian."
+    ],
+    [
+     "Dataset kurang representatif karena pola jadwal bulan ujian tidak mencerminkan minggu belajar normal",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Sampel pelatihan yang hanya berasal dari satu situasi khusus gagal mewakili variasi nyata sepanjang semester."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T1-bocor-fitur-masa-depan",
+   "q": "Dalam memprediksi apakah pesanan di koperasi akan dibatalkan pembeli, seorang siswa memasukkan kolom \"alasan pembatalan dari admin\" sebagai fitur masukan. Mengapa ini disebut kebocoran target?",
+   "o": [
+    [
+     "Karena alasan itu baru ada setelah pesanan benar-benar batal",
+     ""
+    ],
+    [
+     "Karena teks alasan pembatalan terlalu pendek untuk dibaca komputer",
+     "Panjang teks bukan penyebab kebocoran; masalahnya adalah waktu munculnya informasi itu."
+    ],
+    [
+     "Karena koperasi seharusnya hanya menjual barang tanpa catatan pembatalan",
+     "Pencatatan pembatalan penting untuk administrasi, tetapi tidak boleh dipakai sebelum kejadian terjadi."
+    ],
+    [
+     "Karena kolom tersebut mengubah tugas klasifikasi menjadi regresi",
+     "Keberadaan kolom teks tidak mengubah jenis target batal atau tidak batal menjadi angka kontinu."
+    ]
+   ],
+   "a": "A",
+   "e": "Fitur hanya boleh memakai informasi yang sudah tersedia pada saat prediksi dibuat di dunia nyata."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T1-pilih-strategi-bagi",
+   "q": "Peneliti ingin menilai model prakiraan curah hujan harian 2026 di Kota Padang memakai arsip harian 2023 sampai 2025. Strategi pemisahan manakah yang paling dapat dipertanggungjawabkan?",
+   "o": [
+    [
+     "Acak seluruh 1.095 hari lalu bagi 80/20 tanpa melihat tanggal",
+     "Pengacakan mencampur hari hujan masa depan ke data latih sehingga penilaian tidak meniru peramalan nyata."
+    ],
+    [
+     "Latih pada 2023–2024, validasi awal 2025, uji pada akhir 2025 sesuai urutan waktu",
+     ""
+    ],
+    [
+     "Gunakan hanya bulan kering sebagai latih dan bulan hujan sebagai uji",
+     "Cakupan musim tidak seimbang membuat model belum pernah mempelajari karakteristik musim hujan."
+    ],
+    [
+     "Pakai 100% data 2023 sampai 2025 untuk latih sekaligus uji agar informasi maksimal",
+     "Menilai pada data latih sendiri menghilangkan ukuran kemampuan menghadapi hari baru."
+    ]
+   ],
+   "a": "B",
+   "e": "Pemisahan kronologis meniru skenario nyata saat model hanya mengetahui data masa lalu ketika meramal ke depan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "T1-praktik-bersih",
+   "q": "Pilih semua langkah yang benar dalam menyiapkan dataset untuk mencegah kebocoran data.",
+   "o": [
+    [
+     "Masukkan kolom hasil akhir yang baru diketahui sesudah kejadian sebagai fitur masukan.",
+     "Kolom sesudah kejadian menyebabkan kebocoran target karena informasi jawaban bocor ke masukan."
+    ],
+    [
+     "Lakukan augmentasi rotasi gambar hanya pada kantong data latih setelah pemisahan.",
+     ""
+    ],
+    [
+     "Hapus baris duplikat sebelum membagi dataset menjadi bagian latih dan uji.",
+     ""
+    ],
+    [
+     "Hitung nilai minimum dan maksimum fitur dari gabungan data latih dan uji.",
+     "Menghitung batas skala dari data gabungan membawa informasi distribusi data uji ke tahap pelatihan."
+    ],
+    [
+     "Pisahkan data uji sejak awal sebelum menghitung rata-rata atau rentang normalisasi.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Isolasi data uji, pembersihan duplikat sebelum bagi, dan augmentasi khusus data latih menjaga keabsahan evaluasi."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "T1-sumber-bias-sampel",
+   "q": "Sebuah aplikasi penilai kondisi jalan desa hanya dilatih memakai foto aspal mulus pada siang hari cerah. Kondisi lapangan mana saja yang berisiko besar gagal dikenali?",
+   "o": [
+    [
+     "Jalan berkerikil atau tanah basah setelah hujan deras.",
+     ""
+    ],
+    [
+     "Jalan berlubang pada malam hari dengan pencahayaan lampu jalan redup.",
+     ""
+    ],
+    [
+     "Jalan aspal mulus yang difoto ulang pada kondisi siang hari serupa.",
+     "Kondisi yang menyerupai data latih justru cenderung paling mudah dikenali oleh model."
+    ],
+    [
+     "Jalan aspal berkabut tebal saat dini hari di daerah perbukitan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Ketiga kondisi yang belum pernah muncul dalam data latih (gelap, tanah basah, kabut) menguji kelemahan keterwakilan sampel."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "T1-audit-pipeline",
+   "q": "Dari pernyataan berikut tentang alur pembagian data latih, validasi, dan uji, manakah yang tepat?",
+   "o": [
+    [
+     "Data uji sebaiknya hanya dibuka pada evaluasi akhir sesudah keputusan model selesai.",
+     ""
+    ],
+    [
+     "Jika skor uji sangat rendah, kita boleh menambal langsung baris uji ke data latih lalu melaporkannya ulang tanpa data uji baru.",
+     "Memasukkan baris uji ke data latih lalu menguji ulang baris yang sama merusak kemandirian evaluasi."
+    ],
+    [
+     "Pada dataset berkelas tidak seimbang, pembagian berstrata membantu menjaga proporsi tiap kelas di latih dan uji.",
+     ""
+    ],
+    [
+     "Data validasi boleh dipakai berulang kali untuk memilih kandidat model atau ambang terbaik.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Validasi dipakai untuk pemilihan model, uji akhir dijaga independen, dan pembagian berstrata menjaga keseimbangan proporsi kelas."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "T1-bandingkan-split",
+   "q": "Koperasi memiliki 240 data pelanggan selama 12 bulan untuk meramal pembelian bulan berikutnya. Rancangan evaluasi mana yang patut ditolak?",
+   "o": [
+    [
+     "Mengacak seluruh baris lintas bulan sehingga data bulan ke-12 masuk ke data latih untuk menilai bulan ke-10.",
+     ""
+    ],
+    [
+     "Mengambil 95% data sebagai latih dan hanya 5% (12 pelanggan) sebagai uji satu kali potong tanpa validasi tambahan.",
+     ""
+    ],
+    [
+     "Menguji performa langsung pada 240 data yang sama dengan data pelatihan.",
+     ""
+    ],
+    [
+     "Menggunakan bulan 1 sampai 9 sebagai latih dan bulan 10 sampai 12 sebagai uji tanpa kebocoran skala.",
+     "Pemisahan kronologis dengan skala dari data latih saja adalah praktik evaluasi yang sah."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pengacakan deret waktu, uji yang terlalu kecil satu kali potong, serta uji ulang pada data latih menghasilkan estimasi performa yang tidak andal."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T1-tf-uji-sekali",
+   "q": "Pada proyek machine learning yang benar, parameter normalisasi (rata-rata dan simpangan baku) boleh dihitung dari seluruh dataset asalkan pembagian acak 80/20 dilakukan setelahnya.",
+   "a": "S",
+   "e": "Salah. Menghitung statistik dari seluruh dataset sebelum pemisahan membuat informasi data uji bocor ke tahap pelatihan."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T1-tf-strata",
+   "q": "Pembagian acak berstrata memastikan perbandingan persentase setiap kelas pada data latih dan data uji tetap seimbang.",
+   "a": "B",
+   "e": "Benar. Stratified split menjaga proporsi kelas kecil agar tidak hilang seluruhnya dari kantong data latih atau data uji."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T1-tf-augmentasi",
+   "q": "Jika sebuah tim menggandakan foto daun cabai sebanyak tiga kali dengan rotasi sebelum dibagi menjadi data latih dan uji, skor uji berisiko tinggi menjadi menipu karena kebocoran data.",
+   "a": "B",
+   "e": "Benar. Variasi dari foto asli yang sama bisa terpisah ke latih dan uji sehingga model seolah mengenali foto baru padahal hanya melihat versi putarnya."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-short-split-a",
+   "q": "Sebuah bank sampah sekolah mencatat 280 transaksi. Jika 75% dijadikan data latih, berapa jumlah baris data uji yang tersisa?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 baris",
+     "70 data"
+    ],
+    "numeric": 70,
+    "tolerance": 0
+   },
+   "e": "Porsi data uji = 25% × 280 = 70 baris (280 − 210 = 70 baris)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-short-norm",
+   "q": "Data latih berat ikan lele memiliki nilai minimum 120 g dan maksimum 320 g. Berapa hasil normalisasi rentang (x − min) / (maks − min) untuk ikan uji seberat 170 g?",
+   "a": {
+    "accepted": [
+     "0,25",
+     "0.25"
+    ],
+    "numeric": 0.25,
+    "tolerance": 0.005
+   },
+   "e": "Rentang latih = 320 g − 120 g = 200 g. Normalisasi = (170 − 120) / 200 = 50 / 200 = 0,25."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-short-split-b",
+   "q": "Dari 550 data pengamatan cuaca harian, 80% dialokasikan untuk data latih dan sisanya untuk data uji. Berapa jumlah data latih?",
+   "a": {
+    "accepted": [
+     "440",
+     "440 data",
+     "440 baris"
+    ],
+    "numeric": 440,
+    "tolerance": 0
+   },
+   "e": "Data latih = 0,80 × 550 = 440 data."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "T1-short-selisih-bocor",
+   "q": "Sebuah model memperoleh skor uji 93% ketika terdapat duplikat lintas latih-uji, namun hanya 69% pada data lapangan baru. Berapa poin persen selisih penurunan skor tersebut?",
+   "a": {
+    "accepted": [
+     "24",
+     "24 pp",
+     "24 poin persen",
+     "24%"
+    ],
+    "numeric": 24,
+    "tolerance": 0
+   },
+   "e": "Selisih penurunan = 93% − 69% = 24 poin persen."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "T1-essay-audit-sekolah",
+   "q": "Sebuah OSIS SMA membuat model prediksi jumlah pengunjung bazar sekolah dari data 300 hari kantin. Mereka menghitung nilai rata-rata suhu dari seluruh 300 hari terlebih dahulu, lalu membagi data 80/20 secara acak dan melatih model. Jelaskan dua potensi masalah pada prosedur mereka dan cara memperbaikinya.",
+   "a": {
+    "model_answer": "Masalah pertama adalah kebocoran data karena rata-rata suhu dihitung dari seluruh 300 hari sebelum pemisahan sehingga informasi data uji ikut memengaruhi data latih. Masalah kedua adalah pembagian acak pada catatan berurutan harian dan perbedaan konteks kantin biasa dengan bazar ramai (kurang representatif). Perbaikannya: pisahkan data berdasarkan urutan waktu lebih dulu (misalnya hari 1 sampai 240 latih dan 241 sampai 300 uji), hitung rata-rata hanya dari data latih, serta tambahkan data acara khusus atau bazar agar sampel lebih representatif.",
+    "rubric": [
+     "Menyebut kebocoran data akibat perhitungan rata-rata dari seluruh 300 data sebelum pemisahan (ya/tidak)",
+     "Menjelaskan potensi bias waktu dari pembagian acak atau kurang representatifnya data kantin biasa untuk acara bazar (ya/tidak)",
+     "Menyarankan pemisahan lebih dulu sebelum menghitung parameter normalisasi hanya dari data latih (ya/tidak)",
+     "Menyarankan pemisahan kronologis atau penambahan sampel acara ramai agar data lebih representatif (ya/tidak)"
+    ]
+   },
+   "e": "Audit persiapan data harus mencakup isolasi statistik fitur, aturan urutan waktu, dan keterwakilan kondisi lapangan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "T1-essay-bandingkan-split",
+   "q": "Koperasi petani kopi di Toraja mengumpulkan 1.000 catatan panen dan cuaca selama 4 tahun. Dua anggota tim berdebat: Rina menyarankan bagi 70/10/20 secara kronologis, sementara Budi menyarankan 95/5 secara acak agar model belajar sebanyak mungkin. Evaluasi kedua saran tersebut dan tentukan mana yang lebih baik untuk proyek jangka panjang.",
+   "a": {
+    "model_answer": "Saran Rina (70/10/20 kronologis) lebih baik karena data uji sebanyak 200 catatan berasal dari periode terbaru sehingga meniru tugas meramal musim panen berikutnya secara jujur, sekaligus menyediakan 100 data validasi terpisah untuk menyetel model. Saran Budi (95/5 acak) berisiko tinggi membocorkan pola masa depan ke masa lalu dan hanya menyisakan 50 data uji sehingga hasil penilaian sangat rawan kebetulan dan tidak stabil.",
+    "rubric": [
+     "Menjelaskan keunggulan pemisahan kronologis Rina untuk data panen berurutan waktu (ya/tidak)",
+     "Menjelaskan manfaat kantong validasi terpisah sebesar 10% (100 data) dan data uji memadai 20% (200 data) (ya/tidak)",
+     "Mengidentifikasi risiko kebocoran masa depan dari pengacakan pada saran Budi (ya/tidak)",
+     "Menilai kelemahan ukuran data uji 5% (50 data) yang terlalu kecil sehingga estimasi performa tidak stabil (ya/tidak)"
+    ]
+   },
+   "e": "Rancangan pembagian terbaik mempertimbangkan sifat deret waktu, ruang validasi, dan kecukupan ukuran data uji."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "T1-essay-rancang-dataset",
+   "q": "Rancang sebuah protokol persiapan dataset lengkap (4 langkah berurutan) bagi UMKM keripik pisang di Lampung yang ingin membangun model pemilah keripik layak vs gosong dari foto kamera ponsel agar bebas kebocoran data dan siap dipakai pada siang maupun malam hari.",
+   "a": {
+    "model_answer": "Langkah 1 (pengumpulan representatif): ambil foto keripik layak dan gosong pada beragam pencahayaan (siang terang, sore, dan lampu malam) serta sudut kamera berbeda. Langkah 2 (pembersihan awal): hapus foto buram total dan buang semua salinan duplikat sebelum pembagian. Langkah 3 (pemisahan terkunci berstrata): pisahkan 70% latih, 10% validasi, dan 20% uji dengan proporsi kelas layak-gosong seimbang pada tiap kantong; kunci rapat data uji. Langkah 4 (augmentasi & normalisasi terisolasi): terapkan rotasi/kecerahan dan hitung statistik normalisasi piksel hanya dari data latih, lalu terapkan rumus skala itu ke validasi dan uji.",
+    "rubric": [
+     "Merancang pengumpulan foto yang beragam kondisi cahaya/waktu agar sampel representatif (ya/tidak)",
+     "Mencantumkan pembersihan duplikat sebelum tahap pemisahan data (ya/tidak)",
+     "Menetapkan pembagian berstrata ke kantong latih, validasi, dan uji terkunci dengan proporsi jelas (ya/tidak)",
+     "Menempatkan augmentasi dan perhitungan normalisasi sesudah pemisahan hanya dari data latih (ya/tidak)"
+    ]
+   },
+   "e": "Protokol yang rapi memadukan keterwakilan lapangan, pembersihan duplikat, pemisahan terkunci, dan prapemrosesan bebas bocor."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T2-definisi-mae",
+   "q": "Kepanjangan dan makna sederhana dari metrik MAE pada model regresi adalah ...",
+   "o": [
+    [
+     "Maximum Accuracy Estimate, yaitu persentase tebakan label kelas yang tepat",
+     "Akurasi label dipakai pada klasifikasi, bukan pada metrik regresi MAE."
+    ],
+    [
+     "Median Area Error, yaitu luas daerah segitiga di bawah garis regresi",
+     "MAE menghitung rata-rata jarak vertikal selisih prediksi, bukan luas area segitiga."
+    ],
+    [
+     "Mean Absolute Error, yaitu rata-rata nilai mutlak selisih antara nilai aktual dan prediksi",
+     ""
+    ],
+    [
+     "Minimum Average Epoch, yaitu jumlah putaran belajar paling sedikit",
+     "Jumlah putaran belajar disebut epoch dan tidak sama dengan metrik galat MAE."
+    ]
+   ],
+   "a": "C",
+   "e": "MAE merata-ratakan besar selisih mutlak |y − ŷ| sehingga satuannya sama persis dengan target."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T2-identifikasi-biner",
+   "q": "Di antara permasalahan berikut, manakah yang termasuk klasifikasi biner?",
+   "o": [
+    [
+     "Memperkirakan besar tagihan air PDAM rumah tangga bulan depan dalam rupiah",
+     "Tagihan dalam rupiah merupakan besaran angka kontinu sehingga termasuk regresi."
+    ],
+    [
+     "Mengelompokkan daun teh ke mutu super, medium, atau rendah",
+     "Terdapat tiga kategori mutu sehingga ini adalah klasifikasi multi-kelas."
+    ],
+    [
+     "Menaksir suhu maksimum besok siang di Kota Bandung dalam derajat Celsius",
+     "Suhu merupakan besaran angka kontinu sehingga termasuk regresi."
+    ],
+    [
+     "Mendeteksi apakah pesan singkat dari nomor tidak dikenal adalah penipuan atau aman",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Klasifikasi biner selalu memiliki tepat dua pilihan label kategori (di sini: penipuan atau aman)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T2-identifikasi-multikelas",
+   "q": "Aplikasi sekolah mengenali gambar alat tulis menjadi empat kelompok: pensil, pulpen, penghapus, dan penggaris. Jenis tugas machine learning ini adalah ...",
+   "o": [
+    [
+     "Klasifikasi multi-kelas",
+     ""
+    ],
+    [
+     "Klasifikasi biner",
+     "Klasifikasi biner hanya mengenal tepat dua kategori, sedangkan soal ini memiliki empat kategori."
+    ],
+    [
+     "Regresi linier",
+     "Keluaran berupa nama benda kategori, bukan besaran angka kontinu."
+    ],
+    [
+     "Normalisasi rentang",
+     "Normalisasi adalah langkah mengubah skala fitur, bukan jenis tugas prediksi."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena target berisi empat kelas terpisah (lebih dari dua), masalah ini termasuk klasifikasi multi-kelas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-hitung-mae-1",
+   "q": "Taksiran waktu tunggu bus Transjakarta (menit) oleh model adalah [8, 12, 15, 9], sedangkan waktu aktual tercatat [10, 10, 18, 7]. Berapa nilai MAE-nya?",
+   "o": [
+    [
+     "9,0 menit",
+     "9,0 menit adalah total seluruh selisih mutlak (2 + 2 + 3 + 2), belum dibagi banyaknya data yaitu 4."
+    ],
+    [
+     "2,25 menit",
+     ""
+    ],
+    [
+     "0,25 menit",
+     "0,25 menit muncul jika tidak memakai tanda mutlak sehingga selisih positif dan negatif saling menghapus."
+    ],
+    [
+     "1,75 menit",
+     "1,75 menit terjadi bila selisih 3 menit di data ketiga salah dihitung sebagai 1 menit."
+    ]
+   ],
+   "a": "B",
+   "e": "Selisih mutlak: |10−8|=2, |10−12|=2, |18−15|=3, |7−9|=2. Total = 9 menit; MAE = 9 / 4 = 2,25 menit."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-prediksi-garis",
+   "q": "Sebuah model regresi linier harga sewa gerobak (ribu rupiah) memiliki persamaan ŷ = 15x + 40 dengan x adalah lama sewa dalam jam. Berapa taksiran harga untuk sewa 6 jam?",
+   "o": [
+    [
+     "90 ribu rupiah",
+     "90 ribu rupiah hanya menghitung 15 × 6 tanpa menambahkan konstanta dasar 40 ribu rupiah."
+    ],
+    [
+     "115 ribu rupiah",
+     "115 ribu rupiah didapat jika memasukkan x = 5 jam, bukan 6 jam."
+    ],
+    [
+     "130 ribu rupiah",
+     ""
+    ],
+    [
+     "155 ribu rupiah",
+     "155 ribu rupiah didapat bila salah menghitung 15 × 7 + 50 atau keliru mengalikan konstanta."
+    ]
+   ],
+   "a": "C",
+   "e": "Substitusi x = 6: ŷ = 15 × 6 + 40 = 90 + 40 = 130 ribu rupiah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T2-knn-vote",
+   "q": "Model k-NN dengan k = 3 menentukan apakah jagung termasuk kering atau lembap. Tiga tetangga terdekat berlabel: Kering, Lembap, Kering. Apa prediksi model untuk jagung baru itu?",
+   "o": [
+    [
+     "Lembap",
+     "Label Lembap hanya mendapat 1 suara, kalah dari label Kering yang mendapat 2 suara."
+    ],
+    [
+     "Setengah kering",
+     "Metode k-NN memilih dari label kelas yang ada, bukan merata-ratakan nama menjadi label baru."
+    ],
+    [
+     "Rata-rata jarak keduanya",
+     "Jarak dipakai untuk memilih tiga tetangga terdekat, bukan keluaran akhir klasifikasi."
+    ],
+    [
+     "Kering",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Voting mayoritas dari 3 tetangga terdekat memberi 2 suara Kering dan 1 suara Lembap, sehingga keluaran Kering."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-dampak-ambang",
+   "q": "Pada model klasifikasi skor kematangan mangga (rentang 0 sampai 10), ambang dinaikkan dari 5,0 menjadi 7,5. Jika mangga matang nyata memiliki skor antara 6,0 sampai 9,5, dampak langsung yang paling mungkin terjadi adalah ...",
+   "o": [
+    [
+     "Mangga matang yang salah dilabel mentah bertambah karena ambangnya ketat",
+     ""
+    ],
+    [
+     "Semua mangga dengan skor di atas 7,5 otomatis berubah menjadi mentah",
+     "Menaikkan ambang berarti skor yang lebih besar dari 7,5 justru tetap dilabel matang."
+    ],
+    [
+     "Jumlah mangga mentah yang salah dilabel matang pasti meningkat drastis",
+     "Ambang lebih tinggi membuat syarat label matang makin ketat sehingga salah positif biasanya turun, bukan naik."
+    ],
+    [
+     "Nilai MAE dari garis regresi ikut berubah menjadi nol",
+     "Menggeser ambang klasifikasi tidak menghitung atau mengubah garis regresi kontinu."
+    ]
+   ],
+   "a": "A",
+   "e": "Ambang 7,5 memotong sebagian mangga matang nyata (skor 6,0 sampai 7,4) menjadi kelas mentah sehingga FN bertambah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-pilih-metrik-tepat",
+   "q": "Tim SMK membangun dua model sekaligus: Model 1 menaksir suhu inkubator telur dalam °C, dan Model 2 memilah telur fertil atau tidak fertil. Pasangan jenis tugas dan metrik yang tepat adalah ...",
+   "o": [
+    [
+     "Keduanya adalah regresi karena sama-sama memakai data angka dari sensor",
+     "Jenis tugas ditentukan oleh bentuk target keluarannya, bukan apakah fitur masukannya berupa angka."
+    ],
+    [
+     "Model 1 regresi (MAE), Model 2 klasifikasi biner (presisi, recall)",
+     ""
+    ],
+    [
+     "Model 1 adalah klasifikasi multi-kelas, Model 2 adalah regresi linier",
+     "Suhu °C bersifat kontinu (regresi) sedangkan dua status telur bersifat kategori biner (klasifikasi)."
+    ],
+    [
+     "Keduanya cukup dinilai dengan MAE agar hemat waktu komputasi",
+     "MAE tidak bermakna untuk label kategori fertil dan tidak fertil."
+    ]
+   ],
+   "a": "B",
+   "e": "Suhu merupakan target numerik kontinu (regresi), sedangkan status fertil/tidak fertil merupakan dua label kategori (klasifikasi biner)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T2-pengaruh-outlier-mae",
+   "q": "Dari 5 pengiriman kurir, selisih mutlak waktu antar adalah [1, 2, 1, 2, 14] menit (data ke-5 macet parah). Berapa MAE kelima pengiriman, dan mengapa angka itu penting diperhatikan?",
+   "o": [
+    [
+     "1,5 menit; kejadian macet parah otomatis diabaikan dalam perhitungan MAE",
+     "MAE menjumlahkan seluruh selisih mutlak termasuk nilai 14 menit, sehingga rata-ratanya tidak 1,5 menit."
+    ],
+    [
+     "20,0 menit; nilai rata-rata sama dengan jumlah seluruh galat tanpa dibagi 5",
+     "20,0 menit adalah total selisih mutlak sebelum dibagi banyaknya pengiriman (5)."
+    ],
+    [
+     "4,0 menit; satu kejadian ekstrem sudah menaikkan rata-rata galatnya",
+     ""
+    ],
+    [
+     "2,0 menit; MAE selalu sama dengan median data selisih",
+     "Median selisih memang 2 menit, tetapi MAE menghitung rata-rata aritmetika sehingga bernilai 4,0 menit."
+    ]
+   ],
+   "a": "C",
+   "e": "Total selisih mutlak = 1 + 2 + 1 + 2 + 14 = 20 menit. MAE = 20 / 5 = 4,0 menit."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T2-nilai-k-knn",
+   "q": "Pada klasifikasi k-NN dua kelas, seorang siswa memilih nilai k = 1 untuk seluruh proyeknya agar galat pada data latih bernilai 0%. Kritik paling kuat terhadap keputusan ini adalah ...",
+   "o": [
+    [
+     "Nilai k = 1 selalu menghasilkan galat latih 100% pada setiap dataset",
+     "Dengan k = 1, setiap titik latih bertetangga paling dekat dengan dirinya sendiri sehingga galat latih justru 0%."
+    ],
+    [
+     "Metode k-NN mewajibkan nilai k selalu sama dengan jumlah seluruh baris data",
+     "Jika k sama dengan seluruh data, model selalu menjawab satu kelas mayoritas yang sama untuk semua masukan."
+    ],
+    [
+     "Nilai k ganjil tidak boleh digunakan untuk klasifikasi dua kelas",
+     "Justru nilai k ganjil (seperti 3, 5, 7) dipilih untuk menghindari hasil suara seri."
+    ],
+    [
+     "Nilai k = 1 membuat batas kelas peka terhadap derau sehingga rawan overfitting",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Memilih k = 1 menghafal setiap titik derau individual; nilai k sedikit lebih besar (misalnya 3 atau 5 lewat validasi) membuat batas kelas lebih halus dan tahan derau."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "T2-daftar-regresi",
+   "q": "Pilih semua permasalahan di bawah ini yang termasuk tugas regresi.",
+   "o": [
+    [
+     "Memprediksi curah hujan esok hari dalam satuan milimeter.",
+     ""
+    ],
+    [
+     "Memperkirakan biaya kirim paket antarkota dalam rupiah.",
+     ""
+    ],
+    [
+     "Menaksir jumlah pengunjung perpustakaan sekolah besok pagi (orang).",
+     ""
+    ],
+    [
+     "Mengenali jenis kendaraan di gerbang tol: golongan I, II, III, IV, atau V.",
+     "Golongan kendaraan adalah kategori diskret sehingga masuk klasifikasi multi-kelas."
+    ],
+    [
+     "Menentukan apakah pembayaran digital berhasil atau gagal.",
+     "Keluaran hanya dua status kategori sehingga merupakan klasifikasi biner."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Target numerik kuantitatif (orang, rupiah, milimeter) diselesaikan dengan regresi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "T2-ciri-kode-kategori",
+   "q": "Sebuah survei mengodekan jenis tanaman pangan sebagai 1 = padi, 2 = jagung, 3 = kedelai. Pernyataan mana yang benar?",
+   "o": [
+    [
+     "Tugas otomatis berubah menjadi regresi karena sudah ada bilangan bulat 1 sampai 3.",
+     "Bilangan di sini hanya label identitas nominal, bukan besaran yang dapat diurutkan atau dirata-ratakan."
+    ],
+    [
+     "Untuk menebak jenis tanaman dari ciri daun dan iklim, gunakan metrik klasifikasi bukan MAE.",
+     ""
+    ],
+    [
+     "Ini tetap masalah klasifikasi multi-kelas walau label ditulis memakai angka 1, 2, dan 3.",
+     ""
+    ],
+    [
+     "Menghitung rata-rata prediksi sebesar 1,7 tidak memberi arti tanaman yang berada di antara padi dan jagung.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Kode numerik pada kategori bersifat simbolis; model dan metrik tetap harus menggunakan kaidah klasifikasi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "T2-interpretasi-mae",
+   "q": "Pada data uji harga gabah kering (ribu rupiah per karung), Model A memiliki MAE 12 ribu rupiah dan Model B memiliki MAE 5 ribu rupiah. Kesimpulan mana yang valid?",
+   "o": [
+    [
+     "MAE tidak menghilangkan kesalahan dengan tanda berlawanan karena memakai nilai mutlak.",
+     ""
+    ],
+    [
+     "Model A pasti lebih akurat karena angkanya lebih besar.",
+     "Pada metrik galat seperti MAE, angka yang lebih besar justru menandakan kesalahan rata-rata yang lebih buruk."
+    ],
+    [
+     "Rata-rata selisih absolut tebakan Model B lebih dekat 7 ribu rupiah dibanding Model A.",
+     ""
+    ],
+    [
+     "Model B memiliki kinerja regresi lebih baik pada data uji tersebut.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Selisih 12 − 5 = 7 ribu rupiah menunjukkan keunggulan rata-rata akurasi angka Model B dibanding Model A."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "T2-evaluasi-knn",
+   "q": "Saat merancang klasifikasi k-NN untuk memilah kualitas buah lokal menggunakan fitur berat (100 sampai 500 gram) dan skor warna (0 sampai 1), keputusan mana yang tepat?",
+   "o": [
+    [
+     "Gunakan jarak mentah tanpa normalisasi karena gram dan skor 0 sampai 1 sudah sebanding.",
+     "Perbedaan rentang ratusan gram dibanding 0 sampai 1 membuat fitur warna nyaris tidak berpengaruh pada jarak."
+    ],
+    [
+     "Pilih nilai k ganjil seperti 3 atau 5 dengan bantuan data validasi untuk menghindari hasil seri.",
+     ""
+    ],
+    [
+     "Hindari memilih k = 1 tanpa pemeriksaan validasi karena terlalu peka terhadap titik derau.",
+     ""
+    ],
+    [
+     "Normalisasi kedua fitur memakai statistik data latih saja agar fitur berat tidak mendominasi hitungan jarak.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "k-NN berbasis jarak sehingga normalisasi fitur, pemilihan k ganjil, dan validasi silang sangat menentukan mutu batas kelas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T2-tf-regresi-angka",
+   "q": "Regresi digunakan ketika keluaran yang ingin diprediksi model berupa besaran angka kontinu seperti suhu, harga, atau jarak tempuh.",
+   "a": "B",
+   "e": "Benar. Regresi memetakan fitur masukan ke keluaran numerik kontinu."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T2-tf-nol-mae",
+   "q": "Pada regresi, nilai MAE yang sama dengan 0 artinya seluruh tebakan model meleset tepat di tengah antara nilai positif dan negatif.",
+   "a": "S",
+   "e": "Salah. Karena memakai nilai mutlak, MAE hanya bernilai 0 jika setiap prediksi sama persis dengan nilai aktualnya."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T2-tf-ambang-biner",
+   "q": "Pada klasifikasi biner berbasis ambang satu fitur, menaikkan nilai ambang umumnya akan memperketat syarat sebuah data masuk ke kelas positif.",
+   "a": "B",
+   "e": "Benar. Hanya data dengan nilai fitur di atas ambang lebih tinggi yang masuk kelas positif, sehingga salah positif biasanya berkurang dan salah negatif bertambah."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-short-mae-1",
+   "q": "Aktual panen tomat = [8, 12, 16, 20] kg dan prediksi model = [9, 10, 15, 22] kg. Hitung nilai MAE dalam satuan kg.",
+   "a": {
+    "accepted": [
+     "1,5",
+     "1.5",
+     "1,5 kg",
+     "1.5 kg"
+    ],
+    "numeric": 1.5,
+    "tolerance": 0.01
+   },
+   "e": "Selisih mutlak: |8−9|=1, |12−10|=2, |16−15|=1, |20−22|=2. Total = 6 kg; MAE = 6 kg / 4 = 1,5 kg."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-short-prediksi",
+   "q": "Garis regresi biaya produksi tahu (ribu rupiah) dinyatakan ŷ = 8x + 25 dengan x jumlah cetak. Berapa taksiran biaya untuk x = 10 cetak?",
+   "a": {
+    "accepted": [
+     "105",
+     "105 ribu rupiah",
+     "105 ribu"
+    ],
+    "numeric": 105,
+    "tolerance": 0
+   },
+   "e": "ŷ = 8 × 10 + 25 = 80 + 25 = 105 ribu rupiah."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-short-ambang-count",
+   "q": "Lima apel memiliki skor kemanisan [2, 3, 4, 6, 7] dengan label sebenarnya [Mentah, Mentah, Matang, Matang, Matang]. Jika dipakai ambang minimal 5 untuk kelas Matang, berapa banyak apel yang terklasifikasi benar?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 apel",
+     "4 buah"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Prediksi ambang 5: skor 2, 3, 4 menjadi Mentah dan 6, 7 menjadi Matang. Hanya skor 4 yang salah (seharusnya Matang), sehingga 4 apel benar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "T2-short-galat-baru",
+   "q": "Sebuah garis regresi memiliki persamaan ŷ = 2x + 3. Pada titik data uji x = 5, nilai aktualnya adalah y = 17. Berapa selisih mutlak prediksi titik itu?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 satuan"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Prediksi ŷ = 2 × 5 + 3 = 13. Selisih mutlak = |17 − 13| = 4 satuan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "T2-essay-kode-vs-regresi",
+   "q": "Sebuah pasar tradisional meminta bantuan tim siswa untuk memprediksi kategori keramaian kios menjadi 0 = Sepi, 1 = Sedang, dan 2 = Ramai berdasarkan cuaca dan hari. Salah satu anggota mengusulkan memakai regresi linier lalu membulatkan hasilnya. Jelaskan mengapa gagasan itu bermasalah dan tawarkan alternatif yang lebih tepat beserta alasannya.",
+   "a": {
+    "model_answer": "Penggunaan regresi linier memaksa asumsi bahwa jarak dari Sepi ke Sedang sama persis dengan jarak dari Sedang ke Ramai, serta menghasilkan nilai pecahan seperti 1,35 yang tidak bermakna langsung sebagai label kategori. Pendekatan yang lebih tepat adalah klasifikasi multi-kelas (misalnya k-NN atau pengklasifikasi berbasis batas kelas) karena tujuannya memilih salah satu dari tiga kategori diskret. Evaluasi pun dilakukan dengan matriks kebingungan (akurasi, presisi, recall) pada data uji terpisah, bukan dengan MAE.",
+    "rubric": [
+     "Menjelaskan bahwa kode 0, 1, 2 adalah label kategori, bukan besaran angka kontinu (ya/tidak)",
+     "Mengkritik keluaran pecahan atau asumsi jarak seragam antar kategori pada regresi linier (ya/tidak)",
+     "Mengusulkan alternatif klasifikasi multi-kelas seperti k-NN atau pengklasifikasi batas kelas (ya/tidak)",
+     "Menyebutkan metrik evaluasi yang sesuai untuk klasifikasi bukan MAE (ya/tidak)"
+    ]
+   },
+   "e": "Pilihan algoritma dan metrik evaluasi harus mengikuti makna asli target prediksi."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "T2-essay-bandingkan-garis",
+   "q": "Dua siswa membuat model regresi untuk menaksir hasil penjualan harian warung makan (porsi) pada 4 hari uji dengan aktual [20, 30, 40, 50]. Siswa A memperoleh prediksi [22, 27, 42, 49] sedangkan Siswa B memperoleh [15, 30, 40, 63]. Hitung MAE keduanya dan beri rekomendasi model mana yang lebih layak dipakai untuk rencana belanja bahan harian.",
+   "a": {
+    "model_answer": "Siswa A: selisih mutlak [2, 3, 2, 1], total = 8 porsi, MAE = 8 / 4 = 2,0 porsi. Siswa B: selisih mutlak [5, 0, 0, 13], total = 18 porsi, MAE = 18 / 4 = 4,5 porsi. Rekomendasi: pilih model Siswa A karena rata-rata meleset hanya 2,0 porsi dan tidak menghasilkan kesalahan ekstrem seperti 13 porsi pada Siswa B, sehingga stok bahan lebih stabil tanpa risiko kekurangan atau pemborosan besar.",
+    "rubric": [
+     "Menghitung selisih mutlak dan MAE Siswa A dengan benar yaitu 2,0 porsi (ya/tidak)",
+     "Menghitung selisih mutlak dan MAE Siswa B dengan benar yaitu 4,5 porsi (ya/tidak)",
+     "Menentukan model Siswa A lebih unggul berdasarkan MAE lebih kecil (ya/tidak)",
+     "Mengaitkan alasan dengan risiko nyata kelebihan/kekurangan belanja bahan akibat galat ekstrem 13 porsi (ya/tidak)"
+    ]
+   },
+   "e": "Dua tebakan tepat nol pada Siswa B tertutup oleh kesalahan besar pada hari pertama dan keempat."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "T2-essay-rancang-sistem-kopi",
+   "q": "Rancang sistem machine learning sederhana bagi kelompok tani kopi di Aceh yang memiliki dua kebutuhan sekaligus: (1) menaksir total bobot panen dalam kilogram dari luas lahan dan curah hujan, serta (2) mengelompokkan biji kopi menjadi Mutu A, Mutu B, atau Afkir dari ukuran dan warna. Tentukan jenis tugas, fitur masukan, cara membagi data, dan metrik evaluasi untuk masing-masing kebutuhan.",
+   "a": {
+    "model_answer": "Kebutuhan 1 (taksiran bobot panen kg): jenis tugas adalah regresi; fitur masukan berupa luas lahan, curah hujan, dan usia pohon; bagi data secara kronologis atau 80/20 bebas bocor; metrik evaluasi MAE dalam kg agar petani langsung tahu rata-rata melesetnya taksiran. Kebutuhan 2 (Mutu A, B, Afkir): jenis tugas adalah klasifikasi multi-kelas; fitur masukan berupa ukuran diameter, bobot biji, dan indeks warna (dinormalisasi dari data latih saja bila memakai k-NN dengan k ganjil); bagi data secara berstrata agar kelas Afkir tetap terwakili; metrik evaluasi akurasi serta presisi dan recall per mutu lewat matriks kebingungan.",
+    "rubric": [
+     "Menetapkan Kebutuhan 1 sebagai regresi dan Kebutuhan 2 sebagai klasifikasi multi-kelas (ya/tidak)",
+     "Menyebutkan fitur masukan yang relevan untuk masing-masing kebutuhan (ya/tidak)",
+     "Merancang pembagian data bebas bocor (termasuk kronologis/berstrata atau normalisasi dari latih saja) (ya/tidak)",
+     "Memasangkan metrik evaluasi tepat: MAE untuk regresi dan matriks kebingungan/presisi/recall untuk klasifikasi (ya/tidak)"
+    ]
+   },
+   "e": "Satu dataset usaha tani sering membutuhkan perpaduan model regresi dan klasifikasi dengan evaluasi yang sesuai."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C1",
+   "c": "T3-definisi-overfit",
+   "q": "Kondisi ketika model sangat hafal derau pada data latih sehingga galat latihnya sangat kecil tetapi galat ujinya melonjak tinggi disebut ...",
+   "o": [
+    [
+     "Overfitting",
+     ""
+    ],
+    [
+     "Underfitting",
+     "Underfitting justru ditandai oleh galat latih dan galat uji yang sama-sama tinggi karena model terlalu kaku."
+    ],
+    [
+     "Normalisasi",
+     "Normalisasi adalah penyesuaian skala angka fitur sebelum pelatihan model."
+    ],
+    [
+     "Klasifikasi biner",
+     "Klasifikasi biner adalah jenis tugas prediksi dua kategori, bukan diagnosis galat model."
+    ]
+   ],
+   "a": "A",
+   "e": "Overfitting terjadi akibat kompleksitas model melebihi pola utama sehingga ikut meniru kebisingan acak."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T3-definisi-underfit",
+   "q": "Gejala paling jelas dari sebuah model yang mengalami underfitting adalah ...",
+   "o": [
+    [
+     "Galat pada data latih 0% tetapi galat pada data uji 35%",
+     "Perbedaan tajam seperti itu adalah ciri overfitting, bukan underfitting."
+    ],
+    [
+     "Presisi dan recall sama-sama mencapai 98% pada data uji",
+     "Skor sangat tinggi pada data uji menunjukkan model bekerja dengan sangat baik, bukan underfitting."
+    ],
+    [
+     "Galat latih dan galat uji sama-sama tinggi karena model terlalu sederhana",
+     ""
+    ],
+    [
+     "Selisih galat uji dikurangi galat latih bernilai 25 poin persen",
+     "Kesenjangan sangat besar menandakan model terlalu rumit menghafal data latih (overfitting)."
+    ]
+   ],
+   "a": "C",
+   "e": "Model yang terlalu sederhana gagal menangkap pola utama sehingga buruk sejak di tahap pelatihan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "T3-arti-fn",
+   "q": "Pada alat pendeteksi kerusakan rem motor bengkel, istilah FN (salah negatif) berarti ...",
+   "o": [
+    [
+     "Rem sebenarnya aman, tetapi alat membunyikan alarm rusak",
+     "Alarm palsu pada kondisi aman disebut FP (salah positif), bukan FN."
+    ],
+    [
+     "Rem sebenarnya rusak, tetapi alat memprediksinya masih aman",
+     ""
+    ],
+    [
+     "Rem sebenarnya rusak, dan alat berhasil mendeteksinya rusak",
+     "Deteksi benar pada kasus rusak disebut TP (positif benar)."
+    ],
+    [
+     "Rem sebenarnya aman, dan alat menyatakan aman",
+     "Penilaian benar pada kondisi aman disebut TN (negatif benar)."
+    ]
+   ],
+   "a": "B",
+   "e": "FN terjadi saat kondisi positif nyata (rusak) terlewat dan salah diprediksi negatif (aman)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-hitung-akurasi",
+   "q": "Matriks kebingungan pada 200 sampel uji pemilah telur mencatat TP = 52, FP = 8, FN = 12, dan TN = 128. Berapa akurasi model tersebut?",
+   "o": [
+    [
+     "86,7%",
+     "86,7% adalah nilai presisi (52 / 60), bukan akurasi keseluruhan."
+    ],
+    [
+     "81,3%",
+     "81,3% adalah nilai recall (52 / 64), bukan akurasi keseluruhan."
+    ],
+    [
+     "64%",
+     "64% didapat bila hanya menghitung TN / 200 tanpa menambahkan TP sebesar 52."
+    ],
+    [
+     "90%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Akurasi = (TP + TN) / total = (52 + 128) / 200 = 180 / 200 = 0,90 atau 90%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-hitung-presisi",
+   "q": "Uji sistem alarm kebocoran gas di laboratorium menghasilkan TP = 21, FP = 7, FN = 4, dan TN = 68. Berapa nilai presisinya?",
+   "o": [
+    [
+     "84%",
+     "84% adalah nilai recall: TP / (TP + FN) = 21 / 25, bukan presisi."
+    ],
+    [
+     "89%",
+     "89% adalah nilai akurasi keseluruhan: (21 + 68) / 100."
+    ],
+    [
+     "75%",
+     ""
+    ],
+    [
+     "21%",
+     "21% membagi TP dengan seluruh 100 sampel, bukan dengan total alarm berbunyi (21 + 7 = 28)."
+    ]
+   ],
+   "a": "C",
+   "e": "Presisi = TP / (TP + FP) = 21 / (21 + 7) = 21 / 28 = 0,75 atau 75%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "T3-hitung-recall",
+   "q": "Model deteksi hama wereng pada 100 foto sawah mencatat TP = 32, FP = 8, FN = 8, dan TN = 52. Berapa nilai recall-nya?",
+   "o": [
+    [
+     "80%",
+     ""
+    ],
+    [
+     "84%",
+     "84% adalah nilai akurasi: (32 + 52) / 100, bukan recall."
+    ],
+    [
+     "32%",
+     "32% membagi TP dengan total 100 foto, bukan dengan jumlah foto wereng nyata (32 + 8 = 40)."
+    ],
+    [
+     "64%",
+     "64% didapat jika salah membagi 32 dengan 50 alih-alih 40 foto wereng nyata."
+    ]
+   ],
+   "a": "A",
+   "e": "Recall = TP / (TP + FN) = 32 / (32 + 8) = 32 / 40 = 0,80 atau 80%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T3-jebakan-akurasi",
+   "q": "Dari 100 transaksi koperasi, hanya 4 transaksi yang merupakan penipuan. Sebuah program selalu menjawab \"Aman\" untuk semua transaksi. Mengapa akurasi 96% dari program itu menyesatkan?",
+   "o": [
+    [
+     "Karena akurasi 96% masih jauh di bawah batas minimum 99,9% di semua bidang",
+     "Banyak model bermanfaat dengan akurasi 90% sampai 96%; masalah utamanya di sini adalah ketidakseimbangan kelas."
+    ],
+    [
+     "Karena jumlah FP menjadi 96 sehingga alarm palsu terlalu sering berbunyi",
+     "Program selalu menjawab Aman sehingga FP justru 0, sedangkan FN berjumlah 4."
+    ],
+    [
+     "Karena total transaksi seharusnya genap 1.000 baru boleh dihitung akurasinya",
+     "Akurasi tetap dapat dihitung pada 100 transaksi, tetapi harus didampingi presisi dan recall."
+    ],
+    [
+     "Recall kelas penipuan bernilai 0% karena seluruh 4 penipuan terlewat tanpa terdeteksi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "TP = 0 dan FN = 4 memberi recall = 0 / 4 = 0%, bukti program tidak berguna bagi deteksi penipuan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T3-diagnosis-tabel",
+   "q": "Hasil uji tiga kandidat model: X (galat latih 25%, uji 27%), Y (galat latih 6%, uji 8%), dan Z (galat latih 1%, uji 22%). Diagnosis berurutan untuk X, Y, dan Z adalah ...",
+   "o": [
+    [
+     "X model pas, Y underfitting, Z overfitting",
+     "Model X memiliki galat uji tinggi (27%) sehingga terlalu kaku, bukan model pas."
+    ],
+    [
+     "X underfitting, Y model pas, Z overfitting",
+     ""
+    ],
+    [
+     "X overfitting, Y model pas, Z underfitting",
+     "Label X dan Z terbalik: Z memiliki galat latih 1% dan lonjakan uji 22% (ciri overfitting)."
+    ],
+    [
+     "X underfitting, Y overfitting, Z model pas",
+     "Model Z memiliki galat uji tertinggi kedua (22%) dan selisih 21 poin persen sehingga bukan model pas."
+    ]
+   ],
+   "a": "B",
+   "e": "X sama-sama tinggi (underfit), Y rendah dan rapat (pas, selisih 2 pp), Z latih sangat kecil tetapi uji tinggi (overfit, selisih 21 pp)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "T3-tradeoff-presisi-recall",
+   "q": "Jika pengelola sistem memilih menaikkan presisi dengan memperketat ambang deteksi cacat dari 0,50 ke 0,80, perubahan paling wajar pada matriks kebingungan adalah ...",
+   "o": [
+    [
+     "Salah positif (FP) cenderung turun, kasus terlewat (FN) cenderung naik",
+     ""
+    ],
+    [
+     "Salah positif (FP) naik tajam sedangkan FN langsung menjadi nol",
+     "Ambang ketat justru membuat model lebih hati-hati melabel cacat sehingga FP turun dan FN naik."
+    ],
+    [
+     "TP, FP, FN, dan TN semuanya naik dua kali lipat secara bersamaan",
+     "Jumlah total sampel uji tetap sama sehingga keempat sel tidak mungkin naik bersama-sama."
+    ],
+    [
+     "Recall otomatis naik menjadi 100% tanpa mengorbankan presisi",
+     "Ambang ketat meningkatkan risiko kasus nyata terlewat sehingga recall biasanya justru turun."
+    ]
+   ],
+   "a": "A",
+   "e": "Menaikkan ambang membuat syarat label positif makin ketat: alarm palsu berkurang, namun lebih banyak cacat lolos."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "T3-langkah-atasi-overfit",
+   "q": "Sebuah model polinomial derajat 11 dipakai untuk menaksir hasil penjualan 150 hari UMKM dan menghasilkan galat latih 0,8% serta galat uji 29%. Tindakan perbaikan paling efektif adalah ...",
+   "o": [
+    [
+     "Naikkan derajat menjadi 15 agar galat latih turun tepat ke 0,0%",
+     "Menambah kelengkungan hanya membuat model makin menghafal derau latih dan memperburuk galat uji."
+    ],
+    [
+     "Hapus 70% data latih yang tersisa supaya ukuran file model lebih ringan",
+     "Mengurangi data latih justru memperparah risiko overfitting pada model berderajat tinggi."
+    ],
+    [
+     "Ganti data uji menjadi salinan dari data latih agar laporan terlihat rapi",
+     "Memakai data latih sebagai data uji menyembunyikan masalah dan merupakan bentuk kebocoran data."
+    ],
+    [
+     "Turunkan derajat polinomialnya dan pilih model dengan validasi silang",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kesenjangan 28,2 poin persen menandakan overfitting berat yang perlu ditangani dengan penyederhanaan kompleksitas serta validasi silang."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "T3-hitung-semua-metrik",
+   "q": "Dari pengujian 100 foto daun sehat dan sakit diperoleh TP = 30, FP = 10, FN = 10, dan TN = 50. Pilih semua nilai metrik yang benar.",
+   "o": [
+    [
+     "Recall bernilai 75%.",
+     ""
+    ],
+    [
+     "Presisi bernilai 80%.",
+     "Presisi = 30 / (30 + 10) = 30 / 40 = 75%, sedangkan 80% adalah akurasi keseluruhan."
+    ],
+    [
+     "Akurasi bernilai 80%.",
+     ""
+    ],
+    [
+     "Presisi bernilai 75%.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Akurasi = (30 + 50) / 100 = 80%; presisi = 30 / 40 = 75%; recall = 30 / 40 = 75%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "T3-cara-cegah-overfit",
+   "q": "Langkah mana saja yang secara nyata membantu mengurangi overfitting?",
+   "o": [
+    [
+     "Menambah variasi data latih yang representatif.",
+     ""
+    ],
+    [
+     "Mengevaluasi model pada data latih yang sama berulang kali hingga skor 100%.",
+     "Menilai pada data latih sendiri tidak mengurangi overfitting, melainkan menyembunyikannya."
+    ],
+    [
+     "Menyederhanakan kompleksitas model (misalnya menurunkan derajat kurva).",
+     ""
+    ],
+    [
+     "Menggunakan validasi silang untuk memeriksa kestabilan performa.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Menurunkan kompleksitas, memperkaya data beragam, dan memakai validasi silang adalah teknik baku menekan overfitting."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "T3-prioritas-konteks",
+   "q": "Cocokkan pernyataan prioritas metrik yang tepat berdasarkan risiko dunia nyata.",
+   "o": [
+    [
+     "Pemblokiran otomatis akun bank berbiaya keluhan tinggi menjaga presisi agar tidak salah blokir nasabah jujur.",
+     ""
+    ],
+    [
+     "Evaluasi model klasifikasi selalu lebih lengkap bila menyertakan matriks kebingungan.",
+     ""
+    ],
+    [
+     "Pada kelas langka 2%, akurasi tunggal sudah cukup tanpa perlu mengecek presisi maupun recall.",
+     "Pada kelas tidak seimbang, model yang selalu menjawab kelas mayoritas sudah meraih akurasi 98%."
+    ],
+    [
+     "Penyaringan awal penyakit menular memprioritaskan recall tinggi agar pasien sakit tidak lolos.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Risiko FN dan FP berbeda antar bidang sehingga prioritas antara recall dan presisi ditentukan konteks dampak."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "T3-audit-evaluasi-akhir",
+   "q": "Sebuah laporan vendor mengklaim model deteksi kerusakan jembatan memiliki galat latih 1% dan akurasi uji 99%. Pertanyaan audit mana yang paling penting diajukan sebelum membeli sistem?",
+   "o": [
+    [
+     "Berapa ukuran font yang digunakan untuk menampilkan angka 99% di slide presentasi?",
+     "Tampilan desain slide tidak berpengaruh terhadap validitas teknis atau keamanan model."
+    ],
+    [
+     "Apakah data foto mencerminkan berbagai cuaca, usia jembatan, dan sudut kamera?",
+     ""
+    ],
+    [
+     "Apakah data uji benar-benar bebas duplikat serta dipisahkan sebelum normalisasi?",
+     ""
+    ],
+    [
+     "Berapa nilai galat uji terpisah, presisi, dan recall khususnya untuk kelas kerusakan berat?",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Audit menyeluruh menuntut bukti bebas bocor, keterwakilan lapangan, dan metrik per kelas yang relevan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T3-tf-validasi-silang",
+   "q": "Validasi silang 5 lipatan membagi data menjadi 5 bagian lalu menguji tiap bagian secara bergantian sebagai data validasi untuk mendapat rata-rata skor yang lebih stabil.",
+   "a": "B",
+   "e": "Benar. Cara ini mengurangi bias keberuntungan dari satu kali potongan acak."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "T3-tf-kompleksitas",
+   "q": "Menambah kompleksitas model terus-menerus tanpa batas pasti selalu menurunkan galat pada data uji.",
+   "a": "S",
+   "e": "Salah. Melewati titik kompleksitas optimal, model mulai menghafal derau latih sehingga galat uji justru naik (overfitting)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "T3-tf-tp-fp",
+   "q": "Jika sebuah model klasifikasi memiliki FP = 0 dan TP lebih dari 0, maka nilai presisinya pasti 100%.",
+   "a": "B",
+   "e": "Benar. Presisi = TP / (TP + 0) = TP / TP = 100% karena tidak ada satu pun salah positif."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-short-presisi",
+   "q": "Hasil uji pemilah biji kedelai cacat mencatat TP = 27 dan FP = 9. Berapa persen presisi model tersebut?",
+   "a": {
+    "accepted": [
+     "75",
+     "75%",
+     "0,75",
+     "0.75"
+    ],
+    "numeric": 75,
+    "tolerance": 0
+   },
+   "e": "Presisi = 27 / (27 + 9) = 27 / 36 = 0,75 = 75%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-short-recall",
+   "q": "Alat deteksi kebocoran pipa air desa mencatat TP = 34 dan FN = 6. Berapa persen nilai recall-nya?",
+   "a": {
+    "accepted": [
+     "85",
+     "85%",
+     "0,85",
+     "0.85"
+    ],
+    "numeric": 85,
+    "tolerance": 0
+   },
+   "e": "Recall = 34 / (34 + 6) = 34 / 40 = 0,85 = 85%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-short-selisih-galat",
+   "q": "Sebuah model memiliki galat latih 4% dan galat uji 19%. Berapa poin persen selisih galat uji dikurangi galat latih?",
+   "a": {
+    "accepted": [
+     "15",
+     "15 pp",
+     "15 poin persen",
+     "15%"
+    ],
+    "numeric": 15,
+    "tolerance": 0
+   },
+   "e": "ΔGalat = 19% − 4% = 15 poin persen (menunjukkan overfitting)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "T3-short-akurasi-2",
+   "q": "Pada matriks kebingungan 160 sampel uji terdapat TP = 44, FP = 12, FN = 16, dan TN = 88. Berapa persen akurasinya?",
+   "a": {
+    "accepted": [
+     "82,5",
+     "82.5",
+     "82,5%",
+     "82.5%"
+    ],
+    "numeric": 82.5,
+    "tolerance": 0.01
+   },
+   "e": "Akurasi = (44 + 88) / 160 = 132 / 160 = 0,825 = 82,5%."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "T3-essay-kurva-uji",
+   "q": "Seorang siswa melatih tiga model pendeteksi kualitas air kolam lele: Model A (galat latih 21%, uji 23%), Model B (galat latih 8%, uji 10%), dan Model C (galat latih 1%, uji 24%). Jelaskan diagnosis setiap model dan berikan satu saran teknis untuk memperbaiki Model A serta satu saran untuk Model C.",
+   "a": {
+    "model_answer": "Model A mengalami underfitting karena kedua galatnya sama-sama tinggi (21% dan 23%). Perbaikannya: tingkatkan kapasitas atau kompleksitas model, atau tambahkan fitur pengamatan yang lebih relevan (seperti pH dan oksigen terlarut). Model B adalah model pas karena galat uji paling rendah (10%) dan selisihnya tipis (2 poin persen). Model C mengalami overfitting berat karena galat latih sangat rendah (1%) namun galat uji melonjak ke 24% (selisih 23 poin persen). Perbaikannya: sederhanakan kompleksitas model, tambah variasi data latih, atau gunakan validasi silang saat menyetel parameter.",
+    "rubric": [
+     "Mendiagnosis Model A underfitting, Model B pas, dan Model C overfitting dengan benar (ya/tidak)",
+     "Menggunakan bukti angka galat latih, galat uji, atau selisih poin persen untuk mendukung diagnosis (ya/tidak)",
+     "Memberi saran tepat untuk memperbaiki Model A (tambah kompleksitas atau fitur relevan) (ya/tidak)",
+     "Memberi saran tepat untuk memperbaiki Model C (sederhanakan model, tambah data beragam, atau validasi silang) (ya/tidak)"
+    ]
+   },
+   "e": "Diagnosis selalu bertumpu pada besaran galat uji dan lebar kesenjangan terhadap galat latih."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "T3-essay-prioritas-posyandu",
+   "q": "Sebuah aplikasi skrining awal risiko anemia pada remaja putri di sekolah mencatat dua setelan ambang pada 100 sampel uji (25 positif nyata): Ambang ketat (TP = 15, FP = 1, FN = 10, TN = 74) dan Ambang peka (TP = 23, FP = 12, FN = 2, TN = 63). Hitung presisi dan recall kedua setelan, lalu rekomendasikan mana yang lebih tepat untuk skrining awal sebelum pemeriksaan laboratorium.",
+   "a": {
+    "model_answer": "Ambang ketat: presisi = 15 / (15 + 1) = 93,8%; recall = 15 / (15 + 10) = 60,0%. Ambang peka: presisi = 23 / (23 + 12) = 65,7%; recall = 23 / (23 + 2) = 92,0%. Untuk tahap skrining awal sebelum tes lab lanjutan, ambang peka lebih tepat karena berhasil menangkap 23 dari 25 remaja berisiko (hanya 2 terlewat), sementara 12 alarm palsu masih dapat disaring kembali secara aman pada pemeriksaan laboratorium resmi.",
+    "rubric": [
+     "Menghitung presisi (93,8%) dan recall (60,0%) ambang ketat dengan benar (ya/tidak)",
+     "Menghitung presisi (65,7%) dan recall (92,0%) ambang peka dengan benar (ya/tidak)",
+     "Merekomendasikan ambang peka untuk tahap skrining awal (ya/tidak)",
+     "Menjelaskan alasan risiko FN (remaja berisiko terlewat) lebih berat daripada FP yang bisa dicek ulang di lab (ya/tidak)"
+    ]
+   },
+   "e": "Pada skrining awal kesehatan, meminimalkan kasus terlewat (recall tinggi) biasanya lebih diprioritaskan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "T3-essay-evaluasi-umkm",
+   "q": "Sebuah UMKM roti di Yogyakarta ingin memakai sistem klasifikasi foto untuk memisahkan roti gosong (cacat) dari roti layak jual. Buat rancangan evaluasi akhir yang memuat: (1) pembagian data bebas bocor, (2) alasan mengapa akurasi tunggal berbahaya bila roti gosong hanya 5% dari produksi, (3) minimal dua metrik utama beserta target awalnya, dan (4) aturan keputusan untuk memastikan model tidak overfitting.",
+   "a": {
+    "model_answer": "1) Pisahkan data foto secara berstrata 70/10/20 (latih, validasi, uji terkunci) sesudah menghapus duplikat dan sebelum normalisasi atau augmentasi. 2) Jika roti gosong hanya 5%, model yang selalu menjawab layak langsung mendapat akurasi 95% padahal gagal mencegah roti gosong sampai ke pelanggan. 3) Gunakan matriks kebingungan dengan fokus presisi (misalnya minimal 80% agar tidak terlalu banyak roti bagus ikut terbuang) dan recall (minimal 85% agar roti gosong tidak lolos ke pembeli). 4) Bandingkan galat latih dan galat uji menggunakan validasi silang 5 lipatan; terima model hanya bila galat uji rendah dan selisih terhadap galat latih paling banyak 5 sampai 6 poin persen.",
+    "rubric": [
+     "Merancang pembagian data berstrata bebas bocor (pisah dulu, bersihkan duplikat, normalisasi di latih saja) (ya/tidak)",
+     "Menjelaskan jebakan akurasi 95% pada proporsi cacat 5% (ya/tidak)",
+     "Menetapkan minimal dua metrik matriks kebingungan (presisi dan recall) beserta alasan dan targetnya (ya/tidak)",
+     "Menetapkan aturan batas kesenjangan galat latih vs uji atau validasi silang untuk mencegah overfitting (ya/tidak)"
+    ]
+   },
+   "e": "Evaluasi model dunia nyata menyatukan isolasi data, metrik sesuai biaya salah, dan pengendalian overfitting."
+  }
+ ]
+}

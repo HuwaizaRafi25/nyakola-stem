@@ -1,0 +1,1600 @@
+{
+ "module": "M12-03",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep antiturunan dan konstanta C",
+   "q": "Jika F′(x) = f(x), maka F(x) + 12 juga merupakan antiturunan dari f(x).",
+   "a": "B",
+   "e": "Turunan konstanta 12 adalah 0, sehingga (F(x) + 12)′ = F′(x) + 0 = f(x)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep antiturunan dan konstanta C",
+   "q": "Dua fungsi g(x) dan h(x) memiliki turunan yang sama, yaitu 4x, di seluruh bilangan real. Apa hubungan yang pasti benar antara g dan h?",
+   "o": [
+    [
+     "Keduanya hanya berbeda sebuah konstanta tetap C",
+     ""
+    ],
+    [
+     "Keduanya pasti identik tanpa perbedaan apa pun",
+     "Titik awal kedua fungsi bisa berbeda sehingga nilai konstantanya tidak harus sama."
+    ],
+    [
+     "Grafik g merupakan pencerminan grafik h terhadap sumbu x",
+     "Pencerminan membalik tanda turunan menjadi −4x, bukan tetap 4x."
+    ],
+    [
+     "Salah satu fungsi pasti berpangkat tiga",
+     "Antiturunan fungsi linear 4x selalu berupa fungsi kuadrat, bukan kubik."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena g′(x) − h′(x) = 0, maka g(x) − h(x) = C (bilangan tetap)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep antiturunan dan konstanta C",
+   "q": "Hasil dari integral tak tentu ∫ 5 dx boleh ditulis sebagai 5x tanpa konstanta +C.",
+   "a": "S",
+   "e": "Integral tak tentu memuat seluruh keluarga antiturunan, jadi konstanta +C wajib ditulis: 5x + C."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep antiturunan dan konstanta C",
+   "q": "Pilih semua pernyataan yang benar mengenai konstanta integrasi C pada integral tak tentu.",
+   "o": [
+    [
+     "Nilai C dapat ditentukan bila diberikan satu titik yang dilalui grafik F(x).",
+     ""
+    ],
+    [
+     "Integral tak tentu dari sebuah fungsi polinom selalu hanya memiliki satu jawaban tunggal.",
+     "Ada tak hingga banyak antiturunan yang dibedakan oleh nilai C."
+    ],
+    [
+     "Nilai C tidak mengubah kemiringan kurva antiturunan di tiap titik x.",
+     ""
+    ],
+    [
+     "Nilai C selalu bernilai nol jika grafik melalui titik (2, 0).",
+     "Substitusi x = 2, y = 0 sering menghasilkan C bukan nol, bergantung pada suku lainnya."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Konstanta C menggeser grafik secara vertikal tanpa mengubah turunannya, dan baru tunggal setelah syarat awal diberikan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Aturan pangkat antiturunan",
+   "q": "Tentukan hasil dari ∫ 10x⁴ dx.",
+   "o": [
+    [
+     "10x⁵ + C",
+     "Koefisien 10 masih milik integran. Carilah bilangan yang menghasilkan 10 saat dikalikan pangkat 5."
+    ],
+    [
+     "2x⁵ + C",
+     ""
+    ],
+    [
+     "40x³ + C",
+     "Fungsi malah diturunkan (10 × 4x³), bukan diintegralkan."
+    ],
+    [
+     "2x⁵",
+     "Konstanta +C pada integral tak tentu belum dituliskan."
+    ]
+   ],
+   "a": "B",
+   "e": "Naikkan pangkat 4 menjadi 5 lalu bagi dengan 5: (10/5)x⁵ + C = 2x⁵ + C."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Aturan pangkat antiturunan",
+   "q": "Jika F(x) adalah antiturunan dari f(x) = 12x³ dengan F(0) = 5, hitung nilai F(2).",
+   "a": {
+    "accepted": [
+     "53"
+    ],
+    "numeric": 53,
+    "tolerance": 0.01
+   },
+   "e": "F(x) = 3x⁴ + 5. Pada x = 2: F(2) = 3(16) + 5 = 48 + 5 = 53."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Aturan pangkat antiturunan",
+   "q": "Sebuah bengkel membuat cetakan kurva dari laju kemiringan f′(x) = 6x² − 4x + 1. Antiturunan umumnya adalah...",
+   "o": [
+    [
+     "6x³ − 4x² + x + C",
+     "Koefisien 6 dan −4 belum dibagi pangkat baru 3 dan 2."
+    ],
+    [
+     "2x³ − 2x² + C",
+     "Suku konstanta 1 belum diintegralkan menjadi x."
+    ],
+    [
+     "2x³ − 2x² + x + C",
+     ""
+    ],
+    [
+     "12x − 4 + C",
+     "Fungsi diturunkan lagi, bukan diintegralkan."
+    ]
+   ],
+   "a": "C",
+   "e": "Integralkan tiap suku: (6/3)x³ − (4/2)x² + 1x + C = 2x³ − 2x² + x + C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Aturan pangkat antiturunan",
+   "q": "Jika diketahui F′(x) = 8x − 3 dan F(1) = 6, berapakah nilai konstanta C pada bentuk F(x) = 4x² − 3x + C?",
+   "o": [
+    [
+     "6",
+     "Nilai y = 6 langsung diambil sebagai C tanpa memasukkan x = 1 ke 4x² − 3x."
+    ],
+    [
+     "−5",
+     "Tanda saat menyelesaikan 4 − 3 + C = 6 keliru dibalik menjadi negatif."
+    ],
+    [
+     "1",
+     "Nilai 4(1)² − 3(1) = 1 yang dihitung, belum dikurangkan dari 6."
+    ],
+    [
+     "5",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "F(1) = 4(1) − 3(1) + C = 1 + C = 6, sehingga C = 5."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Aturan pangkat antiturunan",
+   "q": "Diketahui v(t) = 6t + 4 (m/s) adalah laju gerobak dorong di pasar dengan posisi awal s(0) = 2 m. Berapa posisi gerobak saat t = 3 s (dalam m)?",
+   "a": {
+    "accepted": [
+     "41",
+     "41 m"
+    ],
+    "numeric": 41,
+    "tolerance": 0.01
+   },
+   "e": "s(t) = 3t² + 4t + 2. Saat t = 3: s(3) = 3(9) + 4(3) + 2 = 27 + 12 + 2 = 41 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Antiturunan trigonometri dan eksponensial",
+   "q": "Dengan sudut x dalam radian, hasil dari ∫ (4 sin x + e^x) dx adalah...",
+   "o": [
+    [
+     "−4 cos x + e^x + C",
+     ""
+    ],
+    [
+     "4 cos x + e^x + C",
+     "Tanda minus pada antiturunan sin x terlupakan."
+    ],
+    [
+     "−4 cos x + x·e^x + C",
+     "Antiturunan e^x tetap e^x, tidak dikalikan x."
+    ],
+    [
+     "4 sin x + e^x + C",
+     "Fungsi sin x belum diubah menjadi −cos x."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena (−cos x)′ = sin x dan (e^x)′ = e^x, hasilnya −4 cos x + e^x + C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Antiturunan trigonometri dan eksponensial",
+   "q": "Tentukan hasil dari ∫ (cos(2x) + 3e^(3x)) dx dengan x dalam radian.",
+   "o": [
+    [
+     "2 sin(2x) + 9e^(3x) + C",
+     "Pengali dalam 2 dan 3 dikalikan seperti aturan turunan, bukan dibagi."
+    ],
+    [
+     "½ sin(2x) + e^(3x) + C",
+     ""
+    ],
+    [
+     "−½ sin(2x) + e^(3x) + C",
+     "Tanda antiturunan cos(2x) adalah positif ½ sin(2x), bukan negatif."
+    ],
+    [
+     "sin(2x) + e^(3x) + C",
+     "Faktor 1/2 dari membalik aturan rantai pada 2x terlewat."
+    ]
+   ],
+   "a": "B",
+   "e": "Integralkan tiap suku: (1/2)sin(2x) + (3/3)e^(3x) + C = ½ sin(2x) + e^(3x) + C."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Antiturunan trigonometri dan eksponensial",
+   "q": "Laju pertumbuhan koloni ragi di laboratorium sekolah mengikuti r(t) = 2e^t (juta sel/jam). Jika jumlah awal saat t = 0 adalah 5 juta sel dan P(t) = 2e^t + C, berapakah nilai C?",
+   "a": {
+    "accepted": [
+     "3",
+     "3 juta"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "P(0) = 2e⁰ + C = 2 + C = 5, maka C = 3."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Antiturunan trigonometri dan eksponensial",
+   "q": "Pilih semua hasil integral tak tentu yang benar (x dalam radian).",
+   "o": [
+    [
+     "∫ 2x dx = 2x² + C",
+     "Koefisien 2 belum dibagi pangkat baru 2; yang benar x² + C."
+    ],
+    [
+     "∫ sin x dx = cos x + C",
+     "Turunan cos x adalah −sin x, sehingga harus ada tanda minus: −cos x + C."
+    ],
+    [
+     "∫ 5e^x dx = 5e^x + C",
+     ""
+    ],
+    [
+     "∫ 2 cos x dx = 2 sin x + C",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D"
+   ],
+   "e": "Periksa dengan menurunkan balik: (2 sin x)′ = 2 cos x dan (5e^x)′ = 5e^x."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Tiga siswa menghitung ∫ (6x² − 2 sin x) dx. Dina: 2x³ + 2 cos x + C. Budi: 2x³ − 2 cos x + C. Tono: 6x³ + 2 cos x + C. Siapa yang benar?",
+   "o": [
+    [
+     "Budi, karena tanda kurang pada soal harus tetap kurang di jawaban",
+     "Turunan −2 cos x adalah +2 sin x, bukan −2 sin x."
+    ],
+    [
+     "Tono, karena koefisien 6 tidak perlu dibagi bila ada trigonometri",
+     "Turunan 6x³ adalah 18x², jauh lebih besar dari 6x²."
+    ],
+    [
+     "Dina, karena turunan 2x³ + 2 cos x + C tepat 6x² − 2 sin x",
+     ""
+    ],
+    [
+     "Ketiganya salah karena seharusnya tidak ada +C",
+     "Integral tak tentu selalu memuat konstanta +C."
+    ]
+   ],
+   "a": "C",
+   "e": "Cek turunan jawaban Dina: (2x³)′ + (2 cos x)′ = 6x² + 2(−sin x) = 6x² − 2 sin x."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Sebuah mobil desa mengalami perlambatan sehingga lajunya v(t) = 12 − 4t (m/s). Jika posisi awal s(0) = 5 m, pada detik ke berapa posisi mobil mencapai nilai maksimum?",
+   "o": [
+    [
+     "t = 3 s dengan posisi 18 m",
+     "Isi awal s(0) = 5 m belum ditambahkan ke perpindahan 18 m."
+    ],
+    [
+     "t = 6 s dengan posisi 5 m",
+     "Saat t = 6 s mobil sudah mundur kembali ke posisi awal 5 m."
+    ],
+    [
+     "t = 2 s dengan posisi 21 m",
+     "Di t = 2 s laju masih positif 4 m/s sehingga posisi belum maksimum."
+    ],
+    [
+     "t = 3 s dengan posisi 23 m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Maksimum terjadi saat v(t) = 0 → 12 − 4t = 0 → t = 3 s. s(t) = 12t − 2t² + 5, sehingga s(3) = 36 − 18 + 5 = 23 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Mengapa aturan pangkat ∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C gagal dipakai untuk ∫ x⁻¹ dx?",
+   "o": [
+    [
+     "Karena pangkat baru n + 1 bernilai nol sehingga pembagian tidak terdefinisi",
+     ""
+    ],
+    [
+     "Karena fungsi x⁻¹ selalu bernilai negatif untuk semua x",
+     "Untuk x > 0, nilai 1/x selalu positif."
+    ],
+    [
+     "Karena integral tidak bisa dihitung untuk pangkat negatif berapa pun",
+     "Aturan pangkat tetap berlaku untuk n = −2, n = −3, dan selain −1."
+    ],
+    [
+     "Karena konstanta C berubah menjadi tak hingga",
+     "Yang bermasalah adalah pembagi n + 1 = 0, bukan konstanta C."
+    ]
+   ],
+   "a": "A",
+   "e": "Untuk n = −1, penyebut n + 1 = −1 + 1 = 0. Bentuk ∫ (1/x) dx menghasilkan logaritma natural ln|x| + C."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Diketahui F′(x) = 3x² − 6x dan F(0) = 4. Pilih semua pernyataan yang benar mengenai F(x).",
+   "o": [
+    [
+     "Nilai F(3) sama dengan 4.",
+     ""
+    ],
+    [
+     "Rumus lengkapnya adalah F(x) = x³ − 3x² + 4.",
+     ""
+    ],
+    [
+     "Rumus F(x) hanya ditentukan sampai x³ − 3x² tanpa angka 4.",
+     "Syarat awal F(0) = 4 sudah memastikan nilai C = 4."
+    ],
+    [
+     "Nilai F(2) sama dengan 0.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "F(x) = x³ − 3x² + C. Dari F(0) = 4 didapat C = 4. Cek: F(2) = 8 − 12 + 4 = 0 dan F(3) = 27 − 27 + 4 = 4."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Pilih semua pasangan soal dan antiturunan yang SALAH sehingga perlu diperbaiki.",
+   "o": [
+    [
+     "∫ e^(2x) dx = ½e^(2x) + C",
+     "Hasil ini benar karena turunannya ½ · 2e^(2x) = e^(2x)."
+    ],
+    [
+     "∫ 4x³ dx = 4x⁴ + C",
+     ""
+    ],
+    [
+     "∫ 9x² dx = 3x³ + C",
+     "Hasil ini benar karena turunannya 9x² dan ada +C."
+    ],
+    [
+     "∫ cos x dx = −sin x + C",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Kesalahan pertama: lupa membagi pangkat baru 4. Kesalahan kedua: tanda antiturunan cos x harus +sin x."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Jika dua kurva antiturunan F₁(x) dan F₂(x) berasal dari fungsi laju f(x) yang sama, maka selisih F₁(10) − F₂(10) selalu sama dengan F₁(0) − F₂(0).",
+   "a": "B",
+   "e": "Karena F₁(x) − F₂(x) = C (tetap di semua x), selisih keduanya di x = 10 sama persis dengan di x = 0."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Diketahui F′(x) = 4x + k, F(0) = 1, dan F(2) = 15. Tentukan nilai konstanta k.",
+   "a": {
+    "accepted": [
+     "3"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "F(x) = 2x² + kx + 1. Dari F(2) = 15: 2(4) + 2k + 1 = 15 → 9 + 2k = 15 → k = 3."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Seorang tutor menulis: \"Untuk setiap fungsi f(x), grafik antiturunan F(x) pasti memotong sumbu x di titik yang sama dengan f(x).\" Evaluasi pernyataan itu.",
+   "o": [
+    [
+     "Benar; di mana pun f(x) = 0, nilai F(x) otomatis bernilai 0",
+     "Laju nol hanya membuat kemiringan F mendatar, bukan ketinggiannya nol."
+    ],
+    [
+     "Keliru; titik potong F(x) masih bergantung pada konstanta C",
+     ""
+    ],
+    [
+     "Benar hanya untuk fungsi trigonometri sinus dan kosinus",
+     "Pada sinus dan kosinus pun pergeseran +C bisa membuat F tidak memotong sumbu x sama sekali."
+    ],
+    [
+     "Keliru; grafik F(x) tidak pernah boleh memotong sumbu x",
+     "Dengan pilihan C yang sesuai, F(x) dapat memotong sumbu x."
+    ]
+   ],
+   "a": "B",
+   "e": "Misalnya f(x) = 2x bernilai 0 di x = 0, tetapi F(x) = x² + 5 tidak pernah memotong sumbu x."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Temanmu menyelesaikan ∫ (3x² + cos x) dx menjadi 3x³ − sin x. Temukan tiga kekeliruan sekaligus dalam jawabannya dan tuliskan perbaikan lengkapnya.",
+   "a": {
+    "model_answer": "Kekeliruan 1: koefisien 3 pada 3x² belum dibagi pangkat baru 3 (seharusnya x³, bukan 3x³). Kekeliruan 2: tanda antiturunan cos x keliru negatif (seharusnya +sin x, karena (sin x)′ = cos x). Kekeliruan 3: konstanta integrasi +C hilang. Perbaikan lengkap: x³ + sin x + C. Cek dengan menurunkan kembali: (x³ + sin x + C)′ = 3x² + cos x.",
+    "rubric": [
+     "Menunjukkan koefisien 3 belum dibagi pangkat baru 3.",
+     "Memperbaiki tanda −sin x menjadi +sin x.",
+     "Menyebut hilangnya konstanta +C.",
+     "Menulis hasil akhir x³ + sin x + C dan memverifikasi dengan turunan."
+    ]
+   },
+   "e": "Uji balik turunan menangkap kesalahan koefisien maupun tanda sekaligus."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Sebuah koperasi desa memodelkan laju penambahan saldo harian dengan r(t) = 4t + 6 (puluh ribu rupiah/hari). Mengapa catatan laju r(t) saja tidak cukup untuk mengetahui saldo akhir di hari ke-5? Berikan contoh hitungan dengan dua saldo awal berbeda.",
+   "a": {
+    "model_answer": "Catatan laju r(t) hanya menentukan perubahan saldo (pergeseran vertikal antiturunan), bukan saldo awalnya (konstanta C). Fungsi saldonya S(t) = 2t² + 6t + C. Jika saldo awal S(0) = 10, maka S(5) = 50 + 30 + 10 = 90. Jika saldo awal S(0) = 25, maka S(5) = 50 + 30 + 25 = 105. Kedua keadaan memiliki laju r(t) yang identik.",
+    "rubric": [
+     "Menjelaskan bahwa r(t) tidak memuat informasi saldo awal C.",
+     "Menurunkan fungsi saldo S(t) = 2t² + 6t + C dengan benar.",
+     "Menghitung contoh dengan dua nilai C berbeda pada hari ke-5.",
+     "Menyimpulkan bahwa syarat awal wajib ada agar saldo akhir tunggal."
+    ]
+   },
+   "e": "Laju menentukan perubahan, titik awal menentukan posisi akhir."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Audit dan pemodelan antiturunan",
+   "q": "Rancang sebuah fungsi kecepatan v(t) berbentuk linear v(t) = at + b untuk gerak kereta mainan di laboratorium sekolah sehingga saat t = 0 s posisinya 3 m, saat t = 2 s kecepatannya 0 m/s, dan saat t = 2 s posisinya 11 m. Tunjukkan langkah menemukan a, b, dan rumus s(t).",
+   "a": {
+    "model_answer": "Dari v(t) = at + b dan s(0) = 3 diperoleh s(t) = ½at² + bt + 3. Syarat v(2) = 0 memberi 2a + b = 0 → b = −2a. Syarat s(2) = 11 memberi 2a + 2b + 3 = 11 → 2a + 2b = 8. Substitusi b = −2a menghasilkan 2a − 4a = 8 → −2a = 8 → a = −4, lalu b = 8. Jadi v(t) = −4t + 8 dan s(t) = −2t² + 8t + 3. Cek: s(0) = 3, v(2) = 0, s(2) = −8 + 16 + 3 = 11.",
+    "rubric": [
+     "Menulis bentuk umum antiturunan s(t) = ½at² + bt + C dengan C = 3.",
+     "Membentuk persamaan 2a + b = 0 dari v(2) = 0.",
+     "Membentuk persamaan 2a + 2b = 8 dari s(2) = 11 dan menyelesaikan a = −4, b = 8.",
+     "Menuliskan rumus v(t), s(t), dan mengecek ulang ketiga syarat."
+    ]
+   },
+   "e": "Syarat kecepatan dan posisi membentuk sistem persamaan untuk koefisien rancangan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Jumlah Riemann",
+   "q": "Pada selang [a, b] yang dibagi menjadi n pias sama lebar, lebar setiap pias adalah Δx = (b − a)/n.",
+   "a": "B",
+   "e": "Panjang total selang b − a dibagi rata menjadi n bagian menghasilkan Δx = (b − a)/n."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Jumlah Riemann",
+   "q": "Pada selang [2, 10] yang dibagi menjadi 4 pias Riemann sama lebar, berapa lebar tiap pias Δx?",
+   "o": [
+    [
+     "2,5",
+     "Hanya batas atas 10 yang dibagi 4 tanpa mengurangi batas bawah 2."
+    ],
+    [
+     "8",
+     "Angka 8 adalah panjang seluruh selang 10 − 2, belum dibagi 4."
+    ],
+    [
+     "2",
+     ""
+    ],
+    [
+     "3",
+     "Panjang selang dihitung keliru sebagai 10 + 2 = 12 lalu dibagi 4."
+    ]
+   ],
+   "a": "C",
+   "e": "Δx = (10 − 2)/4 = 8/4 = 2."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Jumlah Riemann",
+   "q": "Hitung jumlah Riemann kiri untuk f(x) = x² + 1 pada selang [0, 2] dengan n = 2 pias sama lebar.",
+   "a": {
+    "accepted": [
+     "3"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "Δx = 1. Titik ujung kiri x = 0 (f = 1) dan x = 1 (f = 2). Jumlah = 1 × (1 + 2) = 3."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Jumlah Riemann",
+   "q": "Pilih semua pernyataan yang benar mengenai jumlah Riemann kiri untuk fungsi f(x) ≥ 0 yang selalu naik pada [a, b].",
+   "o": [
+    [
+     "Lebar pias Δx bertambah besar ketika jumlah pias n diperbanyak.",
+     "Δx = (b − a)/n justru mengecil saat n membesar."
+    ],
+    [
+     "Jumlah Riemann kiri selalu lebih besar daripada luas eksak.",
+     "Pada fungsi yang naik, nilai ujung kiri lebih kecil daripada ujung kanan sehingga hasilnya kurang dari luas eksak."
+    ],
+    [
+     "Pias kiri selalu berada di bawah atau menyentuh kurva.",
+     ""
+    ],
+    [
+     "Menambah jumlah pias n membuat hampiran makin dekat ke luas eksak.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D"
+   ],
+   "e": "Pada fungsi naik, ujung kiri tiap subselang adalah nilai terendah, sehingga pias berada di bawah kurva dan celah mengecil saat n naik."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Pada integral tentu ∫ₐᵇ f(x) dx = F(b) − F(a), kita wajib menambahkan +C di akhir jawaban.",
+   "a": "S",
+   "e": "Konstanta C selalu saling menghilangkan: (F(b) + C) − (F(a) + C) = F(b) − F(a)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Hitung nilai ∫₀² 4x dx.",
+   "o": [
+    [
+     "16",
+     "Koefisien 4 belum dibagi pangkat baru 2 sehingga menghitung [4x²]₀² = 16."
+    ],
+    [
+     "4",
+     "Nilai F(2) dihitung sebagai 2(2) = 4, bukan 2(2)² = 8."
+    ],
+    [
+     "−8",
+     "Pengurangan batas dibalik menjadi F(0) − F(2)."
+    ],
+    [
+     "8",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "F(x) = 2x². F(2) − F(0) = 2(4) − 0 = 8."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Hitung nilai ∫₁² (3x² + 2x) dx.",
+   "o": [
+    [
+     "10",
+     ""
+    ],
+    [
+     "12",
+     "Hanya menghitung nilai F(2) = 8 + 4 = 12 tanpa mengurangi F(1) = 2."
+    ],
+    [
+     "−10",
+     "Batas dikurangkan terbalik: F(1) − F(2) = 2 − 12 = −10."
+    ],
+    [
+     "7",
+     "Suku 2x tidak ikut diintegralkan sehingga hanya menghitung [x³]₁² = 7."
+    ]
+   ],
+   "a": "A",
+   "e": "F(x) = x³ + x². F(2) = 8 + 4 = 12 dan F(1) = 1 + 1 = 2. Selisihnya 12 − 2 = 10."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Dengan sudut dalam radian, nilai dari ∫₀^(π/2) sin x dx adalah...",
+   "o": [
+    [
+     "−1",
+     "Tanda negatif pada antiturunan sin x terlupakan."
+    ],
+    [
+     "1",
+     ""
+    ],
+    [
+     "0",
+     "Nilai sin(π/2) − sin(0) bukan hasil integralnya; harus cari antiturunan −cos x."
+    ],
+    [
+     "2",
+     "Angka 2 adalah nilai ∫₀^π sin x dx, bukan sampai π/2."
+    ]
+   ],
+   "a": "B",
+   "e": "F(x) = −cos x. Nilai = −cos(π/2) − (−cos(0)) = 0 + 1 = 1."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Hitung nilai ∫₀¹ 6e^x dx dalam bentuk kelipatan e (masukkan nilai angka koefisien saja dari k(e − 1)).",
+   "a": {
+    "accepted": [
+     "6"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "F(x) = 6e^x. F(1) − F(0) = 6e¹ − 6e⁰ = 6(e − 1), jadi k = 6."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Hitung nilai ∫₁⁴ (2x − 1) dx.",
+   "o": [
+    [
+     "15",
+     "Suku konstanta −1 tidak ikut diintegralkan sehingga hanya menghitung [x²]₁⁴ = 15."
+    ],
+    [
+     "−12",
+     "Pengurangan batas terbalik: F(1) − F(4) = 0 − 12 = −12."
+    ],
+    [
+     "12",
+     ""
+    ],
+    [
+     "27",
+     "Koefisien 2 belum dibagi pangkat baru 2 sehingga menghitung [2x² − x]₁⁴ = 28 − 1 = 27."
+    ]
+   ],
+   "a": "C",
+   "e": "F(x) = x² − x. F(4) = 16 − 4 = 12 dan F(1) = 1 − 1 = 0. Jadi 12 − 0 = 12."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Jika ∫₀ᵃ 2x dx = 25 dan a > 0, berapakah nilai a?",
+   "a": {
+    "accepted": [
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "F(x) = x². Maka a² − 0 = 25 → a = 5 karena a > 0."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Nilai dari ∫₋₁² 3x² dx adalah...",
+   "o": [
+    [
+     "7",
+     "Batas bawah −1 dianggap memberi (−1)³ = +1 sehingga dihitung 8 − 1 = 7."
+    ],
+    [
+     "8",
+     "Batas bawah −1 diabaikan sehingga hanya menghitung F(2) = 8."
+    ],
+    [
+     "−9",
+     "Pengurangan batas dibalik menjadi F(−1) − F(2) = −1 − 8 = −9."
+    ],
+    [
+     "9",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "F(x) = x³. F(2) − F(−1) = 2³ − (−1)³ = 8 − (−1) = 9."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Teorema Dasar Kalkulus",
+   "q": "Pilih semua sifat integral tentu yang selalu benar untuk fungsi kontinu.",
+   "o": [
+    [
+     "∫ₐᵇ f(x) dx = −∫ᵇₐ f(x) dx.",
+     ""
+    ],
+    [
+     "∫ₐᶜ f(x) dx + ∫ᶜᵇ f(x) dx = ∫ₐᵇ f(x) dx.",
+     ""
+    ],
+    [
+     "∫ₐᵃ f(x) dx = 0.",
+     ""
+    ],
+    [
+     "∫ₐᵇ f(x) dx = ∫ᵇₐ f(x) dx.",
+     "Menukar batas bawah dan atas selalu membalik tanda hasil integral tentu."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Sifat batas sama menghasilkan nol, menukar batas membalik tanda, dan selang dapat dipecah di titik c."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Data lebar selokan di tiap jarak 1 m (mulai x = 0 sampai x = 4 m): f(0) = 1; f(1) = 2; f(2) = 4; f(3) = 7; f(4) = 11. Berapa jumlah Riemann kiri untuk 4 pias?",
+   "o": [
+    [
+     "14",
+     ""
+    ],
+    [
+     "24",
+     "Angka 24 adalah jumlah Riemann kanan (2 + 4 + 7 + 11), bukan kiri."
+    ],
+    [
+     "25",
+     "Kelima titik data (1 + 2 + 4 + 7 + 11) ikut dijumlahkan; seharusnya hanya 4 ujung kiri."
+    ],
+    [
+     "13",
+     "Titik awal f(0) = 1 terlewat sehingga hanya menjumlahkan 2 + 4 + 7."
+    ]
+   ],
+   "a": "A",
+   "e": "Δx = 1. Ujung kiri pada x = 0, 1, 2, 3: 1 × (1 + 2 + 4 + 7) = 14."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Lia menghitung ∫₂⁵ 4 dx dan menjawab 12. Beni menghitung ∫₂⁵ 2x dx dan menjawab −21. Penilaian mana yang tepat?",
+   "o": [
+    [
+     "Keduanya benar karena batas bawah selalu lebih kecil",
+     "Pada soal Beni, F(5) − F(2) = 25 − 4 = +21, bukan −21."
+    ],
+    [
+     "Lia benar; Beni salah karena mengurangkan F(2) − F(5) alih-alih F(5) − F(2)",
+     ""
+    ],
+    [
+     "Keduanya salah karena integral fungsi positif tidak mungkin 12",
+     "Luas persegi panjang 4 × (5 − 2) memang 12."
+    ],
+    [
+     "Lia salah karena konstanta 4 seharusnya dihilangkan",
+     "∫ 4 dx = 4x sehingga [4x]₂⁵ = 20 − 8 = 12."
+    ]
+   ],
+   "a": "B",
+   "e": "Hasil Lia: 4(5 − 2) = 12 (benar). Hasil Beni seharusnya 5² − 2² = 21, jadi tanda minus muncul karena batas terbalik."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Diketahui ∫₀² f(x) dx = 7 dan ∫₂⁵ f(x) dx = 11. Berapa nilai ∫₀⁵ (2f(x) + 3) dx?",
+   "o": [
+    [
+     "39",
+     "Suku konstanta 3 hanya dikalikan 1, bukan lebar selang 5 − 0 = 5."
+    ],
+    [
+     "36",
+     "Faktor 2 hanya mengalikan integral pertama (14 + 11 = 25), lupa mengalikan integral kedua."
+    ],
+    [
+     "51",
+     ""
+    ],
+    [
+     "21",
+     "Suku konstanta 3 tidak ikut diintegralkan dan faktor 2 belum dikalikan ke 7 + 11."
+    ]
+   ],
+   "a": "C",
+   "e": "∫₀⁵ f(x) dx = 7 + 11 = 18. Maka ∫₀⁵ (2f(x) + 3) dx = 2(18) + 3(5) = 36 + 15 = 51."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Pilih semua integral tentu yang memiliki nilai tepat 8.",
+   "o": [
+    [
+     "∫₀⁴ x dx",
+     ""
+    ],
+    [
+     "∫₀² 4x² dx",
+     "Nilainya (4/3)(8) = 32/3, bukan 8."
+    ],
+    [
+     "∫₀² 3x² dx",
+     ""
+    ],
+    [
+     "∫₀⁴ 2 dx",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Cek: [x³]₀² = 8; [2x]₀⁴ = 8; [½x²]₀⁴ = 8."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Seorang siswa ingin menghampiri luas di bawah kurva f(x) = x² pada [0, 6] menggunakan pias Riemann kiri. Pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Dengan n = 3 pias, lebar Δx = 2 dan jumlahnya 40.",
+     ""
+    ],
+    [
+     "Dengan n = 2 pias, lebar Δx = 3 dan jumlahnya 27.",
+     ""
+    ],
+    [
+     "Jumlah Riemann kiri dengan n = 3 lebih besar dari nilai eksak 72.",
+     "Nilai 40 jauh di bawah nilai eksak 72."
+    ],
+    [
+     "Nilai eksak integral tentunya adalah 72.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "n = 2: 3(0 + 9) = 27. n = 3: 2(0 + 4 + 16) = 40. Eksak: [x³/3]₀⁶ = 216/3 = 72."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Untuk fungsi f(x) = 4 − x² pada selang [0, 2], jumlah Riemann kiri pasti lebih besar daripada luas eksaknya.",
+   "a": "B",
+   "e": "Pada [0, 2], f(x) = 4 − x² terus menurun, sehingga titik ujung kiri adalah nilai tertinggi di tiap pias dan membuat jumlah kiri lebih besar daripada luas eksak."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Jika ∫₁³ (2x + k) dx = 18, berapakah nilai konstanta k?",
+   "a": {
+    "accepted": [
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "[x² + kx]₁³ = (9 + 3k) − (1 + k) = 8 + 2k = 18 → 2k = 10 → k = 5."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Pak guru meminta perkiraan luas kebun melengkung pada [0, 4] memakai fungsi f(x) = x² + 2. Andi memakai 2 pias Riemann kiri dan memperoleh 16. Evaluasi hasil Andi.",
+   "o": [
+    [
+     "Sudah eksak karena Andi memakai lebar pias yang bulat",
+     "Lebar pias bulat tidak menjamin bebas celah kosong di bawah kurva."
+    ],
+    [
+     "Terlalu tinggi karena fungsi kuadrat selalu melengkung ke bawah",
+     "Pada [0, 4], x² + 2 menanjak sehingga pias kiri berada di bawah kurva."
+    ],
+    [
+     "Seharusnya hasilnya negatif karena memakai titik ujung kiri",
+     "Seluruh nilai f(x) = x² + 2 positif sehingga tidak mungkin negatif."
+    ],
+    [
+     "Terlalu rendah; luas eksaknya 29⅓ sehingga perlu lebih banyak pias",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Eksak: [x³/3 + 2x]₀⁴ = 64/3 + 8 = 88/3 ≈ 29,33. Pias kiri 2(2 + 6) = 16 jauh di bawah 29⅓."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Jelaskan mengapa jumlah Riemann kiri untuk f(x) = x² pada [0, 4] dengan n = 4 menghasilkan 14, sedangkan jumlah Riemann kanan menghasilkan 30. Manakah yang lebih dekat ke nilai eksak?",
+   "a": {
+    "model_answer": "Dengan Δx = 1, titik kiri adalah 0, 1, 2, 3 → jumlah kiri = 1(0 + 1 + 4 + 9) = 14. Titik kanan adalah 1, 2, 3, 4 → jumlah kanan = 1(1 + 4 + 9 + 16) = 30. Nilai eksaknya ∫₀⁴ x² dx = [x³/3]₀⁴ = 64/3 ≈ 21,33. Selisih kiri |21,33 − 14| = 7,33 dan selisih kanan |30 − 21,33| = 8,67, sehingga jumlah Riemann kiri sedikit lebih dekat.",
+    "rubric": [
+     "Menghitung jumlah Riemann kiri sebesar 14.",
+     "Menghitung jumlah Riemann kanan sebesar 30.",
+     "Menghitung nilai eksak 64/3 (sekitar 21,33).",
+     "Membandingkan selisih keduanya dan menyimpulkan jumlah kiri lebih dekat."
+    ]
+   },
+   "e": "Membandingkan hampiran kiri dan kanan selalu mengapit nilai eksak fungsi monoton."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Sebuah kolam desa memiliki dinding melengkung sehingga tinggi air di atas dasar rata pada [0, 2] adalah f(x) = 3x² + 1. Temanmu berkata konstanta +C harus dimasukkan ke hasil integral tentu ∫₀² (3x² + 1) dx. Nilailah pendapat temanmu dan hitung nilai eksaknya.",
+   "a": {
+    "model_answer": "Pendapat temanmu kurang tepat. Jika C tetap ditulis, F(x) = x³ + x + C, maka F(2) − F(0) = (8 + 2 + C) − (0 + 0 + C) = 10. Konstanta C selalu saling menghilangkan dalam selisih F(b) − F(a). Jadi nilai eksak integral tentu tersebut adalah 10 tanpa perlu memuat +C.",
+    "rubric": [
+     "Menyatakan pendapat teman tidak tepat untuk integral tentu.",
+     "Membuktikan secara aljabar bahwa +C dan −C saling meniadakan.",
+     "Menemukan antiturunan x³ + x dengan benar.",
+     "Menghitung nilai akhir 10 secara tepat."
+    ]
+   },
+   "e": "Integral tak tentu memakai +C; integral tentu menghasilkan satu bilangan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Perhitungan data dan audit integral tentu",
+   "q": "Rancang fungsi linear f(x) = mx + k pada selang [a, b] dengan lebar b − a = 2 sehingga f(a) = 3 dan nilai integral tentu ∫ₐᵇ f(x) dx = 10, serta ∫₀ᵃ f(x) dx = 2. Tentukan m, a, b, dan k lalu periksa semua syaratnya.",
+   "a": {
+    "model_answer": "Dari b − a = 2, f(a) = 3, dan luas trapesium ½(f(a) + f(b)) × 2 = 10, diperoleh f(a) + f(b) = 10 → f(b) = 7. Gradien m = (7 − 3)/2 = 2. Jadi k = 3 − 2a. Dari ∫₀ᵃ (2x + k) dx = a² + ka = 2, substitusikan k = 3 − 2a: a² + 3a − 2a² = 2 → −a² + 3a − 2 = 0 → (a − 1)(a − 2) = 0. Ambil a = 1 (maka b = 3, k = 1) atau a = 2 (maka b = 4, k = −1). Cek a = 1, b = 3, m = 2, k = 1: lebar 2, f(1) = 3, ∫₁³ (2x + 1) dx = [x² + x]₁³ = 12 − 2 = 10, ∫₀¹ (2x + 1) dx = 2.",
+    "rubric": [
+     "Menghitung f(b) = 7 dan gradien m = 2.",
+     "Menyatakan hubungan k = 3 − 2a dari f(a) = 3.",
+     "Menyusun persamaan kuadrat dari ∫₀ᵃ f(x) dx = 2 dan menemukan nilai a.",
+     "Menuliskan satu rancangan lengkap beserta verifikasi keempat syarat."
+    ]
+   },
+   "e": "Gabungan syarat tinggi titik dan integral tentu menentukan seluruh parameter garis."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Luas bertanda dan luas geometris",
+   "q": "Jika kurva f(x) berada seluruhnya di bawah sumbu x pada selang [a, b], maka nilai integral tentu ∫ₐᵇ f(x) dx bernilai negatif.",
+   "a": "B",
+   "e": "Nilai f(x) yang negatif pada setiap pias membuat hasil integral tentu bertanda negatif."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Luas bertanda dan luas geometris",
+   "q": "Berapa nilai integral tentu bertanda ∫₀⁴ (x − 2) dx?",
+   "o": [
+    [
+     "0",
+     ""
+    ],
+    [
+     "4",
+     "Angka 4 adalah luas geometris total, bukan integral tentu bertanda."
+    ],
+    [
+     "−2",
+     "Hanya bagian bawah sumbu x pada [0, 2] yang dihitung."
+    ],
+    [
+     "2",
+     "Hanya bagian atas sumbu x pada [2, 4] yang dihitung."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada [0, 2] luas bertanda −2 dan pada [2, 4] luas bertanda +2, sehingga jumlahnya 0."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Luas bertanda dan luas geometris",
+   "q": "Berapa luas geometris daerah yang dibatasi kurva y = x − 2 dan sumbu x pada selang [0, 4]?",
+   "o": [
+    [
+     "0",
+     "Angka 0 adalah integral bertanda, padahal luas geometris selalu bernilai positif."
+    ],
+    [
+     "4",
+     ""
+    ],
+    [
+     "2",
+     "Hanya satu segitiga pada satu sisi x = 2 yang dihitung."
+    ],
+    [
+     "8",
+     "Panjang alas 4 dikali tinggi 2 belum dibagi dua untuk luas segitiga."
+    ]
+   ],
+   "a": "B",
+   "e": "Pecah di akar x = 2: |∫₀² (x − 2) dx| + ∫₂⁴ (x − 2) dx = |−2| + 2 = 4."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Luas bertanda dan luas geometris",
+   "q": "Luas geometris antara dua fungsi f(x) dan sumbu x pada [a, b] dapat dihitung sebagai |∫ₐᵇ f(x) dx| meskipun kurva memotong sumbu x di dalam selang.",
+   "a": "S",
+   "e": "Nilai mutlak harus dipasang di dalam integral (∫ |f(x)| dx) atau dengan memecah batas di titik potong sumbu x, bukan di luar integral."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Luas bertanda dan luas geometris",
+   "q": "Pilih semua situasi nyata yang dihitung sebagai integral bertanda (perubahan bersih), bukan luas geometris.",
+   "o": [
+    [
+     "Perpindahan benda dari t = 0 sampai t = 10 detik saat benda sempat berbalik arah.",
+     ""
+    ],
+    [
+     "Jumlah cat yang dibutuhkan untuk mengecat dinding berbentuk daerah di atas dan bawah sumbu x.",
+     "Kebutuhan cat memakai luas geometris yang selalu positif."
+    ],
+    [
+     "Total volume air yang melewati meteran pipa masuk dan pipa buang.",
+     "Volume yang tercatat sebagai total aliran tanpa mengurangi arah dihitung sebagai luas geometris."
+    ],
+    [
+     "Selisih akhir isi tangki setelah air masuk dan keluar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Perubahan bersih dan perpindahan memperhitungkan tanda arah (+ dan −), sedangkan cat dan total aliran memakai nilai mutlak."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Luas daerah yang dibatasi y = 3x², sumbu x, x = 1, dan x = 3 adalah...",
+   "o": [
+    [
+     "27",
+     "Hanya menghitung F(3) = 27 tanpa mengurangi F(1) = 1."
+    ],
+    [
+     "24",
+     "Nilai 3(3)² − 3(1)² = 27 − 3 = 24 dihitung dari nilai fungsi, bukan antiturunan."
+    ],
+    [
+     "26",
+     ""
+    ],
+    [
+     "78",
+     "Koefisien 3 belum dibagi pangkat baru 3 sehingga menghitung [3x³]₁³ = 78."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena 3x² ≥ 0, luas = [x³]₁³ = 27 − 1 = 26 satuan luas."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Sebuah kolam mula-mula berisi 200 L air. Pompa mengisi dengan laju tetap 15 L/menit selama 8 menit. Berapa volume akhir kolam (dalam L)?",
+   "a": {
+    "accepted": [
+     "320",
+     "320 L"
+    ],
+    "numeric": 320,
+    "tolerance": 0
+   },
+   "e": "Q = 200 + 15 × 8 = 200 + 120 = 320 L."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Hitung luas geometris antara y = 2x − 6 dan sumbu x pada selang [0, 4].",
+   "o": [
+    [
+     "−8",
+     "Angka −8 adalah integral bertanda ∫₀⁴ (2x − 6) dx, bukan luas geometris."
+    ],
+    [
+     "8",
+     "Nilai mutlak dipasang di luar integral: |−8| = 8, bukan memecah di x = 3."
+    ],
+    [
+     "9",
+     "Hanya segitiga pada [0, 3] yang dihitung luasnya; bagian [3, 4] terlewat."
+    ],
+    [
+     "10",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kurva memotong sumbu x di x = 3. Luas [0, 3] = |−9| = 9; luas [3, 4] = 1. Total = 9 + 1 = 10."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Dengan sudut dalam radian, berapa luas geometris antara y = sin x dan sumbu x pada selang [0, 2π]?",
+   "o": [
+    [
+     "4",
+     ""
+    ],
+    [
+     "0",
+     "Angka 0 adalah integral bertanda ∫₀^(2π) sin x dx."
+    ],
+    [
+     "2",
+     "Hanya satu bukit pada [0, π] yang dihitung luasnya."
+    ],
+    [
+     "−4",
+     "Luas geometris selalu bernilai positif, tidak mungkin negatif."
+    ]
+   ],
+   "a": "A",
+   "e": "Bukit [0, π] bernilai 2 dan lembah [π, 2π] bernilai −2. Luas geometris = 2 + |−2| = 4."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Hitung luas geometris antara kurva y = x² − 1 dan sumbu x pada selang [0, 2]. Beri jawaban sebagai angka bulat.",
+   "a": {
+    "accepted": [
+     "2"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Akar di x = 1. ∫₀¹ (x² − 1) dx = [x³/3 − x]₀¹ = −2/3 → luas 2/3. ∫₁² (x² − 1) dx = (8/3 − 2) − (1/3 − 1) = 2/3 − (−2/3) = 4/3. Total = 2/3 + 4/3 = 2."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Hitung luas daerah yang dibatasi garis y = 6 − 2x, sumbu x, garis x = 0, dan garis x = 2.",
+   "o": [
+    [
+     "12",
+     "Hanya tinggi di x = 0 (6) dikali lebar 2 tanpa menghitung bentuk trapesium."
+    ],
+    [
+     "8",
+     ""
+    ],
+    [
+     "4",
+     "Hanya tinggi di x = 2 (2) dikali lebar 2 tanpa menghitung bagian atas."
+    ],
+    [
+     "16",
+     "Luas trapesium dihitung (6 + 2) × 2 tanpa dibagi 2."
+    ]
+   ],
+   "a": "B",
+   "e": "Karena 6 − 2x ≥ 0 pada [0, 2], luas = [6x − x²]₀² = 12 − 4 = 8."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Motor berjalan dengan kecepatan v(t) = 4t (m/s) selama 0 sampai 5 detik. Berapa jarak tempuh motor tersebut (dalam m)?",
+   "a": {
+    "accepted": [
+     "50",
+     "50 m"
+    ],
+    "numeric": 50,
+    "tolerance": 0.01
+   },
+   "e": "Jarak = ∫₀⁵ 4t dt = [2t²]₀⁵ = 2(25) = 50 m."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menghitung luas dan akumulasi",
+   "q": "Laju air masuk-keluar bak penampungan posyandu tercatat: +4 L/menit selama 0–3 menit, lalu −2 L/menit selama 3–6 menit. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Total air yang berpindah (luas geometris) adalah 18 L.",
+     ""
+    ],
+    [
+     "Volume air masuk pada 0–3 menit adalah 12 L.",
+     ""
+    ],
+    [
+     "Perubahan bersih selama 0–6 menit adalah +6 L.",
+     ""
+    ],
+    [
+     "Perubahan bersih selama 0–6 menit adalah 18 L.",
+     "Air keluar pada 3–6 menit mengurangi isi bak sehingga perubahan bersihnya 12 − 6 = +6 L."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Masuk: 4 × 3 = 12 L. Keluar: 2 × 3 = 6 L. Bersih: 12 − 6 = +6 L. Geometris: 12 + 6 = 18 L."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Grafik laju penjualan air minum UMKM (botol/jam) berbentuk garis lurus naik dari 10 di t = 0 menjadi 22 di t = 4 jam. Berapa total botol terjual selama 4 jam tersebut?",
+   "o": [
+    [
+     "88 botol",
+     "Hanya nilai akhir 22 yang dikalikan 4 jam."
+    ],
+    [
+     "40 botol",
+     "Hanya nilai awal 10 yang dikalikan 4 jam."
+    ],
+    [
+     "64 botol",
+     ""
+    ],
+    [
+     "128 botol",
+     "Jumlah sisi sejajar (10 + 22) dikali 4 belum dibagi 2."
+    ]
+   ],
+   "a": "C",
+   "e": "Luas trapesium = ½(10 + 22) × 4 = 16 × 4 = 64 botol."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Sebuah partikel bergerak dengan kecepatan v(t) = 6 − 2t (m/s). Pada t = 0 sampai t = 5 s, bandingkan perpindahan (integral tentu) dan total jarak tempuh (luas geometris).",
+   "o": [
+    [
+     "Perpindahan 13 m dan jarak tempuh 5 m",
+     "Nilai perpindahan dan total jarak tempuh saling tertukar."
+    ],
+    [
+     "Perpindahan 5 m dan jarak tempuh 5 m",
+     "Partikel berbalik arah di t = 3 s sehingga jarak tempuh harus lebih besar dari perpindahan."
+    ],
+    [
+     "Perpindahan 9 m dan jarak tempuh 9 m",
+     "Bagian balik arah pada 3–5 s belum dihitung sebagai −4 m (jarak 4 m)."
+    ],
+    [
+     "Perpindahan 5 m dan jarak tempuh 13 m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Akar di t = 3 s. Pada [0, 3]: +9 m. Pada [3, 5]: −4 m. Perpindahan = 9 − 4 = 5 m; jarak = 9 + 4 = 13 m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Tangki mula-mula berisi 40 L. Air masuk dengan laju r(t) = 3t² − 6t (L/menit). Apa arti nilai ∫₀² r(t) dt = −4?",
+   "o": [
+    [
+     "Selama 2 menit pertama isi tangki berkurang 4 L menjadi 36 L",
+     ""
+    ],
+    [
+     "Isi tangki menjadi tepat −4 L pada menit ke-2",
+     "Perubahan bersih belum dijumlahkan dengan isi awal 40 L."
+    ],
+    [
+     "Air selalu keluar dengan laju tetap 4 L/menit",
+     "Lajunya berubah mengikuti fungsi kuadrat; −4 L adalah total perubahan."
+    ],
+    [
+     "Luas geometris grafik laju pada [0, 2] adalah −4 L",
+     "Luas geometris selalu bernilai positif 4 L."
+    ]
+   ],
+   "a": "A",
+   "e": "Q(2) = Q₀ + ∫₀² r(t) dt = 40 + (−4) = 36 L."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Untuk fungsi g(x) = x − 3 pada selang [0, 5], pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Integral tentu ∫₀⁵ (x − 3) dx bernilai −2,5.",
+     ""
+    ],
+    [
+     "Luas geometris sama dengan |−2,5| = 2,5.",
+     "Nilai mutlak di luar integral mengabaikan sifat berlawanan tanda kedua segitiga."
+    ],
+    [
+     "Grafik memotong sumbu x di x = 3.",
+     ""
+    ],
+    [
+     "Luas geometris pada [0, 5] bernilai 6,5.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pada [0, 3]: −½(3)(3) = −4,5. Pada [3, 5]: +½(2)(2) = +2. Bersih = −2,5; geometris = 4,5 + 2 = 6,5."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Perhatikan tiga kurva laju pada t = 0..4: A bernilai tetap +3; B naik dari 0 ke +6; C turun dari +3 ke −3. Pilih semua simpulan yang benar.",
+   "o": [
+    [
+     "Kurva C menghasilkan perubahan bersih nol tetapi luas geometrisnya 6.",
+     ""
+    ],
+    [
+     "Luas geometris Kurva A dua kali lipat Kurva B.",
+     "Keduanya sama-sama bernilai 12."
+    ],
+    [
+     "Kurva C selalu menambah isi tangki sepanjang 0 sampai 4 menit.",
+     "Pada 2–4 menit laju C negatif sehingga justru menguras tangki."
+    ],
+    [
+     "Kurva A dan Kurva B menghasilkan total perubahan bersih yang sama (+12).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "A: 3 × 4 = 12. B: ½ × 4 × 6 = 12. C: +3 (pada 0–2) dan −3 (pada 2–4) → bersih 0, geometris 6."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Jika ∫₀⁶ r(t) dt = 0 untuk laju aliran air di saluran irigasi desa, maka pasti tidak ada air yang pernah mengalir masuk atau keluar.",
+   "a": "S",
+   "e": "Integral tentu nol hanya berarti total air masuk sama dengan total air keluar (saling meniadakan)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Hitung luas daerah yang dibatasi kurva y = 4 − x² dan sumbu x pada selang [−1, 2].",
+   "a": {
+    "accepted": [
+     "9"
+    ],
+    "numeric": 9,
+    "tolerance": 0.01
+   },
+   "e": "Karena 4 − x² ≥ 0 pada [−1, 2], luas = [4x − x³/3]₋₁² = (8 − 8/3) − (−4 + 1/3) = 16/3 − (−11/3) = 27/3 = 9."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Panitia kebun sekolah menghitung luas antara y = 2x − 8 dan sumbu x pada [0, 6] memakai ∫₀⁶ (2x − 8) dx = −12, lalu menyimpulkan tidak bisa dicat karena luasnya negatif. Nasihat terbaik adalah...",
+   "o": [
+    [
+     "Gunakan saja |−12| = 12 satuan luas untuk membeli cat",
+     "Menaruh nilai mutlak di luar integral akan membuat cat kurang 8 satuan luas."
+    ],
+    [
+     "Pecah integral di x = 4 sehingga luasnya 16 + 4 = 20",
+     ""
+    ],
+    [
+     "Geser batas menjadi [4, 6] saja agar nilainya positif",
+     "Itu mengabaikan seluruh bagian daerah pada [0, 4]."
+    ],
+    [
+     "Kalikan −12 dengan −1 lalu bagi 2 menjadi 6",
+     "Tidak ada dasar geometris untuk membagi dua hasil tersebut."
+    ]
+   ],
+   "a": "B",
+   "e": "Titik potong di x = 4. Daerah [0, 4] berluas 16 dan [4, 6] berluas 4, sehingga luas sebenarnya 20 satuan luas."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Laju aliran air di tangki masjid mengikuti r(t) = 4 − 2t (L/menit) dengan isi awal 12 L. Seorang pengurus menduga isi tangki paling penuh pada t = 4 menit karena waktunya paling lama. Benarkah dugaan itu? Jelaskan dengan integral.",
+   "a": {
+    "model_answer": "Dugaan itu keliru. Air masuk selama r(t) > 0, yaitu 0 ≤ t < 2 menit. Setelah t = 2 menit, r(t) < 0 sehingga air justru keluar. Volume: Q(t) = 12 + 4t − t². Pada t = 2: Q(2) = 12 + 8 − 4 = 16 L (maksimum). Pada t = 4: Q(4) = 12 + 16 − 16 = 12 L (kembali ke isi awal). Jadi tangki paling penuh di t = 2 menit.",
+    "rubric": [
+     "Menentukan saat laju berubah tanda di t = 2 menit.",
+     "Menuliskan fungsi akumulasi Q(t) = 12 + 4t − t².",
+     "Menghitung Q(2) = 16 L dan Q(4) = 12 L.",
+     "Menyimpulkan dugaan pengurus keliru karena t = 4 sudah melewati fase keluar."
+    ]
+   },
+   "e": "Nilai maksimum akumulasi dicapai saat laju berganti dari positif menjadi negatif."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Seorang siswa berkata: \"Untuk kurva y = sin x pada [0, 2π], integral tentunya sama dengan nol sehingga tidak ada luas di antara kurva dan sumbu x.\" Bantahlah pernyataan itu dengan perhitungan tepat.",
+   "a": {
+    "model_answer": "Pernyataan tersebut keliru karena mencampuradukkan integral bertanda dan luas geometris. Pada [0, π], sin x ≥ 0 sehingga ∫₀^π sin x dx = [−cos x]₀^π = −(−1) − (−1) = +2. Pada [π, 2π], sin x ≤ 0 sehingga ∫_π^(2π) sin x dx = [−cos x]_π^(2π) = −1 − 1 = −2. Integral bertanda menjumlahkan 2 + (−2) = 0, tetapi luas geometris memecah dan memutlakkan keduanya: |2| + |−2| = 4 satuan luas.",
+    "rubric": [
+     "Membedakan arti integral bertanda dan luas geometris.",
+     "Menghitung integral pada [0, π] bernilai +2.",
+     "Menghitung integral pada [π, 2π] bernilai −2.",
+     "Menyimpulkan luas geometris sebenarnya 4 satuan luas."
+    ]
+   },
+   "e": "Saling meniadakan pada integral tentu tidak berarti daerahnya kosong."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Penalaran grafik, audit, dan rancangan akumulasi",
+   "q": "Rancang jadwal laju pompa bersih r(t) konstan bertahap selama 6 menit untuk mengisi tandon dari isi awal 50 L agar pada menit ke-6 isi akhir tepat 80 L, namun selama proses ada satu fase pengurasan (r < 0) selama 2 menit sehingga total air yang berpindah (luas geometris) tepat 46 L. Tunjukkan laju pada tiap fase dan cek keduanya.",
+   "a": {
+    "model_answer": "Perubahan bersih harus +30 L (dari 50 L ke 80 L), sedangkan luas geometris L_masuk + L_keluar = 46 L. Dari jumlah dan selisih: L_masuk = (46 + 30)/2 = 38 L dan L_keluar = (46 − 30)/2 = 8 L. Karena fase keluar berlangsung 2 menit, lajunya r_keluar = −8/2 = −4 L/menit. Fase masuk berlangsung 4 menit, sehingga r_masuk = 38/4 = +9,5 L/menit. Cek: bersih = 4(9,5) + 2(−4) = 38 − 8 = +30 L → Q(6) = 50 + 30 = 80 L; luas geometris = 38 + 8 = 46 L.",
+    "rubric": [
+     "Menghitung perubahan bersih target sebesar +30 L.",
+     "Menyelesaikan L_masuk = 38 L dan L_keluar = 8 L dari selisih dan jumlah.",
+     "Menentukan laju keluar −4 L/menit (2 menit) dan laju masuk +9,5 L/menit (4 menit).",
+     "Memverifikasi volume akhir 80 L dan total air berpindah 46 L."
+    ]
+   },
+   "e": "Kombinasi perubahan bersih dan luas geometris menentukan besar aliran masuk dan keluar."
+  }
+ ]
+}

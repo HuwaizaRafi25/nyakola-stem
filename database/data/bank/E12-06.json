@@ -1,0 +1,1622 @@
+{
+ "module": "E12-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Pada pemetaan beban rumah, satuan tagihan listrik PLN dinyatakan dalam kilowatt-jam (kWh), dengan 1 kWh sama dengan 1.000 Wh.",
+   "a": "B",
+   "e": "Awalan kilo berarti seribu, sehingga setiap 1.000 watt-jam setara tepat dengan 1 kWh."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Mengapa satu setrika berdaya besar bisa menghasilkan tagihan bulanan lebih kecil dibanding kipas angin berdaya sedang yang menyala setiap malam?",
+   "o": [
+    [
+     "Karena energi listrik adalah hasil kali daya dengan lama pemakaian",
+     ""
+    ],
+    [
+     "Karena setrika memakai tegangan listrik setengah dari tegangan kipas angin",
+     "Keduanya terhubung ke jaringan rumah 220 V yang sama sehingga tegangannya tidak berbeda setengah."
+    ],
+    [
+     "Karena kipas angin otomatis dikenai tarif dua kali lipat oleh meteran listrik",
+     "Tarif latihan per kWh berlaku sama untuk seluruh perangkat rumah tangga."
+    ],
+    [
+     "Karena panas pada setrika mengembalikan sebagian energi ke kabel PLN",
+     "Alat pemanas mengubah energi listrik menjadi kalor dan tidak mengirim listrik balik ke jaringan."
+    ]
+   ],
+   "a": "A",
+   "e": "Energi listrik bergantung pada daya (W) dikalikan durasi pakai (jam), sehingga alat berdaya sedang yang menyala lama dapat melampaui alat berdaya besar yang dipakai sebentar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Lima lampu LED taman sekolah masing-masing berdaya 18 W menyala selama 10 jam dalam semalam. Berapa Wh total energi yang terpakai kelima lampu tersebut?",
+   "a": {
+    "accepted": [
+     "900",
+     "900 Wh",
+     "900 watt-jam"
+    ],
+    "numeric": 900,
+    "tolerance": 0
+   },
+   "e": "Satu lampu memakai 18 W × 10 jam = 180 Wh. Untuk 5 lampu: 5 × 180 Wh = 900 Wh."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Pompa air sumur di sebuah rumah berdaya 250 W bekerja selama 2 jam setiap hari. Berapa kWh energi yang dikonsumsi pompa itu dalam 15 hari?",
+   "o": [
+    [
+     "15 kWh",
+     "Durasi 2 jam dihitung untuk sebulan penuh 30 hari alih-alih 15 hari seperti pada soal."
+    ],
+    [
+     "7,5 kWh",
+     ""
+    ],
+    [
+     "0,5 kWh",
+     "Hasil tersebut baru energi pemakaian pompa selama satu hari, belum dikali 15 hari."
+    ],
+    [
+     "75 kWh",
+     "Nilai 7.500 Wh hanya dibagi 100 saat mengubah ke kWh, kurang satu pembagian sepuluh."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi harian = 250 W × 2 jam = 500 Wh = 0,5 kWh. Selama 15 hari: 0,5 kWh × 15 = 7,5 kWh."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Kipas angin gantung di warung Bu Sari berdaya 60 W menyala 10 jam setiap hari selama 30 hari. Berapa kWh pemakaian kipas itu dalam sebulan?",
+   "a": {
+    "accepted": [
+     "18",
+     "18 kWh"
+    ],
+    "numeric": 18,
+    "tolerance": 0
+   },
+   "e": "Energi harian = 60 W × 10 jam = 600 Wh = 0,6 kWh. Selama 30 hari: 0,6 kWh × 30 = 18 kWh."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Energi harian, daya, dan satuan kWh",
+   "q": "Di sebuah kamar kos, lampu belajar 10 W menyala 5 jam/hari dan laptop 50 W dipakai 3 jam/hari. Berapa kWh total energi keduanya selama 10 hari?",
+   "o": [
+    [
+     "0,2 kWh",
+     "Angka ini baru total energi pemakaian satu hari, belum dikalikan 10 hari."
+    ],
+    [
+     "2,0 kWh",
+     ""
+    ],
+    [
+     "6,0 kWh",
+     "Perhitungan memakai 30 hari sebulan penuh, bukan rentang 10 hari seperti pada soal."
+    ],
+    [
+     "1,5 kWh",
+     "Pemakaian lampu belajar 50 Wh/hari terlewat sehingga hanya laptop yang dihitung."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi harian = (10 W × 5 jam) + (50 W × 3 jam) = 50 Wh + 150 Wh = 200 Wh = 0,2 kWh. Selama 10 hari: 0,2 kWh × 10 = 2,0 kWh."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Televisi dan pemutar audio yang dimatikan lewat remote tetapi tetap dicolokkan ke stopkontak tidak lagi memakai energi listrik sedikit pun.",
+   "a": "S",
+   "e": "Mode siaga (standby) tetap menyerap daya kecil selama 24 jam penuh untuk menunggu sinyal remote dan menyalakan lampu indikator."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Apa arti porsi beban suatu alat sebesar 25% pada laporan energi harian rumah?",
+   "o": [
+    [
+     "Seperempat jumlah colokan rumah terpasang pada alat tersebut",
+     "Porsi beban membandingkan energi dalam kWh, bukan menghitung banyaknya stopkontak."
+    ],
+    [
+     "Daya alat tersebut pasti 25 W tanpa memandang lama menyala",
+     "Nilai 25% adalah perbandingan energi, bukan satuan daya absolut dalam watt."
+    ],
+    [
+     "Seperempat dari total energi harian rumah dihabiskan oleh alat tersebut",
+     ""
+    ],
+    [
+     "Batas MCB rumah akan turun setelah alat dipakai selama 25 menit",
+     "Persentase porsi energi tidak menyatakan ambang pemutusan arus sesaat oleh MCB."
+    ]
+   ],
+   "a": "C",
+   "e": "Porsi beban dihitung dari energi alat dibagi total energi rumah lalu dikalikan 100%, sehingga 25% berarti seperempat total energi rumah."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Gabungan amplifier, timer bel, dan modem di musala memiliki daya siaga 40 W dan terus menyala 24 jam selama 25 hari. Berapa kWh energi beban siaga tersebut?",
+   "a": {
+    "accepted": [
+     "24",
+     "24 kWh"
+    ],
+    "numeric": 24,
+    "tolerance": 0
+   },
+   "e": "Energi per hari = 40 W × 24 jam = 960 Wh = 0,96 kWh. Dalam 25 hari: 0,96 kWh × 25 = 24 kWh."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Sebuah rumah mencatat total pemakaian listrik 15 kWh per hari. Jika kulkas menyumbang 3 kWh per hari, berapa persen porsi beban kulkas tersebut?",
+   "a": {
+    "accepted": [
+     "20",
+     "20%",
+     "20 persen"
+    ],
+    "numeric": 20,
+    "tolerance": 0
+   },
+   "e": "Porsi beban = (3 kWh / 15 kWh) × 100% = 20%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Satu rice cooker warung makan memakai 1,2 kWh/hari dalam mode masak dan 0,3 kWh/hari dalam mode hangat. Jika total listrik warung 10 kWh/hari, berapa porsi beban total rice cooker tersebut?",
+   "o": [
+    [
+     "12%",
+     "Hanya energi mode masak 1,2 kWh yang dihitung, sedangkan mode hangat 0,3 kWh terlewat."
+    ],
+    [
+     "3%",
+     "Yang dihitung cuma energi mode hangat tanpa memasukkan mode memasak."
+    ],
+    [
+     "18%",
+     "Energi mode hangat dihitung dua kali sehingga totalnya tampak menjadi 1,8 kWh."
+    ],
+    [
+     "15%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Total energi rice cooker = 1,2 + 0,3 = 1,5 kWh/hari. Porsi beban = (1,5 / 10) × 100% = 15%."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Beban siaga dan porsi beban rumah",
+   "q": "Pilih semua pernyataan yang benar mengenai strategi memangkas beban siaga di ruang keluarga rumah Indonesia.",
+   "o": [
+    [
+     "Memutus aliran listrik kulkas setiap malam selama 8 jam seperti TV siaga.",
+     "Kulkas adalah alat pendingin bahan pangan yang harus bekerja terus demi menjaga suhu aman makanan."
+    ],
+    [
+     "Memasang stopkontak pintar untuk memutus daya TV, set-top box, dan konsol saat rumah kosong.",
+     ""
+    ],
+    [
+     "Membiarkan modem internet aktif bila memang diperlukan bagi peringatan keamanan jarak jauh.",
+     ""
+    ],
+    [
+     "Mengelompokkan charger yang menganggur ke satu sakelar grup agar mudah diputus malam hari.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Beban hiburan dan pengisi daya aman diputus saat tidak dipakai, sementara kulkas dan perangkat keamanan penting tetap memerlukan daya."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "MCB di panel rumah bertugas memutus arus listrik bila jumlah daya alat yang aktif bersamaan melewati ambang batas amannya.",
+   "a": "B",
+   "e": "MCB melindungi kabel dari beban lebih sesaat dengan memutus rangkaian saat arus puncak melampaui kapasitasnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Rumah kos dengan batas MCB simulasi 1.300 W sedang memakai beban dasar 450 W. Jika mesin pompa air 350 W dan pengering rambut 600 W dinyalakan bersama, berapa total daya puncaknya?",
+   "o": [
+    [
+     "1.400 W",
+     ""
+    ],
+    [
+     "950 W",
+     "Daya dasar 450 W belum ikut dijumlahkan bersama mesin pompa dan pengering rambut."
+    ],
+    [
+     "1.050 W",
+     "Daya mesin pompa air 350 W terlewat sehingga hanya beban dasar dan pengering yang dihitung."
+    ],
+    [
+     "800 W",
+     "Angka ini hanya menjumlahkan beban dasar dan pompa air tanpa pengering rambut."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya bersama = 450 W + 350 W + 600 W = 1.400 W, sudah melewati batas MCB simulasi 1.300 W."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Tabel beban sebuah asrama kecil (total 20 kWh/hari, beban dasar 600 W, batas MCB simulasi 1.300 W): lampu koridor 100 W (12 jam), kipas ruang makan 80 W (10 jam), microwave 800 W (0,5 jam), AC ruang baca 500 W (6 jam). Manakah penilaian paling tepat?",
+   "o": [
+    [
+     "Microwave adalah penyumbang kWh harian terbesar karena angka wattnya 800 W",
+     "Waktu nyala 0,5 jam membuat energi microwave hanya 0,4 kWh/hari, jauh di bawah AC 3,0 kWh/hari."
+    ],
+    [
+     "AC ruang baca beban terbesar (3,0 kWh), microwave berisiko melewati MCB",
+     ""
+    ],
+    [
+     "Lampu koridor dikelompokkan sebagai beban siaga karena menyala sampai 12 jam",
+     "Daya lampu koridor 100 W menyala 12 jam adalah fungsi penerangan aktif, bukan beban siaga kecil 24 jam."
+    ],
+    [
+     "AC ruang baca akan langsung menjatuhkan MCB bila hidup bersama beban dasar saja",
+     "Beban dasar 600 W ditambah AC 500 W menghasilkan 1.100 W, masih aman di bawah batas 1.300 W."
+    ]
+   ],
+   "a": "B",
+   "e": "AC = 500 W × 6 jam = 3,0 kWh (15% total, terbesar), sedangkan microwave bersama beban dasar = 600 + 800 = 1.400 W (lewat 1.300 W)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Pemilik rumah ingin mengurangi risiko MCB turun saat pagi hari (beban dasar 500 W, batas MCB 1.200 W) ketika penghuni harus memakai mesin cuci 400 W dan ketel listrik 600 W. Pilihan penjadwalan terbaik adalah ...",
+   "o": [
+    [
+     "Nyalakan keduanya bersamaan sambil mencabut lampu LED 10 W ruang tamu",
+     "Pengurangan 10 W sama sekali tidak menutup kelebihan daya 300 W pada beban puncak 1.500 W."
+    ],
+    [
+     "Gunakan satu stopkontak T ganda dari dinding agar daya terbagi seimbang",
+     "Stopkontak T tidak menambah batas arus MCB dan justru menambah risiko panas sambungan."
+    ],
+    [
+     "Jalankan ketel listrik 10 menit lebih dulu, lalu nyalakan mesin cuci setelah ketel mati",
+     ""
+    ],
+    [
+     "Pindahkan mesin cuci ke malam hari sambil tetap menyalakan ketel bersama AC 500 W pagi hari",
+     "Beban dasar 500 W + AC 500 W + ketel 600 W mencapai 1.600 W, tetap melampaui batas MCB."
+    ]
+   ],
+   "a": "C",
+   "e": "Dengan bergiliran: saat ketel aktif 500 + 600 = 1.100 W (aman), lalu saat mesin cuci aktif 500 + 400 = 900 W (aman)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Pada audit energi rumah Ibu Rina, total energi turun hanya 4% setelah mengganti 10 lampu kamar menjadi LED hemat. Mengapa dampaknya sekecil itu?",
+   "o": [
+    [
+     "Karena lampu LED baru selalu memakai energi sama dengan lampu pijar lama",
+     "Daya LED jauh lebih rendah dibanding lampu pijar sehingga pemakaian zona lampu pasti turun."
+    ],
+    [
+     "Karena meteran listrik PLN tidak dapat mencatat perubahan daya di bawah 50 W",
+     "Meteran digital menjumlahkan seluruh arus aktif secara kumulatif termasuk beban kecil."
+    ],
+    [
+     "Karena waktu pemakaian lampu otomatis terlipat sepuluh kali sesudah diganti LED",
+     "Mengganti jenis lampu tidak mengubah jadwal nyala secara otomatis kecuali dibiarkan menyala terus."
+    ],
+    [
+     "Karena lampu kamar sebelumnya hanya menyumbang porsi kecil pemakaian",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Jika beban utama didominasi AC atau pemanas air, penghematan pada zona berporsi kecil hanya menggeser tagihan total sedikit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Sebuah balai desa dengan batas MCB simulasi 1.200 W (beban dasar 400 W) merencanakan pembelian satu paket tambahan. Opsi P: dispenser 750 W (2 jam/hari), Opsi Q: pemanas air 900 W (1 jam/hari), Opsi R: kipas 80 W (5 jam/hari). Evaluasi teknis mana yang benar untuk keamanan daya puncak sekaligus efisiensi?",
+   "o": [
+    [
+     "Opsi P aman tetapi boros (1,5 kWh), Q melewati MCB, R paling ringan dan aman",
+     ""
+    ],
+    [
+     "Opsi Q paling efisien karena durasi nyalanya paling pendek yakni 1 jam saja",
+     "Durasi singkat memang menghasilkan 0,9 kWh, tetapi daya bersama 1.300 W melampaui batas MCB 1.200 W."
+    ],
+    [
+     "Opsi P dan Q keduanya bisa dinyalakan bersamaan dengan aman saat rapat desa",
+     "Keduanya bersama beban dasar mencapai 2.050 W sehingga pasti menjatuhkan MCB balai desa."
+    ],
+    [
+     "Opsi R akan membebani listrik karena menyala 5 jam berturut-turut",
+     "Energi Opsi R hanya 0,4 kWh/hari dan daya bersama 480 W, sangat aman dan hemat."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya bersama P = 1.150 W (aman, 1,5 kWh), Q = 1.300 W (lewat batas, 0,9 kWh), R = 480 W (aman, 0,4 kWh)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Pilih semua tindakan yang aman saat memetakan instalasi listrik rumah tinggal.",
+   "o": [
+    [
+     "Membaca label daya (watt) pada buku manual atau bodi luar alat yang tercabut.",
+     ""
+    ],
+    [
+     "Membuka penutup MCB utama sendiri untuk mengukur kawat tembaga saat listrik masih menyala.",
+     "Membuka panel bertegangan 220 V aktif berisiko sengatan fatal dan hubung singkat."
+    ],
+    [
+     "Menggunakan meteran daya colok berstandar keselamatan SNI tanpa membuka penutup kabel.",
+     ""
+    ],
+    [
+     "Meminta teknisi listrik berlisensi bila ingin memasang sakelar pintar di dalam kotak dinding 220 V.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pengumpulan data beban rumah harus dilakukan tanpa membuka instalasi 220 V PLN aktif; pekerjaan kabel dinding wajib oleh teknisi berlisensi."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Pilih semua kondisi yang menunjukkan sebuah alat rumah tergolong berisiko tinggi terhadap batas MCB simulasi 1.200 W dengan beban dasar 500 W.",
+   "o": [
+    [
+     "Alat berdaya 750 W yang aktif bersamaan dengan beban dasar meski hanya 15 menit.",
+     ""
+    ],
+    [
+     "Lampu LED teras 12 W yang menyala selama 12 jam sepanjang malam.",
+     "Daya bersama lampu LED hanya 512 W sehingga sangat jauh di bawah batas 1.200 W."
+    ],
+    [
+     "Dua alat masing-masing 400 W yang dinyalakan serentak bersama beban dasar.",
+     ""
+    ],
+    [
+     "Alat berdaya 800 W yang dinyalakan pada sore hari saat beban dasar aktif.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "MCB merespons daya bersama sesaat: 500+800=1.300 W, 500+750=1.250 W, dan 500+400+400=1.300 W semuanya melewati 1.200 W."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Pilih semua pasangan besaran dan rumus yang benar dalam pemetaan beban rumah cerdas.",
+   "o": [
+    [
+     "Daya bersama MCB diperoleh dari menjumlahkan energi bulanan seluruh alat dalam kWh.",
+     "Daya bersama MCB menjumlahkan daya sesaat (W), bukan energi bulanan (kWh)."
+    ],
+    [
+     "Energi harian (Wh) diperoleh dari daya alat (W) dikali lama pakai harian (jam).",
+     ""
+    ],
+    [
+     "Porsi beban (%) diperoleh dari energi alat dibagi total energi rumah lalu dikali 100%.",
+     ""
+    ],
+    [
+     "Konversi ke satuan tagihan kWh diperoleh dengan membagi Wh oleh 1.000.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Tiga rumus pertama tepat menghubungkan daya, energi, dan porsi beban, sedangkan daya bersama memakai satuan watt."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Sebuah rumah tangga di Yogyakarta mencatat beban dasar 450 W dan batas MCB simulasi 1.200 W. Mereka memiliki pompa air 300 W (2 jam/hari), rice cooker 400 W (1,5 jam/hari), AC kamar 500 W (6 jam/hari), dan TV siaga 15 W (24 jam/hari). Hitung energi harian tiap alat, tentukan beban utama dan beban siaga, lalu nilai apakah pompa dan rice cooker aman dinyalakan bersamaan saat AC mati.",
+   "a": {
+    "model_answer": "Energi harian: pompa = 300 W × 2 jam = 600 Wh = 0,6 kWh; rice cooker = 400 W × 1,5 jam = 600 Wh = 0,6 kWh; AC kamar = 500 W × 6 jam = 3.000 Wh = 3,0 kWh; TV siaga = 15 W × 24 jam = 360 Wh = 0,36 kWh. Total empat alat = 4,56 kWh/hari. AC kamar menjadi beban utama terbesar (3,0 kWh/hari), sedangkan TV siaga termasuk beban siaga karena berdaya kecil (15 W) dan terhubung 24 jam. Saat AC mati, daya bersama pompa dan rice cooker ditambah beban dasar = 450 + 300 + 400 = 1.150 W, sehingga masih aman di bawah batas MCB simulasi 1.200 W dengan sisa ruang 50 W.",
+    "rubric": [
+     "Menghitung keempat energi harian dengan benar (0,6; 0,6; 3,0; 0,36 kWh)",
+     "Menentukan AC kamar sebagai beban utama dan TV siaga sebagai beban siaga disertai alasan",
+     "Menghitung daya bersama beban dasar + pompa + rice cooker sebesar 1.150 W",
+     "Menyimpulkan kondisi aman di bawah batas MCB simulasi 1.200 W (sisa 50 W)"
+    ]
+   },
+   "e": "Memisahkan audit energi harian dan cek daya bersama mencegah salah mengira beban utama maupun risiko MCB."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Keluarga Pak Hasan membayar tagihan listrik lebih tinggi daripada tetangga meski jumlah stopkontaknya lebih sedikit. Jelaskan bagaimana audit energi 3 zona dan pemetaan beban siaga dapat mengungkap penyebab sebenarnya, serta sebutkan satu peringatan keselamatan saat melakukan audit di rumah.",
+   "a": {
+    "model_answer": "Jumlah stopkontak tidak menentukan besar tagihan karena tagihan bergantung pada energi (daya × waktu). Melalui audit 3 zona (ruang tamu, kamar tidur, teras/dapur), Pak Hasan dapat menghitung kWh harian tiap alat dan mencari beban utama seperti AC, pemanas air, atau kulkas tua yang menyala lama. Selain itu ia dapat menjumlahkan daya beban siaga (TV, dekoder, pengisi daya) yang aktif 24 jam untuk melihat apakah totalnya cukup besar. Dengan mengurutkan porsi beban dari terbesar ke terkecil, prioritas penghematan jadi tepat sasaran. Selama audit, Pak Hasan wajib hanya membaca label daya atau memakai meteran colok berstandar aman dan tidak membuka panel MCB atau stopkontak 220 V PLN sendiri tanpa teknisi berlisensi.",
+    "rubric": [
+     "Menjelaskan mengapa jumlah stopkontak tidak sama dengan besar konsumsi kWh",
+     "Menguraikan langkah audit energi 3 zona menggunakan E = P × t dan porsi beban",
+     "Menjelaskan pemeriksaan beban siaga yang terhubung terus 24 jam",
+     "Mencantumkan peringatan keselamatan agar tidak menangani kabel 220 V PLN sendiri tanpa teknisi berlisensi"
+    ]
+   },
+   "e": "Audit 3 zona mengungkap penyebab utama tagihan listrik dengan tetap menjaga keselamatan instalasi 220 V PLN."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Daya puncak, batas MCB, dan keselamatan 220 V",
+   "q": "Rancang jadwal pemakaian bergiliran untuk satu ruang dapur dan jemuran rumah kontrakan (beban dasar 400 W, batas MCB simulasi 1.200 W) yang memiliki mesin cuci 450 W (1 jam), setrika 650 W (0,5 jam), ketel listrik 700 W (0,2 jam), dan charger ponsel 10 W (2 jam). Buktikan secara hitungan bahwa rancanganmu tidak pernah melampaui batas MCB dan sarankan satu langkah hemat beban siaga.",
+   "a": {
+    "model_answer": "Contoh rancangan aman bergiliran: (1) Pukul 07.00–07.12: ketel listrik + charger aktif bersama beban dasar → 400 + 700 + 10 = 1.110 W (aman, di bawah 1.200 W). (2) Pukul 07.15–08.15: mesin cuci + charger aktif bersama beban dasar → 400 + 450 + 10 = 860 W (aman). (3) Pukul 08.30–09.00: setrika + charger aktif bersama beban dasar → 400 + 650 + 10 = 1.060 W (aman). Tidak boleh ada dua alat di atas 400 W yang menyala serentak karena 400 + 450 + 650 = 1.500 W melewati MCB. Langkah hemat beban siaga: pasang stopkontak bersakelar untuk memutus charger ponsel dan perangkat dapur non-kulkas segera setelah selesai dipakai agar tidak menyedot daya siaga 24 jam.",
+    "rubric": [
+     "Menyusun jadwal bergiliran untuk keempat alat pada rentang waktu yang jelas dan tidak tumpang tindih untuk beban besar",
+     "Menghitung daya bersama pada tiap slot waktu dan membuktikan semuanya di bawah atau sama dengan 1.200 W",
+     "Menunjukkan kombinasi berbahaya yang dihindari (mis. mesin cuci + setrika = 1.500 W atau setrika + ketel = 1.750 W)",
+     "Memberikan satu langkah konkret untuk mengurangi beban siaga"
+    ]
+   },
+   "e": "Penjadwalan bergiliran menjaga daya puncak tetap aman di bawah batas MCB simulasi sambil memangkas beban siaga."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Minimisasi data, gerbang lokal, dan jaringan luar",
+   "q": "Prinsip minimisasi data berarti sebuah sistem hanya mengumpulkan dan mengirim data paling sedikit yang benar-benar dibutuhkan oleh fungsinya.",
+   "a": "B",
+   "e": "Minimisasi data memangkas pengiriman data berlebihan sehingga risiko kebocoran privasi ikut mengecil."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Minimisasi data, gerbang lokal, dan jaringan luar",
+   "q": "Apa keuntungan utama memakai gerbang lokal untuk mengatur lampu lorong otomatis dibandingkan server awan?",
+   "o": [
+    [
+     "Lampu tetap merespons walau koneksi internet rumah putus",
+     ""
+    ],
+    [
+     "Lampu menjadi lebih hemat karena watt-nya berkurang",
+     "Tempat pengolahan aturan tidak mengubah daya lampu."
+    ],
+    [
+     "Sensor gerak dapat menjangkau lorong yang lebih jauh",
+     "Jangkauan ditentukan oleh sensornya, bukan oleh tempat pengolahan datanya."
+    ],
+    [
+     "Jaringan rumah tidak lagi membutuhkan kata sandi kuat",
+     "Keamanan jaringan lokal tetap membutuhkan kata sandi kuat agar tidak dimasuki pihak asing."
+    ]
+   ],
+   "a": "A",
+   "e": "Pemrosesan aturan di dalam rumah menghilangkan ketergantungan pada koneksi jaringan luar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Minimisasi data, gerbang lokal, dan jaringan luar",
+   "q": "Satu kamera halaman sekolah mengunggah video mentah sebesar 120 MB setiap jam selama 8 jam sehari. Berapa MB total data yang keluar rumah dalam satu hari?",
+   "a": {
+    "accepted": [
+     "960",
+     "960 MB"
+    ],
+    "numeric": 960,
+    "tolerance": 0
+   },
+   "e": "Total data keluar = 120 MB/jam × 8 jam = 960 MB."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Minimisasi data, gerbang lokal, dan jaringan luar",
+   "q": "Dua kamera awan mengeluarkan 3.600 MB/hari. Setelah dipindah ke gerbang lokal yang hanya mengirim ringkasan teks, data keluar turun menjadi 4 MB/hari. Berapa kali lebih kecil volume data keluarnya?",
+   "a": {
+    "accepted": [
+     "900",
+     "900 kali"
+    ],
+    "numeric": 900,
+    "tolerance": 0
+   },
+   "e": "Rasio pengecilan = 3.600 MB / 4 MB = 900 kali lebih kecil."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Minimisasi data, gerbang lokal, dan jaringan luar",
+   "q": "Sebuah rumah menyimpan data deteksi gerak di gerbang lokal (0,5 MB/hari keluar sebagai pesan teks) alih-alih mengunggah video awan (1.500 MB/hari). Berapa MB kuota internet yang dihemat dalam 30 hari?",
+   "o": [
+    [
+     "1.499,5 MB",
+     "Angka tersebut baru penghematan kuota untuk satu hari, belum dikalikan 30 hari."
+    ],
+    [
+     "44.985 MB",
+     ""
+    ],
+    [
+     "45.000 MB",
+     "Data keluar ringkasan 0,5 MB/hari (15 MB/bulan) belum dikurangkan dari total unggahan video."
+    ],
+    [
+     "15 MB",
+     "Nilai 15 MB adalah total pesan teks ringkas sebulan, bukan besar kuota yang berhasil dihemat."
+    ]
+   ],
+   "a": "B",
+   "e": "Hemat harian = 1.500 − 0,5 = 1.499,5 MB. Selama 30 hari: 1.499,5 MB × 30 = 44.985 MB."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Notifikasi suhu kulkas ke ponsel di kantor tetap aman dikirim lewat tautan publik terbuka tanpa enkripsi maupun izin pengguna.",
+   "a": "S",
+   "e": "Data kondisi dalam rumah yang keluar melalui jaringan luar wajib dienkripsi dan mendapat izin pengguna agar tidak disadap."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Prakiraan cuaca kota untuk menunda penyiraman taman boleh diakses dari jaringan luar karena tidak memuat data pribadi penghuni.",
+   "a": "B",
+   "e": "Data cuaca publik bersifat umum sehingga aman diambil dari layanan awan tepercaya tanpa membocorkan identitas keluarga."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Mengapa kata sandi Wi-Fi yang kuat tetap dibutuhkan pada rumah yang sudah memakai gerbang lokal?",
+   "o": [
+    [
+     "Agar lampu LED rumah tidak berkedip saat tegangan PLN berubah",
+     "Kata sandi Wi-Fi melindungi akses data nirkabel, bukan menstabilkan tegangan AC."
+    ],
+    [
+     "Agar waktu penyiraman tanaman otomatis bertambah dua jam",
+     "Kunci akses jaringan tidak mengubah pengaturan waktu pada aturan otomatis."
+    ],
+    [
+     "Agar orang luar tidak dapat menyusup dan mengendalikan perangkat",
+     ""
+    ],
+    [
+     "Agar tagihan listrik bulanan turun langsung sebesar setengahnya",
+     "Pengamanan jaringan mencegah penyalahgunaan akses, bukan memotong tarif per kWh."
+    ]
+   ],
+   "a": "C",
+   "e": "Jaringan lokal tetap menggunakan sinyal nirkabel yang dapat dijangkau dari luar tembok rumah bila tidak dilindungi kata sandi kuat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Dari 5 fitur rumah cerdas berikut: 2 memakai lokal penuh, 2 memakai lokal utama dengan ringkasan terenkripsi, dan 1 memakai awan publik. Berapa persen fitur yang memproses data utamanya di lokal?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%",
+     "80 persen"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "Jumlah fitur dengan pemrosesan lokal = 2 + 2 = 4 fitur. Persentase = (4 / 5) × 100% = 80%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Pilih urutan tingkat risiko paparan privasi dari paling rendah ke paling tinggi untuk tiga arsitektur berikut: (X) awan mentah terbuka, (Y) lokal penuh tanpa internet, (Z) awan terenkripsi dengan izin.",
+   "o": [
+    [
+     "X lalu Z lalu Y",
+     "Urutan terbalik karena awan mentah terbuka justru memiliki paparan privasi tertinggi."
+    ],
+    [
+     "Z lalu Y lalu X",
+     "Awan terenkripsi masih mengirim data keluar sehingga risikonya lebih tinggi dibanding lokal penuh."
+    ],
+    [
+     "Y lalu X lalu Z",
+     "Awan mentah tanpa sandi lebih berisiko daripada jalur terenkripsi yang berizin."
+    ],
+    [
+     "Y lalu Z lalu X",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Lokal penuh tidak mengirim data keluar (terendah), disusul awan terenkripsi berizin, dan paling berisiko adalah awan mentah terbuka."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Pilih semua kebutuhan rumah yang tepat memakai arsitektur lokal penuh tanpa internet.",
+   "o": [
+    [
+     "Kipas kamar yang menyala bila suhu lokal di atas 28 °C selama mode malam non-darurat.",
+     ""
+    ],
+    [
+     "Jadwal bel sekolah internal yang berbunyi otomatis tiap pergantian jam pelajaran.",
+     ""
+    ],
+    [
+     "Lampu toilet otomatis yang menyala saat ada gerak dan mati 2 menit sesudah kosong.",
+     ""
+    ],
+    [
+     "Peringatan pintu toko terbuka ke ponsel pemilik yang berada di luar kota.",
+     "Akses pemberitahuan ke luar kota membutuhkan jalur jaringan luar terenkripsi dengan izin."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Tiga fitur pertama tidak membutuhkan komunikasi luar rumah sehingga paling aman dan andal dijalankan secara lokal penuh."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Klasifikasi arsitektur data dan enkripsi",
+   "q": "Pilih semua perlindungan privasi wajib ketika suatu fitur memang harus mengirim data rumah pribadi ke ponsel di luar rumah.",
+   "o": [
+    [
+     "Meminta izin jelas dari pemilik rumah mengenai jenis data yang dikirim.",
+     ""
+    ],
+    [
+     "Mengirim ringkasan teks minimal alih-alih video mentah sepanjang hari.",
+     ""
+    ],
+    [
+     "Membuka tautan kamera tanpa kata sandi agar semua kerabat bisa memantau dengan cepat.",
+     "Tautan terbuka tanpa sandi memaparkan rekaman pribadi ke siapa pun di internet."
+    ],
+    [
+     "Menggunakan enkripsi data pada jalur komunikasi antara gerbang lokal dan ponsel.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Minimisasi data, enkripsi jalur, dan izin pengguna adalah tiga pilar keamanan dasar untuk data rumah yang melintasi jaringan luar."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Aturan lampu pagar berbunyi: BILA gelap DAN pintu pagar dibuka MAKA lampu menyala KECUALI mode hemat darurat aktif. Jika hari sudah gelap, pintu pagar dibuka, dan mode hemat darurat tidak aktif, apa hasilnya?",
+   "o": [
+    [
+     "Lampu pagar menyala",
+     ""
+    ],
+    [
+     "Lampu pagar tetap mati karena mode hemat darurat harus selalu aktif",
+     "Syarat KECUALI hanya menahan lampu bila mode darurat aktif, bukan ketika tidak aktif."
+    ],
+    [
+     "Lampu pagar menyala redup setengah daya secara otomatis",
+     "Aturan logika ini hanya memberi perintah nyala atau mati tanpa pengaturan peredupan."
+    ],
+    [
+     "Sistem mengirimkan rekaman suara jalan ke server awan",
+     "Aturan lampu pagar tidak melibatkan mikrofon maupun pengiriman data luar."
+    ]
+   ],
+   "a": "A",
+   "e": "Kedua syarat BILA/DAN bernilai benar dan pengecualian KECUALI bernilai salah, sehingga aksi MAKA dijalankan."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Sensor gerak teras mencatat 14 kejadian semalam. Lima kejadian terjadi saat mode istirahat (pengecualian) aktif, dan tiga kejadian lain berlangsung saat cahaya teras sudah terang. Berapa kali lampu teras menyala otomatis?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 kali"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "Kejadian yang lolos seluruh syarat = 14 − 5 − 3 = 6 kali."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Pada aturan BILA suhu di atas 29 °C DAN ada penghuni MAKA AC menyala KECUALI jendela kamar terbuka. Kondisi mana yang membuat AC menyala?",
+   "o": [
+    [
+     "Suhu 31 °C, ada penghuni, jendela terbuka setengah",
+     "Syarat pengecualian jendela terbuka terpenuhi sehingga sistem menahan AC agar tidak boros."
+    ],
+    [
+     "Suhu 31 °C, ada penghuni, jendela tertutup rapat",
+     ""
+    ],
+    [
+     "Suhu 27 °C, ada penghuni, jendela tertutup rapat",
+     "Suhu 27 °C belum melewati ambang pemicu di atas 29 °C."
+    ],
+    [
+     "Suhu 32 °C, ruangan kosong, jendela tertutup rapat",
+     "Syarat ada penghuni bernilai salah sehingga AC tidak boleh dinyalakan."
+    ]
+   ],
+   "a": "B",
+   "e": "AC hanya menyala ketika kedua syarat benar (suhu di atas 29 °C dan ada penghuni) sekaligus pengecualian (jendela terbuka) bernilai salah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Pengelola kos memasang aturan: BILA ada suara bising MAKA kamera koridor mulai merekam dan mengunggah video ke grup chat publik. Apa dua pelanggaran utama rancangan tersebut?",
+   "o": [
+    [
+     "Melanggar batas MCB karena kamera pasti berdaya di atas 1.000 W",
+     "Kamera pengawas biasanya berdaya sangat kecil (di bawah 15 W) sehingga bukan ancaman batas MCB."
+    ],
+    [
+     "Melanggar jadwal tidur karena kamera seharusnya dipasang di dalam kamar penghuni",
+     "Justru kamar tidur adalah ruang paling privat yang tidak boleh dipasangi kamera awan."
+    ],
+    [
+     "Melanggar minimisasi data dan privasi karena rekaman diunggah ke grup publik",
+     ""
+    ],
+    [
+     "Melanggar rumus energi karena rekaman suara memakai satuan liter bukan watt",
+     "Rekaman digital diukur dalam MB atau GB, bukan masalah konversi satuan liter."
+    ]
+   ],
+   "a": "C",
+   "e": "Kamera berbasis suara dan unggahan ke grup publik mengumpulkan data berlebihan serta menyebarkannya tanpa enkripsi maupun izin penghuni."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Mengapa aturan otomatis pada pemanas atau lampu perawatan rumah harus selalu mencantumkan klausa KECUALI mode perawatan aktif?",
+   "o": [
+    [
+     "Supaya tagihan listrik bulan ini otomatis dibebaskan oleh perusahaan listrik",
+     "Klausa pengecualian mengatur perilaku sakelar pintar, bukan potongan biaya tarif PLN."
+    ],
+    [
+     "Supaya gerbang lokal tidak pernah menyimpan catatan waktu sama sekali",
+     "Pencatatan waktu lokal justru berguna untuk jadwal perawatan dan pemeriksaan gangguan."
+    ],
+    [
+     "Supaya perangkat langsung tersambung ke server cuaca nasional",
+     "Mode perawatan adalah status lokal untuk keselamatan, tidak ada hubungannya dengan cuaca nasional."
+    ],
+    [
+     "Supaya perangkat tidak tiba-tiba menyala saat sedang dibersihkan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Klausa KECUALI memberi jalur henti darurat berprioritas tertinggi demi keselamatan pengguna dan kemudahan perawatan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Lampu ruang belajar anak memakai aturan: BILA ada gerak ATAU sudah jam 18.00 MAKA lampu nyala. Masalahnya lampu sering menyala meski kamar kosong di malam hari. Perbaikan logika yang paling tepat adalah ...",
+   "o": [
+    [
+     "Biarkan operator ATAU tetapi naikkan jam pemicu menjadi jam 17.00",
+     "Menggeser jam lebih awal malah membuat lampu menyala lebih lama saat kamar masih kosong."
+    ],
+    [
+     "Hapus sensor gerak dan nyalakan lampu terus dari pagi sampai malam",
+     "Menghapus sensor gerak meniadakan penghematan saat tidak ada yang belajar."
+    ],
+    [
+     "Ubah ATAU menjadi DAN, tambahkan syarat ruang redup dan mode tidur",
+     ""
+    ],
+    [
+     "Ganti aturan menjadi menyala setiap kali ada bunyi kendaraan di depan rumah",
+     "Bunyi kendaraan luar tidak menunjukkan keberadaan orang yang belajar di dalam kamar."
+    ]
+   ],
+   "a": "C",
+   "e": "Operator DAN memastikan lampu hanya menyala bila ada orang sekaligus ruang memang gelap, sedangkan KECUALI menjaga waktu tidur."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Sebuah UMKM katering ingin memilih paket pantau gudang bahan kering (tidak ada orang di malam hari). Opsi 1: kamera awan 24 jam tanpa sandi (Rp100 rb). Opsi 2: sensor pintu lokal + notifikasi teks terenkripsi ke ponsel pemilik (Rp220 rb). Opsi 3: sensor suhu lokal tanpa notifikasi (Rp180 rb). Pemilik butuh kabar cepat saat pintu dibuka malam hari. Pilihan terbaik adalah ...",
+   "o": [
+    [
+     "Opsi 1 karena paling murah dan langsung merekam semua sudut tanpa kata sandi",
+     "Akses tanpa sandi mengundang penyusupan privasi serta menyedot kuota besar tanpa perlu."
+    ],
+    [
+     "Opsi 3 karena sepenuhnya lokal dan paling hemat kuota internet",
+     "Opsi 3 gagal memenuhi kebutuhan utama pemilik untuk mendapat peringatan jarak jauh saat pintu terbuka."
+    ],
+    [
+     "Gabungan Opsi 1 tanpa sandi dan Opsi 3 untuk menyebarkan video suhu ke internet",
+     "Menggabungkan tautan tanpa sandi tetap meninggalkan celah kebocoran keamanan serius."
+    ],
+    [
+     "Opsi 2 karena memenuhi kebutuhan peringatan jarak jauh dengan minimisasi data dan enkripsi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Opsi 2 menyeimbangkan fungsi peringatan luar rumah dengan enkripsi, izin pemilik, dan tanpa mengirim video mentah."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Pilih semua situasi yang seharusnya mengaktifkan klausa KECUALI untuk menahan aksi otomatis rumah cerdas.",
+   "o": [
+    [
+     "Mode perawatan aktif saat teknisi berlisensi sedang membersihkan kipas atau lampu.",
+     ""
+    ],
+    [
+     "Mode tidur aktif di kamar tidur ketika penghuni berbalik badan saat malam.",
+     ""
+    ],
+    [
+     "Tombol henti darurat ditekan oleh penghuni dari dalam rumah.",
+     ""
+    ],
+    [
+     "Cahaya ruang tamu menjadi redup pada pukul 18.30 ketika keluarga sedang makan.",
+     "Cahaya redup di waktu aktivitas justru merupakan kondisi pemicu normal, bukan alasan menahan lampu."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Klausa pengecualian melindungi kenyamanan tidur, keselamatan perawatan, dan kendali darurat manusia atas sistem otomatis."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Pilih semua manfaat nyata memindahkan pemrosesan sensor gerak rumah dari server awan ke gerbang lokal.",
+   "o": [
+    [
+     "Daya listrik AC utama otomatis berkurang setengah tanpa mengubah suhu atau jadwal.",
+     "Lokasi pemrosesan data tidak menurunkan daya listrik kompresor AC secara otomatis."
+    ],
+    [
+     "Rekaman mentah atau detail keberadaan penghuni tetap tersimpan di dalam jaringan rumah.",
+     ""
+    ],
+    [
+     "Aturan otomatis dalam rumah tetap bekerja saat sambungan internet luar terputus.",
+     ""
+    ],
+    [
+     "Volume data keluar rumah turun drastis sehingga menghemat kuota internet bulanan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Gerbang lokal memberi manfaat penghematan kuota, ketahanan luring, dan perlindungan privasi, namun tidak mengubah spesifikasi daya AC."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Sebuah perumahan baru menawarkan layanan pintar yang wajib merekam audio ruang keluarga 24 jam ke server perusahaan agar penghuni bisa berkata \"nyalakan lampu\". Evaluasi tawaran tersebut berdasarkan prinsip minimisasi data, enkripsi, dan alternatif lokal.",
+   "a": {
+    "model_answer": "Tawaran tersebut tidak proporsional karena melanggar prinsip minimisasi data: menyalakan lampu tidak membutuhkan pengiriman rekaman percakapan keluarga terus-menerus ke jaringan luar. Risiko kebocoran privasi sangat besar bila server diretas atau data disalahgunakan. Apabila memang diperlukan kendali suara, pemrosesan kata pemicu sebaiknya dilakukan di gerbang lokal (tidak mengunggah audio mentah). Alternatif yang jauh lebih aman, hemat daya, dan privat adalah memakai sensor gerak serta sensor cahaya lokal dengan sakelar manual cadangan sehingga tidak ada data audio rumah yang keluar internet.",
+    "rubric": [
+     "Menilai ketidakcocokan perekaman audio 24 jam dengan prinsip minimisasi data",
+     "Menyebutkan risiko kebocoran privasi atau penyalahgunaan data di jaringan luar",
+     "Menyarankan pemrosesan lokal sebagai pengganti unggah audio mentah",
+     "Memberikan alternatif teknis konkret (sensor gerak/cahaya lokal dan sakelar cadangan)"
+    ]
+   },
+   "e": "Minimisasi data dan pemrosesan lokal melindungi privasi percakapan keluarga tanpa mengorbankan kenyamanan lampu."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Bandingkan dua aturan lampu halaman musala berikut: Aturan A berbunyi \"BILA sore jam 17.30 MAKA lampu nyala\". Aturan B berbunyi \"BILA cahaya redup DAN ada jamaah di halaman MAKA lampu nyala KECUALI mode perawatan aktif\". Jelaskan kelebihan Aturan B dari sisi penghematan energi dan keselamatan, serta satu hal yang perlu ditambah bila penerangan keamanan tipis tetap diperlukan sepanjang malam.",
+   "a": {
+    "model_answer": "Aturan B jauh lebih hemat energi dibanding Aturan A karena menggunakan sensor cahaya nyata (tidak menyala terlalu cepat saat langit masih terang) dan hanya menyala penuh saat ada jamaah di halaman. Dari sisi keselamatan kerja, klausa KECUALI mode perawatan melindungi petugas kebersihan atau teknisi agar lampu tidak menyala mendadak. Agar keamanan halaman tetap terjaga saat tidak ada jamaah di tengah malam, tambahkan satu aturan pendamping: nyalakan lampu keamanan berdaya sangat rendah (misalnya satu LED 7 W) selama cahaya redup dan bukan mode perawatan, sementara lampu utama hanya menyala ketika sensor gerak mendeteksi orang.",
+    "rubric": [
+     "Menjelaskan keunggulan sensor cahaya nyata dibanding jam tetap 17.30",
+     "Menjelaskan manfaat penghematan dari syarat keberadaan orang (sensor gerak)",
+     "Menjelaskan peran keselamatan klausa KECUALI mode perawatan aktif",
+     "Memberikan saran tambahan yang seimbang untuk kebutuhan keamanan malam hari"
+    ]
+   },
+   "e": "Aturan berbasis sensor cahaya, gerak, dan klausa pengecualian memberi penghematan sekaligus keselamatan perawatan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Aturan bila-maka-kecuali dan keamanan logika",
+   "q": "Rancang arsitektur data dan aturan bila-maka-kecuali untuk ruang praktik komputer sekolah yang memiliki tiga fitur: (1) AC otomatis saat jam belajar, (2) deteksi asap ringan yang mengirim pesan ke ponsel kepala sekolah, dan (3) pengambilan data cuaca kota untuk penyejuk udara pasif. Jelaskan pilihan lokal atau awan serta proteksi privasi tiap fitur.",
+   "a": {
+    "model_answer": "Fitur 1 (AC otomatis): gunakan lokal penuh tanpa internet karena hanya butuh sensor hadir, suhu ruang, dan jadwal jam pelajaran lokal. Aturan: BILA jam belajar aktif DAN ada siswa di ruang DAN suhu di atas 26 °C MAKA nyalakan AC KECUALI jendela terbuka atau tombol henti darurat aktif. Fitur 2 (deteksi asap ringan ke ponsel): gunakan arsitektur lokal utama dengan pengiriman pesan teks terenkripsi (bukan video wajah siswa) disertai izin resmi sekolah ke ponsel kepala sekolah; sirene lokal wajib tetap berbunyi walau internet putus. Fitur 3 (cuaca kota): gunakan awan publik karena tidak mengandung data pribadi siswa maupun guru. Kombinasi ini menjaga privasi, keandalan luring, dan fungsi keselamatan sekolah.",
+    "rubric": [
+     "Menentukan arsitektur tepat untuk ketiga fitur (lokal penuh, awan/lokal terenkripsi berizin, awan publik)",
+     "Menulis aturan bila-maka-kecuali yang lengkap dengan syarat pengaman untuk fitur AC",
+     "Menyebutkan proteksi privasi konkret (enkripsi, izin, tanpa video wajah siswa)",
+     "Menjamin fitur keselamatan lokal tetap aktif saat koneksi internet terputus"
+    ]
+   },
+   "e": "Pemisahan jalur lokal, awan terenkripsi berizin, dan awan publik menjaga keamanan serta keandalan ruang sekolah."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pengukuran kWh dan hari cuaca serupa",
+   "q": "Persentase penghematan energi dihitung dengan membagi selisih kWh (awal dikurang akhir) terhadap pemakaian awal, lalu dikalikan 100%.",
+   "a": "B",
+   "e": "Pemakaian sebelum otomasi selalu menjadi acuan pembagi agar persentase turunnya energi terukur adil."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pengukuran kWh dan hari cuaca serupa",
+   "q": "Mengapa uji penghematan listrik AC harus dilakukan pada hari cuaca serupa?",
+   "o": [
+    [
+     "Supaya penurunannya berasal dari otomasi, bukan dari cuaca",
+     ""
+    ],
+    [
+     "Supaya tarif PLN per kWh otomatis berubah menjadi angka bulat",
+     "Tarif per kWh tidak berubah mengikuti suhu udara harian."
+    ],
+    [
+     "Supaya daya alat yang tertulis pada label pabrik ikut mengecil",
+     "Label daya listrik perangkat tetap konstan tidak tergantung musim hujan atau kemarau."
+    ],
+    [
+     "Supaya kabel instalasi rumah boleh dipasang tanpa bantuan teknisi",
+     "Syarat cuaca serupa adalah kontrol metode pengukuran, bukan izin instalasi listrik."
+    ]
+   ],
+   "a": "A",
+   "e": "Perubahan suhu luar sangat memengaruhi lama kerja kompresor AC sehingga wajib dikendalikan agar pembandingan adil."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengukuran kWh dan hari cuaca serupa",
+   "q": "Tagihan listrik posyandu desa pada dua bulan dengan cuaca serupa turun dari 400 kWh menjadi 308 kWh setelah lampu koridor diberi sensor gerak. Berapa persen penghematan energinya?",
+   "a": {
+    "accepted": [
+     "23",
+     "23%",
+     "23 persen"
+    ],
+    "numeric": 23,
+    "tolerance": 0
+   },
+   "e": "Selisih hemat = 400 − 308 = 92 kWh. Persen hemat = (92 / 400) × 100% = 23%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengukuran kWh dan hari cuaca serupa",
+   "q": "Pemakaian bulanan bengkel sekolah turun dari 500 kWh menjadi 425 kWh setelah penjadwalan lampu dan kompresor. Berapa persen penghematannya?",
+   "o": [
+    [
+     "17,6%",
+     "Penyebutnya tertukar memakai pemakaian akhir 425 kWh (75 / 425), bukan awal 500 kWh."
+    ],
+    [
+     "15%",
+     ""
+    ],
+    [
+     "85%",
+     "Angka 85% menunjukkan sisa porsi pemakaian akhir terhadap awal (425 / 500), bukan penghematan."
+    ],
+    [
+     "75%",
+     "Selisih 75 kWh langsung diberi tanda persen tanpa dibagi pemakaian awal 500 kWh."
+    ]
+   ],
+   "a": "B",
+   "e": "Penghematan = ((500 − 425) / 500) × 100% = (75 / 500) × 100% = 15%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Pengukuran kWh dan hari cuaca serupa",
+   "q": "Dua catatan tagihan rumah pada tahun yang sama: Juni (panas 33 °C, 360 kWh, belum ada otomasi), Juli (hujan sejuk 27 °C, 288 kWh, sudah ada otomasi). Mengapa klaim \"otomasi hemat 20%\" belum bisa langsung diterima?",
+   "o": [
+    [
+     "Karena rumus (360 − 288) / 360 salah menghasilkan 20%",
+     "Secara hitungan aljabar, 72 dibagi 360 memang tepat menghasilkan 20%."
+    ],
+    [
+     "Karena angka 360 kWh tidak mungkin terjadi pada rumah tinggal tropis",
+     "Pemakaian 360 kWh/bulan wajar terjadi pada rumah dengan AC dan peralatan listrik lengkap."
+    ],
+    [
+     "Karena Juli 6 °C lebih sejuk sehingga cuaca ikut menurunkan pemakaian",
+     ""
+    ],
+    [
+     "Karena hasil penghematan hanya sah jika diukur selama satu jam saja",
+     "Pengukuran jangka pendek satu jam justru rentan bias; bulanan pada cuaca serupa jauh lebih baik."
+    ]
+   ],
+   "a": "C",
+   "e": "Secara matematis penurunannya memang 20%, namun secara ilmiah kondisi pembanding tidak setara akibat selisih suhu udara luar yang besar."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Biaya langganan awan bulanan selalu boleh diabaikan saat menghitung keuntungan finansial sistem rumah cerdas.",
+   "a": "S",
+   "e": "Biaya langganan berulang langsung memotong nilai penghematan listrik kotor setiap bulan sehingga wajib dikurangkan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Jika hemat kotor listrik Rp50.000/bulan sementara biaya langganan Rp55.000/bulan, maka hemat bersih bernilai negatif sehingga modal tidak kembali.",
+   "a": "B",
+   "e": "Hemat bersih Rp50.000 − Rp55.000 = −Rp5.000/bulan berarti sistem justru menambah pengeluaran rutin."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Apa arti skor kenyamanan pada penilaian paket penghematan rumah cerdas?",
+   "o": [
+    [
+     "Ukuran seberapa mahal harga merek perangkat di toko elektronik",
+     "Harga merek tercermin pada biaya awal alat, bukan pada skor kenyamanan tinggal."
+    ],
+    [
+     "Ukuran berapa banyak warna lampu yang dapat berganti otomatis",
+     "Pergantian warna hiasan bukan tolok ukur utama kenyamanan termal dan pencahayaan dasar."
+    ],
+    [
+     "Ukuran kecepatan unduhan internet dari penyedia layanan",
+     "Kecepatan internet tidak mewakili suhu kamar atau keteraturan lampu."
+    ],
+    [
+     "Ukuran seberapa nyaman, terang, dan aman rumah bagi penghuni",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Penghematan ekstrem yang membuat rumah panas atau gelap merusak kualitas hidup sehingga kenyamanan wajib ikut diukur."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Otomasi lampu koridor asrama menghemat 64 kWh/bulan (tarif latihan Rp1.500/kWh) dengan biaya perawatan Rp16.000/bulan. Berapa ribu rupiah hemat bersih per bulannya?",
+   "a": {
+    "accepted": [
+     "80",
+     "80 ribu",
+     "Rp80.000",
+     "80.000"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "Hemat kotor = 64 × Rp1.500 = Rp96.000. Hemat bersih = Rp96.000 − Rp16.000 = Rp80.000/bulan (80 ribu)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Sistem kontrol AC kamar kos menghemat 52 kWh/bulan pada tarif latihan Rp1.500/kWh. Jika biaya langganan aplikasi Rp18.000/bulan, berapa hemat bersih selama 6 bulan?",
+   "o": [
+    [
+     "Rp360.000",
+     ""
+    ],
+    [
+     "Rp468.000",
+     "Biaya langganan Rp18.000/bulan belum dikurangkan dari penghematan kotor Rp78.000/bulan."
+    ],
+    [
+     "Rp60.000",
+     "Angka Rp60.000 baru hemat bersih satu bulan, belum dikalikan selama 6 bulan."
+    ],
+    [
+     "Rp576.000",
+     "Biaya langganan justru ditambahkan ke hemat kotor bukan dikurangkan."
+    ]
+   ],
+   "a": "A",
+   "e": "Hemat kotor = 52 × Rp1.500 = Rp78.000/bulan. Hemat bersih = Rp78.000 − Rp18.000 = Rp60.000/bulan. Dalam 6 bulan: 6 × Rp60.000 = Rp360.000."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hemat bersih dan biaya langganan rutin",
+   "q": "Pilih semua komponen yang mengurangi nilai hemat bersih bulanan pada sistem rumah cerdas.",
+   "o": [
+    [
+     "Biaya langganan server awan untuk penyimpanan riwayat sensor.",
+     ""
+    ],
+    [
+     "Biaya perawatan rutin seperti penggantian baterai sensor berkala.",
+     ""
+    ],
+    [
+     "Penurunan pemakaian AC akibat jadwal mati otomatis saat kamar kosong.",
+     "Penurunan pemakaian AC justru menambah penghematan kotor, bukan menguranginya."
+    ],
+    [
+     "Konsumsi listrik tambahan dari adaptor gerbang lokal yang menyala 24 jam.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Hemat bersih dihitung setelah semua biaya rutin, perawatan, dan tambahan daya perangkat kendali ikut diperhitungkan."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Paket sensor dan sakelar pintar lokal berbiaya awal Rp1.260.000 serta memberi hemat bersih Rp90.000 per bulan. Berapa bulan waktu balik modalnya?",
+   "a": {
+    "accepted": [
+     "14",
+     "14 bulan"
+    ],
+    "numeric": 14,
+    "tolerance": 0
+   },
+   "e": "Waktu balik modal = Rp1.260.000 / Rp90.000 per bulan = 14 bulan."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Sebuah UMKM membeli gerbang lokal seharga Rp850.000 dan ingin modalnya kembali tepat dalam 10 bulan. Berapa ribu rupiah hemat bersih bulanan minimal yang dibutuhkan?",
+   "a": {
+    "accepted": [
+     "85",
+     "85 ribu",
+     "Rp85.000",
+     "85.000"
+    ],
+    "numeric": 85,
+    "tolerance": 0
+   },
+   "e": "Hemat bersih minimal = Rp850.000 / 10 bulan = Rp85.000/bulan (85 ribu)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Dua opsi penghematan di rumah Ibu Tini: Opsi A berbiaya Rp600.000 (hemat bersih Rp50.000/bulan) dan Opsi B berbiaya Rp900.000 (hemat bersih Rp90.000/bulan). Mana yang lebih cepat balik modal dan berapa selisih waktunya?",
+   "o": [
+    [
+     "Opsi A lebih cepat 2 bulan",
+     "Waktu balik modal Opsi A adalah 12 bulan, lebih lama daripada Opsi B yang hanya 10 bulan."
+    ],
+    [
+     "Opsi B lebih cepat 2 bulan",
+     ""
+    ],
+    [
+     "Keduanya sama-sama 12 bulan",
+     "Opsi B mencapai Rp900.000 dalam 10 bulan, tidak perlu menunggu 12 bulan."
+    ],
+    [
+     "Opsi B lebih cepat 4 bulan",
+     "Selisih antara 12 bulan dan 10 bulan adalah 2 bulan, bukan 4 bulan."
+    ]
+   ],
+   "a": "B",
+   "e": "Balik modal Opsi A = 600.000 / 50.000 = 12 bulan. Opsi B = 900.000 / 90.000 = 10 bulan. Selisihnya 2 bulan lebih cepat untuk Opsi B."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Pemasangan timer lampu taman seharga Rp300.000 berhasil menghemat 20 kWh/bulan pada tarif latihan Rp1.500/kWh tanpa biaya langganan. Berapa bulan waktu balik modalnya?",
+   "o": [
+    [
+     "15 bulan",
+     "Hemat kotor Rp30.000/bulan keliru dihitung Rp20.000/bulan karena lupa dikali Rp1.500."
+    ],
+    [
+     "20 bulan",
+     "Angka 20 adalah jumlah kWh hemat bulanan, bukan jumlah bulan balik modal."
+    ],
+    [
+     "10 bulan",
+     ""
+    ],
+    [
+     "6 bulan",
+     "Dalam 6 bulan nilai penghematan baru Rp180.000, belum menutupi biaya Rp300.000."
+    ]
+   ],
+   "a": "C",
+   "e": "Hemat bersih = 20 × Rp1.500 = Rp30.000/bulan. Waktu balik modal = Rp300.000 / Rp30.000 = 10 bulan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Tabel uji 3 paket untuk kos-kosan (awal 400 kWh/bulan, batas biaya Rp1.500.000, target hemat minimal 15%, nyaman minimal 80): Paket 1 (biaya Rp900 rb, hemat 48 kWh, rutin Rp0, nyaman 82); Paket 2 (biaya Rp1.200 rb, hemat 70 kWh, rutin Rp15 rb, nyaman 84); Paket 3 (biaya Rp1.000 rb, hemat 90 kWh, rutin Rp0, nyaman 68). Mana yang memenuhi semua syarat?",
+   "o": [
+    [
+     "Paket 1 karena harganya paling murah dan balik modal paling cepat",
+     "Hemat 48 kWh dari 400 kWh hanya 12%, belum mencapai target minimal 15%."
+    ],
+    [
+     "Paket 3 karena hemat energinya paling tinggi 22,5%",
+     "Skor kenyamanan Paket 3 sebesar 68 jatuh di bawah ambang minimal 80."
+    ],
+    [
+     "Tidak ada paket yang lolos karena Paket 2 memiliki biaya rutin Rp15.000",
+     "Biaya rutin Rp15.000 tidak melarang kelayakan selama hemat bersih tetap positif dan balik modal wajar."
+    ],
+    [
+     "Paket 2 karena hemat 17,5%, biaya di bawah batas, dan nyaman 84",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Paket 1 gagal hemat (12%). Paket 3 gagal nyaman (68). Paket 2 lolos semua: biaya Rp1,2 jt, hemat 70/400 = 17,5%, nyaman 84, hemat bersih Rp90.000/bulan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Sebuah iklan menyatakan \"pasang hub awan murah Rp150.000 dan hemat 20%!\" Pada rumah awal 200 kWh/bulan (tarif latihan Rp1.500/kWh) ternyata biaya langganannya Rp60.000/bulan. Mengapa iklan tersebut menyesatkan secara finansial?",
+   "o": [
+    [
+     "Karena 20% dari 200 kWh hanya sebesar 4 kWh/bulan",
+     "Hitungan 20% × 200 kWh menghasilkan 40 kWh, bukan 4 kWh."
+    ],
+    [
+     "Karena biaya awal Rp150.000 lebih besar daripada tagihan listrik sebulan",
+     "Tagihan awalnya 200 × Rp1.500 = Rp300.000. Periksa biaya yang muncul setiap bulan."
+    ],
+    [
+     "Karena hemat listrik Rp60.000/bulan habis untuk biaya langganan",
+     ""
+    ],
+    [
+     "Karena hemat 20% hanya berlaku di rumah yang memakai di atas 200 kWh",
+     "Tidak ada syarat seperti itu. Bandingkan hemat bulanan dengan biaya rutinnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Hemat kotor = 40 kWh × Rp1.500 = Rp60.000/bulan. Dikurangi langganan Rp60.000 menghasilkan hemat bersih Rp0 sehingga modal tidak pernah kembali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Pengelola sekolah memilih antara Sistem P (biaya awal Rp1.800.000, hemat bersih Rp120.000/bulan, nyaman 85, lokal penuh) dan Sistem Q (biaya awal Rp1.200.000, hemat bersih Rp80.000/bulan, nyaman 82, lokal penuh). Anggaran sekolah tersedia maksimal Rp1.500.000. Keputusan paling bijak adalah ...",
+   "o": [
+    [
+     "Memilih Sistem Q karena balik modalnya sama dan masuk anggaran",
+     ""
+    ],
+    [
+     "Memilih Sistem P karena nominal hemat bersih bulanannya lebih besar Rp40.000",
+     "Biaya awal Sistem P sebesar Rp1.800.000 melewati batas anggaran sekolah Rp1.500.000."
+    ],
+    [
+     "Menolak keduanya karena waktu balik modal 15 bulan berarti sistem rugi",
+     "Balik modal 15 bulan masih menghasilkan keuntungan bersih setelah bulan ke-15."
+    ],
+    [
+     "Memilih Sistem P dengan meminjam uang tanpa batas meski melewati anggaran",
+     "Keputusan rekayasa bertanggung jawab harus menghormati batas anggaran yang tersedia."
+    ]
+   ],
+   "a": "A",
+   "e": "Balik modal P = 1.800.000 / 120.000 = 15 bulan dan Q = 1.200.000 / 80.000 = 15 bulan. Karena hanya Q masuk batas anggaran Rp1,5 jt, Q pilihan tepat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Pilih semua faktor yang membuat waktu balik modal sistem rumah cerdas menjadi lebih lama daripada perkiraan brosur penjual.",
+   "o": [
+    [
+     "Seluruh lampu rumah sudah diganti ke jadwal adaptif tanpa mengurangi kenyamanan.",
+     "Jadwal adaptif yang efektif justru membantu penghematan tetap konsisten sehingga balik modal tidak melambat."
+    ],
+    [
+     "Tarif listrik rumah nyata ternyata lebih rendah daripada asumsi pada brosur.",
+     ""
+    ],
+    [
+     "Penghematan pada brosur diukur pada bulan panas lalu dibandingkan dengan bulan hujan.",
+     ""
+    ],
+    [
+     "Ada biaya langganan awan atau perawatan sensor yang tidak tercantum di brosur.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Asumsi tarif terlalu tinggi, biaya rutin tersembunyi, dan perbandingan cuaca tidak setara semuanya membuat klaim balik modal terlalu optimistis."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Pilih semua kriteria yang harus dipenuhi agar rancangan paket smart home layak diterapkan di rumah tinggal.",
+   "o": [
+    [
+     "Skor kenyamanan tetap terjaga dan privasi data memakai arsitektur lokal bila memungkinkan.",
+     ""
+    ],
+    [
+     "Penghematan kWh terbukti pada hari cuaca serupa, bukan sekadar perasaan penghuni.",
+     ""
+    ],
+    [
+     "Seluruh listrik kamar utama diputus paksa mulai pukul 20.00 setiap malam.",
+     "Memutus listrik kamar di jam aktivitas mengorbankan kenyamanan dan keamanan penghuni."
+    ],
+    [
+     "Biaya awal total masih berada di dalam batas anggaran keluarga.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Rancangan rumah cerdas yang matang menyeimbangkan bukti hemat energi, kemampuan biaya, kenyamanan, serta privasi penghuni."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Pilih semua pernyataan hitungan yang benar untuk rumah awal 300 kWh/bulan dengan tarif latihan Rp1.500/kWh.",
+   "o": [
+    [
+     "Penghematan 20% setara dengan penurunan sebesar 60 kWh per bulan.",
+     ""
+    ],
+    [
+     "Hemat kotor untuk penurunan 60 kWh/bulan adalah Rp90.000 per bulan.",
+     ""
+    ],
+    [
+     "Untuk biaya awal Rp900.000 dengan hemat bersih Rp75.000/bulan, waktu balik modalnya tepat 15 bulan.",
+     "Waktu balik modal = Rp900.000 / Rp75.000 = 12 bulan, bukan 15 bulan."
+    ],
+    [
+     "Jika biaya langganan Rp15.000/bulan, maka hemat bersihnya Rp75.000 per bulan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Tiga pernyataan pertama sesuai rumus persen hemat, hemat kotor, dan hemat bersih; waktu balik modalnya seharusnya 12 bulan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Rumah Pak Arif memiliki catatan tagihan sebelum otomasi sebesar 320 kWh/bulan (suhu rata-rata 31 °C). Sesudah dipasang sensor lampu teras dan pengatur waktu AC seharga Rp1.080.000 (biaya perawatan Rp12.000/bulan), tagihan pada bulan cuaca serupa turun menjadi 252 kWh/bulan. Hitung persen penghematan, hemat kotor, hemat bersih (tarif latihan Rp1.500/kWh), dan waktu balik modalnya, lalu nilai apakah layak jika target maksimal 12 bulan.",
+   "a": {
+    "model_answer": "Selisih hemat energi = 320 − 252 = 68 kWh/bulan. Persen penghematan = (68 / 320) × 100% = 21,25%. Hemat kotor = 68 kWh × Rp1.500/kWh = Rp102.000/bulan. Hemat bersih = Rp102.000 − Rp12.000 = Rp90.000/bulan. Waktu balik modal = Rp1.080.000 / Rp90.000 per bulan = 12 bulan. Karena diukur pada hari cuaca serupa, hematnya 21,25%, dan waktu balik modal tepat mencapai batas target 12 bulan, maka investasi tersebut dinilai layak.",
+    "rubric": [
+     "Menghitung selisih 68 kWh dan persen penghematan 21,25% dengan penyebut awal 320 kWh",
+     "Menghitung hemat kotor Rp102.000/bulan dan hemat bersih Rp90.000/bulan setelah dikurangi biaya perawatan",
+     "Menghitung waktu balik modal tepat 12 bulan",
+     "Memberikan penilaian kelayakan logis terhadap target maksimal 12 bulan dan syarat cuaca serupa"
+    ]
+   },
+   "e": "Evaluasi jujur pada cuaca serupa dengan pemotongan biaya perawatan membuktikan kelayakan waktu balik modal."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Bandingkan dua penawaran otomasi untuk toko kelontong Pak Darman (pemakaian awal 350 kWh/bulan, tarif latihan Rp1.500/kWh): Paket Awan berbiaya awal Rp400.000 dengan hemat 50 kWh/bulan dan langganan Rp55.000/bulan; Paket Lokal berbiaya awal Rp960.000 dengan hemat 46 kWh/bulan dan biaya rawat Rp9.000/bulan. Tentukan paket mana yang lebih unggul dalam 2 tahun (24 bulan) berdasarkan hitungan.",
+   "a": {
+    "model_answer": "Paket Awan: hemat kotor = 50 × Rp1.500 = Rp75.000/bulan; hemat bersih = Rp75.000 − Rp55.000 = Rp20.000/bulan. Balik modal = 400.000 / 20.000 = 20 bulan. Dalam 24 bulan, keuntungan bersih setelah potong biaya awal = 24 × Rp20.000 − Rp400.000 = Rp80.000. Paket Lokal: hemat kotor = 46 × Rp1.500 = Rp69.000/bulan; hemat bersih = Rp69.000 − Rp9.000 = Rp60.000/bulan. Balik modal = 960.000 / 60.000 = 16 bulan. Dalam 24 bulan, keuntungan bersih = 24 × Rp60.000 − Rp960.000 = Rp480.000. Meski biaya awalnya lebih tinggi, Paket Lokal jauh lebih unggul karena cepat balik modal (16 vs 20 bulan), memberi selisih untung bersih Rp400.000 lebih besar dalam 2 tahun, dan lebih menjaga privasi data toko.",
+    "rubric": [
+     "Menghitung hemat bersih dan balik modal Paket Awan (Rp20.000/bulan; 20 bulan)",
+     "Menghitung hemat bersih dan balik modal Paket Lokal (Rp60.000/bulan; 16 bulan)",
+     "Membandingkan keuntungan bersih total selama 24 bulan (Rp80.000 vs Rp480.000)",
+     "Menarik kesimpulan memilih Paket Lokal disertai pertimbangan finansial dan privasi"
+    ]
+   },
+   "e": "Perhitungan bersih 24 bulan mengungkap bahwa biaya langganan tinggi membuat paket awal murah menjadi kalah ekonomis."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Waktu balik modal dan keputusan paket",
+   "q": "Rancang rencana uji coba penghematan listrik selama dua bulan untuk rumah atau ruang kelasmu sendiri yang menggabungkan ketiga topik modul ini: (1) pemetaan beban awal dan keamanan MCB, (2) pemilihan satu aturan otomatis bila-maka-kecuali beserta proteksi privasi, dan (3) cara mengukur kWh secara adil serta menghitung waktu balik modal menggunakan tarif latihan Rp1.500/kWh.",
+   "a": {
+    "model_answer": "Tahap 1 (pemetaan beban): catat daya dari label alat dan jam pakai harian di tiap zona tanpa membuka kabel 220 V PLN; urutkan kWh terbesar dan cek daya bersama beban dasar agar aman di bawah batas MCB simulasi (pemasangan sakelar dinding wajib oleh teknisi berlisensi). Tahap 2 (otomasi dan privasi): terapkan satu aturan lokal penuh tanpa kamera, misalnya BILA cahaya koridor redup DAN ada gerak MAKA lampu nyala KECUALI mode perawatan aktif, sehingga data tidak keluar ke jaringan luar. Tahap 3 (pengukuran dan balik modal): catat angka meteran kWh 30 hari sebelum dan 30 hari sesudah pada hari cuaca serupa, hitung persen hemat = (awal − akhir) / awal × 100%, kalikan selisih kWh dengan tarif latihan Rp1.500 lalu kurangkan biaya perawatan/baterai, dan bagi biaya alat dengan hemat bersih bulanan untuk melihat waktu balik modal serta pastikan kenyamanan penghuni tetap baik.",
+    "rubric": [
+     "Mencakup pemetaan beban awal, pemeriksaan batas MCB, dan peringatan keselamatan 220 V",
+     "Menulis aturan bila-maka-kecuali yang lengkap disertai pemilihan arsitektur lokal/privasi",
+     "Menjelaskan metode ukur meteran kWh sebelum-sesudah pada hari cuaca serupa",
+     "Mencantumkan rumus persen hemat, hemat bersih, dan waktu balik modal dengan tarif latihan"
+    ]
+   },
+   "e": "Rencana terpadu menghubungkan pemetaan beban, privasi data lokal, dan evaluasi balik modal kWh secara terukur."
+  }
+ ]
+}

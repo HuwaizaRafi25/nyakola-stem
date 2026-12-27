@@ -134,7 +134,7 @@
           "Dua adalah banyak kelas, bukan banyak nilai milik satu kelas. Hitung entri dalam satu baris."
         ],
         [
-          "Jumlah baris pertama dibagi tiga",
+          "Jumlah baris 1 dibagi 3",
           ""
         ]
       ]
@@ -226,7 +226,7 @@
           "Nol berarti sudah dihitung dan tidak ada. Data yang hilang belum memberi tahu apa pun."
         ],
         [
-          "Hilang dianggap kosong",
+          "Dianggap kosong",
           ""
         ]
       ]
@@ -620,7 +620,7 @@
       "e": "Perkalian skalar mengalikan setiap entri. Ordonya tetap.",
       "o": [
         [
-          "Kalikan tiap entri tiga",
+          "Tiap entri kali 3",
           ""
         ],
         [
@@ -643,7 +643,7 @@
       "e": "(5 × 3)(3 × 2) menghasilkan 5 × 2: satu baris per toko dan satu kolom per musim.",
       "o": [
         [
-          "Biaya per toko per musim",
+          "Biaya toko per musim",
           ""
         ],
         [

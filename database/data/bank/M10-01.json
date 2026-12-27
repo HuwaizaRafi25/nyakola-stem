@@ -210,7 +210,7 @@
           "Ini akar kuadrat 16."
         ],
         [
-          "12",
+          "Tetap 12",
           "Pangkat bukan perkalian."
         ],
         [
@@ -716,7 +716,7 @@
           "Asumsi belum diuji."
         ],
         [
-          "Ukur lagi dan evaluasi faktor sebelum ekstrapolasi",
+          "Ukur lagi dan evaluasi faktornya",
           ""
         ],
         [
@@ -1137,7 +1137,7 @@
       "e": "Eksponen dengan basis positif selalu positif.",
       "o": [
         [
-          "Tidak ada pangkat real yang membuat 10^x=0",
+          "Tidak ada x sehingga 10^x=0",
           ""
         ],
         [

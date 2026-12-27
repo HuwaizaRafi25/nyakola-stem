@@ -1,0 +1,1637 @@
+{
+ "module": "E12-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Pada sistem kontrol berumpan balik, galat didefinisikan sebagai selisih antara target setel dan bacaan sensor ukur (e = r − y).",
+   "a": "B",
+   "e": "Konvensi baku adalah e(t) = r(t) − y(t) sehingga nilai positif menunjukkan keluaran masih kurang dari target."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Dalam sistem pemanas air asrama, apa fungsi utama blok pembanding sebelum sinyal masuk ke pengendali?",
+   "o": [
+    [
+     "Menghitung selisih antara suhu sasaran dan suhu hasil pembacaan sensor",
+     ""
+    ],
+    [
+     "Mengubah arus listrik searah menjadi bolak-balik bertegangan tinggi",
+     "Pengubahan tegangan merupakan peran catu daya atau penggerak daya, bukan pembanding galat."
+    ],
+    [
+     "Menyimpan air panas cadangan supaya pipa tetap bertekanan",
+     "Penyimpanan fisik adalah fungsi tangki air, bukan fungsi pengolahan sinyal."
+    ],
+    [
+     "Menghitung biaya tagihan listrik bulanan asrama secara otomatis",
+     "Pembanding dalam lup kontrol hanya mengolah selisih nilai ukur terhadap target."
+    ]
+   ],
+   "a": "A",
+   "e": "Blok pembanding menghasilkan sinyal galat e = r − y sebagai masukan bagi pengendali."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Sistem lup terbuka tetap mampu mendeteksi perubahan suhu ruangan akibat pintu terbuka dan mengoreksi daya pemanas secara otomatis.",
+   "a": "S",
+   "e": "Lup terbuka tidak memiliki jalur sensor ke pengendali, sehingga tidak mengetahui adanya gangguan maupun penyimpangan keluaran."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Mengapa kendali suhu berbasis umpan balik kontinu dapat bekerja lebih tenang daripada kendali nyala-mati satu ambang?",
+   "o": [
+    [
+     "Karena pemanas selalu dibiarkan mati selama beban pendinginan berlangsung",
+     "Mematikan pemanas saat dingin justru membuat suhu makin jatuh dari sasaran."
+    ],
+    [
+     "Karena sensor pada kendali kontinu berhenti mengirim sinyal saat selisih kecil",
+     "Sensor tetap membaca kontinu; yang berubah secara halus adalah sinyal keluarannya."
+    ],
+    [
+     "Karena besar sinyal koreksi menyesuaikan secara bertahap mengikuti besar kecilnya galat",
+     ""
+    ],
+    [
+     "Karena kendali kontinu hanya dapat dipakai untuk kipas pendingin berdaya kecil",
+     "Kendali kontinu diterapkan luas pada pemanas, katup aliran, maupun motor kecepatan variabel."
+    ]
+   ],
+   "a": "C",
+   "e": "Saat galat mengecil, sinyal koreksi juga ikut mengecil sehingga suhu tidak terayun kasar antara hidup penuh dan mati total."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Peralatan rumah tangga manakah yang paling menggambarkan prinsip lup terbuka?",
+   "o": [
+    [
+     "Penanak nasi yang menurunkan daya ketika sensor suhu dasar mendeteksi air habis",
+     "Adanya sensor suhu yang mengubah mode kerja menandakan lup tertutup sederhana."
+    ],
+    [
+     "Pemanggang roti berpewaktu putar yang mati hanya berdasarkan hitungan menit",
+     ""
+    ],
+    [
+     "AC ruang kelas yang menyesuaikan putaran kompresor mengikuti bacaan termistor",
+     "Pembacaan suhu ruangan untuk mengoreksi pendinginan adalah ciri lup tertutup."
+    ],
+    [
+     "Tandon air kampung yang mematikan pompa saat pelampung atas tersentuh air",
+     "Pelampung memberi umpan balik tinggi air ke sakelar pompa."
+    ]
+   ],
+   "a": "B",
+   "e": "Pemanggang berpewaktu tidak mengukur tingkat kecokelatan roti; ia berhenti murni karena pewaktu habis."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Bak perendaman benih padi memiliki target tinggi air 95 cm. Jika sensor ultrasonik membaca 82 cm, berapa sentimeter nilai galat e?",
+   "a": {
+    "accepted": [
+     "13",
+     "13 cm",
+     "+13",
+     "+13 cm"
+    ],
+    "numeric": 13,
+    "tolerance": 0
+   },
+   "e": "e = r − y = 95 cm − 82 cm = 13 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Oven pengering kerupuk desa disetel pada target 75 °C. Pada suatu saat sensor membaca 84 °C. Berapa derajat Celsius galat e (sertakan tanda minus bila negatif)?",
+   "a": {
+    "accepted": [
+     "-9",
+     "−9",
+     "-9 °C",
+     "−9 °C"
+    ],
+    "numeric": -9,
+    "tolerance": 0
+   },
+   "e": "e = r − y = 75 °C − 84 °C = −9 °C. Tanda negatif menunjukkan suhu sudah melampaui target."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Sebuah katup proporsional pada tangki susu memiliki bukaan dasar 20% dan penguatan Kp = 1,5 %/°C. Jika target 65 °C dan suhu terukur 57 °C, berapa persen bukaan katup total?",
+   "a": {
+    "accepted": [
+     "32",
+     "32%"
+    ],
+    "numeric": 32,
+    "tolerance": 0
+   },
+   "e": "Galat e = 65 − 57 = 8 °C. Koreksi = 1,5 × 8 = 12%. Bukaan total = 20% + 12% = 32%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Pada tangki pemanas model y = 30 + 0,5 u − d dengan bukaan dasar u0 = 50% (target 55 °C), masuk gangguan dingin d = 12 °C pada lup terbuka (u tetap 50%). Berapa suhu akhir tangki dalam °C?",
+   "a": {
+    "accepted": [
+     "43",
+     "43 °C"
+    ],
+    "numeric": 43,
+    "tolerance": 0
+   },
+   "e": "y = 30 + 0,5 × 50 − 12 = 30 + 25 − 12 = 43 °C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Suatu pengendali proporsional ruang pengering jahe bekerja dengan r = 50 °C, u0 = 30%, dan Kp = 2,2 %/°C. Jika sensor membaca 55 °C, berapakah bukaan katup u?",
+   "o": [
+    [
+     "41%",
+     "Koreksi 2,2 × 5 = 11% ditambahkan ke 30%, lupa bahwa suhu 55 °C sudah melebihi target 50 °C."
+    ],
+    [
+     "−11%",
+     "Angka −11% hanya menghitung suku koreksi Kp × e tanpa menambahkan bukaan dasar 30%."
+    ],
+    [
+     "30%",
+     "Bukaan dasar dipakai mentah tanpa mengurangkan koreksi akibat kelebihan suhu 5 °C."
+    ],
+    [
+     "19%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "e = 50 − 55 = −5 °C. Koreksi = 2,2 × (−5) = −11%. Total u = 30% − 11% = 19%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Alat pemanas air kolam lele memakai r = 29 °C, u0 = 40%, dan Kp = 4 %/°C. Saat sensor membaca 26,5 °C, berapa besar perubahan bukaan katup (Δu) dari bukaan dasar?",
+   "o": [
+    [
+     "+10%",
+     ""
+    ],
+    [
+     "−10%",
+     "Pengurangan suhu dilakukan terbalik menjadi 26,5 − 29 = −2,5 °C sehingga arah koreksi keliru."
+    ],
+    [
+     "+50%",
+     "Angka 50% adalah bukaan katup total (40% + 10%), bukan perubahan Δu saja."
+    ],
+    [
+     "+2,5%",
+     "Selisih suhu 2,5 °C langsung dianggap persen tanpa dikalikan penguatan Kp = 4 %/°C."
+    ]
+   ],
+   "a": "A",
+   "e": "e = 29 − 26,5 = +2,5 °C. Perubahan bukaan Δu = Kp × e = 4 %/°C × 2,5 °C = +10%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Pada tangki latihan y = 20 + 0,5 u − d (u0 = 40%, target r = 40 °C), gangguan d = 6 °C masuk pada lup tertutup P dengan Kp = 2 %/°C. Berapa suhu kesetimbangan akhirnya?",
+   "o": [
+    [
+     "34 °C",
+     "Angka 34 °C adalah hasil lup terbuka tanpa koreksi (20 + 20 − 6), bukan lup tertutup."
+    ],
+    [
+     "37 °C",
+     ""
+    ],
+    [
+     "40 °C",
+     "Kendali proporsional murni tidak dapat mengembalikan suhu tepat ke target saat ada beban tetap."
+    ],
+    [
+     "38,5 °C",
+     "Koefisien sensitivitas 0,5 terlewat saat menyelesaikan persamaan kesetimbangan sehingga koreksi dianggap dua kali lipat."
+    ]
+   ],
+   "a": "B",
+   "e": "y = 20 + 0,5 × (40 + 2(40 − y)) − 6 = 74 − y → 2y = 74 → y = 37 °C (galat e = 3 °C, u = 46%)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Dalam pengujian diskret tiap 1 s, urutan bacaan sensor terhadap target tetap 40 °C adalah 34 °C, 37 °C, dan 41 °C. Barisan galat diskret e_k berturut-turut adalah ...",
+   "o": [
+    [
+     "−6 °C, −3 °C, +1 °C",
+     "Ketiga galat dihitung dengan rumus terbalik y − r sehingga seluruh tandanya berlawanan."
+    ],
+    [
+     "34 °C, 37 °C, 41 °C",
+     "Nilai bacaan sensor belum dikurangkan dari target setel 40 °C."
+    ],
+    [
+     "+6 °C, +3 °C, −1 °C",
+     ""
+    ],
+    [
+     "+6 °C, +3 °C, +1 °C",
+     "Langkah terakhir 41 °C sudah melewati target 40 °C sehingga tandanya seharusnya negatif."
+    ]
+   ],
+   "a": "C",
+   "e": "e_1 = 40 − 34 = +6 °C, e_2 = 40 − 37 = +3 °C, e_3 = 40 − 41 = −1 °C."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Pilih SEMUA pernyataan yang menunjukkan ciri sistem lup tertutup bekerja dengan benar saat gangguan pendinginan masuk.",
+   "o": [
+    [
+     "Sensor mendeteksi penurunan keluaran terhadap target sehingga nilai galat menjadi positif.",
+     ""
+    ],
+    [
+     "Daya pemanas justru dikurangi ketika suhu sudah di bawah target.",
+     "Mengurangi pemanas saat suhu rendah adalah tanda umpan balik terbalik."
+    ],
+    [
+     "Sinyal katup kendali naik untuk menambah pasokan energi pemanas.",
+     ""
+    ],
+    [
+     "Selisih suhu akhir terhadap target lebih kecil dibanding kondisi lup terbuka.",
+     ""
+    ],
+    [
+     "Bukaan katup tetap terkunci pada nilai dasar walaupun suhu terus merosot.",
+     "Katup yang tidak bereaksi terhadap galat adalah ciri sistem lup terbuka."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Lup tertutup normal membaca penyimpangan melalui sensor dan menggerakkan aktuator ke arah yang memperkecil galat."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Periksa tiga catatan alat pengering kakao berikut (target r = 65 °C): (1) awal 58 °C, katup 40% → 40%, akhir 55 °C; (2) awal 58 °C, katup 40% → 62%, akhir 63 °C; (3) awal 72 °C, katup 45% → 65%, akhir 79 °C. Manakah penilaian yang tepat?",
+   "o": [
+    [
+     "Catatan (3) mengalami umpan balik terbalik karena suhu sudah berlebih namun katup malah dibuka.",
+     ""
+    ],
+    [
+     "Catatan (1) merupakan lup terbuka karena katup tidak merespons galat +7 °C.",
+     ""
+    ],
+    [
+     "Catatan (3) merupakan lup tertutup normal karena bukaan katup berubah sebesar 20%.",
+     "Perubahan katup sebesar 20% justru mengarah salah sehingga suhu naik makin jauh ke 79 °C."
+    ],
+    [
+     "Catatan (2) merupakan lup tertutup normal karena galat mengecil dari 7 °C menjadi 2 °C.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Arah perubahan katup harus berlawanan dengan arah penyimpangan keluaran agar galat mengecil."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Pengendali suhu ruang jamur tiram mencatat target 26 °C. Saat udara luar panas membuat suhu naik ke 30 °C, kipas pendingin justru melambat dari 60% ke 30% sehingga suhu melonjak ke 34 °C. Perbaikan kabel atau logika apa yang paling tepat?",
+   "o": [
+    [
+     "Menonaktifkan sensor suhu agar kipas terus berputar pada nilai dasar 60%",
+     "Memutus sensor hanya mengubah sistem menjadi lup terbuka yang tidak bisa menyesuaikan cuaca."
+    ],
+    [
+     "Menaikkan target ruang jamur menjadi 34 °C agar galat langsung terlihat nol",
+     "Mengubah target merusak kebutuhan pertumbuhan jamur tiram dan tidak memperbaiki salah tanda."
+    ],
+    [
+     "Menambah penguatan proporsional Kp tanpa mengubah tanda kendali",
+     "Memperbesar Kp pada tanda terbalik justru membuat kipas mati lebih cepat dan suhu makin panas."
+    ],
+    [
+     "Membalik tanda galat pengendali pendingin menjadi y − r atau membalik arah keluaran kipas",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada pendingin, suhu di atas target harus memperbesar putaran kipas. Saat ini arahnya terbalik sehingga perlu pembalikan tanda aksi."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Sebuah stasiun pasteurisasi susu UMKM memakai lup tertutup P dengan beban dingin tetap. Teknisi melaporkan suhu berhenti stabil di 68 °C dari target 72 °C. Jika beban dan bukaan dasar tidak berubah, dampak apa yang terjadi bila Kp dinaikkan dua kali lipat?",
+   "o": [
+    [
+     "Galat mantap otomatis langsung menjadi nol tepat karena Kp lebih besar",
+     "Selama hanya memakai suku P, selisih tidak nol tetap diperlukan untuk mempertahankan koreksi terhadap beban."
+    ],
+    [
+     "Galat mantap mengecil karena koreksi menjadi lebih besar, tetapi tetap tidak tepat nol",
+     ""
+    ],
+    [
+     "Suhu akhir langsung jatuh lebih jauh ke 64 °C",
+     "Menaikkan Kp pada tanda benar justru memperkuat dorongan mendekati target, bukan menjauhinya."
+    ],
+    [
+     "Sistem berubah menjadi lup terbuka karena sensor tidak dibutuhkan lagi",
+     "Sensor tetap dipakai untuk menghitung galat yang dikalikan Kp."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada kendali P murni dengan beban tetap, menaikkan Kp memperkecil galat mantap tetapi tidak mampu menghapuskannya secara penuh."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Manakah kondisi berikut yang dapat menyebabkan catatan pengukuran tampak seperti lup terbuka padahal kabel sensor terpasang?",
+   "o": [
+    [
+     "Nilai bacaan sensor terbeku pada satu angka karena gangguan komunikasi digital.",
+     ""
+    ],
+    [
+     "Penguatan proporsional Kp disetel tepat bernilai nol di dalam program.",
+     ""
+    ],
+    [
+     "Suhu target dan suhu aktual sama-sama stabil di 50 °C dengan gangguan yang juga nol.",
+     "Ketika tidak ada gangguan dan galat memang nol, bukaan tetap adalah perilaku normal lup tertutup."
+    ],
+    [
+     "Katup kendali macet secara mekanik di bukaan 40% meskipun sinyal perintah berubah.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Sinyal kendali gagal berubah mengikuti gangguan jika aktuator macet, sensor beku, atau penguatan Kp bernilai nol."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Jika pada suatu tangki pemanas gangguan dingin tiba-tiba hilang sementara galat sempat negatif, kendali proporsional normal akan langsung menurunkan bukaan katup di bawah bukaan dasar.",
+   "a": "B",
+   "e": "Karena e = r − y bernilai negatif, suku Kp × e negatif sehingga u = u0 + Kp × e turun di bawah bukaan dasar u0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Koperasi susu memiliki dua rancangan pengatur suhu: Rancangan X (lup terbuka terkalibrasi, biaya murah) dan Rancangan Y (lup tertutup P dengan sensor). Di ruang produksi, tegangan pemanas sering turun dan suhu ruang berubah 8 °C antara pagi dan siang. Evaluasi mana yang paling tepat?",
+   "o": [
+    [
+     "Pilih Rancangan Y karena mampu mengoreksi gangguan secara otomatis",
+     ""
+    ],
+    [
+     "Pilih Rancangan X karena kalibrasi pagi hari menjamin suhu siang tetap persis sama",
+     "Perubahan suhu ruang 8 °C dan tegangan turun merupakan gangguan yang tidak terdeteksi lup terbuka."
+    ],
+    [
+     "Pilih Rancangan X karena lup tertutup tidak bisa bekerja pada cairan susu",
+     "Lup tertutup justru lazim digunakan untuk pasteurisasi cairan karena menuntut ketelitian suhu."
+    ],
+    [
+     "Kedua rancangan identik sehingga tidak ada bedanya sama sekali bagi mutu susu",
+     "Tanpa sensor, Rancangan X tidak memiliki mekanisme koreksi saat kondisi kerja berubah."
+    ]
+   ],
+   "a": "A",
+   "e": "Saat gangguan besar dan tidak menentu hadir di lapangan, keunggulan biaya murah lup terbuka kalah oleh risiko kerusakan mutu akibat penyimpangan suhu."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Periksa alasan mengapa seorang perancang memilih tetap memasang pembatas keamanan mekanik di luar lup umpan balik digital. Pilih semua alasan yang sah.",
+   "o": [
+    [
+     "Jika sensor suhu putus atau terbaca rendah palsu, pemanas lup tertutup bisa memaksa daya penuh terus-menerus.",
+     ""
+    ],
+    [
+     "Pembatas mekanik membuat seluruh galat suhu di ruang kerja langsung menjadi nol persen.",
+     "Pembatas hanya mencegah kondisi bahaya saat kegagalan, bukan menggantikan kontrol utama."
+    ],
+    [
+     "Pembatas perangkat keras bekerja terpisah dari perhitungan perangkat lunak pengendali.",
+     ""
+    ],
+    [
+     "Jika tanda umpan balik keliru terpasang terbalik, suhu dapat melonjak tanpa batas.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kegagalan sensor atau salah tanda pada lup tertutup dapat membuat aktuator macet di daya maksimum, sehingga pengaman terpisah mutlak diperlukan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Di sebuah rumah produksi tahu desa, perebusan air memakai katup gas manual yang disetel tetap 45%. Saat pagi dingin dan kapasitas kedelai ditambah, suhu air turun 11 °C di bawah sasaran tanpa diketahui sampai pekerja memeriksa termometer. Jelaskan mengapa sistem tersebut disebut lup terbuka dan evaluasi dua dampak utamanya terhadap proses produksi.",
+   "a": {
+    "model_answer": "Sistem disebut lup terbuka karena bukaan katup gas 45% ditetapkan tanpa mengirimkan kembali bacaan suhu ke mekanisme pengatur katup untuk melakukan koreksi otomatis. Dampak pertama adalah suhu turun 11 °C saat gangguan dingin atau beban kedelai masuk sehingga pemasakan menjadi lambat atau kurang matang. Dampak kedua adalah mutu produksi tidak seragam antara kondisi pagi dingin dan siang hangat serta boros waktu pemeriksaan manual.",
+    "rubric": [
+     "Menyebut alasan utama lup terbuka karena ketiadaan pengiriman balik bacaan sensor ke pengatur katup (ya/tidak)",
+     "Mengidentifikasi gangguan beban kedelai atau suhu pagi sebagai penyebab turunnya suhu 11 °C (ya/tidak)",
+     "Menjelaskan dampak terhadap mutu atau waktu pemasakan tahu secara spesifik (ya/tidak)",
+     "Menjelaskan bahwa katup tetap 45% tidak mampu menyesuaikan diri terhadap perubahan kondisi (ya/tidak)"
+    ]
+   },
+   "e": "Ciri utama lup terbuka adalah sinyal kendali tidak bereaksi terhadap perubahan keluaran saat gangguan muncul."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Sebuah inkubator telur kelompok ternak mengalami kendali suhu yang justru makin panas saat suhu sudah melewati 38 °C: pada 40 °C daya pemanas malah naik dari 35% ke 60%, lalu suhu naik ke 44 °C. Lakukan diagnosis tanda galat dan usulkan langkah pemeriksaan berurutan yang aman sebelum digunakan kembali.",
+   "a": {
+    "model_answer": "Diagnosis: terjadi umpan balik terbalik (salah tanda), karena saat e = 38 − 40 = −2 °C, daya pemanas seharusnya turun tetapi justru naik +25%. Langkah pemeriksaan aman: (1) hentikan pemanasan dan ganti beban dengan simulasi/lampu kecil berdaya rendah di bawah pengawasan guru/teknisi; (2) periksa rumus galat di program agar memakai e = r − y; (3) uji arah aktuator secara bertahap dengan memberi bacaan suhu di atas target dan pastikan daya turun; (4) pastikan ada pembatas suhu perangkat keras mandiri.",
+    "rubric": [
+     "Mendiagnosis kondisi sebagai umpan balik terbalik menggunakan hitungan galat negatif (ya/tidak)",
+     "Menunjukkan bahwa kenaikan daya 35% ke 60% memperbesar penyimpangan ke 44 °C (ya/tidak)",
+     "Mengusulkan pemeriksaan rumus e = r − y atau arah keluaran pemanas (ya/tidak)",
+     "Menyertakan langkah uji aman berdaya rendah atau pembatas pengaman di bawah pengawasan (ya/tidak)"
+    ]
+   },
+   "e": "Umpan balik terbalik pada pemanas berpotensi menyebabkan panas berlebih jika tidak segera diperbaiki dan diuji aman."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Konsep umpan balik dan galat",
+   "q": "Rancang sebuah skema lup kontrol tertutup sederhana (konsep blok, bukan rangkaian listrik PLN) untuk menjaga tinggi air di bak pencuci sayur sekolah tetap pada 60 cm meskipun keran keluar dibuka tidak menentu. Sebutkan empat komponen utama, definisi galat dengan satuan, aturan arah katup masuk, serta satu cara menguji apakah sistemmu bekerja dengan benar.",
+   "a": {
+    "model_answer": "Empat komponen utama: (1) target setel r = 60 cm, (2) sensor tinggi air ukur y (cm), (3) pembanding dan pengendali proporsional, (4) katup air masuk bertahap (aktuator). Galat didefinisikan sebagai e = r − y = 60 cm − y (dalam cm). Aturan arah katup: bila e positif (air di bawah 60 cm), katup masuk membuka lebih lebar; bila e negatif (air di atas 60 cm), katup menyempit. Cara uji: buka keran keluar secara tiba-tiba (gangguan), catat penurunan awal tinggi air dan pastikan bukaan katup masuk naik sehingga selisih tinggi air mengecil mendekati 60 cm.",
+    "rubric": [
+     "Menyebutkan tepat empat peran: target setel, sensor ukur, pengendali/pembanding, dan katup masuk (ya/tidak)",
+     "Menulis rumus galat e = r − y dengan satuan sentimeter yang konsisten (ya/tidak)",
+     "Menjelaskan aturan arah bukaan katup untuk galat positif dan galat negatif secara benar (ya/tidak)",
+     "Merancang satu pengujian gangguan nyata beserta indikator keberhasilan lup tertutup (ya/tidak)"
+    ]
+   },
+   "e": "Rancangan lup tertutup lengkap memuat sasaran, pengukuran, aturan koreksi bertanda benar, dan prosedur verifikasi gangguan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kendali PID diskret",
+   "q": "Singkatan PID dalam sistem kontrol merujuk pada tiga komponen: proporsional, integral, dan derivatif.",
+   "a": "B",
+   "e": "Ketiga suku tersebut masing-masing bekerja pada galat saat ini (P), akumulasi galat (I), dan laju perubahan galat (D)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kendali PID diskret",
+   "q": "Dalam kendali PID diskret, suku manakah yang besarnya sebanding dengan perubahan galat di antara dua waktu cuplik yang berurutan?",
+   "o": [
+    [
+     "Suku proporsional",
+     "Suku proporsional hanya bergantung pada nilai galat sekarang, bukan selisih terhadap langkah lalu."
+    ],
+    [
+     "Suku integral",
+     "Suku integral menjumlahkan seluruh riwayat galat dari awal sampai langkah sekarang."
+    ],
+    [
+     "Bukaan dasar",
+     "Bukaan dasar bernilai konstan sebagai titik awal kerja aktuator."
+    ],
+    [
+     "Suku derivatif",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Suku derivatif memakai bentuk (e_k − e_{k−1}) / Δt untuk membaca laju perubahan galat."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kendali PID diskret",
+   "q": "Jika galat bernilai konstan 5 °C selama sepuluh detik penuh, kontribusi suku derivatif bernilai besar dan terus membesar.",
+   "a": "S",
+   "e": "Saat galat konstan, selisih e_k − e_{k−1} = 0 sehingga suku derivatif bernilai nol. Yang terus membesar adalah suku integral."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kendali PID diskret",
+   "q": "Mengapa suku integral dibutuhkan pada pengatur suhu oven ketika ada gangguan panas yang keluar melalui dinding?",
+   "o": [
+    [
+     "Agar pemanas bergetar cepat di sekitar suhu target sepanjang hari",
+     "Getaran cepat justru tidak diinginkan karena mempercepat keausan dan merusak hasil panggang."
+    ],
+    [
+     "Agar daya koreksi tetap bertahan ketika galat sudah mendekati nol",
+     ""
+    ],
+    [
+     "Agar suku proporsional tidak perlu dihitung lagi dalam perangkat lunak",
+     "Suku integral bekerja bersama suku proporsional untuk memberi respons cepat dan akurat."
+    ],
+    [
+     "Agar pembacaan sensor berubah dari derajat Celsius menjadi persen",
+     "Satuan bacaan sensor tetap suhu; konversi satuan dilakukan lewat penguatan parameter."
+    ]
+   ],
+   "a": "B",
+   "e": "Tanpa suku I, suhu harus tetap meleset di bawah target agar suku P menghasilkan tambahan daya melawan kebocoran panas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kendali PID diskret",
+   "q": "Apa fungsi utama simbol Δt pada persamaan PID diskret?",
+   "o": [
+    [
+     "Menyatakan selang waktu antar pembacaan sensor",
+     ""
+    ],
+    [
+     "Menyatakan suhu ruang luar sebelum mesin dinyalakan",
+     "Suhu ruang luar merupakan besaran suhu lingkungan, bukan interval waktu."
+    ],
+    [
+     "Menyatakan jumlah total tombol di panel kendali",
+     "Δt adalah besaran waktu dalam detik, bukan cacah perangkat masukan."
+    ],
+    [
+     "Menyatakan batas maksimum bukaan katup dalam persen",
+     "Batas bukaan katup adalah batasan aktuator, berbeda dari periode cuplikan."
+    ]
+   ],
+   "a": "A",
+   "e": "Δt menghubungkan jumlahan diskret dengan luas kurva (∑ e_j Δt) dan selisih diskret dengan laju perubahan ((e_k − e_{k−1})/Δt)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Pengendali proporsional-integral memakai Δt = 1 s, Kp = 1,5, Ki = 0,5, Kd = 0. Saat e_k = 4 °C dan ∑ e_j = 12 °C, berapa persen sinyal kendali u_k?",
+   "a": {
+    "accepted": [
+     "12",
+     "12%",
+     "12,0",
+     "12,0%"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "P = 1,5 × 4 = 6,0%. I = 0,5 × 12 × 1 = 6,0%. Total u_k = 6,0% + 6,0% = 12%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Pada cuplikan Δt = 0,5 s, galat berubah dari e_{k−1} = 9 °C menjadi e_k = 7 °C. Jika Kd = 1,25, berapa persen suku derivatif (sertakan tanda minus bila negatif)?",
+   "a": {
+    "accepted": [
+     "-5",
+     "−5",
+     "-5%",
+     "−5%"
+    ],
+    "numeric": -5,
+    "tolerance": 0
+   },
+   "e": "Laju = (7 − 9) / 0,5 = −4 °C/s. Suku D = 1,25 × (−4) = −5%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Hitung total sinyal PID diskret pada satu langkah dengan Δt = 0,25 s, Kp = 2, Ki = 0,8, Kd = 0,2. Diketahui e_{k−1} = 2 °C, e_k = 6 °C, dan ∑ e_j = 20 °C. Tuliskan angka u_k dalam persen.",
+   "a": {
+    "accepted": [
+     "19,2",
+     "19,2%",
+     "19.2",
+     "19.2%"
+    ],
+    "numeric": 19.2,
+    "tolerance": 0.05
+   },
+   "e": "P = 2 × 6 = 12,0%. I = 0,8 × 20 × 0,25 = 4,0%. D = 0,2 × (6 − 2) / 0,25 = 3,2%. Total u_k = 12,0 + 4,0 + 3,2 = 19,2%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Jika galat tetap e = 3 °C bertahan selama 5 langkah dengan Δt = 0,4 s dan Ki = 2,5, berapa persen nilai suku integral yang terkumpul?",
+   "a": {
+    "accepted": [
+     "15",
+     "15%",
+     "15,0",
+     "15,0%"
+    ],
+    "numeric": 15,
+    "tolerance": 0
+   },
+   "e": "∑ e_j = 5 × 3 = 15 °C. Suku I = 2,5 × 15 × 0,4 = 15%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Pada pengendali P + D (Ki = 0) dengan Δt = 0,5 s, Kp = 3, Kd = 0,4, tercatat e_{k−1} = 8 °C dan e_k = 5 °C. Berapa total sinyal kendali u_k?",
+   "o": [
+    [
+     "17,4%",
+     "Suku derivatif diberi tanda positif (+2,4%) padahal galat menyusut dari 8 ke 5 °C."
+    ],
+    [
+     "15,0%",
+     "Perhitungan berhenti pada suku P saja (3 × 5 = 15%) tanpa menyertakan efek rem dari D."
+    ],
+    [
+     "12,6%",
+     ""
+    ],
+    [
+     "13,8%",
+     "Selisih galat −3 °C tidak dibagi Δt = 0,5 s sehingga D hanya dihitung −1,2% bukan −2,4%."
+    ]
+   ],
+   "a": "C",
+   "e": "P = 3 × 5 = 15,0%. D = 0,4 × (5 − 8) / 0,5 = −2,4%. Total u_k = 15,0 − 2,4 = 12,6%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Sebuah ruang pendingin posyandu memakai pengendali PID diskret: Δt = 1 s, e_1 = 2 °C, e_2 = 2 °C, e_3 = 2 °C, Kp = 1, Ki = 0,5, Kd = 0,6. Berapa sinyal u_3 pada langkah ketiga?",
+   "o": [
+    [
+     "6,2%",
+     "Suku derivatif ikut diberi nilai 1,2% padahal galat langkah kedua dan ketiga sama-sama 2 °C."
+    ],
+    [
+     "5,0%",
+     ""
+    ],
+    [
+     "3,0%",
+     "Hanya menghitung P + satu galat I = 2 + 1 = 3%, lupa menjumlahkan e_1 + e_2 + e_3 = 6 °C."
+    ],
+    [
+     "2,0%",
+     "Suku integral terlewat sehingga hanya menampilkan kontribusi proporsional saja."
+    ]
+   ],
+   "a": "B",
+   "e": "P = 1 × 2 = 2,0%. ∑ e_j = 2 + 2 + 2 = 6 °C, sehingga I = 0,5 × 6 × 1 = 3,0%. D = 0,6 × (2 − 2) / 1 = 0%. Total = 5,0%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Untuk menutup beban tetap sebesar 16% pada saat galat sudah kembali nol (e = 0), berapa akumulasi galat waktu (∑ e_j Δt) yang harus tersimpan bila Ki = 0,8?",
+   "o": [
+    [
+     "20 °C·s",
+     ""
+    ],
+    [
+     "12,8 °C·s",
+     "Angka 12,8 diperoleh dari perkalian 16 × 0,8, kebalikan dari pembagian yang benar."
+    ],
+    [
+     "16 °C·s",
+     "Nilai beban langsung dianggap sama dengan akumulasi galat tanpa dibagi penguatan Ki = 0,8."
+    ],
+    [
+     "0 °C·s",
+     "Jika akumulasi nol, suku I juga nol sehingga tidak ada daya yang menutup beban 16%."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada kondisi mantap e = 0: Ki × ∑ e_j Δt = 16 → ∑ e_j Δt = 16 / 0,8 = 20 °C·s."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kendali PID diskret",
+   "q": "Suatu pengendali merekam P = 7,5%, I = 4,5%, dan D = −3,0% pada detik ke-4. Berapa persen sinyal kendali u total yang dikirim ke aktuator?",
+   "o": [
+    [
+     "15,0%",
+     "Tanda negatif suku derivatif diubah menjadi positif sehingga 7,5 + 4,5 + 3,0 = 15,0%."
+    ],
+    [
+     "12,0%",
+     "Suku derivatif diabaikan dari penjumlahan total sinyal kendali."
+    ],
+    [
+     "6,0%",
+     "Suku integral dikurangkan padahal tandanya positif (+4,5%)."
+    ],
+    [
+     "9,0%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "u = P + I + D = 7,5% + 4,5% + (−3,0%) = 9,0%."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Pilih SEMUA pernyataan yang tepat tentang dampak masing-masing suku PID terhadap bentuk respons kurva.",
+   "o": [
+    [
+     "Mengandalkan suku D saja tanpa P maupun I cukup untuk mengembalikan suhu ke target.",
+     "Begitu suhu berhenti diam pada galat tetap, suku D menjadi nol sehingga sistem tak lagi mendorong."
+    ],
+    [
+     "Menambahkan Kd dapat membantu mengerem laju lonjakan saat galat turun dengan cepat.",
+     ""
+    ],
+    [
+     "Menurunkan Ki dari 0 menjadi negatif selalu membuat sistem stabil tanpa galat mantap.",
+     "Nilai Ki negatif justru membalik arah akumulasi integral sehingga menjauhkan sistem dari target."
+    ],
+    [
+     "Menambah Kp dari nilai sangat kecil mempercepat naiknya respons menuju target.",
+     ""
+    ],
+    [
+     "Menambahkan Ki pada beban tetap dapat menghapus galat mantap hingga mendekati nol.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Kombinasi P, I, dan D saling melengkapi: P memberi dorongan utama, I menghapus selisih menetap, dan D memberi peredaman."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Diberikan data gejala sebuah pengatur kecepatan konveyor UMKM: Kp = 0,3, Ki = 0, Kd = 0, waktu naik sangat lambat (20 s), tidak ada osilasi, dan daya awal motor tampak sangat lemah. Tindakan mana yang benar dan mana yang keliru?",
+   "o": [
+    [
+     "Menurunkan Ki sebagai langkah utama.",
+     "Nilai Ki sudah nol sehingga tidak mungkin diturunkan lagi."
+    ],
+    [
+     "Menaikkan Kp menjadi nilai sedang agar dorongan awal lebih kuat.",
+     ""
+    ],
+    [
+     "Menambahkan Kd sangat besar terlebih dahulu sebagai solusi kecepatan naik.",
+     "Suku D meredam perubahan cepat, bukan mempercepat respons yang sudah sangat lambat."
+    ],
+    [
+     "Memeriksa respons setelah menaikkan Kp sebelum mengubah Kd.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Pada sistem dengan Kp sangat kecil dan tanpa osilasi, penyesuaian pertama yang tepat adalah menaikkan Kp."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Pengering rempah memakai Kp = 2,2, Ki = 0,2, Kd = 0. Respons naik cepat dalam 2,5 s, namun melampaui target hingga 24% lalu berosilasi pelan sebelum tenang. Perubahan tunggal mana yang paling logis dicoba lebih dulu untuk meredam lonjakan?",
+   "o": [
+    [
+     "Memperbesar Kp menjadi 6,0 agar puncak makin tinggi",
+     "Memperbesar Kp justru memperburuk lonjakan dan mendekatkan sistem ke ketidakstabilan."
+    ],
+    [
+     "Mematikan seluruh suku P sehingga hanya tersisa Ki = 0,2",
+     "Tanpa suku P, respons akan menjadi sangat lamban dan kehilangan kendali cepat."
+    ],
+    [
+     "Menambahkan suku Kd secukupnya sebagai pengerem laju suhu",
+     ""
+    ],
+    [
+     "Memperbesar Ki menjadi 3,0 agar akumulasi integral lebih penuh",
+     "Ki tinggi menambah dorongan ke atas sehingga lonjakan dan ayunan lambat makin parah."
+    ]
+   ],
+   "a": "C",
+   "e": "Gejala respons cepat namun bablas tanpa redaman menunjukkan perlunya efek pengereman dari suku derivatif Kd."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Sebuah motor pengaduk memiliki dua catatan gangguan: saat galat turun cepat, D menghasilkan −8%; namun sesudah itu sensor terganggu derau naik-turun cepat sebesar ±0,5 °C tiap 0,1 s. Mengapa suku D murni dapat membuat aktuator bergetar kasar?",
+   "o": [
+    [
+     "Karena suku integral selalu menolak bekerja bila ada derau pada sensor",
+     "Derau acak rata-rata nol cenderung saling meniadakan di suku integral."
+    ],
+    [
+     "Karena derau kecil yang dibagi Δt = 0,1 s menjadi laju yang besar",
+     ""
+    ],
+    [
+     "Karena pembagian oleh 0,1 s membuat nilai suku D menjadi tepat nol",
+     "Membagi dengan 0,1 s sama dengan mengalikan sepuluh sehingga memperbesar pengaruh derau."
+    ],
+    [
+     "Karena suku P berubah menjadi suku D secara otomatis saat ada getaran",
+     "Ketiga suku selalu terhitung terpisah oleh masing-masing rumus dan parameternya."
+    ]
+   ],
+   "a": "B",
+   "e": "Selisih ±0,5 °C per 0,1 s menjadi ±5 °C/s; jika dikali Kd, aktuator akan tersentak naik-turun mengikuti derau."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Bandingkan dua pengendali pada gangguan tetap 10 °C: Uji A (P saja, Kp = 1, Ki = 0) berhenti di 45 °C, Uji B (P + I, Kp = 1, Ki = 0,8) kembali ke 50 °C. Pilih semua pernyataan analisis yang benar.",
+   "o": [
+    [
+     "Pada Uji A, selisih 5 °C diperlukan agar suku P tetap menyuplai tambahan daya +5% melawan gangguan.",
+     ""
+    ],
+    [
+     "Variabel yang dibedakan antara Uji A dan Uji B hanya keberadaan suku integral Ki.",
+     ""
+    ],
+    [
+     "Uji B berhasil karena gangguan dingin dikurangi dari 10 °C menjadi 0 °C.",
+     "Gangguan dingin tetap 10 °C pada kedua pengujian agar perbandingannya adil."
+    ],
+    [
+     "Pada Uji B, ketika y = 50 °C (e = 0), suku I menyuplai penuh +10% untuk menutup gangguan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pada model linear yang sama, hanya penambahan Ki yang membuat sistem sanggup mempertahankan daya kompensasi saat galat nol."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Jika suatu sistem memiliki Kp = 5,5, Ki = 0, Kd = 0 dan mengalami osilasi cepat membesar, tindakan perbaikan yang paling masuk akal adalah menurunkan Ki.",
+   "a": "S",
+   "e": "Karena Ki sudah bernilai nol, ia tidak bisa diturunkan lagi. Osilasi cepat membesar pada pengendali P murni disebabkan oleh Kp yang terlalu besar."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Kendali PID diskret",
+   "q": "Operator boiler mini (model latihan) melaporkan bahwa menaikkan Ki dari 0,3 ke 2,8 membuat suhu sempat jauh di atas target dan berayun lambat berulang-ulang sebelum reda. Mengapa hal ini terjadi?",
+   "o": [
+    [
+     "Penumpukan integral terlalu besar dan baru kosong setelah lama di atas target",
+     ""
+    ],
+    [
+     "Sensor suhu tidak mampu membaca suhu di atas nilai target saat Ki di atas 2",
+     "Batas bacaan sensor bergantung pada perangkat keras sensor, bukan nilai konstanta Ki."
+    ],
+    [
+     "Suku proporsional otomatis berubah tanda menjadi negatif ketika Ki diperbesar",
+     "Tanda suku P tetap bergantung pada e = r − y, terpisah dari besaran Ki."
+    ],
+    [
+     "Suku derivatif memaksa aktuator menambah daya setiap kali suhu turun kembali",
+     "Suku derivatif justru bekerja berdasarkan laju perubahan galat untuk meredam, bukan mengunci ayunan."
+    ]
+   ],
+   "a": "A",
+   "e": "Gejala ini dikenal sebagai efek penumpukan berlebih (integral windup) akibat penguatan integral yang terlalu agresif."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kendali PID diskret",
+   "q": "Seorang teknisi mengevaluasi rancangan pengendali PID untuk tungku pembakaran keramik sekolah. Pilih semua prinsip penyetelan berurutan yang bijak.",
+   "o": [
+    [
+     "Mulai dengan suku P kecil-sedang sambil menjaga Ki dan Kd nol untuk melihat kecepatan dasar.",
+     ""
+    ],
+    [
+     "Tambahkan Ki bertahap hanya jika ditemukan galat mantap yang menetap terhadap beban.",
+     ""
+    ],
+    [
+     "Langsung menyetel Kp, Ki, dan Kd pada nilai maksimum lalu menurunkan bila komponen berasap.",
+     "Langkah tersebut membahayakan peralatan dan melanggar prosedur uji aman."
+    ],
+    [
+     "Tambahkan Kd secukupnya untuk meredam lewat target berlebih, sambil memantau pengaruh derau sensor.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Penyetelan bertahap dan terukur memudahkan identifikasi sumber gejala dibanding mengubah semua parameter secara ekstrem."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kendali PID diskret",
+   "q": "Sebuah mesin pengering biji kopi koperasi memakai kendali PID diskret dengan Δt = 0,2 s, Kp = 2,0, Ki = 0,5, Kd = 0,4. Pada dua cuplikan terakhir tercatat suhu 55 °C lalu 58 °C menuju target 62 °C, dengan jumlah kumulatif galat ∑ e_j = 30 °C. Hitung lengkap suku P, I, D, dan sinyal u_k, lalu tafsirkan mengapa suku D bertanda negatif.",
+   "a": {
+    "model_answer": "Galat sebelumnya e_{k−1} = 62 − 55 = 7 °C; galat sekarang e_k = 62 − 58 = 4 °C. Suku P = 2,0 × 4 = 8,0%. Suku I = 0,5 × 30 × 0,2 = 3,0%. Suku D = 0,4 × (4 − 7) / 0,2 = 0,4 × (−15) = −6,0%. Sinyal total u_k = 8,0 + 3,0 − 6,0 = 5,0%. Suku D bertanda negatif karena suhu naik cepat mendekati target sehingga galat menyusut 3 °C dalam 0,2 s; tanda negatif berfungsi mengerem pemanas agar suhu tidak melonjak jauh melewati 62 °C.",
+    "rubric": [
+     "Menghitung e_{k−1} = 7 °C dan e_k = 4 °C secara benar (ya/tidak)",
+     "Menghitung P = 8,0% dan I = 3,0% lengkap dengan faktor Δt = 0,2 s (ya/tidak)",
+     "Menghitung D = −6,0% dan total u_k = 5,0% secara benar (ya/tidak)",
+     "Menjelaskan fungsi pengereman dari tanda negatif suku D saat suhu cepat mendekati target (ya/tidak)"
+    ]
+   },
+   "e": "Perhitungan lengkap PID diskret memadukan keadaan sekarang (P), riwayat (I), dan laju pendekatan (D)."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kendali PID diskret",
+   "q": "Bandingkan keunggulan dan kelemahan antara kendali P saja dengan kendali P + I pada ruang inkubator vaksin posyandu yang pintunya sering dibuka-tutup sepanjang hari. Sertakan penjelasan satu risiko bila nilai Ki dipasang terlalu besar.",
+   "a": {
+    "model_answer": "Kendali P saja sederhana dan cepat merespons, tetapi selalu menyisakan galat mantap saat beban pendingin atau kebocoran panas berubah tetap sehingga suhu sulit tepat di target. Kendali P + I sanggup menghapus galat mantap karena suku integral menyimpan akumulasi galat hingga menutup beban. Kelemahannya, bila Ki dipasang terlalu besar, saat pintu lama terbuka galat positif menumpuk berlebihan (windup) sehingga sesudah pintu ditutup suhu bisa melonjak jauh di atas target dan berayun lambat lama.",
+    "rubric": [
+     "Menyebut keunggulan P (sederhana/respons cepat) dan kelemahan utamanya (menyisakan galat mantap) (ya/tidak)",
+     "Menyebut keunggulan P + I (mampu menghapus galat mantap pada beban tetap) (ya/tidak)",
+     "Mengaitkan dengan konteks inkubator vaksin posyandu yang pintunya sering dibuka-tutup (ya/tidak)",
+     "Menjelaskan risiko penumpukan integral / ayunan lambat / lonjakan saat Ki terlalu besar (ya/tidak)"
+    ]
+   },
+   "e": "Evaluasi P vs P + I mempertimbangkan ketepatan suhu sekaligus risiko penumpukan integral pada gangguan nyata."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Kendali PID diskret",
+   "q": "Rumuskan panduan diagnosis singkat (empat aturan keputusan) bagi siswa magang untuk memperbaiki kurva suhu pengering ikan berdasarkan gejala: (a) sangat lamban, (b) galat mantap menetap, (c) melonjak cepat lalu meredam pelan, dan (d) berayun lambat lama karena akumulasi integral. Cantumkan parameter mana yang diubah di tiap aturan.",
+   "a": {
+    "model_answer": "Aturan (a) Bila kurva merayap sangat lamban tanpa osilasi (Kp kecil), naikkan Kp secara bertahap untuk memperkuat dorongan awal. Aturan (b) Bila kurva cepat tetapi berhenti menetap dengan selisih dari target (galat mantap), tambahkan atau naikkan Ki agar akumulasi galat menutup beban. Aturan (c) Bila kurva melesat melewati target saat galat menyusut tajam, tambahkan atau naikkan Kd sebagai peredam laju. Aturan (d) Bila kurva berayun lambat bolak-balik akibat tumpukan integral yang berlebih (dengan Kp sedang dan Kd aktif), turunkan Ki agar akumulasi lebih terkendali.",
+    "rubric": [
+     "Memasangkan gejala sangat lamban dengan menaikkan Kp disertai alasan singkat (ya/tidak)",
+     "Memasangkan gejala galat mantap menetap dengan menambah/menaikkan Ki disertai alasan (ya/tidak)",
+     "Memasangkan gejala melonjak cepat dengan menambah/menaikkan Kd sebagai pengerem (ya/tidak)",
+     "Memasangkan gejala ayunan lambat akumulasi integral dengan menurunkan Ki (ya/tidak)"
+    ]
+   },
+   "e": "Panduan diagnosis terstruktur membantu teknisi menentukan satu perubahan parameter sesuai gejala kurva."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Osilasi adalah gerak naik-turun keluaran secara berulang di sekitar nilai target.",
+   "a": "B",
+   "e": "Osilasi dapat bersifat teredam (stabil), menetap, atau makin membesar (tidak stabil)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Pada kurva respons langkah menuju target 40 °C, istilah apakah yang menyatakan persentase lonjakan tertinggi di atas 40 °C?",
+   "o": [
+    [
+     "Waktu mantap (settling time)",
+     "Waktu mantap mengukur durasi hingga kurva tenang di dalam pita toleransi, bukan tinggi puncak."
+    ],
+    [
+     "Lewat target (overshoot)",
+     ""
+    ],
+    [
+     "Galat mantap (steady-state error)",
+     "Galat mantap adalah selisih akhir sesudah kurva berhenti berubah."
+    ],
+    [
+     "Selang cuplik (sampling time)",
+     "Selang cuplik Δt adalah jeda antar pembacaan sensor diskret."
+    ]
+   ],
+   "a": "B",
+   "e": "Lewat target dihitung sebagai (y_maks − r) / r × 100% ketika mulai dari nol."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Waktu pertama kali kurva menyentuh tepat garis target selalu sama dengan waktu mantap sistem.",
+   "a": "S",
+   "e": "Jika sesudah menyentuh target kurva terus melompat keluar pita toleransi ±2%, sistem belum dianggap mantap."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Sebuah sistem dinyatakan tidak stabil apabila ...",
+   "o": [
+    [
+     "Nilai akhirnya berhenti tepat di garis target tanpa pernah melonjak",
+     "Berhenti tepat di target tanpa lonjakan adalah contoh respons stabil yang sangat baik."
+    ],
+    [
+     "Suhu sempat naik 1% di atas target lalu tenang dalam waktu 2 detik",
+     "Lonjakan kecil yang meredam cepat merupakan sifat sistem stabil teredam baik."
+    ],
+    [
+     "Amplitudo osilasi keluarannya terus membesar tak terkendali seiring waktu",
+     ""
+    ],
+    [
+     "Waktu cuplik sensor menggunakan bilangan desimal seperti 0,2 s",
+     "Cuplikan 0,2 s lazim dipakai dan tidak otomatis menyebabkan ketidakstabilan."
+    ]
+   ],
+   "a": "C",
+   "e": "Ketidakstabilan ditandai oleh keluaran yang menjauh atau berayun makin membesar tanpa meredam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Mengapa angka penyetelan PID dari simulasi sekolah tidak boleh langsung disalin tanpa penyesuaian ke mesin pemanas pabrik?",
+   "o": [
+    [
+     "Karena tunda waktu, batas daya, dan risiko tiap mesin berbeda",
+     ""
+    ],
+    [
+     "Karena rumus matematika PID tidak berlaku di luar ruang kelas",
+     "Konsep PID justru fondasi utama kontrol industri, namun parameter harus menyesuaikan plant aslinya."
+    ],
+    [
+     "Karena semua pabrik hanya memakai kontrol nyala-mati tanpa sensor",
+     "Banyak proses industri menggunakan kendali PID maupun pengendali canggih tertutup."
+    ],
+    [
+     "Karena komputer pabrik tidak dapat menerima nilai parameter pecahan",
+     "Pengendali digital industri modern mendukung angka desimal dengan presisi tinggi."
+    ]
+   ],
+   "a": "A",
+   "e": "Model diskret latihan menyederhanakan banyak efek nyata seperti saturasi aktuator, derau sensor, dan keamanan termal."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Respons kenaikan suhu terhadap target r = 80 °C (mulai dari 0 °C) memuncak di 86 °C lalu tenang. Berapa persen lewat target (overshoot)?",
+   "a": {
+    "accepted": [
+     "7,5",
+     "7,5%",
+     "7.5",
+     "7.5%"
+    ],
+    "numeric": 7.5,
+    "tolerance": 0.05
+   },
+   "e": "OS = (86 − 80) / 80 × 100% = 6 / 80 × 100% = 7,5%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Target sistem adalah 100 °C dengan pita mantap ±2%. Berapa derajat Celsius batas bawah pita mantap tersebut?",
+   "a": {
+    "accepted": [
+     "98",
+     "98 °C"
+    ],
+    "numeric": 98,
+    "tolerance": 0
+   },
+   "e": "2% dari 100 °C = 2 °C. Batas bawah = 100 − 2 = 98 °C."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Pada target 40 °C, respons berakhir tenang pada suhu 38,8 °C. Berapa derajat Celsius besar galat mantap akhirnya (nilai mutlak)?",
+   "a": {
+    "accepted": [
+     "1,2",
+     "1,2 °C",
+     "1.2",
+     "1.2 °C"
+    ],
+    "numeric": 1.2,
+    "tolerance": 0.05
+   },
+   "e": "e_ss = |40 − 38,8| = 1,2 °C."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Sebuah pemanas mulai dari suhu awal y₀ = 20 °C menuju target r = 70 °C (langkah Δr = 50 °C) dan memuncak di 74 °C. Berapa persen lewat target relatif terhadap besar langkah?",
+   "a": {
+    "accepted": [
+     "8",
+     "8%"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "OS = (74 − 70) / (70 − 20) × 100% = 4 / 50 × 100% = 8%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Target suatu model adalah 50 °C dengan pita toleransi ±2% (49–51 °C). Jika kurva memuncak 53 °C pada t = 2 s, turun ke 48 °C pada t = 4 s, lalu sejak t = 6,2 s terus bertahan antara 49,4 °C dan 50,5 °C, berapakah waktu mantapnya?",
+   "o": [
+    [
+     "2,0 s",
+     "Pada t = 2,0 s suhu berada di puncak 53 °C, masih jauh di luar pita 49–51 °C."
+    ],
+    [
+     "4,0 s",
+     "Pada t = 4,0 s suhu jatuh ke 48 °C sehingga masih di luar batas bawah 49 °C."
+    ],
+    [
+     "0 s",
+     "Sistem belum berada di dalam pita mantap pada awal pengujian."
+    ],
+    [
+     "6,2 s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Waktu mantap adalah waktu paling awal sejak itu seluruh nilai kurva tidak pernah keluar lagi dari pita 49–51 °C, yaitu 6,2 s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Hitung penguatan statik (DC gain) dari plant diskret y_k = 1,5 y_{k−1} − 0,6 y_{k−2} + 0,1 u_{k−2} saat keadaan mantap (y_k = y_{k−1} = y_{k−2} = y dan u tetap).",
+   "o": [
+    [
+     "0,1",
+     "Koefisien masukan 0,1 dipakai langsung tanpa dibagi (1 − 1,5 + 0,6)."
+    ],
+    [
+     "10",
+     "Pembagian terbalik menjadi (1 − 1,5 + 0,6) terlewat satu nol desimal."
+    ],
+    [
+     "0,5",
+     "Penjumlahan koefisien (1,5 − 0,6) salah dikurangkan dari 1 sehingga penyebut dianggap 0,2."
+    ],
+    [
+     "1,0",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada keadaan mantap: y(1 − 1,5 + 0,6) = 0,1 u → 0,1 y = 0,1 u → y/u = 0,1 / 0,1 = 1,0."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Untuk target 60 °C, berapakah rentang suhu pita mantap ±2%?",
+   "o": [
+    [
+     "58,0 °C sampai 62,0 °C",
+     "Angka ±2 °C langsung dipakai sebagai suhu, lupa menghitung 2% dari 60 °C = 1,2 °C."
+    ],
+    [
+     "59,4 °C sampai 60,6 °C",
+     "Toleransi yang dipakai adalah ±1% (0,6 °C), bukan ±2% (1,2 °C)."
+    ],
+    [
+     "58,8 °C sampai 61,2 °C",
+     ""
+    ],
+    [
+     "57,0 °C sampai 63,0 °C",
+     "Toleransi yang dipakai adalah ±5% (3,0 °C), terlalu lebar dari syarat ±2%."
+    ]
+   ],
+   "a": "C",
+   "e": "2% × 60 °C = 1,2 °C, sehingga rentang pita mantap = 60 − 1,2 sampai 60 + 1,2 = 58,8 °C sampai 61,2 °C."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Sebuah pengujian menghasilkan lewat target 0%, galat mantap 0,1 °C, dan waktu mantap 4,4 s. Jika syarat rancangannya: OS paling banyak 5%, t_s paling lama 3,6 s, dan e_ss paling banyak 0,2 °C, bagaimana status kelulusannya?",
+   "o": [
+    [
+     "Gagal karena waktu mantap 4,4 s melebihi batas 3,6 s",
+     ""
+    ],
+    [
+     "Lulus karena lewat target dan galat mantap sudah sangat kecil",
+     "Semua syarat harus dipenuhi serentak; kegagalan satu batas tetap membuat rancangan gagal."
+    ],
+    [
+     "Gagal karena lewat target 0% tidak memenuhi syarat paling banyak 5%",
+     "Nilai 0% jelas berada di bawah batas maksimum 5% sehingga justru memenuhi syarat."
+    ],
+    [
+     "Gagal karena galat mantap 0,1 °C melebihi batas 0,2 °C",
+     "Nilai 0,1 °C masih lebih kecil daripada batas 0,2 °C sehingga memenuhi syarat."
+    ]
+   ],
+   "a": "A",
+   "e": "Rancangan hanya melanggar syarat waktu mantap (4,4 s melebihi 3,6 s)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Amati empat hasil simulasi Misi III (target 50 °C, batas: stabil, OS paling banyak 5%, t_s paling lama 3,6 s, e_ss paling banyak 0,2 °C): (1) Kp=0,2 Ki=0 Kd=0 → e_ss=41,67 °C; (2) Kp=1,2 Ki=0,9 Kd=1,0 → OS=1,8%, t_s=3,0 s, e_ss=0 °C; (3) Kp=1,2 Ki=1,5 Kd=1,0 → OS=12,0%, t_s=5,2 s; (4) Kp=2,6 Ki=1,5 Kd=1,8 → OS=23,7%, e_ss=3,33 °C. Manakah pernyataan yang benar?",
+   "o": [
+    [
+     "Kombinasi (1) gagal karena tidak memiliki suku integral dan penguatan Kp terlalu lemah.",
+     ""
+    ],
+    [
+     "Kombinasi (4) unggul karena seluruh parameter bernilai maksimum.",
+     "Nilai maksimum pada (4) justru menghasilkan lewat target 23,7% dan galat akhir 3,33 °C."
+    ],
+    [
+     "Kombinasi (3) menunjukkan bahwa Ki yang terlalu besar dapat menaikkan lewat target sekaligus memperlama waktu mantap.",
+     ""
+    ],
+    [
+     "Hanya kombinasi (2) yang lulus seluruh batas rancangan secara bersamaan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Penyetelan optimal dicapai pada titik keseimbangan, bukan di ujung minimum atau ujung maksimum."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Dalam Uji A (Kp = 0,8) dan Uji B (Kp = 4,0) pada plant orde-2 berjeda satu langkah (Ki = 0,6, Kd = 0), mengapa tunda waktu satu langkah membuat sistem rentan tidak stabil saat Kp besar?",
+   "o": [
+    [
+     "Tiap dorongan berlebih memperbesar puncak ayunan siklus berikutnya.",
+     ""
+    ],
+    [
+     "Tunda waktu otomatis mematikan seluruh perhitungan matematis galat.",
+     "Galat tetap dihitung di tiap langkah; masalahnya adalah keterlambatan efek aksi terhadap keluaran."
+    ],
+    [
+     "Penguatan kecil memberi waktu lebih lega bagi sistem meredam tanpa memicu ayunan liar.",
+     ""
+    ],
+    [
+     "Koreksi besar baru masuk ke keluaran setelah keadaan suhu sudah terlanjur berbalik arah.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Jeda waktu menggeser fase respons sehingga koreksi yang terlalu kuat justru mendorong ayunan makin membesar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Bandingkan dua kurva respons suhu target 50 °C: Kurva M mencapai 49 °C dalam 1,5 s, memuncak 58 °C, lalu tenang pada t = 7,0 s; Kurva N mencapai 49 °C dalam 2,6 s, memuncak 50,8 °C, lalu tenang pada t = 3,0 s. Jika alat ini digunakan untuk inkubator mikrobiologi yang peka panas berlebih, mana pilihan terbaik?",
+   "o": [
+    [
+     "Kurva M karena paling cepat menyentuh 49 °C pada detik 1,5",
+     "Puncak 58 °C (lewat target 16%) berbahaya bagi mikroba peka panas dan waktu tenangnya 7,0 s."
+    ],
+    [
+     "Kurva N karena lewat target 1,6% dan waktu mantap hanya 3,0 s",
+     ""
+    ],
+    [
+     "Kurva M karena memiliki lewat target lebih tinggi dari Kurva N",
+     "Untuk proses peka panas, lonjakan besar di atas target justru merusak sampel."
+    ],
+    [
+     "Keduanya sama baik karena nilai akhirnya sama-sama 50 °C",
+     "Perbedaan puncak 7,2 °C dan waktu mantap 4,0 s sangat memengaruhi mutu inkubasi."
+    ]
+   ],
+   "a": "B",
+   "e": "Waktu naik cepat tidak berarti kualitas kontrol lebih baik jika menimbulkan lonjakan besar dan waktu mantap panjang."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Pada Misi III, mengubah parameter dari (1,2; 0,9; 1,0) menjadi (1,2; 0,6; 1,0) memperpanjang waktu mantap dari 3,0 s menjadi 7,2 s. Apa penyebab fisis paling tepat?",
+   "o": [
+    [
+     "Penurunan Ki membuat plant berubah menjadi tidak stabil dan berosilasi liar",
+     "Pada (1,2; 0,6; 1,0), lewat target justru 0,0% sehingga tidak berosilasi liar."
+    ],
+    [
+     "Penguatan derivatif Kd = 1,0 berubah tanda menjadi positif",
+     "Nilai Kd tetap 1,0 dan tetap bekerja sebagai peredam laju."
+    ],
+    [
+     "Batas pita mantap otomatis menyempit menjadi ±0,1%",
+     "Pita mantap pengujian tetap ±2% (49–51 °C) pada semua kombinasi."
+    ],
+    [
+     "Penurunan Ki memperlambat akumulasi sinyal menuju pita 49–51 °C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Dengan Ki lebih kecil, sisa selisih di bawah 49 °C membutuhkan waktu jauh lebih lama untuk dikikis oleh suku integral."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Pilih semua hal yang WAJIB diperhatikan sebelum membandingkan kinerja dua setelan PID.",
+   "o": [
+    [
+     "Besar target dan nilai awal keduanya harus identik.",
+     ""
+    ],
+    [
+     "Selang cuplik Δt dan gangguan beban harus diuji pada kondisi yang setara.",
+     ""
+    ],
+    [
+     "Pita toleransi waktu mantap (misal ±2%) harus ditetapkan sama.",
+     ""
+    ],
+    [
+     "Kurva setelan pertama diuji 5 detik sementara kurva kedua 60 detik tanpa memperhatikan keadaan akhir.",
+     "Durasi pengamatan yang tidak setara membuat perbandingan waktu mantap dan galat mantap menjadi tidak adil."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Uji banding yang adil mensyaratkan kondisi awal, target, beban, dan definisi metrik yang konsisten."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Pada penyetelan PID, memperbesar parameter Kd dari 1,0 ke 1,8 selalu menjamin waktu mantap menjadi lebih cepat.",
+   "a": "S",
+   "e": "Pada Misi III, (1,2; 0,9; 1,8) justru menaikkan lewat target dari 1,8% ke 8,9% dan memperlama waktu mantap dari 3,0 s ke 8,8 s akibat redaman berlebih."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Sebuah bengkel pengolahan coklat UMKM meminta waktu mantap sangat cepat (kurang dari 3,6 s) dan melarang suhu melewati batas 52 °C untuk target 50 °C (lewat target paling banyak 4%). Kombinasi mana dari data berikut yang layak disetujui?",
+   "o": [
+    [
+     "Setelan dengan lewat target 7,2%, waktu mantap 7,0 s, dan galat mantap 0,01 °C",
+     "Setelan ini melanggar kedua syarat: lewat target melebihi 4% dan waktu mantap melebihi 3,6 s."
+    ],
+    [
+     "Setelan dengan lewat target 0,0%, waktu mantap 4,2 s, dan galat mantap 0,0 °C",
+     "Walau tidak melonjak, waktu mantap 4,2 s belum memenuhi target kurang dari 3,6 s."
+    ],
+    [
+     "Setelan dengan lewat target 1,8%, waktu mantap 3,0 s, dan galat mantap 0,0 °C",
+     ""
+    ],
+    [
+     "Setelan dengan lewat target 12,0%, waktu mantap 5,2 s, dan galat mantap 0,0 °C",
+     "Kedua batas (4% dan 3,6 s) sama-sama dilanggar oleh setelan ini."
+    ]
+   ],
+   "a": "C",
+   "e": "Hanya setelan pertama (OS = 1,8%, t_s = 3,0 s, e_ss = 0,0 °C) yang mematuhi seluruh batas mutu coklat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Evaluasi tabel respons berikut pada suatu plant pemanas latihan (target 50 °C): Setelan P mencapai OS = 0%, t_s = 8,2 s, e_ss = 0,05 °C; Setelan Q mencapai OS = 1,8%, t_s = 3,0 s, e_ss = 0 °C; Setelan R mencapai OS = 207%, tidak pernah mantap. Pilih semua kesimpulan yang valid.",
+   "o": [
+    [
+     "Setelan Q memberikan keseimbangan kecepatan, ketepatan, dan redaman paling baik.",
+     ""
+    ],
+    [
+     "Setelan P stabil tetapi lambat dibanding Setelan Q.",
+     ""
+    ],
+    [
+     "Setelan R tidak boleh digunakan karena berosilasi liar dan membahayakan sistem.",
+     ""
+    ],
+    [
+     "Setelan R lebih akurat daripada Setelan P karena puncaknya jauh di atas 50 °C.",
+     "Melewati target sebesar 207% dan gagal mantap menunjukkan ketidakstabilan parah, bukan akurasi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pengujian kinerja memisahkan setelan stabil-lambat, stabil-optimal, dan tidak stabil."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Sebuah oven pengering batik sekolah memakai target 50 °C dengan pita mantap ±2%. Hasil uji menunjukkan kurva naik ke 56 °C pada t = 2 s, turun ke 46 °C pada t = 4 s, naik ke 52 °C pada t = 6 s, lalu bertahan di 49,6–50,4 °C sejak t = 8,5 s hingga t = 16 s. Hitung lewat target dan tentukan waktu mantapnya, lalu nilai apakah setelan cocok bila kain batik akan rusak di atas 53 °C.",
+   "a": {
+    "model_answer": "Lewat target: OS = (56 − 50) / 50 × 100% = 6 / 50 × 100% = 12%. Pita mantap ±2% adalah 49 °C sampai 51 °C. Waktu mantap adalah 8,5 s karena sebelumnya suhu masih mencapai 52 °C (di luar pita). Setelan ini TIDAK cocok karena puncak suhu 56 °C melampaui batas aman kain batik 53 °C (kelebihan 3 °C) sehingga berisiko merusak malam dan warna batik; perlu penambahan redaman (Kd) atau pengurangan Kp/Ki.",
+    "rubric": [
+     "Menghitung lewat target OS = 12% secara benar (ya/tidak)",
+     "Menentukan pita mantap 49–51 °C dan waktu mantap t_s = 8,5 s secara benar (ya/tidak)",
+     "Menyimpulkan setelan tidak cocok karena puncak 56 °C melebihi batas aman 53 °C (ya/tidak)",
+     "Mengusulkan langkah perbaikan penyetelan yang relevan (mis. tambah Kd atau turunkan Kp/Ki) (ya/tidak)"
+    ]
+   },
+   "e": "Analisis kurva menghubungkan metrik teknis (OS, t_s) langsung dengan batas keselamatan proses nyata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Jelaskan mengapa pada plant orde-2 berjeda satu langkah, menaikkan Kp lima kali lipat dari 0,8 ke 4,0 (dengan Ki = 0,6 dan Kd = 0 tetap) justru menghancurkan kestabilan. Hubungkan penjelasanmu dengan risiko nyata jika hal ini dicoba pada motor atau pemanas di bengkel SMK.",
+   "a": {
+    "model_answer": "Saat Kp dinaikkan drastis ke 4,0, pengendali memerintahkan koreksi yang sangat besar terhadap galat. Karena adanya tunda waktu satu langkah pada plant, efek koreksi besar tersebut baru muncul ketika keluaran sudah telanjur berubah arah, sehingga mendorong ayunan makin tinggi ke sisi berlawanan dari satu siklus ke siklus berikutnya (osilasi membesar liar). Di bengkel SMK, perilaku ini dapat merusak motor, memicu panas berlebih, membuat relai aus cepat, atau menimbulkan bahaya bagi operator.",
+    "rubric": [
+     "Menjelaskan peran koreksi terlalu besar akibat Kp = 4,0 (ya/tidak)",
+     "Menghubungkan dengan tunda waktu satu langkah yang membuat aksi terlambat/berlawanan fase (ya/tidak)",
+     "Mendeskripsikan munculnya osilasi membesar (tidak stabil) (ya/tidak)",
+     "Menyebutkan minimal satu risiko nyata pada peralatan bengkel SMK atau keselamatan operator (ya/tidak)"
+    ]
+   },
+   "e": "Tunda waktu dan penguatan tinggi merupakan penyebab klasik ketidakstabilan pada sistem kontrol umpan balik."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Kestabilan dan penyetelan",
+   "q": "Rancang sebuah prosedur pengujian dan penerimaan (empat langkah terukur) untuk memilih parameter Kp, Ki, dan Kd pada inkubator telur model latihan (target 38 °C, mulai dari 0 °C atau suhu ruang 26 °C, bebas listrik PLN). Tentukan sendiri batas numerik lewat target, waktu mantap, dan galat mantap yang masuk akal untuk telur, serta sertakan satu alasan keselamatan mengapa pengujian dimulai dari simulasi.",
+   "a": {
+    "model_answer": "Langkah 1: Tetapkan syarat penerimaan telur: stabil tanpa osilasi membesar, lewat target paling banyak 3% (maksimal selisih +1 °C pada rentang 26–38 °C agar embrio tidak kepanasan), waktu mantap (pita ±2% dari langkah Δr = 12 °C atau ±0,24 °C) paling lama 10 s pada model dipercepat, dan galat mantap paling banyak 0,2 °C. Langkah 2: Uji dahulu di simulasi diskret dengan kondisi awal, gangguan pintu dibuka, dan Δt yang tetap. Langkah 3: Setel bertahap (mulai P, lalu I untuk galat mantap, lalu D untuk meredam lonjakan). Langkah 4: Catat OS, t_s, e_ss untuk memilih satu kombinasi optimal. Pengujian dimulai dari simulasi agar kesalahan parameter (misal Kp berlebih atau tanda terbalik) tidak membakar pemanas atau merusak telur sebelum diterapkan aman.",
+    "rubric": [
+     "Menetapkan batas numerik jelas untuk lewat target, waktu mantap, dan galat mantap yang sesuai konteks telur (ya/tidak)",
+     "Menyertakan tahapan uji bertahap P, I, lalu D dengan kondisi uji yang konsisten (ya/tidak)",
+     "Menyertakan uji gangguan (seperti pintu dibuka) atau pencatatan metrik pembanding (ya/tidak)",
+     "Menjelaskan alasan keselamatan memulai dari simulasi sebelum perangkat keras nyata (ya/tidak)"
+    ]
+   },
+   "e": "Perancangan prosedur uji yang baik menetapkan kriteria penerimaan terukur terlebih dahulu dan memprioritaskan keselamatan."
+  }
+ ]
+}

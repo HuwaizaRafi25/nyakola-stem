@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita perlu memahami sel dan DNA sebelum belajar bioteknologi?",
+     "p": [
+      "Sel adalah unit terkecil makhluk hidup yang berisi membran sel, sitoplasma, dan tempat penyimpanan materi genetik (nukleus pada sel eukariota). Di dalam inti itulah DNA menyimpan seluruh instruksi sifat.",
+      "Tanpa memahami bahwa gen adalah potongan DNA yang mengatur protein, konsep rekayasa genetika maupun mutasi akan terasa seperti istilah hafalan belaka."
+     ]
+    },
+    {
+     "h": "Mengapa pasangan basa DNA dan RNA selalu spesifik?",
+     "p": [
+      "Pada heliks ganda DNA, bentuk kimia adenin hanya cocok membentuk ikatan stabil dengan timin, sedangkan guanin hanya cocok dengan sitosin. Ketepatan pasangan ini menjaga resep genetik tidak mudah rusak saat disalin.",
+      "Saat DNA ditranskripsikan menjadi mRNA, timin tidak dipakai dan diganti urasil sehingga pasangan adenin pada DNA cetakan menjadi urasil pada mRNA."
+     ]
+    },
+    {
+     "h": "Mengapa satu asam amino dikode oleh tiga basa (triplet kodon)?",
+     "p": [
+      "Bila satu basa hanya mengode satu asam amino, empat jenis huruf (A, U, G, C) hanya sanggup mewakili 4 asam amino. Bila dua basa digabung, kombinasinya 4 × 4 = 16 kode, masih kurang untuk menyusun sekitar 20 jenis asam amino penyusun protein.",
+      "Dengan tiga basa per kodon, tersedia 4 × 4 × 4 = 64 kode berbeda sehingga seluruh asam amino ditambah kode mulai dan kode henti dapat terwakili."
+     ]
+    },
+    {
+     "h": "Mengapa satu perubahan huruf DNA bisa mengubah bentuk protein?",
+     "p": [
+      "Protein bekerja sesuai bentuk tiga dimensi yang ditentukan oleh urutan asam aminonya. Pergantian satu basa pada DNA dapat mengubah satu triplet kodon mRNA sehingga asam amino yang masuk ikut berganti.",
+      "Contohnya adalah perubahan urutan CTC menjadi CAC pada gen hemoglobin latihan: kodon mRNA bergeser dari GAG (glutamat) menjadi GUG (valin), mengubah sifat protein."
+     ]
+    },
+    {
+     "h": "Mengapa tidak semua mutasi satu basa langsung mengubah sifat?",
+     "p": [
+      "Karena ada 64 kombinasi kodon untuk sekitar 20 asam amino, beberapa kodon berbeda ternyata mengode asam amino yang sama. Fenomena ini disebut sifat degenerat kode genetik.",
+      "Jika mutasi mengubah suatu kodon menjadi kodon sinonim (misalnya CUU menjadi CUA yang sama-sama mengode leusin), rantai protein yang terbentuk tidak berubah."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tuliskan hasil transkripsi mRNA dari untai DNA cetakan CAG-TTA-GCA.",
+     "steps": [
+      "Pasangkan tiap basa dengan aturan C→G, G→C, T→A, A→U.",
+      "CAG menjadi GUC; TTA menjadi AAU; GCA menjadi CGU.",
+      "Gabungkan menjadi pita mRNA: GUC-AAU-CGU."
+     ],
+     "ans": "GUC-AAU-CGU"
+    },
+    {
+     "q": "Sebuah pita mRNA model latihan memiliki panjang 30 basa nitrogen utuh tanpa kodon henti. Berapa jumlah kodon dan asam aminonya?",
+     "steps": [
+      "Satu kodon tersusun dari 3 basa mRNA.",
+      "Jumlah kodon = 30 basa / 3 basa per kodon = 10 kodon.",
+      "Karena belum memotong kodon henti, terbentuk 10 asam amino."
+     ],
+     "ans": "10 kodon"
+    },
+    {
+     "q": "Pada sepotong DNA untai ganda sepanjang 40 basa total, ditemukan 30% basa guanin (G). Hitung jumlah basa timin (T).",
+     "steps": [
+      "Jumlah G = 30% × 40 basa = 12 basa; pasangan C juga 12 basa.",
+      "Sisa A + T = 40 basa - 24 basa = 16 basa.",
+      "Karena jumlah A sama dengan T, maka T = 16 basa / 2 = 8 basa."
+     ],
+     "ans": "8 basa"
+    }
+   ],
+   "life": "Di klinik dan rumah sakit di Indonesia, pemeriksaan genetik sederhana maupun pemahaman tentang kelainan darah bawaan seperti talasemia bertumpu pada konsep dasar DNA, gen, dan protein. Pengetahuan ini juga membantu siswa membedakan kelainan genetik yang diwariskan dari penyakit infeksi yang menular."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa bakteri dipilih sebagai sel inang untuk insulin rekombinan?",
+     "p": [
+      "Bakteri berkembang biak jauh lebih cepat dibanding sel hewan, mudah dibiakkan dalam bioreaktor terkendali, dan memiliki plasmid cincin yang praktis disisipi gen target.",
+      "Karena kode genetik hampir bersifat universal, ribosom bakteri sanggup membaca mRNA gen insulin manusia menjadi urutan asam amino insulin yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa enzim restriksi dan enzim ligase harus bekerja berpasangan?",
+     "p": [
+      "Enzim restriksi bertindak sebagai gunting molekuler yang memotong plasmid dan gen target di urutan basa tertentu sehingga menghasilkan ujung serasi. Namun, ujung yang berdekatan belum terikat kuat secara kimia.",
+      "Enzim ligase bekerja sebagai lem molekuler yang menyambungkan kembali tulang punggung gula-fosfat DNA sehingga cincin plasmid rekombinan menjadi utuh stabil."
+     ]
+    },
+    {
+     "h": "Mengapa urutan perakitan plasmid tidak boleh dibolak-balik?",
+     "p": [
+      "Isolasi bahan awal wajib tuntas sebelum pemotongan dilakukan. Pemotongan harus mendahului penyisipan gen target, dan penyambungan ligase wajib mengunci cincin sebelum tahap transformasi ke bakteri inang.",
+      "Jika tahap transformasi dijalankan mendahului ligase, fragmen DNA mudah lepas dan bakteri tidak menerima plasmid rekombinan fungsional."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah salinan PCR melonjak tajam hanya dalam beberapa siklus?",
+     "p": [
+      "PCR bekerja dengan mekanisme penggandaan ganda setiap siklus (eksponensial), bukan penambahan tetap. Setelah satu siklus, 1 salinan menjadi 2; setelah dua siklus menjadi 4; dan setelah 10 siklus menjadi 1.024 salinan.",
+      "Sifat eksponensial inilah yang membuat PCR sangat peka untuk mendeteksi fragmen DNA dalam jumlah amat kecil di bidang kesehatan maupun forensik."
+     ]
+    },
+    {
+     "h": "Mengapa rekayasa genetika di sekolah cukup dipelajari secara konseptual?",
+     "p": [
+      "Penanganan organisme rekombinan di dunia nyata menuntut ruang steril, peralatan khusus, pembuangan limbah biologis terkontrol, serta izin etik dan keamanan hayati.",
+      "Dengan memahami konsep dan batasnya di kelas, siswa mampu berpikir kritis terhadap berita sains tanpa mencoba tindakan berisiko di luar pengawasan ahli."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung jumlah salinan DNA PCR ideal dari N0 = 2 salinan setelah k = 4 siklus penuh.",
+     "steps": [
+      "Gunakan rumus N = N0 × 2^k.",
+      "2^4 = 2 × 2 × 2 × 2 = 16.",
+      "N = 2 × 16 = 32 salinan DNA."
+     ],
+     "ans": "32 salinan"
+    },
+    {
+     "q": "Sebuah reaksi PCR ideal berawal dari 1 salinan DNA dan menghasilkan 256 salinan. Berapa siklus yang telah berlangsung?",
+     "steps": [
+      "Cari nilai k sehingga 2^k = 256.",
+      "Hitung kelipatan dua: 32 (k=5), 64 (k=6), 128 (k=7), 256 (k=8).",
+      "Jumlah siklus yang telah berjalan adalah 8 siklus."
+     ],
+     "ans": "8 siklus"
+    },
+    {
+     "q": "Sebuah sampel berawal dari N0 = 3 salinan. Berapa tambahan salinan yang muncul antara akhir siklus ke-3 dan akhir siklus ke-5?",
+     "steps": [
+      "Akhir siklus ke-3: N = 3 × 2^3 = 3 × 8 = 24 salinan.",
+      "Akhir siklus ke-5: N = 3 × 2^5 = 3 × 32 = 96 salinan.",
+      "Tambahan salinan = 96 - 24 = 72 salinan."
+     ],
+     "ans": "72 salinan"
+    }
+   ],
+   "life": "Di Indonesia, fasilitas medis modern memanfaatkan konsep DNA rekombinan untuk memproduksi vaksin rekombinan dan insulin bagi pasien diabetes, sedangkan balai kesehatan memakai prinsip PCR untuk mendeteksi materi genetik patogen dengan cepat dan akurat."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa bioteknologi konvensional tetap penting di samping bioteknologi modern?",
+     "p": [
+      "Produk konvensional seperti tempe, oncom, kecap, yoghurt, dan tapai murah dibuat, ramah bagi usaha kecil, dan sudah terbukti aman selama ratusan tahun.",
+      "Bioteknologi modern melengkapi kebutuhan khusus yang tidak bisa dicapai fermentasi biasa, misalnya produksi insulin manusia murni atau perakitan vaksin rekombinan."
+     ]
+    },
+    {
+     "h": "Mengapa ketersediaan oksigen mengubah hasil fermentasi ragi?",
+     "p": [
+      "Ragi mampu hidup baik dengan maupun tanpa oksigen. Saat wadah ditutup rapat (anaerob), ragi menempuh fermentasi alkohol yang menghasilkan etanol tinggi dan gas karbon dioksida.",
+      "Saat wadah terbuka (aerob), ragi memilih respirasi aerob karena energi per molekul glukosa jauh lebih besar sehingga biomassa ragi melonjak sementara etanol turun drastis."
+     ]
+    },
+    {
+     "h": "Mengapa rendemen nyata hampir selalu kurang dari 100%?",
+     "p": [
+      "Sebagian gula pada substrat tidak semuanya berubah menjadi produk akhir etanol. Sebagian digunakan mikroba untuk tumbuh membelah diri, sebagian menjadi senyawa samping, dan sebagian kecil hilang saat penyaringan atau penguapan.",
+      "Dengan memantau rendemen nyata dibanding target teoretis, pengrajin atau industri dapat memperbaiki kebersihan, suhu, serta kerapatan tutup wadah."
+     ]
+    },
+    {
+     "h": "Mengapa uji keamanan hayati wajib mendahului pelepasan produk modern?",
+     "p": [
+      "Perubahan sifat genetik berpotensi menimbulkan alergen baru atau mengganggu keseimbangan organisme lain bila dilepas ke lingkungan terbuka tanpa pengawasan.",
+      "Pengujian bertahap di fasilitas tertutup lalu izin resmi pemerintah memastikan manfaat produk jauh lebih besar daripada risikonya."
+     ]
+    },
+    {
+     "h": "Mengapa transparansi label dan keadilan akses termasuk bagian dari sains yang baik?",
+     "p": [
+      "Keputusan publik terhadap teknologi tidak berhenti pada pertanyaan \"bisa dibuat atau tidak\", melainkan juga \"apakah aman, adil bagi petani dan pasien, serta jelas informasinya\".",
+      "Label yang jujur melindungi hak konsumen untuk memilih, sedangkan akses harga yang adil memastikan kemajuan riset dirasakan luas oleh masyarakat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Fermentasi bioetanol menghasilkan 63 g etanol nyata dari nilai teoretis 90 g. Hitung rendemennya.",
+     "steps": [
+      "Rendemen = (massa nyata / massa teoretis) × 100%.",
+      "(63 g / 90 g) × 100% = 0,70 × 100%.",
+      "Rendemen proses tersebut adalah 70%."
+     ],
+     "ans": "70%"
+    },
+    {
+     "q": "Target teoretis sebuah unit fermentasi adalah 160 g produk. Jika rendemen terukur 75%, berapa gram produk nyata yang dihasilkan?",
+     "steps": [
+      "Massa nyata = 75% × 160 g.",
+      "0,75 × 160 g = 120 g.",
+      "Produk nyata yang tertampung sebanyak 120 g."
+     ],
+     "ans": "120 g"
+    },
+    {
+     "q": "Dari bahan baku sama (target teoretis 80 g), Bejana tertutup menghasilkan 64 g etanol dan Bejana terbuka menghasilkan 12 g etanol. Berapa selisih rendemen keduanya?",
+     "steps": [
+      "Rendemen tertutup = (64 g / 80 g) × 100% = 80%.",
+      "Rendemen terbuka = (12 g / 80 g) × 100% = 15%.",
+      "Selisih rendemen = 80% - 15% = 65 poin persen."
+     ],
+     "ans": "65 poin persen"
+    }
+   ],
+   "life": "Indonesia kaya akan warisan bioteknologi konvensional dari Sabang sampai Merauke: tempe di Jawa, dadih susu kerbau di Sumatra Barat, brem di Bali, dan sagu terfermentasi di kawasan timur. Selain itu, pengolahan limbah cair tahu menjadi biogas anaerob di sentra UMKM membantu menghasilkan energi bersih sekaligus menjaga kebersihan sungai."
+  }
+ ]
+}

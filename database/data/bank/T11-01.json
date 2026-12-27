@@ -130,7 +130,7 @@
           ""
         ],
         [
-          "Uji hanya malam hari",
+          "Uji hanya malam hari saat sepi",
           "Tarif global bisa berubah kapan saja, juga pada malam hari. Tes yang bisa diulang harus mengendalikan sendiri masukannya."
         ],
         [
@@ -180,7 +180,7 @@
           "Warna laporan tidak ikut membandingkan nilai. Pikirkan dari mana angka harapannya berasal."
         ],
         [
-          "Masukan pasti nol",
+          "Masukan tes pasti selalu bernilai nol",
           "Masukan apa pun akan lolos, bukan hanya nol. Kedua sisi perbandingan memakai sumber yang sama."
         ]
       ]
@@ -195,7 +195,7 @@
       "e": "Argumen posisi dicocokkan menurut urutan, bukan menurut nama variabel di pemanggilnya.",
       "o": [
         [
-          "Ya, nama harus identik",
+          "Ya, nama harus identik di keduanya",
           "Nama di dalam fungsi berlaku lokal. Pemanggil boleh memakai nama lain, bahkan angka langsung."
         ],
         [
@@ -574,7 +574,7 @@
       "e": "Kartu setelah kecocokan pertama belum diperiksa, padahal sebagian mungkin juga memenuhi syarat.",
       "o": [
         [
-          "Nilai pertama berubah",
+          "Nilai pertama berubah setelah cocok",
           "Menghentikan penelusuran tidak mengubah nilai apa pun. Pikirkan elemen yang belum sempat dilihat."
         ],
         [
@@ -643,7 +643,7 @@
       "e": "Inisialisasi ulang sebelum setiap penelusuran.",
       "o": [
         [
-          "Urutan dibalik",
+          "Urutan daftarnya dibalik",
           "Membalik urutan tidak menambah elemen. Cari sebab yang membuat hasil lama ikut terbawa."
         ],
         [
@@ -805,7 +805,7 @@
       "e": "Filter hanya menyalin elemen yang memenuhi syarat, jadi hasilnya tidak mungkin lebih panjang dari sumber.",
       "o": [
         [
-          "Selalu naik",
+          "Nilainya selalu terurut naik",
           "Hasil mengikuti urutan sumber, yang belum tentu naik. Filter tidak memindahkan elemen."
         ],
         [
@@ -813,7 +813,7 @@
           ""
         ],
         [
-          "Selalu unik",
+          "Setiap nilai hanya muncul sekali",
           "Dua elemen kembar yang memenuhi syarat sama-sama lolos. Filter tidak membuang salinan."
         ],
         [
@@ -1145,7 +1145,7 @@
           "Bila target ada di indeks 1 dan 3, jumlahnya 4, padahal target tidak ada di sana. Simpan satu alamat saja."
         ],
         [
-          "Berhenti saat cocok",
+          "Berhenti begitu nilai pertama cocok",
           "Berhenti saat cocok memberi kemunculan paling awal. Untuk yang terakhir, penelusuran harus berlanjut."
         ]
       ]

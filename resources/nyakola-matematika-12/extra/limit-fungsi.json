@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa limit tidak membaca nilai di titiknya?",
+     "p": [
+      "Bayangkan kamu berjalan menyusuri rel dari kiri dan kanan menuju satu patok. Yang ingin dijawab limit adalah ke ketinggian mana langkahmu mengarah tepat sebelum mencapai patok.",
+      "Walaupun patoknya dicabut atau dipindah ke bawah, arah ketinggian jalanmu tidak berubah."
+     ]
+    },
+    {
+     "h": "Mengapa limit kiri dan kanan harus sama?",
+     "p": [
+      "Agar sebuah pertanyaan \"ke mana ia menuju?\" punya satu jawaban tunggal, kedua arah pendekat harus sepakat pada satu bilangan.",
+      "Bila dari kiri menuju 2 dan dari kanan menuju 4, tidak ada satu ketinggian bersama yang dituju."
+     ]
+    },
+    {
+     "h": "Mengapa tabel saja tidak cukup menjadi bukti?",
+     "p": [
+      "Tabel hanya menampilkan beberapa titik sampel. Bisa saja di antara dua baris tabel yang tampak tenang terdapat lonjakan tajam yang terlewat.",
+      "Karena itu tabel memberi dugaan, sedangkan kepastian datang dari rumus atau alasan aljabar."
+     ]
+    },
+    {
+     "h": "Mengapa limit boleh tercapai?",
+     "p": [
+      "Banyak siswa mengira nilai limit seperti dinding yang tidak boleh disentuh. Padahal untuk fungsi tetap 5 atau fungsi lurus yang mulus, nilai di sekitar titik memang tepat sama dengan limitnya.",
+      "Kata \"menuju\" tidak melarang nilainya sama dengan tujuan itu."
+     ]
+    },
+    {
+     "h": "Mengapa kita perlu belajar limit?",
+     "p": [
+      "Limit adalah jembatan menuju turunan, yaitu cara menghitung laju perubahan sesaat pada benda bergerak atau pertumbuhan ekonomi. Konsepnya juga dekat dengan barisan dan deret yang mendekati suatu angka tetap.",
+      "Tanpa limit, kita hanya bisa menghitung rata-rata pada selang waktu tertentu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Diketahui f(x) = (x² − 36)/(x − 6) untuk x ≠ 6 dan f(6) = 15. Tentukan lim f(x) untuk x → 6.",
+     "steps": [
+      "Faktorkan pembilang: (x − 6)(x + 6)/(x − 6) = x + 6 untuk x ≠ 6.",
+      "Saat x mendekati 6 dari kiri maupun kanan, x + 6 menuju 6 + 6 = 12.",
+      "Nilai f(6) = 15 tidak memengaruhi nilai limitnya."
+     ],
+     "ans": "12"
+    },
+    {
+     "q": "Diketahui fungsi sepotong-sepotong g(x) = 4 − x untuk x < 1 dan g(x) = 2x + 1 untuk x ≥ 1. Berapa limit kiri dan limit kanan di x = 1?",
+     "steps": [
+      "Dari kiri (x < 1): substitusikan x = 1 ke 4 − x, diperoleh 3.",
+      "Dari kanan (x ≥ 1): substitusikan x = 1 ke 2x + 1, diperoleh 3.",
+      "Karena limit kiri dan limit kanan sama-sama 3, limit di x = 1 ada dan bernilai 3."
+     ],
+     "ans": "3"
+    },
+    {
+     "q": "Diketahui h(x) = 5 untuk x < 0 dan h(x) = 5 + x² untuk x > 0. Tentukan lim h(x) untuk x → 0.",
+     "steps": [
+      "Dari kiri (x < 0): semua nilainya tetap 5, sehingga limit kirinya 5.",
+      "Dari kanan (x > 0): saat x mendekati 0, 5 + x² mendekati 5 + 0 = 5.",
+      "Kedua sisi menuju bilangan yang sama, walau h(0) tidak disebutkan."
+     ],
+     "ans": "5"
+    }
+   ],
+   "life": "Saat kereta api atau KRL di Jabodetabek melambat menuju stasiun, papan waktu memperkirakan kapan kereta sampai di peron. Posisi yang dituju adalah garis peron itu, dan kita bisa membacanya dari arah mendekat sebelum kereta berhenti tepat di titiknya."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa 0/0 disebut bentuk tak tentu?",
+     "p": [
+      "Jika 0/0 diberi nilai tetap seperti 0 atau 1, aturan perkalian akan bertabrakan. Misalnya, 0 × 5 = 0 dan 0 × 12 = 0; kalau keduanya dibagi 0, satu bentuk memberi dua jawaban berbeda.",
+      "Artinya, 0/0 hanya menandakan ada faktor tersembunyi yang harus disederhanakan lebih dulu."
+     ]
+    },
+    {
+     "h": "Mengapa mencoret (x − a) sah dalam limit?",
+     "p": [
+      "Dalam aljabar biasa, membagi dengan (x − a) dilarang jika x boleh bernilai a. Namun dalam limit, x → a selalu berarti x sangat dekat dengan a tetapi tidak sama dengan a.",
+      "Karena x − a tidak pernah nol, pembagian atau pencoretannya sepenuhnya sah."
+     ]
+    },
+    {
+     "h": "Mengapa pembilang bukan nol dibagi penyebut nol tidak punya limit berhingga?",
+     "p": [
+      "Bayangkan membagi 6 liter air ke botol yang isinya makin kecil: 0,1 L memberi 60 botol, 0,01 L memberi 600 botol, dan seterusnya.",
+      "Hasilnya meledak tanpa batas, bukan menuju satu bilangan tetap."
+     ]
+    },
+    {
+     "h": "Mengapa mengalikan sekawan menghilangkan akar?",
+     "p": [
+      "Identitas (u − v)(u + v) = u² − v² menguadratkan kedua suku. Ketika salah satu suku memuat akar kuadrat, tanda akarnya langsung hilang.",
+      "Kita mengalikan pembilang dan penyebut dengan bentuk yang sama agar nilai pecahannya tidak berubah."
+     ]
+    },
+    {
+     "h": "Mengapa syarat pembilang nol dipakai untuk mencari parameter?",
+     "p": [
+      "Jika sebuah pecahan punya penyebut (x − a) tetapi dituntut memiliki limit berhingga di x = a, pembilang wajib ikut bernilai 0 di x = a.",
+      "Itulah yang menghasilkan persamaan pertama untuk menentukan nilai koefisien yang hilang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung lim (x² + 2x − 8)/(x − 2) untuk x → 2.",
+     "steps": [
+      "Substitusi x = 2 memberi (4 + 4 − 8)/(2 − 2) = 0/0.",
+      "Faktorkan pembilang: (x + 4)(x − 2)/(x − 2) = x + 4 untuk x ≠ 2.",
+      "Saat x → 2, x + 4 menuju 2 + 4 = 6."
+     ],
+     "ans": "6"
+    },
+    {
+     "q": "Hitung lim (√(x + 25) − 5)/x untuk x → 0.",
+     "steps": [
+      "Substitusi x = 0 memberi (5 − 5)/0 = 0/0.",
+      "Kalikan sekawan (√(x + 25) + 5)/(√(x + 25) + 5): pembilang menjadi x, penyebut menjadi x(√(x + 25) + 5).",
+      "Untuk x ≠ 0 coret x, lalu substitusi x = 0: 1/(5 + 5) = 1/10."
+     ],
+     "ans": "1/10"
+    },
+    {
+     "q": "Tentukan nilai m agar lim (x² + mx − 10)/(x − 2) untuk x → 2 ada dan berhingga, lalu hitung limitnya.",
+     "steps": [
+      "Pembilang harus nol di x = 2: 4 + 2m − 10 = 0, sehingga m = 3.",
+      "Faktorkan x² + 3x − 10 = (x − 2)(x + 5).",
+      "Untuk x ≠ 2 tersisa x + 5, sehingga limitnya 2 + 5 = 7."
+     ],
+     "ans": "m = 3 dan limitnya 7"
+    }
+   ],
+   "life": "Saat tukang memperbaiki saluran air atau rel di perlintasan desa, celah yang patah bisa ditambal mulus hanya jika tinggi ujung kiri dan kanan menuju titik yang sama. Jika salah satu ujung terlalu tinggi atau terputus tegak, tambalan baut biasa tidak akan membuat jalan mulus."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pangkat tertinggi mengalahkan koefisien?",
+     "p": [
+      "Bandingkan 1.000t dengan t². Pada t = 10, 1.000t masih jauh lebih besar (10.000 vs 100). Namun pada t = 10.000, t² mencapai 100 juta sementara 1.000t hanya 10 juta.",
+      "Makin besar t, pangkat yang lebih tinggi selalu menyalip koefisien sebesar apa pun."
+     ]
+    },
+    {
+     "h": "Mengapa ∞/∞ tidak boleh dicoret menjadi 1?",
+     "p": [
+      "Tak hingga bukan sebuah angka, melainkan gagasan tentang pertumbuhan tanpa batas. Kecepatan tumbuh pembilang dan penyebut bisa sama, bisa juga berbeda jauh.",
+      "Contohnya, 3t²/t² menuju 3, sedangkan t²/t³ menuju 0."
+     ]
+    },
+    {
+     "h": "Mengapa urutan penulisan suku tidak mengubah limit?",
+     "p": [
+      "Pecahan (7t² + 2t)/(t² + 5t³) sering mengecoh karena suku pertama di atas dan bawah sama-sama t². Padahal penjumlahan bersifat komutatif, jadi suku terbesar tetap 5t³.",
+      "Selalu periksa seluruh suku, jangan hanya membaca suku paling kiri."
+     ]
+    },
+    {
+     "h": "Mengapa kekontinuan butuh tepat tiga syarat?",
+     "p": [
+      "Bila f(a) tidak ada, ada lubang. Bila limit tidak ada, grafik terputus loncat. Bila keduanya ada tetapi berbeda, titiknya terpisah dari lengkungan.",
+      "Hanya bila ketiga syarat dipenuhi bersamaan, kurva tersambung tanpa celah di titik a."
+     ]
+    },
+    {
+     "h": "Mengapa model yang membesar tanpa batas harus dibatasi?",
+     "p": [
+      "Di kertas, fungsi seperti 0,08t²/(t + 30) terus naik selamanya. Di dunia nyata, kolam punya volume maksimum dan zat punya batas jenuh.",
+      "Karena itu hasil limit tak hingga membantu menilai kapan sebuah model matematika masih masuk akal dipakai."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung lim (15t² + 4t − 1)/(5t² − 8) untuk t → ∞.",
+     "steps": [
+      "Bagi pembilang dan penyebut dengan t² (pangkat tertinggi penyebut).",
+      "Diperoleh (15 + 4/t − 1/t²)/(5 − 8/t²).",
+      "Saat t → ∞, suku berpenyebut t dan t² menuju 0, menyisakan 15/5 = 3."
+     ],
+     "ans": "3"
+    },
+    {
+     "q": "Hitung lim (4t + 12)/(t² + 3t + 9) untuk t → ∞.",
+     "steps": [
+      "Pangkat tertinggi pembilang 1, sedangkan penyebut 2.",
+      "Bagi semua suku dengan t²: (4/t + 12/t²)/(1 + 3/t + 9/t²).",
+      "Saat t → ∞, pembilang menuju 0 dan penyebut menuju 1, hasilnya 0."
+     ],
+     "ans": "0"
+    },
+    {
+     "q": "Diketahui f(x) = 3x + 2 untuk x < 2 dan f(x) = ax + 4 untuk x ≥ 2. Cari a agar f kontinu di x = 2.",
+     "steps": [
+      "Limit kiri di x = 2: 3(2) + 2 = 8.",
+      "Limit kanan dan nilai f(2): 2a + 4.",
+      "Samakan keduanya: 2a + 4 = 8 → 2a = 4 → a = 2."
+     ],
+     "ans": "2"
+    }
+   ],
+   "life": "Pengelola tambak bandeng di pantai utara Jawa menjaga kadar oksigen atau garam agar stabil di kisaran tertentu. Seperti fungsi menuju asimtot mendatar, penambahan air atau aerator membuat kadar mendekati batas seimbang, bukan naik tanpa henti."
+  }
+ ]
+}

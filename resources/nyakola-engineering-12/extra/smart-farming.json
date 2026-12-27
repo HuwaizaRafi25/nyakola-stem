@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa jadwal siram pukul 07.00 yang kaku sering merugikan tanaman?",
+     "p": [
+      "Kebutuhan air tanaman berubah mengikuti panas matahari, angin, tahap pertumbuhan, dan curah hujan hari sebelumnya. Jadwal tetap pukul 07.00 tetap menyemprotkan air ketika tanah masih basah sehabis hujan malam.",
+      "Akibatnya pori tanah terus terisi air, oksigen bagi akar berkurang, dan jamur pembusuk akar lebih mudah berkembang. Pada hari yang sangat terik, jadwal yang sama justru bisa kurang air."
+     ]
+    },
+    {
+     "h": "Mengapa hujan efektif selalu lebih kecil dari angka di penakar hujan?",
+     "p": [
+      "Penakar hujan hanya mencatat total air yang jatuh ke permukaan wadah. Di lahan terbuka, sebagian air langsung mengalir sebagai limpasan, terperangkap di daun lalu menguap, atau meresap terlalu dalam melewati zona akar.",
+      "Karena itu perhitungan irigasi hanya boleh mengurangkan bagian air yang benar-benar tersimpan di zona akar, yaitu hujan efektif."
+     ]
+    },
+    {
+     "h": "Mengapa angka 1 mm di atas 1 m² sama dengan 1 L air?",
+     "p": [
+      "Tinggi 1 mm setara dengan 0,001 m. Jika air setinggi itu merata di atas luas 1 m², volumenya adalah 1 m² × 0,001 m = 0,001 m³.",
+      "Dalam satuan sehari-hari, 1 m³ berisi 1.000 L sehingga 0,001 m³ tepat sama dengan 1 L. Penyederhanaan ini memudahkan petani dan siswa menghitung kebutuhan pompa langsung dalam liter."
+     ]
+    },
+    {
+     "h": "Mengapa sensor tanah harus ditanam di zona akar, bukan di permukaan saja?",
+     "p": [
+      "Lapisan tanah setebal 2 sampai 5 cm di permukaan sangat cepat mengering akibat angin dan sinar matahari, padahal akar utama tanaman sayur menyerap air di kedalaman sekitar 15 sampai 30 cm.",
+      "Membaca sensor permukaan saja sering memicu penyiraman terlalu cepat saat akar sebenarnya masih cukup lembap."
+     ]
+    },
+    {
+     "h": "Mengapa angka kelembapan yang sama memiliki arti berbeda pada pasir dan lempung?",
+     "p": [
+      "Tanah pasir memiliki pori-pori besar sehingga hanya mampu menahan sedikit air (kapasitas lapang rendah) dan cepat mengering. Tanah lempung berpori halus sehingga daya tahannya jauh lebih tinggi.",
+      "Itulah sebabnya nilai kelembapan 15% bisa berarti cukup air bagi tanah pasir tetapi sudah melewati titik layu bagi tanah lempung. Seluruh angka tanah dan ET_c di modul ini adalah angka latihan pedagogis."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Bedeng bayam seluas 18 m² memiliki ET_c latihan 5 mm dan hujan efektif 1 mm. Berapa liter air irigasi yang dibutuhkan?",
+     "steps": [
+      "Hitung tinggi air bersih: d = 5 mm − 1 mm = 4 mm.",
+      "Kalikan dengan luas bedeng (1 mm di 1 m² = 1 L): V = 18 m² × 4 mm = 72 L.",
+      "Jadi air irigasi yang perlu ditambahkan adalah 72 L."
+     ],
+     "ans": "72 L"
+    },
+    {
+     "q": "Curah hujan yang tercatat 15 mm, tetapi akibat kemiringan lahan hanya 60% yang menjadi hujan efektif. Berapa mm hujan efektifnya, dan berapa sisa kekurangan bila ET_c = 11 mm?",
+     "steps": [
+      "Hitung hujan efektif: 60% × 15 mm = 9 mm.",
+      "Hitung kebutuhan bersih: d = 11 mm − 9 mm = 2 mm.",
+      "Kekurangan yang masih perlu disiram adalah 2 mm."
+     ],
+     "ans": "Hujan efektif 9 mm; kurang 2 mm"
+    },
+    {
+     "q": "Dua petak sawi memiliki luas masing-masing 10 m² dan 14 m². Tanah keduanya bertipe lempung (kapasitas lapang 34%, titik layu 16%). Sensor membaca 21% dan d = 3 mm. Berapa liter total air siram untuk kedua petak?",
+     "steps": [
+      "Cek titik tengah tanah lempung: (34% + 16%) / 2 = 25%. Karena 21% di bawah 25% dan tidak jenuh, kedua petak perlu disiram.",
+      "Jumlahkan luas: A = 10 m² + 14 m² = 24 m².",
+      "Hitung volume: V = 24 m² × 3 mm = 72 L."
+     ],
+     "ans": "72 L"
+    }
+   ],
+   "life": "Petani cabai di lereng dataran tinggi Jawa dan kebun sekolah adiwiyata mulai memadukan catatan hujan harian dengan probe kelembapan sederhana serta mulsa plastik atau jerami. Dengan melihat kondisi zona akar terlebih dahulu, mereka menghemat bensin pompa sekaligus mencegah penyakit layu akibat tanah becek."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pompa tidak boleh dikendalikan dengan satu angka ambang tunggal?",
+     "p": [
+      "Bacaan sensor kelembapan selalu bergetar naik-turun tipis karena sebaran tetesan air, angin, atau derau listrik. Jika ambang nyala dan mati disamakan, pompa akan berkali-kali menyala lalu mati dalam hitungan detik.",
+      "Siklus yang terlalu rapat membuat kontaktor, katup solenoida, dan lilitan motor pompa cepat panas dan aus."
+     ]
+    },
+    {
+     "h": "Mengapa durasi pompa harus dihitung dari debit nyata di pipa tetes?",
+     "p": [
+      "Angka debit pada label pompa sering diukur tanpa pipa panjang dan emiter. Saat melewati saringan dan puluhan lubang tetes, debit aktual di ujung bedeng biasanya lebih kecil.",
+      "Membagi volume kebutuhan air dengan debit terukur di lapangan memastikan durasi siram tidak terlalu singkat atau meluap."
+     ]
+    },
+    {
+     "h": "Mengapa interlock tandon rendah sangat penting bagi umur pompa?",
+     "p": [
+      "Banyak pompa air memanfaatkan cairan yang mengalir untuk mendinginkan bagian dalamnya. Bila air tandon habis dan pompa tetap berputar, motor akan bekerja kering, panas berlebihan, dan cepat rusak.",
+      "Pelampung tandon rendah yang dirangkai sebagai syarat DAN langsung mematikan pompa sebelum tandon benar-benar kering."
+     ]
+    },
+    {
+     "h": "Mengapa fitur tunda hujan melengkapi sensor kelembapan tanah?",
+     "p": [
+      "Ketika hujan baru mulai turun, air butuh waktu beberapa menit sampai puluhan menit untuk meresap mencapai sensor di zona akar. Tanpa sensor hujan, pompa bisa tetap menyala selama jeda peresapan itu.",
+      "Interlock tunda hujan segera memutus aliran katup begitu tetesan hujan terdeteksi di permukaan lahan."
+     ]
+    },
+    {
+     "h": "Mengapa batas durasi maksimum tetap wajib ada walau sudah memakai sensor?",
+     "p": [
+      "Jika kabel sensor kelembapan terputus, digigit hama, atau tergeser keluar dari tanah, bacaannya dapat terkunci sangat rendah sehingga panel mengira tanah selalu kering.",
+      "Dengan pembatas durasi maksimum, pompa akan berhenti otomatis setelah melewati waktu aman sehingga kebun tidak banjir dan tandon tidak kosong."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Bedeng tomat memerlukan 165 L air irigasi. Jika debit nyata jaringan pipa tetes 11 L/menit, berapa menit durasi pompa?",
+     "steps": [
+      "Gunakan rumus t = V / Q.",
+      "Hitung: t = 165 L / 11 L/menit = 15 menit.",
+      "Katup solenoida dibuka selama 15 menit."
+     ],
+     "ans": "15 menit"
+    },
+    {
+     "q": "Sebuah kebun stroberi bertanah lempung memiliki titik layu 15%, kapasitas lapang 35%, cadangan bawah 4%, penurunan selama jeda 2%, dan cadangan atas 3%. Tentukan batas aman ambang nyala, ambang mati, serta jaraknya.",
+     "steps": [
+      "Ambang nyala minimal = 15% + 4% + 2% = 21%.",
+      "Ambang mati maksimal = 35% − 3% = 32%.",
+      "Jarak ambang ganda = 32% − 21% = 11%."
+     ],
+     "ans": "Nyala 21%, mati 32% (jarak 11%)"
+    },
+    {
+     "q": "Katup irigasi dijadwalkan membuka selama 25 menit pada debit 6 L/menit. Setelah 10 menit, sensor hujan aktif sehingga interlock memutus aliran. Berapa liter air yang sudah keluar dan berapa liter yang dihemat?",
+     "steps": [
+      "Air yang sudah keluar = 10 menit × 6 L/menit = 60 L.",
+      "Sisa waktu batal = 25 − 10 = 15 menit.",
+      "Air yang berhasil dihemat = 15 menit × 6 L/menit = 90 L."
+     ],
+     "ans": "Keluar 60 L; hemat 90 L"
+    }
+   ],
+   "life": "Greenhouse hidroponik-substrat dan kebun pembibitan sayuran milik UMKM di Indonesia memakai timer berpadu katup solenoida dan sensor hujan untuk menjaga kelembapan tetap stabil tanpa operator harus berjaga sepanjang hari. Pada instalasi nyata, komponen kelistrikan tetap perlu peninjauan teknisi berwenang."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa efisiensi air diukur dalam kg panen per m³, bukan sekadar liter terkecil?",
+     "p": [
+      "Menghemat air sebanyak mungkin sampai tanaman kehausan justru akan menghancurkan hasil panen. Petani membutuhkan ukuran yang menyeimbangkan masukan air dengan keluaran hasil panen.",
+      "Efisiensi air (kg/m³) menilai seberapa produktif setiap meter kubik air yang dipakai untuk menghasilkan panen."
+     ]
+    },
+    {
+     "h": "Mengapa biaya perawatan rutin harus masuk ke perhitungan penghematan bersih?",
+     "p": [
+      "Filter pipa tetes dapat tersumbat lumut atau pasir, dan probe sensor tanah perlu dibersihkan serta dikalibrasi secara berkala. Semua pekerjaan itu memerlukan waktu, suku cadang kecil, atau biaya jasa.",
+      "Jika biaya perawatan diabaikan, angka penghematan bersih terlihat lebih besar dari kenyataan sehingga waktu balik modal terkesan terlalu cepat."
+     ]
+    },
+    {
+     "h": "Mengapa irigasi tetes sering menaikkan hasil panen sekaligus menghemat air?",
+     "p": [
+      "Pada irigasi curah, air membasahi jalur pijakan, permukaan daun, dan menguap luas sebelum sampai ke akar. Daun yang terlalu sering basah juga memicu penyakit jamur.",
+      "Irigasi tetes mengantar air pelan tepat ke zona akar sehingga kehilangan akibat penguapan berkurang dan kelembapan tanah lebih konsisten."
+     ]
+    },
+    {
+     "h": "Mengapa teknologi mahal belum tentu layak bagi kebun pekarangan kecil?",
+     "p": [
+      "Harga panel kendali, sensor nirkabel, dan katup otomatis bersifat relatif tetap. Pada kebun sempit, total penghematan rupiah per musim terlalu kecil untuk cepat menutup biaya awal tersebut.",
+      "Memilih teknologi tepat guna seperti tetes gravitasi dan sensor lokal sering memberi waktu balik modal jauh lebih singkat di skala lahan kecil."
+     ]
+    },
+    {
+     "h": "Mengapa angka kelayakan di modul ini harus dibaca sebagai latihan?",
+     "p": [
+      "Di dunia pertanian nyata, harga jual cabai atau tomat berfluktuasi tajam mengikuti musim panen raya, tarif listrik berbeda antar golongan, dan ada risiko cuaca ekstrem atau serangan hama.",
+      "Seluruh tarif air, harga sensor, dan nilai panen di modul ini adalah angka latihan pedagogis untuk melatih penalaran hitung kelayakan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Satu petak sawah tadah hujan yang memakai pompa hemat menghasilkan 210 kg panen dari 60 m³ air. Hitung efisiensi airnya.",
+     "steps": [
+      "Gunakan rumus efisiensi air = panen / volume air.",
+      "Hitung: 210 kg / 60 m³ = 3,5 kg/m³.",
+      "Setiap 1 m³ air menghasilkan 3,5 kg panen."
+     ],
+     "ans": "3,5 kg/m³"
+    },
+    {
+     "q": "Sistem irigasi tetes pada kebun 80 m² menghemat 35 m³ air/musim (tarif Rp4.000/m³), menaikkan panen 20 kg (harga Rp15.000/kg), dan membutuhkan biaya perawatan Rp90.000/musim. Hitung penghematan bersihnya.",
+     "steps": [
+      "Nilai hemat air = 35 × Rp4.000 = Rp140.000.",
+      "Nilai tambahan panen = 20 × Rp15.000 = Rp300.000.",
+      "Penghematan bersih = Rp140.000 + Rp300.000 − Rp90.000 = Rp350.000/musim."
+     ],
+     "ans": "Rp350.000 per musim"
+    },
+    {
+     "q": "Sebuah paket irigasi tetes sederhana dan sensor tanah lokal berbiaya awal Rp1.400.000 dengan penghematan bersih Rp350.000/musim. Berapa musim waktu balik modalnya?",
+     "steps": [
+      "Gunakan rumus waktu balik modal = biaya awal / penghematan bersih per musim.",
+      "Hitung: Rp1.400.000 / Rp350.000 = 4 musim.",
+      "Investasi alat tertutup setelah tepat 4 musim tanam."
+     ],
+     "ans": "4 musim"
+    }
+   ],
+   "life": "Kelompok tani desa dan program ketahanan pangan sekolah sering membandingkan biaya pemasangan irigasi tetes gravitasi dari tandon bekas terhadap pompa curah berbahan bakar. Dengan menghitung efisiensi air dan waktu balik modal secara jujur, bantuan alat desa lebih tepat sasaran dan bertahan lama."
+  }
+ ]
+}

@@ -1,0 +1,1633 @@
+{
+ "module": "E12-07",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tahap daur hidup dan total jejak karbon",
+   "q": "Empat tahap utama dalam model daur hidup produk dasar adalah bahan baku, produksi, fase pakai, dan akhir pakai.",
+   "a": "B",
+   "e": "Keempat tahap itu merangkum perjalanan produk sejak pengambilan material sampai pengolahan di akhir masa layanan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tahap daur hidup dan total jejak karbon",
+   "q": "Apa tujuan utama memasukkan tahap akhir pakai ke dalam perhitungan jejak karbon produk?",
+   "o": [
+    [
+     "Agar emisi pembuangan, pembakaran, atau daur ulang ikut terhitung",
+     ""
+    ],
+    [
+     "Agar produk selalu mendapat nilai emisi nol setelah keluar dari pabrik",
+     "Tahap akhir pakai justru dapat menambah emisi saat limbah ditimbun di TPA atau dibakar."
+    ],
+    [
+     "Agar produsen tidak perlu lagi menghitung konsumsi listrik selama produk digunakan",
+     "Emisi fase pakai tetap dihitung bersama tahap bahan baku, produksi, dan akhir pakai."
+    ],
+    [
+     "Agar harga jual produk di warung otomatis turun setengahnya",
+     "Perhitungan jejak karbon tidak langsung menetapkan harga ritel barang."
+    ]
+   ],
+   "a": "A",
+   "e": "Menghitung tahap akhir pakai mencegah penilaian yang berat sebelah terhadap produk sulit terurai atau berlimbah tinggi."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tahap daur hidup dan total jejak karbon",
+   "q": "Sebuah rak kayu latihan memiliki emisi bahan baku 6 kg CO₂e, produksi 5 kg CO₂e, fase pakai 0 kg CO₂e, dan akhir pakai 2 kg CO₂e. Berapa kg CO₂e total jejak karbonnya?",
+   "a": {
+    "accepted": [
+     "13",
+     "13 kg",
+     "13 kg CO₂e",
+     "13 kg CO2e"
+    ],
+    "numeric": 13,
+    "tolerance": 0
+   },
+   "e": "Total jejak karbon = 6 + 5 + 0 + 2 = 13 kg CO₂e."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tahap daur hidup dan total jejak karbon",
+   "q": "Lampu meja sekolah (angka latihan) beremisi bahan baku 1,2 kg CO₂e, produksi 0,8 kg CO₂e, fase pakai 14,5 kg CO₂e, dan akhir pakai 0,5 kg CO₂e. Berapa total jejak karbon selama umur pakainya?",
+   "o": [
+    [
+     "16,5 kg CO₂e",
+     "Emisi akhir pakai 0,5 kg CO₂e belum dijumlahkan ke total daur hidup."
+    ],
+    [
+     "17,0 kg CO₂e",
+     ""
+    ],
+    [
+     "15,0 kg CO₂e",
+     "Bahan baku 1,2 kg dan produksi 0,8 kg CO₂e terlewat dari penjumlahan."
+    ],
+    [
+     "17,5 kg CO₂e",
+     "Emisi akhir pakai 0,5 kg CO₂e tidak sengaja ditambahkan dua kali."
+    ]
+   ],
+   "a": "B",
+   "e": "E_total = 1,2 + 0,8 + 14,5 + 0,5 = 17,0 kg CO₂e."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tahap daur hidup dan total jejak karbon",
+   "q": "Sebuah kemasan karton susu (angka latihan) memiliki total emisi 0,24 kg CO₂e dengan rincian bahan baku 0,10 kg CO₂e, produksi 0,08 kg CO₂e, dan fase pakai 0 kg CO₂e. Berapa emisi tahap akhir pakainya?",
+   "o": [
+    [
+     "0,18 kg CO₂e",
+     "Angka itu merupakan jumlah bahan baku dan produksi, belum dikurangkan dari total 0,24."
+    ],
+    [
+     "0,14 kg CO₂e",
+     "Hanya emisi bahan baku 0,10 kg CO₂e yang dikurangkan dari total 0,24."
+    ],
+    [
+     "0,06 kg CO₂e",
+     ""
+    ],
+    [
+     "0,42 kg CO₂e",
+     "Semua angka justru dijumlahkan tanpa mencari selisih tahap akhir pakai."
+    ]
+   ],
+   "a": "C",
+   "e": "E_akhir = 0,24 − (0,10 + 0,08 + 0) = 0,06 kg CO₂e."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Unit fungsional dan perbandingan adil",
+   "q": "Membandingkan total emisi satu gelas keramik secara langsung dengan satu gelas kertas tanpa membagi jumlah kali pakai adalah perbandingan yang adil.",
+   "a": "S",
+   "e": "Gelas keramik memberi ratusan kali layanan sedangkan gelas kertas hanya sekali, sehingga wajib dibagi unit fungsional."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Unit fungsional dan perbandingan adil",
+   "q": "Sebuah piring melamin latihan berjejak total 2,4 kg CO₂e dan dipakai 80 kali selama di kantin sekolah. Berapa kg CO₂e jejak karbon per kali pakai?",
+   "a": {
+    "accepted": [
+     "0,03",
+     "0,03 kg",
+     "0,03 kg CO₂e",
+     "0,03 kg CO2e"
+    ],
+    "numeric": 0.03,
+    "tolerance": 0.001
+   },
+   "e": "Jejak per kali pakai = 2,4 kg CO₂e / 80 kali pakai = 0,03 kg CO₂e."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Unit fungsional dan perbandingan adil",
+   "q": "Tas belanja anyaman bambu (angka latihan) memiliki total jejak karbon 5,0 kg CO₂e termasuk perawatan dan dipakai 200 kali. Berapa jejak karbonnya per kali pakai?",
+   "o": [
+    [
+     "0,25 kg CO₂e",
+     "Total emisi hanya dibagi 20 kali pakai sehingga nilainya sepuluh kali lebih besar."
+    ],
+    [
+     "40 kg CO₂e",
+     "Pembagiannya terbalik: jumlah pakai 200 dibagi total emisi 5,0."
+    ],
+    [
+     "0,05 kg CO₂e",
+     "Angka 5,0 dibagi 100 kali pakai, bukan 200 kali pakai sesuai data soal."
+    ],
+    [
+     "0,025 kg CO₂e",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E_unit = 5,0 / 200 = 0,025 kg CO₂e per kali pakai."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Unit fungsional dan perbandingan adil",
+   "q": "Panitia kegiatan desa membandingkan dua tempat minum (angka latihan): tumbler aluminium (total 4,5 kg CO₂e, dipakai 15 kali) dan botol sekali pakai (0,18 kg CO₂e per botol). Mengapa panitia tidak boleh langsung mengklaim tumbler lebih rendah emisi pada acara singkat itu?",
+   "o": [
+    [
+     "Karena emisi tumbler per pakai 0,30 kg CO₂e, melampaui 0,18 kg CO₂e",
+     ""
+    ],
+    [
+     "Karena botol sekali pakai selalu memiliki bahan baku nol kilogram",
+     "Botol plastik tetap menghasilkan emisi bahan baku dan produksi."
+    ],
+    [
+     "Karena tumbler aluminium tidak dapat dicuci menggunakan air bersih",
+     "Tumbler justru bisa dicuci berulang; masalahnya semata jumlah kali pakai masih terlalu sedikit."
+    ],
+    [
+     "Karena emisi 4,5 kg CO₂e wajib dikalikan 15 menjadi 67,5 kg CO₂e",
+     "Total emisi tumbler dibagi jumlah pemakaian, bukan dikalikan."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada 15 kali pakai, tumbler = 4,5 / 15 = 0,30 kg CO₂e/pakai, di atas 0,18 kg CO₂e. Tumbler baru unggul setelah dipakai di atas 25 kali."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Unit fungsional dan perbandingan adil",
+   "q": "Pilih semua contoh unit fungsional yang tepat untuk membandingkan produk secara adil.",
+   "o": [
+    [
+     "kg CO₂e per kali membawa belanjaan standar untuk perbandingan tas belanja.",
+     ""
+    ],
+    [
+     "kg CO₂e per tahun layanan duduk untuk perbandingan kursi kelas berbeda umur pakai.",
+     ""
+    ],
+    [
+     "kg CO₂e per 10.000 jam pencahayaan setara untuk perbandingan lampu LED dan pijar.",
+     ""
+    ],
+    [
+     "kg CO₂e per satu kemasan pabrik tanpa memperhatikan isi maupun umur layanan.",
+     "Ukuran satu barang tanpa menyetarakan manfaat tidak menghasilkan perbandingan yang adil."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Unit fungsional selalu menyamakan manfaat layanan (jumlah pakai, jam cahaya, atau tahun layanan)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Jika tahap fase pakai menyumbang 85% dari total emisi sebuah alat, maka langkah paling berdampak adalah meningkatkan efisiensi pemakaiannya.",
+   "a": "B",
+   "e": "Memangkas tahap dominan sebesar persentase tertentu memberi penurunan total emisi jauh lebih besar daripada tahap kecil."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Mengapa barang sekali pakai yang diproduksi dari bahan berlabel ramah lingkungan belum tentu bebas dampak di tahap akhir pakai?",
+   "o": [
+    [
+     "Karena label ramah lingkungan membuat berat sampah otomatis menjadi nol",
+     "Label tidak mengubah massa fisik maupun kebutuhan pengumpulan limbah."
+    ],
+    [
+     "Karena volumenya menumpuk dan tetap butuh pengangkutan serta pengolahan",
+     ""
+    ],
+    [
+     "Karena proses produksi bahan alami tidak pernah memerlukan air dan energi",
+     "Penanaman, pemrosesan, dan pengiriman bahan alami tetap menghasilkan emisi."
+    ],
+    [
+     "Karena sampah sekali pakai berubah langsung menjadi listrik di jalan raya",
+     "Tanpa instalasi pengolahan khusus, limbah tidak berubah menjadi energi listrik."
+    ]
+   ],
+   "a": "B",
+   "e": "Jumlah pembuangan yang berulang tetap membebani pengangkutan dan pengolahan akhir pakai."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Kotak makan kaca latihan memiliki jejak awal plus akhir pakai 3,6 kg CO₂e (tanpa emisi cuci besar). Wadah kertas sekali pakai berjejak 0,12 kg CO₂e per buah. Minimal berapa kali kotak kaca dipakai agar impas?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 kali",
+     "30 kali pakai"
+    ],
+    "numeric": 30,
+    "tolerance": 0
+   },
+   "e": "Titik impas N = 3,6 / 0,12 = 30 kali pakai."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Gelas porselen kantin (angka latihan) berjejak produksi plus akhir pakai 2,8 kg CO₂e dan emisi cuci 0,02 kg CO₂e per kali pakai. Gelas sekali pakai berjejak 0,10 kg CO₂e per gelas. Pada pemakaian ke berapa keduanya tepat setara?",
+   "o": [
+    [
+     "28 kali pakai",
+     "Perhitungan langsung membagi 2,8 dengan 0,10 tanpa mengurangi emisi cuci 0,02."
+    ],
+    [
+     "40 kali pakai",
+     "Selisih emisi per pakai dihitung 0,07, padahal seharusnya 0,10 − 0,02 = 0,08."
+    ],
+    [
+     "35 kali pakai",
+     ""
+    ],
+    [
+     "140 kali pakai",
+     "Angka 2,8 hanya dibagi emisi cuci 0,02 sehingga melewatkan perbandingan gelas sekali pakai."
+    ]
+   ],
+   "a": "C",
+   "e": "Persamaan impas: 2,8 + 0,02N = 0,10N, jadi 0,08N = 2,8 sehingga N = 35 kali pakai."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Rincian emisi latihan sebuah kulkas mini koperasi selama 10 tahun: bahan baku 30 kg CO₂e, produksi 20 kg CO₂e, fase pakai 440 kg CO₂e, akhir pakai 10 kg CO₂e. Berapa persen porsi tahap dominannya?",
+   "o": [
+    [
+     "6%",
+     "Angka 6% adalah porsi bahan baku (30 / 500), bukan tahap terbesar."
+    ],
+    [
+     "4%",
+     "Angka 4% adalah porsi produksi (20 / 500), jauh di bawah fase pakai."
+    ],
+    [
+     "90%",
+     "Perhitungan memasukkan akhir pakai 10 kg ke fase pakai menjadi 450 / 500."
+    ],
+    [
+     "88%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Total emisi = 30 + 20 + 440 + 10 = 500 kg CO₂e. Tahap dominan fase pakai = (440 / 500) × 100% = 88%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Data latihan dua mesin cuci usaha laundry sekolah menunjukkan: Mesin X memakai 600 kg CO₂e (baku 60, prod 40, pakai 480, akhir 20); Mesin Y memakai 360 kg CO₂e (baku 90, prod 60, pakai 190, akhir 20). Evaluasi perubahan tahap dominan keduanya.",
+   "o": [
+    [
+     "Mesin Y berhasil menekan fase pakai sebesar 290 kg CO₂e meski emisi awal (baku+produksi) naik 50 kg CO₂e",
+     ""
+    ],
+    [
+     "Mesin Y lebih buruk karena emisi bahan baku dan produksinya naik dari 100 ke 150 kg CO₂e",
+     "Menilai awal saja mengabaikan penghematan fase pakai 290 kg CO₂e yang jauh lebih besar."
+    ],
+    [
+     "Keduanya seimbang karena emisi tahap akhir pakai sama-sama 20 kg CO₂e",
+     "Tahap akhir pakai hanya sebagian kecil dari total 600 vs 360 kg CO₂e."
+    ],
+    [
+     "Mesin X lebih hijau karena persentase fase pakainya tampak besar",
+     "Persentase besar pada fase pakai justru menandakan boros energi saat dioperasikan."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih total = 600 − 360 = 240 kg CO₂e lebih hemat pada Mesin Y karena penurunan fase pakai (290 kg) jauh melampaui kenaikan awal (50 kg)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tahap dominan dan titik impas pakai ulang",
+   "q": "Pilih semua pernyataan yang benar mengenai strategi menurunkan jejak karbon produk.",
+   "o": [
+    [
+     "Bila fase pakai dominan, hemat listrik dan efisiensi mesin memberi dampak terbesar.",
+     ""
+    ],
+    [
+     "Mengganti warna cat luar selalu memangkas lebih dari separuh emisi total pabrik.",
+     "Perubahan estetika tidak mengubah energi utama pembuatan maupun fase pakai."
+    ],
+    [
+     "Menambah umur pakai barang beremisi awal tinggi akan menurunkan jejak per tahun layanan.",
+     ""
+    ],
+    [
+     "Bila bahan baku dominan, penggunaan material daur ulang atau pengurangan massa lebih efektif.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Strategi pengurangan emisi harus selaras dengan tahap dominan dan unit fungsional produk."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Sebuah bangku besi koperasi sekolah berjejak total 45 kg CO₂e (angka latihan) dengan umur pakai 9 tahun. Berapa kg CO₂e jejak karbonnya per tahun layanan?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 kg",
+     "5 kg CO₂e",
+     "5 kg CO₂e/tahun",
+     "5 kg CO2e/tahun"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "Jejak per tahun = 45 kg CO₂e / 9 tahun = 5 kg CO₂e/tahun."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Sebuah kedai minuman dekat kampus mengganti gelas plastik sekali pakai (0,12 kg CO₂e) menjadi gelas kaca cuci ulang (awal 1,6 kg CO₂e, cuci air dingin 0,02 kg CO₂e). Kebiasaan pelanggan membawa pulang gelas rata-rata menyebabkan gelas hanya dipakai 10 kali sebelum pecah. Apakah program ini sudah menekan emisi?",
+   "o": [
+    [
+     "Sudah; karena gelas kaca terbuat dari pasir alami yang pasti nol emisi",
+     "Emisi peleburan kaca sangat besar dan sudah tercatat 1,6 kg CO₂e per gelas."
+    ],
+    [
+     "Belum; jejak per pakai gelas kaca 0,18 kg CO₂e, masih lebih tinggi",
+     ""
+    ],
+    [
+     "Sudah; karena emisi cuci 0,02 kg CO₂e lebih kecil dari 0,12 kg CO₂e",
+     "Angka itu melupakan pembagian beban awal 1,6 kg CO₂e ke 10 kali pakai (0,16 kg/pakai)."
+    ],
+    [
+     "Belum; tetapi perbedaannya tepat nol karena 10 kali pakai adalah titik impas",
+     "Titik impas sebenarnya adalah 1,6 / (0,12 − 0,02) = 16 kali pakai, bukan 10 kali."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada 10 kali pakai: 1,6/10 + 0,02 = 0,18 kg CO₂e/pakai, masih di atas 0,12 kg CO₂e. Pengelola perlu mencegah pecah agar pemakaian melebihi 16 kali."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Pilih semua tindakan yang tepat agar program botol guna ulang di sekolah benar-benar melampaui titik impas emisi.",
+   "o": [
+    [
+     "Menyediakan titik isi ulang air minum gratis di koridor agar siswa sering memakainya.",
+     ""
+    ],
+    [
+     "Membagikan botol baru setiap semester meski botol lama siswa masih sangat layak.",
+     "Penggantian rutin sebelum botol rusak justru melipatgandakan emisi bahan baku dan produksi."
+    ],
+    [
+     "Mencuci botol memakai air suhu ruang dan sabun secukupnya tanpa pemanas berlebih.",
+     ""
+    ],
+    [
+     "Mendorong perawatan tutup dan segel agar satu botol awet dipakai ratusan kali.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Keberhasilan guna ulang menuntut jumlah kali pakai tinggi, perawatan baik, dan pencucian hemat energi."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Periksa pernyataan kritis berikut tentang keterbatasan model jejak karbon sederhana empat tahap.",
+   "o": [
+    [
+     "Model satu angka kg CO₂e belum menampilkan dampak penggunaan air, toksisitas, dan sampah laut.",
+     ""
+    ],
+    [
+     "Satu angka kg CO₂e otomatis menjamin tidak ada bahan kimia berbahaya pada produk.",
+     "Dampak racun kimia memerlukan indikator terpisah dan tidak tercermin dalam emisi karbon saja."
+    ],
+    [
+     "Faktor emisi nyata berubah mengikuti campuran pembangkit listrik dan lokasi pabrik daerah.",
+     ""
+    ],
+    [
+     "Angka latihan berguna melatih cara hitung tetapi tidak boleh dikutip sebagai audit resmi pabrik.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Penilaian lingkungan yang jujur mengakui batas model dan tidak mencampur angka latihan dengan klaim resmi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Di kantin SMA, seorang siswa mengatakan \"kotak makan logam pasti selalu lebih ramah lingkungan daripada kotak kertas sekali pakai.\" Evaluasi pernyataan itu dengan konsep unit fungsional, data latihan buatanmu sendiri, dan syarat kapan logam benar-benar menang.",
+   "a": {
+    "model_answer": "Model jawaban: Pernyataan itu belum tepat karena belum memakai unit fungsional (jumlah kali pakai) dan belum menghitung energi pencucian. Misalkan dengan angka latihan: kotak kertas berjejak 0,20 kg CO₂e per buah, sedangkan kotak logam berjejak awal plus akhir pakai 4,0 kg CO₂e dan cuci 0,04 kg CO₂e per pakai. Jika kotak logam hanya dipakai 10 kali, jejaknya 4,0/10 + 0,04 = 0,44 kg CO₂e/pakai (kalah dari kertas). Titik impasnya adalah 4,0 / (0,20 − 0,04) = 25 kali pakai. Jadi kotak logam baru benar-benar menang bila dipakai lebih dari 25 kali dan dicuci secara hemat energi.",
+    "rubric": [
+     "Menolak klaim mutlak dengan menjelaskan perlunya unit fungsional dan energi fase pakai (cuci).",
+     "Menyertakan angka latihan jelas untuk kedua jenis kotak makan lengkap dengan satuan kg CO₂e.",
+     "Menghitung perbandingan per kali pakai atau titik impas pakai ulang dengan benar.",
+     "Menyimpulkan syarat konkret kapan kotak logam unggul dan menandai angka sebagai angka latihan."
+    ]
+   },
+   "e": "Evaluasi harus menyamakan unit fungsional, menghitung energi cuci, dan mencari titik impas pakai ulang."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Data latihan sebuah lampu jalan lama menunjukkan emisi selama 5 tahun: bahan baku 12 kg CO₂e, produksi 8 kg CO₂e, fase pakai 220 kg CO₂e, akhir pakai 10 kg CO₂e. Usulkan dua perbaikan prioritas berbasis tahap dominan beserta alasan perhitungannya.",
+   "a": {
+    "model_answer": "Model jawaban: Total emisi lampu adalah 12 + 8 + 220 + 10 = 250 kg CO₂e. Tahap dominan adalah fase pakai sebesar 220/250 = 88%. Prioritas pertama adalah mengganti lampu ke LED efisiensi tinggi atau memakai panel surya (E12-02) agar konsumsi listrik fase pakai turun drastis; misalnya penghematan 50% pada fase pakai saja langsung memangkas 110 kg CO₂e (44% dari total). Prioritas kedua adalah menambah sensor cahaya atau peredupan otomatis malam hari agar jam nyala efektif lebih hemat tanpa mengurangi keselamatan jalan. Perbaikan kemasan (bagian kecil dari bahan baku) bukan prioritas utama.",
+    "rubric": [
+     "Menghitung total emisi 250 kg CO₂e dan mengidentifikasi fase pakai (88%) sebagai tahap dominan.",
+     "Mengusulkan minimal dua perbaikan konkret yang langsung menyasar fase pakai.",
+     "Menunjukkan alasan kuantitatif mengapa perbaikan itu jauh lebih berdampak daripada tahap kecil.",
+     "Menyebutkan catatan konteks keselamatan atau angka sebagai angka latihan pedagogis."
+    ]
+   },
+   "e": "Prioritas perbaikan diarahkan ke tahap dominan (fase pakai 88%) agar dampak penurunan emisi paling besar."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis kasus dan perancangan daur hidup",
+   "q": "Rancang satu prosedur audit mini daur hidup untuk produk tas belanja atau tempat minum di lingkungan sekolahmu. Sebutkan unit fungsional, empat tahap data yang harus dicatat, sumber potensi bias data, dan cara timmu memastikan kesimpulan tetap jujur.",
+   "a": {
+    "model_answer": "Model jawaban: Produk dipilih: tempat minum siswa selama 1 tahun ajaran. Unit fungsional: 100 kali minum 500 mL air bersih. Empat tahap data: (1) bahan baku (massa plastik/logam dan sumbernya), (2) produksi (energi cetak atau las dari faktor latihan), (3) fase pakai (frekuensi cuci, suhu air, sabun, dan jarak bawa), (4) akhir pakai (apakah dibuang ke TPA atau disetor ke bank sampah). Potensi bias: hanya menghitung botol baru tanpa mencatat botol hilang atau sering mencuci memakai air panas. Cara menjaga kejujuran: mendokumentasikan semua asumsi, menandai angka sebagai estimasi latihan (bukan audit resmi lembaga), dan melakukan survei kebiasaan pakai nyata siswa selama dua minggu.",
+    "rubric": [
+     "Menetapkan produk sekolah dan unit fungsional yang jelas serta setara.",
+     "Merinci data yang dicatat pada keempat tahap (bahan baku, produksi, fase pakai, akhir pakai).",
+     "Mengidentifikasi minimal satu sumber potensi bias atau salah hitung dalam pengumpulan data.",
+     "Menjelaskan langkah keterbukaan asumsi serta penegasan status estimasi latihan."
+    ]
+   },
+   "e": "Audit daur hidup mini wajib menetapkan unit fungsional, mencatat empat tahap, memeriksa bias, dan jujur soal asumsi."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Biaya total kepemilikan (TCO) dan nilai sisa",
+   "q": "Rumus dasar biaya total kepemilikan (TCO) adalah biaya awal ditambah biaya operasi dan perawatan lalu dikurangi nilai sisa.",
+   "a": "B",
+   "e": "Nilai sisa adalah pengembalian nilai di akhir masa layanan sehingga bertanda kurang dalam TCO."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Biaya total kepemilikan (TCO) dan nilai sisa",
+   "q": "Mengapa biaya listrik bulanan selama bertahun-tahun wajib dimasukkan ke TCO sebuah lemari es kantin?",
+   "o": [
+    [
+     "Karena harga awal lemari es selalu dikembalikan penuh saat listrik padam",
+     "Pemadaman listrik tidak mengembalikan harga pembelian awal alat."
+    ],
+    [
+     "Karena biaya listrik adalah nilai sisa yang harus dikurangkan dari TCO",
+     "Listrik bulanan adalah pengeluaran rutin, bukan pengembalian nilai akhir."
+    ],
+    [
+     "Karena biaya operasi selama umurnya sering melebihi harga beli",
+     ""
+    ],
+    [
+     "Karena peraturan mengharuskan harga listrik ditulis sama dengan harga kulkas",
+     "Besaran tagihan listrik dihitung dari pemakaian kWh dan tarif, bukan disamakan paksa."
+    ]
+   ],
+   "a": "C",
+   "e": "Alat berharga murah yang boros listrik dapat menimbulkan TCO jauh lebih mahal daripada alat hemat energi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Biaya total kepemilikan (TCO) dan nilai sisa",
+   "q": "Satu mesin fotokopi koperasi (angka latihan) berharga awal Rp8.000.000, biaya listrik dan tinta 4 tahun Rp6.000.000, biaya servis Rp1.200.000, dan nilai sisa Rp700.000. Berapa ribu rupiah TCO selama 4 tahun?",
+   "a": {
+    "accepted": [
+     "14500",
+     "14.500",
+     "14500 ribu",
+     "14.500 ribu"
+    ],
+    "numeric": 14500,
+    "tolerance": 0
+   },
+   "e": "TCO = 8.000 + 6.000 + 1.200 − 700 = 14.500 ribu rupiah (Rp14.500.000)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Biaya total kepemilikan (TCO) dan nilai sisa",
+   "q": "Dua set lampu taman sekolah dipakai 5 tahun. Set P (angka latihan) berharga awal Rp600.000, listrik Rp900.000, rawat Rp150.000, nilai sisa Rp50.000. Berapa TCO Set P?",
+   "o": [
+    [
+     "Rp1.700.000",
+     "Nilai sisa Rp50.000 salah ditambahkan alih-alih dikurangkan dari biaya."
+    ],
+    [
+     "Rp1.650.000",
+     "Nilai sisa Rp50.000 belum dikurangkan dari jumlah tiga komponen pengeluaran."
+    ],
+    [
+     "Rp1.350.000",
+     "Biaya rawat Rp150.000 ikut dikurangkan padahal merupakan pengeluaran."
+    ],
+    [
+     "Rp1.600.000",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "TCO = Rp600.000 + Rp900.000 + Rp150.000 − Rp50.000 = Rp1.600.000."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Biaya total kepemilikan (TCO) dan nilai sisa",
+   "q": "Sebuah sepeda kargo UMKM berharga awal Rp4.000.000, biaya rawat 5 tahun Rp1.000.000, tanpa biaya bahan bakar, dan memiliki TCO bersih Rp4.200.000. Berapa nilai sisa sepeda tersebut di akhir tahun kelima?",
+   "o": [
+    [
+     "Rp800.000",
+     ""
+    ],
+    [
+     "Rp200.000",
+     "Perhitungan hanya mencari selisih harga awal dan TCO tanpa menghitung biaya rawat Rp1.000.000."
+    ],
+    [
+     "Rp1.200.000",
+     "Biaya rawat dan nilai sisa tercampur sehingga menghasilkan selisih keliru."
+    ],
+    [
+     "Rp5.000.000",
+     "Angka itu adalah jumlah harga awal dan rawat, belum dikurangi TCO Rp4.200.000."
+    ]
+   ],
+   "a": "A",
+   "e": "Nilai sisa = (4.000.000 + 1.000.000) − 4.200.000 = Rp800.000."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Intensitas emisi dan trade-off umur layanan",
+   "q": "Produk dengan umur pakai 2 kali lebih panjang tetap bisa memiliki TCO lebih kecil walaupun harga belinya 1,5 kali lebih mahal.",
+   "a": "B",
+   "e": "Dalam masa layanan sama, produk berumur 2 tahun dibeli 2 kali (2×1 = 2), sedangkan produk 4 tahun dibeli 1 kali (1×1,5 = 1,5)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Intensitas emisi dan trade-off umur layanan",
+   "q": "Satu instalasi panel surya mini (angka latihan) beremisi daur hidup 320 kg CO₂e dengan umur layanan 16 tahun. Berapa kg CO₂e/tahun intensitas emisinya?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 kg",
+     "20 kg CO₂e/tahun",
+     "20 kg CO2e/tahun"
+    ],
+    "numeric": 20,
+    "tolerance": 0
+   },
+   "e": "Intensitas emisi = 320 kg CO₂e / 16 tahun = 20 kg CO₂e/tahun."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Intensitas emisi dan trade-off umur layanan",
+   "q": "Peralatan pompa irigasi desa menimbulkan emisi 210 kg CO₂e selama 7 tahun masa layanan. Bila rancangan diperbaiki sehingga umurnya menjadi 10 tahun tanpa menambah emisi, turun berapa kg CO₂e/tahun intensitas emisinya?",
+   "o": [
+    [
+     "21 kg CO₂e/tahun",
+     "Angka 21 adalah intensitas emisi baru (210 / 10), bukan penurunannya."
+    ],
+    [
+     "9 kg CO₂e/tahun",
+     ""
+    ],
+    [
+     "30 kg CO₂e/tahun",
+     "Angka 30 adalah intensitas emisi awal (210 / 7), belum dikurangi nilai baru."
+    ],
+    [
+     "12 kg CO₂e/tahun",
+     "Penurunan dihitung dari pembagian 12 tahun, bukan selisih 30 − 21."
+    ]
+   ],
+   "a": "B",
+   "e": "Awal = 210 / 7 = 30 kg/th; baru = 210 / 10 = 21 kg/th. Turun = 30 − 21 = 9 kg CO₂e/tahun."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Intensitas emisi dan trade-off umur layanan",
+   "q": "Pengelola gedung membandingkan dua keran sensor untuk layanan 6 tahun (angka latihan). Keran K: Rp250.000, umur 2 tahun, emisi 9 kg/unit. Keran L: Rp600.000, umur 6 tahun, emisi 18 kg/unit. Operasi, rawat, dan sisa sama-sama nol. Pilihan paling menguntungkan adalah ...",
+   "o": [
+    [
+     "Keran K karena harga beli pertamanya lebih hemat Rp350.000",
+     "Dalam 6 tahun Keran K dibeli 3 kali sehingga TCO aslinya Rp750.000, lebih mahal Rp150.000."
+    ],
+    [
+     "Keran K karena emisi satuannya hanya separuh Keran L",
+     "Tiga unit Keran K menghasilkan 3 × 9 = 27 kg CO₂e, lebih besar 9 kg daripada Keran L."
+    ],
+    [
+     "Keran L karena TCO dan emisi enam tahunnya lebih rendah",
+     ""
+    ],
+    [
+     "Keduanya sama baik karena rata-rata emisi tahunannya identik",
+     "Keran K = 4,5 kg/th sedangkan Keran L hanya 3,0 kg/th."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada layanan 6 tahun, K perlu 3 unit (Rp750.000, 27 kg CO₂e) sedangkan L cukup 1 unit (Rp600.000, 18 kg CO₂e)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Intensitas emisi dan trade-off umur layanan",
+   "q": "Pilih semua situasi yang menunjukkan trade-off nyata saat memilih produk berkelanjutan.",
+   "o": [
+    [
+     "Kerusakan total akibat membeli alat paling rapuh tanpa satu pun keunggulan biaya tahunan.",
+     "Alat yang sekaligus boros dan cepat rusak bukan trade-off, melainkan pilihan yang kalah di semua sisi."
+    ],
+    [
+     "Motor listrik beremisi pakai rendah tetapi harga beli awal jauh lebih tinggi bagi pembeli.",
+     ""
+    ],
+    [
+     "Rangka bambu lokal lebih rendah emisi angkut tetapi butuh lapisan pelindung cuaca tambahan.",
+     ""
+    ],
+    [
+     "Kaca daur ulang lebih hemat energi lebur tetapi kadang menuntut proses pemilahan lebih teliti.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Trade-off terjadi ketika satu perbaikan menuntut pengorbanan terukur pada kriteria lain."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Lima strategi desain sirkular",
+   "q": "Strategi desain modular paling tepat diterapkan ketika produk secara utuh masih kuat tetapi satu bagian kecil yang cepat aus sulit diganti.",
+   "a": "B",
+   "e": "Sambungan lepas-pasang memudahkan penggantian komponen aus tanpa membuang seluruh rangka produk."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Lima strategi desain sirkular",
+   "q": "Manakah pasangan strategi desain sirkular dan masalah utamanya yang paling cocok?",
+   "o": [
+    [
+     "Desain tahan lama untuk masalah plastik sekali pakai yang wajib dibuang sekali pakai",
+     "Benda sekali pakai tidak memberi manfaat ketahanan bila tetap dibuang setelah sekali guna."
+    ],
+    [
+     "Sumber bahan lokal untuk masalah baterai laptop yang terlem mati di bodi",
+     "Masalah tidak bisa diganti baterai diatasi desain modular, bukan asal geografis bahan."
+    ],
+    [
+     "Daur ulang material untuk mempercepat jarak kirim truk sejauh 2.000 km",
+     "Jarak angkut jauh diatasi dengan pemasok bahan lokal, bukan semata daur ulang."
+    ],
+    [
+     "Pengurangan massa (ringan) untuk kendaraan atau wadah yang boros energi saat fase pakai",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Mengurangi berat benda yang digerakkan langsung menekan kebutuhan energi dan emisi fase pakai."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Lima strategi desain sirkular",
+   "q": "Sebuah bengkel koperasi mengganti pengadaan kayu dari luar pulau (jarak 1.500 km) ke pemasok kabupaten tetangga (jarak 150 km). Berapa persen penurunan jarak angkut bahan tersebut?",
+   "a": {
+    "accepted": [
+     "90",
+     "90%",
+     "90 persen"
+    ],
+    "numeric": 90,
+    "tolerance": 0
+   },
+   "e": "Penurunan jarak = (1.500 − 150) / 1.500 × 100% = 1.350 / 1.500 × 100% = 90%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Lima strategi desain sirkular",
+   "q": "Penggunaan aluminium daur ulang pada rangka stan pameran (angka latihan) menghemat 65% emisi dibanding aluminium primer yang berjejak 140 kg CO₂e. Berapa kg CO₂e emisi rangka daur ulang tersebut?",
+   "o": [
+    [
+     "49 kg CO₂e",
+     ""
+    ],
+    [
+     "91 kg CO₂e",
+     "Angka 91 adalah besar penghematannya (65% × 140), bukan emisi tersisa."
+    ],
+    [
+     "75 kg CO₂e",
+     "Persentase 65% keliru dikurangkan langsung dari angka 140 kg CO₂e."
+    ],
+    [
+     "56 kg CO₂e",
+     "Perhitungan memakai penghematan 60% sehingga menyisakan 40% dari 140."
+    ]
+   ],
+   "a": "A",
+   "e": "Sisa emisi = (100% − 65%) × 140 = 0,35 × 140 = 49 kg CO₂e."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Lima strategi desain sirkular",
+   "q": "Sebuah UMKM kerajinan mengeluhkan 55% emisi produknya berasal dari truk pengiriman bahan baku jarak jauh. Namun tim justru menghabiskan biaya merancang ulang kemasan kardus tipis (hemat 3% emisi). Mengapa keputusan tim kurang tepat?",
+   "o": [
+    [
+     "Karena kardus tipis menambah emisi truk pada setiap pengiriman",
+     "Kemasan yang lebih ringan tidak menambah emisi truk. Bandingkan porsi 3% dengan 55%."
+    ],
+    [
+     "Karena tidak menyasar sumber dominan sehingga penghematannya kecil",
+     ""
+    ],
+    [
+     "Karena emisi kemasan tidak ikut dihitung dalam daur hidup produk",
+     "Kemasan tetap dihitung. Persoalannya ada pada besar porsinya."
+    ],
+    [
+     "Karena kemasan baru boleh diubah setelah semua tahap lain selesai",
+     "Tidak ada urutan wajib seperti itu. Pilihannya mengikuti tahap yang paling besar dampaknya."
+    ]
+   ],
+   "a": "B",
+   "e": "Strategi sirkular efektif jika diarahkan ke tahap penyumbang emisi terbesar, yaitu distribusi bahan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Lima strategi desain sirkular",
+   "q": "Perbandingan dua rancangan wadah distribusi sayur desa (angka latihan) selama 5 tahun: Wadah biasa (massa 8 kg, bahan bakar angkut Rp500.000/th); Wadah ringan berusuk (massa 5 kg, bahan bakar turun Rp120.000/th, tambahan harga awal Rp360.000). Kapan tambahan biaya wadah ringan mulai terbayar penuh?",
+   "o": [
+    [
+     "Setelah 1 tahun pemakaian",
+     "Penghematan 1 tahun baru Rp120.000, masih kurang Rp240.000 dari tambahan biaya."
+    ],
+    [
+     "Setelah 4 tahun pemakaian",
+     "Perhitungan memakai penghematan Rp90.000/th bukan Rp120.000/th."
+    ],
+    [
+     "Setelah 3 tahun pemakaian",
+     ""
+    ],
+    [
+     "Setelah 5 tahun pemakaian",
+     "Tambahan biaya Rp360.000 sudah lunas di tahun ketiga, menyisakan untung Rp240.000 di tahun kelima."
+    ]
+   ],
+   "a": "C",
+   "e": "Waktu balik tambahan biaya = Rp360.000 / Rp120.000/tahun = 3 tahun."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Lima strategi desain sirkular",
+   "q": "Pilih semua keuntungan dari penerapan lima strategi desain sirkular pada produk fasilitas sekolah.",
+   "o": [
+    [
+     "Mengurangi limbah yang langsung dibuang ke tempat pembuangan akhir.",
+     ""
+    ],
+    [
+     "Menurunkan frekuensi pembelian ulang barang sehingga menghemat anggaran jangka panjang.",
+     ""
+    ],
+    [
+     "Membuka peluang perawatan oleh teknisi lokal atau bengkel sekolah.",
+     ""
+    ],
+    [
+     "Menghilangkan seluruh kebutuhan energi dan biaya pada tahap pembuatan pertama.",
+     "Produk sirkular tetap memerlukan energi dan bahan untuk proses awal pembuatannya."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Desain sirkular memperpanjang siklus nilai produk dan material sekaligus menghemat sumber daya jangka panjang."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Kipas aula sekolah (angka latihan) berharga Rp400.000, listrik 5 tahun Rp250.000, rawat Rp50.000, nilai sisa Rp50.000. Berapa ribu rupiah rata-rata TCO per tahunnya?",
+   "a": {
+    "accepted": [
+     "130",
+     "130 rb",
+     "130 ribu"
+    ],
+    "numeric": 130,
+    "tolerance": 0
+   },
+   "e": "TCO total = 400 + 250 + 50 − 50 = 650 ribu Rp. Per tahun = 650 / 5 = 130 ribu Rp."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Rancangan atap halte berinsulasi panas berharga Rp400.000 lebih mahal daripada seng tipis, namun menghemat listrik kipas Rp150.000/tahun dan mengurangi emisi 25 kg CO₂e/tahun selama 8 tahun (angka latihan). Kesimpulan paling akurat adalah ...",
+   "o": [
+    [
+     "Atap berinsulasi tidak layak karena selisih harga awalnya belum kembali di tahun kedua",
+     "Di akhir tahun ke-2 baru Rp300.000, tetapi di akhir umur 8 tahun penghematan kotor mencapai Rp1.200.000."
+    ],
+    [
+     "Seng tipis tetap lebih hemat Rp800.000 karena tidak ada biaya tambahan awal",
+     "Mengabaikan tagihan listrik kipas Rp1.200.000 selama 8 tahun membuat kesimpulan berbalik."
+    ],
+    [
+     "Penghematan emisi hanya terjadi selama tahun pertama pemakaian saja",
+     "Selama 8 tahun penuh, penghematan emisi kumulatifnya 8 × 25 = 200 kg CO₂e."
+    ],
+    [
+     "Atap berinsulasi layak karena balik modal 2,67 tahun dan hemat bersih Rp800.000",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Total hemat listrik = 8 × Rp150.000 = Rp1.200.000. Bersih = Rp1.200.000 − Rp400.000 = Rp800.000; balik tambahan = 400/150 = 2,67 tahun."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Pilih semua pernyataan yang tepat untuk mengevaluasi klaim \"barang mahal pasti paling ramah lingkungan\".",
+   "o": [
+    [
+     "Perlu memeriksa TCO, umur layanan, dan intensitas emisi secara terpisah dari harga label.",
+     ""
+    ],
+    [
+     "Barang tahan lama berharga sedikit lebih tinggi layak bila menghindari pembelian ulang berkali-kali.",
+     ""
+    ],
+    [
+     "Semakin tinggi harga jual di toko maka otomatis semakin rendah emisi CO₂e produknya.",
+     "Tidak ada jaminan hubungan langsung antara harga jual dan rendahnya jejak karbon."
+    ],
+    [
+     "Harga mahal bisa saja hanya berasal dari merek atau impor jarak jauh, bukan mutu rendah emisi.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Penilaian keberlanjutan harus berlandaskan data terukur sepanjang umur layanan, bukan asumsi harga."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Pilih semua tindakan yang tepat bagi pengelola bank sampah sekolah saat mendukung ekonomi sirkular.",
+   "o": [
+    [
+     "Memilah botol plastik dan kertas berdasarkan jenis serta kondisi bersih agar mudah didaur ulang.",
+     ""
+    ],
+    [
+     "Mencampur sisa makanan basah ke tumpukan kertas agar berat timbangan tampak besar.",
+     "Kontaminasi organik merusak nilai daur ulang kertas dan justru meningkatkan limbah."
+    ],
+    [
+     "Menyalurkan komponen elektronik utuh yang masih layak ke program perbaikan atau guna ulang.",
+     ""
+    ],
+    [
+     "Mencatat massa material yang berhasil dialihkan dari TPA tiap bulan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kualitas pemilahan menentukan apakah limbah benar-benar dapat kembali menjadi bahan baku sekunder."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Bandingkan dua pompa air kebun sekolah untuk masa layanan 6 tahun (angka latihan). Pompa A: Rp500.000, umur 2 tahun, listrik Rp100.000/th, rawat Rp25.000/th, sisa Rp0, emisi 18 kg CO₂e/unit. Pompa B: Rp1.200.000, umur 6 tahun, listrik Rp75.000/th, rawat Rp25.000/th, sisa Rp150.000, emisi 30 kg CO₂e/unit. Hitung TCO dan intensitas emisi keduanya, lalu tentukan pilihan terbaik.",
+   "a": {
+    "model_answer": "Model jawaban: Pompa A (perlu 3 unit untuk 6 tahun): C_awal = 3 × Rp500.000 = Rp1.500.000; operasi = 6 × Rp100.000 = Rp600.000; rawat = 6 × Rp25.000 = Rp150.000; sisa = Rp0. TCO A = Rp2.250.000 (Rp375.000/th). Emisi A = 3 × 18 = 54 kg CO₂e (intensitas 9 kg/th). Pompa B (cukup 1 unit): C_awal = Rp1.200.000; operasi = 6 × Rp75.000 = Rp450.000; rawat = Rp150.000; sisa = Rp150.000. TCO B = 1.200.000 + 450.000 + 150.000 − 150.000 = Rp1.650.000 (Rp275.000/th). Emisi B = 30 kg CO₂e (intensitas 5 kg/th). Pilihan terbaik adalah Pompa B karena lebih hemat Rp600.000 dan lebih rendah 24 kg CO₂e.",
+    "rubric": [
+     "Menghitung jumlah unit penggantian Pompa A sebanyak 3 unit untuk menyetarakan masa layanan 6 tahun.",
+     "Menghitung TCO kedua pompa dengan tepat termasuk mengurangkan nilai sisa Pompa B.",
+     "Menghitung total dan intensitas emisi per tahun kedua pompa secara benar.",
+     "Menarik kesimpulan pilihan terbaik berdasarkan kedua bukti (ekonomi dan lingkungan)."
+    ]
+   },
+   "e": "Penyetaraan masa layanan 6 tahun (3 unit A lawan 1 unit B) dan pengurangan nilai sisa menentukan TCO dan intensitas emisi yang adil."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Sebuah usaha katering sekolah di kota Indonesia memiliki dua masalah besar: wadah kirim sekali pakai menumpuk di TPA dan motor kurir boros bensin saat mengangkut kotak yang terlalu berat. Pilih dan jelaskan dua strategi desain sirkular paling relevan beserta cara mengukur keberhasilannya.",
+   "a": {
+    "model_answer": "Model jawaban: Masalah pertama (limbah menumpuk) paling relevan diatasi dengan daur ulang material atau sistem guna ulang wadah terstandar yang dapat dibersihkan dan dipakai berulang, atau minimal mengganti ke wadah yang diterima bank sampah setempat. Masalah kedua (boros bensin angkutan) diatasi dengan pengurangan massa (ringan) pada wadah dan kotak angkut agar beban total kurir turun tanpa mengurangi keamanan makanan. Ukuran keberhasilan: (1) penurunan jumlah kilogram sampah sekali pakai ke TPA per bulan dan (2) penurunan konsumsi liter bensin atau rupiah biaya angkut per 100 porsi kiriman.",
+    "rubric": [
+     "Memilih dua strategi desain sirkular yang masing-masing tepat menjawab satu masalah utama.",
+     "Menjelaskan hubungan sebab-akibat mengapa strategi itu menurunkan biaya dan dampak lingkungan.",
+     "Menyertakan indikator keberhasilan terukur (satuan kg sampah, liter bensin, atau rupiah).",
+     "Menggunakan konteks nyata katering/UMKM Indonesia secara logis dan operasional."
+    ]
+   },
+   "e": "Strategi desain sirkular (guna ulang/daur ulang dan ringan) dipilih langsung sesuai akar masalah dominan serta diukur dengan indikator jelas."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi ekonomi-lingkungan terpadu",
+   "q": "Buatlah panduan singkat 4 langkah bagi pengurus OSIS untuk menerapkan prinsip desain sirkular saat memilih fasilitas baru sekolah (seperti meja, tempat sampah pilah, atau kipas angin). Sertakan satu catatan jujur tentang risiko atau trade-off yang perlu diwaspadai.",
+   "a": {
+    "model_answer": "Model jawaban: Langkah 1 (Identifikasi kebutuhan dan masa layanan): tentukan fungsi utama dan target umur layanan sama agar semua opsi sebanding. Langkah 2 (Hitung TCO): jumlahkan harga beli, perkiraan listrik, perawatan rutin, lalu kurangkan perkiraan nilai sisa. Langkah 3 (Cek strategi sirkular): utamakan barang tahan lama, sambungan modular mudah diperbaiki bengkel sekolah, bahan lokal, dan mudah didaur ulang di akhir pakai. Langkah 4 (Bandingkan intensitas emisi): catat perkiraan emisi latihan per tahun layanan dan dokumentasikan asumsi. Risiko/trade-off: barang awet kadang memerlukan anggaran awal lebih besar sehingga sekolah perlu menyiasati lewat pengadaan bertahap atau perawatan disiplin agar umur panjangnya benar-benar tercapai.",
+    "rubric": [
+     "Menyusun tepat 4 langkah berurutan yang praktis diterapkan pengurus OSIS di sekolah.",
+     "Memasukkan perhitungan TCO lengkap dan penyetaraan masa layanan.",
+     "Mengintegrasikan minimal dua strategi desain sirkular secara konkret.",
+     "Menjelaskan minimal satu risiko atau trade-off nyata beserta cara mengelolanya."
+    ]
+   },
+   "e": "Panduan pengadaan sekolah perlu memadukan masa layanan, TCO, strategi sirkular, intensitas emisi, dan pengelolaan trade-off."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Matriks keputusan berbobot dan batas rancangan",
+   "q": "Jumlah seluruh bobot nilai kriteria pada matriks keputusan berbobot dijaga tepat 100% agar hasil skor tetap pada skala yang seragam.",
+   "a": "B",
+   "e": "Total bobot 100% menjamin kandidat sempurna bernilai tepat 100 dan memudahkan perbandingan antarskenario."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Matriks keputusan berbobot dan batas rancangan",
+   "q": "Mengapa seorang insinyur harus menyaring batas rancangan terlebih dahulu sebelum mengurutkan kandidat berdasarkan skor total?",
+   "o": [
+    [
+     "Karena kandidat yang melanggar batas tetap gagal walau skornya tinggi",
+     ""
+    ],
+    [
+     "Karena skor total baru bisa dihitung kalau batasnya sudah lengkap",
+     "Skor bisa dihitung kapan saja. Masalahnya, kandidat tak layak dapat keliru terpilih."
+    ],
+    [
+     "Karena batas rancangan mendapat bobot terbesar dalam skor total",
+     "Batas tidak diberi bobot. Setiap kandidat hanya bisa lolos atau gugur."
+    ],
+    [
+     "Karena sesudah disaring, bobot kriteria tidak diperlukan lagi",
+     "Setelah kandidat disaring, bobot tetap dipakai untuk menilai siapa yang terbaik."
+    ]
+   ],
+   "a": "A",
+   "e": "Batas adalah syarat mutlak lolos atau gagal, bukan sekadar penambah poin di matriks."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Matriks keputusan berbobot dan batas rancangan",
+   "q": "Matriks keputusan memiliki bobot Biaya 30%, Emisi 45%, dan Kekuatan 25%. Suatu rancangan meraih skor Biaya 80, Emisi 60, dan Kekuatan 76. Berapa skor total berbobotnya?",
+   "a": {
+    "accepted": [
+     "70",
+     "70,0",
+     "70 poin"
+    ],
+    "numeric": 70,
+    "tolerance": 0
+   },
+   "e": "S = 0,30×80 + 0,45×60 + 0,25×76 = 24 + 27 + 19 = 70."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Matriks keputusan berbobot dan batas rancangan",
+   "q": "Sebuah tim merancang rak buku sekolah dengan bobot Biaya 25%, Emisi 35%, Kekuatan 25%, dan Perawatan 15%. Kandidat M mendapat skor berurutan 80, 60, 72, dan 60. Berapa skor totalnya?",
+   "o": [
+    [
+     "68,5",
+     "Bobot Biaya dan Perawatan bergeser sehingga skor Biaya seolah diberi bobot 30%."
+    ],
+    [
+     "68,0",
+     ""
+    ],
+    [
+     "70,0",
+     "Skor Emisi 60 keliru diberi bobot 25% dan skor Biaya 80 diberi bobot 35%."
+    ],
+    [
+     "66,0",
+     "Skor Perawatan 60 (sumbangan 9 poin) terhitung hanya 7 poin."
+    ]
+   ],
+   "a": "B",
+   "e": "S = 0,25×80 + 0,35×60 + 0,25×72 + 0,15×60 = 20 + 21 + 18 + 9 = 68,0."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Matriks keputusan berbobot dan batas rancangan",
+   "q": "Jika kriteria Biaya memiliki bobot 35%, Emisi 30%, dan Kekuatan 20%, berapa persen sisa bobot yang tepat diberikan untuk kriteria Kemudahan Perbaikan agar totalnya 100%?",
+   "o": [
+    [
+     "25%",
+     "Jumlah bobot akan melampaui batas menjadi 110%, bukan 100%."
+    ],
+    [
+     "20%",
+     "Penjumlahan keempat bobot menjadi 105%, melebihi total 100%."
+    ],
+    [
+     "15%",
+     ""
+    ],
+    [
+     "10%",
+     "Jumlah keempat bobot baru mencapai 95%, masih kurang 5%."
+    ]
+   ],
+   "a": "C",
+   "e": "Sisa bobot = 100% − (35% + 30% + 20%) = 15%."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Skor normalisasi dan uji sensitivitas",
+   "q": "Jika satu kandidat memiliki skor lebih rendah pada kriteria tertentu, menaikkan bobot kriteria tersebut akan semakin menguntungkan kandidat itu.",
+   "a": "S",
+   "e": "Menaikkan bobot kriteria yang lemah justru memperbesar ketertinggalan kandidat tersebut dari pesaing yang unggul di sana."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Skor normalisasi dan uji sensitivitas",
+   "q": "Pada aturan skor latihan sBiaya = 200 − TCO(rb)/20 (rentang 0 sampai 100), berapa skor biaya jika suatu desain memiliki TCO sebesar Rp2.400.000 (2.400 rb)?",
+   "a": {
+    "accepted": [
+     "80",
+     "80,0",
+     "80 poin"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "sBiaya = 200 − 2.400 / 20 = 200 − 120 = 80."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Skor normalisasi dan uji sensitivitas",
+   "q": "Dengan rumus latihan sEmisi = 120 − emisi (kg CO₂e, dibatasi 0 sampai 100), berapa skor emisi sebuah rancangan yang total emisinya 48 kg CO₂e?",
+   "o": [
+    [
+     "68",
+     "Nilai emisi seolah dibaca 52 kg CO₂e sehingga 120 − 52 = 68."
+    ],
+    [
+     "82",
+     "Pengurangan salah meminjam puluhan pada 120 − 48."
+    ],
+    [
+     "48",
+     "Angka emisi langsung dipakai sebagai skor tanpa dikurangkan dari 120."
+    ],
+    [
+     "72",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "sEmisi = 120 − 48 = 72."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Skor normalisasi dan uji sensitivitas",
+   "q": "Dua prototipe bangku halte memiliki skor (Biaya, Emisi): P = (90, 50) dan Q = (60, 80). Pada bobot Biaya berapa persen kedua prototipe akan memperoleh skor total tepat sama?",
+   "o": [
+    [
+     "Biaya 50% dan Emisi 50%",
+     ""
+    ],
+    [
+     "Biaya 60% dan Emisi 40%",
+     "Pada bobot 60/40, skor P = 74 lebih tinggi daripada skor Q = 68."
+    ],
+    [
+     "Biaya 40% dan Emisi 60%",
+     "Pada bobot 40/60, skor Q = 72 mengungguli skor P = 66."
+    ],
+    [
+     "Biaya 70% dan Emisi 30%",
+     "Pada bobot 70/30, P unggul jauh dengan 78 dibanding Q sebesar 66."
+    ]
+   ],
+   "a": "A",
+   "e": "Persamaan: 90w + 50(1−w) = 60w + 80(1−w) → 40w + 50 = 80 − 20w → 60w = 30 → w = 0,50 (50%)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Skor normalisasi dan uji sensitivitas",
+   "q": "Pilih semua alasan pentingnya melakukan uji sensitivitas bobot dalam proyek rancang berkelanjutan.",
+   "o": [
+    [
+     "Menghapus kewajiban memenuhi batas kekuatan minimal bila hasil skor berubah.",
+     "Batas keselamatan teknis tetap mengikat dan tidak gugur akibat uji sensitivitas."
+    ],
+    [
+     "Mengetahui seberapa rentan pemenang terhadap perbedaan pendapat prioritas antaranggotanya.",
+     ""
+    ],
+    [
+     "Membuktikan bahwa keputusan tidak bergantung pada satu set angka bobot yang kebetulan semata.",
+     ""
+    ],
+    [
+     "Membantu tim berdiskusi secara objektif saat pemangku kepentingan meminta penyesuaian prioritas.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Uji sensitivitas memperkuat transparansi dan ketangguhan keputusan rancangan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Rancangan fasilitas sekolah yang tahan karat dan hemat daya listrik sekaligus mudah dibongkar-pasang merupakan contoh penggabungan E11-01, E12-02, dan E10-01.",
+   "a": "B",
+   "e": "Ketiga aspek tersebut masing-masing mewakili material, efisiensi energi, dan siklus perancangan berkelanjutan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Dalam proyek rancang berkelanjutan, mengapa menuliskan sumber dan status angka asumsi (latihan vs data pabrik) dianggap etika rekayasa yang penting?",
+   "o": [
+    [
+     "Agar laporan terlihat lebih lengkap di mata pembacanya",
+     "Kelengkapan tampilan bukan tujuannya. Pikirkan keputusan yang diambil pembaca dari angka itu."
+    ],
+    [
+     "Agar pembaca tahu batas keandalan hitungan sebelum memakainya",
+     ""
+    ],
+    [
+     "Agar kekeliruan hitungan menjadi tanggung jawab sumbernya",
+     "Penyusun tetap bertanggung jawab atas hitungannya walau sumbernya ditulis."
+    ],
+    [
+     "Agar angka latihan boleh dipakai sebagai data pabrik",
+     "Status itu ditulis justru supaya angka latihan tidak tertukar dengan data pabrik."
+    ]
+   ],
+   "a": "B",
+   "e": "Kejujuran sumber data melindungi keselamatan dan anggaran saat model diuji di dunia nyata."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Empat komponen unit lampu halte masing-masing mendapat poin kemudahan rawat: rangka 80, akhir pakai 90, energi 70, dan rencana rawat 80. Berapa rata-rata skor perbaikannya?",
+   "a": {
+    "accepted": [
+     "80",
+     "80,0",
+     "80 poin"
+    ],
+    "numeric": 80,
+    "tolerance": 0
+   },
+   "e": "Rata-rata skor perbaikan = (80 + 90 + 70 + 80) / 4 = 320 / 4 = 80."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Rancangan halte memiliki emisi bahan 20 kg, akhir pakai 6 kg, energi 18 kg, dan perawatan 4 kg CO₂e. Batas emisi proyek adalah 50 kg CO₂e. Bagaimana status batas emisinya?",
+   "o": [
+    [
+     "Gagal karena jumlah empat angka melampaui 50 kg CO₂e",
+     "Penjumlahan 20 + 6 + 18 + 4 adalah 48 kg, belum melewati 50 kg."
+    ],
+    [
+     "Lulus pas tepat di angka batas 50 kg CO₂e",
+     "Hasil 48 kg masih memiliki sisa margin 2 kg terhadap batas 50 kg."
+    ],
+    [
+     "Lulus karena total emisi 48 kg CO₂e masih 2 kg di bawah batas 50 kg CO₂e",
+     ""
+    ],
+    [
+     "Gagal karena energi 18 kg harus dikalikan dua sebelum dijumlahkan",
+     "Semua komponen sudah dihitung untuk satu masa layanan penuh yang sama."
+    ]
+   ],
+   "a": "C",
+   "e": "Total emisi = 20 + 6 + 18 + 4 = 48 kg CO₂e, masih di bawah batas 50 kg CO₂e."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Tabel evaluasi tiga kandidat papan penunjuk jalan (batas: emisi maks 40 kg CO₂e, TCO maks Rp1.500.000, kuat min 75): X (35 kg, Rp1.580.000, kuat 88, skor 85); Y (38 kg, Rp1.420.000, kuat 82, skor 79); Z (30 kg, Rp1.350.000, kuat 68, skor 81). Kandidat terbaik adalah ...",
+   "o": [
+    [
+     "X karena skor totalnya 85 dan kekuatannya paling tinggi",
+     "TCO X sebesar Rp1.580.000 melebihi batas anggaran Rp1.500.000."
+    ],
+    [
+     "Z karena emisinya paling rendah dan biayanya termurah",
+     "Kekuatan Z hanya 68 poin, di bawah syarat aman 75 poin."
+    ],
+    [
+     "X dan Z karena sama-sama melampaui skor 80",
+     "Skor tinggi tidak berlaku bila melanggar batas anggaran maupun batas kekuatan."
+    ],
+    [
+     "Y karena lolos ketiga batas rancangan sekaligus",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "X gagal TCO dan Z gagal kekuatan; hanya Y yang lolos ketiga batas."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Mengapa mengganti baterai timbal menjadi baterai LFP pada lampu jalan surya kadang tetap menaikkan skor total meski biaya awalnya lebih mahal?",
+   "o": [
+    [
+     "Karena turunnya emisi dan umur pakai yang panjang menutupi skor biaya",
+     ""
+    ],
+    [
+     "Karena bobot biaya selalu bernilai nol pada semua proyek sekolah",
+     "Biaya tetap memiliki bobot nyata (misalnya 25%), bukan nol."
+    ],
+    [
+     "Karena baterai LFP mengubah kekuatan rangka baja menjadi dua kali lipat",
+     "Baterai meningkatkan keandalan energi dan masa pakai, bukan kekuatan mekanis tiang."
+    ],
+    [
+     "Karena rumus matriks mengalikan harga mahal sebagai tambahan poin positif",
+     "Harga lebih tinggi justru menurunkan skor biaya, namun dapat terimbangi kriteria lain."
+    ]
+   ],
+   "a": "A",
+   "e": "Dalam matriks berbobot, peningkatan besar pada kriteria berbobot tinggi (emisi dan perbaikan) mampu melampaui sedikit turunnya skor biaya."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Integrasi lintas rumpun energi, material, dan desain",
+   "q": "Pilih semua pasangan komponen yang mencerminkan keterpaduan tiga modul prasyarat menuju rekayasa berkelanjutan.",
+   "o": [
+    [
+     "Sambungan baut bongkar-pasang dan jadwal uji prototipe dari proses desain E10-01.",
+     ""
+    ],
+    [
+     "Rangka baja daur ulang berlapis antikarat dari pertimbangan material E11-01.",
+     ""
+    ],
+    [
+     "Panel surya efisien dan lampu LED berdaya rendah dari konsep energi E12-02.",
+     ""
+    ],
+    [
+     "Memilih bahan paling rapuh tanpa perhitungan energi demi memangkas biaya sementara.",
+     "Keputusan itu mengabaikan keselamatan material, efisiensi energi, dan daur hidup."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Rekayasa berkelanjutan memadukan sistem energi, sifat material, dan siklus desain dalam satu rancangan."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Biaya empat bagian lampu halte (ribu Rp) adalah: bahan 850, akhir pakai 190, energi 780, dan perawatan 220. Berapa ribu rupiah total TCO rancangan tersebut?",
+   "a": {
+    "accepted": [
+     "2040",
+     "2.040",
+     "2040 ribu",
+     "2.040 ribu"
+    ],
+    "numeric": 2040,
+    "tolerance": 0
+   },
+   "e": "TCO total = 850 + 190 + 780 + 220 = 2.040 ribu Rp (Rp2.040.000)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Dua anggota tim memperebutkan Desain Alpha (emisi 46 kg, TCO Rp2.100.000, kuat 86, skor 81,5) dan Desain Beta (emisi 52 kg, TCO Rp1.950.000, kuat 88, skor 83,0). Batas resmi proyek menetapkan emisi maksimal 50 kg CO₂e. Apa keputusan yang dapat dipertanggungjawabkan?",
+   "o": [
+    [
+     "Pilih Desain Beta karena skor totalnya unggul 1,5 poin dan lebih murah Rp150.000",
+     "Kelebihan skor tidak sah jika melanggar batas emisi wajib yang telah disepakati."
+    ],
+    [
+     "Pilih Desain Alpha karena Desain Beta melanggar batas emisi 50 kg CO₂e",
+     ""
+    ],
+    [
+     "Pilih Desain Beta sambil menghapus aturan batas emisi dari laporan akhir",
+     "Mengubah batas di akhir tanpa persetujuan merusak objektivitas proses rekayasa."
+    ],
+    [
+     "Pilih kedua desain bergantian tanpa memeriksa total emisi gabungan",
+     "Mencampur dua unit tetap melanggar batas emisi pada unit Beta."
+    ]
+   ],
+   "a": "B",
+   "e": "Batas emisi 50 kg CO₂e menggugurkan Desain Beta (52 kg) meskipun skor total dan biayanya menarik."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Pilih semua hal yang wajib tercantum dalam laporan akhir proyek rancang berkelanjutan kelas.",
+   "o": [
+    [
+     "Jaminan bahwa hasil latihan kelas pasti berlaku identik di seluruh negara tanpa penyesuaian.",
+     "Kondisi iklim, harga, dan jaringan listrik tiap wilayah berbeda sehingga perlu data lokal."
+    ],
+    [
+     "Catatan asumsi bahwa angka faktor emisi dan biaya adalah data latihan bila belum memakai audit resmi.",
+     ""
+    ],
+    [
+     "Daftar batas rancangan, kriteria, dan alasan penetapan bobot yang berjumlah 100%.",
+     ""
+    ],
+    [
+     "Perhitungan lengkap jejak karbon, TCO, serta status lolos atau gagal tiap kandidat.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Laporan rekayasa yang baik bersifat transparan, terukur, dan jujur terhadap batas datanya."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Pilih semua strategi perbaikan realistis apabila kandidat desain awal gagal pada batas TCO maupun batas emisi.",
+   "o": [
+    [
+     "Mengurangi angka emisi pada tabel secara manual tanpa mengubah desain fisik.",
+     "Memanipulasi data melanggar integritas ilmiah dan membahayakan keputusan proyek."
+    ],
+    [
+     "Mengevaluasi ulang tahap dominan emisi untuk memangkas porsi terbesar secara efisien.",
+     ""
+    ],
+    [
+     "Mengganti bagian yang jarang menanggung beban besar dengan bahan lokal lebih ringan.",
+     ""
+    ],
+    [
+     "Merancang sambungan modular agar umur pakai meningkat dan biaya ganti turun.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Perbaikan harus dilakukan pada desain nyata melalui analisis data, bukan mengubah catatan angka."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Evaluasi dua kandidat lampu taman desa (angka latihan) dengan batas emisi maks 55 kg CO₂e, TCO maks Rp2.000.000, kekuatan min 80, dan bobot (Biaya 30%, Emisi 35%, Kekuatan 35%). Kandidat P: emisi 48 kg, TCO Rp1.900.000, kuat 82, skor (Biaya 80, Emisi 72, Kekuatan 82). Kandidat Q: emisi 58 kg, TCO Rp1.700.000, kuat 88, skor (Biaya 90, Emisi 62, Kekuatan 88). Manakah yang dipilih dan mengapa?",
+   "a": {
+    "model_answer": "Model jawaban: Langkah 1 (Cek batas): Kandidat P lolos semua batas (48 <= 55 kg, Rp1.900.000 <= Rp2.000.000, kuat 82 >= 80). Kandidat Q gagal batas emisi karena 58 kg melebihi 55 kg CO₂e walaupun lebih murah dan lebih kuat. Langkah 2 (Hitung skor): P = 0,30×80 + 0,35×72 + 0,35×82 = 24 + 25,2 + 28,7 = 77,9. (Sebagai pembanding Q = 0,30×90 + 0,35×62 + 0,35×88 = 27 + 21,7 + 30,8 = 79,5). Kesimpulan: tetap wajib memilih Kandidat P karena hanya P yang memenuhi seluruh batas rancangan wajib.",
+    "rubric": [
+     "Memeriksa ketiga batas rancangan untuk kedua kandidat secara eksplisit.",
+     "Mengidentifikasi bahwa Kandidat Q gugur karena emisi 58 kg melewati batas 55 kg CO₂e.",
+     "Menghitung skor total berbobot Kandidat P (77,9) dengan tepat dan konsisten.",
+     "Menyimpulkan pemilihan Kandidat P beserta alasan mengapa skor Q (79,5) tidak menyelamatkannya."
+    ]
+   },
+   "e": "Batas rancangan wajib disaring sebelum pemeringkatan; skor tinggi tidak meloloskan kandidat yang melanggar batas emisi."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Tim OSIS mengusulkan rancangan tempat parkir sepeda sekolah beratap panel surya dengan bobot: Biaya 20%, Emisi 40%, Kekuatan 20%, Estetika 20%. Apakah bobot tersebut sudah seimbang untuk fasilitas publik luar ruang di daerah tropis yang rawan angin kencang? Beri saran perbaikan bobot beserta alasannya.",
+   "a": {
+    "model_answer": "Model jawaban: Bobot tersebut kurang tepat untuk fasilitas luar ruang rawan angin karena Estetika (20%) disamakan dengan Kekuatan (20%), padahal keselamatan struktur di musim hujan dan angin kencang jauh lebih mendesak daripada tampilan luar. Saran perbaikan: turunkan bobot Estetika menjadi 5% atau 10%, naikkan Kekuatan/Keselamatan menjadi 30% sampai 35%, jaga Emisi sekitar 30% sampai 35%, dan Biaya 25%. Total tetap 100% (misal: Biaya 25%, Emisi 35%, Kekuatan 30%, Estetika 10%). Perbaikan ini juga tetap harus disertai batas kekuatan minimum agar rangka aman bagi siswa.",
+    "rubric": [
+     "Menilai ketidakseimbangan bobot Estetika dibanding Kekuatan pada konteks daerah tropis rawan angin.",
+     "Mengusulkan kombinasi bobot baru yang jumlahnya tepat 100%.",
+     "Memberikan alasan teknis dan keselamatan yang masuk akal untuk tiap perubahan bobot.",
+     "Menegaskan bahwa keselamatan tetap memerlukan batas rancangan minimum di luar skor bobot."
+    ]
+   },
+   "e": "Bobot kriteria harus mencerminkan risiko keselamatan lapangan, berjumlah tepat 100%, dan didampingi batas rancangan wajib."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Keputusan desain akhir dan refleksi kritis",
+   "q": "Sebagai penutup lintas rumpun energi, material, dan desain, rancang satu konsep fasilitas sederhana berkelanjutan untuk sekolah atau desamu (misalnya halte mini, lampu taman, atau meja baca luar ruang). Tentukan 3 batas rancangan, 3 kriteria berbobot (total 100%), pilihan bahan/energi/akhir pakai, serta satu cara uji sensitivitas.",
+   "a": {
+    "model_answer": "Model jawaban: Konsep: meja baca luar ruang berkanopi surya untuk taman desa. Tiga batas rancangan: (1) emisi 5 tahun paling banyak 60 kg CO₂e (angka latihan), (2) TCO paling banyak Rp2.500.000, (3) kekuatan beban duduk minimal 85 poin. Tiga kriteria berbobot (total 100%): Biaya 25%, Emisi 40%, Ketahanan/Perbaikan 35%. Pilihan terpadu: rangka baja daur ulang lapis antikarat (E11-01), papan meja kayu lokal bersertifikat, lampu LED mini bertenaga panel surya dengan baterai tahan lama (E12-02), dan sambungan baut modular mudah dibongkar-pasang serta diperbaiki (E10-01). Uji sensitivitas: hitung ulang skor saat bobot Biaya naik menjadi 40% (Emisi 30%, Ketahanan 30%) untuk memeriksa apakah desain tetap unggul dibanding opsi kayu murah tanpa panel surya.",
+    "rubric": [
+     "Menetapkan satu konsep fasilitas sekolah/desa yang konkret dan jelas.",
+     "Menuliskan 3 batas rancangan terukur serta 3 kriteria berbobot dengan jumlah tepat 100%.",
+     "Mengintegrasikan energi, material, dan akhir pakai modular secara konsisten.",
+     "Menjelaskan satu skenario uji sensitivitas bobot beserta catatan angka latihan."
+    ]
+   },
+   "e": "Rancangan berkelanjutan menyatukan energi, material, dan akhir pakai modular dengan batas wajib, bobot 100%, dan uji sensitivitas."
+  }
+ ]
+}

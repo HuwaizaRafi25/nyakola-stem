@@ -1,0 +1,209 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa urutan menjadi pembeda utama permutasi dan kombinasi?",
+     "p": [
+      "Ketika kamu menyusun tiga digit PIN loker, angka 1-2-3 dan 3-2-1 jelas membuka kunci yang berbeda. Namun ketika kamu memilih tiga nama teman untuk satu kelompok piket, menukar urutan penyebutan tidak mengubah siapa saja yang masuk kelompok itu.",
+      "Perbedaan inilah yang memisahkan permutasi (urutan penting) dari kombinasi (urutan diabaikan)."
+     ]
+    },
+    {
+     "h": "Mengapa rumus permutasi memakai n! / (n − r)!?",
+     "p": [
+      "Pilihan pertama bisa diisi n objek, pilihan kedua tersisa n − 1 objek, dan seterusnya sampai r posisi terisi.",
+      "Bentuk n! / (n − r)! adalah cara ringkas memotong perkalian faktorial tepat setelah r faktor pertama."
+     ]
+    },
+    {
+     "h": "Mengapa kombinasi selalu membagi hasil permutasi dengan r!?",
+     "p": [
+      "Setiap satu kelompok berisi r objek berbeda dapat diatur ulang posisinya sebanyak r! cara yang semuanya dianggap sama dalam kombinasi.",
+      "Dengan membagi r!, kita menghapus pengulangan urutan sehingga tiap kelompok unik hanya dihitung satu kali."
+     ]
+    },
+    {
+     "h": "Mengapa 0! didefinisikan sama dengan 1?",
+     "p": [
+      "Bayangkan ada 5 buku dan kamu ingin menyusun seluruhnya: P(5, 5) = 5! / 0!. Supaya hasilnya tetap sama dengan 5!, nilai 0! wajib sama dengan 1.",
+      "Aturan ini juga konsisten untuk C(n, n) = 1 dan C(n, 0) = 1, yaitu tepat satu cara untuk memilih semua atau tidak memilih sama sekali."
+     ]
+    },
+    {
+     "h": "Mengapa rumus dasar tidak cocok untuk huruf kembar atau pengulangan?",
+     "p": [
+      "Jika sebuah angka boleh dipakai berkali-kali pada kode sandi, jumlah pilihan di tiap slot tidak berkurang menjadi n − 1 melainkan tetap n.",
+      "Begitu pula jika ada objek identik, pertukaran dua objek yang sama tidak menghasilkan susunan baru sehingga diperlukan pembagian tambahan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dari 8 siswa tim basket sekolah, akan dipilih seorang kapten dan seorang wakil kapten. Berapa banyak susunan yang mungkin?",
+     "steps": [
+      "Periksa urutan: menukar posisi kapten dan wakil menghasilkan susunan berbeda, jadi gunakan permutasi.",
+      "Masukkan n = 8 dan r = 2 ke rumus P(8, 2) = 8! / (8 − 2)! = 8 × 7.",
+      "Diperoleh 56 susunan berbeda."
+     ],
+     "ans": "56 susunan"
+    },
+    {
+     "q": "Sebuah perpustakaan desa memiliki 11 buku cerita rakyat baru. Pengunjung boleh meminjam 2 buku berbeda sekaligus. Berapa banyak pasangan buku yang dapat dipilih?",
+     "steps": [
+      "Periksa urutan: meminjam buku A lalu B sama saja dengan meminjam B lalu A, jadi gunakan kombinasi.",
+      "Hitung C(11, 2) = (11 × 10) / 2! = 110 / 2.",
+      "Diperoleh 55 pasangan buku."
+     ],
+     "ans": "55 pasangan"
+    },
+    {
+     "q": "Hitunglah selisih antara P(5, 3) dan C(5, 3) untuk melihat besar pengaruh urutan pada pemilihan 3 objek dari 5 objek.",
+     "steps": [
+      "Hitung permutasi: P(5, 3) = 5 × 4 × 3 = 60.",
+      "Hitung kombinasi: C(5, 3) = 60 / 3! = 60 / 6 = 10.",
+      "Kurangkan keduanya: 60 − 10 = 50 cara."
+     ],
+     "ans": "50 cara"
+    }
+   ],
+   "life": "Di Indonesia, penentuan jadwal juara 1-2-3 pada lomba agustusan di kampung atau kode nomor antrean layanan publik memakai prinsip permutasi karena urutan sangat penting. Sebaliknya, undian dua pemenang hadiah hiburan yang nilainya sama persis memakai prinsip kombinasi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa distribusi binomial muncul pada percobaan berulang?",
+     "p": [
+      "Banyak peristiwa sehari-hari punya dua hasil tegas: lolos atau gagal uji, tumbuh atau tidak tumbuh, benar atau salah saat menebak.",
+      "Saat percobaan semacam itu diulang n kali secara bebas dengan peluang sukses tetap, sebaran banyak suksesnya mengikuti pola binomial."
+     ]
+    },
+    {
+     "h": "Mengapa kita wajib mengalikan koefisien C(n, k)?",
+     "p": [
+      "Satu rumus p^k (1 − p)^(n − k) hanya menghitung peluang satu urutan tertentu, misalnya seluruh sukses muncul di awal lalu sisanya gagal.",
+      "Padahal sukses bisa tersebar di posisi mana saja sebanyak C(n, k) cara yang saling lepas, sehingga peluangnya harus dikalikan C(n, k)."
+     ]
+    },
+    {
+     "h": "Mengapa nilai harapan μ = np tidak harus bilangan bulat?",
+     "p": [
+      "Nilai harapan menggambarkan rata-rata hasil jika percobaan yang sama diulang sangat banyak kali, bukan tebakan satu kali percobaan.",
+      "Contohnya pada 5 lemparan koin seimbang, rata-rata jangka panjangnya 2,5 angka meskipun dalam satu kali percobaan tidak pernah muncul 2,5 angka."
+     ]
+    },
+    {
+     "h": "Mengapa sebaran paling lebar saat p = 0,5?",
+     "p": [
+      "Perkalian p(1 − p) mencapai nilai maksimum tepat saat p = 0,5, yaitu 0,25. Ketika p mendekati 0 atau 1, hasil menjadi sangat mudah ditebak sehingga sebarannya menyempit.",
+      "Inilah alasan ragam σ² = np(1 − p) paling besar pada koin seimbang dibanding koin yang berat sebelah."
+     ]
+    },
+    {
+     "h": "Mengapa pengambilan tanpa pengembalian dari populasi kecil merusak binomial?",
+     "p": [
+      "Jika kamu mengambil 3 bola dari kotak berisi 6 bola tanpa mengembalikannya, sisa bola di kotak langsung berubah sehingga peluang pengambilan berikutnya ikut berubah.",
+      "Secara praktis, pendekatan binomial hanya cukup aman bila sampel tidak melebihi 10% dari total populasi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah koperasi pertanian menguji benih jagung dengan daya tumbuh p = 0,7. Jika ditanam 20 benih secara bebas, berapa nilai harapan benih yang tumbuh?",
+     "steps": [
+      "Identifikasi parameter binomial: n = 20 dan p = 0,7.",
+      "Gunakan rumus nilai harapan: μ = n × p = 20 × 0,7.",
+      "Diperoleh nilai harapan μ = 14 benih."
+     ],
+     "ans": "14 benih"
+    },
+    {
+     "q": "Hitung simpangan baku σ untuk percobaan binomial dengan n = 36 dan peluang sukses p = 0,5.",
+     "steps": [
+      "Hitung ragam terlebih dahulu: σ² = np(1 − p) = 36 × 0,5 × 0,5 = 9.",
+      "Tarik akar kuadrat untuk mendapatkan simpangan baku: σ = √9 = 3."
+     ],
+     "ans": "3"
+    },
+    {
+     "q": "Sebuah lampu hias punya peluang menyala normal p = 0,9. Jika 3 lampu dipasang bebas, hitung peluang tepat k = 2 lampu menyala normal.",
+     "steps": [
+      "Gunakan rumus binomial: P(X = 2) = C(3, 2) × (0,9)² × (0,1)¹.",
+      "Hitung masing-masing bagian: C(3, 2) = 3, (0,9)² = 0,81, dan (0,1)¹ = 0,1.",
+      "Kalikan seluruhnya: 3 × 0,81 × 0,1 = 0,243."
+     ],
+     "ans": "0,243"
+    }
+   ],
+   "life": "Pengawasan mutu (quality control) pada industri keripik, benih padi unggul, atau obat-obatan di Indonesia sering mengambil sampel tetap dari ribuan unit produksi. Karena populasinya sangat besar, peluang menemukan unit cacat dianggap konstan sehingga sebarannya dimodelkan dengan distribusi binomial."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa banyak data nyata berbentuk kurva lonceng?",
+     "p": [
+      "Tinggi badan, panjang daun, atau berat kemasan pabrik dipengaruhi oleh sangat banyak faktor kecil yang saling menambah dan mengurangi secara acak.",
+      "Hasil gabungan faktor acak tersebut cenderung menumpuk di sekitar rata-rata dan menurun simetris ke kedua sisi."
+     ]
+    },
+    {
+     "h": "Mengapa skor Z menghilangkan perbedaan skala dan satuan?",
+     "p": [
+      "Nilai 85 di satu sekolah tidak otomatis lebih baik daripada 80 di sekolah lain jika rata-rata dan tingkat penyebaran nilainya berbeda.",
+      "Skor Z = (X − μ) / σ mengubah semua data ke ukuran yang sama, yakni seberapa banyak simpangan baku posisi data tersebut dari rata-ratanya."
+     ]
+    },
+    {
+     "h": "Mengapa skor Z negatif yang kecil angkanya justru lebih tinggi?",
+     "p": [
+      "Skor Z mengikuti urutan garis bilangan biasa: −1 berada di sebelah kanan −2, sehingga −1 lebih dekat ke rata-rata daripada −2.",
+      "Karena itu, kemasan atau nilai dengan Z = −1 secara relatif lebih unggul dibanding yang memiliki Z = −2."
+     ]
+    },
+    {
+     "h": "Mengapa ekor di atas μ + 1σ bernilai 16%, bukan 32%?",
+     "p": [
+      "Di antara μ − 1σ dan μ + 1σ terdapat sekitar 68% data, sehingga di luar rentang itu tersisa 100% − 68% = 32%.",
+      "Karena kurva lonceng simetris, sisa 32% terbagi rata ke ekor kiri (16%) dan ekor kanan (16%)."
+     ]
+    },
+    {
+     "h": "Mengapa data miring tidak cocok memakai aturan empiris?",
+     "p": [
+      "Aturan 68% - 95% - 99,7% diturunkan khusus dari persamaan matematika kurva lonceng yang simetris sempurna.",
+      "Pada data yang punya pencilan ekstrem ke satu sisi, seperti pendapatan harian atau waktu pengiriman ke pulau terpencil, persentase kanan dan kiri tidak lagi seimbang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Berat bersih bungkus tepung terigu berdistribusi normal dengan μ = 1.000 g dan σ = 25 g. Hitung skor Z untuk bungkus seberat 975 g.",
+     "steps": [
+      "Gunakan rumus Z = (X − μ) / σ dengan X = 975, μ = 1.000, dan σ = 25.",
+      "Z = (975 − 1.000) / 25 = −25 / 25 = −1."
+     ],
+     "ans": "Z = −1"
+    },
+    {
+     "q": "Lama waktu tempuh angkutan di sebuah rute berdistribusi normal dengan μ = 45 menit dan σ = 5 menit. Tentukan rentang waktu yang memuat sekitar 99,7% perjalanan.",
+     "steps": [
+      "Aturan empiris memasangkan 99,7% dengan rentang μ ± 3σ.",
+      "Hitung batas bawah: 45 − 3(5) = 30 menit.",
+      "Hitung batas atas: 45 + 3(5) = 60 menit."
+     ],
+     "ans": "30 menit sampai 60 menit"
+    },
+    {
+     "q": "Nilai ujian fisika kelas XII berdistribusi normal dengan μ = 68 dan σ = 7. Sekitar berapa persen siswa memperoleh nilai di atas 82?",
+     "steps": [
+      "Hitung skor Z untuk X = 82: Z = (82 − 68) / 7 = 14 / 7 = +2.",
+      "Menurut aturan empiris, rentang μ ± 2σ memuat 95%, sehingga kedua ekor luar berjumlah 5%.",
+      "Karena hanya ekor kanan (di atas 82), bagi dua: 5% / 2 = 2,5%."
+     ],
+     "ans": "2,5%"
+    }
+   ],
+   "life": "Posyandu di seluruh Indonesia memantau kurva pertumbuhan tinggi dan berat badan balita berdasarkan sebaran normal. Selain itu, pabrik air minum kemasan dan penggilingan kopi UMKM memakai rentang simpangan baku agar isi bersih produknya tetap sesuai label tanpa merugi atau mengecewakan pembeli."
+  }
+ ]
+}

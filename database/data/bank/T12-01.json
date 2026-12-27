@@ -1,0 +1,1617 @@
+{
+ "module": "T12-01",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Aturan tetap vs belajar dari data",
+   "q": "Program otomatis yang bekerja memakai daftar aturan jika-maka sederhana tidak selalu merupakan AI yang belajar dari data.",
+   "a": "B",
+   "e": "Banyak sistem otomatis seperti penanak nasi atau lampu berjadwal hanya menjalankan aturan tetap buatan manusia tanpa belajar dari contoh data."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Aturan tetap vs belajar dari data",
+   "q": "Di sebuah koperasi sekolah, sistem mana yang paling tepat cukup dibangun memakai aturan tetap?",
+   "o": [
+    [
+     "Menghitung potongan Rp5.000 untuk belanja minimal Rp50.000",
+     ""
+    ],
+    [
+     "Mengenali jenis ikan nila atau lele dari foto kolam keruh",
+     "Ciri visual ikan di air keruh terlalu bervariasi untuk dirumuskan dengan aturan jika-maka sederhana."
+    ],
+    [
+     "Memahami keluhan pelanggan berbahasa daerah di pesan singkat UMKM",
+     "Variasi kata, singkatan, dan dialek membutuhkan pengenalan pola dari contoh data."
+    ],
+    [
+     "Menilai kematangan buah durian dari rekaman suara ketukan kulit",
+     "Pola gelombang suara beragam sehingga sulit ditulis lengkap sebagai aturan manual."
+    ]
+   ],
+   "a": "A",
+   "e": "Aturan potongan harga punya syarat angka tunggal yang pasti sehingga aturan jika-maka sudah cukup, jelas, dan akurat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Aturan tetap vs belajar dari data",
+   "q": "Mengapa sistem yang belajar dari data contoh sering dipilih untuk mengenali tulisan tangan alamat paket?",
+   "o": [
+    [
+     "Karena sistem belajar dari data sama sekali tidak membutuhkan komputer",
+     "Justru pemrosesan pola dari banyak contoh membutuhkan daya hitung komputer."
+    ],
+    [
+     "Karena bentuk huruf tiap orang terlalu beragam untuk aturan manual",
+     ""
+    ],
+    [
+     "Karena semua tulisan tangan warga pasti berbentuk persis sama",
+     "Bila semua huruf selalu persis sama, aturan pencocokan sederhana sudah cukup."
+    ],
+    [
+     "Karena aturan jika-maka dilarang dipakai pada usaha pengiriman barang",
+     "Aturan tetap tetap boleh dipakai, misalnya untuk menghitung tarif berdasarkan berat."
+    ]
+   ],
+   "a": "B",
+   "e": "Ragam bentuk huruf tangan terlalu luas bagi aturan manual, sedangkan pendekatan data contoh mampu menangkap kemiripan pola."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Aturan tetap vs belajar dari data",
+   "q": "Pilih semua pernyataan yang benar mengenai pendekatan gabungan (aturan tetap + belajar dari data).",
+   "o": [
+    [
+     "Dapat memakai aturan tetap untuk syarat wajib yang tidak boleh dilanggar.",
+     ""
+    ],
+    [
+     "Mengharuskan semua angka batas pasti dihapus agar data dapat bekerja.",
+     "Justru keunggulan pendekatan gabungan adalah tetap mempertahankan syarat batas pasti."
+    ],
+    [
+     "Dapat memakai belajar dari data untuk membaca pola gambar atau teks yang beragam.",
+     ""
+    ],
+    [
+     "Selalu gagal pada transaksi koperasi maupun aplikasi layanan publik.",
+     "Justru banyak sistem nyata menggabungkan keduanya agar aman dan fleksibel."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Pendekatan gabungan memadukan ketegasan aturan tertulis dengan kemampuan pengenalan pola dari contoh data."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Aturan tetap vs belajar dari data",
+   "q": "Jika sebuah sistem sudah memakai data contoh untuk mengenali pola, sistem itu tidak boleh lagi memakai aturan batas angka seperti usia minimum.",
+   "a": "S",
+   "e": "Banyak sistem gabungan tetap menerapkan aturan wajib (misalnya syarat usia atau daftar resmi) berdampingan dengan komponen pengenalan pola."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Sebuah pemilah surat resmi mencatat TP = 28, TN = 52, FP = 12, dan FN = 8. Berapa persen akurasi pemilah tersebut?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%",
+     "80 %"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Total = 28 + 52 + 12 + 8 = 100. Akurasi = (28 + 52) / 100 = 80%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Pada uji saringan komentar kasar di forum desa, tercatat TP = 36 dan FP = 9. Berapa persen presisi sistem tersebut?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%",
+     "80 %"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Presisi = TP / (TP + FP) = 36 / (36 + 9) = 36 / 45 = 0,80 = 80%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Sebuah kamera pemilah biji jagung rusak mencatat TP = 42 dan FN = 18. Berapa persen recall sistem tersebut?",
+   "a": {
+    "accepted": [
+     "70",
+     "70%",
+     "70 %"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "Recall = TP / (TP + FN) = 42 / (42 + 18) = 42 / 60 = 0,70 = 70%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Penguji mutu tahu di UMKM memeriksa 200 potong tahu dan mendapat TP = 54, TN = 122, FP = 18, FN = 6. Berapa persen akurasinya?",
+   "a": {
+    "accepted": [
+     "88",
+     "88%",
+     "88 %"
+    ],
+    "numeric": 88,
+    "tolerance": 0.01
+   },
+   "e": "Akurasi = (TP + TN) / total = (54 + 122) / 200 = 176 / 200 = 88%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Alat deteksi telur retak di peternakan mencatat TP = 21, FP = 9, FN = 4, TN = 66. Berapa presisi alat tersebut?",
+   "o": [
+    [
+     "87%",
+     "87% adalah akurasi: (21 + 66) / 100, bukan presisi."
+    ],
+    [
+     "84%",
+     "84% adalah recall: 21 / (21 + 4), bukan presisi."
+    ],
+    [
+     "70%",
+     ""
+    ],
+    [
+     "21%",
+     "21% hanya membagi TP dengan total 100 telur, bukan dengan TP + FP = 30."
+    ]
+   ],
+   "a": "C",
+   "e": "Presisi = TP / (TP + FP) = 21 / (21 + 9) = 21 / 30 = 70%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Sistem penanda buku terlambat di perpus sekolah mencatat TP = 27, FN = 9, FP = 3, TN = 61. Berapa recall sistem tersebut?",
+   "o": [
+    [
+     "90%",
+     "90% adalah presisi: 27 / (27 + 3), bukan recall."
+    ],
+    [
+     "88%",
+     "88% adalah akurasi: (27 + 61) / 100, bukan recall."
+    ],
+    [
+     "27%",
+     "27% membagi TP dengan total 100 buku, bukan dengan TP + FN = 36."
+    ],
+    [
+     "75%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Recall = TP / (TP + FN) = 27 / (27 + 9) = 27 / 36 = 75%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Sebuah pemilah sampah plastik mencatat TP = 45, TN = 45, FP = 15, FN = 15. Berapa akurasi sistem tersebut?",
+   "o": [
+    [
+     "75%",
+     ""
+    ],
+    [
+     "37,5%",
+     "37,5% hanya menghitung TP / total (45 / 120), melupakan TN = 45."
+    ],
+    [
+     "90%",
+     "90% terjadi jika menjumlahkan TP + TN = 90 lalu dianggap langsung persen tanpa dibagi total 120."
+    ],
+    [
+     "50%",
+     "50% adalah perbandingan 45 / 90 atau menganggap separuh benar tanpa memakai total 120."
+    ]
+   ],
+   "a": "A",
+   "e": "Total = 45 + 45 + 15 + 15 = 120. Akurasi = (45 + 45) / 120 = 90 / 120 = 75%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Akurasi, presisi, dan recall sederhana",
+   "q": "Pemeriksaan cepat daun teh mencatat TP = 16, FP = 4, FN = 4, TN = 76. Berapa selisih antara akurasi dan presisi alat itu?",
+   "o": [
+    [
+     "8 poin persen",
+     "8 poin persen terjadi jika membandingkan akurasi 92% dengan nilai 84% yang keliru."
+    ],
+    [
+     "12 poin persen",
+     ""
+    ],
+    [
+     "16 poin persen",
+     "16 adalah nilai TP, bukan selisih antara akurasi dan presisi."
+    ],
+    [
+     "4 poin persen",
+     "4 adalah jumlah FP atau FN, bukan selisih persentase."
+    ]
+   ],
+   "a": "B",
+   "e": "Akurasi = (16 + 76) / 100 = 92%. Presisi = 16 / (16 + 4) = 80%. Selisihnya = 92% - 80% = 12 poin persen."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Di posyandu desa, alat bantu skrining awal mendeteksi tanda kekurangan gizi pada 100 balita: 10 balita memang perlu rujukan. Jika alat hanya menebak \"Semua sehat\", akurasinya 90%. Mengapa alat ini tetap buruk?",
+   "o": [
+    [
+     "Karena akurasi 90% seharusnya bernilai 10% bila dihitung dari TP + TN",
+     "Secara hitungan (0 + 90) / 100 memang bernilai 90%."
+    ],
+    [
+     "Karena sistem menghasilkan 90 salah positif (FP = 90)",
+     "Tidak ada balita sehat yang salah ditandai perlu rujukan (FP = 0)."
+    ],
+    [
+     "Karena recall-nya 0%, seluruh balita yang butuh rujukan terlewat",
+     ""
+    ],
+    [
+     "Karena jumlah balita sehat terlalu sedikit untuk dihitung",
+     "Justru kelompok negatif yang dominan membuat akurasi tampak tinggi."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada kasus yang langka namun penting, recall tinggi wajib diperiksa karena akurasi 90% dapat menyembunyikan kegagalan total menangkap kasus positif."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Pemilah pesan masuk ke admin UMKM sering salah memasukkan pesanan asli pelanggan ke folder spam (FP tinggi). Metrik mana yang paling langsung menunjukkan masalah tersebut?",
+   "o": [
+    [
+     "Jumlah total sampel yang diperiksa",
+     "Jumlah sampel hanya menunjukkan ukuran data, tidak membedakan FP atau FN."
+    ],
+    [
+     "Biaya langkah heuristik h(n)",
+     "Heuristik h(n) adalah konsep pencarian rute, bukan evaluasi pemilah pesan."
+    ],
+    [
+     "Akurasi saja tanpa memeriksa TP dan FP",
+     "Akurasi dapat tampak tinggi bila banyak pesan spam asli yang berhasil dibuang (TN besar)."
+    ],
+    [
+     "Presisi yang rendah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Presisi = TP / (TP + FP). Ketika FP besar (banyak pesanan asli dikira spam), nilai presisi langsung turun."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Tabel uji 2 versi saringan penyakit kopi (sama-sama 100 daun, 20 daun sakit): Versi P (TP=10, FN=10, FP=2, TN=78) dan Versi Q (TP=18, FN=2, FP=10, TN=70). Mengapa Versi Q lebih disukai petani meski akurasinya sama-sama 88%?",
+   "o": [
+    [
+     "Karena recall Versi Q 90%, jauh lebih tinggi daripada Versi P (50%)",
+     ""
+    ],
+    [
+     "Karena presisi Versi Q lebih tinggi daripada Versi P",
+     "Presisi Versi Q = 18/28 (64,3%) lebih rendah daripada Versi P = 10/12 (83,3%)."
+    ],
+    [
+     "Karena Versi Q tidak pernah salah menandai daun sehat sebagai sakit",
+     "Versi Q justru punya 10 salah positif (FP = 10)."
+    ],
+    [
+     "Karena Versi Q memiliki lebih sedikit total daun yang diperiksa",
+     "Kedua versi sama-sama memeriksa 100 daun."
+    ]
+   ],
+   "a": "A",
+   "e": "Untuk penyakit tanaman, daun sakit yang terlewat (FN) cepat menular; Versi Q memangkas FN dari 10 menjadi 2."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Suatu sistem penanda transaksi palsu pada koperasi mencatat TP = 15, FN = 5, FP = 15, TN = 65. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Recall-nya adalah 75%.",
+     ""
+    ],
+    [
+     "Presisinya adalah 50%.",
+     ""
+    ],
+    [
+     "Presisinya adalah 75%.",
+     "75% adalah recall (15/20), sedangkan presisi = 15/(15+15) = 50%."
+    ],
+    [
+     "Akurasinya adalah 90%.",
+     "(15+65)/100 = 80%, bukan 90%."
+    ],
+    [
+     "Akurasinya adalah 80%.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Akurasi = 80/100 = 80%; presisi = 15/30 = 50%; recall = 15/20 = 75%."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Pilih semua situasi yang lebih tepat memakai aturan tetap dibanding belajar dari data saja.",
+   "o": [
+    [
+     "Menentukan denda keterlambatan Rp2.000 per hari dari tanggal jatuh tempo resmi.",
+     ""
+    ],
+    [
+     "Mengaktifkan pompa penyiram tepat pukul 06.00 dan 17.00 setiap hari.",
+     ""
+    ],
+    [
+     "Mengenali suara batuk sapi sakit di tengah kebisingan kandang.",
+     "Pola audio di lingkungan bising sangat beragam sehingga butuh belajar dari data."
+    ],
+    [
+     "Menebak topik curhatan warga dari teks bebas berbahasa campuran.",
+     "Bahasa bebas dan campuran sulit dirumuskan lengkap dengan aturan manual."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Aturan tetap paling andal saat syaratnya pasti, numerik, atau jadwal resmi yang jelas."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Pada dua alat pemilah dengan total sampel sama, alat yang memiliki akurasi lebih tinggi selalu memiliki recall lebih tinggi pula.",
+   "a": "S",
+   "e": "Alat dengan akurasi tinggi bisa memiliki banyak TN tetapi melewatkan kasus positif (FN besar) sehingga recall-nya justru rendah."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Klinik sekolah menguji dua alat skrining demam pada 100 siswa (20 memang perlu diperiksa lanjut). Alat 1: TP=12, FN=8, FP=2, TN=78. Alat 2: TP=19, FN=1, FP=10, TN=70. Hitung akurasi, presisi, dan recall keduanya, lalu tentukan alat mana yang lebih cocok untuk skrining awal!",
+   "a": {
+    "model_answer": "Alat 1: akurasi = (12+78)/100 = 90%, presisi = 12/14 ≈ 85,7%, recall = 12/20 = 60%. Alat 2: akurasi = (19+70)/100 = 89%, presisi = 19/29 ≈ 65,5%, recall = 19/20 = 95%. Untuk skrining awal kesehatan, Alat 2 lebih cocok karena hanya melewatkan 1 siswa (FN = 1, recall 95%) meski menimbulkan 10 pemeriksaan ulang tambahan (FP = 10), sedangkan Alat 1 melewatkan 8 siswa yang sakit.",
+    "rubric": [
+     "Menghitung akurasi Alat 1 (90%) dan Alat 2 (89%) dengan benar.",
+     "Menghitung presisi Alat 1 (≈85,7%) dan Alat 2 (≈65,5%) dengan benar.",
+     "Menghitung recall Alat 1 (60%) dan Alat 2 (95%) dengan benar.",
+     "Memilih Alat 2 dengan alasan meminimalkan salah negatif (FN) pada skrining kesehatan."
+    ]
+   },
+   "e": "Skrining awal mengutamakan recall tinggi agar kasus nyata tidak terlewat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Pengembang aplikasi UMKM berkata, \"Semua fitur otomatis kami pakai AI belajar dari data, termasuk penjumlahan total belanja di keranjang.\" Evaluasi terbaik adalah?",
+   "o": [
+    [
+     "Tepat, karena belajar dari data selalu lebih akurat saat menjumlahkan uang",
+     "Penjumlahan aritmetika pasti 100% tepat dengan aturan tetap, sedangkan tebakan data bisa keliru."
+    ],
+    [
+     "Kurang tepat; penjumlahan berumus pasti sehingga cukup memakai aturan tetap",
+     ""
+    ],
+    [
+     "Tepat, asalkan jumlah keranjang lebih dari 10 barang",
+     "Banyaknya barang tidak mengubah sifat pasti dari operasi penjumlahan."
+    ],
+    [
+     "Kurang tepat, karena penjumlahan seharusnya dilakukan manual tanpa komputer",
+     "Komputer tetap dipakai, tetapi dengan aturan perhitungan tetap yang deterministik."
+    ]
+   ],
+   "a": "B",
+   "e": "Tidak semua otomatisasi memerlukan belajar dari data. Gunakan alat yang paling tepat, sederhana, dan dapat dipercaya."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Manakah pernyataan evaluasi yang tepat untuk membandingkan kinerja pemilah foto hama sebelum digunakan di kelompok tani?",
+   "o": [
+    [
+     "Harus memeriksa recall agar hama berbahaya tidak banyak terlewat.",
+     ""
+    ],
+    [
+     "Boleh hanya melihat akurasi rata-rata meskipun jumlah tanaman sehat 95%.",
+     "Pada kelas sangat timpang, akurasi tinggi bisa menyembunyikan recall hama 0%."
+    ],
+    [
+     "Harus memeriksa presisi agar petani tidak terlalu sering menyemprot tanaman sehat.",
+     ""
+    ],
+    [
+     "Cukup memilih sistem yang memiliki jumlah TP paling besar tanpa melihat FP dan FN.",
+     "Menebak semua tanaman terserang akan membuat TP maksimal namun menghasilkan FP sangat besar."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Evaluasi pemilah wajib seimbang memeriksa akurasi, presisi, dan recall sesuai risiko kesalahan di lapangan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Sebuah pengurus koperasi ingin memakai AI belajar dari data untuk memblokir nomor penipuan dan menggantikan seluruh daftar aturan resmi. Nilailah rencana itu dan jelaskan bagaimana pendekatan gabungan memperbaikinya.",
+   "a": {
+    "model_answer": "Mengganti seluruh daftar aturan resmi dengan belajar dari data saja berisiko karena nomor yang jelas-jelas terdaftar terlarang bisa saja lolos akibat tebakan probabilistik, sementara perubahan aturan mendadak sulit langsung dipatuhi. Pendekatan gabungan lebih baik: aturan tetap memblokir daftar nomor resmi dan syarat transaksi wajib secara pasti, sedangkan belajar dari data membantu menangkap pola pesan penipuan baru yang belum terdaftar.",
+    "rubric": [
+     "Menyebut kelemahan memakai belajar dari data saja untuk daftar/aturan pasti.",
+     "Menyebut kelebihan aturan tetap dalam menjamin kepatuhan daftar resmi.",
+     "Menyebut peran belajar dari data dalam mengenali pola kalimat penipuan baru.",
+     "Menyimpulkan bahwa pendekatan gabungan paling tepat dan aman untuk kasus ini."
+    ]
+   },
+   "e": "Aturan tetap menjamin kepastian, sementara pola data menangani variasi baru."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis pemilihan metrik dan pendekatan",
+   "q": "Rancang sistem pemilahan otomatis sederhana untuk pendaftaran lomba karya tulis di sekolah (batas usia <= 18 tahun, format berkas PDF, dan deteksi kemiripan tema). Tentukan bagian mana memakai aturan tetap, bagian mana memakai belajar dari data, serta metrik evaluasi utama yang dipilih beserta alasannya.",
+   "a": {
+    "model_answer": "Bagian aturan tetap: pemeriksaan syarat usia <= 18 tahun dan pengecekan ekstensi berkas PDF karena keduanya tegas dan tidak boleh salah tebak. Bagian belajar dari data: pengelompokan kemiripan tema dari isi abstrak karena pilihan kata siswa sangat beragam. Metrik utama: recall tinggi untuk deteksi tema agar potensi duplikasi/salah kategori tidak mudah terlewat, didampingi presisi yang wajar serta verifikasi panitia agar peserta sah tidak dirugikan.",
+    "rubric": [
+     "Menetapkan aturan tetap untuk syarat usia dan format berkas PDF secara tepat.",
+     "Menetapkan belajar dari data untuk pengenalan kemiripan tema dari teks beragam.",
+     "Memilih metrik evaluasi (presisi/recall/akurasi) yang sesuai dengan konteks lomba.",
+     "Menyertakan alasan jelas mengenai risiko FP atau FN terhadap peserta."
+    ]
+   },
+   "e": "Rancangan baik memisahkan syarat pasti dari pola beragam dan memilih metrik yang relevan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Graf, g(n), h(n), dan f(n)",
+   "q": "Pada rumus pencarian berbobot A*, skor f(n) diperoleh dengan menjumlahkan biaya tempuh nyata g(n) dan perkiraan heuristik h(n).",
+   "a": "B",
+   "e": "f(n) = g(n) + h(n) menggabungkan biaya yang sudah dibayar dari awal g(n) dengan perkiraan sisa biaya ke tujuan h(n)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Graf, g(n), h(n), dan f(n)",
+   "q": "Dalam pemetaan jalan sebagai graf, simpang atau perempatan biasanya dimodelkan sebagai?",
+   "o": [
+    [
+     "Skor akhir f(n) tanpa jalur",
+     "Skor f(n) adalah nilai evaluasi tiap kandidat, bukan komponen bentuk perempatan."
+    ],
+    [
+     "Daftar tertutup tanpa sambungan apa pun",
+     "Daftar tertutup mencatat simpul yang sudah diperiksa, bukan struktur petanya."
+    ],
+    [
+     "Simpul yang dihubungkan ruas jalan berbobot",
+     ""
+    ],
+    [
+     "Heuristik bernilai negatif",
+     "Perkiraan jarak atau waktu tempuh dalam graf rute tidak bernilai negatif."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada graf jalan, simpang menjadi simpul (node) dan jalan penghubung menjadi sisi (edge) yang diberi bobot biaya langkah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Graf, g(n), h(n), dan f(n)",
+   "q": "Apa fungsi utama heuristik h(n) pada pencarian rute A* menuju tujuan?",
+   "o": [
+    [
+     "Mencatat biaya nyata dari simpang awal sampai simpang n",
+     "Itu peran g(n). Heuristik melihat ke arah tujuan."
+    ],
+    [
+     "Menghitung jumlah simpang yang sudah selesai diperiksa",
+     "Simpang yang selesai dicatat di daftar tertutup, bukan oleh h(n)."
+    ],
+    [
+     "Menambah bobot jalan yang sedang macet menuju tujuan",
+     "Heuristik tidak mengubah bobot nyata di graf."
+    ],
+    [
+     "Memperkirakan sisa biaya dari simpang n menuju tujuan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Heuristik h(n) memandu pencarian agar cenderung membuka cabang yang dekat ke tujuan lebih awal."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Graf, g(n), h(n), dan f(n)",
+   "q": "Pilih semua pernyataan yang benar mengenai pencarian melebar (BFS) dibanding pencarian berbobot (A*).",
+   "o": [
+    [
+     "BFS selalu menemukan rute tercepat pada jalan yang tingkat kemacetannya sangat beragam.",
+     "Tanpa bobot biaya, BFS bisa memilih jalur pendek secara jumlah langkah tetapi sangat macet."
+    ],
+    [
+     "BFS memilih jalur berdasarkan jumlah langkah paling sedikit tanpa melihat bobot biaya jalan.",
+     ""
+    ],
+    [
+     "A* selalu menempuh jumlah belokan paling sedikit walaupun biayanya lebih besar.",
+     "A* mengejar total biaya terkecil, bukan jumlah langkah terkecil."
+    ],
+    [
+     "A* memperhitungkan biaya nyata g(n) sekaligus perkiraan sisa h(n).",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "BFS meminimalkan jumlah langkah, sedangkan A* meminimalkan total biaya memakai f(n) = g(n) + h(n)."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Graf, g(n), h(n), dan f(n)",
+   "q": "Jika dua jalur dari titik awal ke tujuan memiliki jumlah simpang yang berbeda, jalur dengan simpang lebih sedikit belum tentu berbiaya total lebih kecil.",
+   "a": "B",
+   "e": "Satu ruas jalan yang panjang atau macet dapat memiliki biaya jauh lebih besar dibanding beberapa ruas pendek dan lancar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Seorang kurir telah menempuh biaya g(n) = 14 menit ke simpang R dengan perkiraan sisa h(n) = 6 menit menuju pasar. Berapa skor f(R) dalam menit?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 menit"
+    ],
+    "numeric": 20,
+    "tolerance": 0.01
+   },
+   "e": "f(R) = g(R) + h(R) = 14 + 6 = 20 menit."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Suatu rute melewati tiga ruas jalan berturut-turut dengan biaya 4, 7, dan 5. Berapa biaya total g(n) di ujung rute tersebut?",
+   "a": {
+    "accepted": [
+     "16",
+     "16 satuan"
+    ],
+    "numeric": 16,
+    "tolerance": 0.01
+   },
+   "e": "Biaya total g(n) = 4 + 7 + 5 = 16."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Jika skor total f(D) = 23 dan biaya yang sudah ditempuh g(D) = 15, berapa nilai heuristik h(D)?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 satuan"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "Karena f(D) = g(D) + h(D), maka h(D) = 23 - 15 = 8."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Rute atas membutuhkan biaya 5 + 4 + 3, sedangkan rute bawah membutuhkan biaya 9 + 6. Berapa selisih biaya rute bawah dikurangi rute atas?",
+   "a": {
+    "accepted": [
+     "3",
+     "3 satuan"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "Rute atas = 12, rute bawah = 15. Selisihnya = 15 - 12 = 3."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Di daftar terbuka ada dua kandidat simpang: G (g = 8, h = 9) dan H (g = 11, h = 4). Mana yang dibuka lebih dulu dan berapa skornya?",
+   "o": [
+    [
+     "Simpang H dengan f = 15",
+     ""
+    ],
+    [
+     "Simpang G dengan f = 17",
+     "Skor G = 8 + 9 = 17 lebih besar daripada skor H = 15."
+    ],
+    [
+     "Simpang G dengan g = 8",
+     "Memilih dari g(n) saja mengabaikan perkiraan sisa biaya h(n)."
+    ],
+    [
+     "Simpang H dengan f = 44",
+     "44 didapat bila mengalikan 11 × 4, bukan menjumlahkan 11 + 4."
+    ]
+   ],
+   "a": "A",
+   "e": "f(G) = 8 + 9 = 17, sedangkan f(H) = 11 + 4 = 15. Karena 15 < 17, H dibuka lebih dulu."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Simpang awal S terhubung ke U (biaya 5) dan V (biaya 3). Dari U ke T biaya 4, sedangkan dari V ke T biaya 8. Berapa total biaya rute termurah dari S ke T?",
+   "o": [
+    [
+     "11",
+     "11 adalah total biaya lewat V (3 + 8), bukan jalur termurah."
+    ],
+    [
+     "9",
+     ""
+    ],
+    [
+     "8",
+     "8 adalah biaya ruas V ke T saja, belum ditambah ruas S ke V."
+    ],
+    [
+     "7",
+     "7 adalah jumlah S ke V (3) ditambah U ke T (4) yang tidak tersambung menjadi satu rute."
+    ]
+   ],
+   "a": "B",
+   "e": "Jalur S → U → T = 5 + 4 = 9. Jalur S → V → T = 3 + 8 = 11. Termurah adalah 9."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Agen berada di simpang J dengan g(J) = 6. Tetangga K berjarak biaya langkah 5 dari J dan memiliki h(K) = 4. Berapa f(K) lewat jalur ini?",
+   "o": [
+    [
+     "9",
+     "9 hanya menjumlahkan biaya langkah 5 + h(K) 4, melupakan g(J) = 6."
+    ],
+    [
+     "11",
+     "11 adalah nilai g(K) = 6 + 5 saja, belum ditambahkan h(K) = 4."
+    ],
+    [
+     "15",
+     ""
+    ],
+    [
+     "10",
+     "10 hanya menjumlahkan g(J) = 6 + h(K) = 4, melupakan biaya langkah 5."
+    ]
+   ],
+   "a": "C",
+   "e": "g(K) = g(J) + 5 = 6 + 5 = 11. Maka f(K) = 11 + 4 = 15."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan g(n), h(n), f(n), dan biaya jalur",
+   "q": "Perkiraan jarak lurus dari simpang W ke tujuan T adalah 12 satuan. Rute nyata terpendek dari W ke T berbiaya 15 satuan. Bila sudah ditempuh g(W) = 10, berapa skor f(W)?",
+   "o": [
+    [
+     "25",
+     "25 adalah jumlah g(W) dengan biaya nyata 15, bukan dengan heuristik h(W) = 12."
+    ],
+    [
+     "27",
+     "27 adalah jumlah heuristik 12 dengan biaya nyata 15, salah memakai komponen."
+    ],
+    [
+     "5",
+     "5 didapat dari selisih 15 - 10, tidak sesuai rumus f(W) = g(W) + h(W)."
+    ],
+    [
+     "22",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "f(W) = g(W) + h(W) = 10 + 12 = 22."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Biaya nyata terpendek dari simpang E ke tujuan T adalah 9. Manakah nilai h(E) yang membuat A* tetap menjamin jalur optimal (admissible)?",
+   "o": [
+    [
+     "7",
+     ""
+    ],
+    [
+     "12",
+     "12 melebihi biaya nyata 9 sehingga dapat menyesatkan A* meninggalkan jalur optimal."
+    ],
+    [
+     "10",
+     "10 tetap lebih besar daripada biaya nyata 9."
+    ],
+    [
+     "15",
+     "15 terlalu tinggi (overestimate) dibanding biaya nyata 9."
+    ]
+   ],
+   "a": "A",
+   "e": "Syarat admissible adalah 0 <= h(n) <= biaya nyata tersisa. Hanya 7 yang memenuhi <= 9."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Pada sebuah graf, terdapat dua jalur ke T: jalur 1 (biaya 12) dan jalur 2 (biaya 10). Bila h di semua simpang sama dengan 0, bagaimana cara kerja pencarian A*?",
+   "o": [
+    [
+     "Berhenti bekerja karena h tidak boleh nol",
+     "Nilai h = 0 tetap sah karena 0 <= biaya nyata tersisa."
+    ],
+    [
+     "Berubah menjadi pencarian biaya terendah (Dijkstra) dan menemukan jalur 2 berbiaya 10",
+     ""
+    ],
+    [
+     "Memilih jalur 1 karena biayanya lebih besar",
+     "Pencarian tetap memilih nilai f(n) = g(n) terkecil."
+    ],
+    [
+     "Berubah menjadi pencarian tanpa bobot yang selalu mengabaikan biaya jalan",
+     "Biaya nyata g(n) tetap dipakai dalam f(n) = g(n) + 0."
+    ]
+   ],
+   "a": "B",
+   "e": "Ketika h(n) = 0, skor f(n) tepat sama dengan g(n), sehingga algoritma memilih berdasarkan biaya kumulatif nyata terendah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Mengapa simpang yang sudah selesai diperiksa perlu dicatat ke daftar sudah dikunjungi (closed list)?",
+   "o": [
+    [
+     "Agar biaya jalan menuju simpang itu menjadi lebih kecil",
+     "Daftar tertutup tidak mengubah bobot jalan di graf."
+    ],
+    [
+     "Agar simpang itu diperiksa lebih dulu pada putaran berikutnya",
+     "Daftar itu berlaku sebaliknya: isinya tidak perlu diperiksa lagi."
+    ],
+    [
+     "Agar agen tidak memeriksa ulang simpang yang sama",
+     ""
+    ],
+    [
+     "Agar jalur yang ditemukan melewati lebih banyak simpang",
+     "Daftar tertutup menghemat pemeriksaan dan tidak memperpanjang jalur."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada graf dengan siklus (jalan memutar), tanpa catatan simpul yang sudah dikunjungi agen dapat terjebak loop tak berujung."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Pada graf pengiriman desa, seorang analis mengevaluasi dua kandidat jalur dari S ke T: jalur X (3 langkah, biaya total 14) dan jalur Y (5 langkah, biaya total 11). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Bila tujuan pencarian meminimalkan biaya tempuh, jalur Y lebih unggul.",
+     ""
+    ],
+    [
+     "Heuristik h(S) = 15 tetap aman dipakai pada graf ini.",
+     "Karena ada rute berbiaya 11, h(S) = 15 melebihi biaya nyata tersisa."
+    ],
+    [
+     "Pencarian melebar (BFS) tanpa bobot cenderung memilih jalur X lebih dulu.",
+     ""
+    ],
+    [
+     "Jalur X pasti lebih hemat biaya karena jumlah langkahnya lebih sedikit.",
+     "Biaya jalur X (14) justru lebih besar daripada jalur Y (11)."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "BFS memilih 3 langkah (X), sedangkan pencarian berbobot memilih biaya 11 (Y). Heuristik tidak boleh melebihi 11."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Pilih semua syarat penting agar algoritma A* dapat menemukan jalur optimal pada graf jalan kecil.",
+   "o": [
+    [
+     "Heuristik h(n) selalu dibuat dua kali lipat jarak sebenarnya agar cepat.",
+     "Melebih-lebihkan h(n) merusak jaminan optimalitas jalur."
+    ],
+    [
+     "Heuristik h(n) tidak pernah melebihi biaya nyata tersisa ke tujuan.",
+     ""
+    ],
+    [
+     "Seluruh biaya langkah jalan bernilai non-negatif.",
+     ""
+    ],
+    [
+     "Algoritma harus berhenti segera saat tujuan pertama kali muncul di daftar tetangga tanpa cek f(n).",
+     "Tujuan baru boleh diambil sebagai solusi optimal saat ia terpilih dengan skor f(n) terkecil di daftar terbuka."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Optimalitas A* bertumpu pada biaya positif/non-negatif, heuristik admissible, dan pengecekan tujuan saat simpul itu terpilih sebagai f terkecil."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Jika tujuan T baru ditemukan sebagai tetangga dari suatu simpang, pencarian A* boleh langsung berhenti tanpa membandingkan skor f(n) kandidat lain di daftar terbuka.",
+   "a": "S",
+   "e": "Bisa saja ada jalur lain di daftar terbuka yang nilai f(n)-nya lebih kecil daripada biaya mencapai T lewat jalur pertama tersebut."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Terdapat graf kecil dari S ke T: S→A (3), A→D (2), D→T (3); dan S→B (6), B→T (4). Dengan heuristik h(A)=4, h(D)=2, h(B)=3, h(T)=0, tunjukkan perhitungan skor f(n) langkah demi langkah hingga T terpilih, serta bandingkan dengan BFS!",
+   "a": {
+    "model_answer": "Dari S (g=0): kandidat A (g=3, h=4, f=7) dan B (g=6, h=3, f=9). Pilih A karena f=7 < 9. Dari A (g=3): tetangga D (g=5, h=2, f=7). Daftar terbuka: D (f=7), B (f=9). Pilih D. Dari D (g=5): tetangga T (g=8, h=0, f=8). Daftar terbuka: T (f=8), B (f=9). Pilih T karena f=8 < 9; selesai lewat S→A→D→T (3 langkah, biaya 8). Sementara BFS memeriksa berdasarkan jumlah langkah sehingga memilih S→B→T (2 langkah, biaya 10).",
+    "rubric": [
+     "Menghitung f(A)=7 dan f(B)=9 lalu memilih A.",
+     "Menghitung f(D)=7 lalu memilih D.",
+     "Menghitung f(T)=8 dan membandingkannya dengan f(B)=9 sebelum berhenti.",
+     "Membandingkan biaya A* (8) dengan hasil BFS S→B→T (10)."
+    ]
+   },
+   "e": "A* tidak berhenti sebelum T benar-benar memiliki f terkecil di daftar terbuka."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Pengembang aplikasi ojek kampus mengeluh, \"Rute A* kami kadang mengambil jalan memutar lebih mahal padahal peta lengkap.\" Setelah diperiksa, h(n) dibuat dengan mengalikan jarak lurus peta sebesar 2,5 kali. Saran terbaik adalah?",
+   "o": [
+    [
+     "Kalikan h(n) dengan 5 agar jalan memutar makin jarang terjadi",
+     "Heuristik yang makin berlebihan justru memperbesar risiko kehilangan rute optimal."
+    ],
+    [
+     "Hapus biaya nyata g(n) dari rumus f(n)",
+     "Menghapus g(n) mengubah pencarian menjadi greedy yang tidak menjamin rute termurah."
+    ],
+    [
+     "Tambahkan biaya acak ke seluruh jalan setiap kali mencari rute",
+     "Biaya acak merusak keakuratan model peta."
+    ],
+    [
+     "Ubah h(n) agar tidak melebihi biaya nyata yang tersisa",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Heuristik 2,5 kali jarak lurus dapat melampaui biaya nyata jalan sehingga menghilangkan jaminan optimalitas A*."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Sebuah tim pelajar sedang merancang pencari rute darurat untuk mobil pemadam di kota kecil. Pilih semua keputusan rancangan yang tepat.",
+   "o": [
+    [
+     "Mengabaikan semua jalan yang punya lebih dari 3 simpang agar program cepat selesai.",
+     "Membuang jalur bersimpang banyak berisiko menghilangkan rute tercepat yang lancar."
+    ],
+    [
+     "Memakai bobot waktu tempuh nyata (memperhitungkan jalan sempit atau rawan padat) bukan sekadar jumlah belokan.",
+     ""
+    ],
+    [
+     "Memakai heuristik jarak lurus dibagi kecepatan maksimum yang mungkin agar tidak melebih-lebihkan waktu.",
+     ""
+    ],
+    [
+     "Menggunakan daftar tertutup agar mobil tidak diarahkan berputar di bundaran yang sama.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Rancangan pencari rute darurat harus memodelkan biaya waktu nyata, menjaga heuristik admissible, dan mencegah putaran."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Sebuah toko buku daring ingin menghemat ongkos kurir sepeda di kota kecil. Seorang pegawai mengusulkan agar aplikasi cukup memakai BFS (paling sedikit perempatan) karena lebih sederhana dari A*. Nilailah usul tersebut dengan menyebut kondisi kapan BFS cukup dan kapan A* jauh lebih baik.",
+   "a": {
+    "model_answer": "BFS cukup baik jika seluruh ruas jalan memiliki jarak, tanjakan, dan kepadatan yang hampir seragam sehingga jumlah perempatan sebanding dengan biaya tempuh. Namun jika sebagian ruas panjang, menanjak, atau macet sedangkan ruas lain pendek dan lancar, BFS dapat memilih jalur yang lebih boros waktu dan tenaga. Pada kondisi beragam seperti itu, A* dengan bobot biaya nyata dan heuristik yang tidak melebih-lebihkan jauh lebih unggul.",
+    "rubric": [
+     "Menyebut kondisi ketika BFS cukup memadai (bobot ruas seragam).",
+     "Menyebut kelemahan BFS ketika bobot jalan bervariasi (jarak/tanjakan/macet).",
+     "Menjelaskan keunggulan A* memakai f(n) = g(n) + h(n).",
+     "Memberikan kesimpulan penilaian yang tegas dan beralasan."
+    ]
+   },
+   "e": "Pemilihan BFS vs A* bergantung pada apakah biaya tiap langkah seragam atau berbeda-beda."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi heuristik dan algoritma pencarian",
+   "q": "Rancang satu graf jalan kecil minimal 4 simpang (sebutkan titik awal, tujuan, bobot tiap ruas, dan heuristik tiap simpang yang aman) di mana rute paling sedikit langkah berbeda dari rute biaya termurah. Buktikan dengan perhitungan bahwa A* menemukan rute termurah.",
+   "a": {
+    "model_answer": "Contoh graf: S (awal), P, Q, T (tujuan). Ruas: S→P (2), P→Q (2), Q→T (1), dan S→T langsung (8). Rute paling sedikit langkah adalah S→T langsung (1 langkah, biaya 8). Rute termurah adalah S→P→Q→T (3 langkah, biaya 2+2+1 = 5). Heuristik aman (tidak melebihi biaya nyata): h(P)=2 (nyata 3), h(Q)=1 (nyata 1), h(T)=0. Langkah A*: dari S buka P (f=2+2=4) dan T (f=8+0=8). Pilih P, lalu Q (g=4, h=1, f=5). Bandingkan Q (f=5) dengan T langsung (f=8), pilih Q. Dari Q buka T baru (g=5, h=0, f=5). Pilih T (f=5 < 8), sehingga rute termurah S→P→Q→T berbiaya 5 ditemukan.",
+    "rubric": [
+     "Membuat graf valid minimal 4 simpang dengan bobot positif yang jelas.",
+     "Memastikan rute sedikit langkah berbeda dari rute biaya termurah.",
+     "Menetapkan heuristik admissible (0 <= h <= biaya nyata tersisa) untuk tiap simpang.",
+     "Membuktikan lewat perhitungan f(n) bahwa A* memilih rute termurah."
+    ]
+   },
+   "e": "Rancangan graf dan heuristik harus konsisten secara matematis."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Bias data dan ketimpangan antarkelompok",
+   "q": "Hasil keputusan sistem AI tidak otomatis adil atau objektif hanya karena dihitung oleh komputer dalam bentuk angka.",
+   "a": "B",
+   "e": "Rumus komputer memproses data contoh dan tujuan buatan manusia; bila datanya timpang atau tidak lengkap, hasilnya juga bisa berat sebelah."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bias data dan ketimpangan antarkelompok",
+   "q": "Apa yang dimaksud dengan bias data dalam pengembangan sistem AI?",
+   "o": [
+    [
+     "Kurangnya keterwakilan suatu kelompok dalam data contoh",
+     ""
+    ],
+    [
+     "Kecepatan internet komputer yang melambat saat siang hari",
+     "Kecepatan jaringan tidak mengubah keadilan keterwakilan sampel data."
+    ],
+    [
+     "Penggunaan bahasa Indonesia baku pada layar aplikasi",
+     "Bahasa antarmuka yang jelas bukan bentuk bias data."
+    ],
+    [
+     "Penyimpanan cadangan berkas di dua server berbeda",
+     "Pencadangan berkas adalah praktik keandalan sistem, bukan bias data."
+    ]
+   ],
+   "a": "A",
+   "e": "Bias data terjadi ketika data contoh gagal mewakili seluruh kelompok atau situasi nyata secara seimbang."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bias data dan ketimpangan antarkelompok",
+   "q": "Mengapa akurasi gabungan 92% pada suatu sistem belum tentu berarti sistem itu adil bagi kelompok minoritas?",
+   "o": [
+    [
+     "Karena akurasi di atas 90% biasanya berasal dari data yang bocor",
+     "Kebocoran data mungkin terjadi, tetapi angka 92% saja tidak membuktikannya. Periksa hasil tiap kelompok."
+    ],
+    [
+     "Karena kesalahan pada kelompok kecil tertutup hasil kelompok besar",
+     ""
+    ],
+    [
+     "Karena kelompok kecil tidak ikut dihitung dalam akurasi gabungan",
+     "Kelompok kecil tetap dihitung, hanya pengaruhnya kecil pada angka gabungan."
+    ],
+    [
+     "Karena akurasi gabungan hanya dihitung dari salah positif",
+     "Akurasi menghitung (TP + TN) / total untuk seluruh sampel."
+    ]
+   ],
+   "a": "B",
+   "e": "Angka rata-rata gabungan sangat dipengaruhi kelompok mayoritas sehingga ketimpangan di kelompok minoritas mudah tersembunyi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Bias data dan ketimpangan antarkelompok",
+   "q": "Pilih semua pernyataan yang benar mengenai halusinasi pada AI generatif.",
+   "o": [
+    [
+     "Halusinasi otomatis hilang bila pengguna mengetik pertanyaan dengan sopan.",
+     "Kesopanan perintah tidak menghilangkan mekanisme prediksi teks yang berisiko keliru."
+    ],
+    [
+     "Bahasa yang lancar dan meyakinkan tidak menjamin kebenaran isi jawaban.",
+     ""
+    ],
+    [
+     "AI generatif dapat mengarang nomor pasal, kutipan, atau fakta yang tidak pernah ada.",
+     ""
+    ],
+    [
+     "Jawaban AI tentang fakta penting tidak perlu diperiksa ke sumber resmi lagi.",
+     "Fakta penting dari AI generatif wajib selalu diverifikasi."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "AI generatif menyusun teks berdasarkan pola kemungkinan kata, bukan kepastian kebenaran fakta."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Bias data dan ketimpangan antarkelompok",
+   "q": "AI generatif yang menjawab dengan kalimat rapi dan percaya diri tidak mungkin memberikan informasi yang salah atau dikarang.",
+   "a": "S",
+   "e": "Justru salah satu batas utama AI generatif adalah halusinasi, yakni keluaran meyakinkan yang secara fakta keliru."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Pada audit Kelompok A tercatat FP = 6 dan TN = 44. Berapa persen tingkat salah positif (FPR) Kelompok A?",
+   "a": {
+    "accepted": [
+     "12",
+     "12%",
+     "12 %"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "FPR = FP / (FP + TN) = 6 / (6 + 44) = 6 / 50 = 12%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Pada audit Kelompok B tercatat TP = 34 dan FN = 6. Berapa persen tingkat salah negatif (FNR) Kelompok B?",
+   "a": {
+    "accepted": [
+     "15",
+     "15%",
+     "15 %"
+    ],
+    "numeric": 15,
+    "tolerance": 0.01
+   },
+   "e": "FNR = FN / (FN + TP) = 6 / (6 + 34) = 6 / 40 = 15%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Kelompok A memiliki FPR 7% dan Kelompok B memiliki FPR 22%. Berapa selisih ketimpangan FPR dalam poin persen?",
+   "a": {
+    "accepted": [
+     "15",
+     "15 pp",
+     "15 poin persen"
+    ],
+    "numeric": 15,
+    "tolerance": 0.01
+   },
+   "e": "Selisih ketimpangan = |22% - 7%| = 15 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Dari 80 warga jujur di Kelompok B, sistem keliru menandai 20 warga sebagai mencurigakan. Berapa persen FPR Kelompok B?",
+   "a": {
+    "accepted": [
+     "25",
+     "25%",
+     "25 %"
+    ],
+    "numeric": 25,
+    "tolerance": 0.01
+   },
+   "e": "FPR = 20 / 80 × 100% = 25%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Audit sistem absensi wajah pada siswa berkacamata mencatat FP = 9 dan TN = 36. Berapa tingkat salah positif (FPR) kelompok tersebut?",
+   "o": [
+    [
+     "25%",
+     "25% didapat bila membagi 9 dengan TN = 36 saja, bukan dengan FP + TN = 45."
+    ],
+    [
+     "80%",
+     "80% adalah tingkat benar negatif (36 / 45), bukan salah positif."
+    ],
+    [
+     "20%",
+     ""
+    ],
+    [
+     "9%",
+     "9 adalah jumlah FP mentah, belum dibagi total 45 kasus negatif."
+    ]
+   ],
+   "a": "C",
+   "e": "FPR = FP / (FP + TN) = 9 / (9 + 36) = 9 / 45 = 20%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Pada pengujian alat penyaring beasiswa, Kelompok B mencatat TP = 21 dan FN = 9. Berapa tingkat salah negatif (FNR) Kelompok B?",
+   "o": [
+    [
+     "42,9%",
+     "42,9% didapat bila membagi 9 dengan TP = 21, bukan dengan total 30."
+    ],
+    [
+     "70%",
+     "70% adalah nilai recall (21 / 30), bukan salah negatif."
+    ],
+    [
+     "9%",
+     "9 adalah jumlah siswa yang terlewat, belum dibagi 30 kasus positif."
+    ],
+    [
+     "30%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "FNR = FN / (FN + TP) = 9 / (9 + 21) = 9 / 30 = 30%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Sistem penanda dokumen mencatat FPR Kelompok A = 4/50 dan FPR Kelompok B = 10/40. Berapa selisih ketimpangan FPR keduanya?",
+   "o": [
+    [
+     "17 poin persen",
+     ""
+    ],
+    [
+     "6 poin persen",
+     "6 adalah selisih jumlah FP mentah (10 - 4), bukan selisih tingkat FPR."
+    ],
+    [
+     "33 poin persen",
+     "33 didapat jika menjumlahkan 8% + 25%, bukan mengurangkannya."
+    ],
+    [
+     "16,5 poin persen",
+     "Nilai 16,5% terletak di tengah 8% dan 25%. Selisih FPR mengukur seberapa jauh tingkat yang lebih tinggi melampaui yang lebih rendah."
+    ]
+   ],
+   "a": "A",
+   "e": "FPR A = 4/50 = 8%. FPR B = 10/40 = 25%. Selisih = |25% - 8%| = 17 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan FPR, FNR, dan selisih ketimpangan",
+   "q": "Sebuah audit mencatat Kelompok A (100 negatif, 5 salah positif) dan Kelompok B (50 negatif, 12 salah positif). Berapa selisih FPR antarkelompok?",
+   "o": [
+    [
+     "7 poin persen",
+     "7 adalah selisih jumlah FP mentah (12 - 5), padahal jumlah sampel kedua kelompok berbeda."
+    ],
+    [
+     "19 poin persen",
+     ""
+    ],
+    [
+     "29 poin persen",
+     "29 adalah hasil penjumlahan 5% + 24%, bukan selisih."
+    ],
+    [
+     "14,5 poin persen",
+     "Rata-rata 14,5% merangkum kedua kelompok. Untuk mengukur kesenjangan, kurangkan tingkat 5% dari tingkat 24%."
+    ]
+   ],
+   "a": "B",
+   "e": "FPR A = 5/100 = 5%. FPR B = 12/50 = 24%. Selisih = |24% - 5%| = 19 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Data audit pemilah komentar menunjukkan: Kelompok A (bahasa Indonesia baku) memiliki FPR 3%, sedangkan Kelompok B (campuran bahasa daerah) memiliki FPR 19%. Ambang adil latihan adalah <= 10 poin persen. Apa simpulan paling tepat?",
+   "o": [
+    [
+     "Sistem sudah adil karena FPR Kelompok A sangat rendah yaitu 3%",
+     "Nilai rendah di satu kelompok tidak menghapus tingginya kesalahan di kelompok lain."
+    ],
+    [
+     "Bahasa daerah sebaiknya dilarang agar angka rata-rata tampak rapi",
+     "Solusi etis adalah memperbaiki keterwakilan data sistem, bukan mengucilkan pengguna."
+    ],
+    [
+     "Selisihnya 16 poin persen, jadi data contohnya perlu diperbaiki",
+     ""
+    ],
+    [
+     "Selisih 16 poin persen berada di bawah batas 10 poin persen",
+     "16 lebih besar daripada 10, bukan di bawahnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Selisih FPR = |19% - 3%| = 16 poin persen (> 10), menandakan bias data yang harus diperbaiki."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Sebuah aplikasi kesehatan desa menanyakan gejala pasien lalu menampilkan nama obat keras tanpa catatan verifikasi dokter. Risiko paling serius dari rancangan ini adalah?",
+   "o": [
+    [
+     "Tampilan huruf menjadi terlalu besar di layar ponsel",
+     "Ukuran huruf bukan risiko keselamatan medis utama."
+    ],
+    [
+     "Dokter menjadi tidak perlu belajar lagi seumur hidup",
+     "Justru keahlian dokter tetap wajib untuk mengawasi keputusan medis."
+    ],
+    [
+     "Kecepatan internet desa turun drastis",
+     "Masalah utamanya adalah keselamatan pasien dan tanggung jawab keputusan."
+    ],
+    [
+     "Saran medis yang salah langsung membahayakan pasien",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada kasus berdampak tinggi seperti kesehatan, AI tidak boleh memberi keputusan akhir tanpa pengawasan tenaga profesional."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Mengapa membandingkan jumlah FP mentah (misal A = 5 orang, B = 5 orang) menyesatkan ketika Kelompok A berisi 100 orang dan Kelompok B hanya berisi 20 orang?",
+   "o": [
+    [
+     "Karena 5 tidak sama dengan 5 pada matematika dasar",
+     "Secara cacah memang sama, yang berbeda adalah proporsi terhadap ukuran kelompok."
+    ],
+    [
+     "Karena Kelompok B tidak boleh dihitung persentasenya",
+     "Justru menghitung persentase (FPR) membuat perbandingan menjadi adil."
+    ],
+    [
+     "Karena 5 dari 100 hanya 5%, sedangkan 5 dari 20 sudah 25%",
+     ""
+    ],
+    [
+     "Karena FPR selalu bernilai sama ketika jumlah FP sama",
+     "FPR bergantung pada penyebut FP + TN."
+    ]
+   ],
+   "a": "C",
+   "e": "Perbandingan keadilan antarkelompok wajib memakai proporsi/tingkat kesalahan (FPR atau FNR), bukan angka cacah mentah."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Pilih semua praktik yang tepat untuk menjaga privasi siswa saat sekolah memakai alat AI.",
+   "o": [
+    [
+     "Meminta izin serta menjelaskan tujuan pengolahan data sesuai aturan sekolah.",
+     ""
+    ],
+    [
+     "Menghapus atau menyamarkan nama, NISN, dan alamat pribadi bila tidak diperlukan.",
+     ""
+    ],
+    [
+     "Mengunggah seluruh rapor dan foto KTP siswa ke layanan AI publik gratis tanpa izin.",
+     "Tindakan ini membahayakan privasi dan melanggar prinsip perlindungan data pribadi."
+    ],
+    [
+     "Menyimpan catatan suara siswa di grup publik agar mudah dicari siapa saja.",
+     "Data suara adalah data pribadi sensitif yang tidak boleh disebarluaskan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Prinsip privasi menuntut minimasi data pribadi, kejelasan izin, dan keamanan penyimpanan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Sebuah sistem AI rekomendasi kredit UMKM memiliki akurasi gabungan 89%, namun audit per kelompok menemukan FNR pemilik usaha perempuan 32% dan laki-laki 8%. Pilih semua tindakan yang tepat.",
+   "o": [
+    [
+     "Periksa kembali keterwakilan data contoh serta fitur yang memicu bias terhadap kelompok perempuan.",
+     ""
+    ],
+    [
+     "Sembunyikan laporan audit per kelompok agar pengguna tidak khawatir.",
+     "Audit harus transparan untuk perbaikan dan akuntabilitas."
+    ],
+    [
+     "Hentikan pemakaian otomatis penuh dan tambahkan tinjauan manusia.",
+     ""
+    ],
+    [
+     "Tetap jalankan tanpa perubahan karena akurasi gabungan 89% sudah tinggi.",
+     "Akurasi gabungan menyembunyikan ketimpangan 24 poin persen pada FNR."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Ketimpangan FNR sebesar 24 poin persen pada keputusan berdampak ekonomi menuntut peninjauan manusia dan perbaikan data."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Pada layanan dampak rendah tanpa data pribadi, jika selisih FPR antarkelompok 2 poin persen dan tidak ada risiko halusinasi, sistem tetap wajib ditolak total selamanya.",
+   "a": "S",
+   "e": "Pada kasus berdampak rendah yang sudah adil dan aman privasinya, sistem dapat layak pakai dengan pemantauan berkala."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Perhatikan data audit sistem penyaring kehadiran rapat RT: Kelompok A (60 warga non-pelanggar, 3 salah ditandai) dan Kelompok B (40 warga non-pelanggar, 10 salah ditandai). Hitung FPR A, FPR B, selisihnya, dan berikan putusan audit (batas adil <= 10 poin persen, dampak rendah).",
+   "a": {
+    "model_answer": "FPR A = 3 / 60 = 0,05 atau 5%. FPR B = 10 / 40 = 0,25 atau 25%. Selisih ketimpangan = |25% - 5%| = 20 poin persen. Karena 20 poin persen melebihi ambang 10 poin persen, sistem menunjukkan bias antarkelompok sehingga putusannya adalah perlu perbaikan data (tambah dan perbaiki contoh untuk Kelompok B) sebelum dipakai.",
+    "rubric": [
+     "Menghitung FPR Kelompok A sebesar 5% (3/60) dengan benar.",
+     "Menghitung FPR Kelompok B sebesar 25% (10/40) dengan benar.",
+     "Menghitung selisih ketimpangan sebesar 20 poin persen.",
+     "Memberi putusan perlu perbaikan data karena 20 pp > 10 pp."
+    ]
+   },
+   "e": "Ketimpangan tingkat salah positif di atas ambang menuntut perbaikan data contoh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Kepala dinas menyatakan, \"Karena keputusan penolakan bantuan dibuat algoritma AI, maka tidak ada pejabat manusia yang bertanggung jawab bila warga yang berhak dirugikan.\" Penilaian terbaik adalah?",
+   "o": [
+    [
+     "Benar, asalkan kode program dibuat di luar negeri",
+     "Asal perangkat lunak tidak membebaskan pengelola dari tanggung jawab publik."
+    ],
+    [
+     "Benar, karena algoritma otomatis memiliki kewarganegaraan hukum",
+     "Perangkat lunak tidak dapat dimintai pertanggungjawaban hukum atau moral."
+    ],
+    [
+     "Salah, tetapi warga juga dilarang mengajukan banding manusia",
+     "Justru mekanisme tinjauan ulang dan banding manusia wajib disediakan."
+    ],
+    [
+     "Salah; lembaga dan pejabat manusia tetap memikul tanggung jawab",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Akuntabilitas dan tanggung jawab keputusan berdampak tinggi selalu berada di tangan manusia dan lembaga penggunanya."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Pilih semua situasi penggunaan AI yang wajib menerapkan pengawasan manusia (human-in-the-loop) sebelum keputusan akhir dijalankan.",
+   "o": [
+    [
+     "Pengelompokan foto bunga kebun untuk album hobi kelas tanpa data pribadi.",
+     "Kasus ini berdampak rendah dan tanpa data sensitif."
+    ],
+    [
+     "Rekomendasi diagnosis penyakit dan dosis obat bagi pasien di puskesmas.",
+     ""
+    ],
+    [
+     "Seleksi kelayakan penerima bantuan sosial untuk keluarga kurang mampu.",
+     ""
+    ],
+    [
+     "Penentuan nilai kelulusan atau sanksi pelanggaran disiplin siswa.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Keputusan menyangkut kesehatan, hak warga, ekonomi penting, dan masa depan siswa wajib diawasi manusia."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Seorang siswa menyalin seluruh jawaban esai sejarah dari asisten AI teks tanpa mengecek buku sumber, lalu merasa aman karena bahasanya rapi. Nilailah tindakan tersebut dari sisi batas halusinasi AI dan tanggung jawab pribadi.",
+   "a": {
+    "model_answer": "Tindakan tersebut keliru. AI generatif memiliki batas halusinasi: ia bisa mengarang tanggal, nama tokoh, atau peristiwa yang terdengar rapi tetapi tidak akurat secara sejarah. Selain itu, tanggung jawab atas kebenaran tugas dan integritas akademik tetap berada pada siswa sebagai pengguna, bukan pada aplikasi AI. Siswa seharusnya memeriksa fakta ke buku sumber resmi, memahami isinya, dan jujur dalam penggunaannya.",
+    "rubric": [
+     "Menjelaskan risiko halusinasi (mengarang fakta walau bahasanya rapi).",
+     "Menyatakan kewajiban verifikasi ke sumber resmi/buku sejarah.",
+     "Menegaskan bahwa tanggung jawab kebenaran dan etika tetap pada manusia (siswa).",
+     "Memberikan saran perbaikan penggunaan AI secara bertanggung jawab."
+    ]
+   },
+   "e": "AI generatif adalah alat bantu berpikir, bukan sumber kebenaran mutlak atau pengganti tanggung jawab."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Audit keadilan, privasi, dan tanggung jawab manusia",
+   "q": "Rancang sebuah daftar periksa (checklist) audit 4 poin bagi panitia sekolah sebelum memakai sistem AI untuk membantu penyaringan awal beasiswa prestasi. Sertakan cara mengukur keadilan antarkelompok, batas privasi, pencegahan halusinasi, dan peran pengawas manusia.",
+   "a": {
+    "model_answer": "Daftar periksa 4 poin: (1) Keadilan antarkelompok: hitung dan bandingkan FPR serta FNR antara siswa kota/desa atau kelompok ekonomi berbeda dengan ambang selisih <= 10 poin persen, perbaiki data bila timpang. (2) Privasi data: samarkan nama/NIK dan hanya gunakan data yang diizinkan orang tua/sekolah serta simpan di sistem resmi aman. (3) Batas dan halusinasi: larang pemakaian AI generatif untuk menilai fakta tanpa bukti rapor resmi dan periksa alasan skor sistem. (4) Pengawas manusia: AI hanya memberi peringkat bantu; keputusan akhir dan hak sanggah siswa wajib ditinjau panitia guru yang bertanggung jawab.",
+    "rubric": [
+     "Menyertakan cara mengukur keadilan antarkelompok (FPR/FNR dan selisihnya).",
+     "Menyertakan perlindungan privasi (minimasi/samarkan data dan izin resmi).",
+     "Menyertakan pencegahan halusinasi dan verifikasi bukti resmi.",
+     "Menyertakan peran pengawas manusia dan hak tinjauan ulang/sanggah."
+    ]
+   },
+   "e": "Audit AI berdampak tinggi wajib mencakup keadilan, privasi, verifikasi batas, dan kendali manusia."
+  }
+ ]
+}

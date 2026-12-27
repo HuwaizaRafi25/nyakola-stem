@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita perlu memahami bilangan oksidasi sebelum masuk ke sel Volta?",
+     "p": [
+      "Sel Volta dan elektrolisis bekerja karena elektron berpindah dari satu zat ke zat lain. Bilangan oksidasi (biloks) berfungsi seperti buku catatan yang memudahkan kita melihat atom mana yang melepas elektron dan atom mana yang menerimanya.",
+      "Tanpa menguasai aturan cepat biloks, reaksi kimia yang tampak rumit akan sulit dibedakan antara redoks dan reaksi biasa seperti penetralan asam-basa."
+     ]
+    },
+    {
+     "h": "Mengapa oksidator justru mengalami reduksi?",
+     "p": [
+      "Nama oksidator berarti \"zat yang mengoksidasi zat lain\". Agar mampu mengoksidasi pasangannya, zat tersebut harus menarik atau menerima elektron dari lawannya.",
+      "Saat menerima elektron, bilangan oksidasi zat itu sendiri turun sehingga ia mengalami reduksi. Sebaliknya, reduktor mereduksi lawannya dengan cara melepas elektron sehingga dirinya mengalami oksidasi."
+     ]
+    },
+    {
+     "h": "Mengapa reaksi pengendapan tidak selalu termasuk reaksi redoks?",
+     "p": [
+      "Banyak siswa mengira perubahan wujud seperti terbentuknya endapan putih AgCl sudah pasti tanda redoks. Padahal pada pencampuran AgNO₃ dan NaCl, ion hanya bertukar pasangan tanpa ada perpindahan elektron.",
+      "Buktinya biloks Ag tetap +1, Cl tetap −1, Na tetap +1, N tetap +5, dan O tetap −2 dari ruas kiri ke ruas kanan."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah elektron lepas harus sama dengan elektron terima saat penyetaraan?",
+     "p": [
+      "Di dalam larutan kimia tidak ada elektron bebas yang boleh hilang atau muncul dari ketiadaan. Seluruh elektron yang dilepas reduktor wajib diterima tuntas oleh oksidator.",
+      "Prinsip kekekalan muatan inilah yang membuat kita mencari kelipatan persekutuan terkecil (KPK) dari kenaikan dan penurunan biloks untuk menentukan koefisien reaksi."
+     ]
+    },
+    {
+     "h": "Mengapa reaksi kebalikan tidak bisa berjalan spontan tanpa listrik luar?",
+     "p": [
+      "Setiap logam memiliki kecenderungan alami yang berbeda dalam melepas elektron. Seng jauh lebih mudah teroksidasi daripada tembaga sehingga elektron mengalir spontan dari Zn menuju Cu²⁺.",
+      "Memaksa arah sebaliknya (Cu melepas elektron ke Zn²⁺) bertentangan dengan kecenderungan alami tersebut sehingga membutuhkan dorongan energi listrik dari luar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tentukan biloks atom Mn pada ion permanganat MnO₄⁻.",
+     "steps": [
+      "O umumnya berbiloks −2, sehingga 4 atom O = 4 × (−2) = −8.",
+      "Total biloks ion poliatomik sama dengan muatan ion (−1): x + (−8) = −1.",
+      "x = +7."
+     ],
+     "ans": "+7"
+    },
+    {
+     "q": "Pada reaksi Cl₂(g) + 2KI(aq) → 2KCl(aq) + I₂(s), tentukan oksidator dan reduktornya.",
+     "steps": [
+      "Biloks Cl turun dari 0 (Cl₂) ke −1 (KCl) → reduksi.",
+      "Biloks I naik dari −1 (KI) ke 0 (I₂) → oksidasi.",
+      "Oksidator = Cl₂ dan reduktor = KI."
+     ],
+     "ans": "Cl₂ oksidator, KI reduktor"
+    },
+    {
+     "q": "Setarakan perbandingan koefisien Fe³⁺ dan Sn²⁺ pada reaksi Fe³⁺ + Sn²⁺ → Fe²⁺ + Sn⁴⁺.",
+     "steps": [
+      "Fe³⁺ → Fe²⁺ turun 1 (terima 1 e⁻).",
+      "Sn²⁺ → Sn⁴⁺ naik 2 (lepas 2 e⁻).",
+      "KPK 1 dan 2 adalah 2, maka 2Fe³⁺ + Sn²⁺ → 2Fe²⁺ + Sn⁴⁺."
+     ],
+     "ans": "2 : 1"
+    }
+   ],
+   "life": "Pemutih pakaian berbasis natrium hipoklorit (NaClO) dan proses pencokelatan irisan apel di dapur sama-sama melibatkan reaksi redoks. Saat apel terkelupas dibiarkan di udara, senyawa polifenolnya teroksidasi oleh oksigen sehingga warna permukaan berubah cokelat, dan memberi perasan jeruk nipis (antioksidan) memperlambat oksidasi itu."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kedua setengah sel harus dipisahkan pada sel Volta?",
+     "p": [
+      "Jika batang seng dicelupkan langsung ke larutan tembaga sulfat, elektron berpindah langsung di permukaan logam dan energinya terlepas menjadi panas biasa.",
+      "Dengan memisahkan Zn dan Cu ke dua gelas kimia berbeda dan menghubungkannya memakai kawat luar, elektron dipaksa melewati kawat sehingga arus listriknya bisa diukur voltmeter dan dimanfaatkan."
+     ]
+    },
+    {
+     "h": "Mengapa sel Volta tidak bisa bekerja terus-menerus tanpa jembatan garam?",
+     "p": [
+      "Saat Zn teroksidasi, gelas anoda menumpuk ion positif Zn²⁺. Sementara itu di gelas katoda, ion Cu²⁺ terus mengendap sehingga larutan kelebihan ion negatif SO₄²⁻.",
+      "Tanpa jembatan garam untuk menyalurkan ion penyeimbang muatan, perbedaan muatan larutan segera menghentikan aliran elektron di kawat luar."
+     ]
+    },
+    {
+     "h": "Mengapa elektroda dengan E° lebih negatif selalu menjadi anoda?",
+     "p": [
+      "Tabel E° disusun sebagai potensial reduksi, yaitu kecenderungan menerima elektron. Nilai E° yang semakin negatif menunjukkan zat semakin enggan direduksi dan jauh lebih mudah teroksidasi.",
+      "Oleh karena itu logam ber-E° lebih kecil selalu menang dalam persaingan melepas elektron dan menempati peran anoda (kutub negatif) pada sel Volta."
+     ]
+    },
+    {
+     "h": "Mengapa nilai E° tidak dikalikan dua ketika koefisien reaksi digandakan?",
+     "p": [
+      "Potensial listrik (volt) menyatakan energi per satuan muatan (joule per coulomb). Jika jumlah mol reaksi digandakan, energi dan muatannya sama-sama berlipat ganda sehingga hasil baginya tetap konstan.",
+      "Itulah sebabnya E° sel disebut besaran intensif dan selalu dihitung langsung dari E° katoda dikurangi E° anoda tanpa pengali koefisien."
+     ]
+    },
+    {
+     "h": "Mengapa tegangan sel nyata bisa berbeda dari angka E° di tabel?",
+     "p": [
+      "Nilai E° hanya diukur pada kondisi standar: suhu 25 °C, konsentrasi setiap ion 1 M, dan tekanan gas 1 atm.",
+      "Saat baterai dipakai lama, konsentrasi reaktan menurun dan konsentrasi produk menumpuk sehingga tegangan nyata ikut turun mengikuti hubungan termodinamika yang diringkas persamaan Nernst."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung E° sel Volta dari pasangan Ni (E° = −0,25 V) dan Ag (E° = +0,80 V).",
+     "steps": [
+      "Katoda memiliki E° lebih besar: Ag (+0,80 V). Anoda: Ni (−0,25 V).",
+      "E° sel = E° katoda − E° anoda.",
+      "E° sel = +0,80 − (−0,25) = +1,05 V."
+     ],
+     "ans": "+1,05 V"
+    },
+    {
+     "q": "Periksa spontanitas notasi sel Cu | Cu²⁺ || Zn²⁺ | Zn (E° Cu = +0,34 V, E° Zn = −0,76 V).",
+     "steps": [
+      "Kiri = anoda (Cu), kanan = katoda (Zn).",
+      "E° sel = E° kanan − E° kiri = −0,76 − (+0,34) = −1,10 V.",
+      "Karena negatif, reaksi tidak spontan pada arah tertulis."
+     ],
+     "ans": "tidak spontan (−1,10 V)"
+    },
+    {
+     "q": "Tentukan beda tegangan antara sel Mg–Cu (E° Mg = −2,37 V) dan sel Fe–Cu (E° Fe = −0,44 V) dengan E° Cu = +0,34 V.",
+     "steps": [
+      "E° sel Mg–Cu = +0,34 − (−2,37) = +2,71 V.",
+      "E° sel Fe–Cu = +0,34 − (−0,44) = +0,78 V.",
+      "Selisih = 2,71 − 0,78 = 1,93 V."
+     ],
+     "ans": "1,93 V"
+    }
+   ],
+   "life": "Aki timbal-asam pada sepeda motor dan mobil di Indonesia serta baterai seng-karbon pada senter adalah penerapan nyata prinsip sel Volta. Perlu diingat, perancangan kapasitas dan pemakaian sistem penyimpanan energi baterai (BESS) berskala besar dibahas terpisah pada modul E12-01."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa tanda kutub anoda dan katoda di elektrolisis berbeda dari sel Volta?",
+     "p": [
+      "Pada sel Volta, anoda melepaskan elektron secara spontan sehingga bermuatan negatif. Pada elektrolisis, sumber listrik DC luar yang mengendalikan kutub.",
+      "Kutub negatif baterai mendorong elektron masuk ke katoda sehingga terjadi reduksi, sementara kutub positif menarik elektron dari anoda sehingga terjadi oksidasi. Ingat aturan tetapnya: oksidasi selalu di anoda, reduksi selalu di katoda."
+     ]
+    },
+    {
+     "h": "Mengapa massa endapan logam bergantung pada muatan ion n?",
+     "p": [
+      "Ion Ag⁺ hanya butuh satu elektron untuk berubah menjadi satu atom perak, sedangkan ion Cu²⁺ butuh dua elektron dan ion Al³⁺ butuh tiga elektron.",
+      "Artinya untuk jumlah elektron (muatan listrik) yang sama, jumlah mol perak yang mengendap dua kali lebih banyak daripada tembaga dan tiga kali lebih banyak daripada aluminium. Karena itu Ar harus dibagi n."
+     ]
+    },
+    {
+     "h": "Mengapa angka 96.500 muncul di hukum Faraday I?",
+     "p": [
+      "Satu mol elektron berisi sekitar 6,02 × 10²³ buah elektron. Bila dikalikan muatan satu elektron (1,602 × 10⁻¹⁹ C), hasilnya sekitar 96.485 C/mol yang dalam pelajaran SMA dibulatkan menjadi 96.500 C/mol.",
+      "Membagi muatan Q = I × t dengan 96.500 langsung memberi tahu berapa mol elektron yang telah mengalir ke dalam larutan."
+     ]
+    },
+    {
+     "h": "Mengapa tembaga tidak boleh dipasang untuk melindungi pipa besi?",
+     "p": [
+      "Besi memiliki E° = −0,44 V sedangkan tembaga +0,34 V. Saat keduanya tersambung dalam tanah lembap, besi jauh lebih mudah teroksidasi dibandingkan tembaga.",
+      "Akibatnya besi justru berubah menjadi anoda korban bagi tembaga dan hancur berkarat jauh lebih cepat daripada jika dibiarkan sendirian."
+     ]
+    },
+    {
+     "h": "Mengapa proteksi katodik efektif meski ada goresan kecil di logam?",
+     "p": [
+      "Cat dan minyak hanya melindungi secara pasif selama lapisannya utuh; begitu tergores, karat langsung menyerang besi yang terbuka.",
+      "Pada galvanisasi (seng) atau blok anoda korban magnesium, seng dan magnesium memiliki E° lebih negatif daripada besi sehingga tetap mengalirkan elektron ke area besi yang tergores dan mencegah besi teroksidasi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Larutan CuSO₄ (Ar Cu = 64, n = 2) dialiri arus 2 A selama 1.930 s. Berapa massa tembaga yang mengendap?",
+     "steps": [
+      "Hitung massa ekuivalen: e = Ar / n = 64 / 2 = 32.",
+      "m = (e × I × t) / 96.500 = (32 × 2 × 1.930) / 96.500.",
+      "1.930 / 96.500 = 0,02, maka m = 64 × 0,02 = 1,28 g."
+     ],
+     "ans": "1,28 g"
+    },
+    {
+     "q": "Hitung muatan listrik Q yang dibutuhkan untuk mengendapkan 5,4 g perak (Ar Ag = 108, n = 1).",
+     "steps": [
+      "Mol Ag = 5,4 / 108 = 0,05 mol.",
+      "Karena n = 1, mol elektron = 0,05 mol.",
+      "Q = 0,05 × 96.500 = 4.825 C."
+     ],
+     "ans": "4.825 C"
+    },
+    {
+     "q": "Pipa besi (E° = −0,44 V) akan diberi anoda korban untuk proteksi katodik. Jika tersedia Zn (−0,76 V), Sn (−0,14 V), dan Mg (−2,37 V), mana yang layak?",
+     "steps": [
+      "Anoda korban wajib memiliki E° lebih negatif daripada besi (−0,44 V).",
+      "Sn (−0,14 V) lebih positif sehingga tidak layak.",
+      "Zn (−0,76 V) dan Mg (−2,37 V) sama-sama layak melindungi besi."
+     ],
+     "ans": "Zn dan Mg"
+    }
+   ],
+   "life": "Industri rumah tangga penyepuhan aksesoris di kota-kota besar, pagar besi galvanis (berlapis seng) di rumah warga, serta balok anoda korban seng atau magnesium pada lambung kapal laut di pelabuhan Indonesia menerapkan langsung hukum Faraday I dan proteksi katodik. Seluruh percobaan kimia korosif dan arus listrik ini hanya disimulasikan di layar; praktik nyata wajib di bawah pengawasan guru laboratorium."
+  }
+ ]
+}

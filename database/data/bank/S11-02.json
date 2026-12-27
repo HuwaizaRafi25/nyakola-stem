@@ -252,11 +252,11 @@
           ""
         ],
         [
-          "Gaya tegak lurus di ujung batang",
+          "Gaya yang tegak lurus di ujung batang",
           "Inilah pengaturan dengan momen terbesar karena jarak dan sudutnya paling besar."
         ],
         [
-          "Gaya miring di tengah batang",
+          "Gaya yang miring di tengah batang",
           "Gaya miring masih punya komponen tegak lurus batang, sehingga tetap memutar."
         ]
       ],
@@ -1007,7 +1007,7 @@
           "Momen kecil tidak membuat data salah; perbandingannya sama dengan data kedua."
         ],
         [
-          "(1,2; 3), karena I-nya 0,4 sedangkan dua data lain 0,2 kg·m²",
+          "(1,2; 3), karena I-nya 0,4, bukan 0,2 kg·m²",
           ""
         ],
         [
@@ -1318,7 +1318,7 @@
           ""
         ],
         [
-          "Momentum sudut habis dipakai untuk berputar",
+          "Momentum sudutnya habis dipakai untuk terus berputar",
           "Berputar tidak menghabiskan L; yang menguranginya momen gaya luar."
         ],
         [
@@ -1543,7 +1543,7 @@
       "q": "Dua silinder sama massa dan jari-jari, satu pejal dan satu kosong berdinding tipis, dilepas bersamaan di bidang miring dan menggelinding tanpa selip. Mana yang sampai dulu dan mengapa?",
       "o": [
         [
-          "Yang pejal, karena porsi energinya untuk gerak putar lebih kecil",
+          "Yang pejal, karena porsi energi putarnya lebih kecil",
           ""
         ],
         [

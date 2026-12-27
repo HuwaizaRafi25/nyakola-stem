@@ -103,7 +103,7 @@
       "e": "Data yang hilang justru dari jam ramai. Yang tersisa kebanyakan jam sepi, sehingga perkiraannya terlalu rendah.",
       "o": [
         [
-          "Semua jam menjadi sama",
+          "Semua jam menjadi sama ramai",
           "Menghapus baris tidak mengubah jam lain. Yang berubah adalah gambaran keseluruhannya."
         ],
         [
@@ -157,7 +157,7 @@
           ""
         ],
         [
-          "Ganti median",
+          "Ganti dengan median biasa",
           "Mengganti nilai mengubah data sebelum alasannya diketahui. Cari buktinya lebih dulu."
         ]
       ]
@@ -176,7 +176,7 @@
           "Setiap cabang punya nota 12 sendiri. Nomor saja akan bertabrakan."
         ],
         [
-          "Tanggal dan nomor",
+          "Tanggal dan nomor nota",
           "Dua cabang bisa memakai nomor sama pada hari yang sama. Masih ada satu pembeda yang kurang."
         ],
         [
@@ -195,7 +195,7 @@
       "e": "Nama berpindah tempat, tetapi nilainya tetap di baris lama. Nilai siswa jadi tertukar.",
       "o": [
         [
-          "Nilai maksimum",
+          "Nilai maksimum tabel",
           "Angka terbesar tetap ada di kolomnya. Yang bergeser adalah siapa pemiliknya."
         ],
         [
@@ -218,7 +218,7 @@
       "e": "Catatan ini menunjukkan baris mana yang diubah, mengapa, dan bagaimana, jadi bisa diperiksa ulang.",
       "o": [
         [
-          "Nama file akhir saja",
+          "Nama berkas akhir saja",
           "Nama berkas hanya menunjukkan hasil akhir. Orang lain tidak tahu apa yang diubah dan mengapa."
         ],
         [
@@ -574,7 +574,7 @@
       "e": "Tanpa data, rerata berarti membagi dengan nol. Menulis 0 akan dibaca sebagai hasil pengukuran.",
       "o": [
         [
-          "Nol",
+          "Nol sebagai rerata",
           "Nol tampak seperti hasil perhitungan. Padahal pembaginya, yaitu banyak data, masih nol."
         ],
         [
@@ -601,7 +601,7 @@
           "Data satu hari pun punya nilai tengah. Bandingkan siapa yang datang pada Senin dan pada hari lain."
         ],
         [
-          "Median harus selalu sama",
+          "Median harus selalu sama nilainya",
           "Kelompok data yang berbeda bisa punya nilai tengah berbeda. Tidak ada aturan yang menyamakannya."
         ],
         [
@@ -953,7 +953,7 @@
       "e": "Judul ini menyebut apa yang dihitung, per satuan waktu apa, dan periodenya.",
       "o": [
         [
-          "Data",
+          "Data peminjaman buku perpustakaan",
           "Pembaca tidak tahu apa yang diukur dan kapan. Judul harus bisa dipahami tanpa penjelasan tambahan."
         ],
         [
@@ -1045,7 +1045,7 @@
       "e": "Bagian harus membagi keseluruhan secara konsisten.",
       "o": [
         [
-          "Lima terlalu sedikit",
+          "Lima bagian terlalu sedikit",
           "Lingkaran dengan lima bagian masih mudah dibaca. Masalahnya ada pada anggota yang masuk lebih dari satu kategori."
         ],
         [
@@ -1137,7 +1137,7 @@
       "e": "Jarak yang sama mewakili 5 lalu 15, sehingga kenaikan yang besar tampak sama dengan yang kecil.",
       "o": [
         [
-          "Angka terbesar genap",
+          "Angka terbesarnya bilangan genap",
           "Genap atau ganjil tidak memengaruhi skala. Bandingkan selisih 0 ke 5 dengan 5 ke 20."
         ],
         [

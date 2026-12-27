@@ -643,7 +643,7 @@
       "e": "Rumus selisih memberi sin t × 0 − cos t × 1.",
       "o": [
         [
-          "Berlawanan tanda atau keduanya nol",
+          "Berlawanan tanda",
           ""
         ],
         [
@@ -1007,7 +1007,7 @@
           "Kedua sudut alas berbeda, dan segitiganya sendiri tidak terbentuk."
         ],
         [
-          "Tidak mungkin karena jumlah sudah lebih dari 180°",
+          "Mustahil, jumlahnya lebih dari 180°",
           ""
         ]
       ]
@@ -1099,7 +1099,7 @@
           "Sisi a tidak harus terbesar. Dengan b = 6 misalnya, segitiganya masih mungkin."
         ],
         [
-          "Aturan sinus menuntut sin B lebih dari satu",
+          "sin B harus lebih dari satu",
           ""
         ]
       ]
@@ -1168,7 +1168,7 @@
           "Sinus tidak pernah lebih dari satu. Untuk sudut hampir nol, nilainya justru mendekati nol."
         ],
         [
-          "Pembagi sinus sudut puncak sangat kecil",
+          "Pembagi sinusnya sangat kecil",
           ""
         ]
       ]
@@ -1220,7 +1220,7 @@
           ""
         ],
         [
-          "Satu panjang sisi saja",
+          "Satu panjang sisi dan jenis segitiganya lancip",
           "Satu sisi saja masih memungkinkan banyak bentuk segitiga."
         ],
         [
@@ -1228,7 +1228,7 @@
           ""
         ],
         [
-          "Tiga sudut saja",
+          "Ketiga besar sudutnya",
           "Tiga sudut menentukan bentuk, tetapi ukurannya bisa diperbesar bebas."
         ]
       ]
