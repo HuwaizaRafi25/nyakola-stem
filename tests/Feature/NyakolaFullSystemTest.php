@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\ActivityLog;
 use App\Models\DiagnosticQuestion;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
@@ -52,15 +51,16 @@ class NyakolaFullSystemTest extends TestCase
         $this->post('/auth/demo/siswa_baru');
         $native = Module::where('slug', 'battery-energy-storage')->firstOrFail();
         // Modul bab (native) yang tersisa: E12-01. Pilih pengecoh pertama yang membawa tag miskonsepsi.
-        $q1 = DiagnosticQuestion::where('module_id', $native->id)->orderBy('order_index')->get()
+        $q1 = $native->phaseQuestions('pre')->get()
             ->first(fn ($q) => collect($q->options_json)->whereNotNull('misconception_tag')->isNotEmpty());
         $wrong = collect($q1->options_json)->whereNotNull('misconception_tag')->first();
         $emailsBefore = EmailLog::count();
 
+        $questions = $native->phaseQuestions('pre')->get();
         $res = $this->postJson("/modul/{$native->slug}/cek", [
             'phase' => 'pre',
-            'answers' => [$q1->id => $wrong['key']],
-            'confidences' => [$q1->id => 'high'],
+            'answers' => [$q1->id => $wrong['key']] + $questions->pluck('correct_option', 'id')->all(),
+            'confidences' => $questions->mapWithKeys(fn ($q) => [$q->id => 'high'])->all(),
         ]);
 
         $res->assertStatus(200)
@@ -71,16 +71,24 @@ class NyakolaFullSystemTest extends TestCase
         $this->assertDatabaseHas('activity_logs', ['action' => 'diagnostic.completed']);
     }
 
-    public function test_admin_can_approve_mentor_module_and_trigger_notification_email(): void
+    public function test_publishing_a_ready_module_sends_a_notification_email(): void
     {
         $this->post('/auth/demo/admin');
-        $microhydro = Module::where('slug', 'mikrohidro-pltmh-desa')->firstOrFail();
-        $this->assertEquals('pending_review', $microhydro->status);
-
+        $mentorId = User::where('email', 'mentor.ebt@nyakola.id')->value('id');
+        // Modul lengkap yang diajukan mentor. Draf Mikrohidro tidak dipakai lagi: ia arsip dan tidak bisa terbit.
+        $archived = Module::where('slug', 'pembelajaran-mikrohidro')->first();
         $emailsBefore = EmailLog::count();
-        $this->post("/admin/modul/{$microhydro->id}/setujui")->assertRedirect();
+        if ($archived) {
+            $this->post("/admin/modul/{$archived->id}/setujui", ['tinjauan' => '1']);
+            $this->assertNotEquals('published', $archived->fresh()->status);
+            $this->assertSame($emailsBefore, EmailLog::count());
+        }
 
-        $this->assertEquals('published', $microhydro->fresh()->status);
+        $complete = Module::where('code', 'S10-04')->firstOrFail();
+        $complete->update(['is_flagship' => false, 'status' => 'pending_review', 'author_id' => $mentorId]);
+        $this->post("/admin/modul/{$complete->id}/setujui", ['tinjauan' => '1'])->assertRedirect();
+
+        $this->assertEquals('published', $complete->fresh()->status);
         $this->assertGreaterThan($emailsBefore, EmailLog::count());
         $this->assertDatabaseHas('activity_logs', ['action' => 'module.published']);
     }
@@ -145,9 +153,14 @@ class NyakolaFullSystemTest extends TestCase
         $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
         $this->patch("/mentor/soal/{$qNative->id}", ['question_text' => 'Diubah tanpa hak'])->assertForbidden();
 
-        // ...but can edit questions of a module they own.
+        // ...not even when the module carries their name: official modules are managed by the team.
         $native->update(['author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
         $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qNative->id}", ['question_text' => 'Diubah langsung'])->assertForbidden();
+        $this->get("/mentor/modul/{$native->id}/kelola")->assertRedirect(route('mentor.studio.show', $native));
+
+        // An admin can.
+        $this->actingAs(User::where('role', 'admin')->firstOrFail());
         $this->patch("/mentor/soal/{$qNative->id}", [
             'question_text' => $qNative->question_text,
             'option_a' => 'Opsi A diperbarui',
@@ -224,21 +237,9 @@ class NyakolaFullSystemTest extends TestCase
             'module_id' => $native->id,
         ]);
 
-        // 6. Mentor self-registration starts as pending student until Admin approves
+        // 6. Pengajuan mentor lama (akun siswa berstatus pending) masih bisa disetujui admin
         $this->post('/logout');
-        $this->post('/daftar', [
-            'name' => 'Calon Mentor Baru',
-            'email' => 'calon.mentor@nyakola.id',
-            'institution' => 'SMK Negeri 2 Bandung',
-            'role' => 'mentor',
-            'password' => 'secret123',
-            'password_confirmation' => 'secret123',
-            'prior_exposure' => 'praktisi_vokasi',
-            'consent' => '1',
-        ])->assertRedirect('/dashboard');
-
-        $calon = User::where('email', 'calon.mentor@nyakola.id')->firstOrFail();
-        $this->assertEquals('student', $calon->role);
+        $calon = User::factory()->create(['name' => 'Calon Mentor Lama', 'role' => 'student', 'mentor_request_status' => 'pending']);
         $this->assertEquals('pending', $calon->mentor_request_status);
 
         // Admin approves mentor request & cannot demote self

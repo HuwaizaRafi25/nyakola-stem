@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa mesin harus berpindah langkah berdasarkan syarat, bukan sekadar hitungan detik?",
+     "p": [
+      "Pada banyak proses di rumah produksi, kecepatan aliran, kekentalan bahan, atau berat kemasan bisa berubah sepanjang hari. Bila mesin hanya menunggu pewaktu tetap, langkah akan bergeser terlalu cepat atau terlalu lambat ketika kondisi berubah.",
+      "Memakai syarat pindah berbasis bukti, misalnya sensor penuh atau sakelar batas posisi, memastikan langkah berikutnya hanya dimulai sesudah pekerjaan sebelumnya benar-benar tuntas."
+     ]
+    },
+    {
+     "h": "Mengapa pewaktu tetap berguna pada sebagian proses?",
+     "p": [
+      "Pewaktu cocok bila lama proses memang menjadi bagian dari resep atau mutu produk. Contohnya mengukus adonan selama 10 menit, menyeterilkan botol selama 30 s, atau mendinginkan cetakan selama 15 s.",
+      "Pada proses seperti itu, sensor batas ruang saja tidak bisa mengetahui apakah reaksi panas atau pengeringan sudah berlangsung cukup lama."
+     ]
+    },
+    {
+     "h": "Mengapa dua gerak tidak selalu boleh dijalankan bersamaan?",
+     "p": [
+      "Menggabungkan dua langkah memang dapat memangkas waktu siklus. Namun penggabungan hanya aman bila langkah kedua tidak membutuhkan hasil dari langkah pertama.",
+      "Pada stasiun stempel, pendorong boleh mundur saat stempel turun karena kotak sudah dijepit klem. Sebaliknya, klem tidak boleh membuka saat stempel masih naik karena posisi kotak harus terjaga sampai selesai."
+     ]
+    },
+    {
+     "h": "Mengapa keadaan awal semua bagian harus diperiksa sebelum siklus baru?",
+     "p": [
+      "Bila satu bagian seperti pendorong masih tertinggal di depan pada akhir siklus, kotak berikutnya bisa menabrak lengan pendorong saat masuk.",
+      "Karena itu rancangan urutan mesin selalu memastikan semua aktuator kembali ke posisi semula sebelum siklus berikutnya diizinkan mulai."
+     ]
+    },
+    {
+     "h": "Mengapa modul ini tidak langsung mengajarkan pemrograman PLC?",
+     "p": [
+      "Memahami logika urutan, syarat pindah, dan waktu siklus adalah dasar dari semua sistem kendali, baik berbasis relai maupun PLC. Siswa lebih mudah membaca diagram dan gangguan bila konsep logikanya sudah kokoh.",
+      "Rangkaian di modul ini merupakan model latihan akademik, bukan panduan pemasangan atau pemrograman PLC industri."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah mesin pengepak teh celup menjalankan langkah berurutan: ambil kotak 2 s, isi kantong 5 s, tutup kotak 2 s, dan tempel label 1 s. Berapa kotak per jam bila tidak ada jeda antarkotak?",
+     "steps": [
+      "Jumlahkan waktu seluruh langkah: 2 + 5 + 2 + 1 = 10 s.",
+      "Satu jam sama dengan 3.600 s.",
+      "Laju produksi: 3.600 / 10 = 360 kotak per jam."
+     ],
+     "ans": "360 kotak per jam"
+    },
+    {
+     "q": "Pencuci botol melakukan langkah masuk (3 s) lalu semprot sabun (4 s). Sesudahnya bilas luar (5 s) dan pengering label (2 s) dapat berjalan bersamaan. Hitung waktu siklus terpendeknya.",
+     "steps": [
+      "Langkah berurutan awal: 3 + 4 = 7 s.",
+      "Dua langkah bersamaan mengambil durasi terlama: maks(5, 2) = 5 s.",
+      "Total waktu siklus: 7 + 5 = 12 s."
+     ],
+     "ans": "12 s"
+    },
+    {
+     "q": "Katup pengisi kecap dibuka 6 s oleh pewaktu dengan debit normal 80 mL/s. Suatu siang debit turun menjadi 65 mL/s karena tangki pasokan hampir kosong. Berapa kekurangan isi setiap botol?",
+     "steps": [
+      "Isi normal = 80 × 6 = 480 mL.",
+      "Isi saat debit turun = 65 × 6 = 390 mL.",
+      "Kekurangan isi = 480 − 390 = 90 mL per botol."
+     ],
+     "ans": "Kurang 90 mL (hanya terisi 390 mL)"
+    }
+   ],
+   "life": "Mesin cuci satu tabung otomatis di rumah tangga menjalankan urutan isi air, cuci, buang air, bilas, dan peras. Pengisian air memakai sensor tinggi air agar tabung tidak meluap walau tekanan keran berubah, sedangkan lama pencucian dan pemerasan memakai pewaktu sesuai jenis kain."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa tombol mulai tidak perlu ditekan terus oleh operator?",
+     "p": [
+      "Pada panel mesin, tombol mulai biasanya bertipe tekan-lepas (momentary). Dengan pengunci motor, keadaan Motor = 1 diumpankan balik ke sisi ATAU sehingga setelah jari dilepas, motor tetap menyala selama syarat aman bernilai 1.",
+      "Tanpa pengunci, operator harus menahan tombol terus-menerus, yang melelahkan dan tidak memungkinkan pengendalian yang rapi."
+     ]
+    },
+    {
+     "h": "Mengapa motor tidak boleh langsung hidup lagi saat pintu ditutup?",
+     "p": [
+      "Bayangkan seorang pekerja membuka pintu pelindung untuk membersihkan serbuk kayu, lalu menutup pintu kembali. Bila mesin langsung menyala sendiri tanpa menekan tombol mulai, pekerja atau orang di dekatnya bisa kaget dan terluka.",
+      "Karena itu ketika pintu dibuka, pengunci dilepas menjadi 0. Saat pintu ditutup kembali, mesin berada pada keadaan siap dijalankan tetapi tetap menunggu perintah mulai baru."
+     ]
+    },
+    {
+     "h": "Mengapa kabel tombol berhenti yang putus harus menghentikan motor?",
+     "p": [
+      "Pada rancangan yang gagal ke arah aman (fail-safe), kontak tombol berhenti dibuat normalnya tertutup sehingga jalur tersambung bernilai 1 saat keadaan normal.",
+      "Bila tombol ditekan atau kabelnya putus akibat getaran maupun gigitan tikus, jalur terbuka menjadi 0 dan motor berhenti seketika. Pada kontak normalnya terbuka, kabel putus justru tidak terlihat sampai keadaan darurat tiba."
+     ]
+    },
+    {
+     "h": "Mengapa saling kunci penting pada mesin dua arah?",
+     "p": [
+      "Mesin dengan gerak maju-mundur atau naik-turun memiliki dua perintah yang tidak boleh aktif bersamaan. Bila keduanya menyala sekaligus, mekanisme dapat berbenturan atau rangkaian daya mengalami gangguan.",
+      "Saling kunci (interlock) memasukkan syarat TIDAK Maju pada jalur Mundur, dan TIDAK Mundur pada jalur Maju, sehingga hanya satu arah yang bisa aktif."
+     ]
+    },
+    {
+     "h": "Mengapa batas keselamatan mesin nyata ditekankan di modul ini?",
+     "p": [
+      "Rekaman 6 pada Misi II memperlihatkan satu kelemahan logika sederhana: bila tombol mulai macet saat tombol berhenti dilepas, motor langsung berputar. Itu sebabnya mesin industri nyata tidak boleh hanya meniru rumus latihan.",
+      "Pengaman mesin industri sungguhan memakai komponen khusus berstandar keselamatan, evaluasi risiko, dan dipasang oleh tenaga yang berwenang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Motor = (Mulai ATAU Motor) DAN pintu tertutup DAN berhenti tidak ditekan. Mula-mula motor berhenti, pintu terbuka, dan berhenti tidak ditekan. Operator menekan Mulai lalu melepasnya, kemudian menutup pintu. Bagaimana keadaan akhir motor?",
+     "steps": [
+      "Saat pintu terbuka (Pintu = 0), menekan Mulai menghasilkan (1 ATAU 0) DAN 0 DAN 1 = 0.",
+      "Saat Mulai dilepas, Motor tetap 0.",
+      "Saat pintu ditutup (Pintu = 1), Mulai = 0 dan Motor = 0 sehingga hasil = (0 ATAU 0) DAN 1 DAN 1 = 0, dengan semua syarat aman terpenuhi."
+     ],
+     "ans": "Motor berhenti dan siap dijalankan"
+    },
+    {
+     "q": "Sebuah motor pengangkut memakai dua tombol mulai terhubung ATAU (Mulai kiri ATAU Mulai kanan) dengan satu tombol berhenti normalnya tertutup. Berapa hasil Motor jika Mulai kiri = 1, Mulai kanan = 0, dan kabel tombol berhenti putus?",
+     "steps": [
+      "Bagian perintah mulai: (1 ATAU 0) = 1.",
+      "Karena tombol berhenti normalnya tertutup dan kabelnya putus, syarat berhenti = 0.",
+      "Hasil akhir: 1 DAN 0 = 0. Motor berhenti."
+     ],
+     "ans": "Motor berhenti (tidak bisa dijalankan)"
+    },
+    {
+     "q": "Pada rangkaian saling kunci konveyor maju-mundur, Maju = (TombolMaju ATAU Maju) DAN (TIDAK Mundur) DAN Berhenti. Bila Mundur sedang bernilai 1, Berhenti = 1, dan seseorang menekan TombolMaju = 1, berapa nilai Maju?",
+     "steps": [
+      "Karena Mundur = 1, maka (TIDAK Mundur) = 0.",
+      "Substitusi ke persamaan: Maju = (1 ATAU 0) DAN 0 DAN 1 = 0.",
+      "Saling kunci menolak perintah maju selama motor masih berjalan mundur."
+     ],
+     "ans": "Maju = 0 (tetap ditolak)"
+    }
+   ],
+   "life": "Mesin giling daging, pintu lift, dan mesin bor duduk di bengkel SMK memakai sakelar pengaman pintu dan tombol berhenti darurat bertipe normalnya tertutup. Saat pintu pelindung dibuka atau tombol jamur merah ditekan, motor berhenti dan tidak akan berputar kembali hanya karena pintunya ditutup."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kendali satu ambang membuat alat cepat rusak?",
+     "p": [
+      "Air yang bergolak sedikit, angin yang berembus sesaat, atau derau pembacaan sensor membuat angka ukur naik-turun kecil di sekitar ambang. Pada satu ambang, alat menyala dan mati berulang kali dalam hitungan detik.",
+      "Kontaktor, relai, dan motor pompa memiliki batas jumlah penyalaan. Siklus yang terlalu rapat mempercepat keausan komponen dan membuang daya awal start."
+     ]
+    },
+    {
+     "h": "Mengapa jarak dua ambang menciptakan kompromi?",
+     "p": [
+      "Bila kedua ambang dibuat lebar (ΔV besar), pompa menyala lebih jarang sehingga lebih awet. Namun selisih tinggi air atau suhu ruangan menjadi lebih besar naik-turunnya.",
+      "Sebaliknya, jarak ambang yang sempit menjaga nilai ukur lebih stabil tetapi memperpendek waktu istirahat alat. Perancang memilih jarak yang memenuhi kedua batas sekaligus."
+     ]
+    },
+    {
+     "h": "Mengapa jeda memaksa kita menyisakan ruang aman di kedua ujung?",
+     "p": [
+      "Di dunia nyata, pompa tidak seketika mendorong air pada detik ambang bawah terlewati, dan tidak seketika berhenti memutar pada detik ambang atas terlewati. Ada jeda mekanik, kelistrikan, atau aliran pipa.",
+      "Selama jeda nyala, air masih turun mengikuti pemakaian puncak. Selama jeda mati, pompa masih mendorong air tanpa pemakaian. Karena itu ambang bawah dipasang di atas batas minimum dan ambang atas di bawah kapasitas penuh."
+     ]
+    },
+    {
+     "h": "Mengapa debit pompa yang terlalu besar justru tidak baik?",
+     "p": [
+      "Pompa berdebit besar memang mengisi tandon sangat cepat. Akibatnya, saat jeda mati terjadi, volume air melonjak jauh melewati ambang atas dan berisiko meluap.",
+      "Selain itu, waktu pengisian yang sangat singkat membuat satu siklus nyala-mati lebih pendek sehingga pompa lebih sering dinyalakan."
+     ]
+    },
+    {
+     "h": "Mengapa keadaan terburuk diuji terpisah untuk atas dan bawah?",
+     "p": [
+      "Pemakaian air kampung tidak selalu rata. Saat jam ramai (pagi dan sore), pemakaian melonjak ke puncak sehingga isi air turun paling cepat selama jeda nyala. Saat tengah malam, pemakaian bisa nol sehingga isi naik paling jauh selama jeda mati.",
+      "Memakai nilai pemakaian rata-rata untuk memeriksa batas aman dapat membuat tandon kosong di jam ramai atau meluap di malam hari."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah tandon rumah makan memakai pompa 48 L/menit dan pemakaian tetap 12 L/menit tanpa jeda. Pompa menyala di 220 L dan mati di 400 L. Berapa lama satu siklus nyala-mati?",
+     "steps": [
+      "Jarak kedua ambang ΔV = 400 − 220 = 180 L.",
+      "Lama turun = 180 / 12 = 15 menit.",
+      "Lama naik = 180 / (48 − 12) = 180 / 36 = 5 menit. Total siklus = 15 + 5 = 20 menit."
+     ],
+     "ans": "20 menit"
+    },
+    {
+     "q": "Pemanas tangki air mandi menyala saat suhu turun ke 42 °C dan mati di 48 °C. Saat mati suhu turun 0,5 °C/menit, dan saat menyala naik 1,5 °C/menit. Berapa kali pemanas menyala dalam 1 jam (60 menit)?",
+     "steps": [
+      "Jarak ambang ΔT = 48 − 42 = 6 °C.",
+      "Lama turun = 6 / 0,5 = 12 menit. Lama naik = 6 / 1,5 = 4 menit.",
+      "Satu siklus = 12 + 4 = 16 menit. Dalam 60 menit: 60 / 16 = 3,75 (paling banyak 4 kali bila dimulai di batas nyala)."
+     ],
+     "ans": "Siklus 16 menit (3,75 kali/jam)"
+    },
+    {
+     "q": "Tandon sekolah berkapasitas aman 300 L sampai 900 L. Pemakaian puncak 30 L/menit dan minimum nol. Jeda pompa 2 menit dan debit pompa 50 L/menit. Tentukan batas aman paling tepi untuk ambang bawah dan ambang atas.",
+     "steps": [
+      "Ambang bawah minimal = 300 + (30 × 2) = 360 L.",
+      "Ambang atas maksimal = 900 − (50 × 2) = 800 L.",
+      "Dengan jeda 2 menit, isi terendah tepat 300 L dan tertinggi tepat 900 L."
+     ],
+     "ans": "Ambang bawah ≥ 360 L; ambang atas ≤ 800 L"
+    }
+   ],
+   "life": "Setrika listrik, lemari es, dan pompa air rumah dengan pelampung otomatis di tandon atap semuanya bekerja memakai kendali dua ambang. Bunyi \"klik\" saat lemari es menyala dan berhenti setiap belasan menit adalah bukti adanya jarak antara ambang panas dan ambang dingin."
+  }
+ ]
+}

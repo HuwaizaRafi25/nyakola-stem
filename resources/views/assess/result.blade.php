@@ -53,7 +53,7 @@
                 @endif
             </p>
             @if(($r['pending_essays'] ?? 0) > 0)
-                <p class="text-sm {{ $passed ? 'text-nyakola-yellow' : 'text-nyakola-fresh' }} font-semibold">{{ $r['pending_essays'] }} soal uraian belum dapat dinilai otomatis dan tidak dihitung. Bandingkan jawabanmu dengan jawaban model di bawah.</p>
+                <p class="text-sm {{ $passed ? 'text-nyakola-yellow' : 'text-nyakola-fresh' }} font-semibold">{{ $r['pending_essays'] }} uraian untuk perbandingan mandiri (penilai AI sedang tidak aktif). Cocokkan dengan jawaban model di bawah; soal itu tidak dihitung ke skor.</p>
             @endif
         </div>
         <dl class="grid grid-cols-2 md:grid-cols-1 gap-3 min-w-[11rem]">
@@ -72,16 +72,20 @@
         </dl>
     </section>
 
-    {{-- Tangga penguasaan --}}
-    @if($progress)
+    {{-- Tangga penguasaan. Latihan Asah tidak mengubah status, jadi tangganya tidak ditampilkan di sana. --}}
+    @if($progress && ! $isDrill)
         <section aria-labelledby="ladder-title" class="space-y-4">
             <h2 id="ladder-title" class="font-display font-bold text-xl text-nyakola-forest">Posisimu di modul ini</h2>
             <ol class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 @foreach($stages as $i => $s)
                     @php $reached = array_search($stage, $stages) >= $i; $meta = \App\Support\Curriculum::stageMeta($s); @endphp
                     <li class="rounded-2xl p-4 border-2 {{ $stage === $s ? 'border-nyakola-forest bg-nyakola-mint' : ($reached ? 'border-nyakola-fresh/30 bg-nyakola-paper' : 'border-dashed border-nyakola-forest/20') }}">
-                        <p class="text-sm font-bold {{ $reached ? 'text-nyakola-forest' : 'text-nyakola-forest/50' }}">{{ $i + 1 }}. {{ $meta['label'] }}</p>
-                        @if($stage === $s)<p class="text-xs mt-1 text-nyakola-forest/80 leading-relaxed">{{ $meta['note'] }}</p>@endif
+                        <p class="text-sm font-bold {{ $reached ? 'text-nyakola-forest' : 'text-nyakola-forest/70' }} hc-ink">{{ $i + 1 }}. {{ $meta['label'] }}</p>
+                        @if($stage === $s)
+                            <p class="text-xs mt-1 text-nyakola-forest/80 leading-relaxed hc-muted">{{ $meta['note'] }}</p>
+                        @elseif(! $reached)
+                            <p class="text-xs mt-1 text-nyakola-forest/75 leading-relaxed hc-muted">{{ $meta['unlock'] }}</p>
+                        @endif
                     </li>
                 @endforeach
             </ol>
@@ -89,12 +93,10 @@
     @endif
 
     {{-- Langkah berikutnya --}}
-    <section class="flex flex-wrap gap-3">
+    <section class="flex flex-wrap items-center gap-3">
         @if($isDrill)
-            <a href="{{ route('assess.start', [$module->slug, 'drill']) }}{{ $attempt->topic_index !== null ? '?topik='.($attempt->topic_index + 1) : '' }}" class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Latihan lagi</a>
-            @if(($progress?->module_passed ?? false) && ! $progress?->mastered_at)
-                <a href="{{ route('assess.start', [$module->slug, 'mastery']) }}" class="px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Ujian Ketuntasan</a>
-            @endif
+            <a href="{{ route('assess.start', [$module->slug, 'drill']) }}{{ $attempt->topic_index !== null ? '?topik='.($attempt->topic_index + 1) : '' }}" class="inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-primary text-sm">Latihan lagi</a>
+            <a href="{{ $learnUrl }}" class="inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Kembali ke ringkasan modul</a>
         @elseif($passed)
             <a href="{{ route('dashboard') }}" class="px-6 py-3 rounded-full nyakola-btn-primary text-sm">Kembali ke dasbor</a>
             <a href="{{ route('forum.index') }}" class="px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Bantu teman di Balai Karsa</a>
@@ -151,7 +153,6 @@
                             <span class="flex flex-wrap gap-2 text-xs font-semibold">
                                 <span class="px-2.5 py-1 rounded-full bg-nyakola-mint/70">{{ $item->typeLabel() }}</span>
                                 @if($q)<span class="px-2.5 py-1 rounded-full {{ $quadrantLabels[$q][1] }}">{{ $quadrantLabels[$q][0] }}</span>@endif
-                                @if($row['flagged'] ?? false)<span class="px-2.5 py-1 rounded-full bg-nyakola-yellow/40">Kamu tandai ragu-ragu</span>@endif
                             </span>
                         </span>
                     </button>

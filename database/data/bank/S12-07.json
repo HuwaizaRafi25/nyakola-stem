@@ -1,0 +1,1648 @@
+{
+ "module": "S12-07",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Bilangan oksidasi setiap atom dalam unsur bebas seperti Fe(s) dan O₂(g) selalu bernilai nol.",
+   "a": "B",
+   "e": "Unsur bebas tidak berikatan dengan unsur lain yang berbeda keelektronegatifannya sehingga biloksnya 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Mengapa oksigen dalam hampir semua senyawa (kecuali peroksida dan OF₂) memiliki bilangan oksidasi −2?",
+   "o": [
+    [
+     "Karena atom O cenderung menarik dua elektron ikatan",
+     ""
+    ],
+    [
+     "Karena atom O hanya punya dua proton di inti",
+     "Oksigen bernomor atom 8 sehingga punya delapan proton, bukan dua."
+    ],
+    [
+     "Karena atom O melepas dua elektron agar stabil",
+     "Melepas dua elektron justru menghasilkan biloks +2 seperti pada logam alkali tanah."
+    ],
+    [
+     "Karena gas oksigen di udara bermuatan listrik −2",
+     "Molekul O₂ di udara netral dengan biloks 0."
+    ]
+   ],
+   "a": "A",
+   "e": "Atom oksigen memiliki 6 elektron valensi dan sangat elektronegatif sehingga cenderung menarik 2 elektron membentuk biloks −2."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Berapa bilangan oksidasi atom N dalam ion nitrat NO₃⁻? (Tulis angka beserta tanda + bila positif.)",
+   "a": {
+    "accepted": [
+     "+5",
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "biloks N + 3(−2) = −1 → biloks N − 6 = −1 → biloks N = +5."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Berapa bilangan oksidasi atom P di dalam molekul asam fosfat H₃PO₄? (Tulis angka beserta tanda + bila positif.)",
+   "a": {
+    "accepted": [
+     "+5",
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "3(+1) + biloks P + 4(−2) = 0 → biloks P − 5 = 0 → biloks P = +5."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Di laboratorium kimia sekolah, siswa menguji senyawa kalium permanganat KMnO₄. Berapa biloks atom Mn di dalamnya?",
+   "o": [
+    [
+     "+5",
+     "Nilai ini terjadi bila biloks kalium dihitung +3 padahal K golongan IA selalu +1."
+    ],
+    [
+     "+7",
+     ""
+    ],
+    [
+     "+6",
+     "Angka +6 berlaku pada ion manganat MnO₄²⁻, bukan senyawa netral KMnO₄."
+    ],
+    [
+     "+4",
+     "Biloks +4 muncul pada padatan MnO₂, bukan pada KMnO₄ yang memiliki empat atom O."
+    ]
+   ],
+   "a": "B",
+   "e": "1(+1) + biloks Mn + 4(−2) = 0 → biloks Mn − 7 = 0 → biloks Mn = +7."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bekal bilangan oksidasi (biloks)",
+   "q": "Berapa biloks atom S dalam ion tiosulfat S₂O₃²⁻?",
+   "o": [
+    [
+     "+4",
+     "Dua atom S belum dibagi dua sehingga nilai +4 dikira milik satu atom S."
+    ],
+    [
+     "+3",
+     "Muatan ion −2 terlewat sehingga persamaan dihitung sama dengan nol: 2x − 6 = 0."
+    ],
+    [
+     "+2",
+     ""
+    ],
+    [
+     "−2",
+     "Sulfur dianggap selalu −2 seperti pada H₂S walau mengikat tiga oksigen."
+    ]
+   ],
+   "a": "C",
+   "e": "2(biloks S) + 3(−2) = −2 → 2(biloks S) = +4 → biloks S = +2."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Dalam reaksi redoks, zat yang berperan sebagai reduktor selalu mengalami penurunan bilangan oksidasi.",
+   "a": "S",
+   "e": "Reduktor mereduksi zat lain dengan melepas elektron, sehingga biloks reduktor sendiri naik (mengalami oksidasi)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Pilih semua pernyataan yang BENAR mengenai peristiwa oksidasi.",
+   "o": [
+    [
+     "Bilangan oksidasi atom selalu turun menuju angka negatif.",
+     "Penurunan biloks adalah ciri reduksi, bukan oksidasi."
+    ],
+    [
+     "Atom atau ion melepaskan elektron.",
+     ""
+    ],
+    [
+     "Zat pereaksi yang mengalaminya disebut reduktor.",
+     ""
+    ],
+    [
+     "Terjadi hanya apabila ada gas oksigen di dalam wadah.",
+     "Oksidasi modern didefinisikan lewat lepas elektron atau naik biloks, tanpa wajib ada O₂."
+    ],
+    [
+     "Bilangan oksidasi atom yang bereaksi mengalami kenaikan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Oksidasi identik dengan pelepasan elektron dan kenaikan biloks; pereaksinya disebut reduktor."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Pada pembakaran pita magnesium 2Mg(s) + O₂(g) → 2MgO(s), manakah pernyataan yang tepat?",
+   "o": [
+    [
+     "Oksigen berperan sebagai reduktor karena menyerap elektron dari magnesium",
+     "Oksigen menerima elektron (biloks turun 0 ke −2) sehingga berperan sebagai oksidator."
+    ],
+    [
+     "Magnesium mengalami reduksi karena membentuk padatan putih MgO",
+     "Perubahan dari 0 menjadi +2 merupakan kenaikan biloks (oksidasi), bukan reduksi."
+    ],
+    [
+     "Reaksi itu bukan redoks karena tidak ada ion terlarut di dalam air",
+     "Reaksi gas dan padatan tetap redoks selama terjadi perubahan biloks."
+    ],
+    [
+     "Magnesium berperan sebagai reduktor karena biloksnya naik dari 0 ke +2",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Biloks Mg naik 0 → +2 (oksidasi, reduktor) dan O turun 0 → −2 (reduksi, oksidator)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Dalam pembuatan baja di pabrik, reaksi FeO(s) + C(s) → Fe(s) + CO(g) berlangsung panas. Siapakah oksidator dan reduktornya?",
+   "o": [
+    [
+     "FeO sebagai oksidator, C sebagai reduktor",
+     ""
+    ],
+    [
+     "C sebagai oksidator, FeO sebagai reduktor",
+     "Karbon justru melepas elektron (0 → +2), jadi perannya reduktor bukan oksidator."
+    ],
+    [
+     "Fe sebagai oksidator, CO sebagai reduktor",
+     "Produk di ruas kanan tidak boleh dipilih sebagai oksidator maupun reduktor."
+    ],
+    [
+     "FeO sebagai reduktor, O₂ sebagai oksidator",
+     "Tidak ada gas O₂ bebas di dalam persamaan reaksi tersebut."
+    ]
+   ],
+   "a": "A",
+   "e": "Fe dalam FeO turun +2 → 0 (reduksi, oksidator); C naik 0 → +2 (oksidasi, reduktor)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Pada setengah reaksi Cu²⁺(aq) + 2e⁻ → Cu(s), berapa besar perubahan nilai mutlak biloks atom tembaga?",
+   "a": {
+    "accepted": [
+     "2",
+     "2 satuan"
+    ],
+    "numeric": 2,
+    "tolerance": 0
+   },
+   "e": "Biloks Cu turun dari +2 menjadi 0, sehingga nilai mutlak perubahannya adalah 2."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Oksidasi, reduksi, oksidator, dan reduktor",
+   "q": "Pada reaksi disproporsionasi Cl₂ + 2NaOH → NaCl + NaClO + H₂O, apa yang terjadi pada atom klorin?",
+   "o": [
+    [
+     "Semua atom Cl turun dari 0 ke −1 tanpa ada yang naik",
+     "Dalam NaClO, biloks Cl dihitung +1 + x − 2 = 0 sehingga x = +1."
+    ],
+    [
+     "Sebagian Cl turun dari 0 ke −1 dan sebagian lain naik dari 0 ke +1",
+     ""
+    ],
+    [
+     "Semua atom Cl naik dari 0 ke +2 karena mengikat natrium",
+     "Natrium membentuk NaCl di mana biloks Cl adalah −1, bukan +2."
+    ],
+    [
+     "Biloks Cl tetap 0 karena wujud gas berubah menjadi larutan",
+     "Perubahan ikatan ke NaCl dan NaClO mengubah biloks klorin."
+    ]
+   ],
+   "a": "B",
+   "e": "Cl₂ mengalami autoredoks: turun ke −1 (NaCl) sekaligus naik ke +1 (NaClO)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Pada reaksi Na₂CO₃(aq) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g), terbentuknya gas CO₂ membuktikan bahwa reaksi itu adalah redoks.",
+   "a": "S",
+   "e": "Cek biloks: Na (+1), C (+4), O (−2), H (+1), Cl (−1) semuanya tetap di kedua ruas. Reaksi ini bukan redoks."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Pilih semua persamaan reaksi di bawah ini yang termasuk reaksi REDOKS.",
+   "o": [
+    [
+     "2Na(s) + Cl₂(g) → 2NaCl(s)",
+     ""
+    ],
+    [
+     "H₂SO₄(aq) + 2KOH(aq) → K₂SO₄(aq) + 2H₂O(l)",
+     "Seluruh unsur H, S, O, dan K memiliki biloks tetap di kiri dan kanan."
+    ],
+    [
+     "Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)",
+     ""
+    ],
+    [
+     "BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2NaCl(aq)",
+     "Hanya pertukaran pasangan ion tanpa perpindahan elektron."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Reaksi 1 (Na 0→+1, Cl 0→−1) dan 2 (Cu 0→+2, Ag +1→0) mengubah biloks."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Pada penyetaraan reaksi redoks a Cr₂O₇²⁻ + b Fe²⁺ + c H⁺ → d Cr³⁺ + e Fe³⁺ + f H₂O, pilih semua hubungan koefisien yang benar.",
+   "o": [
+    [
+     "Perbandingan koefisien Cr₂O₇²⁻ terhadap Fe²⁺ adalah 1 : 6.",
+     ""
+    ],
+    [
+     "Perbandingan koefisien Cr₂O₇²⁻ terhadap Fe²⁺ adalah 1 : 3.",
+     "Satu ion dikromat berisi dua atom Cr sehingga elektron diterima 2 × 3 = 6, bukan 3."
+    ],
+    [
+     "Satu ion Fe²⁺ melepaskan 1 elektron saat berubah menjadi Fe³⁺.",
+     ""
+    ],
+    [
+     "Satu ion Cr₂O₇²⁻ menerima total 6 elektron (dua atom Cr masing-masing turun 3).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "2 atom Cr (+6 → +3) menerima 6 e⁻ sehingga butuh 6 ion Fe²⁺ (rasio 1 : 6)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Dalam reaksi setara 2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O, berapa total mol elektron yang berpindah per satu persamaan setara?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 mol"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "2 mol Mn turun dari +7 ke +2 sehingga menerima 2 × 5 = 10 mol elektron."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Siswa mencampur larutan Pb(NO₃)₂ dan KI hingga muncul endapan kuning PbI₂. Mengapa perubahan warna mencolok itu TIDAK cukup untuk menyebutnya redoks?",
+   "o": [
+    [
+     "Karena warna kuning berasal dari penguapan ion nitrat di udara",
+     "Ion nitrat tetap larut di dalam air sebagai ion penonton."
+    ],
+    [
+     "Karena reaksi pengendapan hanya bisa terjadi bila suhu di bawah 0 °C",
+     "Pengendapan PbI₂ berlangsung spontan pada suhu ruang biasa."
+    ],
+    [
+     "Karena biloks Pb tetap +2 dan biloks I tetap −1 di kedua ruas persamaan",
+     ""
+    ],
+    [
+     "Karena iodida selalu bermuatan positif dalam larutan kalium",
+     "Dalam KI maupun PbI₂, ion iodida tetap bermuatan −1."
+    ]
+   ],
+   "a": "C",
+   "e": "Indikator fisik seperti warna dan endapan tidak menjamin redoks; bukti mutlaknya adalah perubahan biloks."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Perhatikan reaksi I₂ + 2Na₂S₂O₃ → 2NaI + Na₂S₄O₆ dalam titrasi laboratorium. Zat mana yang bertindak sebagai oksidator?",
+   "o": [
+    [
+     "Na₂S₂O₃, karena biloks S rata-rata naik dari +2 menjadi +2,5",
+     "Na₂S₂O₃ melepas elektron sehingga bertindak sebagai reduktor, bukan oksidator."
+    ],
+    [
+     "NaI, karena mengikat ion iodida bermuatan negatif",
+     "NaI berada di ruas produk sehingga bukan pereaksi oksidator."
+    ],
+    [
+     "Na₂S₄O₆, karena mengandung enam atom oksigen di kanan",
+     "Zat hasil reaksi tidak pernah digolongkan sebagai oksidator."
+    ],
+    [
+     "I₂, karena biloks tiap atom I turun dari 0 menjadi −1",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "I₂ menarik elektron (biloks I: 0 → −1) sehingga berperan sebagai oksidator."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Pada penyetaraan Cl₂ + OH⁻ → Cl⁻ + ClO₃⁻ + H₂O (suasana basa), berapa koefisien Cl⁻ dan ClO₃⁻ paling sederhana?",
+   "o": [
+    [
+     "Cl⁻ berkoefisien 1 dan ClO₃⁻ berkoefisien 5",
+     "Rasio tertukar antara penurunan biloks 1 dan kenaikan biloks 5."
+    ],
+    [
+     "Cl⁻ berkoefisien 5 dan ClO₃⁻ berkoefisien 1",
+     ""
+    ],
+    [
+     "Cl⁻ berkoefisien 3 dan ClO₃⁻ berkoefisien 1",
+     "Biloks Cl dalam ClO₃⁻ dihitung +3 padahal 3(−2) + x = −1 memberi +5."
+    ],
+    [
+     "Cl⁻ berkoefisien 2 dan ClO₃⁻ berkoefisien 2",
+     "Kenaikan 5 dan penurunan 1 belum disamakan dengan KPK 5."
+    ]
+   ],
+   "a": "B",
+   "e": "Turun 1 (0→−1) dikali 5 dan naik 5 (0→+5) dikali 1 sehingga 5 Cl⁻ dan 1 ClO₃⁻ (perlu 3 Cl₂ total)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Penyetaraan dan klasifikasi reaksi",
+   "q": "Di kelas praktikum, seorang siswa mengamati dua kejadian: (1) paku besi berkarat kemerahan di udara lembap dan (2) batu kapur CaCO₃ bereaksi dengan asam cuka membentuk gas CO₂. Jelaskan dengan bilangan oksidasi mana yang redoks dan mana yang bukan.",
+   "a": {
+    "model_answer": "Kejadian (1) perkaratan besi adalah reaksi redoks karena atom Fe bebas (biloks 0) teroksidasi menjadi ion Fe²⁺/Fe³⁺ (biloks +2/+3), sedangkan oksigen (biloks 0) tereduksi menjadi −2. Kejadian (2) reaksi CaCO₃ dengan asam (CH₃COOH) bukan reaksi redoks karena seluruh unsur utamanya tetap: Ca (+2), C karbonat (+4), O (−2), dan H (+1) tidak berubah dari kiri ke kanan.",
+    "rubric": [
+     "Menetapkan perkaratan besi sebagai redoks dengan perubahan biloks Fe (0 ke +2/+3).",
+     "Menyebut oksigen turun biloks dari 0 ke −2 pada perkaratan.",
+     "Menetapkan reaksi kapur dengan asam cuka sebagai bukan redoks.",
+     "Membuktikan tidak ada perubahan biloks Ca (+2), C (+4), O (−2), dan H (+1)."
+    ]
+   },
+   "e": "Uji paling sah untuk membedakan reaksi redoks dan bukan redoks adalah memeriksa biloks tiap atom."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan penyetaraan",
+   "q": "Seorang teman berkata, \"Reaksi 2H₂O₂ → 2H₂O + O₂ bukan redoks karena hanya satu jenis pereaksi yang terurai.\" Evaluasi paling tepat adalah?",
+   "o": [
+    [
+     "Benar, karena setiap reaksi yang punya satu pereaksi tidak bisa saling bertukar elektron",
+     "Pada reaksi autoredoks/disproporsionasi, satu spesi dapat sekaligus teroksidasi dan tereduksi."
+    ],
+    [
+     "Benar, karena biloks hidrogen tetap +1 di seluruh molekul",
+     "Walau H tetap +1, atom oksigen tetap mengalami perubahan biloks dari −1."
+    ],
+    [
+     "Keliru, karena biloks O pada H₂O₂ (−1) sebagian turun ke −2 dan sebagian naik ke 0",
+     ""
+    ],
+    [
+     "Keliru, karena hidrogen berubah dari +1 menjadi +2 di dalam air",
+     "Di dalam H₂O, biloks H tetap +1 bukan +2."
+    ]
+   ],
+   "a": "C",
+   "e": "Peroksida (biloks O = −1) mengalami disproporsionasi menjadi H₂O (−2) dan O₂ (0)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan penyetaraan",
+   "q": "Seorang siswa menyetarakan setengah reaksi NO₃⁻ → NO (suasana asam) menjadi NO₃⁻ + 4H⁺ + 2e⁻ → NO + 2H₂O. Pilih semua kritik benar terhadap jawabannya.",
+   "o": [
+    [
+     "Jumlah atom N, O, dan H memang sudah setara di kedua ruas.",
+     ""
+    ],
+    [
+     "Jumlah muatan listrik belum setara: kiri bernilai +1 sedangkan kanan 0.",
+     ""
+    ],
+    [
+     "Seharusnya elektron ditambahkan 3e⁻ karena biloks N turun dari +5 ke +2.",
+     ""
+    ],
+    [
+     "Atom oksigen seharusnya dihilangkan agar tidak perlu menambah molekul H₂O.",
+     "Menambah H₂O adalah langkah baku penyetaraan atom O dalam suasana asam."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Total muatan kiri: (−1) + 4(+1) + 3(−1) = 0 sama dengan kanan, sehingga butuh 3e⁻ bukan 2e⁻."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan penyetaraan",
+   "q": "Seorang peserta diskusi menyatakan bahwa ion SO₄²⁻ dalam larutan asam sulfat encer selalu bertindak sebagai zat yang mudah melepaskan elektron (reduktor kuat) saat bertemu seng. Nilai klaim tersebut secara ilmiah.",
+   "a": {
+    "model_answer": "Klaim tersebut keliru. Dalam ion SO₄²⁻, atom sulfur sudah berada pada bilangan oksidasi tertingginya (+6) karena seluruh 6 elektron valensinya telah tertarik ke empat atom oksigen. Artinya SO₄²⁻ tidak bisa lagi mengalami oksidasi untuk melepas elektron sehingga tidak dapat menjadi reduktor. Dalam reaksi Zn dengan H₂SO₄ encer, ion H⁺ yang justru berperan sebagai oksidator membentuk gas H₂.",
+    "rubric": [
+     "Menolak klaim bahwa SO₄²⁻ adalah reduktor kuat.",
+     "Menghitung biloks atom S dalam SO₄²⁻ sebesar +6 (keadaan tertinggi).",
+     "Menjelaskan spesi di biloks tertinggi tidak dapat dioksidasi lebih lanjut.",
+     "Menyebut ion H⁺ sebagai oksidator sebenarnya pada reaksi Zn dengan asam sulfat encer."
+    ]
+   },
+   "e": "Memeriksa biloks maksimum/minimum atom membantu meramal apakah suatu spesi mampu berperan sebagai reduktor atau oksidator."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi klaim dan rancangan penyetaraan",
+   "q": "Susun panduan langkah ringkas empat tahap bagi siswa kelas 10 untuk membedakan reaksi redoks dan bukan redoks serta menyetarakan reaksi penggantian tunggal logam di laboratorium sekolah (tanpa memakai bahan kimia berbahaya tanpa pengawasan).",
+   "a": {
+    "model_answer": "1) Tulis persamaan reaksi lengkap beserta muatan ionnya. 2) Hitung biloks tiap unsur di kiri dan kanan memakai aturan cepat (unsur bebas 0, ion monoatomik = muatan, O = −2, H = +1). 3) Bandingkan biloks: jika semua tetap maka bukan redoks; jika ada unsur naik (oksidasi/reduktor) dan turun (reduksi/oksidator) maka termasuk redoks. 4) Setarakan dengan menyamakan jumlah elektron lepas dan terima memakai KPK perubahan biloks, lalu cek kesetaraan jumlah atom dan muatan.",
+    "rubric": [
+     "Mencantumkan penulisan persamaan lengkap dan aturan cepat biloks.",
+     "Menetapkan kriteria pemisahan redoks vs bukan redoks berdasarkan perubahan biloks.",
+     "Mengaitkan kenaikan biloks dengan oksidasi/reduktor dan penurunan dengan reduksi/oksidator.",
+     "Menjelaskan penyetaraan memakai KPK elektron lepas-terima serta pengecekan akhir atom dan muatan."
+    ]
+   },
+   "e": "Panduan bertahap memudahkan analisis redoks sebelum masuk ke sel Volta dan elektrolisis."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Struktur dan komponen sel Volta",
+   "q": "Pada sel Volta, reaksi oksidasi selalu terjadi di anoda dan reaksi reduksi selalu terjadi di katoda.",
+   "a": "B",
+   "e": "Ingat singkatan baku: Anoda tempat Oksidasi, Katoda tempat Reduksi (berlaku pada sel Volta maupun elektrolisis)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Struktur dan komponen sel Volta",
+   "q": "Pada sel Volta yang sedang bekerja, partikel apakah yang mengalir melalui kawat luar menuju voltmeter?",
+   "o": [
+    [
+     "Kation logam dari gelas anoda menuju gelas katoda",
+     "Ion tidak dapat bergerak melewati kawat tembaga padat."
+    ],
+    [
+     "Anion sulfat dari katoda menuju anoda lewat kawat",
+     "Perpindahan anion terjadi di dalam larutan dan jembatan garam, bukan di kawat."
+    ],
+    [
+     "Proton dari inti atom seng menuju tembaga",
+     "Proton terikat kuat di inti atom dan tidak mengalir sebagai arus listrik logam."
+    ],
+    [
+     "Elektron dari anoda ke katoda",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Arus elektron mengalir dari kutub negatif (anoda) ke kutub positif (katoda) melalui kawat penghantar luar."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Struktur dan komponen sel Volta",
+   "q": "Pilih semua pernyataan yang benar mengenai fungsi dan ciri jembatan garam pada sel Volta.",
+   "o": [
+    [
+     "Berisi larutan elektrolit inert seperti KNO₃ atau KCl.",
+     ""
+    ],
+    [
+     "Membiarkan anion berpindah menuju setengah sel anoda.",
+     ""
+    ],
+    [
+     "Menjaga kenetralan muatan listrik pada kedua gelas setengah sel.",
+     ""
+    ],
+    [
+     "Menggandakan potensial standar E° sel hingga dua kali lipat.",
+     "Jembatan garam tidak mengubah besar nilai E° standar."
+    ],
+    [
+     "Mengalirkan arus elektron langsung antar kedua larutan.",
+     "Elektron mengalir melalui kawat luar, bukan melewati jembatan garam."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Jembatan garam berisi garam inert untuk menjaga keseimbangan kation dan anion sehingga reaksi berlangsung terus."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Struktur dan komponen sel Volta",
+   "q": "Dalam notasi sel Volta Ni(s) | Ni²⁺(aq) || Ag⁺(aq) | Ag(s), makna garis ganda (||) di tengah adalah?",
+   "o": [
+    [
+     "Jembatan garam yang memisahkan dua setengah sel",
+     ""
+    ],
+    [
+     "Batas fase antara logam padat nikel dan ion nikel dalam air",
+     "Batas fase padat dan larutan dilambangkan oleh garis tunggal (|)."
+    ],
+    [
+     "Kawat luar yang menghubungkan kedua batang logam",
+     "Kawat luar digambarkan pada diagram sel, bukan lewat simbol garis ganda."
+    ],
+    [
+     "Tanda bahwa reaksi berjalan dua arah secara bolak-balik",
+     "Reaksi bolak-balik memakai tanda panah ⇌, bukan garis ganda."
+    ]
+   ],
+   "a": "A",
+   "e": "Garis tunggal (|) menyatakan batas fase dan garis ganda (||) melambangkan jembatan garam."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Struktur dan komponen sel Volta",
+   "q": "Pada sel Volta, katoda selalu diberi tanda kutub negatif (−) karena menarik ion positif dari larutan.",
+   "a": "S",
+   "e": "Pada sel Volta, katoda berkutub positif (+) tempat reduksi; anoda yang berkutub negatif (−) tempat oksidasi."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Diketahui E° Zn²⁺/Zn = −0,76 V dan E° Ni²⁺/Ni = −0,25 V. Berapa E° sel Volta maksimum (dalam V) dari pasangan itu?",
+   "a": {
+    "accepted": [
+     "0,51",
+     "0.51",
+     "+0,51",
+     "+0,51 V",
+     "0,51 V"
+    ],
+    "numeric": 0.51,
+    "tolerance": 0.01
+   },
+   "e": "Katoda Ni (−0,25 V), anoda Zn (−0,76 V). E° sel = −0,25 − (−0,76) = +0,51 V."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Diketahui E° Fe²⁺/Fe = −0,44 V dan E° Ag⁺/Ag = +0,80 V. Berapa E° sel standar (dalam V) bila Fe menjadi anoda dan Ag katoda?",
+   "a": {
+    "accepted": [
+     "1,24",
+     "1.24",
+     "+1,24",
+     "+1,24 V",
+     "1,24 V"
+    ],
+    "numeric": 1.24,
+    "tolerance": 0.01
+   },
+   "e": "E° sel = +0,80 − (−0,44) = +1,24 V."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Sebuah sel Volta standar tersusun dari Pb (E° = −0,13 V) dan Mg (E° = −2,37 V). Berapa tegangan sel maksimum dalam volt?",
+   "a": {
+    "accepted": [
+     "2,24",
+     "2.24",
+     "+2,24",
+     "+2,24 V",
+     "2,24 V"
+    ],
+    "numeric": 2.24,
+    "tolerance": 0.01
+   },
+   "e": "Katoda Pb (−0,13 V), anoda Mg (−2,37 V). E° sel = −0,13 − (−2,37) = +2,24 V."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Untuk sel Cu(s) | Cu²⁺(aq) || Ag⁺(aq) | Ag(s) dengan E° Cu = +0,34 V dan E° Ag = +0,80 V, berapa nilai E° sel dalam V?",
+   "a": {
+    "accepted": [
+     "0,46",
+     "0.46",
+     "+0,46",
+     "+0,46 V",
+     "0,46 V"
+    ],
+    "numeric": 0.46,
+    "tolerance": 0.01
+   },
+   "e": "E° sel = E° kanan − E° kiri = +0,80 − (+0,34) = +0,46 V."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Diketahui E° Cr³⁺/Cr = −0,74 V dan E° Pb²⁺/Pb = −0,13 V. Reaksi sel mana yang berlangsung spontan?",
+   "o": [
+    [
+     "3Pb(s) + 2Cr³⁺(aq) → 3Pb²⁺(aq) + 2Cr(s) dengan E° sel = +0,61 V",
+     "Arah itu menempatkan Cr³⁺ di katoda sehingga E° sel = −0,74 − (−0,13) = −0,61 V (tidak spontan)."
+    ],
+    [
+     "2Cr(s) + 3Pb²⁺(aq) → 2Cr³⁺(aq) + 3Pb(s) dengan E° sel = +0,61 V",
+     ""
+    ],
+    [
+     "2Cr(s) + 3Pb²⁺(aq) → 2Cr³⁺(aq) + 3Pb(s) dengan E° sel = +1,83 V",
+     "Koefisien penyetaraan 3 keliru ikut dikalikan ke selisih potensial."
+    ],
+    [
+     "3Pb(s) + 2Cr³⁺(aq) → 3Pb²⁺(aq) + 2Cr(s) dengan E° sel = −0,87 V",
+     "Tanda minus −0,13 dikurangi dengan 0,74 seolah keduanya dijumlah negatif."
+    ]
+   ],
+   "a": "B",
+   "e": "Cr (−0,74 V) lebih negatif → anoda; Pb (−0,13 V) → katoda. E° sel = −0,13 − (−0,74) = +0,61 V."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Jika E° sel X | X²⁺ || Cu²⁺ | Cu terukur +0,47 V dan diketahui E° Cu²⁺/Cu = +0,34 V, berapa nilai E° X²⁺/X?",
+   "o": [
+    [
+     "+0,81 V",
+     "Tegangan sel dijumlahkan dengan E° Cu (+0,34 + 0,47), padahal E° X = E° Cu − E° sel."
+    ],
+    [
+     "+0,13 V",
+     "Tanda negatif hasil pengurangan 0,34 − 0,47 dihilangkan."
+    ],
+    [
+     "−0,13 V",
+     ""
+    ],
+    [
+     "−0,81 V",
+     "Tanda E° Cu diubah menjadi negatif sebelum dikurangi 0,47."
+    ]
+   ],
+   "a": "C",
+   "e": "E° sel = E° Cu − E° X → +0,47 = +0,34 − E° X → E° X = −0,13 V (mirip timbal Pb)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Diberikan sel Volta standar Al | Al³⁺ || Ni²⁺ | Ni dengan E° Al = −1,66 V dan E° Ni = −0,25 V. Mana pernyataan notasi dan tegangan yang benar?",
+   "o": [
+    [
+     "Anoda Ni, katoda Al, dan E° sel = −1,41 V",
+     "Nilai −1,66 V lebih negatif daripada −0,25 V sehingga Al seharusnya menjadi anoda."
+    ],
+    [
+     "Anoda Al, katoda Ni, dan E° sel = −1,91 V",
+     "Kedua angka negatif dijumlahkan langsung tanpa rumus selisih katoda − anoda."
+    ],
+    [
+     "Anoda Al, katoda Ni, dan E° sel = +1,91 V",
+     "Pengurangan dua tanda negatif keliru menjadi penjumlahan 1,66 + 0,25."
+    ],
+    [
+     "Anoda Al, katoda Ni, dan E° sel = +1,41 V",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E° sel = −0,25 − (−1,66) = +1,41 V. Karena positif, Al di kiri adalah anoda dan Ni di kanan adalah katoda."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan E° sel dan notasi sel",
+   "q": "Dari tiga logam: P (−2,37 V), Q (−0,44 V), R (+0,80 V), urutan daya reduksi (kemampuan mereduksi logam lain) dari terkuat ke terlemah adalah?",
+   "o": [
+    [
+     "P, Q, R",
+     ""
+    ],
+    [
+     "R, Q, P",
+     "Urutan ini menunjukkan daya oksidasi (mudah tereduksi), bukan daya reduksi."
+    ],
+    [
+     "Q, P, R",
+     "Potensial −0,44 V lebih besar daripada −2,37 V sehingga Q lebih lemah mereduksi dibanding P."
+    ],
+    [
+     "P, R, Q",
+     "Logam R (+0,80 V) paling sukar teroksidasi sehingga reduktor paling lemah."
+    ]
+   ],
+   "a": "A",
+   "e": "Semakin negatif nilai E°, semakin mudah melepas elektron sehingga daya reduksinya semakin kuat: P > Q > R."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Jika dua buah paku tembaga (Cu) dicelupkan ke larutan MgSO₄ 1 M pada suhu 25 °C, larutan tersebut akan menghasilkan endapan magnesium.",
+   "a": "S",
+   "e": "E° sel = E°(Mg) − E°(Cu) = −2,37 − (+0,34) = −2,71 V (negatif), sehingga reaksi tidak spontan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Diberikan data E°: Sn = −0,14 V, H₂ = 0,00 V, Ag = +0,80 V, Zn = −0,76 V. Pilih semua logam yang DAPAT bereaksi spontan dengan asam kuat H⁺ menghasilkan gas H₂.",
+   "o": [
+    [
+     "Semua logam ber-E° lebih positif daripada 0,00 V",
+     "Justru logam ber-E° lebih negatif daripada hidrogen yang mampu mereduksi ion H⁺."
+    ],
+    [
+     "Seng (Zn, E° = −0,76 V)",
+     ""
+    ],
+    [
+     "Timah (Sn, E° = −0,14 V)",
+     ""
+    ],
+    [
+     "Perak (Ag, E° = +0,80 V)",
+     "E° sel = 0,00 − (+0,80) = −0,80 V (negatif, tidak spontan)."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Agar E° sel = 0,00 − E°(logam) positif, logam wajib memiliki E° lebih negatif daripada 0,00 V."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Dari tabel E°: Mg = −2,37 V, Fe = −0,44 V, Pb = −0,13 V, Cu = +0,34 V. Pilih semua pasangan notasi sel Volta yang memiliki nilai E° sel lebih besar daripada +1,00 V.",
+   "o": [
+    [
+     "Mg | Mg²⁺ || Cu²⁺ | Cu",
+     ""
+    ],
+    [
+     "Mg | Mg²⁺ || Fe²⁺ | Fe",
+     ""
+    ],
+    [
+     "Pb | Pb²⁺ || Cu²⁺ | Cu",
+     "E° sel = +0,34 − (−0,13) = +0,47 V, masih di bawah 1,00 V."
+    ],
+    [
+     "Mg | Mg²⁺ || Pb²⁺ | Pb",
+     ""
+    ],
+    [
+     "Fe | Fe²⁺ || Pb²⁺ | Pb",
+     "E° sel = −0,13 − (−0,44) = +0,31 V, masih di bawah 1,00 V."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pasangan Mg–Fe (+1,93 V), Mg–Pb (+2,24 V), dan Mg–Cu (+2,71 V) seluruhnya melampaui +1,00 V."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Hasil uji laboratorium: (1) X + Y²⁺ → terjadi endapan Y; (2) Y + Z²⁺ → tidak bereaksi; (3) Z + X²⁺ → terjadi endapan X. Urutan E° dari paling negatif ke paling positif adalah?",
+   "o": [
+    [
+     "X, Y, Z",
+     "Pernyataan (3) menunjukkan Z mampu mereduksi X²⁺ sehingga E° Z harus lebih negatif daripada X."
+    ],
+    [
+     "Z, X, Y",
+     ""
+    ],
+    [
+     "Y, X, Z",
+     "Y tidak bereaksi dengan Z²⁺ sehingga E° Y lebih positif daripada Z, bukan paling negatif."
+    ],
+    [
+     "Z, Y, X",
+     "Pernyataan (1) membuktikan X mereduksi Y²⁺ sehingga E° X lebih negatif daripada Y."
+    ]
+   ],
+   "a": "B",
+   "e": "X mereduksi Y²⁺ (X lebih negatif dari Y); Z mereduksi X²⁺ (Z lebih negatif dari X). Jadi Z, X, Y."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Mengapa larutan CuSO₄ sebaiknya TIDAK disimpan lama di dalam kaleng berbahan dasar aluminium (E° Al = −1,66 V, Cu = +0,34 V)?",
+   "o": [
+    [
+     "Karena tembaga akan langsung menguap melalui pori-pori kaleng aluminium",
+     "Ion tembaga tereduksi menjadi endapan logam padat di dinding kaleng, bukan menguap."
+    ],
+    [
+     "Karena E° aluminium lebih positif daripada tembaga sehingga larutan membeku",
+     "E° Al (−1,66 V) jauh lebih negatif daripada Cu (+0,34 V)."
+    ],
+    [
+     "Karena Al dan Cu²⁺ bereaksi spontan sehingga dinding kaleng larut",
+     ""
+    ],
+    [
+     "Karena aluminium hanya bereaksi jika dicampur dengan gas mulia",
+     "Reaksi redoks spontan langsung terjadi karena beda potensial +2,00 V."
+    ]
+   ],
+   "a": "C",
+   "e": "Al mereduksi Cu²⁺ secara spontan (E° sel = +0,34 − (−1,66) = +2,00 V) hingga wadah Al menipis dan bocor."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Sebuah sel Daniell Zn–Cu berhenti menghasilkan arus setelah dipakai lama, padahal batang seng masih tersisa sebagian. Dugaan ilmiah paling masuk akal adalah?",
+   "o": [
+    [
+     "Nilai E° tembaga berubah mendadak menjadi negatif saat dipakai",
+     "E° adalah tetapan bahan standar yang tidak berubah menjadi negatif karena pemakaian."
+    ],
+    [
+     "Atom seng berhenti memiliki elektron pada kulit terluarnya",
+     "Seng yang masih tersisa tetap memiliki elektron valensi."
+    ],
+    [
+     "Kabel luar kehilangan seluruh muatan protonnya",
+     "Konduktor logam tidak kehabisan proton selama rangkaian masih utuh."
+    ],
+    [
+     "Ion Cu²⁺ hampir habis atau jembatan garamnya sudah tersumbat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Arus berhenti jika pereaksi pembatas di setengah sel lain (Cu²⁺) habis atau jembatan garam tidak lagi menyalurkan ion."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis spontanitas dan deret Volta",
+   "q": "Siswa membuat sel Volta dari logam besi (Fe, −0,44 V) dan timah (Sn, −0,14 V) pada kondisi 1 M, 25 °C. Tentukan anoda, katoda, arah aliran elektron, notasi sel, serta hitung nilai E° selnya!",
+   "a": {
+    "model_answer": "Karena E° Fe (−0,44 V) lebih negatif daripada E° Sn (−0,14 V), Fe bertindak sebagai anoda (−) tempat oksidasi dan Sn sebagai katoda (+) tempat reduksi. Elektron mengalir di kawat luar dari batang Fe menuju batang Sn. Notasi selnya Fe(s) | Fe²⁺(aq) || Sn²⁺(aq) | Sn(s). Nilai E° sel = E° katoda − E° anoda = −0,14 − (−0,44) = +0,30 V (berlangsung spontan).",
+    "rubric": [
+     "Menetapkan Fe sebagai anoda dan Sn sebagai katoda.",
+     "Menjelaskan arah elektron dari Fe ke Sn lewat kawat luar.",
+     "Menulis notasi sel Fe | Fe²⁺ || Sn²⁺ | Sn dengan benar.",
+     "Menghitung E° sel = +0,30 V dan menyatakan reaksi spontan."
+    ]
+   },
+   "e": "Semua komponen sel Volta diturunkan konsisten dari perbandingan nilai E°."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan sel Volta",
+   "q": "Seorang siswa mengklaim bahwa memperbesar luas pelat seng pada sel Daniell 1 M, 25 °C akan menaikkan pembacaan tegangan voltmeter standar dari 1,10 V menjadi 2,20 V. Penilaian tepat?",
+   "o": [
+    [
+     "Keliru, tegangan E° sel tidak bergantung pada ukuran pelatnya",
+     ""
+    ],
+    [
+     "Benar, karena dua kali luas seng membuat selisih E° berlipat dua",
+     "E° adalah besaran intensif yang hanya bergantung pada jenis pasangan zat, suhu, dan konsentrasi."
+    ],
+    [
+     "Keliru, memperbesar pelat justru menurunkan E° sel menjadi 0,55 V",
+     "Ukuran pelat yang lebih luas tidak menurunkan beda potensial antar pasangan Zn–Cu."
+    ],
+    [
+     "Benar, asalkan jembatan garam juga dipotong menjadi dua bagian",
+     "Memotong jembatan garam justru memutus rangkaian listrik sel."
+    ]
+   ],
+   "a": "A",
+   "e": "Ukuran pelat menambah kapasitas dan arus kerja, tetapi tidak mengubah beda potensial standar 1,10 V."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan sel Volta",
+   "q": "Untuk sebuah sel Volta dengan notasi salah Cu | Cu²⁺ || Mg²⁺ | Mg, pilih semua saran perbaikan yang tepat agar menjadi sumber tegangan spontan.",
+   "o": [
+    [
+     "Gunakan jembatan garam KNO₃ dan arah elektron dari Mg ke Cu.",
+     ""
+    ],
+    [
+     "Kalikan E° Cu dengan 2 supaya nilainya melebihi E° Mg.",
+     "Mengalikan koefisien tidak pernah mengubah nilai E° potensial reduksi."
+    ],
+    [
+     "Balik notasi sel menjadi Mg | Mg²⁺ || Cu²⁺ | Cu.",
+     ""
+    ],
+    [
+     "Jadikan Mg sebagai anoda (−) dan Cu sebagai katoda (+).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Notasi terbalik menghasilkan −2,71 V; menukar posisi membuat Mg anoda dan E° sel menjadi +2,71 V."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan sel Volta",
+   "q": "Dalam kegiatan sains sekolah, kelompok siswa merangkai dua gelas sel Volta Zn–Cu memakai seutas kawat tembaga tanpa jembatan garam, lalu bingung karena jarum voltmeter langsung kembali ke angka nol. Evaluasi kesalahan desain dan jelaskan solusinya.",
+   "a": {
+    "model_answer": "Rangkaian tersebut tidak lengkap (rangkaian terbuka pada sisi ion). Tanpa jembatan garam, kelebihan ion Zn²⁺ di gelas anoda dan kelebihan anion SO₄²⁻ di gelas katoda segera menghambat aliran elektron di kawat luar. Solusinya adalah memasang jembatan garam (misalnya pipa U berisi agar-agar dengan larutan KNO₃ atau tisu basah berlarutan garam inert) yang mencelup ke kedua larutan agar ion penyeimbang muatan mengalir.",
+    "rubric": [
+     "Mengidentifikasi tidak adanya jembatan garam sebagai penyebab rangkaian terbuka.",
+     "Menjelaskan penumpukan muatan ion di gelas anoda dan katoda.",
+     "Mengusulkan jembatan garam berisi larutan elektrolit inert (misal KNO₃).",
+     "Menegaskan elektron tetap di kawat luar sedangkan ion bergerak di jembatan garam."
+    ]
+   },
+   "e": "Memahami beda jalur elektron dan jalur ion adalah kunci mengatasi sel Volta yang tidak menyala."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi klaim dan rancangan sel Volta",
+   "q": "Rancang dua pasang sel Volta dari pilihan logam lokal laboratorium Mg (−2,37 V), Fe (−0,44 V), Cu (+0,34 V), dan Ag (+0,80 V): satu sel bertegangan maksimum untuk uji beban ringan dan satu sel hemat biaya tanpa perak. Cantumkan notasi sel, E° sel, dan batas penggunaannya.",
+   "a": {
+    "model_answer": "Sel 1 (tegangan maksimum): Mg(s) | Mg²⁺(aq) || Ag⁺(aq) | Ag(s), dengan E° sel = +0,80 − (−2,37) = +3,17 V. Sel 2 (hemat biaya tanpa Ag): Fe(s) | Fe²⁺(aq) || Cu²⁺(aq) | Cu(s), dengan E° sel = +0,34 − (−0,44) = +0,78 V. Batas penggunaan: nilai E° hanya berlaku pada kondisi standar 25 °C dan 1 M; di praktik nyata tegangan turun saat konsentrasi menipis. Ukuran dan sistem baterai BESS dibahas terpisah di modul E12-01.",
+    "rubric": [
+     "Merancang sel tegangan maksimum Mg–Ag dengan E° sel +3,17 V.",
+     "Merancang sel hemat biaya tanpa Ag (mis. Mg–Cu +2,71 V atau Fe–Cu +0,78 V) beserta hitungan tepat.",
+     "Menulis notasi sel yang benar (anoda kiri, katoda kanan).",
+     "Mencantumkan batas kondisi standar 25 °C / 1 M atau rujukan ke batas modul E12-01."
+    ]
+   },
+   "e": "Perancangan sel Volta menuntut keseimbangan antara besar E° sel, ketersediaan bahan, dan kondisi kerja."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Prinsip sel elektrolisis",
+   "q": "Elektrolisis menggunakan energi listrik searah (DC) untuk memaksa berlangsungnya reaksi redoks yang tidak spontan.",
+   "a": "B",
+   "e": "Kebalikan dari sel Volta, sel elektrolisis mengubah energi listrik menjadi energi kimia."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Prinsip sel elektrolisis",
+   "q": "Apa perbedaan tanda kutub elektroda pada sel elektrolisis dibanding sel Volta?",
+   "o": [
+    [
+     "Pada elektrolisis, katoda tempat oksidasi dan anoda tempat reduksi",
+     "Reduksi selalu terjadi di katoda dan oksidasi selalu terjadi di anoda di semua sel."
+    ],
+    [
+     "Pada elektrolisis, katoda berkutub negatif dan anoda berkutub positif",
+     ""
+    ],
+    [
+     "Pada elektrolisis, kedua elektroda sama-sama berkutub netral tanpa muatan",
+     "Sumber arus DC luar memberi kutub positif dan negatif tetap pada elektroda."
+    ],
+    [
+     "Pada elektrolisis, hanya anoda yang dialiri listrik dari sumber DC",
+     "Kedua elektroda harus terhubung ke sumber listrik agar rangkaian tertutup."
+    ]
+   ],
+   "a": "B",
+   "e": "Kutub negatif baterai mendorong elektron ke katoda (reduksi) dan kutub positif menarik elektron dari anoda (oksidasi)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Prinsip sel elektrolisis",
+   "q": "Pilih semua pernyataan yang benar pada penyepuhan kunci besi dengan tembaga memakai larutan CuSO₄.",
+   "o": [
+    [
+     "Lempeng tembaga murni dipasang di anoda (+) agar teroksidasi mengisi ulang ion Cu²⁺.",
+     ""
+    ],
+    [
+     "Kunci besi dipasang di anoda (+) agar tembaga menempel lebih cepat.",
+     "Bila dipasang di anoda, kunci besi justru teroksidasi dan larut ke dalam larutan."
+    ],
+    [
+     "Kunci besi dipasang di katoda (−) agar ion Cu²⁺ tereduksi melapisinya.",
+     ""
+    ],
+    [
+     "Sumber listrik yang digunakan berupa arus searah (DC).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pada elektroplating, benda yang dilapisi selalu menjadi katoda (−) dan logam pelapis di anoda (+)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Prinsip sel elektrolisis",
+   "q": "Pada sel elektrolisis, nilai massa ekuivalen suatu logam ditentukan oleh massa atom relatif dibagi jumlah elektron per ion (e = Ar / n).",
+   "a": "B",
+   "e": "Benar. Contohnya untuk Cu²⁺ (Ar = 64, n = 2) nilai e = 32, sedangkan untuk Ag⁺ (Ar = 108, n = 1) nilai e = 108."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Larutan NiSO₄ (Ar Ni = 59, n = 2) dialiri arus DC 2 A selama 965 detik. Berapa gram nikel yang mengendap di katoda?",
+   "a": {
+    "accepted": [
+     "0,59",
+     "0.59",
+     "0,59 g"
+    ],
+    "numeric": 0.59,
+    "tolerance": 0.01
+   },
+   "e": "e = 59 / 2 = 29,5. m = (29,5 × 2 × 965) / 96.500 = 59 × 0,01 = 0,59 g."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Larutan ZnSO₄ (Ar Zn = 65, n = 2) dielektrolisis memakai arus 4 A selama 965 detik. Berapa gram seng yang mengendap?",
+   "a": {
+    "accepted": [
+     "1,3",
+     "1,30",
+     "1.3",
+     "1.30",
+     "1,3 g"
+    ],
+    "numeric": 1.3,
+    "tolerance": 0.01
+   },
+   "e": "e = 65 / 2 = 32,5. m = (32,5 × 4 × 965) / 96.500 = 130 × 0,01 = 1,3 g."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Sebanyak 9.650 coulomb muatan listrik dialirkan ke larutan AgNO₃ (Ar Ag = 108, n = 1). Berapa massa perak dalam gram? (Tulis angka desimal 1 digit.)",
+   "a": {
+    "accepted": [
+     "10,8",
+     "10.8",
+     "10,8 g"
+    ],
+    "numeric": 10.8,
+    "tolerance": 0.01
+   },
+   "e": "mol e⁻ = 9.650 / 96.500 = 0,1 mol. m = 108 × 0,1 = 10,8 g."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Pada lelehan garam aluminium (Ar Al = 27, n = 3), dialiri arus 10 A selama 965 s. Berapa massa aluminium (dalam gram) yang terbentuk?",
+   "a": {
+    "accepted": [
+     "0,9",
+     "0,90",
+     "0.9",
+     "0.90",
+     "0,9 g"
+    ],
+    "numeric": 0.9,
+    "tolerance": 0.01
+   },
+   "e": "e = 27 / 3 = 9. m = (9 × 10 × 965) / 96.500 = 90 × 0,01 = 0,9 g."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Sebuah bengkel mengalirkan arus 5 A selama 3 menit 13 detik (193 s) ke larutan CuSO₄ (Ar = 64, n = 2). Berapa massa Cu yang mengendap?",
+   "o": [
+    [
+     "0,64 g",
+     "Muatan ion n = 2 terlewat sehingga dipakai Ar = 64 langsung, bukan e = 32."
+    ],
+    [
+     "0,16 g",
+     "Waktu 193 s dibagi dua secara keliru seolah hanya 96,5 s."
+    ],
+    [
+     "0,32 g",
+     ""
+    ],
+    [
+     "3,2 g",
+     "Pembagi 96.500 terbaca 9.650 sehingga hasil meleset sepuluh kali lipat."
+    ]
+   ],
+   "a": "C",
+   "e": "m = (32 × 5 × 193) / 96.500 = (32 × 965) / 96.500 = 32 × 0,01 = 0,32 g."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Untuk mengendapkan tepat 3,2 g tembaga (e = 32) dari larutan CuSO₄ dengan arus DC 5 A, berapa lama waktu yang diperlukan?",
+   "o": [
+    [
+     "965 s",
+     "Waktu ini hanya mengendapkan 1,6 g tembaga, setengah dari target."
+    ],
+    [
+     "3.860 s",
+     "Waktu ini mengendapkan 6,4 g tembaga karena faktor n = 2 diabaikan."
+    ],
+    [
+     "482,5 s",
+     "Kuat arus dan massa ekuivalen tertukar saat membalik rumus Faraday."
+    ],
+    [
+     "1.930 s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "t = (m × 96.500) / (e × I) = (3,2 × 96.500) / (32 × 5) = 9.650 / 5 = 1.930 s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Berapa kuat arus listrik yang dibutuhkan agar dalam waktu 965 s mengendap 3,24 g perak (Ar = 108, n = 1)?",
+   "o": [
+    [
+     "3 A",
+     ""
+    ],
+    [
+     "6 A",
+     "Massa 3,24 g keliru dibagi 54 seolah n perak bernilai 2."
+    ],
+    [
+     "1,5 A",
+     "Hasil bagi mol perak dengan 0,01 s masih dibagi dua."
+    ],
+    [
+     "30 A",
+     "Kesalahan posisi satu angka desimal ketika membagi 3,24 dengan 1,08."
+    ]
+   ],
+   "a": "A",
+   "e": "I = (m × 96.500) / (e × t) = (3,24 × 96.500) / (108 × 965) = 3,24 / 1,08 = 3 A."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Faraday I",
+   "q": "Dua bejana elektrolisis disusun seri dengan muatan listrik sama: satu berisi Ag⁺ (e = 108) dan satu berisi Cu²⁺ (e = 32). Perbandingan massa Ag terhadap Cu yang mengendap adalah?",
+   "o": [
+    [
+     "1 : 1",
+     "Perbandingan massa tidak sama karena massa ekuivalen kedua logam jauh berbeda."
+    ],
+    [
+     "108 : 64",
+     "Nilai Ar dipakai langsung tanpa membagi muatan ion Cu²⁺ dengan n = 2."
+    ],
+    [
+     "27 : 8",
+     ""
+    ],
+    [
+     "8 : 27",
+     "Urutan perbandingan Ag terhadap Cu terbalik."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada muatan sama (Hukum Faraday II): m Ag / m Cu = e Ag / e Cu = 108 / 32 = 27 / 8."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Memasang blok tembaga (E° = +0,34 V) langsung pada pipa baja bawah tanah (E° = −0,44 V) merupakan cara proteksi katodik yang tepat.",
+   "a": "S",
+   "e": "Tembaga jauh lebih positif daripada besi sehingga besi justru menjadi anoda dan berkarat lebih cepat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Pilih semua cara pencegahan korosi pada pagar besi atau jembatan baja di Indonesia.",
+   "o": [
+    [
+     "Galvanisasi dengan melapisi besi menggunakan logam seng (Zn).",
+     ""
+    ],
+    [
+     "Memasang balok anoda korban magnesium (Mg) pada lambung kapal atau pipa.",
+     ""
+    ],
+    [
+     "Pengecatan permukaan agar besi terhalang dari udara dan air.",
+     ""
+    ],
+    [
+     "Merendam besi dalam larutan garam pekat di tempat terbuka.",
+     "Air garam justru mempercepat hantaran ion dan memperparah korosi besi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Cat, galvanisasi, dan proteksi katodik semuanya menghambat oksidasi elektrokimia besi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Pilih semua alasan ilmiah mengapa air laut di daerah pesisir jauh lebih cepat merusak lambung kapal besi dibanding air tawar.",
+   "o": [
+    [
+     "Laju reaksi sel korosi lokal meningkat akibat aliran ion lebih lancar.",
+     ""
+    ],
+    [
+     "Air laut menurunkan nilai massa atom relatif (Ar) besi sehingga mudah larut.",
+     "Massa atom relatif besi selalu tetap 56 di lingkungan mana pun."
+    ],
+    [
+     "Ion garam (Na⁺ dan Cl⁻) menaikkan daya hantar listrik larutan elektrolit.",
+     ""
+    ],
+    [
+     "Kandungan oksigen terlarut dan kelembapan selalu tersedia di permukaan air.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Air laut bertindak sebagai elektrolit kuat yang mempercepat reaksi sel korosi elektrokimia."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Sebuah tangki penyimpanan air dari besi (E° = −0,44 V) harus diberi pelindung elektrokimia atau pelapis anti-karat. Pilih semua logam dengan E° yang LAYAK dijadikan anoda korban untuk tangki besi tersebut.",
+   "o": [
+    [
+     "Seng (Zn, E° = −0,76 V)",
+     ""
+    ],
+    [
+     "Aluminium (Al, E° = −1,66 V)",
+     ""
+    ],
+    [
+     "Magnesium (Mg, E° = −2,37 V)",
+     ""
+    ],
+    [
+     "Perak (Ag, E° = +0,80 V)",
+     "E° perak jauh lebih positif daripada besi sehingga memperparah oksidasi besi."
+    ],
+    [
+     "Timah (Sn, E° = −0,14 V)",
+     "E° timah lebih positif daripada besi sehingga besi justru berkorban duluan saat tergores."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Anoda korban wajib memiliki E° lebih negatif daripada besi (−0,44 V), yaitu Mg, Al, atau Zn."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Kaleng makanan berlapis timah (Sn, E° = −0,14 V) aman selama lapisan utuh, tetapi cepat berkarat saat tergores dalam. Mengapa?",
+   "o": [
+    [
+     "Karena timah larut seketika begitu terkena udara bebas tanpa air",
+     "Justru timah lebih mulia (E° lebih positif) sehingga tetap utuh sementara besi yang larut."
+    ],
+    [
+     "Karena goresan membuat nilai E° besi melonjak menjadi lebih positif dari timah",
+     "Nilai E° bahan tidak berubah hanya akibat goresan fisik."
+    ],
+    [
+     "Karena gas hidrogen dari makanan selalu melarutkan timah lebih dulu",
+     "Mekanisme utama karat pada goresan kaleng adalah sel korosi lokal di mana Fe menjadi anoda."
+    ],
+    [
+     "Karena besi menjadi anoda dan teroksidasi lebih dulu daripada timah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Fe (−0,44 V) lebih negatif daripada Sn (−0,14 V), jadi di area tergores Fe berkorban mengkarat lebih cepat."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Di area pelabuhan, balok magnesium (Mg) yang terhubung ke tiang baja dermaga terlihat makin mengecil setelah dua tahun, sementara tiang baja tetap utuh. Kesimpulan yang benar?",
+   "o": [
+    [
+     "Balok magnesium berhasil bekerja sebagai anoda korban yang teroksidasi melindungi baja",
+     ""
+    ],
+    [
+     "Balok magnesium rusak karena kualitas lasnya buruk",
+     "Mengecilnya anoda korban adalah tanda alami bahwa proteksi katodik sedang bekerja."
+    ],
+    [
+     "Tiang baja akan cepat ambruk karena magnesium melarutkan baja",
+     "Magnesium justru memasok elektron ke baja sehingga mencegah baja teroksidasi."
+    ],
+    [
+     "Magnesium sebaiknya diganti dengan pelat tembaga agar tidak pernah mengecil",
+     "Tembaga tidak akan mengecil tetapi justru membuat tiang baja hancur berkarat."
+    ]
+   ],
+   "a": "A",
+   "e": "Anoda korban memang sengaja dirancang habis teroksidasi menggantikan baja sehingga harus diganti berkala."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Pada sel elektrolisis bengkel, jika waktu proses diperpanjang dua kali lipat dan kuat arus diturunkan menjadi setengahnya, bagaimana massa endapan akhir?",
+   "o": [
+    [
+     "Menjadi empat kali lipat karena waktu adalah faktor dominan",
+     "Waktu naik 2× tetapi arus turun 0,5× sehingga hasil kali I × t tetap 1×."
+    ],
+    [
+     "Tetap sama persis seperti sebelumnya",
+     ""
+    ],
+    [
+     "Menjadi setengahnya karena kuat arus berkurang",
+     "Pengurangan arus sudah diimbangi dengan perpanjangan waktu dua kali lipat."
+    ],
+    [
+     "Menjadi dua kali lipat karena waktu elektrolisis digandakan",
+     "Arus tidak dipertahankan tetap sehingga massa tidak berlipat dua."
+    ]
+   ],
+   "a": "B",
+   "e": "m ∝ I × t. (0,5 I) × (2 t) = I × t sehingga massa endapan tidak berubah."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Korosi dan pencegahan elektrokimia",
+   "q": "Di sebuah desa pesisir, pipa air bersih dari besi mengalami kebocoran akibat karat. Bandingkan kelebihan dan kekurangan mengecat pipa dibandingkan memasang blok seng (Zn, −0,76 V) sebagai anoda korban.",
+   "a": {
+    "model_answer": "Pengecatan berbiaya awal murah dan mudah dilakukan untuk pipa di atas tanah, tetapi hanya bersifat pelindung pasif: begitu cat tergores atau terkelupas, karat cepat menyerang besi. Sebaliknya, blok seng (proteksi katodik) tetap melindungi pipa walau ada goresan kecil karena seng ber-E° lebih negatif (−0,76 V) daripada besi (−0,44 V) sehingga seng yang teroksidasi lebih dulu. Kekurangannya, balok seng akan habis terpakai dan perlu diperiksa atau diganti secara berkala.",
+    "rubric": [
+     "Menjelaskan sifat pelindung pasif cat dan risikonya saat tergores.",
+     "Menjelaskan prinsip proteksi katodik seng memakai E° −0,76 V vs Fe −0,44 V.",
+     "Menyebut kelebihan seng tetap melindungi area goresan.",
+     "Menyebut kekurangan balok seng habis terpakai dan perlu penggantian berkala."
+    ]
+   },
+   "e": "Pemilihan pencegahan karat menyesuaikan kondisi lingkungan lembap/terkubur dan jadwal perawatan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan elektrolisis",
+   "q": "Seorang teknisi mengklaim bahwa mengganti larutan AgNO₃ (e = 108) menjadi CuSO₄ (e = 32) pada arus dan waktu sama akan menghasilkan massa endapan tiga kali lebih banyak. Evaluasi?",
+   "o": [
+    [
+     "Keliru, massa tembaga justru kurang dari sepertiga massa perak",
+     ""
+    ],
+    [
+     "Benar, karena ion Cu²⁺ menerima dua elektron sehingga dua kali lebih berat",
+     "Justru karena butuh dua elektron per atom, jumlah mol Cu yang mengendap menjadi setengah mol Ag."
+    ],
+    [
+     "Benar, asalkan suhu ruangan dijaga di atas 30 °C",
+     "Suhu ruang tidak membalik perbandingan massa ekuivalen 32 terhadap 108."
+    ],
+    [
+     "Keliru, kedua logam akan menghasilkan massa gram yang sama persis",
+     "Muatan listrik sama menghasilkan jumlah ekuivalen sama, bukan massa gram sama."
+    ]
+   ],
+   "a": "A",
+   "e": "Rasio m Cu / m Ag = e Cu / e Ag = 32 / 108 ≈ 0,30 (kurang dari sepertiga)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan elektrolisis",
+   "q": "Agar biaya listrik tetap rendah saat harus mengendapkan tepat 4,32 g perak (e = 108) memakai catu daya 5 V, seorang siswa memilih arus 8 A selama 482,5 s alih-alih 2 A selama 1.930 s. Evaluasi efisiensi dan risikonya (abaikan rugi panas).",
+   "o": [
+    [
+     "Arus 8 A pasti menghasilkan massa perak empat kali lebih banyak",
+     "Waktu turun seperempat sehingga Q = 8 × 482,5 = 3.860 C sama dengan 2 × 1.930 = 3.860 C."
+    ],
+    [
+     "Arus 2 A tidak dapat melapisi perak sama sekali karena terlalu kecil",
+     "Selama rangkaian DC tersambung, 2 A menghasilkan 4,32 g perak dalam 1.930 s."
+    ],
+    [
+     "Daya pada 2 A lebih besar daripada 8 A karena waktunya lebih lama",
+     "Daya P = V × I hanya bergantung arus (10 W vs 40 W), bukan lamanya waktu."
+    ],
+    [
+     "Massanya sama, tetapi 8 A menuntut daya 40 W yang memanaskan kabel",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kedua opsi memberi Q = 3.860 C (m = 4,32 g), tetapi daya 8 A sebesar 40 W jauh membebani catu daya dibanding 2 A (10 W)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi klaim dan rancangan elektrolisis",
+   "q": "Sebuah usaha rumahan ingin menyepuh gantungan kunci besi memakai listrik PLN 220 V langsung ke dalam baskom larutan garam di rumah tanpa pengawasan. Evaluasi rencana tersebut dari sisi kimia elektrokimia dan keselamatan!",
+   "a": {
+    "model_answer": "Rencana tersebut sangat berbahaya dan keliru secara ilmiah. Pertama, listrik PLN adalah arus bolak-balik (AC), bukan arus searah (DC), sehingga pelapisan tidak akan mengendap terarah. Kedua, tegangan 220 V pada larutan garam bersifat mematikan (risiko tersengat listrik fatal, hubungan singkat, dan panas tinggi). Ketiga, elektrolisis larutan garam rumah tangga berpotensi melepas gas klorin berbahaya. Pelapisan hanya boleh disimulasikan atau dilakukan di lab berstandar dengan adaptor DC tegangan rendah di bawah pengawasan guru.",
+    "rubric": [
+     "Menjelaskan listrik PLN bersifat AC sehingga tidak cocok untuk elektroplating terarah (butuh DC).",
+     "Menyebut risiko fatal sengatan listrik tegangan 220 V di media air garam.",
+     "Menyebut potensi bahaya kimia seperti gas beracun atau bahan korosif.",
+     "Merekomendasikan simulasi atau adaptor DC tegangan rendah dengan pengawasan guru lab."
+    ]
+   },
+   "e": "Memisahkan konsep ilmiah dari praktik tegangan tinggi PLN sangat krusial demi keselamatan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi klaim dan rancangan elektrolisis",
+   "q": "Rancang satu prosedur simulasi pelapisan logam tembaga (CuSO₄, Ar = 64, n = 2) dengan target minimal 3,2 g dan catu daya DC 5 V berbatas aman 20 W (arus maksimal 4 A), serta pilih pelindung korosi pipa pembuangan besi di bengkel itu. Cantumkan perhitungan Faraday dan alasan keselamatan.",
+   "a": {
+    "model_answer": "Pilih arus maksimum aman I = 4 A (daya P = 5 V × 4 A = 20 W, memenuhi batas). Massa ekuivalen e = 64 / 2 = 32. Untuk mencapai minimal 3,2 g, hitung t = (m × 96.500) / (e × I) = (3,2 × 96.500) / (32 × 4) = 9.650 / 4 = 2.412,5 s (dibulatkan ke atas misal 2.895 s menghasilkan 3,84 g). Pasang benda di katoda (−) dan Cu murni di anoda (+). Untuk pipa pembuangan besi (−0,44 V), pilih anoda korban seng Zn (−0,76 V) atau magnesium Mg (−2,37 V), bukan tembaga (+0,34 V). Cantumkan catatan bahwa prosedur ini simulasi belajar, tidak dilakukan tanpa pengawasan guru lab.",
+    "rubric": [
+     "Menentukan arus aman I paling banyak 4 A agar daya tidak melewati 20 W.",
+     "Menghitung waktu minimum 2.412,5 s memakai e = 32 dan F = 96.500.",
+     "Menempatkan benda di katoda (−) dan memilih anoda korban Zn atau Mg (bukan Cu).",
+     "Menyertakan catatan keselamatan bahwa eksperimen wajib di bawah pengawasan guru lab."
+    ]
+   },
+   "e": "Rancangan elektrokimia menyeluruh menggabungkan perhitungan kuantitatif Faraday, pemilihan E° anti-karat, batas daya, dan keselamatan."
+  }
+ ]
+}

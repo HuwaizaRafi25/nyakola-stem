@@ -1,0 +1,1668 @@
+{
+ "module": "M12-05",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep dasar pencacahan",
+   "q": "Simbol C(n, r) digunakan untuk menghitung banyak pemilihan r objek dari n objek berbeda ketika urutan tidak diperhatikan.",
+   "a": "B",
+   "e": "Kombinasi C(n, r) mengabaikan urutan sehingga himpunan yang anggotanya sama hanya dihitung satu kali."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep dasar pencacahan",
+   "q": "Sebuah panitia OSIS ingin menghitung banyak susunan 3 jabatan berbeda (ketua, sekretaris, bendahara) dari 9 calon. Rumus yang tepat adalah...",
+   "o": [
+    [
+     "P(9, 3)",
+     ""
+    ],
+    [
+     "C(9, 3)",
+     "Kombinasi mengabaikan urutan, padahal menukar orang pada jabatan ketua dan sekretaris menghasilkan susunan berbeda."
+    ],
+    [
+     "9³",
+     "Pangkat 9³ memperbolehkan satu calon merangkap dua atau tiga jabatan sekaligus."
+    ],
+    [
+     "3!",
+     "Angka 3! hanya menghitung cara menukar 3 orang yang sudah terpilih, belum memilih dari 9 calon."
+    ]
+   ],
+   "a": "A",
+   "e": "Karena ketiga jabatan berbeda, urutan penting dan tanpa pengulangan sehingga digunakan permutasi P(9, 3)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep dasar pencacahan",
+   "q": "Nilai dari faktorial 5! / 3! adalah...",
+   "o": [
+    [
+     "60",
+     "Angka 60 adalah 5 × 4 × 3; faktor 3 seharusnya sudah tercoret dengan 3! di penyebut."
+    ],
+    [
+     "10",
+     "Angka 10 adalah hasil pembagian tambahan dengan 2! seperti pada kombinasi C(5, 2)."
+    ],
+    [
+     "20",
+     ""
+    ],
+    [
+     "120",
+     "Angka 120 adalah nilai 5! utuh sebelum dibagi 3! = 6."
+    ]
+   ],
+   "a": "C",
+   "e": "5! / 3! = (5 × 4 × 3!) / 3! = 5 × 4 = 20."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep dasar pencacahan",
+   "q": "Nilai dari kombinasi C(8, 3) adalah...",
+   "o": [
+    [
+     "336",
+     "Angka 336 adalah permutasi P(8, 3), belum dibagi 3! = 6."
+    ],
+    [
+     "56",
+     ""
+    ],
+    [
+     "24",
+     "Hanya mengalikan 8 × 3, bukan menghitung (8 × 7 × 6) / 6."
+    ],
+    [
+     "112",
+     "Hanya membagi P(8, 3) = 336 dengan 3, bukan dengan 3! = 6."
+    ]
+   ],
+   "a": "B",
+   "e": "C(8, 3) = (8 × 7 × 6) / (3 × 2 × 1) = 336 / 6 = 56."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep dasar pencacahan",
+   "q": "Untuk setiap bilangan bulat n ≥ 2, nilai permutasi P(n, 2) selalu dua kali lipat nilai kombinasi C(n, 2).",
+   "a": "B",
+   "e": "Karena P(n, 2) = 2! × C(n, 2) dan 2! = 2, maka permutasi selalu tepat dua kali kombinasi."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Dari 9 pelukis muda sebuah sanggar seni, akan dipilih 2 orang untuk posisi pembicara utama dan moderator dalam pameran desa. Berapa banyak susunan yang mungkin?",
+   "a": {
+    "accepted": [
+     "72",
+     "72 susunan",
+     "72 cara"
+    ],
+    "numeric": 72,
+    "tolerance": 0.01
+   },
+   "e": "Peran pembicara utama dan moderator berbeda, sehingga urutan penting: P(9, 2) = 9 × 8 = 72 susunan."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Sebuah regu pramuka memiliki 10 anggota. Pembina memilih 2 anggota secara setara untuk bertugas mengibarkan bendera (tanpa pembedaan peran). Berapa banyak pasangan yang dapat dibentuk?",
+   "a": {
+    "accepted": [
+     "45",
+     "45 pasangan",
+     "45 cara"
+    ],
+    "numeric": 45,
+    "tolerance": 0.01
+   },
+   "e": "Karena kedua tugas setara, urutan tidak penting: C(10, 2) = (10 × 9) / 2 = 45 pasangan."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Sebuah kotak berisi 9 jenis bibit tanaman obat berbeda. Pak Tani memilih 3 jenis bibit sekaligus untuk ditanam di satu bedengan percobaan. Berapa banyak kombinasi bibit yang mungkin?",
+   "a": {
+    "accepted": [
+     "84",
+     "84 kombinasi",
+     "84 pilihan",
+     "84 cara"
+    ],
+    "numeric": 84,
+    "tolerance": 0.01
+   },
+   "e": "Urutan pemilihan bibit di bedengan tidak berpengaruh: C(9, 3) = (9 × 8 × 7) / 6 = 84 kombinasi."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Dari 6 huruf berbeda {M, A, T, E, R, I}, akan disusun kode sandi 3 huruf berbeda untuk loker laboratorium. Berapa banyak kode yang dapat dibuat?",
+   "a": {
+    "accepted": [
+     "120",
+     "120 kode",
+     "120 cara"
+    ],
+    "numeric": 120,
+    "tolerance": 0
+   },
+   "e": "Pada kode sandi, urutan huruf sangat membedakan hasil: P(6, 3) = 6 × 5 × 4 = 120 kode."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Dalam rapat karang taruna hadir 8 pengurus yang ingin membentuk panitia bersih desa berisi 2 orang tanpa jabatan khusus. Banyak susunan panitia yang mungkin adalah...",
+   "o": [
+    [
+     "56",
+     "Angka 56 adalah permutasi P(8, 2); panitia tanpa jabatan khusus tidak membedakan urutan."
+    ],
+    [
+     "16",
+     "Perkalian 8 dengan 2 mengabaikan pilihan anggota kedua dari tujuh yang tersisa. Setiap pasangan juga tercatat dua kali bila urutan dihitung."
+    ],
+    [
+     "64",
+     "Menghitung 8² yang membolehkan satu orang dipilih dua kali."
+    ],
+    [
+     "28",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tanpa jabatan khusus berarti kombinasi: C(8, 2) = (8 × 7) / 2 = 28 cara."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Dari 5 warga yang mencalonkan diri di RT, dipilih ketua RT dan sekretaris RT (satu orang hanya boleh satu jabatan). Berapa banyak susunan pengurus yang mungkin?",
+   "o": [
+    [
+     "20",
+     ""
+    ],
+    [
+     "10",
+     "Angka 10 adalah kombinasi C(5, 2), mengabaikan perbedaan jabatan ketua dan sekretaris."
+    ],
+    [
+     "25",
+     "Menghitung 5² yang memperbolehkan satu warga merangkap ketua sekaligus sekretaris."
+    ],
+    [
+     "120",
+     "Angka 120 adalah 5!, yaitu mengurutkan kelima calon sekaligus padahal hanya dua posisi."
+    ]
+   ],
+   "a": "A",
+   "e": "Urutan jabatan berbeda sehingga digunakan permutasi: P(5, 2) = 5 × 4 = 20 susunan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Sebuah warung soto menawarkan 7 jenis pelengkap berbeda. Pembeli memilih 2 pelengkap berbeda untuk satu mangkuk. Banyak pilihan pelengkap yang mungkin adalah...",
+   "o": [
+    [
+     "42",
+     "Angka 42 adalah permutasi P(7, 2); urutan pelengkap di dalam mangkuk tidak membentuk menu baru."
+    ],
+    [
+     "14",
+     "Angka 14 muncul dari tujuh pilihan dikali ukuran kelompok. Hitung dahulu pasangan berurutan, lalu gabungkan dua urutan yang berisi anggota sama."
+    ],
+    [
+     "21",
+     ""
+    ],
+    [
+     "49",
+     "Menghitung 7² yang memperbolehkan satu pelengkap dipilih dua kali."
+    ]
+   ],
+   "a": "C",
+   "e": "Urutan tidak berpengaruh: C(7, 2) = (7 × 6) / 2 = 21 pilihan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung permutasi dan kombinasi",
+   "q": "Berapa banyak cara mengatur 4 piala berbeda berjajar di rak etalase kelas?",
+   "o": [
+    [
+     "16",
+     "Menghitung 4 × 4 dengan pengulangan piala, padahal tiap piala hanya ada satu."
+    ],
+    [
+     "24",
+     ""
+    ],
+    [
+     "10",
+     "Menjumlahkan 4 + 3 + 2 + 1, bukan mengalikan 4 × 3 × 2 × 1."
+    ],
+    [
+     "12",
+     "Hanya mengalikan 4 × 3 tanpa menyertakan faktor 2 × 1 untuk dua posisi terakhir."
+    ]
+   ],
+   "a": "B",
+   "e": "Menyusun semua 4 piala berbeda adalah permutasi penuh: P(4, 4) = 4! = 4 × 3 × 2 × 1 = 24 cara."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Nadia berkata: \"Banyak cara memilih 2 dari 10 siswa untuk jadi duta literasi setara sama dengan 10 × 9 = 90.\" Pernyataan mana yang menilai klaim Nadia dengan benar?",
+   "o": [
+    [
+     "Benar karena setiap siswa yang dipilih adalah orang berbeda",
+     "Orang berbeda memang tanpa pengembalian, tetapi duta setara membuat pasangan AB sama dengan BA."
+    ],
+    [
+     "Keliru; seharusnya 10² = 100 cara karena ada 10 pilihan awal",
+     "10² mengizinkan siswa yang sama terpilih dua kali menjadi satu pasangan."
+    ],
+    [
+     "Keliru; seharusnya ditambah 2! menjadi 92 cara",
+     "Duplikasi urutan dihilangkan dengan pembagian 2!, bukan penjumlahan."
+    ],
+    [
+     "Keliru; karena keduanya setara, 90 harus dibagi 2! = 2 menjadi 45 cara",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena kedua duta setara, tiap pasangan dihitung dua kali dalam 90. Hasil tepat adalah C(10, 2) = 90 / 2 = 45 cara."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Sebuah klub fotografi memiliki 6 anggota. Akan dipilih 3 orang untuk menjadi fotografer, penyunting, dan penulis teks. Jika dibandingkan dengan memilih 3 anggota tim pameran setara, selisih banyak caranya adalah...",
+   "o": [
+    [
+     "100 cara",
+     ""
+    ],
+    [
+     "120 cara",
+     "Angka 120 baru nilai permutasi P(6, 3), belum dikurangi kombinasi C(6, 3) = 20."
+    ],
+    [
+     "20 cara",
+     "Angka 20 adalah nilai kombinasi C(6, 3), bukan selisih keduanya."
+    ],
+    [
+     "140 cara",
+     "Menjumlahkan 120 + 20, padahal yang diminta adalah selisih banyak cara."
+    ]
+   ],
+   "a": "A",
+   "e": "P(6, 3) = 6 × 5 × 4 = 120 dan C(6, 3) = 120 / 6 = 20. Selisihnya = 120 − 20 = 100 cara."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Situasi mana yang TIDAK boleh langsung dihitung dengan rumus dasar P(n, r) = n! / (n − r)!?",
+   "o": [
+    [
+     "Menentukan juara 1, 2, dan 3 dari 12 peserta lomba lari",
+     "Semua peserta berbeda, urutan penting, dan tidak ada juara ganda sehingga sah memakai P(12, 3)."
+    ],
+    [
+     "Menempatkan 3 buku berbeda di 3 slot rak berlabel kiri, tengah, kanan",
+     "Semua buku berbeda tanpa pengulangan dan slot berlabel sehingga sah memakai P(3, 3)."
+    ],
+    [
+     "Membuat PIN ATM 4 digit dari angka 0 sampai 9 dengan angka boleh berulang",
+     ""
+    ],
+    [
+     "Memilih kapten dan wakil kapten dari 15 pemain futsal",
+     "Jabatan berbeda dan tidak boleh rangkap sehingga sah memakai P(15, 2)."
+    ]
+   ],
+   "a": "C",
+   "e": "Rumus dasar P(n, r) mensyaratkan tanpa pengembalian (tidak berulang). PIN yang boleh berulang dihitung dengan 10⁴."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Pilih semua situasi yang tepat diselesaikan dengan KOMBINASI (urutan tidak penting).",
+   "o": [
+    [
+     "Menghitung banyak jabat tangan antara 9 peserta rapat yang saling bersalaman sekali.",
+     ""
+    ],
+    [
+     "Memilih 3 soal pilihan dari 8 soal ujian yang boleh dikerjakan dalam urutan bebas.",
+     ""
+    ],
+    [
+     "Mengambil 4 buah berbeda dari keranjang berisi 10 buah untuk dibuat salad.",
+     ""
+    ],
+    [
+     "Menentukan pemenang medali emas, perak, dan perunggu dari 10 pelari.",
+     "Jenis medali berbeda sehingga urutan sangat memengaruhi hasil (permutasi)."
+    ],
+    [
+     "Membentuk nomor antrean 3 angka berbeda dari kartu angka 1 sampai 5.",
+     "Pada nomor antrean, susunan 123 berbeda dengan 321 (permutasi)."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Kombinasi dipakai saat menukar posisi dua objek terpilih tidak menghasilkan kejadian baru."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Diketahui tersedia 7 siswa untuk beberapa kebutuhan acara sekolah. Pilih semua pernyataan perhitungan yang benar.",
+   "o": [
+    [
+     "Banyak cara memilih ketua dan wakil ketua adalah 42.",
+     ""
+    ],
+    [
+     "Banyak cara memilih 2 siswa panitia dekorasi setara adalah 21.",
+     ""
+    ],
+    [
+     "Nilai P(7, 3) tepat 6 kali lipat nilai C(7, 3).",
+     ""
+    ],
+    [
+     "Banyak cara memilih 3 panitia konsumsi setara adalah 210.",
+     "Angka 210 adalah P(7, 3), sedangkan panitia setara memakai C(7, 3) = 35."
+    ],
+    [
+     "Nilai C(7, 2) lebih besar dari P(7, 2) karena melibatkan faktorial di penyebut.",
+     "Pembagian dengan 2! justru membuat kombinasi lebih kecil dari permutasi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Periksa urutan: P(7, 2) = 42, C(7, 2) = 21, dan P(7, 3) / C(7, 3) = 3! = 6."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Dari 10 jenis jajanan pasar tradisional, ibu ingin membandingkan berbagai paket. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Nilai C(10, 2) bernilai 90 karena ada dua slot jajanan.",
+     "Nilai 90 adalah permutasi P(10, 2); kombinasi membagi 2! menjadi 45."
+    ],
+    [
+     "Menempatkan 2 jajanan sebagai display depan dan belakang memakai permutasi.",
+     ""
+    ],
+    [
+     "Nilai C(10, 2) sama dengan C(10, 8).",
+     ""
+    ],
+    [
+     "Memilih 3 jajanan ke satu kotak camilan menghasilkan lebih banyak cara daripada menyusun 3 jajanan berurutan.",
+     "Permutasi selalu lebih besar atau sama dengan kombinasi (120 dibandingkan 120 × 6)."
+    ],
+    [
+     "Nilai C(10, 1) sama dengan P(10, 1), yaitu 10.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Sifat simetri: C(n, r) = C(n, n − r), dan untuk r = 1 nilai kombinasi sama dengan permutasi."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Jika dua huruf yang sama ada dalam kata \"BOLA\" lalu salah satunya diganti sehingga menjadi \"BABA\", kita tetap bisa langsung memakai P(4, 4) = 24 untuk menghitung banyak susunan kata berbeda.",
+   "a": "S",
+   "e": "Kata \"BABA\" memuat huruf kembar (dua B dan dua A), sedangkan rumus dasar P(n, r) hanya berlaku bila semua objek berbeda."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Panitia pentas seni memiliki 6 calon penampil (A, B, C, D, E, F) dan hanya punya 3 slot acara. Pilih semua analisis yang tepat.",
+   "o": [
+    [
+     "Perbedaan antara jadwal berurutan dan kelompok bintang tamu hanya terletak pada nilai n yang berubah.",
+     "Nilai n tetap 6 dan r tetap 3; yang berubah hanyalah status urutan."
+    ],
+    [
+     "Jika slot berupa urutan tampil pembuka, tengah, dan penutup, banyak susunan adalah 120.",
+     ""
+    ],
+    [
+     "Jika ketiga penampil hanya disebut sebagai tiga bintang tamu tanpa urutan tampil, banyak pilihan adalah 20.",
+     ""
+    ],
+    [
+     "Setiap satu kelompok bintang tamu dapat diurutkan menjadi 6 susunan jadwal tampil berbeda.",
+     ""
+    ],
+    [
+     "Jika satu penampil boleh tampil berulang kali di semua slot, hasilnya tetap 120.",
+     "Dengan pengulangan, banyak susunan menjadi 6³ = 216, bukan 120."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Hubungan permutasi dan kombinasi selalu P(6, 3) = 3! × C(6, 3) = 6 × 20 = 120."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Raka melihat dua soal: (1) memilih 2 siswa dari 7 siswa sebagai ketua dan wakil kelas; (2) memilih 2 siswa dari 7 siswa untuk mengantar undangan bersama ke ruang guru. Raka menghitung kedua soal dengan 7 × 6 = 42 cara. Nilailah pekerjaan Raka.",
+   "a": {
+    "model_answer": "Pekerjaan Raka benar untuk soal (1), tetapi keliru untuk soal (2). Pada soal (1), jabatan ketua dan wakil berbeda sehingga menukar A dan B menghasilkan susunan baru, maka dipakai permutasi P(7, 2) = 42 cara. Pada soal (2), kedua siswa bertugas sama mengantar undangan bersama sehingga pasangan AB sama dengan BA. Karena itu hasil 42 harus dibagi 2! = 2 menjadi kombinasi C(7, 2) = 21 cara.",
+    "rubric": [
+     "Menyatakan jawaban benar untuk soal (1) dan keliru untuk soal (2).",
+     "Menjelaskan mengapa urutan penting pada jabatan ketua-wakil.",
+     "Menjelaskan mengapa urutan tidak penting pada tugas bersama yang setara.",
+     "Menghitung hasil benar untuk soal (2), yaitu C(7, 2) = 42 / 2 = 21 cara."
+    ]
+   },
+   "e": "Uraian Topik I: mengevaluasi kesalahan pemakaian permutasi pada soal kombinasi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Jelaskan dengan bahasamu sendiri mengapa pada rumus kombinasi C(n, r) = n! / (r!(n − r)!) muncul faktor r! di penyebut, serta berikan satu contoh konkret dengan n = 5 dan r = 2.",
+   "a": {
+    "model_answer": "Pada awalnya, rumus permutasi P(n, r) = n! / (n − r)! menghitung semua pilihan sekaligus semua urutan posisinya. Padahal dalam satu himpunan yang sama berisi r objek, objek-objek itu dapat diatur ulang sebanyak r! cara tanpa mengubah anggotanya. Oleh sebab itu, hasil permutasi dibagi r! agar setiap himpunan hanya dihitung satu kali. Contohnya dari 5 siswa dipilih 2 siswa setara: permutasi memberi P(5, 2) = 20 pasangan terurut (seperti AB dan BA dihitung dua kali), lalu dibagi 2! = 2 sehingga diperoleh C(5, 2) = 10 tim berbeda.",
+    "rubric": [
+     "Menjelaskan bahwa permutasi menghitung urutan sehingga terjadi penghitungan ganda.",
+     "Menyebutkan bahwa r! adalah banyak cara mengurutkan r objek yang sama.",
+     "Menyimpulkan bahwa pembagian r! menghapus pengulangan agar tiap kelompok dihitung sekali.",
+     "Menyajikan contoh n = 5, r = 2 dengan hasil benar P = 20 dan C = 10."
+    ]
+   },
+   "e": "Uraian Topik I: penalaran di balik faktor pembagi r!."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Penilaian dan perancangan pencacahan",
+   "q": "Rancanglah dua soal cerita berbeda berlatar kegiatan sekolah atau desa yang sama-sama memakai angka n = 6 dan r = 2, sehingga soal pertama menghasilkan permutasi (30 cara) dan soal kedua menghasilkan kombinasi (15 cara). Sertakan alasan perbedaan dan perhitungan keduanya.",
+   "a": {
+    "model_answer": "Soal 1 (permutasi): Dari 6 siswa pengurus koperasi sekolah, akan dipilih 1 penjaga kasir dan 1 pencatat stok barang. Karena kedua peran berbeda, urutan penting: P(6, 2) = 6 × 5 = 30 cara. Soal 2 (kombinasi): Dari 6 siswa yang sama, akan dipilih 2 siswa untuk bersama-sama berbelanja perlengkapan koperasi di pasar. Karena keduanya memiliki tugas setara, urutan tidak penting: C(6, 2) = (6 × 5) / 2! = 15 cara. Perbedaannya terletak pada apakah menukar kedua nama mengubah hasil.",
+    "rubric": [
+     "Membuat satu soal konteks nyata yang jelas membedakan urutan dengan n = 6, r = 2.",
+     "Membuat satu soal konteks nyata yang tugas/pilihannya setara dengan n = 6, r = 2.",
+     "Menghitung P(6, 2) = 30 dan C(6, 2) = 15 secara tepat.",
+     "Menjelaskan mengapa menukar dua pilihan berbeda pada soal pertama tetapi sama pada soal kedua."
+    ]
+   },
+   "e": "Uraian C6 Topik I: merancang pasangan soal permutasi dan kombinasi."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Syarat dan parameter binomial",
+   "q": "Salah satu syarat distribusi binomial adalah setiap percobaan hanya memiliki dua kemungkinan hasil, yaitu sukses dan gagal.",
+   "a": "B",
+   "e": "Percobaan Bernoulli/binomial selalu membagi hasil setiap percobaan menjadi tepat dua kategori yang saling lepas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Syarat dan parameter binomial",
+   "q": "Rumus simpangan baku distribusi binomial dengan n percobaan dan peluang sukses p adalah...",
+   "o": [
+    [
+     "np(1 − p)",
+     "Ini adalah rumus ragam (varians) σ², belum ditarik akar kuadrat untuk menjadi simpangan baku σ."
+    ],
+    [
+     "√(np(1 − p))",
+     ""
+    ],
+    [
+     "np",
+     "Ini adalah rumus nilai harapan μ, bukan simpangan baku sebaran."
+    ],
+    [
+     "√(np)",
+     "Melupakan faktor peluang gagal (1 − p) di dalam tanda akar kuadrat."
+    ]
+   ],
+   "a": "B",
+   "e": "Ragam binomial adalah σ² = np(1 − p), sehingga simpangan bakunya σ = √(np(1 − p))."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Syarat dan parameter binomial",
+   "q": "Sebuah pabrik bolpoin mengetahui 10% produknya cacat (p = 0,1). Jika diambil sampel bebas berisi 40 bolpoin, nilai harapan banyak bolpoin cacat adalah...",
+   "o": [
+    [
+     "36",
+     "Menghitung 40 × 0,9, yaitu nilai harapan bolpoin baik, bukan yang cacat."
+    ],
+    [
+     "3,6",
+     "Menghitung ragam np(1 − p) = 40 × 0,1 × 0,9, bukan nilai harapan np."
+    ],
+    [
+     "40,1",
+     "Menjumlahkan n + p, padahal nilai harapan binomial adalah perkalian n × p."
+    ],
+    [
+     "4",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Nilai harapan: μ = n × p = 40 × 0,1 = 4 bolpoin cacat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Syarat dan parameter binomial",
+   "q": "Pada percobaan binomial dengan n = 8 dan p = 0,25, nilai ragam (σ²) percobaan tersebut adalah...",
+   "o": [
+    [
+     "1,5",
+     ""
+    ],
+    [
+     "2",
+     "Angka 2 adalah nilai harapan μ = 8 × 0,25, belum dikali (1 − p) = 0,75."
+    ],
+    [
+     "6",
+     "Angka 6 adalah n(1 − p) = 8 × 0,75, yaitu nilai harapan gagal."
+    ],
+    [
+     "0,1875",
+     "Hanya menghitung p(1 − p) = 0,25 × 0,75 tanpa mengalikan jumlah percobaan n = 8."
+    ]
+   ],
+   "a": "A",
+   "e": "Ragam binomial: σ² = np(1 − p) = 8 × 0,25 × 0,75 = 1,5."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Syarat dan parameter binomial",
+   "q": "Pada distribusi binomial, nilai harapan μ = np harus selalu berupa bilangan bulat.",
+   "a": "S",
+   "e": "Nilai harapan adalah rata-rata jangka panjang sehingga boleh berupa bilangan desimal, misalnya n = 5 dan p = 0,5 memberi μ = 2,5."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Sebuah uji coba panen bibit cabai memiliki peluang tumbuh p = 0,8. Jika 15 bibit ditanam saling bebas, berapa nilai harapan banyak bibit yang tumbuh?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 bibit"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "μ = n × p = 15 × 0,8 = 12 bibit."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Satu percobaan binomial dilakukan n = 100 kali dengan peluang sukses p = 0,2. Berapakah simpangan baku σ percobaan tersebut?",
+   "a": {
+    "accepted": [
+     "4"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "σ² = 100 × 0,2 × 0,8 = 16, sehingga σ = √16 = 4."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Sebuah koin tidak seimbang punya peluang muncul sisi gambar p = 0,3. Jika dilempar bebas n = 3 kali, hitung peluang tepat k = 2 sisi gambar (tulis dalam desimal 3 angka di belakang koma).",
+   "a": {
+    "accepted": [
+     "0,189",
+     "0.189"
+    ],
+    "numeric": 0.189,
+    "tolerance": 0.01
+   },
+   "e": "P(X = 2) = C(3, 2) × (0,3)² × (0,7)¹ = 3 × 0,09 × 0,7 = 0,189."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Dadu seimbang dilempar 2 kali. Peluang muncul mata dadu 6 adalah 1/6. Hitung peluang muncul tepat 0 kali mata dadu 6 dalam bentuk desimal dua angka di belakang koma (bulatkan ke perseratusan terdekat).",
+   "a": {
+    "accepted": [
+     "0,69",
+     "0.69",
+     "25/36"
+    ],
+    "numeric": 0.69,
+    "tolerance": 0.01
+   },
+   "e": "P(X = 0) = C(2, 0) × (1/6)⁰ × (5/6)² = 25/36 ≈ 0,694 (dibulatkan 0,69)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Peluang seorang siswa menjawab benar satu soal tebakan acak adalah p = 0,5. Jika ia menebak 5 soal bebas, berapa peluang tepat 4 jawaban benar?",
+   "o": [
+    [
+     "0,03125",
+     "Hanya menghitung (0,5)⁴ × (0,5)¹ tanpa mengalikan koefisien C(5, 4) = 5."
+    ],
+    [
+     "0,3125",
+     "Menghitung C(5, 2) × (0,5)⁵ = 10/32, yaitu peluang tepat 2 atau 3 benar, bukan 4 benar."
+    ],
+    [
+     "0,15625",
+     ""
+    ],
+    [
+     "0,5",
+     "Mengira peluang tepat 4 benar sama dengan peluang tiap satu soal."
+    ]
+   ],
+   "a": "C",
+   "e": "P(X = 4) = C(5, 4) × (0,5)⁴ × (0,5)¹ = 5 × 1/32 = 5/32 = 0,15625."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Suatu mesin pengemas UMKM menghasilkan 20% kemasan bocor (p = 0,2). Jika diperiksa n = 4 kemasan bebas, berapa peluang muncul tepat k = 1 kemasan bocor?",
+   "o": [
+    [
+     "0,1024",
+     "Lupa mengalikan koefisien C(4, 1) = 4 sehingga hanya menghitung 0,2 × 0,8³."
+    ],
+    [
+     "0,4096",
+     ""
+    ],
+    [
+     "0,1536",
+     "Menghitung peluang tepat k = 2 (6 × 0,2² × 0,8²), bukan k = 1."
+    ],
+    [
+     "0,8192",
+     "Mengalikan dua kali hasil 0,4096 seolah koefisien kombinasinya 8, padahal C(4, 1) = 4."
+    ]
+   ],
+   "a": "B",
+   "e": "P(X = 1) = C(4, 1) × (0,2)¹ × (0,8)³ = 4 × 0,2 × 0,512 = 0,4096."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Distribusi peluang variabel acak diskret X (banyak kunjungan pasien per jam di posyandu kecil) adalah P(X = 0) = 0,2; P(X = 1) = 0,5; P(X = 2) = 0,3. Nilai harapan E(X) adalah...",
+   "o": [
+    [
+     "1,0",
+     "Hanya mengambil rata-rata biasa (0 + 1 + 2)/3 tanpa membobot dengan peluang."
+    ],
+    [
+     "0,5",
+     "Mengambil nilai peluang terbesar saja, bukan jumlah x × P(x)."
+    ],
+    [
+     "1,5",
+     "Menjumlahkan 0,5 + 1,0 seolah P(X = 2) = 0,5 bukan 0,3."
+    ],
+    [
+     "1,1",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E(X) = 0(0,2) + 1(0,5) + 2(0,3) = 0 + 0,5 + 0,6 = 1,1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung peluang dan sebaran binomial",
+   "q": "Sebuah percobaan binomial memiliki n = 16 dan p = 0,75. Nilai simpangan baku σ percobaan ini adalah...",
+   "o": [
+    [
+     "3",
+     "Nilai 3 adalah ragam np(1 − p) = 16 × 0,75 × 0,25 yang belum ditarik akar."
+    ],
+    [
+     "√3",
+     ""
+    ],
+    [
+     "12",
+     "Nilai 12 adalah nilai harapan μ = 16 × 0,75, bukan simpangan baku."
+    ],
+    [
+     "2",
+     "Nilai 2 adalah √4 dari n(1 − p) = 4, melupakan faktor p = 0,75."
+    ]
+   ],
+   "a": "B",
+   "e": "Ragam: σ² = 16 × 0,75 × 0,25 = 3. Maka simpangan baku σ = √3."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Sebuah keranjang hanya berisi 6 jeruk (2 busuk, 4 segar). Pembeli mengambil 3 jeruk tanpa pengembalian untuk menghitung banyak jeruk busuk. Mengapa model binomial tidak sah di sini?",
+   "o": [
+    [
+     "Karena peluang terambil jeruk busuk berubah setiap kali jeruk diambil",
+     ""
+    ],
+    [
+     "Karena banyaknya percobaan terlalu kecil (kurang dari 5)",
+     "Model binomial tetap sah untuk n = 3 selama peluang tiap percobaan konstan dan saling bebas."
+    ],
+    [
+     "Karena jumlah jeruk busuk dan segar tidak sama banyak",
+     "Nilai p tidak harus 0,5; binomial berlaku untuk p berapa pun di antara 0 dan 1."
+    ],
+    [
+     "Karena jeruk busuk termasuk variabel kontinu",
+     "Banyaknya jeruk busuk adalah bilangan cacah (0, 1, 2, 3), jelas variabel diskret."
+    ]
+   ],
+   "a": "A",
+   "e": "Pengambilan tanpa pengembalian dari populasi sangat kecil (6 jeruk) melanggar syarat kebebasan dan peluang p tetap."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Budi membaca tabel peluang variabel acak X: P(X = 0) = 0,1; P(X = 1) = 0,4; P(X = 2) = 0,3; P(X = 3) = 0,1. Mengapa tabel ini TIDAK valid sebagai distribusi peluang diskret?",
+   "o": [
+    [
+     "Karena nilai peluang P(X = 0) seharusnya sama dengan nol",
+     "P(X = 0) boleh positif selama menyatakan peluang tidak ada kejadian sukses."
+    ],
+    [
+     "Karena ada dua nilai peluang yang sama besar (0,1)",
+     "Nilai peluang yang sama pada dua nilai X sangat diperbolehkan."
+    ],
+    [
+     "Jumlah seluruh peluangnya baru 0,9, bukan 1",
+     ""
+    ],
+    [
+     "Karena peluang terbesarnya hanya 0,4 bukan 0,5",
+     "Tidak ada syarat bahwa salah satu peluang harus bernilai 0,5."
+    ]
+   ],
+   "a": "C",
+   "e": "Jumlah semua peluang variabel acak diskret wajib sama dengan 1. Di sini 0,1 + 0,4 + 0,3 + 0,1 = 0,9 ≠ 1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Pada papan peluang binomial dengan n = 10, seorang siswa menggeser p dari 0,5 menjadi 0,8. Perubahan manakah yang pasti terjadi?",
+   "o": [
+    [
+     "Puncak batang bergeser ke kiri ke arah μ = 2",
+     "Nilai harapan menjadi 10 × 0,8 = 8, bukan 2."
+    ],
+    [
+     "Sebaran batang melebar karena p makin besar",
+     "Nilai p(1 − p) mencapai maksimum saat p = 0,5 (0,25) dan turun menjadi 0,16 saat p = 0,8."
+    ],
+    [
+     "Koefisien kombinasi C(10, k) ikut berubah membesar di kanan",
+     "C(10, k) hanya bergantung pada n dan k, tidak dipengaruhi nilai p."
+    ],
+    [
+     "Puncak batang bergeser ke kanan ke μ = 8 dan menyempit",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Saat p = 0,8: μ = 10 × 0,8 = 8 (geser ke kanan) dan σ² = 10 × 0,8 × 0,2 = 1,6 (lebih kecil dari 2,5 saat p = 0,5)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Pilih semua situasi yang memenuhi syarat distribusi binomial.",
+   "o": [
+    [
+     "Menebak 8 soal benar-salah secara acak dan menghitung banyak tebakan benar.",
+     ""
+    ],
+    [
+     "Memilih 5 mahasiswa secara tanpa pengembalian dari kelas kecil berisi 12 mahasiswa untuk menghitung yang berkacamata.",
+     "Tanpa pengembalian dari populasi 12 mahasiswa (sampel > 10% populasi) mengubah peluang p."
+    ],
+    [
+     "Melempar sebuah dadu 12 kali dan menghitung banyak kemunculan mata dadu 4.",
+     ""
+    ],
+    [
+     "Mengulang pengiriman pesan sampai satu pesan terkirim sukses.",
+     "Banyaknya percobaan n tidak tetap karena berhenti pada sukses pertama."
+    ],
+    [
+     "Memeriksa 20 baut dari jalur produksi sangat besar (ribuan baut, cacat 2% tetap) untuk menghitung baut cacat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Empat syarat binomial: n tetap, dua hasil, bebas, dan p konstan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Untuk rancangan percobaan binomial n = 20 dan p = 0,5, pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Peluang memperoleh tepat k = 20 sukses lebih besar dari k = 10 sukses.",
+     "Untuk p = 0,5, puncak peluang selalu berada di tengah (k = 10)."
+    ],
+    [
+     "Ragam distribusi adalah σ² = 5.",
+     ""
+    ],
+    [
+     "Nilai harapan banyak sukses adalah μ = 10.",
+     ""
+    ],
+    [
+     "Simpangan baku distribusi sama dengan 5.",
+     "Angka 5 adalah ragam σ²; simpangan bakunya adalah √5 ≈ 2,24."
+    ],
+    [
+     "Bentuk diagram batang peluang simetris di sekitar k = 10.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Dengan n = 20 dan p = 0,5: μ = 10, σ² = 5, σ = √5, dan grafik simetris."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Siswa membandingkan dua rancangan binomial: Rancangan A (n = 10, p = 0,3) dan Rancangan B (n = 6, p = 0,5). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Rancangan B memiliki ragam σ² = 1,5.",
+     ""
+    ],
+    [
+     "Grafik Rancangan A simetris tepat di tengah k = 5.",
+     "Rancangan A memiliki p = 0,3 sehingga miring ke kiri dengan pusat μ = 3, bukan simetris di 5."
+    ],
+    [
+     "Sebaran Rancangan B lebih lebar daripada Rancangan A.",
+     "Ragam B (1,5) lebih kecil dari ragam A (2,1), sehingga B lebih rapat."
+    ],
+    [
+     "Kedua rancangan memiliki nilai harapan yang sama persis, yaitu μ = 3.",
+     ""
+    ],
+    [
+     "Rancangan A memiliki ragam σ² = 2,1.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Keduanya punya μ = 3, tetapi ragam A = 10(0,3)(0,7) = 2,1 dan ragam B = 6(0,5)(0,5) = 1,5."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Jika dua percobaan binomial sama-sama memiliki n = 10, maka nilai p = 0,3 dan p = 0,7 menghasilkan simpangan baku σ yang sama besar.",
+   "a": "B",
+   "e": "Karena σ = √(np(1 − p)), perkalian 0,3 × 0,7 sama persis dengan 0,7 × 0,3 = 0,21 sehingga keduanya memberi σ = √2,1."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Seorang siswa menghitung peluang tepat 2 sukses pada n = 5 dan p = 0,4. Ia menulis (0,4)² × (0,6)³ = 0,03456. Pilih semua penilaian yang tepat.",
+   "o": [
+    [
+     "Nilai 0,03456 hanya mewakili peluang satu urutan tertentu, seperti (S, S, G, G, G).",
+     ""
+    ],
+    [
+     "Seharusnya dikalikan 5! = 120 karena ada 5 percobaan.",
+     "Faktor 5! menghitung semua permutasi berbeda; karena 2 sukses dan 3 gagal identik, pengalinya C(5, 2) = 10."
+    ],
+    [
+     "Peluang tersebut sudah tepat karena semua urutan dianggap satu kejadian.",
+     "Urutan berbeda merupakan kejadian saling lepas sehingga peluangnya harus dijumlahkan sebanyak C(5, 2) kali."
+    ],
+    [
+     "Hasil yang benar harus dikalikan dengan C(5, 2) = 10.",
+     ""
+    ],
+    [
+     "Peluang tepat 2 sukses yang benar adalah 0,3456.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "P(X = 2) = C(5, 2) × (0,4)² × (0,6)³ = 10 × 0,03456 = 0,3456."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Siti ingin menghitung peluang muncul tepat 1 gambar dari 4 lemparan koin seimbang. Ia menghitung (0,5)¹ × (0,5)³ = 0,0625. Jelaskan kesalahan Siti dan tunjukkan perhitungan yang benar beserta maknanya.",
+   "a": {
+    "model_answer": "Kesalahan Siti adalah melupakan koefisien kombinasi C(4, 1). Angka 0,0625 hanya peluang untuk satu urutan tertentu, misalnya (G, A, A, A). Padahal ada tiga urutan lain yang juga menghasilkan tepat 1 gambar dan 3 angka, yaitu (A, G, A, A), (A, A, G, A), dan (A, A, A, G). Total ada C(4, 1) = 4 urutan saling lepas. Jadi peluang sebenarnya adalah P(X = 1) = 4 × 0,0625 = 0,25 atau 25%.",
+    "rubric": [
+     "Menyebutkan bahwa Siti melupakan koefisien kombinasi C(4, 1).",
+     "Menjelaskan bahwa 0,0625 hanya mewakili satu urutan tertentu.",
+     "Menunjukkan bahwa banyak urutan berbeda untuk 1 gambar dari 4 lemparan adalah C(4, 1) = 4.",
+     "Menghitung hasil akhir benar yaitu 4 × 0,0625 = 0,25 (25%)."
+    ]
+   },
+   "e": "Uraian Topik II: melupakan koefisien kombinasi dalam distribusi binomial."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Di sebuah koperasi sekolah, dari 10 pulpen tersisa (4 macet, 6 lancar), petugas mengambil 3 pulpen sekaligus tanpa pengembalian. Seorang siswa menghitung peluang tepat 1 macet memakai rumus binomial dengan p = 0,4. Nilailah pemakaian rumus binomial pada kasus ini.",
+   "a": {
+    "model_answer": "Pemakaian distribusi binomial di sini kurang tepat (tidak sah). Distribusi binomial mewajibkan percobaan saling bebas sehingga peluang sukses p tetap konstan di setiap pengambilan. Karena petugas mengambil 3 pulpen tanpa pengembalian dari populasi yang sangat kecil (10 pulpen, ukuran sampel 30% > 10% populasi), hasil pengambilan pertama langsung mengubah perbandingan pulpen macet dan lancar pada pengambilan berikutnya. Dengan demikian syarat p konstan dilanggar.",
+    "rubric": [
+     "Menyatakan pemakaian distribusi binomial kurang tepat / tidak sah.",
+     "Menyebutkan syarat binomial yang dilanggar (peluang konstan / saling bebas).",
+     "Menjelaskan bahwa pengambilan tanpa pengembalian dari populasi kecil 10 pulpen mengubah peluang tiap tahap.",
+     "Menyinggung atau menyimpulkan bahwa ukuran sampel 3 dari 10 terlalu besar dibanding populasi (30%)."
+    ]
+   },
+   "e": "Uraian Topik II: batas berlakunya distribusi binomial tanpa pengembalian."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis syarat dan rancangan binomial",
+   "q": "Rancanglah satu percobaan binomial sederhana berlatar sekolah atau UMKM yang memenuhi syarat μ = 4 dan ragam σ² = 2,4. Tentukan nilai n dan p yang memenuhi, lalu buktikan bahwa keduanya tepat dan sebutkan 4 syarat binomial pada skenario tersebut.",
+   "a": {
+    "model_answer": "Pilih n = 10 dan p = 0,4. Pembuktian: μ = np = 10 × 0,4 = 4, dan σ² = np(1 − p) = 10 × 0,4 × 0,6 = 2,4 (tepat memenuhi). Skenario: sebuah usaha kue desa memeriksa 10 loyang roti dari produksi sangat besar dengan peluang roti bertekstur sempurna tetap p = 0,4. Keempat syarat: (1) jumlah percobaan tetap n = 10 loyang; (2) tiap loyang hanya punya dua hasil (sempurna/belum sempurna); (3) hasil tiap loyang saling bebas; (4) peluang p = 0,4 konstan karena produksi sangat besar.",
+    "rubric": [
+     "Menentukan pasangan valid n = 10 dan p = 0,4 (atau pasangan ekuivalen yang benar).",
+     "Membuktikan μ = np = 4 dengan perhitungan jelas.",
+     "Membuktikan σ² = np(1 − p) = 2,4 dengan perhitungan jelas.",
+     "Menjelaskan keempat syarat binomial sesuai konteks skenario yang dirancang."
+    ]
+   },
+   "e": "Uraian C6 Topik II: merancang percobaan binomial dengan batas μ dan σ²."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Skor Z dan aturan empiris",
+   "q": "Kurva distribusi normal berbentuk lonceng yang simetris terhadap garis rata-rata μ.",
+   "a": "B",
+   "e": "Pada distribusi normal, rata-rata, median, dan modus berimpit di tengah kurva yang simetris."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Skor Z dan aturan empiris",
+   "q": "Menurut aturan empiris distribusi normal, persentase data yang berada dalam rentang μ ± 1σ adalah sekitar...",
+   "o": [
+    [
+     "68%",
+     ""
+    ],
+    [
+     "95%",
+     "Nilai 95% berlaku untuk rentang lebih lebar yaitu μ ± 2σ."
+    ],
+    [
+     "99,7%",
+     "Nilai 99,7% berlaku untuk rentang μ ± 3σ."
+    ],
+    [
+     "34%",
+     "Nilai 34% hanya setengah pita (dari μ ke μ + 1σ saja atau μ − 1σ ke μ)."
+    ]
+   ],
+   "a": "A",
+   "e": "Aturan empiris menyatakan: ±1σ ≈ 68%, ±2σ ≈ 95%, dan ±3σ ≈ 99,7%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Skor Z dan aturan empiris",
+   "q": "Skor Z bernilai negatif (misalnya Z = −2) memiliki arti bahwa nilai data X tersebut berada...",
+   "o": [
+    [
+     "Dua simpangan baku di atas rata-rata",
+     "Nilai di atas rata-rata selalu memiliki skor Z bertanda positif."
+    ],
+    [
+     "Dua poin tepat di bawah rata-rata",
+     "Satuan skor Z adalah kelipatan simpangan baku σ, bukan poin mentah."
+    ],
+    [
+     "Dua simpangan baku di bawah rata-rata",
+     ""
+    ],
+    [
+     "Di luar jangkauan distribusi normal",
+     "Nilai Z = −2 masih berada tepat di batas rentang 95% data normal."
+    ]
+   ],
+   "a": "C",
+   "e": "Tanda negatif berarti di bawah μ, dan besar angka 2 berarti berjarak 2 simpangan baku (2σ)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Skor Z dan aturan empiris",
+   "q": "Jika rata-rata nilai suatu kelas adalah μ = 72 dan simpangan baku σ = 6, maka nilai X = 72 memiliki skor Z sebesar...",
+   "o": [
+    [
+     "1",
+     "Skor Z = 1 terjadi bila X = μ + σ = 78, bukan tepat di rata-rata."
+    ],
+    [
+     "0",
+     ""
+    ],
+    [
+     "72",
+     "Angka 72 adalah nilai mentah sebelum dikurangi μ dan dibagi σ."
+    ],
+    [
+     "12",
+     "Angka 12 adalah hasil pembagian X / σ = 72 / 6 tanpa mengurangkan rata-rata."
+    ]
+   ],
+   "a": "B",
+   "e": "Z = (72 − 72) / 6 = 0 / 6 = 0. Setiap nilai tepat di rata-rata selalu memiliki Z = 0."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Skor Z dan aturan empiris",
+   "q": "Jika sebuah data normal memiliki μ = 100 dan σ = 15, maka nilai X = 130 tepat berada pada Z = +2.",
+   "a": "B",
+   "e": "Z = (130 − 100) / 15 = 30 / 15 = +2."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Berat buah apel di kebun Malang berdistribusi normal dengan μ = 150 g dan σ = 10 g. Hitung skor Z untuk sebuah apel seberat X = 180 g.",
+   "a": {
+    "accepted": [
+     "3",
+     "+3"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "Z = (180 − 150) / 10 = 30 / 10 = +3."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Lama pengeringan gabah mengikuti distribusi normal dengan μ = 24 jam dan σ = 3 jam. Berapa jam waktu pengeringan yang tepat memiliki skor Z = −2?",
+   "a": {
+    "accepted": [
+     "18",
+     "18 jam"
+    ],
+    "numeric": 18,
+    "tolerance": 0.01
+   },
+   "e": "X = μ + Zσ = 24 + (−2)(3) = 24 − 6 = 18 jam."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Tinggi bibit padi berdistribusi normal dengan μ = 40 cm dan σ = 5 cm. Kira-kira berapa persen bibit yang tingginya di antara 30 cm dan 50 cm?",
+   "a": {
+    "accepted": [
+     "95",
+     "95%"
+    ],
+    "numeric": 95,
+    "tolerance": 0.01
+   },
+   "e": "30 sampai 50 cm adalah 40 ± 2(5), yaitu μ ± 2σ. Aturan empiris memberi 95%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Nilai ujian akhir berdistribusi normal dengan μ = 70 dan σ = 8. Dari 500 peserta ujian, perkirakan banyak peserta yang nilainya lebih dari 78 (Z > +1).",
+   "a": {
+    "accepted": [
+     "80",
+     "80 peserta",
+     "80 siswa"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Di luar μ ± 1σ ada 100% − 68% = 32%. Ekor atas saja (Z > +1) sebesar 32% / 2 = 16%. Jadi 16% × 500 = 80 peserta."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Isi botol sirup mengikuti distribusi normal dengan μ = 600 mL dan σ = 12 mL. Sekitar 99,7% botol memiliki isi pada rentang...",
+   "o": [
+    [
+     "588 mL sampai 612 mL",
+     "Ini rentang μ ± 1σ (600 ± 12) yang hanya memuat sekitar 68% botol."
+    ],
+    [
+     "576 mL sampai 624 mL",
+     "Ini rentang μ ± 2σ (600 ± 24) yang memuat sekitar 95% botol."
+    ],
+    [
+     "600 mL sampai 636 mL",
+     "Hanya mencakup sisi atas dari μ sampai μ + 3σ (49,85%), bukan dua sisi."
+    ],
+    [
+     "564 mL sampai 636 mL",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rentang 99,7% adalah μ ± 3σ = 600 ± 3(12) = 600 ± 36, yakni 564 mL sampai 636 mL."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Skor literasi siswa berdistribusi normal dengan μ = 64 dan σ = 7. Siswa yang berada di posisi Z = −1 memiliki nilai...",
+   "o": [
+    [
+     "57",
+     ""
+    ],
+    [
+     "71",
+     "Menambahkan 64 + 7 = 71, padahal skor Z = −1 berada di bawah rata-rata."
+    ],
+    [
+     "63",
+     "Hanya mengurangkan 64 − 1 tanpa mengalikan simpangan baku σ = 7."
+    ],
+    [
+     "50",
+     "Mengurangkan dua simpangan baku 64 − 14 = 50, itu untuk Z = −2."
+    ]
+   ],
+   "a": "A",
+   "e": "X = μ + Zσ = 64 + (−1)(7) = 57."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Berat bungkus gula pasir produksi pabrik berdistribusi normal dengan μ = 500 g dan σ = 10 g. Perkiraan persentase bungkus yang beratnya kurang dari 480 g (Z < −2) adalah...",
+   "o": [
+    [
+     "5%",
+     "Angka 5% adalah gabungan kedua ekor di luar ±2σ; soal hanya meminta ekor bawah."
+    ],
+    [
+     "2,5%",
+     ""
+    ],
+    [
+     "16%",
+     "Angka 16% adalah persentase ekor di bawah μ − 1σ (490 g)."
+    ],
+    [
+     "95%",
+     "Angka 95% adalah bagian tengah antara 480 g dan 520 g."
+    ]
+   ],
+   "a": "B",
+   "e": "Z = (480 − 500) / 10 = −2. Sisa di luar ±2σ adalah 5%; dibagi dua ekor simetris menjadi 2,5%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hitung skor Z, X, dan persentase empiris",
+   "q": "Tinggi badan peserta senam berdistribusi normal dengan μ = 162 cm dan σ = 6 cm. Persentase peserta yang tingginya antara 162 cm dan 168 cm adalah sekitar...",
+   "o": [
+    [
+     "68%",
+     "Angka 68% mencakup seluruh pita 156 sampai 168 cm (dua sisi); 162 ke 168 hanya sisi kanan."
+    ],
+    [
+     "16%",
+     "Angka 16% adalah ekor di atas 168 cm, bukan pita tengah kanan 162 sampai 168 cm."
+    ],
+    [
+     "34%",
+     ""
+    ],
+    [
+     "47,5%",
+     "Angka 47,5% adalah setengah pita ±2σ (162 sampai 174 cm), bukan ±1σ."
+    ]
+   ],
+   "a": "C",
+   "e": "Rentang 162 cm ke 168 cm adalah dari μ ke μ + 1σ, tepat setengah dari 68%, yakni 34%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Hasil tes bahasa Inggris Rina 85 di Kelas P (μ = 75, σ = 5), sedangkan tes Dito 90 di Kelas Q (μ = 80, σ = 10). Pernyataan perbandingan yang benar adalah...",
+   "o": [
+    [
+     "Posisi relatif Rina lebih tinggi (Z = +2) daripada Dito (Z = +1)",
+     ""
+    ],
+    [
+     "Posisi relatif Dito lebih tinggi karena nilai mentahnya 90 > 85",
+     "Nilai mentah belum memperhitungkan rata-rata dan sebaran tiap kelas."
+    ],
+    [
+     "Posisi keduanya setara karena sama-sama 10 poin di atas rata-rata",
+     "Jarak 10 poin di Kelas P setara 2σ, sedangkan di Kelas Q hanya setara 1σ."
+    ],
+    [
+     "Tidak bisa dibandingkan karena rata-rata kedua kelas berbeda",
+     "Skor Z justru dibuat khusus untuk membandingkan data dari kelompok yang μ dan σ-nya berbeda."
+    ]
+   ],
+   "a": "A",
+   "e": "Skor Z Rina = (85 − 75) / 5 = +2; skor Z Dito = (90 − 80) / 10 = +1. Maka Rina lebih unggul secara relatif."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Sebuah pabrik roti menyatakan \"68% roti kami berada di antara μ − 2σ dan μ + 2σ.\" Penilaian yang tepat atas klaim tersebut adalah...",
+   "o": [
+    [
+     "Benar; aturan empiris memang memasangkan 68% dengan dua simpangan baku",
+     "68% berpasangan dengan ±1σ, bukan ±2σ."
+    ],
+    [
+     "Keliru; rentang μ ± 2σ seharusnya memuat sekitar 99,7% produksi",
+     "99,7% berlaku untuk rentang yang lebih lebar yaitu μ ± 3σ."
+    ],
+    [
+     "Benar asalkan jumlah roti yang diproduksi tepat 100 buah",
+     "Kesalahannya terletak pada pasangan persen dan kelipatan σ, bukan jumlah roti."
+    ],
+    [
+     "Keliru; rentang μ ± 2σ seharusnya memuat sekitar 95% produksi, bukan 68%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Aturan empiris menetapkan μ ± 1σ = 68%, μ ± 2σ = 95%, dan μ ± 3σ = 99,7%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Sebuah toko online mencatat waktu pengiriman yang sangat miring ke kanan: mayoritas sampai 2 hari, namun beberapa paket ke luar pulau sampai 18 hari. Mengapa aturan empiris tidak akurat untuk data ini?",
+   "o": [
+    [
+     "Karena waktu pengiriman tidak boleh menggunakan satuan hari",
+     "Satuan waktu tidak memengaruhi berlakunya distribusi normal."
+    ],
+    [
+     "Karena sebaran data jauh dari kurva lonceng simetris",
+     ""
+    ],
+    [
+     "Karena rata-rata pengiriman tidak tepat nol",
+     "Distribusi normal berlaku untuk rata-rata μ berapa saja."
+    ],
+    [
+     "Karena pengiriman ke luar pulau selalu bernilai genap",
+     "Yang merusak aturan empiris adalah kemiringan dan nilai ekstrem, bukan genap atau ganjil."
+    ]
+   ],
+   "a": "B",
+   "e": "Aturan empiris 68% - 95% - 99,7% hanya sah untuk data yang mendekati distribusi normal simetris."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Dua siswa dibandingkan skor Z-nya: Andi memiliki Z = −1 dan Bima memiliki Z = −3 pada ujian masing-masing. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Nilai Bima berada di batas sangat rendah (tepi 99,7%) di kelasnya.",
+     ""
+    ],
+    [
+     "Nilai Andi berada lebih dekat ke rata-rata kelasnya daripada Bima.",
+     ""
+    ],
+    [
+     "Nilai Andi berada di atas rata-rata kelasnya.",
+     "Tanda negatif pada Z = −1 berarti tetap di bawah rata-rata."
+    ],
+    [
+     "Secara relatif, posisi Andi lebih tinggi daripada Bima karena −1 > −3.",
+     ""
+    ],
+    [
+     "Nilai Bima pasti lebih besar daripada nilai Andi.",
+     "Tanpa mengetahui μ dan σ tiap kelas, nilai mentah tidak dapat dipastikan; namun relatif Bima jauh lebih rendah."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pada skor Z, bilangan negatif yang lebih dekat ke nol (−1) berada lebih tinggi daripada yang jauh (−3)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Berat bersih kemasan keripik singkong UMKM berdistribusi normal dengan μ = 200 g dan σ = 5 g. Pilih semua pernyataan yang benar berdasarkan aturan empiris.",
+   "o": [
+    [
+     "Sekitar 16% kemasan beratnya melebihi 205 g.",
+     ""
+    ],
+    [
+     "Sekitar 95% kemasan berada antara 190 g dan 210 g.",
+     ""
+    ],
+    [
+     "Sekitar 68% kemasan berada antara 195 g dan 205 g.",
+     ""
+    ],
+    [
+     "Sekitar 5% kemasan beratnya kurang dari 190 g.",
+     "Angka 5% adalah jumlah kedua ekor (< 190 g dan > 210 g); kurang dari 190 g saja hanya 2,5%."
+    ],
+    [
+     "Sekitar 68% kemasan berada antara 190 g dan 210 g.",
+     "Rentang 190 sampai 210 g adalah μ ± 2σ yang memuat 95%, bukan 68%."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Dengan μ = 200 dan σ = 5: ±1σ = 195..205 (68%), ±2σ = 190..210 (95%), ekor atas > 205 = 16%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Kapan seorang analis data dapat membandingkan dua kelompok langsung memakai skor Z dan aturan empiris?",
+   "o": [
+    [
+     "Ketika kedua kelompok memiliki distribusi yang mendekati kurva lonceng simetris.",
+     ""
+    ],
+    [
+     "Ketika nilai rata-rata μ dan simpangan baku σ masing-masing kelompok diketahui.",
+     ""
+    ],
+    [
+     "Ketika data kedua kelompok berupa kategori warna tanpa urutan bilangan.",
+     "Data kategori warna tidak memiliki rata-rata μ maupun simpangan baku σ."
+    ],
+    [
+     "Ketika sebaran data kedua kelompok memiliki dua puncak terpisah jauh.",
+     "Data bimodal tidak mendekati distribusi normal sehingga aturan empiris meleset."
+    ],
+    [
+     "Ketika satuan pengukuran kedua kelompok berbeda namun keduanya berdistribusi normal.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Skor Z mensyaratkan data numerik dengan μ dan σ jelas; aturan empiris mensyaratkan bentuk mendekati lonceng simetris."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Jika suatu paket data memiliki μ = 50 dan σ = 10, maka tidak mungkin ada satupun data yang nilainya lebih besar dari 80 (Z = +3).",
+   "a": "S",
+   "e": "Rentang μ ± 3σ memuat sekitar 99,7% data, bukan 100%; masih ada sekitar 0,3% data di luar ±3σ (0,15% di atas 80)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Manajer gudang membandingkan daya tahan dua merek lampu berdistribusi normal: Merek A (μ = 1.000 jam, σ = 50 jam) dan Merek B (μ = 1.000 jam, σ = 100 jam). Diuji sampel masing-masing 1 lampu: A = 1.100 jam dan B = 1.100 jam. Pilih semua penilaian yang tepat.",
+   "o": [
+    [
+     "Persentase lampu sejenis A yang bertahan di atas 1.100 jam hanya sekitar 2,5%.",
+     ""
+    ],
+    [
+     "Lampu A jauh lebih menonjol dibandingkan populasinya sendiri daripada lampu B.",
+     ""
+    ],
+    [
+     "Kedua lampu punya skor Z sama karena nilai jamnya sama-sama 1.100.",
+     "Nilai mentah sama, tetapi σ berbeda sehingga skor Z keduanya tidak sama."
+    ],
+    [
+     "Persentase lampu sejenis B yang bertahan di atas 1.100 jam hanya sekitar 2,5%.",
+     "Lampu B di Z = +1, sehingga ekor di atasnya sekitar 16%, bukan 2,5%."
+    ],
+    [
+     "Skor Z lampu A adalah +2, sedangkan lampu B adalah +1.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Rata-rata sama (1.000 jam), tetapi σ kecil pada A membuat +100 jam bernilai Z = +2 (ekor 2,5%), sedangkan pada B hanya Z = +1 (ekor 16%)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Dalam seleksi beasiswa, Tono mendapat nilai matematika 76 di sekolah A (μ = 64, σ = 6) dan Yuli mendapat nilai 88 di sekolah B (μ = 78, σ = 10). Panitia awalnya ingin langsung memilih Yuli karena 88 > 76. Nilailah keputusan awal panitia itu.",
+   "a": {
+    "model_answer": "Keputusan awal panitia keliru karena hanya membandingkan nilai mentah lintas sekolah yang memiliki rata-rata dan sebaran berbeda. Untuk membandingkan secara adil, nilai keduanya harus diubah ke skor Z. Skor Z Tono = (76 − 64) / 6 = 12 / 6 = +2, sedangkan skor Z Yuli = (88 − 78) / 10 = 10 / 10 = +1. Artinya secara relatif terhadap teman sekolahnya masing-masing, posisi Tono jauh lebih menonjol (berada di luar 95% tengah) dibandingkan Yuli (masih di batas 68% tengah).",
+    "rubric": [
+     "Menyatakan keputusan awal panitia keliru karena membandingkan nilai mentah lintas sekolah.",
+     "Menghitung skor Z Tono = (76 − 64) / 6 = +2 dengan benar.",
+     "Menghitung skor Z Yuli = (88 − 78) / 10 = +1 dengan benar.",
+     "Menyimpulkan bahwa posisi relatif Tono lebih unggul dibandingkan Yuli."
+    ]
+   },
+   "e": "Uraian Topik III: menghindari kesalahan perbandingan nilai mentah tanpa σ."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Sebuah usaha pengemasan kopi menimbang 400 bungkus kopi dan memperoleh distribusi mendekati normal dengan μ = 250 g dan σ = 5 g. Kepala produksi berkata: \"Sekitar 68% bungkus beratnya antara 240 g sampai 260 g.\" Evaluasi klaim itu dan hitung perkiraan banyak bungkus di bawah 240 g.",
+   "a": {
+    "model_answer": "Klaim kepala produksi keliru karena mencampuradukkan pasangan aturan empiris. Rentang 240 g sampai 260 g adalah 250 ± 2(5), yaitu μ ± 2σ, yang seharusnya memuat sekitar 95% bungkus (380 bungkus), bukan 68% (68% berlaku untuk 245 g sampai 255 g). Untuk berat di bawah 240 g (Z < −2), tersisa 100% − 95% = 5% di kedua ekor simetris. Ekor bawah saja adalah 5% / 2 = 2,5%, yaitu 2,5% × 400 = 10 bungkus.",
+    "rubric": [
+     "Menyatakan klaim kepala produksi keliru.",
+     "Mengidentifikasi bahwa 240 g sampai 260 g adalah μ ± 2σ sehingga persentasenya 95%, bukan 68%.",
+     "Menjelaskan sisa dua ekor 5% dan membagi dua menjadi 2,5% untuk ekor bawah.",
+     "Menghitung banyak bungkus di bawah 240 g = 2,5% × 400 = 10 bungkus."
+    ]
+   },
+   "e": "Uraian Topik III: mengoreksi salah paham 68% vs 95% dan menghitung ekor normal."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Perbandingan skor Z dan batas aturan empiris",
+   "q": "Rancanglah standar batas kontrol kualitas untuk pabrik botol air minum berdistribusi normal dengan rata-rata μ = 600 mL dan simpangan baku σ = 4 mL. Tentukan batas \"normal baik\" (95%), batas \"peringatan\" (di luar 95% namun masih dalam 99,7%), dan batas \"tolak\" (di luar 99,7%), lalu jelaskan perkiraan jumlah botol ditolak dari 1.000 botol.",
+   "a": {
+    "model_answer": "Batas normal baik (μ ± 2σ = 95%): 600 ± 2(4) = 592 mL sampai 608 mL. Batas peringatan (antara ±2σ dan ±3σ): 588 mL sampai kurang dari 592 mL, atau lebih dari 608 mL sampai 612 mL (mencakup 99,7% − 95% = 4,7% atau sekitar 47 botol dari 1.000). Batas tolak (di luar μ ± 3σ): kurang dari 588 mL atau lebih dari 612 mL. Jumlah botol yang diperkirakan ditolak adalah 100% − 99,7% = 0,3% dari 1.000 botol, yakni sekitar 3 botol.",
+    "rubric": [
+     "Menentukan batas normal baik (μ ± 2σ) = 592 mL sampai 608 mL.",
+     "Menentukan batas peringatan di rentang 588–592 mL dan 608–612 mL.",
+     "Menentukan batas tolak (< 588 mL atau > 612 mL).",
+     "Menghitung perkiraan botol ditolak = 0,3% × 1.000 = 3 botol."
+    ]
+   },
+   "e": "Uraian C6 Topik III: merancang batas mutu industri berbasis aturan empiris."
+  }
+ ]
+}

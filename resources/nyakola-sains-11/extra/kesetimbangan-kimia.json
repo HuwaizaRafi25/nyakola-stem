@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita perlu memahami mol, molaritas, dan laju dulu?",
+     "p": [
+      "Kesetimbangan kimia membandingkan seberapa cepat kepekatan zat berubah. Jumlah partikel dinyatakan dengan mol (n), kepekatan dalam ruang dinyatakan dengan molaritas (M = n/V), dan kecepatan perubahan dinyatakan dengan laju (v = ΔM/Δt).",
+      "Tanpa membagi mol dengan volume wadah, dua tabung dengan jumlah partikel sama tetapi ukuran berbeda akan terlihat sama pekat padahal tumbukannya sangat berbeda."
+     ]
+    },
+    {
+     "h": "Mengapa botol tertutup bisa mencapai setimbang sedangkan wadah terbuka tidak?",
+     "p": [
+      "Di wadah terbuka, produk berbentuk gas atau uap bebas keluar sehingga tidak bisa bereaksi balik. Akibatnya reaksi terus berjalan satu arah hingga pereaksi habis.",
+      "Di wadah tertutup, molekul produk tertahan dan bisa bertumbukan kembali membentuk reaktan. Dari situlah kesetimbangan dua arah muncul."
+     ]
+    },
+    {
+     "h": "Mengapa kesetimbangan disebut dinamis?",
+     "p": [
+      "Dari luar, warna, tinggi cairan, dan tekanan tampak diam sehingga banyak orang mengira reaksi telah berhenti. Pada tingkat partikel, molekul reaktan tetap berubah menjadi produk dan molekul produk tetap kembali menjadi reaktan.",
+      "Keadaan tampak diam semata-mata karena laju perubahan maju sama persis dengan laju perubahan balik (> 0)."
+     ]
+    },
+    {
+     "h": "Mengapa konsentrasi reaktan dan produk tidak harus sama saat setimbang?",
+     "p": [
+      "Syarat kesetimbangan adalah kesamaan laju, bukan kesamaan jumlah atau konsentrasi. Reaksi maju dan balik punya kecenderungan berbeda sehingga perbandingan akhir keduanya sering timpang.",
+      "Sebagian reaksi berhenti dengan banyak produk dan sedikit reaktan, sebagian lain justru sebaliknya, tetapi semuanya tetap sah disebut setimbang dinamis."
+     ]
+    },
+    {
+     "h": "Mengapa kebetulan [R] = [P] pada satu saat belum menjamin setimbang?",
+     "p": [
+      "Saat reaksi baru berjalan dari reaktan murni menuju produk yang banyak, grafik [R] turun dan [P] naik sehingga bisa saja berpotongan di tengah jalan.",
+      "Bila pada titik potong itu laju maju masih lebih besar daripada laju balik, [R] akan terus turun dan [P] terus naik. Selalu cek laju atau kestabilan terhadap waktu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebanyak 1,5 mol gas X berada di dalam wadah tertutup bervolume 3 L. Berapa molaritasnya?",
+     "steps": [
+      "Gunakan rumus molaritas M = n / V.",
+      "M = 1,5 mol / 3 L.",
+      "M = 0,5 M."
+     ],
+     "ans": "0,5 M"
+    },
+    {
+     "q": "Konsentrasi produk naik dari 0,2 M menjadi 0,8 M dalam waktu 12 detik. Berapa laju rata-ratanya?",
+     "steps": [
+      "v = Δ[produk] / Δt.",
+      "v = (0,8 − 0,2) / 12 = 0,6 / 12.",
+      "v = 0,05 M/s."
+     ],
+     "ans": "0,05 M/s"
+    },
+    {
+     "q": "Dalam wadah 2 L reaksi A ⇌ B dimulai dari 1,0 mol A dan 0,0 mol B. Saat setimbang tersisa 0,3 mol A. Berapa [B] saat setimbang?",
+     "steps": [
+      "A yang bereaksi = 1,0 − 0,3 = 0,7 mol.",
+      "Karena koefisien A : B = 1 : 1, terbentuk 0,7 mol B.",
+      "[B] = 0,7 mol / 2 L = 0,35 M."
+     ],
+     "ans": "0,35 M"
+    }
+   ],
+   "life": "Botol air mineral tertutup di bawah terik matahari dan botol minuman bersoda di meja makan adalah contoh nyata kesetimbangan dinamis. Selama tutup rapat, uap air menguap dan mengembun sama cepat, serta gas CO₂ larut dan lepas sama cepat. Begitu tutup dibuka, sistem menjadi terbuka dan minuman bersoda lama-kelamaan menjadi hambar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa perbandingan konsentrasi saat setimbang selalu sama pada suhu tetap?",
+     "p": [
+      "Pada kesetimbangan, laju maju sama dengan laju balik. Jika kedua laju bergantung pada konsentrasi berpangkat koefisien, maka perbandingan [produk] terhadap [reaktan] menghasilkan satu bilangan tetap yang disebut Kc.",
+      "Walaupun jumlah mol awalnya diubah-ubah di wadah berbeda, asalkan suhunya sama, sistem akan bergeser sampai perbandingan itu kembali ke nilai Kc yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa padatan (s) dan cairan murni (l) tidak masuk rumus Kc?",
+     "p": [
+      "Konsentrasi suatu zat adalah mol dibagi volumenya sendiri. Pada padatan murni seperti batu kapur atau cairan murni seperti air pelarut, menggandakan massa akan menggandakan volumenya pula sehingga kerapatan molarnya nyaris tetap.",
+      "Karena nilainya tetap selama masih ada di wadah, ahli kimia menggabungkannya ke dalam tetapan Kc dan menulisnya sebagai angka 1 di ekspresi."
+     ]
+    },
+    {
+     "h": "Mengapa larutan (aq) tetap masuk rumus Kc?",
+     "p": [
+      "Zat terlarut seperti ion Fe³⁺ atau SCN⁻ tersebar bebas dalam volume air yang bisa berubah atau dapat ditambah jumlah molnya tanpa menambah volume larutan secara berarti.",
+      "Oleh sebab itu kepekatan (molaritas) zat berfase (aq) ikut berubah dan wajib muncul pada rumus Kc maupun Qc."
+     ]
+    },
+    {
+     "h": "Mengapa perlu membedakan Qc dan Kc?",
+     "p": [
+      "Kc hanya berlaku saat reaksi sudah benar-benar setimbang. Ketika kita mencampur zat secara sembarang, kita belum tahu apakah campuran itu setimbang atau tidak.",
+      "Hasil bagi Qc memakai rumus yang sama tetapi dengan konsentrasi saat ini. Membandingkan Qc dengan Kc memberi arah pergeseran secara pasti."
+     ]
+    },
+    {
+     "h": "Mengapa besar kecilnya Kc tidak menentukan cepatnya reaksi?",
+     "p": [
+      "Kc adalah ukuran termodinamika yang memberi tahu seberapa banyak produk dibanding reaktan saat sudah setimbang. Laju reaksi adalah urusan kinetika yang bergantung pada energi aktivasi.",
+      "Sebuah reaksi bisa memiliki Kc sangat besar tetapi berlangsung amat lambat tanpa katalis atau pemanasan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Reaksi A(g) + B(g) ⇌ 2C(g) setimbang dalam wadah 1 L dengan 0,5 mol A, 0,5 mol B, dan 1,5 mol C. Berapa Kc?",
+     "steps": [
+      "Molaritas sama dengan mol karena V = 1 L: [A]=0,5, [B]=0,5, [C]=1,5 M.",
+      "Kc = [C]² / ([A][B]) = 1,5² / (0,5 × 0,5).",
+      "Kc = 2,25 / 0,25 = 9."
+     ],
+     "ans": "9"
+    },
+    {
+     "q": "Reaksi 2X(g) ⇌ Y(g) memiliki Kc = 3. Dalam wadah 2 L ada 2 mol X dan 6 mol Y. Ke mana reaksi berjalan?",
+     "steps": [
+      "[X] = 2/2 = 1 M dan [Y] = 6/2 = 3 M.",
+      "Qc = [Y] / [X]² = 3 / 1² = 3.",
+      "Karena Qc = Kc (3 = 3), reaksi sudah setimbang."
+     ],
+     "ans": "sudah setimbang"
+    },
+    {
+     "q": "Reaksi MgCO₃(s) ⇌ MgO(s) + CO₂(g) punya Kc = 0,4 di wadah 5 L. Di dalamnya ada 3 mol MgCO₃(s), 2 mol MgO(s), dan 1 mol CO₂(g). Tentukan arah reaksi.",
+     "steps": [
+      "Padatan (s) diabaikan, jadi Qc = [CO₂].",
+      "[CO₂] = 1 mol / 5 L = 0,2 M.",
+      "Qc (0,2) < Kc (0,4), reaksi bergerak ke kanan."
+     ],
+     "ans": "ke kanan"
+    }
+   ],
+   "life": "Pada pembakaran batu kapur di daerah perbukitan kapur Indonesia, para perajin menyusun tungku dengan sirkulasi udara agar gas CO₂ terus terbawa keluar. Hal itu menjaga nilai Qc = [CO₂] selalu lebih rendah daripada Kc sehingga batu kapur terus terurai menjadi kapur tohor yang dibutuhkan untuk bangunan dan pertanian."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa sistem melawan gangguan menurut asas Le Chatelier?",
+     "p": [
+      "Ketika konsentrasi, volume, atau suhu diganggu, keseimbangan laju maju dan balik terputus. Sisi yang dipercepat akan berjalan lebih dominan hingga kedua laju kembali sama.",
+      "Karena itu hasil akhirnya selalu tampak mengurangi gangguan awal, meski biasanya tidak menghapus gangguan itu secara penuh."
+     ]
+    },
+    {
+     "h": "Mengapa tekanan hanya menggeser reaksi gas bila Δn_g tidak nol?",
+     "p": [
+      "Memperkecil volume menaikkan konsentrasi semua gas dengan faktor yang sama. Jika jumlah koefisien gas kiri dan kanan sama, faktor itu saling menghapus di pembilang dan penyebut Qc.",
+      "Bila koefisien gas kiri lebih besar daripada kanan, kenaikan tekanan menggeser reaksi ke kanan untuk mengurangi jumlah partikel gas."
+     ]
+    },
+    {
+     "h": "Mengapa suhu adalah satu-satunya faktor yang mengubah Kc?",
+     "p": [
+      "Perubahan konsentrasi dan tekanan hanya mengubah nilai Qc sesaat, sedangkan perbandingan saat setimbang (Kc) tetap kembali ke angka semula selama suhunya tidak diubah.",
+      "Suhu mengubah energi kinetik dan faktor tetapan laju maju serta balik secara tidak sama (sesuai tanda ΔH), sehingga nilai Kc sendiri ikut berubah."
+     ]
+    },
+    {
+     "h": "Mengapa katalis tidak mengubah rendemen setimbang?",
+     "p": [
+      "Katalis membuka jalur reaksi berenergi aktivasi lebih rendah sehingga tumbukan efektif menjadi lebih sering. Namun penurunan bukit energi itu sama besar dilihat dari kiri maupun dari kanan.",
+      "Kedua laju dipercepat dengan kelipatan sama, sehingga waktu menuju setimbang makin singkat tanpa menggeser titik setimbang maupun mengubah Kc."
+     ]
+    },
+    {
+     "h": "Mengapa gas inert berakibat beda pada volume tetap dan tekanan tetap?",
+     "p": [
+      "Pada volume tetap, menambahkan gas mulia menaikkan tekanan total tetapi jarak dan molaritas tiap gas pereaksi tidak berubah, sehingga Qc tetap sama dengan Kc.",
+      "Pada tekanan total tetap, piston harus naik agar tekanan terjaga. Volume membesar menurunkan molaritas semua pereaksi, sehingga reaksi bergeser ke sisi mol gas lebih banyak."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Reaksi 2NO(g) + O₂(g) ⇌ 2NO₂(g) bersifat eksoterm (ΔH = −114 kJ). Ke mana gesernya jika volume diperkecil?",
+     "steps": [
+      "Hitung koefisien gas: kiri 2 + 1 = 3, kanan 2 (Δn_g = −1).",
+      "Volume diperkecil menaikkan tekanan.",
+      "Geser ke sisi mol gas lebih kecil, yaitu ke kanan."
+     ],
+     "ans": "ke kanan"
+    },
+    {
+     "q": "Reaksi A(g) ⇌ 2B(g) memiliki ΔH = +60 kJ (endoterm). Ke mana gesernya jika suhu diturunkan?",
+     "steps": [
+      "Arah maju menyerap kalor (endoterm), arah balik melepas kalor (eksoterm).",
+      "Penurunan suhu menggeser ke arah yang melepas kalor.",
+      "Reaksi bergeser ke kiri dan nilai Kc turun."
+     ],
+     "ans": "ke kiri"
+    },
+    {
+     "q": "Pada model latihan Haber-Bosch, setelan P = 300 atm (+19%), T = 450 °C (0%), katalis Fe standar (0%), dan keluarkan NH₃ (+12%). Berapa rendemen NH₃ dan biaya operasinya?",
+     "steps": [
+      "Rendemen = 36 + 19 + 0 + 0 + 12 = 67%.",
+      "Biaya = 36 (P) + 20 (T) + 14 (katalis) + 16 (umpan).",
+      "Biaya = 86 satuan."
+     ],
+     "ans": "67% dan biaya 86"
+    }
+   ],
+   "life": "Industri pupuk urea di Indonesia (seperti di Gresik, Bontang, dan Palembang) mengandalkan reaksi Haber-Bosch untuk menghasilkan amonia dari gas nitrogen dan hidrogen. Mereka memakai kompromi tekanan tinggi, suhu sedang, katalis besi, dan pemisahan produk amonia cair agar produksi harian cepat, aman, dan hemat energi."
+  }
+ ]
+}

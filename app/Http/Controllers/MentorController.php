@@ -2,16 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AssessmentAttempt;
 use App\Models\Chapter;
 use App\Models\DiagnosticQuestion;
 use App\Models\ForumThread;
 use App\Models\Module;
-use App\Models\QuestionItem;
 use App\Models\User;
 use App\Models\UserModuleProgress;
-use App\Models\UserQuestionAttempt;
+use App\Services\ClassInsights;
 use App\Services\NyakolaSystemService;
+use App\Support\StaffLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -20,72 +19,26 @@ use Illuminate\Support\Str;
 
 class MentorController extends Controller
 {
-    public function dashboard()
+    public function dashboard(Request $request, ClassInsights $insights)
     {
         /** @var User $user */
         $user = Auth::user();
 
-        // Separate mentor's active/pending authored modules on top, published catalog references, and coming_soon roadmap
-        $allVisibleModules = Module::withCount(['chapters', 'diagnosticQuestions', 'questionItems'])
-            ->where(function ($q) use ($user) {
-                $q->where('author_id', $user->id)
-                    ->orWhere('status', 'published');
-                if ($user->isAdmin()) {
-                    $q->orWhere('status', 'pending_review');
-                }
-            })
-            ->orderByRaw("CASE WHEN status = 'pending_review' THEN 0 WHEN status = 'draft' THEN 1 WHEN status = 'published' THEN 2 ELSE 3 END")
-            ->orderByDesc('created_at')
+        // Hanya modul yang disusun akun ini, juga untuk admin. Modul lain dibuka lewat Katalog atau Panel admin.
+        $myModules = Module::withCount('chapters')
+            ->where('author_id', $user->id)
+            ->orderByRaw("CASE status WHEN 'draft' THEN 0 WHEN 'pending_review' THEN 1 WHEN 'published' THEN 2 ELSE 3 END")
+            ->orderByDesc('updated_at')
             ->get();
+        $scope = $this->insightScope($request, $user);
 
-        $myModules = $allVisibleModules->where('status', '!=', 'coming_soon')->values();
-        $roadmapModules = $allVisibleModules->where('status', 'coming_soon')->values();
-
-        // Mentor hanya melihat siswa dan jawaban di modul yang ia susun; admin melihat semua modul.
-        $scopeIds = $user->isAdmin() ? null : Module::where('author_id', $user->id)->pluck('id');
-
+        // Nama siswa hanya tampil untuk modul yang ia susun (Kebijakan privasi); admin melihat semua modul.
         $recentProgress = UserModuleProgress::with(['user:id,name', 'module:id,code'])
             ->whereHas('user', fn ($q) => $q->where('role', 'student'))
-            ->when($scopeIds !== null, fn ($q) => $q->whereIn('module_id', $scopeIds))
+            ->when(! $user->isAdmin(), fn ($q) => $q->whereIn('module_id', $myModules->pluck('id')))
             ->latest('updated_at')
             ->take(12)
             ->get();
-
-        // Hanya jawaban siswa, supaya pratinjau staf tidak mengotori data kelas.
-        $attempts = UserQuestionAttempt::with(['module:id,code,title'])
-            ->whereHas('user', fn ($q) => $q->where('role', 'student'))
-            ->when($scopeIds !== null, fn ($q) => $q->whereIn('module_id', $scopeIds))
-            ->get(['id', 'user_id', 'module_id', 'cbm_quadrant', 'misconception_tag', 'misconception_title']);
-
-        $quadrants = [
-            'mastery' => $attempts->where('cbm_quadrant', 'mastery')->count(),
-            'lucky_guess' => $attempts->where('cbm_quadrant', 'lucky_guess')->count(),
-            'knowledge_gap' => $attempts->where('cbm_quadrant', 'knowledge_gap')->count(),
-            'critical_misconception' => $attempts->where('cbm_quadrant', 'critical_misconception')->count(),
-        ];
-
-        $misconceptionHeatmap = $attempts
-            ->whereNotNull('misconception_tag')
-            ->groupBy('misconception_tag')
-            ->map(function ($group) {
-                $first = $group->first();
-
-                return [
-                    'tag' => $first->misconception_tag,
-                    'title' => $first->misconception_title,
-                    'module_code' => $first->module->code ?? '-',
-                    'module_title' => $first->module->title ?? 'Modul',
-                    'total' => $group->count(),
-                    'critical' => $group->where('cbm_quadrant', 'critical_misconception')->count(),
-                ];
-            })
-            ->sortByDesc('total')
-            ->values();
-
-        [$examByModule, $trickyItems, $assessQuadrants] = $this->assessmentInsights($scopeIds);
-        foreach ($assessQuadrants as $q => $n) {
-            $quadrants[$q] = ($quadrants[$q] ?? 0) + $n;
-        }
 
         // Pertanyaan Balai Karsa yang belum diperiksa mentor, dari yang paling lama menunggu.
         $threadsToCheck = ForumThread::with(['user:id,name', 'module:id,code'])
@@ -94,70 +47,33 @@ class MentorController extends Controller
             ->oldest()
             ->take(6)
             ->get();
-        $threadsToCheckCount = ForumThread::needsMentorCheck()->count();
 
-        return view('mentor.dashboard', compact(
-            'user',
-            'myModules',
-            'roadmapModules',
-            'recentProgress',
-            'quadrants',
-            'misconceptionHeatmap',
-            'examByModule',
-            'trickyItems',
-            'threadsToCheck',
-            'threadsToCheckCount'
-        ));
+        return view('mentor.dashboard', [
+            'user' => $user,
+            'myModules' => $myModules,
+            'recentProgress' => $recentProgress,
+            'insights' => $insights->forAuthor($scope === 'saya' ? $user->id : null)->summary(),
+            'scope' => $scope,
+            'threadsToCheck' => $threadsToCheck,
+            'threadsToCheckCount' => ForumThread::needsMentorCheck()->count(),
+        ]);
     }
 
     /**
-     * Ringkasan Ujian Ketuntasan per modul dan soal yang paling sering membuat siswa yakin tapi keliru.
-     * Hanya data siswa; pratinjau staf tidak ikut.
-     *
-     * @return array{0: \Illuminate\Support\Collection, 1: \Illuminate\Support\Collection, 2: array<string,int>}
+     * Cakupan angka kelas: "saya" atau "semua". Tanpa pilihan, mentor yang sudah punya modul terbit melihat modulnya sendiri.
      */
-    private function assessmentInsights(?\Illuminate\Support\Collection $scopeIds = null): array
+    private function insightScope(Request $request, User $user): string
     {
-        $attempts = AssessmentAttempt::with('module:id,code,title,slug')
-            ->where('status', 'submitted')
-            ->whereHas('user', fn ($q) => $q->where('role', 'student'))
-            ->when($scopeIds !== null, fn ($q) => $q->whereIn('module_id', $scopeIds))
-            ->latest('submitted_at')
-            ->take(3000)
-            ->get(['id', 'user_id', 'module_id', 'kind', 'score', 'result_json', 'submitted_at']);
+        $asked = $request->query('cakupan');
 
-        $examByModule = $attempts->where('kind', 'mastery')->groupBy('module_id')->map(fn ($g) => [
-            'module' => $g->first()->module,
-            'attempts' => $g->count(),
-            'students' => $g->pluck('user_id')->unique()->count(),
-            'passed' => $g->filter(fn ($a) => (bool) ($a->result_json['passed'] ?? false))->pluck('user_id')->unique()->count(),
-            'avg' => (int) round((float) $g->avg('score')),
-        ])->sortByDesc('attempts')->values();
+        return in_array($asked, ['saya', 'semua'], true) ? $asked
+            : (Module::where('author_id', $user->id)->where('status', 'published')->exists() ? 'saya' : 'semua');
+    }
 
-        $stats = [];
-        $quadrants = ['mastery' => 0, 'lucky_guess' => 0, 'knowledge_gap' => 0, 'critical_misconception' => 0];
-        foreach ($attempts as $a) {
-            foreach (($a->result_json['items'] ?? []) as $row) {
-                if (! isset($row['id']) || ($row['correct'] ?? null) === null) {
-                    continue;
-                }
-                $id = (int) $row['id'];
-                $stats[$id] ??= ['n' => 0, 'wrong' => 0, 'critical' => 0];
-                $stats[$id]['n']++;
-                $stats[$id]['wrong'] += $row['correct'] ? 0 : 1;
-                $stats[$id]['critical'] += ($row['quadrant'] ?? null) === 'critical_misconception' ? 1 : 0;
-                if (isset($quadrants[$row['quadrant'] ?? ''])) {
-                    $quadrants[$row['quadrant']]++;
-                }
-            }
-        }
-        $top = collect($stats)->filter(fn ($s) => $s['wrong'] > 0)
-            ->sortByDesc(fn ($s) => [$s['critical'], $s['wrong'] / $s['n']])
-            ->take(8);
-        $items = QuestionItem::with('module:id,code')->whereIn('id', $top->keys())->get()->keyBy('id');
-        $trickyItems = $top->map(fn ($s, $id) => isset($items[$id]) ? $s + ['item' => $items[$id]] : null)->filter()->values();
-
-        return [$examByModule, $trickyItems, $quadrants];
+    /** Pengelompok internal dari kalimat miskonsepsi; tidak pernah ditampilkan ke layar. */
+    private function misconceptionTag(string $title): string
+    {
+        return substr(strtoupper(Str::slug($title, '_')), 0, 60) ?: 'CONCEPT_REVIEW';
     }
 
     protected function authorizeModuleOwnership(Module $module): void
@@ -166,6 +82,9 @@ class MentorController extends Controller
         $user = Auth::user();
         if (! $user || (! $user->isAdmin() && $module->author_id !== $user->id)) {
             abort(403, 'Kamu hanya bisa mengelola modul yang kamu susun sendiri.');
+        }
+        if (! request()->isMethod('GET') && ($why = $module->editBlock($user))) {
+            abort(403, $why);
         }
     }
 
@@ -179,50 +98,58 @@ class MentorController extends Controller
         return $str;
     }
 
-    public function exportCbmCsv()
+    /** Baris CSV sama persis dengan jawaban yang dihitung di kartu Ruang mentor (ClassInsights). */
+    public function exportCbmCsv(Request $request, ClassInsights $insights)
     {
-        $headers = [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="nyakola-rekap-cbm-' . now()->format('Ymd') . '.csv"',
-        ];
-
+        /** @var User $user */
         $user = Auth::user();
-        $scopeIds = $user->isAdmin() ? null : Module::where('author_id', $user->id)->pluck('id');
+        $scope = $this->insightScope($request, $user);
+        $insights = $insights->forAuthor($scope === 'saya' ? $user->id : null);
 
-        $callback = function () use ($scopeIds): void {
+        $callback = function () use ($insights, $user): void {
             $out = fopen('php://output', 'w');
             fwrite($out, "\xEF\xBB\xBF");
-            fputcsv($out, ['Tanggal', 'Pelajar', 'Institusi', 'Modul', 'Fase', 'Benar', 'Keyakinan', 'Kuadran keyakinan', 'Tag miskonsepsi', 'Catatan']);
+            $put = fn (array $cells) => fputcsv($out, $cells, ',', '"', '');
+            $put(['Tanggal', 'Pelajar', 'Institusi', 'Modul', 'Sumber', 'Benar', 'Seberapa yakin', 'Hasil', 'Konsep', 'Catatan']);
 
-            $cursor = UserQuestionAttempt::with(['user:id,name,institution', 'module:id,code'])
-                ->whereHas('user', fn ($q) => $q->where('role', 'student'))
-                ->when($scopeIds !== null, fn ($q) => $q->whereIn('module_id', $scopeIds))
-                ->latest()
-                ->cursor();
-
-            foreach ($cursor as $a) {
-                fputcsv($out, [
-                    $a->created_at?->format('Y-m-d H:i') ?? '-',
-                    $this->sanitizeCsvCell($a->user->name ?? '-'),
-                    $this->sanitizeCsvCell($a->user->institution ?? '-'),
-                    $this->sanitizeCsvCell($a->module->code ?? '-'),
-                    $a->phase,
-                    $a->is_correct ? 'Ya' : 'Tidak',
-                    $a->confidence_level,
-                    $a->cbm_quadrant,
-                    $this->sanitizeCsvCell($a->misconception_tag ?? '-'),
-                    $this->sanitizeCsvCell($a->misconception_title ?? '-'),
+            $confidence = ['low' => 'Masih ragu', 'medium' => 'Cukup yakin', 'high' => 'Sangat yakin'];
+            $quadrant = ['mastery' => 'Benar dan yakin', 'lucky_guess' => 'Benar tapi ragu', 'knowledge_gap' => 'Salah dan ragu', 'critical_misconception' => 'Yakin tapi keliru'];
+            foreach ($insights->rows() as $row) {
+                $named = $user->isAdmin() || $row['module']->author_id === $user->id;
+                $put([
+                    $row['at']?->format('Y-m-d H:i') ?? '-',
+                    $named ? $this->sanitizeCsvCell($row['user']->name) : $this->pseudonym($row['user']->id),
+                    $named ? $this->sanitizeCsvCell($row['user']->institution) : '-',
+                    $this->sanitizeCsvCell($row['module']->code),
+                    $row['phase'],
+                    $row['correct'] ? 'Ya' : 'Tidak',
+                    $confidence[$row['confidence']] ?? $row['confidence'],
+                    $quadrant[$row['quadrant']] ?? $row['quadrant'],
+                    $this->sanitizeCsvCell(StaffLabel::concept($row['tag'])),
+                    $this->sanitizeCsvCell($row['title']),
                 ]);
             }
             fclose($out);
         };
 
-        return response()->stream($callback, 200, $headers);
+        return response()->stream($callback, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="nyakola-rekap-jawaban-'.($scope === 'saya' ? 'modul-saya' : 'semua-modul').'-'.now()->format('Ymd').'.csv"',
+        ]);
+    }
+
+    /** Kode tetap per siswa, supaya jawabannya bisa dikelompokkan tanpa membuka identitasnya. */
+    private function pseudonym(int $userId): string
+    {
+        return 'Siswa '.strtoupper(substr(hash_hmac('sha256', 'siswa:'.$userId, (string) config('app.key')), 0, 8));
     }
 
     public function manageModule(Module $module)
     {
         $this->authorizeModuleOwnership($module);
+        if ($why = $module->editBlock(Auth::user())) {
+            return redirect()->route('mentor.studio.show', $module)->with('status', $why);
+        }
         $module->load([
             'chapters' => fn ($q) => $q->orderBy('order_index'),
             'diagnosticQuestions' => fn ($q) => $q->orderBy('order_index'),
@@ -333,18 +260,18 @@ class MentorController extends Controller
             'option_c' => ['required', 'string'],
             'option_d' => ['required', 'string'],
             'correct_option' => ['required', 'in:A,B,C,D'],
-            'misconception_tag' => ['required', 'string', 'max:60'],
             'misconception_title' => ['required', 'string', 'max:180'],
             'scientific_explanation' => ['required', 'string'],
         ]);
 
+        $tag = $this->misconceptionTag($data['misconception_title']);
         $options = [];
         foreach (['A' => $data['option_a'], 'B' => $data['option_b'], 'C' => $data['option_c'], 'D' => $data['option_d']] as $key => $text) {
             $isCorrect = $key === $data['correct_option'];
             $options[] = [
                 'key' => $key,
                 'text' => $text,
-                'misconception_tag' => $isCorrect ? null : strtoupper(Str::slug($data['misconception_tag'], '_')),
+                'misconception_tag' => $isCorrect ? null : $tag,
                 'misconception_title' => $isCorrect ? null : $data['misconception_title'],
             ];
         }
@@ -361,12 +288,12 @@ class MentorController extends Controller
         NyakolaSystemService::logActivity(
             Auth::user(),
             'question.created',
-            "Menambahkan soal diagnostik CBM baru pada modul {$module->code}.",
+            "Menambahkan soal baru pada modul {$module->code}.",
             'DiagnosticQuestion',
             $question->id
         );
 
-        return back()->with('status', 'Soal diagnostik CBM beserta tag miskonsepsi berhasil disimpan.');
+        return back()->with('status', 'Soal beserta miskonsepsinya tersimpan.');
     }
 
     public function updateQuestion(Request $request, DiagnosticQuestion $question)
@@ -381,34 +308,26 @@ class MentorController extends Controller
             'option_c' => ['required', 'string'],
             'option_d' => ['required', 'string'],
             'correct_option' => ['required', 'in:A,B,C,D'],
-            'misconception_tag' => ['nullable', 'string', 'max:60'],
-            'misconception_title' => ['nullable', 'string', 'max:180'],
-            'option_tags' => ['nullable', 'array'],
-            'option_tags.*' => ['nullable', 'string', 'max:60'],
             'option_titles' => ['nullable', 'array'],
             'option_titles.*' => ['nullable', 'string', 'max:180'],
             'scientific_explanation' => ['required', 'string'],
         ]);
 
         $existingByKey = collect($question->options_json ?? [])->keyBy('key');
-        $fallbackTag = trim((string) ($data['misconception_tag'] ?? 'CONCEPT_REVIEW'));
-        $fallbackTitle = trim((string) ($data['misconception_title'] ?? 'Perlu ditinjau ulang di simulasi'));
 
         $options = [];
         foreach (['A' => $data['option_a'], 'B' => $data['option_b'], 'C' => $data['option_c'], 'D' => $data['option_d']] as $key => $text) {
             $isCorrect = $key === $data['correct_option'];
             $prev = $existingByKey->get($key, []);
-            $rawTag = trim((string) ($data['option_tags'][$key] ?? ''));
             $rawTitle = trim((string) ($data['option_titles'][$key] ?? ''));
 
             if ($isCorrect) {
                 $optTag = null;
                 $optTitle = null;
             } else {
-                $chosenTag = $rawTag !== '' ? $rawTag : ($prev['misconception_tag'] ?? $fallbackTag);
-                $chosenTitle = $rawTitle !== '' ? $rawTitle : ($prev['misconception_title'] ?? $fallbackTitle);
-                $optTag = strtoupper(Str::slug($chosenTag ?: 'CONCEPT_REVIEW', '_'));
-                $optTitle = $chosenTitle ?: 'Perlu ditinjau ulang di simulasi';
+                $optTitle = $rawTitle ?: (($prev['misconception_title'] ?? null) ?: 'Perlu ditinjau ulang di studio');
+                // Tag lama dipertahankan supaya jawaban siswa sebelum suntingan ini tetap sekelompok.
+                $optTag = ($prev['misconception_tag'] ?? null) ?: $this->misconceptionTag($optTitle);
             }
 
             $options[] = [
@@ -429,12 +348,12 @@ class MentorController extends Controller
         NyakolaSystemService::logActivity(
             Auth::user(),
             'question.updated',
-            "Memperbarui soal diagnostik CBM #{$question->id} pada modul {$question->module->code}.",
+            "Memperbarui soal #{$question->id} pada modul {$question->module->code}.",
             'DiagnosticQuestion',
             $question->id
         );
 
-        return back()->with('status', 'Soal diagnostik CBM berhasil diperbarui.');
+        return back()->with('status', 'Soal berhasil diperbarui.');
     }
 
     public function deleteQuestion(DiagnosticQuestion $question)
@@ -448,12 +367,12 @@ class MentorController extends Controller
         NyakolaSystemService::logActivity(
             Auth::user(),
             'question.deleted',
-            "Menghapus soal diagnostik CBM #{$qid} dari modul {$code}.",
+            "Menghapus soal #{$qid} dari modul {$code}.",
             'DiagnosticQuestion',
             $qid
         );
 
-        return back()->with('status', 'Soal diagnostik berhasil dihapus.');
+        return back()->with('status', 'Soal berhasil dihapus.');
     }
 
 }

@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa produk harus dinilai dari empat tahap daur hidup, bukan hanya saat dijual di toko?",
+     "p": [
+      "Di etalase toko kita hanya melihat wujud jadi sebuah barang, padahal emisi terbesar sering tersembunyi di belakang layar seperti tambang bijih logam, listrik pabrik, bahan bakar saat dipakai bertahun-tahun, atau pembusukan di TPA.",
+      "Penilaian daur hidup produk merangkum bahan baku, produksi, fase pakai, dan akhir pakai agar perbaikan desain tidak sekadar memindahkan polusi dari satu tahap ke tahap lain."
+     ]
+    },
+    {
+     "h": "Mengapa unit fungsional wajib disamakan sebelum membandingkan dua produk?",
+     "p": [
+      "Satu botol minum guna ulang dan satu botol kemasan sekali pakai jelas tidak memberi jumlah layanan yang sama. Membandingkan total emisi satu buah lawan satu buah membuat produk awet selalu tampak buruk.",
+      "Dengan membagi total jejak karbon menurut unit fungsional seperti per kali pakai atau per tahun layanan, kita menilai jasa nyata yang diterima pengguna secara adil."
+     ]
+    },
+    {
+     "h": "Mengapa tahap dominan menentukan urutan prioritas perbaikan insinyur?",
+     "p": [
+      "Sumber daya tim rancang dan anggaran sekolah selalu terbatas. Jika fase pakai menyumbang lebih dari 80% total emisi akibat konsumsi listrik, mengganti warna kotak kemasan tidak akan banyak mengubah jejak karbon.",
+      "Menemukan tahap dominan memastikan tenaga dan dana diarahkan ke perubahan yang paling besar menekan emisi."
+     ]
+    },
+    {
+     "h": "Mengapa produk pakai ulang bisa gagal lebih ramah lingkungan bila jarang digunakan?",
+     "p": [
+      "Bahan dan proses pembuatan barang tahan lama biasanya memerlukan energi awal jauh lebih tinggi daripada barang sekali pakai. Beban awal itu hanya menjadi kecil per kali pakai apabila dibagikan ke puluhan atau ratusan kali pemakaian.",
+      "Karena itu keberlanjutan tidak berhenti pada membeli produk bertanda ramah lingkungan, melainkan benar-benar merawat dan memakainya sampai melampaui titik impas."
+     ]
+    },
+    {
+     "h": "Mengapa semua angka emisi CO₂e di modul ini ditandai sebagai angka latihan?",
+     "p": [
+      "Faktor emisi nyata sangat dipengaruhi lokasi pabrik, jenis bahan bakar pembangkit listrik daerah, jarak angkut, dan cara pengelolaan sampah setempat.",
+      "Seluruh angka faktor emisi CO₂e, biaya, dan umur pakai di modul ini adalah angka latihan pedagogis untuk melatih logika hitung, bukan hasil audit resmi lembaga tertentu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah gelas kaca latihan memiliki emisi bahan baku 0,7 kg CO₂e, produksi 0,5 kg CO₂e, fase pakai (cuci) 0,6 kg CO₂e, dan akhir pakai 0,2 kg CO₂e untuk 100 kali pakai. Berapa total dan jejak per kali pakainya?",
+     "steps": [
+      "Jumlahkan empat tahap: E_total = 0,7 + 0,5 + 0,6 + 0,2 = 2,0 kg CO₂e.",
+      "Bagi dengan unit fungsional 100 kali pakai: 2,0 / 100 = 0,02 kg CO₂e per kali pakai.",
+      "Jejak karbonnya adalah 0,02 kg CO₂e per kali pakai."
+     ],
+     "ans": "Total 2,0 kg CO₂e; 0,02 kg CO₂e per kali pakai"
+    },
+    {
+     "q": "Sebuah pengering tangan listrik sekolah (angka latihan) beremisi awal 22 kg CO₂e, fase pakai selama 5 tahun 150 kg CO₂e, dan akhir pakai 8 kg CO₂e. Tahap mana yang dominan dan berapa persen porsinya?",
+     "steps": [
+      "Hitung total: 22 + 150 + 8 = 180 kg CO₂e.",
+      "Hitung porsi fase pakai: (150 / 180) × 100% = 83,3%.",
+      "Tahap dominan adalah fase pakai sebesar 83,3%."
+     ],
+     "ans": "Fase pakai (83,3%)"
+    },
+    {
+     "q": "Sedotan logam latihan berjejak produksi plus akhir pakai 1,2 kg CO₂e (tanpa emisi cuci besar). Sedotan plastik sekali pakai berjejak 0,03 kg CO₂e per batang. Berapa kali sedotan logam harus dipakai agar impas?",
+     "steps": [
+      "Gunakan rumus titik impas N = E_logam / E_plastik.",
+      "Hitung: N = 1,2 / 0,03 = 40 kali pakai.",
+      "Setelah dipakai ke-41 kali dan seterusnya, sedotan logam lebih rendah jejak karbonnya."
+     ],
+     "ans": "40 kali pakai"
+    }
+   ],
+   "life": "Banyak kantin sekolah adiwiyata dan kedai minuman di kota besar Indonesia mulai mengganti gelas sekali pakai dengan sistem tukar-cuci gelas guna ulang. Di saat yang sama, pengelola bank sampah memilah botol plastik bersih dan kardus untuk dikirim ke pendaur ulang terdekat sehingga emisi akhir pakai berkurang nyata."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa harga beli murah di kasir sering berubah menjadi biaya paling mahal?",
+     "p": [
+      "Nota belanja hanya menunjukkan harga awal, belum mencatat listrik bulanan, suku cadang, perbaikan, dan pembelian ulang ketika barang cepat rusak. Banyak peralatan rumah tangga dan sekolah memiliki biaya operasi jauh melampaui harga belinya.",
+      "Menghitung biaya total kepemilikan (TCO) membuka gambaran pengeluaran sesungguhnya selama seluruh masa layanan."
+     ]
+    },
+    {
+     "h": "Mengapa nilai sisa harus dikurangkan dari perhitungan TCO?",
+     "p": [
+      "Pada akhir masa pakai, barang yang dirancang baik sering masih memiliki nilai jual kembali sebagai unit bekas pakai, komponen cadangan, atau bahan logam daur ulang yang laku di pengepul resmi.",
+      "Nilai sisa tersebut kembali menjadi penerimaan sehingga mengurangi beban biaya bersih yang ditanggung pemilik."
+     ]
+    },
+    {
+     "h": "Mengapa intensitas emisi membantu membandingkan alat berbeda umur pakai?",
+     "p": [
+      "Alat A mungkin beremisi 40 kg CO₂e selama 4 tahun sedangkan Alat B beremisi 54 kg CO₂e selama 9 tahun. Membandingkan angka totalnya mentah-mentah akan mengecoh kita memilih Alat A.",
+      "Setelah dibagi umur layanan, intensitas emisi Alat A adalah 10 kg CO₂e/tahun sedangkan Alat B hanya 6 kg CO₂e/tahun."
+     ]
+    },
+    {
+     "h": "Mengapa desain modular sering lebih cocok bagi bengkel sekolah dan UMKM?",
+     "p": [
+      "Pada alat tertutup yang dilem mati, satu sakelar atau baterai murah yang rusak bisa membuat seluruh produk dibuang. Dengan baut dan soket modular, teknisi lokal dapat mengganti bagian kecil saja.",
+      "Langkah itu menghemat anggaran belanja ulang sekaligus menekan timbulan limbah elektronik di daerah."
+     ]
+    },
+    {
+     "h": "Mengapa trade-off tidak selalu berarti harus mengorbankan lingkungan demi uang?",
+     "p": [
+      "Memang ada kasus di mana bahan rendah emisi berharga awal lebih tinggi. Namun jika bahan itu lebih tahan lama, lebih ringan, atau hemat energi saat dipakai, penghematan jangka panjang justru menguntungkan biaya dan bumi bersamaan.",
+      "Analisis TCO dan intensitas emisi membantu membedakan trade-off sungguhan dari sekadar salah hitung jangka pendek."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah proyektor kelas (angka latihan) berharga awal Rp4.500.000, listrik dan lampu pengganti selama 5 tahun Rp2.000.000, servis Rp500.000, dan nilai sisa Rp600.000. Hitung TCO dan rata-rata tahunannya.",
+     "steps": [
+      "Hitung TCO: Rp4.500.000 + Rp2.000.000 + Rp500.000 − Rp600.000 = Rp6.400.000.",
+      "Bagi dengan umur 5 tahun: Rp6.400.000 / 5 = Rp1.280.000/tahun.",
+      "TCO total Rp6.400.000 atau Rp1.280.000 per tahun."
+     ],
+     "ans": "Rp6.400.000 (Rp1.280.000/tahun)"
+    },
+    {
+     "q": "Dua unit ventilasi sekolah berlayanan 8 tahun: Unit M menghasilkan 160 kg CO₂e (ganti 2 kali, @80 kg); Unit N menghasilkan 112 kg CO₂e (1 kali pakai). Hitung selisih intensitas emisi tahunan keduanya.",
+     "steps": [
+      "Intensitas Unit M = 160 kg / 8 tahun = 20 kg CO₂e/tahun.",
+      "Intensitas Unit N = 112 kg / 8 tahun = 14 kg CO₂e/tahun.",
+      "Selisihnya adalah 20 − 14 = 6 kg CO₂e/tahun lebih rendah pada Unit N."
+     ],
+     "ans": "Unit N lebih rendah 6 kg CO₂e/tahun"
+    },
+    {
+     "q": "Sebuah gerobak angkut desa mengkonsumsi bahan bakar Rp1.200.000/tahun. Pengurangan massa rangka menghemat 15% bahan bakar dengan tambahan biaya pembuatan Rp360.000. Berapa tahun tambahan biaya tersebut tertutup?",
+     "steps": [
+      "Penghematan per tahun = 15% × Rp1.200.000 = Rp180.000/tahun.",
+      "Waktu balik tambahan biaya = Rp360.000 / Rp180.000 = 2 tahun.",
+      "Tambahan biaya bahan ringan tertutup dalam 2 tahun."
+     ],
+     "ans": "2 tahun"
+    }
+   ],
+   "life": "Di banyak kota Indonesia, transportasi umum listrik, bangunan tropis berventilasi silang, dan kios reparasi elektronik warga menunjukkan manfaat nyata ekonomi sirkular. Membayar sedikit lebih tinggi untuk bangunan beratap insulasi panas atau kipas hemat daya membuat tagihan listrik tahunan turun drastis selama puluhan tahun."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa batas rancangan wajib disaring sebelum melihat skor matriks berbobot?",
+     "p": [
+      "Skor berbobot bersifat rata-rata tertimbang: skor tinggi pada biaya murah bisa saja menutupi kekuatan rangka yang tidak aman atau emisi berlebih.",
+      "Dengan menyaring batas rancangan terlebih dahulu, seluruh kandidat yang melanggar keselamatan, emisi maksimum, atau anggaran langsung gugur sebelum pemeringkatan."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah seluruh bobot nilai harus tepat 100%?",
+     "p": [
+      "Jika satu tim memakai total bobot 100% lalu tim lain tanpa sengaja memakai 120%, nilai akhir kedua tabel tidak berada pada skala yang sama dan menyesatkan pembaca.",
+      "Menjaga jumlah bobot tepat 100% menjamin skor maksimum selalu 100 dan memudahkan semua pihak membaca porsi tiap kriteria secara transparan."
+     ]
+    },
+    {
+     "h": "Mengapa uji sensitivitas bobot membuat keputusan proyek lebih dapat dipercaya?",
+     "p": [
+      "Kadang dua orang berdebat apakah bobot lingkungan sebaiknya 35% atau 40%. Uji sensitivitas mengulang perhitungan dengan beberapa kombinasi bobot wajar untuk melihat apakah pemenangnya berubah.",
+      "Bila satu desain tetap unggul pada rentang bobot wajar, tim memiliki keyakinan kuat bahwa pilihan itu bukan kebetulan angka semata."
+     ]
+    },
+    {
+     "h": "Mengapa proyek berkelanjutan menyatukan energi, material, dan proses desain?",
+     "p": [
+      "Memasang panel surya (E12-02) di atas rangka korosif yang cepat ambruk (E11-01) tanpa perawatan modular (E10-01) tetap menghasilkan pemborosan. Sebaliknya, rangka baja daur ulang kuat akan makin berarti bila memakai energi bersih dan mudah diperbaiki.",
+      "Sebagai modul penutup lintas rumpun, rekayasa berkelanjutan melihat ketiga pilar itu sebagai satu sistem utuh."
+     ]
+    },
+    {
+     "h": "Mengapa dokumentasi asumsi sangat penting saat mempresentasikan rancangan?",
+     "p": [
+      "Dalam proyek kelas maupun dunia kerja, penguji selalu bertanya dari mana asal angka emisi, harga, dan bobot. Tanpa catatan asumsi yang jelas, laporan tidak dapat diaudit atau diperbaiki ketika data terbaru tersedia.",
+      "Menyatakan secara jujur bahwa angka perhitungan adalah estimasi latihan membuat laporan rekayasa lebih ilmiah dan bertanggung jawab."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Pada matriks keputusan berbobot, bobot Biaya 25%, Emisi 40%, Kekuatan 20%, dan Perawatan 15%. Jika prototipe memperoleh skor Biaya 80, Emisi 75, Kekuatan 85, dan Perawatan 60, berapa skor totalnya?",
+     "steps": [
+      "Kalikan tiap skor dengan bobot desimalnya: Biaya 0,25×80 = 20; Emisi 0,40×75 = 30; Kekuatan 0,20×85 = 17; Perawatan 0,15×60 = 9.",
+      "Jumlahkan seluruh sumbangan: 20 + 30 + 17 + 9 = 76.",
+      "Skor total berbobot prototipe tersebut adalah 76,0."
+     ],
+     "ans": "76,0"
+    },
+    {
+     "q": "Tiga kandidat tempat sampah pilah sekolah (batas: TCO maks Rp1.500.000, kekuatan min 70): A (Rp1.600.000, kuat 90, skor 88), B (Rp1.400.000, kuat 65, skor 82), C (Rp1.450.000, kuat 80, skor 79). Siapa pemenangnya?",
+     "steps": [
+      "Periksa batas TCO: A gagal karena Rp1.600.000 melewati Rp1.500.000.",
+      "Periksa batas kekuatan: B gagal karena 65 di bawah 70.",
+      "Hanya C yang memenuhi kedua batas sehingga C wajib dipilih."
+     ],
+     "ans": "Kandidat C"
+    },
+    {
+     "q": "Dua rancangan kanopi sekolah punya skor (Biaya, Emisi): R1 = (84, 54) dan R2 = (64, 84). Pada bobot Biaya 50% dan Emisi 50%, bandingkan keduanya lalu cek bila bobot Emisi naik menjadi 60% (Biaya 40%).",
+     "steps": [
+      "Bobot 50/50: R1 = 42 + 27 = 69,0; R2 = 32 + 42 = 74,0 (R2 unggul 5,0 poin).",
+      "Bobot 40/60: R1 = 33,6 + 32,4 = 66,0; R2 = 25,6 + 50,4 = 76,0 (R2 unggul 10,0 poin).",
+      "Keunggulan R2 semakin kuat saat prioritas emisi naik."
+     ],
+     "ans": "R2 menang (69 vs 74; lalu 66 vs 76)"
+    }
+   ],
+   "life": "Perencanaan halte bus sekolah, taman kota tropis, dan gedung hijau sederhana di Indonesia kini makin sering menggabungkan atap peneduh lokal, pencahayaan surya otomatis, serta bak penampung air hujan. Pengambilan keputusan berbasis batas teknis dan skor berbobot membuat anggaran terbatas tetap menghasilkan fasilitas yang tahan lama dan nyaman bagi masyarakat."
+  }
+ ]
+}

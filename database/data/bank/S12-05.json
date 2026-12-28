@@ -1,0 +1,1617 @@
+{
+ "module": "S12-05",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Sifat dasar dan spektrum EM",
+   "q": "Di ruang hampa, semua jenis gelombang elektromagnetik merambat dengan kelajuan yang sama sebesar 3 × 10⁸ m/s.",
+   "a": "B",
+   "e": "Baik radio, cahaya tampak, maupun sinar-X sama-sama melaju pada c = 3 × 10⁸ m/s ketika berada di ruang hampa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sifat dasar dan spektrum EM",
+   "q": "Apa syarat utama agar gelombang elektromagnetik dapat terbentuk dan merambat menembus ruang hampa?",
+   "o": [
+    [
+     "Medan listrik dan medan magnet yang saling berubah serta saling membangkitkan",
+     ""
+    ],
+    [
+     "Tersedianya molekul udara bertekanan cukup tinggi sepanjang lintasan",
+     "Persyaratan medium udara hanya berlaku bagi gelombang mekanik seperti bunyi."
+    ],
+    [
+     "Adanya kawat tembaga tertutup yang menghubungkan sumber dan penerima",
+     "Kabel membantu arus terarah, tetapi gelombang EM justru mampu merambat bebas di luar angkasa."
+    ],
+    [
+     "Sumber bunyi yang digetarkan secara longitudinal terus-menerus",
+     "Getaran longitudinal berpartikel menghasilkan bunyi, bukan medan listrik-magnet yang saling merambat."
+    ]
+   ],
+   "a": "A",
+   "e": "Perubahan medan listrik menghasilkan medan magnet dan perubahan medan magnet melahirkan medan listrik tanpa memerlukan zat perantara."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sifat dasar dan spektrum EM",
+   "q": "Mengapa sinar-X tidak dibelokkan saat melewati ruang di antara dua kutub magnet yang kuat?",
+   "o": [
+    [
+     "Karena laju sinar-X terlalu lambat untuk merasakan gaya magnet",
+     "Sinar-X merambat secepat cahaya (3 × 10⁸ m/s), bukan lambat."
+    ],
+    [
+     "Karena gelombang elektromagnetik tidak membawa muatan listrik",
+     ""
+    ],
+    [
+     "Karena sinar-X merupakan gelombang longitudinal seperti bunyi",
+     "Sinar-X bersifat transversal dengan medan E dan B tegak lurus arah rambat."
+    ],
+    [
+     "Karena medan magnet hanya memengaruhi gelombang radio panjang",
+     "Medan magnet tetap tidak membelokkan pita spektrum EM mana pun karena semuanya netral listrik."
+    ]
+   ],
+   "a": "B",
+   "e": "Hanya partikel bermuatan (seperti elektron atau proton) yang dibelokkan oleh gaya Lorentz dalam medan magnet tetap."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Sifat dasar dan spektrum EM",
+   "q": "Pilih semua pernyataan yang benar mengenai sifat umum gelombang elektromagnetik.",
+   "o": [
+    [
+     "Selalu berbelok menuju kutub positif ketika melewati dua pelat bermuatan.",
+     "Gelombang EM tidak bermuatan listrik sehingga tidak ditarik pelat positif maupun negatif."
+    ],
+    [
+     "Tidak memerlukan zat perantara untuk merambat.",
+     ""
+    ],
+    [
+     "Dapat mengalami pemantulan, pembiasan, difraksi, dan interferensi.",
+     ""
+    ],
+    [
+     "Termasuk gelombang transversal.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Sifat gelombang (pantul, bias, difraksi, interferensi) dimiliki seluruh pita EM, tanpa muatan listrik dan tanpa butuh medium."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Sifat dasar dan spektrum EM",
+   "q": "Gelombang elektromagnetik memiliki panjang gelombang lebih panjang saat frekuensinya diperbesar di ruang hampa.",
+   "a": "S",
+   "e": "Pada kelajuan c tetap, λ = c / f sehingga memperbesar frekuensi justru memperpendek panjang gelombang."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Sebuah stasiun radio komunitas desa memancar pada frekuensi 60 MHz (c = 3 × 10⁸ m/s). Berapa panjang gelombangnya dalam meter?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 m",
+     "5,0 m"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "f = 60 MHz = 6 × 10⁷ Hz. λ = 3 × 10⁸ / (6 × 10⁷) = 5 m."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Sinyal pemancar Wi-Fi di perpustakaan sekolah bekerja pada frekuensi 2,5 GHz (2,5 × 10⁹ Hz). Berapa panjang gelombangnya dalam sentimeter?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 cm"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "λ = 3 × 10⁸ / (2,5 × 10⁹) = 0,12 m = 12 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Cahaya hijau dari lampu penunjuk memiliki panjang gelombang 500 nm (5 × 10⁻⁷ m). Berapa frekuensinya dalam satuan 10¹⁴ Hz? (Tulis angkanya saja.)",
+   "a": {
+    "accepted": [
+     "6",
+     "6,0"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "f = 3 × 10⁸ / (5 × 10⁻⁷) = 6 × 10¹⁴ Hz."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Gelombang inframerah dari sensor suhu pasar tradisional memiliki panjang gelombang 15 µm (1,5 × 10⁻⁵ m). Berapa frekuensinya dalam terahertz (THz)?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 THz"
+    ],
+    "numeric": 20,
+    "tolerance": 0
+   },
+   "e": "f = 3 × 10⁸ / (1,5 × 10⁻⁵) = 2 × 10¹³ Hz = 20 THz."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Pemancar navigasi maritim menggunakan gelombang berpanjang 600 m di udara terbuka. Berapa frekuensinya?",
+   "o": [
+    [
+     "50 kHz",
+     "Perhitungan 3 × 10⁸ dibagi 6 × 10² menghasilkan 5 × 10⁵ Hz = 500 kHz, kurang satu angka nol jika ditulis 50 kHz."
+    ],
+    [
+     "5 MHz",
+     "Nilai 5 MHz berarti 5 × 10⁶ Hz, sepuluh kali terlalu besar dibanding hasil pembagian sebenarnya."
+    ],
+    [
+     "500 kHz",
+     ""
+    ],
+    [
+     "2 MHz",
+     "Ini muncul dari membagi 600 dengan 300 bukannya membagi 3 × 10⁸ dengan 600 m."
+    ]
+   ],
+   "a": "C",
+   "e": "f = c / λ = (3 × 10⁸ m/s) / 600 m = 5 × 10⁵ Hz = 500 kHz."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Sinar-X medis untuk foto gigi memiliki panjang gelombang 0,25 nm (2,5 × 10⁻¹⁰ m). Berapa frekuensinya di ruang hampa?",
+   "o": [
+    [
+     "7,5 × 10⁻¹⁸ Hz",
+     "Angka 3 dikalikan 2,5 dan pangkatnya tidak dijumlahkan dengan benar saat dibagi."
+    ],
+    [
+     "1,2 × 10¹⁵ Hz",
+     "Konversi 0,25 nm keliru memakai faktor 10⁻⁷ m bukannya 10⁻¹⁰ m."
+    ],
+    [
+     "8,3 × 10⁻¹⁹ Hz",
+     "Hasil itu didapat dari kebalikan λ / c yang menghasilkan periode, bukan frekuensi."
+    ],
+    [
+     "1,2 × 10¹⁸ Hz",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "f = (3 × 10⁸ m/s) / (2,5 × 10⁻¹⁰ m) = 1,2 × 10¹⁸ Hz."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Sensor gerak otomatis di lorong sekolah bekerja pada panjang gelombang 12 µm. Termasuk pita spektrum manakah gelombang tersebut?",
+   "o": [
+    [
+     "Inframerah",
+     ""
+    ],
+    [
+     "Ultraviolet",
+     "Ultraviolet berada pada rentang nanometer (10 nm hingga 400 nm), seribu kali lebih pendek dari 12 µm."
+    ],
+    [
+     "Cahaya tampak",
+     "Rentang cahaya tampak hanya 400 nm hingga 700 nm (0,4 µm hingga 0,7 µm)."
+    ],
+    [
+     "Gelombang mikro",
+     "Gelombang mikro dimulai dari sekitar 1 mm (1.000 µm), jauh lebih panjang dari 12 µm."
+    ]
+   ],
+   "a": "A",
+   "e": "12 µm berada jelas di dalam rentang inframerah (1 µm sampai 1 mm)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung panjang gelombang dan frekuensi",
+   "q": "Sebuah gelombang radar pantai bekerja pada frekuensi 10 GHz (1 × 10¹⁰ Hz). Berapa panjang gelombangnya?",
+   "o": [
+    [
+     "30 cm",
+     "Awalan giga dihitung keliru sebagai 10⁸ Hz sehingga hasilnya meleset sepuluh kali."
+    ],
+    [
+     "3,0 cm",
+     ""
+    ],
+    [
+     "0,3 cm",
+     "Pembagian menghasilkan 0,03 m; mengalikannya dengan 100 cm/m memberi 3,0 cm, bukan 0,3 cm."
+    ],
+    [
+     "3,0 m",
+     "Pangkat sepuluh pada GHz terhitung seperti MHz sehingga hasilnya seratus kali terlalu besar."
+    ]
+   ],
+   "a": "B",
+   "e": "λ = (3 × 10⁸ m/s) / (1 × 10¹⁰ Hz) = 0,03 m = 3,0 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Sebuah stasiun radio sekolah ingin beralih dari siaran AM (1 MHz) ke siaran FM (100 MHz). Bagaimana perbandingan panjang gelombang FM terhadap AM?",
+   "o": [
+    [
+     "Panjang gelombang FM menjadi 100 kali lebih panjang daripada AM",
+     "Hubungan λ dan f pada c tetap adalah berbanding terbalik, jadi frekuensi lebih tinggi memberi λ lebih pendek."
+    ],
+    [
+     "Panjang gelombang keduanya sama karena disiarkan dari gedung yang sama",
+     "Lokasi pemancar tidak mengubah rumus fisika λ = c / f."
+    ],
+    [
+     "Panjang gelombang FM menjadi 1/100 kali panjang gelombang AM",
+     ""
+    ],
+    [
+     "Panjang gelombang FM menjadi 1/10.000 kali panjang gelombang AM",
+     "Kuadrat hanya dipakai dalam hukum intensitas 1/r², bukan perbandingan frekuensi."
+    ]
+   ],
+   "a": "C",
+   "e": "λ_AM = 300 m, λ_FM = 3 m. Rasio λ_FM / λ_AM = 3 / 300 = 1/100."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Data percobaan di laboratorium mencatat tiga gelombang EM: gelombang X (λ = 4 m), gelombang Y (λ = 200 nm), dan gelombang Z (λ = 0,5 nm). Jika ketiganya dilepas serempak di ruang hampa menuju sensor berjarak 300 m, urutan kedatangannya adalah ...",
+   "o": [
+    [
+     "Z tiba paling dulu karena frekuensinya paling tinggi",
+     "Frekuensi tinggi memang berarti getaran lebih rapat, tetapi laju rambat di ruang hampa tetap sama."
+    ],
+    [
+     "X tiba paling dulu karena langkah panjang gelombangnya paling lebar",
+     "Satu siklus yang panjang diimbangi frekuensi yang lebih rendah sehingga hasil kali λf tetap c."
+    ],
+    [
+     "Y tiba paling dulu karena termasuk pita ultraviolet di tengah spektrum",
+     "Tidak ada pita istimewa yang melaju lebih cepat di ruang hampa."
+    ],
+    [
+     "Ketiganya tiba tepat bersamaan dalam waktu 1 mikrodetik",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Waktu tempuh t = s / c = 300 m / (3 × 10⁸ m/s) = 1 × 10⁻⁶ s untuk semua pita di hampa."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Perhatikan pernyataan mengenai pengukuran empat gelombang di ruang hampa: A (f = 150 MHz), B (λ = 4 cm), C (λ = 25 µm), D (f = 3 × 10¹⁸ Hz). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Gelombang C memiliki frekuensi lebih tinggi daripada gelombang B.",
+     ""
+    ],
+    [
+     "Gelombang B memiliki panjang gelombang lebih pendek daripada gelombang C.",
+     "Gelombang B berukuran 4 cm (40.000 µm), jauh lebih panjang daripada C yang 25 µm."
+    ],
+    [
+     "Gelombang D berada di pita sinar-X dengan λ = 0,1 nm.",
+     ""
+    ],
+    [
+     "Gelombang A berada di pita radio dengan λ = 2 m.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Urutan panjang gelombang dari terpanjang ke terpendek adalah A (2 m), B (4 cm), C (25 µm), D (0,1 nm)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Saat sinar merah (λ = 650 nm di udara) masuk tegak lurus ke dalam balok kaca bening yang indeks biasnya lebih besar dari udara, besaran mana saja yang berubah?",
+   "o": [
+    [
+     "Frekuensi cahaya ikut bertambah besar saat di dalam kaca.",
+     "Frekuensi hanya ditentukan oleh sumber gelombang dan tidak berubah saat berpindah medium."
+    ],
+    [
+     "Panjang gelombang cahaya di dalam kaca memendek.",
+     ""
+    ],
+    [
+     "Cepat rambat cahaya menjadi lebih kecil.",
+     ""
+    ],
+    [
+     "Frekuensi cahaya tetap tidak berubah.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Saat pindah ke medium lebih rapat optik, v dan λ berkurang sebanding sementara f tetap."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Karena gelombang EM bersifat transversal, cahaya tampak dapat mengalami polarisasi, berbeda dengan bunyi di udara yang longitudinal.",
+   "a": "B",
+   "e": "Hanya gelombang transversal yang arah getarnya dapat diseleksi pada satu bidang tertentu (polarisasi)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Panjang antena batang penerima radio sederhana sering dirancang mendekati seperempat panjang gelombang (λ/4) sinyalnya. Untuk menerima sinyal 75 MHz dengan baik, panjang antena ideal mendekati ...",
+   "o": [
+    [
+     "1,0 m",
+     ""
+    ],
+    [
+     "4,0 m",
+     "Angka 4,0 m adalah satu panjang gelombang penuh λ, belum dibagi empat."
+    ],
+    [
+     "2,0 m",
+     "Ukuran 2,0 m merupakan setengah panjang gelombang (λ/2), bukan seperempatnya."
+    ],
+    [
+     "0,25 m",
+     "Nilai 0,25 m didapat dengan mengira panjang gelombang hanya 1 m pada 75 MHz."
+    ]
+   ],
+   "a": "A",
+   "e": "λ = 3 × 10⁸ / (7,5 × 10⁷) = 4,0 m. Maka λ/4 = 4,0 m / 4 = 1,0 m."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Tim ekskul sains di sebuah SMA di Kupang mencatat dua sinyal uji: sinyal P berfrekuensi 20 THz dan sinyal Q berpanjang gelombang 200 nm. Tentukan pasangan besaran yang belum tercatat (λ untuk P dan f untuk Q), golongkan pita keduanya, lalu jelaskan mengapa banyak siswa sering tertukar membandingkan µm dan nm.",
+   "a": {
+    "model_answer": "Untuk sinyal P: f = 20 THz = 2 × 10¹³ Hz, sehingga λ = (3 × 10⁸) / (2 × 10¹³) = 1,5 × 10⁻⁵ m = 15 µm, termasuk pita inframerah. Untuk sinyal Q: λ = 200 nm = 2 × 10⁻⁷ m, sehingga f = (3 × 10⁸) / (2 × 10⁻⁷) = 1,5 × 10¹⁵ Hz, termasuk pita ultraviolet. Siswa sering tertukar karena lupa bahwa 1 µm = 10⁻⁶ m adalah seribu kali lebih besar daripada 1 nm = 10⁻⁹ m, sehingga angka 15 µm sebenarnya 15.000 nm.",
+    "rubric": [
+     "Menghitung panjang gelombang sinyal P = 15 µm dengan konversi THz ke Hz benar.",
+     "Menghitung frekuensi sinyal Q = 1,5 × 10¹⁵ Hz dengan konversi nm ke m benar.",
+     "Menggolongkan P sebagai inframerah dan Q sebagai ultraviolet.",
+     "Menjelaskan perbandingan 1 µm = 1.000 nm sebagai penyebab kekeliruan umum."
+    ]
+   },
+   "e": "Memeriksa pangkat satuan adalah kunci mengidentifikasi pita spektrum EM."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Sebuah poster pameran sekolah menulis: \"Cahaya biru lebih cepat tiba dari Matahari ke Bumi daripada cahaya merah karena energinya lebih besar.\" Penilaian yang paling tepat terhadap poster itu adalah ...",
+   "o": [
+    [
+     "Klaim benar karena panjang gelombang biru lebih pendek sehingga menembus ruang hampa lebih licin",
+     "Ruang hampa tidak memberi hambatan gesek terhadap warna mana pun."
+    ],
+    [
+     "Klaim keliru: di ruang hampa semua warna cahaya tampak tiba bersamaan pada laju c = 3 × 10⁸ m/s",
+     ""
+    ],
+    [
+     "Klaim keliru karena cahaya merah justru tiba lebih dulu daripada biru",
+     "Tidak ada perbedaan cepat rambat warna di ruang hampa; keduanya sama cepat."
+    ],
+    [
+     "Klaim benar karena energi lebih besar selalu menambah kecepatan gelombang",
+     "Besar frekuensi mengubah rapat gelombang dan sifat interaksi, bukan laju c di hampa."
+    ]
+   ],
+   "a": "B",
+   "e": "Perbedaan kelajuan antar warna (dispersi) baru muncul ketika cahaya memasuki medium material seperti prisma kaca atau tetes air."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Sebuah kelompok riset SMK ingin merancang tabel saku identifikasi spektrum tanpa jebakan batas kabur. Pilih semua entri yang penempatannya jelas dan bebas perbatasan.",
+   "o": [
+    [
+     "f = 100 MHz → radio (λ = 3 m).",
+     ""
+    ],
+    [
+     "λ = 3 cm → gelombang mikro (f = 10 GHz).",
+     ""
+    ],
+    [
+     "f = 1,0 × 10¹⁸ Hz → sinar-X (λ = 0,3 nm).",
+     ""
+    ],
+    [
+     "λ = 10 nm tepat → tidak boleh langsung diberi label tanpa catatan karena berada persis di batas UV dan sinar-X.",
+     "Entri ini memang tidak menaruh label tegas pada batas kabur, melainkan mencatat ambigu."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Opsi yang memakai angka tengah tiap pita mudah dibedakan dan bebas perbatasan kabur."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Di sebuah desa pesisir yang sering berkabut, seorang warga menyarankan mengganti radio komunikasi nelayan (frekuensi 150 MHz) dengan pemancar cahaya laser tampak agar jangkauannya lebih jauh. Evaluasi usulan tersebut dari sisi panjang gelombang dan sifat rambat di kabut.",
+   "a": {
+    "model_answer": "Sinyal 150 MHz memiliki panjang gelombang λ = (3 × 10⁸) / (1,5 × 10⁸) = 2,0 m yang mampu mengalami difraksi melewati halangan bukit kecil dan tidak mudah terhambur butir kabut. Sebaliknya, cahaya tampak (λ sekitar 400–700 nm) berukuran sebanding tetes air kabut sehingga dihamburkan hebat dan hanya bisa menjangkau lintasan lurus (line of sight). Jadi usulan mengganti radio dengan laser tampak tidak tepat untuk komunikasi nelayan di cuaca berkabut.",
+    "rubric": [
+     "Menghitung panjang gelombang sinyal radio 150 MHz sebesar 2,0 m.",
+     "Membandingkan skala panjang gelombang radio dengan cahaya tampak (nanometer).",
+     "Menjelaskan keunggulan difraksi dan ketahanan radio terhadap kabut dibanding cahaya tampak.",
+     "Menyimpulkan bahwa usulan penggantian ke laser tidak cocok untuk kondisi tersebut."
+    ]
+   },
+   "e": "Panjang gelombang menentukan seberapa kuat gelombang terdifraksi atau terhambur oleh ukuran penghalang."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan perancangan spektrum",
+   "q": "Rancang satu percobaan sederhana di sekolah untuk memperagakan hubungan berbanding terbalik antara panjang gelombang dan frekuensi memakai tali (sebagai analogi visual transversal EM) dan daftar tiga pita spektrum yang akan diwakili. Jelaskan langkah, variabel yang diubah, variabel yang dikontrol, dan batas analogi tali dibanding gelombang EM asli.",
+   "a": {
+    "model_answer": "Langkah: (1) Dua siswa merentangkan tali sepanjang 4 m dengan tegangan tali tetap agar cepat rambat v konstan; (2) Siswa pertama menggetarkan ujung tali lambat (mis. 1 Hz, mewakili radio), siswa lain memotret atau menghitung banyak puncak gelombang; (3) Ulangi dengan getaran sedang (2 Hz, mewakili mikro) dan cepat (4 Hz, mewakili inframerah) pada panjang tali dan tegangan sama. Variabel bebas: frekuensi getaran tangan. Variabel terikat: panjang gelombang dan jumlah siklus. Variabel kontrol: jenis tali, panjang bentangan, dan tegangan tali. Batas analogi: tali adalah gelombang mekanik satu bidang yang memerlukan medium tali dan lajunya jauh di bawah c, sedangkan gelombang EM asli punya dua medan E dan B saling tegak lurus tanpa medium.",
+    "rubric": [
+     "Merancang langkah peragaan dengan tiga tingkat frekuensi berbeda yang jelas.",
+     "Menyebut variabel bebas, terikat, dan kontrol (tegangan tali agar v tetap).",
+     "Menghubungkan hasil pengamatan ke rasio berbanding terbalik antara λ dan f.",
+     "Menjelaskan batas analogi tali (mekanik satu bidang) terhadap gelombang EM asli."
+    ]
+   },
+   "e": "Model analogi selalu berguna bila kita turut menjelaskan batas kemiripannya."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep energi dan intensitas",
+   "q": "Satuan SI untuk intensitas radiasi gelombang elektromagnetik adalah watt per meter persegi (W/m²).",
+   "a": "B",
+   "e": "Intensitas didefinisikan sebagai daya dibagi luas permukaan tegak lurus (I = P / A), sehingga satuannya W/m²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep energi dan intensitas",
+   "q": "Apa arti fisis dari pernyataan bahwa intensitas cahaya di halaman sekolah sebesar 800 W/m²?",
+   "o": [
+    [
+     "Sebuah lampu tunggal di halaman menggunakan daya tepat 800 watt",
+     "Daya total sumber bisa berbeda jauh tergantung jarak ukur dan luas sebaran cahaya."
+    ],
+    [
+     "Panjang gelombang cahaya yang jatuh di halaman bernilai 800 nanometer",
+     "Intensitas mengukur aliran daya per satuan luas, bukan panjang gelombang."
+    ],
+    [
+     "Setiap meter persegi permukaan menerima energi 800 joule tiap detik",
+     ""
+    ],
+    [
+     "Suhu udara di halaman sekolah pasti mencapai 800 derajat celsius",
+     "W/m² adalah satuan fluks daya radiasi, bukan suhu ruangan."
+    ]
+   ],
+   "a": "C",
+   "e": "1 W/m² berarti 1 J/s melewati luasan 1 m² secara tegak lurus."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep energi dan intensitas",
+   "q": "Mengapa hukum kuadrat terbalik I = P / (4πr²) membagi daya dengan 4πr², bukan dengan 2πr?",
+   "o": [
+    [
+     "Karena gelombang EM hanya merambat ke samping kiri dan kanan saja",
+     "Sumber isotropik memancar ke semua arah ruang tiga dimensi sekaligus."
+    ],
+    [
+     "Karena luas segitiga sama sisi selalu bernilai 4πr²",
+     "Geometri penyebaran ruang tiga dimensi membentuk bola, bukan segitiga."
+    ],
+    [
+     "Karena intensitas bertambah besar seiring bertambahnya jarak",
+     "Pembagian dengan 4πr² justru membuat intensitas mengecil tajam saat r bertambah."
+    ],
+    [
+     "Karena energi sumber menyebar ke seluruh permukaan kulit bola",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Luas kulit bola berjari-jari r adalah A = 4πr², sehingga intensitas berbanding terbalik terhadap r²."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep energi dan intensitas",
+   "q": "Pilih semua faktor yang memperbesar intensitas yang terbaca pada sebuah detektor gelombang EM dari pemancar isotropik.",
+   "o": [
+    [
+     "Memperbesar amplitudo medan listrik gelombang.",
+     ""
+    ],
+    [
+     "Memasang sekat penyerap di antara pemancar dan detektor.",
+     "Sekat penyerap justru menurunkan intensitas yang lolos ke detektor."
+    ],
+    [
+     "Memperbesar daya pancar efektif P sumber.",
+     ""
+    ],
+    [
+     "Memperkecil jarak r antara detektor dan pemancar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Dari I = P / (4πr²) dan I sebanding E_maks², menaikkan P atau amplitudo serta mengurangi r memperbesar intensitas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep energi dan intensitas",
+   "q": "Jika amplitudo medan listrik sebuah gelombang EM digandakan dua kali lipat, energi yang dibawanya per satuan waktu juga hanya menjadi dua kali lipat.",
+   "a": "S",
+   "e": "Intensitas dan energi gelombang EM sebanding dengan kuadrat amplitudo (E_maks²), sehingga menggandakan amplitudo menaikkan intensitas menjadi 4 kali lipat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Pemancar isotropik menyalurkan daya efektif 50,24 W ke ruang bebas (π = 3,14). Berapa intensitas radiasinya pada jarak 2 m dalam W/m²?",
+   "a": {
+    "accepted": [
+     "1",
+     "1 W/m²",
+     "1,0 W/m²"
+    ],
+    "numeric": 1,
+    "tolerance": 0
+   },
+   "e": "A = 4 × 3,14 × 2² = 50,24 m². I = 50,24 W / 50,24 m² = 1 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Intensitas sinyal pada jarak 3 m dari antena uji terbaca 36 W/m². Berapa intensitasnya bila detektor dipindahkan ke jarak 9 m?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 W/m²",
+     "4,0 W/m²"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Jarak menjadi 3 kali lipat (9 / 3 = 3), jadi intensitas menjadi 1/3² = 1/9 kali: 36 / 9 = 4 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Daya listrik masukan sebuah pemancar model adalah 500 W dengan efisiensi radiasi 76%. Berapa watt rugi panas yang terbuang di pemancar?",
+   "a": {
+    "accepted": [
+     "120",
+     "120 W"
+    ],
+    "numeric": 120,
+    "tolerance": 0
+   },
+   "e": "P_rad = 0,76 × 500 W = 380 W. Rugi panas = 500 W − 380 W = 120 W."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Gelombang dengan intensitas 80 W/m² mengenai sekat penahan yang meloloskan 15% radiasi (τ = 0,15). Berapa intensitas yang keluar di balik sekat dalam W/m²?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 W/m²"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "I_keluar = 0,15 × 80 W/m² = 12 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Sumber cahaya isotropik memiliki daya 628 W (gunakan π = 3,14). Berapa intensitas yang jatuh pada panel surya kecil di jarak 10 m?",
+   "o": [
+    [
+     "0,50 W/m²",
+     ""
+    ],
+    [
+     "5,00 W/m²",
+     "Jarak 10 m lupa dikuadratkan sehingga pembaginya baru 125,6 m² bukannya 1.256 m²."
+    ],
+    [
+     "1,00 W/m²",
+     "Luas kulit bola salah dihitung 2πr² = 628 m², bukan 4πr² = 1.256 m²."
+    ],
+    [
+     "2,00 W/m²",
+     "Nilai 628 dibagi 314 langsung dianggap jawaban tanpa mengalikannya dengan faktor 4."
+    ]
+   ],
+   "a": "A",
+   "e": "A = 4 × 3,14 × 10² = 1.256 m². I = 628 W / 1.256 m² = 0,50 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Intensitas di titik A yang berjarak 4 m dari pemancar adalah 25 W/m². Jika detektor digeser ke titik B sehingga intensitasnya turun menjadi 1 W/m², berapa jarak titik B dari pemancar?",
+   "o": [
+    [
+     "100 m",
+     "Hasil kali 4 × 25 belum ditarik akar kuadrat; faktor pengali jarak adalah √25 = 5."
+    ],
+    [
+     "20 m",
+     ""
+    ],
+    [
+     "10 m",
+     "Faktor penurunan 25 dibagi terlalu kecil seolah intensitas sebanding 1/r bukan 1/r²."
+    ],
+    [
+     "12 m",
+     "Jarak dihitung dengan menambah selisih, padahal r₂ = r₁ × √(I₁/I₂)."
+    ]
+   ],
+   "a": "B",
+   "e": "r₂ / r₁ = √(I₁ / I₂) = √(25 / 1) = 5. Maka r₂ = 5 × 4 m = 20 m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Sebuah gelombang EM memiliki intensitas 2 W/m² ketika amplitudo medan listriknya E₀. Jika amplitudonya dinaikkan menjadi 4 E₀, berapa intensitas barunya?",
+   "o": [
+    [
+     "8 W/m²",
+     "Kenaikan amplitudo hanya dikalikan langsung (4 × 2), belum dikuadratkan menjadi 4² = 16."
+    ],
+    [
+     "16 W/m²",
+     "Nilai 16 merupakan faktor pengali kuadratnya, tetapi belum dikalikan intensitas awal 2 W/m²."
+    ],
+    [
+     "32 W/m²",
+     ""
+    ],
+    [
+     "64 W/m²",
+     "Pangkat tiga dipakai alih-alih pangkat dua sehingga faktor pengali menjadi 4³ = 64."
+    ]
+   ],
+   "a": "C",
+   "e": "I₂ = I₁ × (4)² = 2 × 16 = 32 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung intensitas dan perbandingan jarak",
+   "q": "Dua dinding penghalang masing-masing memiliki transmisi τ = 0,50 dipasang berurutan di depan berkas radiasi berintensitas 100 W/m². Berapa intensitas yang lolos keluar dinding kedua?",
+   "o": [
+    [
+     "50 W/m²",
+     "Itu baru intensitas setelah melewati satu dinding; dinding kedua menyaring separuhnya lagi."
+    ],
+    [
+     "0 W/m²",
+     "Dua nilai transmisi tidak dijumlahkan untuk menghabiskan 100%; keduanya dikalikan (0,50 × 0,50)."
+    ],
+    [
+     "75 W/m²",
+     "Itu jumlah intensitas yang diserap oleh kedua dinding, bukan intensitas yang lolos keluar."
+    ],
+    [
+     "25 W/m²",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "I_keluar = 100 × 0,50 × 0,50 = 25 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Data intensitas lampu sorot panggung sekolah tercatat: r = 1 m → 180 W/m²; r = 2 m → 45 W/m²; r = 3 m → 20 W/m². Jika panitia butuh intensitas minimal 5 W/m² untuk spanduk, jarak paling jauh pemasangan lampu adalah ...",
+   "o": [
+    [
+     "6 m",
+     ""
+    ],
+    [
+     "9 m",
+     "Rasio 180 / 5 = 36 lalu salah diperkirakan menjadi 9 m bukannya √36 = 6 m."
+    ],
+    [
+     "12 m",
+     "Jarak diperbesar terlalu jauh karena memakai perbandingan lurus 180 / 15."
+    ],
+    [
+     "36 m",
+     "Angka 36 merupakan nilai kuadrat jarak r², belum ditarik akar kuadratnya."
+    ]
+   ],
+   "a": "A",
+   "e": "Dari I₁r₁² = I₂r₂²: 180 × 1² = 5 × r₂², sehingga r₂² = 36 dan r₂ = 6 m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Sebuah menara BTS memancarkan daya P. Agar intensitas pada rumah berjarak 40 m tidak melampaui intensitas pada titik ukur 20 m sebelumnya, berapa daya maksimum baru yang masih diperbolehkan bila dibandingkan daya awal P₀?",
+   "o": [
+    [
+     "2 P₀",
+     "Jarak naik dua kali memperluas kulit bola empat kali, jadi daya bisa lebih dari 2 P₀ untuk menyamai intensitas awal."
+    ],
+    [
+     "4 P₀",
+     ""
+    ],
+    [
+     "8 P₀",
+     "Pangkat tiga hanya berlaku untuk volume, sehingga 8 P₀ akan menggandakan intensitas di 40 m."
+    ],
+    [
+     "P₀ / 4",
+     "Membagi daya dengan empat justru membuat intensitas turun menjadi seperenambelas kali."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada 40 m (2× jarak awal), I = P_baru / (4π(2r)²) = P_baru / (4 × 4πr²). Agar sama dengan P₀/(4πr²), maka P_baru = 4 P₀."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Seorang teknisi mengukur sinyal di balik dua kondisi: (I) tanpa sekat pada jarak 5 m terukur 1,2 W/m²; (II) jarak dipindahkan menjadi 10 m dan dipasang sekat τ = 0,25. Pilih semua pernyataan benar.",
+   "o": [
+    [
+     "Intensitas akhir yang terbaca di kondisi II adalah 0,075 W/m².",
+     ""
+    ],
+    [
+     "Faktor jarak menurunkan intensitas menjadi 1/4 kali semula.",
+     ""
+    ],
+    [
+     "Intensitas akhir menjadi 0,30 W/m² karena hanya dibagi dua.",
+     "Baik kuadrat jarak (1/4) maupun transmisi sekat (1/4) harus dikalikan sehingga totalnya 1/16."
+    ],
+    [
+     "Kombinasi jarak 2× dan sekat 25% menurunkan intensitas menjadi 1/16 kali semula.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "I_II = 1,2 × (5/10)² × 0,25 = 1,2 × 0,25 × 0,25 = 0,075 W/m²."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Dalam rancangan stasiun pancar model, menaikkan daya masukan P dari 320 W menjadi 500 W dengan efisiensi tetap 80% akan berdampak pada beberapa besaran. Pilih semua dampak yang benar.",
+   "o": [
+    [
+     "Rugi panas pemancar ikut naik dari 64 W menjadi 100 W.",
+     ""
+    ],
+    [
+     "Daya radiasi efektif P_rad naik dari 256 W menjadi 400 W.",
+     ""
+    ],
+    [
+     "Rugi panas tetap 64 W karena efisiensinya tidak berubah.",
+     "Dengan η tetap 80%, 20% dari daya masukan yang lebih besar tetap menjadi panas lebih besar."
+    ],
+    [
+     "Intensitas di detektor pada jarak tetap naik sebanding rasio 500/320.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pada η tetap: P_rad = 0,80 P dan P_rugi = 0,20 P, keduanya membesar sebanding P."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Pada jarak sangat dekat tepat di depan antena parabola terarah, rumus bola isotropik I = P / (4πr²) tidak lagi akurat mewakili sebaran intensitas sebenarnya.",
+   "a": "B",
+   "e": "Model 4πr² mengandaikan sumber titik yang memancar merata ke segala arah di ruang terbuka."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Sebuah stasiun uji mempunyai daya efektif 314 W (π = 3,14) dan batas aman operator 0,25 W/m². Jika tidak tersedia perisai tambahan, berapa jarak pagar aman paling dekat dari sumber?",
+   "o": [
+    [
+     "5 m",
+     "Pada jarak 5 m intensitasnya masih 1,0 W/m², empat kali lebih besar dari ambang 0,25 W/m²."
+    ],
+    [
+     "100 m",
+     "Nilai 100 merupakan kuadrat jarak r² = 314 / (12,56 × 0,25), belum ditarik akar."
+    ],
+    [
+     "10 m",
+     ""
+    ],
+    [
+     "20 m",
+     "Pada 20 m intensitas sudah turun menjadi 0,0625 W/m², bukan batas paling dekat."
+    ]
+   ],
+   "a": "C",
+   "e": "r² = P / (4πI) = 314 / (4 × 3,14 × 0,25) = 100 m², sehingga r = 10 m."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Sebuah lampu penerangan dermaga perikanan di Maluku berdaya pancar isotropik efektif 314 W (π = 3,14). Hitung intensitas cahaya yang jatuh pada perahu nelayan di jarak 5 m dan di jarak 10 m, lalu jelaskan mengapa nelayan yang menjauh dua kali lipat melihat cahaya turun jauh lebih redup daripada setengahnya.",
+   "a": {
+    "model_answer": "Luas kulit bola pada 5 m: A₁ = 4 × 3,14 × 5² = 314 m², sehingga I₁ = 314 W / 314 m² = 1,00 W/m². Luas kulit bola pada 10 m: A₂ = 4 × 3,14 × 10² = 1.256 m², sehingga I₂ = 314 W / 1.256 m² = 0,25 W/m². Saat jarak digandakan, cahaya menyebar pada bidang dua dimensi kulit bola yang luasnya membesar menjadi 2² = 4 kali lipat, sehingga kerapatan daya turun menjadi seperempatnya.",
+    "rubric": [
+     "Menghitung intensitas pada jarak 5 m sebesar 1,00 W/m².",
+     "Menghitung intensitas pada jarak 10 m sebesar 0,25 W/m².",
+     "Menunjukkan rasio I₂/I₁ = 1/4.",
+     "Menjelaskan penyebaran daya pada permukaan kulit bola 4πr² secara runtut."
+    ]
+   },
+   "e": "Hukum kuadrat terbalik bekerja karena sifat geometri tiga dimensi."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Tim panitia pensi sekolah mengeluh lampu sorot terlalu redup di spanduk yang berjarak 12 m. Satu anggota mengusulkan mengganti lampu dengan daya dua kali lipat, sedangkan anggota lain mengusulkan memindahkan lampu mendekat menjadi 6 m. Secara fisika, mana yang memberi peningkatan intensitas lebih besar?",
+   "o": [
+    [
+     "Mengganti lampu dua kali daya (menjadi 4 kali lebih terang)",
+     "Daya dua kali lipat hanya menaikkan intensitas menjadi 2 kali semula, bukan 4 kali."
+    ],
+    [
+     "Keduanya memberi intensitas akhir yang persis sama",
+     "Memangkas jarak separuh menaikkan I menjadi 2² = 4 kali, lebih tinggi dari penggandaan daya 2 kali."
+    ],
+    [
+     "Memindahkan lampu mendekat tidak mengubah intensitas selama daya tetap",
+     "Intensitas sangat bergantung pada jarak sesuai hukum kuadrat terbalik 1/r²."
+    ],
+    [
+     "Memindahkan lampu mendekat menjadi 6 m (menjadi 4 kali lebih terang)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pendekatan jarak separuh memberi faktor (12/6)² = 4 kali, sedangkan menggandakan daya hanya 2 kali."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Dalam perancangan stasiun uji lab berdaya masukan 400 W dan efisiensi 80% (P_rad = 320 W), dipilih jarak pagar operator 5 m tanpa sekat. Pilih semua kritik teknis yang tepat terhadap rancangan tersebut.",
+   "o": [
+    [
+     "Menambah sekat sedang (τ = 25%) sambil menjauhkan pagar menjadi 8 m dapat menekan I_op di bawah 0,10 W/m².",
+     ""
+    ],
+    [
+     "Mengurangi jarak operator menjadi 2 m membuat sinyal bocor makin kecil.",
+     "Mendekati sumber justru melipatgandakan intensitas paparan secara tajam."
+    ],
+    [
+     "Tanpa sekat, dibutuhkan jarak lebih dari 15 m agar intensitas turun di bawah 0,10 W/m².",
+     ""
+    ],
+    [
+     "Intensitas di operator masih sekitar 1,02 W/m², jauh melampaui batas contoh 0,10 W/m².",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kombinasi perisai dan jarak lebih jauh jauh lebih efisien dibanding hanya mengandalkan jarak."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Sebuah iklan daring mengklaim bahwa memindahkan router Wi-Fi 1 meter lebih dekat ke meja belajar akan \"membuat sinyal sepuluh kali lebih cepat dan menaikkan frekuensi dua kali lipat\". Evaluasi dua bagian klaim tersebut memakai hukum kuadrat terbalik dan sifat gelombang EM.",
+   "a": {
+    "model_answer": "Pertama, jika jarak awal misalnya 2 m lalu diperdekat menjadi 1 m, intensitas sinyal memang naik menjadi (2/1)² = 4 kali lebih kuat (bukan otomatis sepuluh kali, tergantung jarak awalnya). Namun kuat sinyal yang lebih baik hanya memperbaiki kestabilan koneksi, bukan menggandakan frekuensi. Kedua, frekuensi router tetap diatur oleh perangkat kerasnya (misalnya 2,4 GHz atau 5 GHz) dan tidak berubah karena posisi pengguna mendekat atau menjauh. Jadi klaim iklan tersebut berlebihan dan keliru secara konsep.",
+    "rubric": [
+     "Menilai klaim kenaikan sinyal menggunakan hukum kuadrat terbalik (r₁/r₂)².",
+     "Menegaskan bahwa rasio kenaikan tergantung jarak awal dan akhir, bukan angka tetap sepuluh kali.",
+     "Menyatakan bahwa frekuensi pemancar tetap dan tidak berubah karena jarak.",
+     "Memberikan kesimpulan evaluatif yang adil terhadap kebenaran iklan tersebut."
+    ]
+   },
+   "e": "Intensitas meningkat saat mendekat, tetapi frekuensi sumber tetap konstan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis hukum kuadrat terbalik dan rancangan",
+   "q": "Rancang konfigurasi pemancar uji model di halaman SMK menggunakan daya masukan P yang bisa dipilih (300 W atau 400 W), efisiensi η = 80%, serta dua pilihan lokasi operator (5 m atau 10 m) dengan sekat pilihan (tanpa sekat atau τ = 0,25). Tentukan pilihan agar P_rad paling besar 350 W, sinyal detektor di 4 m minimal 1,5 W/m², dan paparan operator paling besar 0,08 W/m² (gunakan π = 3,14). Tunjukkan semua hitunganmu.",
+   "a": {
+    "model_answer": "Pilih P = 400 W (η = 80%) sehingga P_rad = 320 W (memenuhi ≤ 350 W; jika P = 300 W maka P_rad = 240 W, memberi I_det = 240 / 200,96 = 1,19 W/m² yang gagal syarat ≥ 1,5 W/m²). Cek detektor di r = 4 m: A = 4 × 3,14 × 16 = 200,96 m², I_det = 320 / 200,96 = 1,59 W/m² (lolos ≥ 1,5 W/m²). Cek operator di r = 10 m dengan sekat τ = 0,25: A = 4 × 3,14 × 100 = 1.256 m², I_tanpa = 320 / 1.256 = 0,255 W/m², I_op = 0,25 × 0,255 = 0,064 W/m² (lolos ≤ 0,08 W/m²). Bila memakai jarak 5 m dengan sekat 0,25 masih menghasilkan 0,255 W/m² yang gagal.",
+    "rubric": [
+     "Memilih P = 400 W sehingga P_rad = 320 W dan membuktikan P = 300 W gagal syarat detektor.",
+     "Menghitung I_det ≈ 1,59 W/m² pada jarak 4 m dan membandingkan dengan 1,5 W/m².",
+     "Memilih jarak operator 10 m dan sekat τ = 0,25 serta menghitung I_op ≈ 0,064 W/m².",
+     "Membuktikan secara singkat mengapa jarak 5 m gagal memenuhi batas aman 0,08 W/m²."
+    ]
+   },
+   "e": "Perancangan seimbang mempertemukan kebutuhan sinyal minimum dan batas keselamatan sekaligus."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Non-ionisasi vs ionisasi dan pita aplikasi",
+   "q": "Tiga prinsip dasar proteksi radiasi ionisasi adalah waktu paparan singkat, jarak yang cukup jauh, dan penggunaan perisai yang sesuai.",
+   "a": "B",
+   "e": "Ketiga pilar ini menjadi standar internasional maupun nasional dalam menekan dosis paparan radiasi ionisasi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Non-ionisasi vs ionisasi dan pita aplikasi",
+   "q": "Manakah kelompok alat rumah tangga dan layanan publik berikut yang seluruhnya bekerja pada pita radiasi non-ionisasi?",
+   "o": [
+    [
+     "Radio FM, oven mikro, remote TV, dan lampu belajar",
+     ""
+    ],
+    [
+     "Radio FM, mesin rontgen gigi, dan oven mikro",
+     "Mesin rontgen gigi memakai sinar-X yang tergolong radiasi ionisasi."
+    ],
+    [
+     "Remote TV, terapi sinar gamma, dan lampu belajar",
+     "Terapi sinar gamma berada di ujung spektrum ionisasi berfrekuensi sangat tinggi."
+    ],
+    [
+     "Lampu belajar, UV sterilisasi ruang, dan radar cuaca",
+     "UV sterilisasi (UV-C) memerlukan pengamanan khusus karena dapat merusak DNA sel dan berbatasan ke ionisasi."
+    ]
+   ],
+   "a": "A",
+   "e": "Radio, gelombang mikro, inframerah, dan cahaya tampak tergolong non-ionisasi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Non-ionisasi vs ionisasi dan pita aplikasi",
+   "q": "Mengapa lampu sterilisasi UV-C di ruang laboratorium tidak boleh dinyalakan ketika siswa masih berada di dalam ruangan?",
+   "o": [
+    [
+     "Karena UV-C tidak bisa merambat jika ada manusia di dalam ruang",
+     "UV-C tetap merambat di udara dan justru dapat mengenai mata serta kulit secara langsung."
+    ],
+    [
+     "Karena cahaya UV-C akan merusak layar kalkulator siswa seketika",
+     "Alasan pelarangan utamanya adalah keselamatan jaringan mata dan kulit manusia, bukan kalkulator."
+    ],
+    [
+     "Paparan langsung UV-C berisiko merusak kulit dan mata",
+     ""
+    ],
+    [
+     "Karena UV-C menghasilkan bunyi ultrasonik yang memekakkan telinga",
+     "UV-C merupakan gelombang elektromagnetik yang tidak mengeluarkan bunyi."
+    ]
+   ],
+   "a": "C",
+   "e": "UV-C dipakai untuk menonaktifkan kuman sehingga berbahaya bila mengenai mata atau kulit tanpa pelindung."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Non-ionisasi vs ionisasi dan pita aplikasi",
+   "q": "Pilih semua pasangan aplikasi dan pita spektrum EM yang tepat.",
+   "o": [
+    [
+     "Kamera pencitra panas tubuh (termal) → inframerah.",
+     ""
+    ],
+    [
+     "Siaran televisi dan radio komunitas → gelombang radio.",
+     ""
+    ],
+    [
+     "Pengendali jarak jauh (remote) televisi → sinar gamma.",
+     "Sinar gamma berbahaya dan dipakai untuk sterilisasi medis/terapi terkontrol, bukan remote TV."
+    ],
+    [
+     "Pemindaian tulang (rontgen) → sinar-X.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Sifat daya tembus dan interaksi tiap pita menentukan kesesuaian penerapannya."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Non-ionisasi vs ionisasi dan pita aplikasi",
+   "q": "Sinar gamma memiliki panjang gelombang lebih pendek daripada sinar-X sehingga memiliki daya tembus yang sangat tinggi.",
+   "a": "B",
+   "e": "Sinar gamma berada di ujung frekuensi tertinggi spektrum EM dan umumnya membutuhkan perisai beton atau timbal sangat tebal."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Petugas radiologi memotong waktu paparan dari 10 detik menjadi 4 detik sambil menjaga jarak dan perisai sama. Berapa persen sisa paparan energi yang diterimanya dibanding semula?",
+   "a": {
+    "accepted": [
+     "40",
+     "40%"
+    ],
+    "numeric": 40,
+    "tolerance": 0
+   },
+   "e": "Paparan berbanding lurus dengan waktu: (4 / 10) × 100% = 40%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Seorang pekerja memundurkan posisinya dari jarak 1 m menjadi 5 m dari sumber sinar-X model. Menjadi berapa persen laju intensitas paparan yang diterimanya dibanding semula?",
+   "a": {
+    "accepted": [
+     "4",
+     "4%"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Sesuai hukum kuadrat terbalik: (1 / 5)² × 100% = (1/25) × 100% = 4%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Satu lapis pelindung timbal tipis dalam model latihan meneruskan 20% sinar-X (τ = 0,20). Jika dua lapis serupa dipasang berurutan, berapa persen intensitas awal yang masih lolos?",
+   "a": {
+    "accepted": [
+     "4",
+     "4%"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Transmisi gabungan = 0,20 × 0,20 = 0,04 = 4%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Waktu pemeriksaan model adalah 6 detik dengan intensitas 50 mW/m² setelah perisai. Berapa total energi radiasi per meter persegi yang diterima dalam mJ/m²?",
+   "a": {
+    "accepted": [
+     "300",
+     "300 mJ/m²"
+    ],
+    "numeric": 300,
+    "tolerance": 0
+   },
+   "e": "Energi per luas = I × t = 50 mW/m² × 6 s = 300 mJ/m²."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Satelit penginderaan jauh dan BMKG memanfaatkan beberapa pita spektrum untuk memantau cuaca. Mengapa kanal gelombang mikro diutamakan untuk radar hujan?",
+   "o": [
+    [
+     "Karena gelombang mikro mampu membakar awan hingga langsung cerah",
+     "Daya radar cuaca terlalu kecil untuk menguapkan awan; ia hanya mendeteksi pantulannya."
+    ],
+    [
+     "Karena panjang gelombangnya menembus awan dan memantul dari hujan",
+     ""
+    ],
+    [
+     "Karena cahaya tampak tidak dapat menembus atmosfer Bumi saat siang",
+     "Cahaya tampak menembus udara cerah, tetapi dihamburkan hebat oleh awan hujan pekat."
+    ],
+    [
+     "Karena gelombang mikro merupakan radiasi ionisasi berenergi tinggi",
+     "Gelombang mikro tergolong radiasi non-ionisasi, bukan ionisasi."
+    ]
+   ],
+   "a": "B",
+   "e": "Radar cuaca mengukur gema gelombang mikro yang dipantulkan tetes hujan di dalam awan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Dalam suatu ruang praktikum simulasi, operator menerima 100 satuan paparan saat berdiri di jarak 2 m selama 8 detik tanpa perisai. Bila ia mundur ke 4 m selama 4 detik tetap tanpa perisai, berapa satuan paparan yang diterimanya?",
+   "o": [
+    [
+     "25 satuan",
+     "Faktor jarak (2/4)² = 1/4 sudah benar dihitung, tetapi pengurangan waktu separuh belum diterapkan."
+    ],
+    [
+     "50 satuan",
+     "Hanya waktu paparan yang dibagi dua, sedangkan efek jarak 2 kali lipat terabaikan."
+    ],
+    [
+     "6,25 satuan",
+     "Faktor jarak dan waktu dikalikan terlalu kecil seolah waktu juga dikuadratkan."
+    ],
+    [
+     "12,5 satuan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "100 × (2/4)² × (4/8) = 100 × 0,25 × 0,5 = 12,5 satuan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Sensor termometer dahi tanpa kontak di posyandu mengukur radiasi alami tubuh manusia yang berada terutama pada pita ...",
+   "o": [
+    [
+     "Ultraviolet",
+     "Tubuh manusia pada suhu sekitar 37 °C tidak memancarkan ultraviolet dalam jumlah bermakna."
+    ],
+    [
+     "Sinar-X",
+     "Sinar-X hanya dihasilkan tabung tegangan tinggi atau peristiwa atom berenergi tinggi, bukan suhu tubuh."
+    ],
+    [
+     "Inframerah",
+     ""
+    ],
+    [
+     "Gelombang radio panjang",
+     "Puncak pancaran panas benda bersuhu ruang berada pada inframerah, bukan radio panjang."
+    ]
+   ],
+   "a": "C",
+   "e": "Termometer inframerah pasif menangkap radiasi termal dari permukaan kulit tanpa memancarkan sinar berbahaya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan proteksi dan aplikasi kontekstual",
+   "q": "Sebuah pita spektrum dipakai untuk mensterilkan kemasan air minum tanpa merebus air tersebut. Pita yang dimaksud adalah ...",
+   "o": [
+    [
+     "Ultraviolet (UV-C)",
+     ""
+    ],
+    [
+     "Inframerah jauh",
+     "Inframerah memanaskan permukaan benda, tidak cocok untuk sterilisasi dingin."
+    ],
+    [
+     "Radio AM",
+     "Gelombang radio berfrekuensi terlalu rendah untuk merusak struktur kuman di air."
+    ],
+    [
+     "Cahaya tampak merah",
+     "Cahaya merah biasa tidak cukup kuat menonaktifkan mikroorganisme."
+    ]
+   ],
+   "a": "A",
+   "e": "Radiasi UV-C terkontrol di dalam tabung tertutup menonaktifkan bakteri dan virus di air minum."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Di ruang rontgen sebuah puskesmas, kaca ruang kendali memungkinkan petugas melihat pasien sekaligus melindungi petugas. Bahan kaca yang tepat adalah ...",
+   "o": [
+    [
+     "Kaca jendela biasa berketebalan ganda agar pasien terdengar lebih pelan",
+     "Kaca silikat biasa tidak memiliki kandungan logam berat cukup tinggi untuk menahan sinar-X."
+    ],
+    [
+     "Plastik akrilik transparan supaya kaca tidak mudah pecah saat dibersihkan",
+     "Akrilik bermassa jenis rendah sehingga sebagian besar sinar-X mudah menembusnya."
+    ],
+    [
+     "Cermin gelap satu arah agar cahaya lampu tidak menyilaukan tabung rontgen",
+     "Lapisan reflektif cermin tipis hanya memantulkan cahaya tampak, bukan sinar-X."
+    ],
+    [
+     "Kaca timbal khusus yang mampu menyerap sinar-X sambil tetap tembus cahaya tampak",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kaca timbal memadukan transparansi optik untuk cahaya tampak dan daya serap tinggi untuk sinar-X."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Seorang petugas laboratorium membandingkan dua skenario paparan sinar-X model. Skenario P: jarak 3 m, waktu 10 s, tanpa sekat. Skenario Q: jarak 6 m, waktu 20 s, sekat τ = 0,50. Bagaimana perbandingan total paparan Q terhadap P?",
+   "o": [
+    [
+     "Q sama besar dengan P karena waktu dua kali dikompensasi sekat separuh",
+     "Pengaruh jarak yang digandakan (faktor 1/4) belum ikut dimasukkan dalam perhitungan."
+    ],
+    [
+     "Q bernilai 1/4 kali paparan P",
+     ""
+    ],
+    [
+     "Q bernilai 1/2 kali paparan P",
+     "Rasio jarak (3/6)² adalah 1/4, sehingga 1/4 × 2 × 0,50 menghasilkan 1/4, bukan 1/2."
+    ],
+    [
+     "Q bernilai 2 kali lebih besar dari P",
+     "Waktu yang lebih lama terlampaui oleh kombinasi jarak ganda dan sekat pelindung."
+    ]
+   ],
+   "a": "B",
+   "e": "Q / P = (3/6)² × (20/10) × 0,50 = 0,25 × 2 × 0,50 = 0,25 (1/4 kali)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Perhatikan kasus pemanfaatan sinar-X di rumah sakit dan ruang pemeriksaan bagasi bandara. Pilih semua pernyataan yang tepat secara fisika dan keselamatan.",
+   "o": [
+    [
+     "Menjauhkan petugas satu langkah dari sumber mengurangi intensitas sesuai hukum kuadrat terbalik.",
+     ""
+    ],
+    [
+     "Petugas bandara tidak memasukkan tangan ke dalam terowongan sinar-X yang sedang aktif.",
+     ""
+    ],
+    [
+     "Paparan sinar-X pada makanan di pemindai bagasi membuat makanan berubah menjadi bahan radioaktif.",
+     "Sinar-X hanya melewati benda untuk pencitraan dan tidak mengubah atom makanan menjadi radioaktif."
+    ],
+    [
+     "Sinar-X yang menembus jaringan lunak tetapi banyak diserap tulang membentuk bayangan kontras pada film atau detektor.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Penggunaan sinar-X aman selama prosedur waktu, jarak, dan perisai dipatuhi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Sebuah sekolah menerima pesan berantai bahwa \"menyalakan oven mikro selama dua menit membuat makanan memancarkan radiasi radioaktif\". Pilih semua penjelasan ilmiah yang mematahkan pesan itu.",
+   "o": [
+    [
+     "Begitu pintu dibuka atau alat mati, pemancaran gelombang mikro langsung berhenti.",
+     ""
+    ],
+    [
+     "Gelombang mikro memiliki frekuensi lebih tinggi daripada sinar gamma.",
+     "Justru gelombang mikro berada jutaan kali lebih rendah frekuensinya dibanding sinar gamma."
+    ],
+    [
+     "Oven mikro memakai gelombang mikro non-ionisasi yang diserap molekul air menjadi panas.",
+     ""
+    ],
+    [
+     "Sifat non-ionisasi tidak mengubah inti atom makanan menjadi zat radioaktif.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Gelombang mikro hanya memicu getaran molekul polar seperti air untuk menghangatkan makanan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Jika dua skenario pemakaian sinar-X memiliki produk intensitas × waktu yang sama, tetapi skenario A memakai jarak dua kali lebih jauh, berarti sumber pada skenario A harus empat kali lebih kuat atau waktunya lebih lama.",
+   "a": "B",
+   "e": "Karena intensitas turun 1/4 saat jarak digandakan, menjaga dosis sama menuntut kompensasi daya 4 kali atau waktu 4 kali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Tim sekolah melakukan kampanye edukasi radiasi Matahari di lapangan upacara. Mengapa penggunaan tabir surya dan berteduh saat siang hari terik lebih relevan dibanding memakai kaus tebal hitam saja untuk melindungi mata dan wajah?",
+   "o": [
+    [
+     "Indeks UV tertinggi siang hari dan UV dapat merusak kulit serta mata",
+     ""
+    ],
+    [
+     "Matahari siang memancarkan sinar gamma kuat yang harus ditahan baju hitam",
+     "Atmosfer menyerap sinar gamma dari luar angkasa; bahaya utama permukaan adalah sinar UV."
+    ],
+    [
+     "Cahaya tampak siang hari menyebabkan ionisasi langsung di dalam tulang",
+     "Cahaya tampak termasuk radiasi non-ionisasi dan tidak mengionisasi tulang."
+    ],
+    [
+     "Gelombang radio Matahari menjadi alasan utama kulit terbakar",
+     "Kulit terbakar disebabkan paparan ultraviolet berlebih, bukan gelombang radio."
+    ]
+   ],
+   "a": "A",
+   "e": "UV Matahari yang mencapai permukaan sebagian dapat dicegah dengan berteduh, kacamata berfilter UV, dan tabir surya."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Di sebuah klinik gigi di Yogyakarta, operator berdiri di balik sekat timbal saat mengambil foto rontgen panoramik selama 5 detik. Bandingkan paparan total operator dengan seseorang yang berdiri tanpa sekat pada jarak separuh selama 10 detik, jika sekat timbal meloloskan 10% sinar-X (τ = 0,10). Jelaskan prinsip proteksi mana saja yang bekerja.",
+   "a": {
+    "model_answer": "Misalkan paparan di posisi operator tanpa sekat selama 5 detik bernilai D₀. Orang yang berdiri di jarak separuh menerima intensitas (2/1)² = 4 kali lebih kuat; dengan waktu 10 detik (2 kali lebih lama), paparannya menjadi 4 × 2 = 8 D₀. Sementara operator memakai sekat τ = 0,10 sehingga menerima 0,10 D₀. Perbandingan paparan operator terhadap orang itu adalah 0,10 / 8 = 1/80 kali. Ketiga prinsip proteksi bekerja sekaligus: waktu lebih singkat, jarak lebih jauh, dan perisai timbal.",
+    "rubric": [
+     "Menghitung faktor jarak (2²) = 4 kali lipat.",
+     "Menghitung faktor waktu (10/5) = 2 kali lipat.",
+     "Menghitung redaman perisai τ = 0,10 sehingga rasio total 1/80.",
+     "Menyebutkan ketiga prinsip proteksi (waktu, jarak, perisai) dengan tepat."
+    ]
+   },
+   "e": "Menggabungkan ketiga pilar proteksi menghasilkan pengurangan dosis yang sangat besar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Seorang warga mengusulkan agar semua tiang pemancar radio FM di kecamatan dipindahkan ke tengah hutan sejauh 50 km karena takut menyebabkan penyakit akibat sinar-X. Bagaimana evaluasi paling masuk akal secara ilmiah?",
+   "o": [
+    [
+     "Usulan sangat tepat karena radio FM dan sinar-X berasal dari pita frekuensi yang sama persis",
+     "Radio FM bekerja sekitar 100 MHz, sedangkan sinar-X sekitar 10¹⁸ Hz (sepuluh miliar kali lebih tinggi)."
+    ],
+    [
+     "Usulan tepat hanya bila seluruh antena diganti menjadi pemancar sinar gamma",
+     "Sinar gamma bersifat ionisasi sangat berbahaya dan tidak dipakai untuk siaran radio."
+    ],
+    [
+     "Usulan kurang tepat karena radio FM hanya bisa merambat sejauh 100 meter saja",
+     "Gelombang radio FM justru dapat menjangkau puluhan kilometer bila tanpa penghalang bukit besar."
+    ],
+    [
+     "Usulan kurang tepat karena radio FM non-ionisasi dan penting untuk informasi darurat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pengambilan kebijakan publik harus membedakan pita ionisasi vs non-ionisasi serta menimbang manfaat layanan informasi darurat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Seorang siswa menulis laporan ilmiah populer tentang keselamatan gelombang EM. Pilih semua kalimat yang akurat dan bertanggung jawab secara ilmiah.",
+   "o": [
+    [
+     "Kata radiasi mencakup spektrum luas mulai dari cahaya lampu hingga sinar-X sehingga risikonya harus dilihat dari jenis pita dan intensitasnya.",
+     ""
+    ],
+    [
+     "Pemeriksaan rontgen dilakukan berdasarkan rekomendasi dokter agar manfaat diagnosis jauh melampaui risiko kecil paparannya.",
+     ""
+    ],
+    [
+     "Penggunaan kipas angin biasa bisa menetralkan sinar-X yang menembus dinding ruang rontgen.",
+     "Aliran udara kipas tidak menahan atau membelokkan radiasi elektromagnetik sinar-X."
+    ],
+    [
+     "Pengawasan keselamatan pemanfaatan radiasi pengion di Indonesia ditangani oleh badan resmi seperti BAPETEN.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Komunikasi sains yang baik bebas dari kepanikan maupun klaim palsu."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Sebuah brosur daring menawarkan \"stiker logam penangkal radiasi\" yang ditempel di belakang ponsel dengan klaim mampu menghilangkan 100% radiasi berbahaya sambil menjaga sinyal tetap penuh. Evaluasi klaim tersebut dari prinsip fisika komunikasi dan perbedaan non-ionisasi vs ionisasi.",
+   "a": {
+    "model_answer": "Pertama, sinyal ponsel bekerja menggunakan gelombang mikro non-ionisasi berdaya rendah; ia bukan radiasi ionisasi seperti sinar-X atau sinar gamma. Kedua, terdapat kontradiksi fisika pada klaim tersebut: jika sebuah perisai benar-benar memblokir 100% gelombang EM di sekitar antena, maka ponsel tidak bisa mengirim maupun menerima sinyal panggilan sehingga justru tidak berfungsi. Jika sinyal tetap penuh, artinya gelombang tetap dipancarkan dan stiker kecil itu tidak menghalanginya.",
+    "rubric": [
+     "Menjelaskan bahwa ponsel memakai gelombang EM non-ionisasi berdaya rendah.",
+     "Menunjukkan kontradiksi antara klaim memblokir 100% radiasi dan menjaga sinyal tetap penuh.",
+     "Menilai bahwa stiker logam kecil tidak mengubah sifat pita sinyal ponsel.",
+     "Memberi kesimpulan kritis terhadap klaim pemasaran tersebut."
+    ]
+   },
+   "e": "Memahami sifat gelombang EM membantu kamu menyaring klaim produk yang tidak berdasar."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi keselamatan dan pengambilan keputusan",
+   "q": "Rancang panduan keselamatan singkat (berisi 4 poin tindakan terukur) bagi sebuah ruang laboratorium sekolah yang memiliki unit lampu sterilisasi UV-C tertutup untuk alat praktikum. Sertakan pula alasan fisika untuk tiap poin dan jelaskan mengapa panduan ini tidak sama dengan prosedur ruang rontgen rumah sakit.",
+   "a": {
+    "model_answer": "Panduan: (1) Tutup rapat pintu kompartemen UV-C sebelum tombol menyala agar perisai akrilik/kaca khusus menyerap sinar UV dan mencegah paparan langsung mata/kulit; (2) Gunakan sakelar otomatis (interlock) dan timer singkat sesuai kebutuhan sterilisasi untuk membatasi waktu paparan; (3) Jaga jarak aman minimal 2 m dari unit jika harus memeriksa indikator luar karena intensitas turun menurut 1/r²; (4) Pasang label peringatan jelas serta larang siswa membuka ruang lampu tanpa izin guru. Perbedaan dengan ruang rontgen: UV-C mudah diserap oleh penutup kaca/plastik khusus dan udara dalam jarak pendek, sedangkan sinar-X rumah sakit adalah radiasi ionisasi berdaya tembus tinggi sehingga wajib memakai timbal/beton tebal dan pengawasan resmi tenaga radiologi/BAPETEN.",
+    "rubric": [
+     "Menyusun 4 tindakan terukur mencakup perisai, waktu, jarak, dan prosedur izin/label.",
+     "Menyertakan alasan fisika (serapan perisai, batas waktu, hukum 1/r²) pada tindakan.",
+     "Membedakan daya tembus dan kebutuhan perisai UV-C dari sinar-X rumah sakit.",
+     "Menekankan batas bahwa prosedur klinis sinar-X berada di bawah pengawasan tenaga resmi."
+    ]
+   },
+   "e": "Setiap pita radiasi membutuhkan rancangan keselamatan sesuai daya tembus dan risikonya."
+  }
+ ]
+}

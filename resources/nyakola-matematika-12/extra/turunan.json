@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa laju rata-rata belum menggambarkan satu saat?",
+     "p": [
+      "Bayangkan perjalanan sepeda selama 1 jam sejauh 18 km. Kecepatan rata-ratanya 18 km/jam, padahal saat berhenti di lampu merah kecepatannya 0 dan saat meluncur turun bisa mencapai 30 km/jam.",
+      "Karena itu kita butuh limit selang menuju nol untuk membaca laju tepat di satu saat."
+     ]
+    },
+    {
+     "h": "Mengapa tali busur berubah menjadi garis singgung?",
+     "p": [
+      "Ketika titik kedua digeser makin dekat ke titik pertama, tali busur tetap memotong kurva di dua tempat yang makin rapat.",
+      "Pada batas jarak menuju nol, arah garisnya berimpit dengan kemiringan lokal kurva tepat di satu titik itu."
+     ]
+    },
+    {
+     "h": "Mengapa ketinggian grafik tidak sama dengan turunannya?",
+     "p": [
+      "Sebuah jalan tol layang bisa berada 15 meter di atas tanah namun benar-benar datar, sehingga kemiringannya nol. Sebaliknya, tanjakan curam di dekat dasar jalan justru punya kemiringan besar.",
+      "Turunan hanya menjawab seberapa curam grafik berubah, bukan seberapa tinggi letaknya."
+     ]
+    },
+    {
+     "h": "Mengapa grafik f′ bisa tampak berbeda dari f?",
+     "p": [
+      "Jika posisi naik lurus dengan kemiringan tetap, grafik posisinya miring sementara grafik kecepatannya mendatar. Jika posisi berbentuk parabola, grafik kecepatannya berupa garis lurus.",
+      "Turunan selalu mengambil tingkat perubahan dari fungsi aslinya."
+     ]
+    },
+    {
+     "h": "Mengapa sudut tajam tidak memiliki turunan?",
+     "p": [
+      "Pada titik patah seperti puncak huruf V terbalik, kemiringan dari kiri bernilai positif sementara dari kanan langsung bernilai negatif.",
+      "Tidak ada satu garis singgung tunggal yang mewakili kedua sisi, jadi turunannya tidak ada di titik sudut itu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Posisi seekor kucing berjalan lurus mengikuti s(t) = t² + 4t (meter, sekon). Hitung kecepatan rata-rata pada selang t = 1 s sampai t = 4 s.",
+     "steps": [
+      "Hitung posisi di ujung selang: s(1) = 1 + 4 = 5 m dan s(4) = 16 + 16 = 32 m.",
+      "Cari perpindahan: Δs = 32 − 5 = 27 m dalam waktu Δt = 4 − 1 = 3 s.",
+      "Bagi keduanya: v rata-rata = 27/3 = 9 m/s."
+     ],
+     "ans": "9 m/s"
+    },
+    {
+     "q": "Gunakan definisi turunan untuk menentukan f′(2) jika f(x) = 3x² − 2x.",
+     "steps": [
+      "Hitung f(2) = 12 − 4 = 8 dan f(2 + h) = 3(4 + 4h + h²) − 2(2 + h) = 8 + 10h + 3h².",
+      "Kurangkan dan bagi dengan h: (10h + 3h²)/h = 10 + 3h untuk h ≠ 0.",
+      "Saat h → 0, nilainya menuju 10."
+     ],
+     "ans": "10"
+    },
+    {
+     "q": "Sebuah tangga posisi di pencatat lift menunjukkan ketinggian naik lurus dari 2 m pada t = 0 s ke 14 m pada t = 4 s. Berapa kecepatan sesaatnya di t = 2 s?",
+     "steps": [
+      "Karena grafik posisi berupa garis lurus, kemiringannya sama di setiap saat.",
+      "Hitung gradien: (14 − 2)/(4 − 0) = 12/4 = 3 m/s.",
+      "Jadi kecepatan sesaat di t = 2 s tepat 3 m/s."
+     ],
+     "ans": "3 m/s"
+    }
+   ],
+   "life": "Saat memantau arus lalu lintas atau perjalanan KRL antarstasiun di Indonesia, kecepatan rata-rata hanya memberi gambaran umum satu trayek, sedangkan speedometer di depan masinis membaca laju perubahan sesaat yang membantu pengereman tepat waktu di peron."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa aturan hasil kali memiliki dua suku?",
+     "p": [
+      "Bayangkan sebuah persegi panjang dengan panjang u dan lebar v yang sama-sama bertambah. Pertambahan luasnya terdiri dari dua strip sisi (u′v dan uv′) ditambah sudut sangat kecil yang hilang saat selang menuju nol.",
+      "Karena kedua sisi berubah bersamaan, keduanya harus ikut menyumbang perubahan."
+     ]
+    },
+    {
+     "h": "Mengapa aturan rantai mengalikan laju?",
+     "p": [
+      "Jika harga dolar naik Rp500 dan 1 porsi bahan butuh 2 dolar, perubahan harga per porsi adalah 2 × Rp500 = Rp1.000. Laju luar dikalikan dengan laju dalam.",
+      "Hal yang sama berlaku pada fungsi bertingkat f(g(x)): laju perubahan f terhadap g dikalikan laju perubahan g terhadap x."
+     ]
+    },
+    {
+     "h": "Mengapa trigonometri dalam kalkulus memakai radian?",
+     "p": [
+      "Radian mengukur sudut langsung dari perbandingan panjang busur terhadap jari-jari lingkaran satuan.",
+      "Dengan satuan itu, batas perbandingan sin h per h saat h → 0 tepat bernilai 1, sehingga (sin x)′ = cos x tanpa faktor pengali tambahan."
+     ]
+    },
+    {
+     "h": "Mengapa turunan eˣ sama dengan eˣ?",
+     "p": [
+      "Bilangan e ≈ 2,718 dipilih secara khusus agar gradien garis singgung kurva y = eˣ di x = 0 tepat sama dengan 1.",
+      "Sifat istimewa itu membuat laju pertumbuhan eˣ di setiap titik selalu persis sebesar nilai fungsinya sendiri."
+     ]
+    },
+    {
+     "h": "Mengapa e^(2x) berbeda dari xⁿ?",
+     "p": [
+      "Pada xⁿ, bilangan pokok x berubah sedangkan pangkat n tetap. Pada e^(2x), bilangan pokok e tetap sedangkan pangkat 2x berubah.",
+      "Perbedaan letak variabel membuat kita wajib memakai aturan eksponensial dan aturan rantai, bukan aturan pangkat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung turunan f(x) = x³ · e^x di titik x = 1.",
+     "steps": [
+      "Gunakan aturan hasil kali dengan u = x³ (u′ = 3x²) dan v = e^x (v′ = e^x).",
+      "f′(x) = 3x²e^x + x³e^x = (3x² + x³)e^x.",
+      "Pada x = 1: f′(1) = (3 + 1)e¹ = 4e."
+     ],
+     "ans": "4e"
+    },
+    {
+     "q": "Tentukan nilai g′(0) untuk fungsi bertingkat g(x) = (5x + 2)³.",
+     "steps": [
+      "Bagian luar ( )³ diturunkan menjadi 3( )², bagian dalam 5x + 2 diturunkan menjadi 5.",
+      "Kalikan keduanya: g′(x) = 15(5x + 2)².",
+      "Pada x = 0: g′(0) = 15(2)² = 15 · 4 = 60."
+     ],
+     "ans": "60"
+    },
+    {
+     "q": "Hitung h′(π/4) untuk h(x) = sin(2x) dengan x dalam radian.",
+     "steps": [
+      "Gunakan aturan rantai: h′(x) = cos(2x) · 2 = 2cos(2x).",
+      "Pada x = π/4, sudut dalam menjadi 2(π/4) = π/2.",
+      "Nilai cos(π/2) = 0, sehingga h′(π/4) = 2(0) = 0."
+     ],
+     "ans": "0"
+    }
+   ],
+   "life": "Sistem gir sepeda lipat atau sepeda motor di jalanan Indonesia bekerja seperti aturan rantai: putaran pedal menggerakkan gir depan, rantai memutar gir belakang, dan akhirnya roda bergerak. Jika kedua perbandingan gigi dikalikan, kamu langsung tahu berapa kali lebih cepat roda berputar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa garis singgung cukup memakai satu titik dan satu gradien?",
+     "p": [
+      "Setiap garis lurus ditentukan secara unik oleh satu titik yang dilalui dan satu kemiringan.",
+      "Titiknya datang dari fungsi asli (a, f(a)), sedangkan kemiringannya datang dari turunan f′(a)."
+     ]
+    },
+    {
+     "h": "Mengapa f′ > 0 berarti grafik naik?",
+     "p": [
+      "Bila nilai x digeser sedikit ke kanan (Δx > 0) dan gradiennya positif, perubahan tingginya Δy juga positif.",
+      "Artinya titik baru berada lebih tinggi daripada titik sebelumnya."
+     ]
+    },
+    {
+     "h": "Mengapa f′ = 0 baru menjadi calon puncak atau lembah?",
+     "p": [
+      "Mendatar sesaat hanya memberi tahu kemiringan nol. Setelah itu grafik bisa berbalik turun (puncak), berbalik naik (lembah), atau lanjut ke arah semula.",
+      "Contoh paling sederhana adalah x³ di x = 0 yang mendatar sesaat lalu terus naik."
+     ]
+    },
+    {
+     "h": "Mengapa perubahan tanda yang memutuskan jenis titik?",
+     "p": [
+      "Bila sebelum a grafik naik (f′ > 0) dan sesudah a turun (f′ < 0), maka a lebih tinggi dari tetangganya sehingga menjadi puncak lokal.",
+      "Sebaliknya, bila turun lalu naik, titik itu lebih rendah dari tetangganya sehingga menjadi lembah lokal."
+     ]
+    },
+    {
+     "h": "Mengapa perancangan fungsi memakai turunan sebagai persamaan?",
+     "p": [
+      "Setiap syarat kemiringan, puncak, atau lembah dapat diterjemahkan langsung menjadi persamaan aljabar pada koefisien f′(x).",
+      "Setelah koefisien didapat, kita tetap wajib memeriksa tanda f′ di kiri dan kanan agar puncak dan lembah tidak tertukar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tentukan persamaan garis singgung kurva y = x² − 3x + 4 di titik x = 3.",
+     "steps": [
+      "Titik singgung: y(3) = 9 − 9 + 4 = 4 → (3, 4).",
+      "Gradien: y′(x) = 2x − 3 → y′(3) = 6 − 3 = 3.",
+      "Persamaan garis: y − 4 = 3(x − 3) → y = 3x − 5."
+     ],
+     "ans": "y = 3x − 5"
+    },
+    {
+     "q": "Tentukan selang saat fungsi f(x) = x³ − 12x naik dan turun.",
+     "steps": [
+      "Turunkan: f′(x) = 3x² − 12 = 3(x − 2)(x + 2). Pembuat nol di x = −2 dan x = 2.",
+      "Uji tanda: positif untuk x < −2, negatif untuk −2 < x < 2, positif untuk x > 2.",
+      "Jadi f naik pada x < −2 atau x > 2, dan turun pada −2 < x < 2."
+     ],
+     "ans": "naik: x < −2 atau x > 2; turun: −2 < x < 2"
+    },
+    {
+     "q": "Diketahui g(x) = x³ − 6x² + 5. Tentukan titik puncak dan titik lembah lokalnya.",
+     "steps": [
+      "g′(x) = 3x² − 12x = 3x(x − 4), nol di x = 0 dan x = 4.",
+      "Tanda g′ berubah dari + ke − di x = 0 (puncak) dan dari − ke + di x = 4 (lembah).",
+      "Hitung ordinat: g(0) = 5 dan g(4) = 64 − 96 + 5 = −27."
+     ],
+     "ans": "puncak (0, 5) dan lembah (4, −27)"
+    }
+   ],
+   "life": "Saat insinyur jalan merancang tanjakan dan turunan di jalur pegunungan seperti Puncak atau Kelok 9 di Sumatra Barat, kemiringan jalan dipantau agar tidak terlalu curam dan peralihan dari tanjakan ke turunan di puncak bukit terasa mulus dan aman bagi kendaraan."
+  }
+ ]
+}

@@ -1,0 +1,1669 @@
+{
+ "module": "T12-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Besaran utama",
+   "q": "Dalam sistem pemantauan fasilitas, ukuran yang paling langsung menggambarkan risiko utama benda atau layanan yang sedang dijaga disebut...",
+   "o": [
+    [
+     "Besaran utama",
+     ""
+    ],
+    [
+     "Warna ikon aplikasi",
+     "Tampilan warna ikon hanya unsur visual antarmuka, bukan ukuran kondisi fisik yang dipantau."
+    ],
+    [
+     "Nomor seri kabel",
+     "Nomor seri dipakai untuk pencatatan inventaris perangkat keras, bukan indikator risiko operasional."
+    ],
+    [
+     "Ukuran bingkai monitor",
+     "Lebar bingkai layar hanya memengaruhi ruang tampil dan tidak mengukur bahaya apa pun."
+    ]
+   ],
+   "a": "A",
+   "e": "Besaran utama dipilih langsung dari risiko agar peringatan mencerminkan keadaan yang benar-benar penting."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Arah ambang",
+   "q": "Panel surya di gardu hutan dijaga agar baterainya tidak pernah kehabisan daya saat malam hari. Kombinasi besaran dan ambang mana yang tepat?",
+   "o": [
+    [
+     "Tegangan baterai dengan ambang atas saja",
+     "Ambang atas hanya berguna mencegah pengisian berlebih, tidak mendeteksi saat baterai hampir kosong."
+    ],
+    [
+     "Tegangan baterai dengan ambang bawah",
+     ""
+    ],
+    [
+     "Kecerahan cahaya matahari dengan ambang atas",
+     "Cahaya berlebih di siang hari justru mengisi baterai, bukan penyebab padamnya listrik malam."
+    ],
+    [
+     "Jumlah baut dudukan panel surya",
+     "Banyaknya baut merupakan data pemasangan mekanis yang tidak berubah mengikuti sisa daya listrik."
+    ]
+   ],
+   "a": "B",
+   "e": "Risiko padam timbul saat tegangan jatuh terlalu rendah sehingga sistem memerlukan ambang bawah."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Interval pantau",
+   "q": "Sensor kelembapan di lumbung padi mengirim 1 paket data setiap 15 menit. Dalam 6 jam penuh (360 menit), berapa paket data yang seharusnya diterima server?",
+   "a": {
+    "accepted": [
+     "24",
+     "24 paket"
+    ],
+    "numeric": 24,
+    "tolerance": 0
+   },
+   "e": "Dalam 1 jam (60 menit) ada 60 / 15 = 4 paket. Untuk 6 jam penuh: 4 × 6 = 24 paket."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rata-rata vs puncak",
+   "q": "Empat bacaan suhu freezer daging adalah minus 18 °C, minus 17 °C, minus 19 °C, dan minus 6 °C (ambang atas aman minus 12 °C). Berapa rata-rata keempat bacaan tersebut?",
+   "o": [
+    [
+     "minus 18 °C",
+     "Angka minus 18 °C hanya mencerminkan bacaan pertama dan mengabaikan tiga pengukuran lain termasuk lonjakan."
+    ],
+    [
+     "minus 12 °C",
+     "Angka minus 12 °C merupakan nilai ambang atas pada soal, bukan hasil perhitungan rata-rata."
+    ],
+    [
+     "minus 15 °C",
+     ""
+    ],
+    [
+     "minus 6 °C",
+     "Angka minus 6 °C adalah nilai puncak terpanas yang muncul, bukan rata-rata seluruh data."
+    ]
+   ],
+   "a": "C",
+   "e": "Jumlah = (-18) + (-17) + (-19) + (-6) = -60 °C. Rata-rata = -60 / 4 = -15 °C (tampak aman meski puncak minus 6 °C melewati ambang)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Keterlambatan deteksi",
+   "q": "Sensor gas di dapur koperasi memakai interval pantau 7 menit dan waktu tahan alarm 3 menit. Berapa menit keterlambatan deteksi maksimum sistem itu?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 menit"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "Keterlambatan deteksi maksimum = interval pantau + waktu tahan = 7 menit + 3 menit = 10 menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Persentil",
+   "q": "Layanan pendaftaran ekstrakurikuler mencatat persentil ke-95 waktu muat sebesar 4,2 detik. Apa arti angka tersebut bagi pengelola situs?",
+   "o": [
+    [
+     "Seluruh siswa tanpa kecuali menunggu tepat 4,2 detik",
+     "Nilai persentil bukan angka seragam untuk semua orang melainkan batas pemisah distribusi."
+    ],
+    [
+     "Rata-rata waktu muat situs dipastikan sama dengan 4,2 detik",
+     "Persentil ke-95 hampir selalu lebih tinggi dari rata-rata ketika terdapat beberapa akses lambat."
+    ],
+    [
+     "Hanya 5% siswa yang berhasil membuka halaman di bawah 4,2 detik",
+     "Pernyataan itu terbalik; mayoritas 95% justru lebih cepat atau tepat 4,2 detik."
+    ],
+    [
+     "Sebanyak 95% akses selesai dalam 4,2 detik atau lebih cepat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Persentil ke-95 membantu pengelola melihat pengalaman kelompok 5% pengguna paling lambat."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Ambang ganda",
+   "q": "Sebuah ruang inkubator telur yang rusak bila terlalu dingin maupun terlalu panas cukup dipantau memakai ambang atas saja.",
+   "a": "S",
+   "e": "Salah. Risiko dua arah mewajibkan ambang bawah dan ambang atas secara bersamaan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Interval pantau",
+   "q": "Pencatat curah hujan pos desa mengirim 12 paket setiap jam. Jika data diarsipkan selama 5 jam, berapa selang menit antarpaket tersebut?",
+   "o": [
+    [
+     "5 menit",
+     ""
+    ],
+    [
+     "12 menit",
+     "12 adalah jumlah paket per jam; untuk mendapat selang menit, 60 menit dibagi 12 menjadi 5 menit."
+    ],
+    [
+     "4 menit",
+     "Selang 4 menit akan menghasilkan 60 / 4 = 15 paket per jam, bukan 12 paket."
+    ],
+    [
+     "10 menit",
+     "Selang 10 menit hanya menghasilkan 60 / 10 = 6 paket per jam."
+    ]
+   ],
+   "a": "A",
+   "e": "1 jam = 60 menit. Selang antarpaket = 60 menit / 12 paket = 5 menit per paket."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Memilih besaran",
+   "q": "Pilih semua alasan tepat mengapa nilai puncak sering lebih aman daripada rata-rata harian saat memantau lemari penyimpanan serum.",
+   "o": [
+    [
+     "Nilai puncak menjamin pemadaman listrik tidak mungkin terjadi di puskesmas",
+     "Pemantauan suhu hanya memberi peringatan, bukan mencegah padamnya pasokan listrik."
+    ],
+    [
+     "Rata-rata hanya dapat dihitung apabila suhu ruangan bernilai negatif",
+     "Rata-rata secara matematis bisa dihitung untuk bilangan positif maupun negatif."
+    ],
+    [
+     "Nilai puncak langsung menunjuk suhu paling ekstrem yang pernah dialami barang",
+     ""
+    ],
+    [
+     "Satu lonjakan singkat sudah dapat menurunkan mutu serum walau rata-rata tampak wajar",
+     ""
+    ],
+    [
+     "Rata-rata mencampur angka tinggi ekstrem dengan banyak angka dingin normal sehingga melandai",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Nilai puncak menyingkap kejadian ekstrem yang tertutup saat data dirata-ratakan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Keterlambatan deteksi",
+   "q": "Target keselamatan kolam budi daya ikan menuntut keterlambatan deteksi maksimum tidak lebih dari 9 menit. Bila waktu tahan alarm ditetapkan 4 menit, berapa interval pantau bulat paling jarang yang masih memenuhi target?",
+   "o": [
+    [
+     "4 menit",
+     "Interval 4 menit memang lolos (4 + 4 = 8 menit), tetapi soal menanyakan nilai bulat paling jarang."
+    ],
+    [
+     "5 menit",
+     ""
+    ],
+    [
+     "9 menit",
+     "Memilih 9 menit melupakan waktu tahan 4 menit sehingga totalnya melonjak menjadi 13 menit."
+    ],
+    [
+     "13 menit",
+     "Angka 13 didapat dari menjumlahkan 9 + 4, padahal batas maksimumnya adalah 9 menit."
+    ]
+   ],
+   "a": "B",
+   "e": "t_kirim maks = 9 menit - 4 menit = 5 menit. Jika lebih dari 5 menit, total keterlambatan melampaui 9 menit."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Rata-rata vs puncak",
+   "q": "Tiga bacaan suhu ruang panel adalah 26,0 °C, 27,5 °C, dan 32,0 °C. Berapa derajat Celsius selisih antara nilai puncak dan rata-rata ketiga bacaan itu?",
+   "a": {
+    "accepted": [
+     "3,5",
+     "3.5",
+     "3,5 °C",
+     "3.5 °C"
+    ],
+    "numeric": 3.5,
+    "tolerance": 0.01
+   },
+   "e": "Rata-rata = (26,0 + 27,5 + 32,0) / 3 = 85,5 / 3 = 28,5 °C. Selisih puncak dan rata-rata = 32,0 - 28,5 = 3,5 °C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi laporan",
+   "q": "Pengurus koperasi membanggakan laporan \"rata-rata suhu kulkas minggu ini 4,8 °C\" (rentang aman 2–8 °C). Data rinci menunjukkan pintu sempat mengganjal saat listrik padam pukul 02.00 hingga 03.00 dan suhu menyentuh 14 °C. Klaim mana yang paling tepat?",
+   "o": [
+    [
+     "Suhu 14 °C tidak berpengaruh selama rata-rata mingguan tetap di bawah 8 °C",
+     "Kerusakan bahan sensitif ditentukan oleh paparan panas nyata, bukan sekadar rata-rata sepekan."
+    ],
+    [
+     "Ambang atas kulkas sebaiknya dinaikkan menjadi 15 °C agar laporan tampak rapi",
+     "Menaikkan ambang melanggar batas aman barang sehingga menyembunyikan bahaya sebenarnya."
+    ],
+    [
+     "Laporan itu menyembunyikan suhu 14 °C selama satu jam yang melampaui ambang",
+     ""
+    ],
+    [
+     "Rata-rata 4,8 °C membuktikan sensor rusak sehingga angka 14 °C harus dihapus",
+     "Satu kejadian padam listrik secara fisik memang bisa menaikkan suhu; menghapus data malah menutupi fakta."
+    ]
+   ],
+   "a": "C",
+   "e": "Rata-rata mingguan yang menggabungkan ratusan bacaan tenang hampir selalu menyembunyikan gangguan singkat."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Interval pantau",
+   "q": "Semakin pendek interval pantau sebuah sensor, semakin banyak pesan harian yang dikirim ke server.",
+   "a": "B",
+   "e": "Benar. Selang yang lebih pendek berarti lebih banyak paket dikirim per hari, sehingga beban server bertambah."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Persentil dan risiko",
+   "q": "Suatu aplikasi pemesanan tiket antarpulau memiliki rata-rata waktu muat 1,1 detik dan persentil ke-95 sebesar 8,0 detik saat akhir pekan (batas layanan 3,0 detik). Pilih semua pernyataan analisis yang tepat.",
+   "o": [
+    [
+     "Tepat 95% pengguna harus menunggu lebih dari 8,0 detik untuk membuka halaman",
+     "Arti persentil ke-95 adalah 95% berada di bawah atau tepat batas tersebut, bukan di atasnya."
+    ],
+    [
+     "Ada sekitar 5% permintaan pengguna yang mengalami keterlambatan parah di atas 8,0 detik",
+     ""
+    ],
+    [
+     "Tim perlu memeriksa penyebab lonjakan pada waktu sibuk agar persentil ke-95 turun",
+     ""
+    ],
+    [
+     "Mengandalkan rata-rata 1,1 detik membuat tim gagal melihat keluhan antrean akhir pekan",
+     ""
+    ],
+    [
+     "Aplikasi pasti sedang mati total selama 8 detik pada setiap hari kerja",
+     "Persentil akhir pekan menggambarkan ekor akses lambat, bukan matinya seluruh sistem setiap hari kerja."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Persentil ke-95 menyingkap lonjakan ekor lambat yang luput saat pengelola hanya memeriksa rata-rata."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data",
+   "q": "Sebuah gudang benih mencatat enam bacaan kelembapan beruntun: 48%, 49%, 50%, 51%, 50%, dan 78% (ambang atas 65%). Jika pengawas hanya menampilkan median (nilai tengah), apa akibatnya?",
+   "o": [
+    [
+     "Median langsung berubah menjadi 78% karena angka itu terbesar",
+     "Angka terbesar adalah nilai puncak, sedangkan median mengambil nilai tengah urutan."
+    ],
+    [
+     "Ambang atas 65% otomatis turun mengikuti angka median",
+     "Nilai ambang ditetapkan dari batas aman benih, tidak mengikuti statistik harian."
+    ],
+    [
+     "Median memperlihatkan angka 54,3% yang masih menipu",
+     "Angka 54,3% adalah rata-rata (326 / 6), bukan nilai median."
+    ],
+    [
+     "Bahaya 78% tidak terlihat karena mediannya hanya 50%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Data terurut: 48, 49, 50, 50, 51, 78. Median = (50 + 50) / 2 = 50%, sehingga lonjakan 78% sama sekali tersembunyi."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Batas dan risiko",
+   "q": "Pilih semua pasangan fasilitas dan rancangan pemantauan yang sudah tepat sesuai risikonya.",
+   "o": [
+    [
+     "Baterai penerangan jalan desa memakai tegangan dengan ambang bawah",
+     ""
+    ],
+    [
+     "Bak penampung air hujan memakai tinggi muka air dengan ambang atas",
+     ""
+    ],
+    [
+     "Portal ujian sekolah memakai rata-rata bulanan saja untuk mendeteksi macet 10 menit",
+     "Rata-rata bulanan akan mengubur kemacetan singkat saat jam ujian berlangsung."
+    ],
+    [
+     "Ruang vaksin memakai nilai puncak suhu dengan ambang bawah dan ambang atas",
+     ""
+    ],
+    [
+     "Detektor gas dapur kantin memakai kadar gas dengan ambang bawah saja",
+     "Bahaya kebocoran muncul saat kadar gas naik tinggi sehingga perlu ambang atas, bukan bawah."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Sesuaikan besaran dan arah ambang dengan sisi bahaya yang dapat merusak fasilitas."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Desain interval",
+   "q": "Kebocoran uap panas di ruang laundry rumah sakit bisa merusak kain dalam 4 menit. Pilihan pengaturan mana yang paling sesuai bila beban server masih mencukupi?",
+   "o": [
+    [
+     "Interval pantau 1 menit dengan waktu tahan 1 menit sehingga keterlambatan maks 2 menit",
+     ""
+    ],
+    [
+     "Interval pantau 5 menit dengan waktu tahan 1 menit karena selisihnya 4 menit",
+     "Jeda waktu saling dijumlah menjadi 6 menit (5 + 1), lebih lama dari batas kerusakan 4 menit."
+    ],
+    [
+     "Interval pantau 3 menit dengan waktu tahan 2 menit agar alarm sangat tenang",
+     "Total keterlambatan 3 + 2 = 5 menit masih melampaui waktu aman 4 menit."
+    ],
+    [
+     "Interval pantau 60 menit karena laporan cukup diperiksa tiap pergantian jam",
+     "Laporan per jam jauh terlambat bagi bahaya yang merusak dalam hitungan 4 menit."
+    ]
+   ],
+   "a": "A",
+   "e": "Total keterlambatan 1 + 1 = 2 menit masih memberi ruang tanggap sebelum batas kerusakan 4 menit."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Persentil",
+   "q": "Pada layanan digital yang sering mengalami lonjakan sesaat, memantau rata-rata saja selalu cukup untuk memastikan tidak ada keluhan lambat dari pengguna.",
+   "a": "S",
+   "e": "Salah. Keluhan berasal dari sebagian kecil akses paling lambat yang justru tersembunyi oleh rata-rata; perlu persentil ke-95 atau nilai puncak."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Beban pesan",
+   "q": "Suatu pos cuaca mengirim data setiap 4 menit selama 1 hari penuh (1.440 menit). Jika batas kuota server hanya mengizinkan 288 pesan per hari, berapa pesan kelebihan yang harus dikurangi?",
+   "a": {
+    "accepted": [
+     "72",
+     "72 pesan"
+    ],
+    "numeric": 72,
+    "tolerance": 0
+   },
+   "e": "Pesan saat ini = 1.440 / 4 = 360 pesan per hari. Kelebihan di atas batas 288 = 360 - 288 = 72 pesan per hari."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi usulan",
+   "q": "Seorang teknisi mengusulkan mengganti seluruh pencatat suhu ruang darah dari interval 2 menit menjadi 30 menit agar baterai bertahan setahun. Bagaimana penilaian terbaik terhadap usulan itu?",
+   "o": [
+    [
+     "Diterima langsung karena umur baterai selalu lebih penting daripada mutu darah",
+     "Menghemat baterai dengan mengorbankan keselamatan barang bernilai tinggi merupakan keputusan keliru."
+    ],
+    [
+     "Diterima karena suhu darah hanya berubah satu kali dalam sehari",
+     "Kerusakan pendingin atau pintu terbuka dapat menaikkan suhu dalam beberapa menit saja."
+    ],
+    [
+     "Ditolak karena deteksi gangguan bisa tertunda sampai 30 menit",
+     ""
+    ],
+    [
+     "Diterima asalkan laporan akhir tetap menghitung rata-rata harian",
+     "Merata-ratakan data berjarak 30 menit justru makin menyembunyikan lonjakan."
+    ]
+   ],
+   "a": "C",
+   "e": "Penghematan daya tidak boleh melampaui batas waktu tanggap aman; solusi yang lebih baik adalah sumber daya cadangan atau interval terukur."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menerapkan rancangan",
+   "q": "Sebuah gudang pupuk sebelumnya hanya memantau suhu rata-rata harian tanpa batas kelembapan. Pilih semua langkah pemantauan yang tepat diterapkan.",
+   "o": [
+    [
+     "Ubah interval menjadi sebulan sekali agar berkas arsip lebih sedikit",
+     "Interval sebulan menghilangkan fungsi peringatan dini saat gudang mengalami kebocoran atau panas."
+    ],
+    [
+     "Sembunyikan angka puncak dari layar agar grafik tampak halus",
+     "Menghapus nilai puncak menyamarkan risiko nyata yang harus ditindaklanjuti."
+    ],
+    [
+     "Tetapkan prosedur pemeriksaan bila bacaan melewati ambang batas aman",
+     ""
+    ],
+    [
+     "Tambahkan sensor kelembapan dengan ambang atas karena pupuk menggumpal saat lembap",
+     ""
+    ],
+    [
+     "Gunakan nilai puncak atau bacaan tiap 10 menit agar lonjakan siang hari tetap terlihat",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Rancangan monitoring yang sehat menargetkan risiko langsung, memakai ringkasan yang jujur, dan ditindaklanjuti prosedur jelas."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi metrik",
+   "q": "Kepala posyandu menerima laporan bulanan suhu kulkas vaksin dengan angka rata-rata 5,1 °C (batas aman 2–8 °C). Ternyata catatan log tiap 10 menit menunjukkan dua kali pemadaman listrik masing-masing 45 menit saat suhu naik hingga 13 °C. Nilailah apakah laporan rata-rata tersebut layak dijadikan dasar pernyataan bahwa seluruh vaksin aman, lalu jelaskan rekomendasi perbaikannya.",
+   "a": {
+    "model_answer": "Laporan rata-rata bulanan itu tidak layak dijadikan dasar bahwa seluruh vaksin aman. Dua kali lonjakan hingga 13 °C selama 45 menit telah melampaui ambang atas 8 °C dan berpotensi merusak vaksin, meskipun ratusan bacaan normal lainnya menarik angka rata-rata kembali ke 5,1 °C. Perbaikannya adalah mengganti indikator laporan utama menjadi nilai puncak (maksimum dan minimum), memasang ambang bawah 2 °C dan ambang atas 8 °C, serta mencatat jumlah dan durasi setiap pelanggaran ambang.",
+    "rubric": [
+     "Menyatakan tegas bahwa laporan rata-rata bulanan tidak layak menjadi bukti keamanan seluruh vaksin.",
+     "Menjelaskan sebab matematisnya bahwa banyak bacaan normal menutupi dua lonjakan 13 °C.",
+     "Mengusulkan penggunaan nilai puncak (maksimum dan minimum) beserta ambang bawah 2 °C dan ambang atas 8 °C.",
+     "Menyarankan pencatatan jumlah atau durasi pelanggaran ambang untuk evaluasi mutu vaksin."
+    ]
+   },
+   "e": "Nilai rata-rata membaurkan data ekstrem; laporan keamanan vaksin wajib menonjolkan pelanggaran ambang dan nilai puncak."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keseimbangan interval",
+   "q": "Di sebuah desa terpencil, sensor pintu air bekerja dengan tenaga baterai dan sinyal seluler terbatas. Menurutmu, apakah tepat jika pengelola menetapkan interval pantau 1 detik terus-menerus? Evaluasi dampak positif dan negatifnya serta usulkan penyesuaian yang masuk akal.",
+   "a": {
+    "model_answer": "Interval pantau 1 detik tidak tepat untuk fasilitas pintu air desa bertenaga baterai dan bersinyal terbatas. Dampak positifnya memang deteksi sangat cepat, tetapi dampak negatifnya sangat berat: dalam sehari terkirim 86.400 pesan yang menguras baterai, memboroskan kuota data, dan membebani server padahal tinggi air berubah dalam hitungan menit. Penyesuaian yang masuk akal adalah memakai interval normal lebih longgar (misalnya 3 hingga 5 menit), lalu merapatkannya hanya saat permukaan air sudah mendekati garis waspada.",
+    "rubric": [
+     "Menyimpulkan bahwa interval 1 detik terus-menerus tidak tepat untuk kondisi baterai dan sinyal terbatas.",
+     "Menyebutkan dampak negatif nyata seperti boros baterai, kuota data, atau beban pesan sangat besar (86.400/hari).",
+     "Menyadari bahwa perubahan tinggi air tidak menuntut pencatatan per detik saat kondisi tenang.",
+     "Mengusulkan interval yang lebih wajar atau adaptif saat air mendekati ambang waspada."
+    ]
+   },
+   "e": "Pemilihan interval harus menyeimbangkan kecepatan perubahan risiko fisik dengan keterbatasan daya dan jaringan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang metrik",
+   "q": "Rancang spesifikasi monitoring untuk ruang penyimpanan obat apotek sekolah (rentang aman 15–25 °C) dengan ketentuan keterlambatan deteksi maksimum tidak boleh lebih dari 8 menit. Tentukan besaran utama, ambang atas dan bawah, interval pantau, waktu tahan, serta perhitungan keterlambatan deteksi dan jumlah pesan harian.",
+   "a": {
+    "model_answer": "Besaran utama yang dipilih adalah suhu puncak (maksimum dan minimum) ruang obat karena obat rusak jika kepanasan maupun kedinginan. Ambang bawah ditetapkan 15 °C dan ambang atas 25 °C. Agar keterlambatan deteksi tidak melewati 8 menit sekaligus tetap hemat beban jaringan, dipilih interval pantau 5 menit dan waktu tahan 3 menit (atau alternatif lain seperti 4 menit + 2 menit). Dengan 5 menit dan 3 menit, keterlambatan deteksi maksimum = 5 + 3 = 8 menit (memenuhi syarat). Beban pesan harian = 1.440 menit / 5 menit = 288 pesan per hari.",
+    "rubric": [
+     "Memilih besaran utama suhu puncak/ekstrem beserta alasan risiko obat.",
+     "Menetapkan ambang bawah 15 °C dan ambang atas 25 °C secara tepat.",
+     "Memilih interval pantau dan waktu tahan sehingga jumlahnya paling lama 8 menit.",
+     "Menghitung jumlah pesan harian secara konsisten memakai 1.440 dibagi interval yang dipilih."
+    ]
+   },
+   "e": "Rancangan lengkap memadukan ketepatan besaran, batas aman dua arah, jeda deteksi, dan beban harian."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Histeresis",
+   "q": "Aturan alarm suhu yang memisahkan batas nyala di angka lebih tinggi dan batas mati di angka lebih rendah untuk mencegah bunyi berkedip disebut...",
+   "o": [
+    [
+     "Kompresi berkas",
+     "Kompresi memperkecil ukuran data arsip di memori, bukan mengatur dua batas pemicu alarm."
+    ],
+    [
+     "Histeresis",
+     ""
+    ],
+    [
+     "Enkripsi jalur",
+     "Enkripsi mengacak isi pesan di jaringan demi keamanan, bukan menyaring derau sinyal."
+    ],
+    [
+     "Duplikasi paket",
+     "Duplikasi adalah terkirimnya pesan yang sama dua kali pada komunikasi jaringan."
+    ]
+   ],
+   "a": "B",
+   "e": "Histeresis (pita batas ganda) menjaga alarm tidak mudah mati-nyala saat sinyal bergetar di dekat satu nilai ambang."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Alarm palsu vs terlewat",
+   "q": "Sensor asap di ruang arsip diam membisu padahal kepulan asap nyata sudah memenuhi ruangan selama beberapa menit. Kejadian ini termasuk kategori apa?",
+   "o": [
+    [
+     "Alarm palsu (false positive)",
+     "Alarm palsu terjadi saat sistem berbunyi ketika ruangan sebenarnya aman."
+    ],
+    [
+     "Normal tenang (true negative)",
+     "Normal tenang hanya berlaku jika memang tidak ada bahaya dan alarm ikut diam."
+    ],
+    [
+     "Alarm terlewat (false negative)",
+     ""
+    ],
+    [
+     "Alarm benar (true positive)",
+     "Alarm benar menuntut bunyi peringatan menyala saat bahaya benar-benar terjadi."
+    ]
+   ],
+   "a": "C",
+   "e": "Bahaya nyata yang gagal memicu bunyi alarm diklasifikasikan sebagai alarm terlewat (FN)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Ketepatan alarm",
+   "q": "Selama sebulan, alarm pintu darurat berbunyi 20 kali: 14 kali memang dibuka tanpa izin (TP) dan 6 kali akibat pintu bergetar tertiup angin (FP). Berapa persen ketepatan alarmnya?",
+   "a": {
+    "accepted": [
+     "70",
+     "70%",
+     "70 %"
+    ],
+    "numeric": 70,
+    "tolerance": 0
+   },
+   "e": "Ketepatan alarm = TP / (TP + FP) × 100% = 14 / (14 + 6) × 100% = 14 / 20 × 100% = 70%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Uptime",
+   "q": "Sebuah layar jadwal pelabuhan desa bekerja normal selama 196 jam dari total 200 jam pemantauan. Berapa uptime layar tersebut?",
+   "o": [
+    [
+     "2%",
+     "Angka 2% merupakan persentase waktu gangguan (4 / 200 × 100%), bukan waktu normal."
+    ],
+    [
+     "96%",
+     "96% terjadi jika gangguan dianggap 8 jam (192 / 200), dua kali lipat dari data soal."
+    ],
+    [
+     "99%",
+     "99% berasal dari 198 / 200, memakai waktu gangguan 2 jam alih-alih 4 jam."
+    ],
+    [
+     "98%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Uptime = t_normal / t_total × 100% = 196 / 200 × 100% = 98%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pita histeresis",
+   "q": "Alarm tangki pemanas memiliki batas nyala 65,0 °C dan lebar pita histeresis 4,5 °C. Pada suhu berapa derajat Celsius alarm akan mati kembali setelah menyala?",
+   "a": {
+    "accepted": [
+     "60,5",
+     "60.5",
+     "60,5 °C",
+     "60.5 °C"
+    ],
+    "numeric": 60.5,
+    "tolerance": 0.1
+   },
+   "e": "Untuk ambang atas, batas mati = batas nyala - lebar pita = 65,0 °C - 4,5 °C = 60,5 °C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Waktu tahan",
+   "q": "Mengapa sistem peringatan pintu air menambah waktu tahan 3 menit sebelum membunyikan sirine banjir?",
+   "o": [
+    [
+     "Agar riak sesaat dari perahu tidak memicu sirine palsu",
+     ""
+    ],
+    [
+     "Supaya air banjir tidak pernah mencapai tanggul desa",
+     "Waktu tahan pada sensor hanya mengatur pemicu sirine, tidak menahan debit air fisik."
+    ],
+    [
+     "Supaya baterai sirine terisi otomatis saat menunggu",
+     "Menunda bunyi tidak menghasilkan energi listrik tambahan untuk mengisi baterai."
+    ],
+    [
+     "Agar warga mengabaikan sirine ketika benar-benar banjir",
+     "Justru tujuan menyaring riak adalah menjaga agar warga tetap memercayai sirine nyata."
+    ]
+   ],
+   "a": "A",
+   "e": "Waktu tahan menuntut kenaikan bertahan minimal 3 menit sehingga gangguan sesaat tersaring."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Histeresis",
+   "q": "Pada pengatur ambang atas yang memakai pita histeresis, nilai batas mati diatur lebih rendah daripada batas nyala.",
+   "a": "B",
+   "e": "Benar. Dengan batas mati yang lebih rendah, alarm baru berhenti setelah kondisi benar-benar mendingin dan tidak hidup-mati berulang di sekitar batas nyala."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Ketepatan alarm",
+   "q": "Selama satu semester, pengawas pompa mencatat 18 alarm benar (TP) dan 12 alarm palsu (FP). Berapa ketepatan alarm sistem tersebut?",
+   "o": [
+    [
+     "40%",
+     "40% adalah persentase alarm palsu (12 / 30 × 100%), kebalikan dari ketepatan alarm."
+    ],
+    [
+     "60%",
+     ""
+    ],
+    [
+     "66,7%",
+     "Angka 66,7% berasal dari pembagian 12 / 18, mencampur jumlah palsu dibagi jumlah benar."
+    ],
+    [
+     "75%",
+     "75% muncul jika total bunyi keliru dianggap 24 kali (18 / 24), bukan 30 kali."
+    ]
+   ],
+   "a": "B",
+   "e": "Total bunyi = 18 + 12 = 30. Ketepatan alarm = 18 / 30 × 100% = 60%."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Klasifikasi alarm",
+   "q": "Suatu ruang genset memakai ambang nyala 40 °C dan waktu tahan 2 menit. Pilih semua pasangan kejadian dan klasifikasinya yang benar.",
+   "o": [
+    [
+     "Suhu 37 °C selama 5 menit dan alarm diam: alarm palsu (FP)",
+     "Kondisi aman dan alarm diam disebut normal tenang (TN), bukan alarm palsu."
+    ],
+    [
+     "Suhu 41 °C selama 1 menit dan alarm berbunyi: alarm palsu (FP)",
+     ""
+    ],
+    [
+     "Suhu 42 °C selama 3 menit dan alarm berbunyi: alarm benar (TP)",
+     ""
+    ],
+    [
+     "Suhu 44 °C selama 2 menit dan alarm berbunyi: alarm palsu (FP)",
+     "Suhu di atas 40 °C dan durasi tepat memenuhi 2 menit sehingga ini adalah alarm benar (TP)."
+    ],
+    [
+     "Suhu 43 °C selama 4 menit dan alarm diam: alarm terlewat (FN)",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Bandingkan syarat bahaya nyata (suhu >= 40 °C dan durasi >= 2 menit) dengan status bunyi alarm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Waktu gangguan",
+   "q": "Sebuah portal perpustakaan memiliki target uptime 96% selama masa pengamatan 250 jam. Berapa jam paling lama portal itu boleh mengalami gangguan?",
+   "o": [
+    [
+     "4 jam",
+     "Angka 4 adalah selisih persentase (100 - 96), belum dikalikan total 250 jam."
+    ],
+    [
+     "24 jam",
+     "Angka 24 jam setara gangguan 9,6% dari 250 jam, bukan 4%."
+    ],
+    [
+     "25 jam",
+     "Angka 25 jam berarti gangguan 10% (uptime 90%), melanggar target 96%."
+    ],
+    [
+     "10 jam",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Porsi gangguan = 100% - 96% = 4%. Waktu gangguan maks = 4% × 250 jam = 10 jam."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hitung alarm palsu",
+   "q": "Alarm panel listrik berbunyi 30 kali dalam sebulan dengan ketepatan alarm 80%. Berapa kali kejadian alarm palsu (FP) yang terjadi?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 kali"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "Alarm benar (TP) = 80% × 30 = 24 kali. Alarm palsu (FP) = 30 - 24 = 6 kali."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Baca log deret",
+   "q": "Deret suhu ruang server tiap 1 menit mencatat: 27 °C, 30,5 °C, 30,8 °C, 29,2 °C, 28,5 °C, 26,8 °C. Aturan memakai batas nyala 30 °C, batas mati 27 °C, tanpa waktu tahan. Pada menit keberapa alarm yang menyala itu akhirnya padam?",
+   "o": [
+    [
+     "Menit ke-6",
+     ""
+    ],
+    [
+     "Menit ke-4",
+     "Suhu 29,2 °C memang di bawah 30 °C tetapi masih di dalam pita di atas batas mati 27 °C."
+    ],
+    [
+     "Menit ke-5",
+     "Suhu 28,5 °C masih di atas batas mati 27 °C sehingga alarm tetap menyala."
+    ],
+    [
+     "Menit ke-2",
+     "Menit ke-2 adalah saat alarm justru baru mulai menyala karena melewati 30 °C."
+    ]
+   ],
+   "a": "A",
+   "e": "Alarm menyala di menit ke-2 (30,5 °C) dan baru padam ketika suhu menyentuh atau di bawah 27 °C, yaitu 26,8 °C pada menit ke-6."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kelelahan alarm",
+   "q": "Alarm yang sangat sering berbunyi karena gangguan sepele tetap menguntungkan karena melatih kewaspadaan petugas.",
+   "a": "S",
+   "e": "Salah. Alarm palsu berulang menimbulkan kelelahan alarm sehingga petugas justru berisiko mengabaikan bunyi bahaya nyata."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis histeresis",
+   "q": "Sistem pemantau kelembapan memasang batas nyala 70% dan batas mati 64% tanpa waktu tahan. Nilai kelembapan bergerak: 62%, 72%, 68%, 65%, 63%. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Alarm mulai menyala saat bacaan mencapai 72%",
+     ""
+    ],
+    [
+     "Alarm tetap menyala ketika bacaan turun ke 68% dan 65%",
+     ""
+    ],
+    [
+     "Lebar pita histeresis pada sistem ini adalah 10%",
+     "Selisih antara batas nyala 70% dan batas mati 64% adalah 6%, bukan 10%."
+    ],
+    [
+     "Alarm mati pada 68% karena sudah lebih kecil dari 70%",
+     "Batas mati bukan 70% melainkan 64%; 68% masih berada di dalam pita histeresis."
+    ],
+    [
+     "Alarm baru mati saat bacaan menyentuh 63% karena berada di bawah 64%",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Di dalam pita 64% sampai 70%, status alarm bertahan mengikuti keadaan sebelumnya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Trade-off alarm",
+   "q": "Sebuah ruang laboratorium ingin memangkas alarm palsu dari 15 menjadi 2 per bulan dengan menaikkan waktu tahan dari 1 menit ke 6 menit. Apa risiko utama perubahan ini?",
+   "o": [
+    [
+     "Ketepatan alarm otomatis turun menjadi nol persen",
+     "Menurunkan alarm palsu justru menaikkan ketepatan alarm, bukan membuatnya nol."
+    ],
+    [
+     "Pita histeresis otomatis hilang dari konfigurasi sensor",
+     "Waktu tahan bekerja berdampingan dengan histeresis dan tidak menghapusnya."
+    ],
+    [
+     "Bahaya nyata bisa terlambat terdeteksi hingga 5 menit lagi",
+     ""
+    ],
+    [
+     "Jumlah uptime listrik lab langsung berubah menjadi dua kali lipat",
+     "Perubahan waktu tahan tidak menambah kapasitas atau lama nyala listrik."
+    ]
+   ],
+   "a": "C",
+   "e": "Waktu tahan lebih lama mengurangi alarm palsu tetapi menambah jeda 6 - 1 = 5 menit terhadap deteksi bahaya nyata."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menafsirkan metrik",
+   "q": "Dua sistem peringatan ruang server dibandingkan dalam sebulan. Sistem X: TP=10, FP=0, FN=5. Sistem Y: TP=14, FP=2, FN=1. Pilih semua analisis yang tepat.",
+   "o": [
+    [
+     "Ketepatan alarm Sistem X adalah 100%, lebih tinggi dari Sistem Y yang 87,5%",
+     ""
+    ],
+    [
+     "Ketepatan alarm Sistem Y dihitung dari 14 dibagi 15 yaitu 93,3%",
+     "Pembagi ketepatan adalah TP + FP (14 + 2 = 16), sehingga 14 / 16 = 87,5%."
+    ],
+    [
+     "Sistem X melewatkan 5 bahaya nyata sehingga lebih berisiko walau tanpa alarm palsu",
+     ""
+    ],
+    [
+     "Sistem Y lebih layak dipilih untuk ruang server karena hampir semua bahaya tertangkap",
+     ""
+    ],
+    [
+     "Sistem X pasti sempurna karena ketepatan alarmnya mencapai 100%",
+     "Nilai FP nol dapat menyembunyikan masalah besar bila FN tinggi seperti 5 kejadian terlewat."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Menilai alarm hanya dari FP atau ketepatan bisa menipu; periksa jumlah bahaya terlewat (FN)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Mencari ambang",
+   "q": "Di ruang penyimpanan ikan, pintu dibuka rutin 1 hingga 2 menit saat pengambilan stok sehingga suhu naik sesaat di atas 4 °C. Sementara itu, kerusakan baru muncul bila suhu di atas 4 °C bertahan 10 menit. Waktu tahan mana yang paling tepat?",
+   "o": [
+    [
+     "0 menit",
+     "Tanpa waktu tahan, setiap kali pintu dibuka 1 hingga 2 menit alarm palsu akan terus berbunyi."
+    ],
+    [
+     "4 menit",
+     ""
+    ],
+    [
+     "12 menit",
+     "Waktu tahan 12 menit lebih lama dari batas kerusakan 10 menit sehingga alarm datang terlambat."
+    ],
+    [
+     "1 menit",
+     "Durasi 1 menit belum menyaring aktivitas buka pintu rutin yang dapat berlangsung hingga 2 menit."
+    ]
+   ],
+   "a": "B",
+   "e": "Waktu tahan 4 menit berada di atas aktivitas rutin (2 menit) sekaligus jauh di bawah batas kerusakan (10 menit)."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Precision vs FN",
+   "q": "Sebuah sistem alarm yang memiliki ketepatan alarm 100% masih mungkin melewatkan kejadian bahaya nyata.",
+   "a": "B",
+   "e": "Benar. Ketepatan = TP / (TP + FP) tidak memasukkan angka FN, sehingga alarm bisa berketepatan 100% walau ada bahaya nyata yang terlewat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Bandingkan uptime",
+   "q": "Dua sensor memiliki total waktu pantau sama yaitu 500 jam. Sensor P terganggu 10 jam dan Sensor Q terganggu 25 jam. Berapa selisih uptime (dalam persen) antara Sensor P dan Sensor Q?",
+   "a": {
+    "accepted": [
+     "3",
+     "3,0",
+     "3.0",
+     "3%",
+     "3,0%"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "Uptime P = 490 / 500 = 98%. Uptime Q = 475 / 500 = 95%. Selisih = 98% - 95% = 3%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi kebijakan",
+   "q": "Seorang petugas mematikan bunyi alarm tandon air karena dalam sepekan sudah 28 kali berbunyi akibat riak pompa padahal hanya 2 kali air benar-benar habis. Saran perbaikan mana yang paling tepat?",
+   "o": [
+    [
+     "Biarkan alarm mati permanen agar ruang jaga selalu tenang",
+     "Mematikan alarm menghilangkan deteksi saat tandon benar-benar kering dan pompa terbakar."
+    ],
+    [
+     "Ganti warna lampu alarm tanpa mengubah aturan pemicunya",
+     "Mengganti warna tidak menekan 28 bunyi palsu sehingga kelelahan alarm tetap terjadi."
+    ],
+    [
+     "Tambah jumlah lonceng menjadi tiga buah di ruangan berbeda",
+     "Menambah lonceng malah memperparah gangguan karena jumlah bunyi palsu tidak berkurang."
+    ],
+    [
+     "Nyalakan lagi alarm dengan waktu tahan dan pita histeresis",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Ketepatan awal hanya 2 / 30 ≈ 6,7%. Perbaikan benar adalah memperbaiki pemicu (histeresis dan waktu tahan), bukan mematikan alarm."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Praktik pencatatan uptime",
+   "q": "Manajer kantin mengusulkan menghapus catatan waktu gangguan supaya uptime mesin pendingin tampak 100%. Pilih semua aturan pencatatan yang benar untuk menolak usulan itu.",
+   "o": [
+    [
+     "Transparansi data gangguan wajib ada untuk mencari akar masalah berulang",
+     ""
+    ],
+    [
+     "Angka uptime palsu membuat tim tidak pernah mengalokasikan anggaran perawatan",
+     ""
+    ],
+    [
+     "Uptime seharusnya dihitung dari jumlah alarm palsu dikali dua",
+     "Rumus uptime adalah waktu operasi normal dibagi total waktu pengamatan."
+    ],
+    [
+     "Menghapus catatan tidak memperbaiki kerusakan fisik atau menjaga mutu makanan",
+     ""
+    ],
+    [
+     "Menghapus tabel otomatis membuat listrik kantin tidak pernah padam lagi",
+     "Catatan di kertas atau server tidak berpengaruh pada pasokan listrik PLN."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Integritas data pemantauan penting agar keputusan perawatan berdasarkan kondisi nyata."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Audit alarm palsu",
+   "q": "Log mingguan ruang baterai menunjukkan 3 alarm benar (TP), 17 alarm palsu (FP), dan 2 alarm terlewat (FN). Hitung ketepatan alarmnya, jelaskan mengapa kondisi ini berbahaya bagi operasional, dan ajukan dua perbaikan aturan alarm yang masuk akal.",
+   "a": {
+    "model_answer": "Total bunyi alarm = 3 + 17 = 20 kali, sehingga ketepatan alarm = 3 / 20 × 100% = 15%. Kondisi ini berbahaya dari dua arah: 85% bunyi yang palsu memicu kelelahan alarm sehingga petugas cenderung mengabaikan peringatan, sementara 2 kejadian terlewat (FN) berarti bahaya suhu atau tegangan nyata tidak ditangani. Perbaikan yang masuk akal: (1) menambahkan pita histeresis agar riak kecil tidak membuat bunyi berkedip, dan (2) memasang waktu tahan sesuai durasi gangguan sesaat sambil tetap memeriksa agar ambang utama tidak terlalu tinggi sehingga FN ikut turun.",
+    "rubric": [
+     "Menghitung ketepatan alarm dengan benar yaitu 15% (3 / 20).",
+     "Menjelaskan bahaya kelelahan alarm akibat 17 alarm palsu.",
+     "Menyoroti risiko 2 kejadian terlewat (FN) yang lolos tanpa peringatan.",
+     "Mengusulkan dua perbaikan relevan seperti pita histeresis dan waktu tahan serta pemeriksaan kalibrasi/ambang."
+    ]
+   },
+   "e": "Audit alarm yang seimbang selalu memeriksa TP, FP, dan FN bersama-sama."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Memilih trade-off",
+   "q": "Sebuah puskesmas hanya boleh memilih satu pengaturan sementara untuk alarm kulkas vaksin: Pengaturan I (sensitif: 0 terlewat, 10 palsu per minggu) atau Pengaturan II (tenang: 2 terlewat, 0 palsu per minggu). Nilailah mana yang lebih aman untuk sementara dan syarat apa yang wajib disiapkan sambil menunggu penyetelan permanen.",
+   "a": {
+    "model_answer": "Untuk sementara, Pengaturan I lebih aman karena tidak melewatkan satu pun lonjakan yang bisa merusak vaksin (0 FN). Pada fasilitas kesehatan kritis, satu kejadian terlewat jauh lebih mahal risikonya daripada mengecek alarm palsu. Sambil menunggu penyetelan pita histeresis dan waktu tahan yang permanen, petugas wajib menyiapkan jadwal verifikasi langsung dan mencatat setiap pemicu palsu (durasi dan besarnya lonjakan) agar waktu tahan bisa dihitung akurat dari data.",
+    "rubric": [
+     "Memilih Pengaturan I sebagai pilihan sementara yang lebih aman.",
+     "Menjelaskan bahwa pada vaksin, bahaya terlewat (FN) lebih berisiko daripada alarm palsu (FP).",
+     "Menyadari perlunya pencatatan durasi atau besar lonjakan palsu untuk penyetelan lanjut.",
+     "Menyarankan langkah mitigasi seperti prosedur cek cepat atau perbaikan aturan histeresis/waktu tahan."
+    ]
+   },
+   "e": "Prioritas keselamatan barang kritis menempatkan pencegahan FN di atas kenyamanan sementara."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang aturan alarm",
+   "q": "Rancang aturan alarm lengkap untuk ruang server mini sekolah: suhu normal harian 22–26 °C, gangguan kipas sesaat membuat lonjakan hingga 30,5 °C selama maksimal 90 detik, sedangkan kerusakan perangkat keras mulai terjadi bila suhu bertahan di atas 30 °C selama 5 menit. Tentukan batas nyala, lebar pita histeresis, batas mati, waktu tahan, dan cara menguji rancanganmu.",
+   "a": {
+    "model_answer": "Batas nyala ditetapkan 30 °C untuk mendeteksi suhu di atas batas aman. Dipilih lebar pita histeresis 3 °C sehingga batas mati berada di 30 °C - 3 °C = 27 °C (alarm baru padam setelah suhu kembali turun mendekati rentang normal). Dipilih waktu tahan 2 menit (120 detik) karena lebih lama dari gangguan sesaat 90 detik sehingga alarm palsu tersaring, namun masih 3 menit lebih cepat daripada ambang kerusakan 5 menit. Rancangan diuji dengan memasukkan log uji berisi lonjakan 90 detik (harus diam), fluktuasi di sekitar 28–29 °C saat alarm aktif (harus tetap menyala), dan kenaikan 3 menit di atas 30 °C (harus berbunyi).",
+    "rubric": [
+     "Menetapkan batas nyala yang selaras dengan bahaya (sekitar 30 °C).",
+     "Menentukan pita histeresis dan menghitung batas mati di bawah batas nyala secara konsisten.",
+     "Memilih waktu tahan di antara 90 detik dan 5 menit dengan alasan menyaring riak sekaligus menjaga kecepatan deteksi.",
+     "Menjelaskan skenario uji untuk membuktikan riak tersaring dan kejadian nyata tetap terdeteksi."
+    ]
+   },
+   "e": "Desain alarm yang baik memadukan angka fisik gangguan, batas kerusakan, serta pengujian log."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Status segar",
+   "q": "Pembacaan sensor pada panel pantau yang sudah tidak diperbarui melewati batas kesegaran waktu sehingga berisiko menyembunyikan kondisi terkini disebut...",
+   "o": [
+    [
+     "Tren waktu",
+     "Tren waktu menggambarkan arah perubahan nilai sepanjang beberapa titik pengamatan."
+    ],
+    [
+     "Nilai puncak",
+     "Nilai puncak adalah angka maksimum yang tercatat dalam satu rentang pengukuran."
+    ],
+    [
+     "Data basi",
+     ""
+    ],
+    [
+     "Waktu tahan",
+     "Waktu tahan adalah durasi tunggu sinyal melewati ambang sebelum alarm berbunyi."
+    ]
+   ],
+   "a": "C",
+   "e": "Data basi (stale data) wajib dibedakan tegas dari status normal agar petugas tidak tertipu angka lama."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hierarki panel",
+   "q": "Sebuah ruang kendali menampilkan 18 kartu sensor. Apa prinsip paling tepat untuk menyusun posisi kartu tersebut di layar utama?",
+   "o": [
+    [
+     "Susun seluruh kartu menurut ukuran kabel yang dipakai sensor",
+     "Jenis kabel tidak menunjukkan tingkat urgensi tindakan yang dibutuhkan petugas."
+    ],
+    [
+     "Acak posisi kartu setiap lima menit supaya layar terasa hidup",
+     "Posisi yang terus berpindah justru membingungkan petugas saat keadaan darurat."
+    ],
+    [
+     "Sembunyikan kartu kritis agar ruang kendali terlihat tenang",
+     "Menyembunyikan kartu kritis menggagalkan fungsi utama sistem monitoring."
+    ],
+    [
+     "Letakkan status kritis dan data basi paling atas di layar",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Hierarki visual mengarahkan fokus petugas dalam hitungan detik ke titik paling mendesak."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Batas data basi",
+   "q": "Sensor kualitas udara mengirim data dengan interval pantau 4 menit. Dengan aturan data basi bila umur data melewati 2 kali interval pantau, berapa menit batas kesegarannya?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 menit"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "Batas kesegaran = 2 × interval pantau = 2 × 4 menit = 8 menit. Lebih dari 8 menit harus ditandai data basi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Laju perubahan",
+   "q": "Tinggi air bak penampung naik dari 1,1 m menjadi 1,7 m dalam 15 menit. Berapa laju perubahan tinggi air per menit?",
+   "o": [
+    [
+     "0,04 m/menit",
+     ""
+    ],
+    [
+     "0,06 m/menit",
+     "0,06 m/menit didapat jika selisih 0,6 m dibagi 10 menit, bukan 15 menit."
+    ],
+    [
+     "0,11 m/menit",
+     "Angka 0,11 berasal dari tinggi akhir 1,7 m dibagi 15 menit tanpa dikurangi tinggi awal 1,1 m."
+    ],
+    [
+     "0,60 m/menit",
+     "Angka 0,60 m adalah total kenaikan penuh selama 15 menit, belum dibagi waktunya."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih = 1,7 - 1,1 = 0,6 m. Laju perubahan = 0,6 m / 15 menit = 0,04 m/menit."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Skor prioritas",
+   "q": "Pada model latihan Prioritas = Keparahan × Kesegaran × Kecepatan, suatu titik memiliki keparahan 3, skor kesegaran 2 (data basi), dan skor kecepatan 3. Berapa skor prioritasnya?",
+   "a": {
+    "accepted": [
+     "18"
+    ],
+    "numeric": 18,
+    "tolerance": 0
+   },
+   "e": "Skor prioritas = 3 × 2 × 3 = 18."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tren waktu",
+   "q": "Mengapa grafik tren waktu lebih membantu petugas daripada hanya menampilkan satu angka saat ini?",
+   "o": [
+    [
+     "Karena grafik tren menghilangkan kebutuhan memakai sensor fisik",
+     "Grafik tetap menggambar data dari sensor fisik yang terpasang di lapangan."
+    ],
+    [
+     "Karena tren memperlihatkan apakah nilai sedang naik mendekati bahaya",
+     ""
+    ],
+    [
+     "Karena satu angka tunggal tidak pernah bisa ditulis dalam satuan Celsius",
+     "Satu angka tetap bisa memakai satuan, hanya tidak menunjukkan arah perubahan."
+    ],
+    [
+     "Karena tren waktu otomatis menurunkan kecepatan naiknya air sungai",
+     "Grafik hanya alat baca untuk manusia, bukan pengendali debit sungai."
+    ]
+   ],
+   "a": "B",
+   "e": "Tren waktu membantu petugas bertindak lebih awal sebelum ambang kritis benar-benar tersentuh."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Warna dan teks",
+   "q": "Pada panel pantau yang baik, kartu normal dan kritis dibedakan dengan warna sekaligus label teks atau ikon.",
+   "a": "B",
+   "e": "Benar. Pengguna yang sulit membedakan merah dan hijau tetap bisa membaca keadaan dari label atau ikon seperti KRITIS dan NORMAL."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perkiraan ambang",
+   "q": "Suhu tangki fermentasi saat ini 34 °C dengan ambang atas 40 °C. Jika tren menunjukkan kenaikan tetap 0,5 °C per menit, berapa menit lagi suhu mencapai ambang atas?",
+   "o": [
+    [
+     "6 menit",
+     "Angka 6 adalah sisa selisih suhu (40 - 34 = 6 °C), belum dibagi laju 0,5 °C per menit."
+    ],
+    [
+     "3 menit",
+     "Angka 3 didapat dari mengalikan 6 × 0,5, padahal mencari waktu harus dibagi."
+    ],
+    [
+     "12 menit",
+     ""
+    ],
+    [
+     "80 menit",
+     "Angka 80 berasal dari 40 / 0,5 tanpa mengurangi suhu saat ini 34 °C."
+    ]
+   ],
+   "a": "C",
+   "e": "Sisa suhu = 40 - 34 = 6 °C. Waktu = 6 / 0,5 = 12 menit."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Komponen panel",
+   "q": "Pilih semua informasi penting yang idealnya tampil pada kartu prioritas utama di ruang kendali pintu air.",
+   "o": [
+    [
+     "Label status tegas seperti KRITIS atau DATA BASI selain warna",
+     ""
+    ],
+    [
+     "Animasi kembang api saat air melewati batas aman",
+     "Hiasan berlebihan mengganggu fokus dan memperlambat tindakan petugas."
+    ],
+    [
+     "Umur data terakhir untuk menandakan status segar",
+     ""
+    ],
+    [
+     "Arah tren waktu atau laju perubahan terbaru",
+     ""
+    ],
+    [
+     "Nama lengkap pembuat meja ruang kendali",
+     "Informasi produsen furnitur tidak membantu pengambilan keputusan darurat."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kartu prioritas fokus pada kejelasan status, kesegaran data, dan arah tren."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Beban pesan",
+   "q": "Sebuah ruang kendali memiliki kuota masuk maksimal 960 pesan per hari untuk satu sensor (1 hari sama dengan 1.440 menit). Jika interval diubah menjadi 1,5 menit, berapa pesan harian yang dikirim?",
+   "o": [
+    [
+     "480 pesan",
+     "480 pesan dihasilkan bila intervalnya 3 menit (1.440 / 3), dua kali lebih jarang."
+    ],
+    [
+     "720 pesan",
+     "720 pesan dihasilkan bila intervalnya 2 menit (1.440 / 2)."
+    ],
+    [
+     "1.440 pesan",
+     "1.440 pesan terjadi bila sensor mengirim setiap 1 menit penuh."
+    ],
+    [
+     "960 pesan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "1.440 menit / 1,5 menit = 960 pesan per hari, tepat menyentuh kuota maksimal."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Estimasi waktu",
+   "q": "Tangki air berkapasitas 3,0 m saat ini terisi 2,1 m dan turun 0,15 m per menit karena dipakai menyiram kebun. Berapa menit lagi sampai menyentuh batas bawah 0,6 m?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 menit"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "Sisa jarak ke batas bawah = 2,1 m - 0,6 m = 1,5 m. Waktu = 1,5 / 0,15 = 10 menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Data basi",
+   "q": "Panel gudang obat menampilkan kartu \"Ruang Utama: 4,5 °C (Hijau)\" dengan catatan \"diperbarui 24 menit lalu\", sementara interval pantau normalnya 3 menit. Keputusan mana yang tepat?",
+   "o": [
+    [
+     "Ubah penanda menjadi data basi dan tugaskan petugas mengeceknya",
+     ""
+    ],
+    [
+     "Abaikan karena angka 4,5 °C masih tepat di tengah rentang aman",
+     "Umur data 24 menit adalah 8 kali interval pantau sehingga angka itu mungkin sudah tidak sesuai kenyataan."
+    ],
+    [
+     "Naikkan interval pantau menjadi 30 menit agar terlihat segar kembali",
+     "Mengubah batas agar data lama terlihat baru justru menyembunyikan risiko gangguan sensor."
+    ],
+    [
+     "Matikan alarm suhu ruang utama supaya tidak mengganggu",
+     "Saat komunikasi terputus, pengawasan fisik wajib diperkuat bukan dimatikan."
+    ]
+   ],
+   "a": "A",
+   "e": "Umur 24 menit jauh melewati batas kesegaran 2 × 3 = 6 menit sehingga statusnya adalah data basi yang wajib diverifikasi."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Prioritas risiko",
+   "q": "Dua titik sensor dengan ketinggian air yang sama persis selalu memiliki tingkat prioritas tindakan yang sama pula.",
+   "a": "S",
+   "e": "Salah. Bila satu titik naik cepat dan titik lainnya stabil atau bahkan turun, titik yang naik cepat jauh lebih mendesak."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Bandingkan kartu",
+   "q": "Saat hujan deras, panel memantau tiga sensor (batas kesegaran 6 menit, ambang banjir 2,5 m): P (2,0 m, stabil, 1 menit lalu), Q (2,3 m, naik 0,05 m/menit, 1 menit lalu), R (2,1 m, data terakhir 14 menit lalu). Pilih semua kesimpulan tepat.",
+   "o": [
+    [
+     "Titik P dapat diringkas sebagai status normal karena stabil dan datanya segar",
+     ""
+    ],
+    [
+     "Titik Q masih memiliki waktu aman lebih dari 1 jam",
+     "Sisa 0,2 m dibagi 0,05 m/menit adalah 4 menit, bukan lebih dari 1 jam."
+    ],
+    [
+     "Titik R wajib diberi label data basi karena umur datanya 14 menit melewati 6 menit",
+     ""
+    ],
+    [
+     "Titik R pasti paling aman karena angka terakhirnya 2,1 m di bawah Q",
+     "Karena data sudah terputus 14 menit, air di R sebenarnya bisa saja sudah meluap."
+    ],
+    [
+     "Titik Q paling mendesak karena hanya butuh sekitar 4 menit menuju ambang banjir",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Urutkan tindakan dari risiko paling dekat (Q), ketidakpastian data basi (R), lalu titik normal segar (P)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Skor prioritas",
+   "q": "Dengan model latihan Prioritas = Keparahan × Kesegaran × Kecepatan, Titik A memiliki skor (3, 1, 2) dan Titik B memiliki skor (2, 2, 3). Manakah urutan tampil yang benar dari atas ke bawah?",
+   "o": [
+    [
+     "Titik A (skor 6) lebih dulu, baru Titik B (skor 12)",
+     "Nilai 12 lebih tinggi daripada 6 sehingga Titik B seharusnya berada di atas Titik A."
+    ],
+    [
+     "Titik B (skor 12) lebih dulu, baru Titik A (skor 6)",
+     ""
+    ],
+    [
+     "Keduanya sama besar karena jumlah angka tiap titik sama-sama 6",
+     "Rumus yang digunakan adalah perkalian (6 dan 12), bukan penjumlahan (6 dan 6)."
+    ],
+    [
+     "Titik B diletakkan paling bawah karena kesegarannya bernilai 2",
+     "Skor kesegaran 2 justru menandakan data perlu perhatian ekstra karena mulai basi."
+    ]
+   ],
+   "a": "B",
+   "e": "Titik A = 3 × 1 × 2 = 6; Titik B = 2 × 2 × 3 = 12. Skor lebih besar ditempatkan paling atas."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Periksa syarat desain",
+   "q": "Rancangan monitoring posko meminta: interval 3 menit, waktu tahan 2 menit, beban paling banyak 500 pesan/hari, keterlambatan deteksi paling lama 6 menit, dan batas data basi lebih dari 6 menit. Pilih semua syarat yang SUDAH terpenuhi.",
+   "o": [
+    [
+     "Jika interval diubah ke 5 menit tanpa mengubah waktu tahan, latensi tetap 5 menit",
+     "Dengan interval 5 menit dan waktu tahan 2 menit, latensi menjadi 7 menit (gagal batas 6 menit)."
+    ],
+    [
+     "Beban harian 1.440 / 3 = 480 pesan memenuhi batas maksimal 500 pesan",
+     ""
+    ],
+    [
+     "Keterlambatan deteksi 3 + 2 = 5 menit memenuhi batas maksimal 6 menit",
+     ""
+    ],
+    [
+     "Jika batas data basi ditetapkan 4 menit, syarat kesegaran sudah terpenuhi",
+     "Angka 4 menit lebih kecil dari 2 × 3 = 6 menit sehingga melanggar batas data basi."
+    ],
+    [
+     "Bila batas data basi ditetapkan 8 menit, itu lebih dari 2 × 3 menit",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Periksa setiap syarat satu per satu dengan hitungan langsung."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Gabungan T1-T3",
+   "q": "Sebuah gudang menaruh interval pantau 4 menit, waktu tahan 3 menit, dan batas data basi 5 menit. Cacat desain paling nyata pada susunan ini adalah...",
+   "o": [
+    [
+     "Beban pesan harian melebihi 1.000 pesan per hari",
+     "Dengan interval 4 menit, pesan hariannya 1.440 / 4 = 360 pesan, jauh di bawah 1.000."
+    ],
+    [
+     "Keterlambatan deteksi menjadi 1 menit saja",
+     "Keterlambatan deteksi = 4 + 3 = 7 menit, bukan 1 menit."
+    ],
+    [
+     "Waktu tahan 3 menit memaksa sensor mengirim 2 kali lebih cepat",
+     "Waktu tahan hanya menunda bunyi alarm, tidak mempercepat jadwal pengiriman sensor."
+    ],
+    [
+     "Batas data basi 5 menit lebih pendek daripada 2 × 4 = 8 menit",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Aturan dasar kesegaran adalah di atas 2 kali interval pantau (8 menit); angka 5 menit terlalu mepet dengan 1 interval (4 menit)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Evaluasi panel",
+   "q": "Menampilkan 30 grafik garis sekaligus dalam satu layar kecil tanpa pengelompokan risiko akan mempercepat pengambilan keputusan saat darurat.",
+   "a": "S",
+   "e": "Salah. Terlalu banyak grafik tanpa hierarki meningkatkan beban baca mata dan memperlambat petugas menemukan masalah utama."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Sisa margin latensi",
+   "q": "Target keterlambatan deteksi adalah paling lama 12 menit. Sebuah rancangan memakai interval pantau 4 menit dan waktu tahan 5 menit. Berapa menit sisa cadangan waktu (margin) yang masih tersedia?",
+   "a": {
+    "accepted": [
+     "3",
+     "3 menit"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "Keterlambatan rancangan = 4 + 5 = 9 menit. Sisa cadangan waktu = 12 - 9 = 3 menit."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Keputusan desain",
+   "q": "Petugas posko mengeluh layar terlalu ramai oleh 24 kartu sensor sehingga pernah terlambat melihat pompa air mati. Usulan penataan ulang mana yang paling efektif?",
+   "o": [
+    [
+     "Tambahkan lagi 10 grafik tambahan agar data makin lengkap di layar utama",
+     "Menambah grafik pada layar yang sudah penuh justru memperparah beban baca petugas."
+    ],
+    [
+     "Urutkan semua kartu dari nomor IP terkecil ke terbesar",
+     "Nomor jaringan tidak mencerminkan tingkat risiko atau kebutuhan tindakan cepat."
+    ],
+    [
+     "Taruh kartu kritis dan data basi di atas, lalu ringkas kartu normal",
+     ""
+    ],
+    [
+     "Ganti latar layar menjadi berkedip tiap detik untuk seluruh 24 kartu",
+     "Efek berkedip pada semua kartu mengacaukan perhatian dan membuat mata cepat lelah."
+    ]
+   ],
+   "a": "C",
+   "e": "Panel operasional yang efektif menonjolkan hanya informasi yang menuntut tindakan dan meringkas kondisi tenang."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Kriteria operasional panel",
+   "q": "Pilih semua penerapan tampilan panel pantau yang membantu petugas mengambil keputusan cepat saat kejadian luar biasa.",
+   "o": [
+    [
+     "Status bahaya menggunakan warna sekaligus label teks agar mudah terbaca",
+     ""
+    ],
+    [
+     "Setiap kartu bermasalah memuat konteks ambang, umur data, dan tren singkat",
+     ""
+    ],
+    [
+     "Seluruh 50 sensor ditampilkan dengan ukuran huruf kecil agar muat satu halaman penuh",
+     "Menjejali 50 sensor kecil-kecil merusak keterbacaan dan menyembunyikan risiko penting."
+    ],
+    [
+     "Petugas mampu menemukan kartu kritis dan data basi dalam hitungan detik",
+     ""
+    ],
+    [
+     "Tombol tindakan diletakkan tersembunyi di halaman berbeda tanpa keterangan",
+     "Tindakan harus mudah dijangkau dan jelas saat petugas melihat status bahaya."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Panel pantau dinilai dari kecepatan dan ketepatan keputusan petugas, bukan banyaknya angka di layar."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi tata letak",
+   "q": "Sebuah sekolah menampilkan seluruh 16 sensor suhu kelas dalam satu tabel abjad berukuran sama tanpa penanda warna atau status segar. Saat dua sensor di ruang server mati selama 30 menit dan satu ruang kelas mencapai 35 °C, jelaskan dua kelemahan utama layar tersebut dan bagaimana menata ulangnya agar petugas langsung tanggap.",
+   "a": {
+    "model_answer": "Kelemahan pertama adalah ketiadaan hierarki risiko: kartu kritis 35 °C tenggelam di antara 15 baris normal sehingga petugas lambat menemukannya. Kelemahan kedua adalah ketiadaan penanda kesegaran: dua sensor yang mati 30 menit tidak berbeda tampilannya dari sensor sehat sehingga tampak seolah ruangan tetap aman. Tata ulang yang tepat adalah membagi panel menjadi tiga zona: zona prioritas atas (kritis dengan warna koral dan label KRITIS), zona peringatan koneksi (data basi dengan warna kuning dan umur data), serta zona ringkasan normal di bawah yang dapat dibuka bila perlu.",
+    "rubric": [
+     "Mengidentifikasi kelemahan hilangnya hierarki risiko akibat urutan abjad seragam.",
+     "Mengidentifikasi bahaya tidak adanya penanda data basi bagi dua sensor yang mati 30 menit.",
+     "Mengusulkan pengelompokan kartu kritis dan data basi di bagian teratas disertai label teks tegas.",
+     "Menyarankan meringkas kartu normal agar layar utama tetap bersih dan fokus."
+    ]
+   },
+   "e": "Keputusan cepat lahir dari panel yang membedakan tegas kondisi kritis, data basi, dan normal."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keputusan berbasis tren",
+   "q": "Dua tandon asrama sama-sama terisi 1,5 m saat diperiksa pagi hari. Batas aman bawahnya 0,5 m. Tandon X turun 0,05 m setiap menit, sedangkan Tandon Y turun 0,01 m setiap menit. Hitung sisa waktu kedua tandon sebelum menyentuh batas bawah, lalu simpulkan tandon mana yang harus menjadi prioritas utama beserta alasannya.",
+   "a": {
+    "model_answer": "Sisa jarak ke batas bawah sama untuk keduanya: 1,5 m - 0,5 m = 1,0 m. Tandon X membutuhkan 1,0 m / 0,05 m/menit = 20 menit untuk mencapai batas bawah. Tandon Y membutuhkan 1,0 m / 0,01 m/menit = 100 menit. Karena itu Tandon X wajib menjadi prioritas utama di panel pantau meski isi saat ini sama-sama 1,5 m, sebab laju penurunannya 5 kali lebih cepat sehingga ruang waktu bertindak tinggal 20 menit.",
+    "rubric": [
+     "Menghitung sisa jarak kedua tandon yaitu 1,0 m (1,5 - 0,5).",
+     "Menghitung sisa waktu Tandon X (20 menit) dan Tandon Y (100 menit) dengan benar.",
+     "Memilih Tandon X sebagai prioritas utama secara tegas.",
+     "Menjelaskan alasannya berdasarkan laju penurunan yang 5 kali lebih cepat."
+    ]
+   },
+   "e": "Angka saat ini yang sama tidak berarti risiko yang sama; tren dan laju perubahan menentukan urgensi."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang panel terpadu",
+   "q": "Rancang sistem monitoring terpadu untuk 10 titik pintu air desa dengan ketentuan: beban kirim maksimal 480 pesan/hari per sensor, keterlambatan deteksi maksimal 6 menit, riak perahu berdurasi hingga 2 menit tidak boleh membunyikan sirine, dan batas data basi berada di antara 2 kali interval pantau hingga 10 menit. Cantumkan interval pantau, waktu tahan, batas data basi, hitungan verifikasi tiap batas, serta susunan 3 zona panel pantau.",
+   "a": {
+    "model_answer": "Dipilih interval pantau 3 menit sehingga beban pesan harian = 1.440 / 3 = 480 pesan/hari per sensor (memenuhi batas maksimal 480). Dipilih waktu tahan 3 menit karena lebih lama dari riak perahu 2 menit, sehingga alarm palsu tersaring. Keterlambatan deteksi maksimum = 3 + 3 = 6 menit (memenuhi batas maksimal 6 menit). Batas data basi dipilih 8 menit karena lebih besar dari 2 × 3 = 6 menit dan tidak melewati 10 menit. Susunan panel pantau terdiri dari 3 zona: (1) zona atas berisi titik KRITIS (tinggi mendekati tanggul dan laju naik cepat) lengkap dengan perkiraan sisa waktu; (2) zona peringatan DATA BASI menampilkan umur data terakhir; dan (3) zona bawah meringkas titik normal yang segar.",
+    "rubric": [
+     "Menetapkan interval pantau (3 menit) dan memverifikasi beban 480 pesan/hari.",
+     "Menetapkan waktu tahan (3 menit) yang menyaring riak 2 menit serta membuktikan keterlambatan total paling lama 6 menit.",
+     "Menetapkan batas data basi lebih dari 2 × interval dan paling lama 10 menit (misal 7 sampai 10 menit).",
+     "Menyusun 3 zona tampilan panel yang jelas (kritis, data basi, ringkasan normal) beserta alasan operasional."
+    ]
+   },
+   "e": "Rancangan monitoring terpadu menyatukan batas jaringan, aturan alarm, kesegaran data, dan hierarki keputusan."
+  }
+ ]
+}

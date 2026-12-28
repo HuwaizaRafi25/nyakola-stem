@@ -14,7 +14,7 @@ Soal latihan yang sudah ada di dalam paket HTML modul (30 soal per modul) tetap 
 | Sebaran per topik | seimbang, tiap topik ≥ 20 bila modul punya 3 topik |
 | Bentuk soal | campuran: pilihan ganda, pilihan ganda kompleks, benar/salah, isian, uraian |
 
-`App\Services\ModuleReadiness` memeriksa angka-angka ini dan menampilkannya di Studio Modul.
+`App\Services\ModuleReadiness` memeriksa angka-angka ini dan menampilkannya di Studio Modul. Untuk modul mentor, semuanya wajib sebelum bisa diajukan, kecuali sebaran per topik yang minimalnya 5 soal.
 
 ## Format file
 
@@ -57,5 +57,6 @@ Bentuk `a` per tipe:
 4. **HOTS itu menganalisis, menilai, atau merancang** (data, kasus, keputusan, rancangan). Soal hitungan biasa tetap C3 walau angkanya rumit.
 5. **Uraian berkonteks Indonesia** (desa, sekolah, Posyandu, pasar) dan menuntut alasan, bukan definisi.
 6. **Bahasa:** kalimat pendek, istilah dijelaskan sekali, tanpa jebakan kata.
+7. **Kunci tidak bisa ditebak dari bentuknya.** Sebar huruf kunci merata, jangan tiga kali sama berturut-turut, dan buat panjang pengecoh setara dengan kunci. Pilihan angka tetap urut. "Keduanya" dan "Tidak ada" selalu terakhir.
 
-Sebelum mengirim file baru, jalankan `php artisan nyakola:bank-check` untuk memeriksa kunci, alasan, dan jumlahnya.
+Sebelum mengirim file baru, jalankan `php artisan nyakola:bank-check` untuk memeriksa kunci, alasan, dan jumlahnya, lalu `php artisan nyakola:quality-check <KODE> --strict` untuk memeriksa mutu isinya. Cara membaca hasilnya ada di `database/data/quality/README.md`.

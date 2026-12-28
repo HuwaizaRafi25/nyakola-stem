@@ -1,0 +1,212 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa pengirim tidak perlu mengenal penerimanya?",
+     "p": [
+      "Pada pola publikasi dan langganan, alat cukup mengirim pesan ke sebuah topik di perantara (broker). Pelanggan baru maupun papan tampilan cukup mendaftar ke topik yang dibutuhkan.",
+      "Jika besok ada satu layar tambahan di ruang guru, kode di alat kebun tidak perlu diubah atau dimatikan sama sekali."
+     ]
+    },
+    {
+     "h": "Mengapa tanda tambah hanya cocok untuk satu tingkat?",
+     "p": [
+      "Topik disusun seperti alamat folder yang dipisahkan garis miring. Tanda + dirancang sebagai pengganti tepat satu bagian di antara dua garis miring.",
+      "Bila sebuah alat menyimpan bacaan lebih dalam seperti sma/lab/lemari/suhu, pola sma/+/suhu tidak menangkapnya karena jumlah tingkatnya empat, bukan tiga."
+     ]
+    },
+    {
+     "h": "Mengapa berlangganan semua lalu menyaring sendiri merugikan?",
+     "p": [
+      "Perangkat pelanggan kecil seperti layar koridor atau papan informasi di jaringan sekolah harus menerima setiap paket lalu membuang sebagian besar yang tidak dipakai.",
+      "Kebiasaan ini memboroskan kuota data, memperlambat kerja perangkat, dan membuat pelanggan melihat data dari bagian yang bukan haknya."
+     ]
+    },
+    {
+     "h": "Mengapa tingkat pengiriman makin tinggi menuntut lebih banyak pertukaran pesan?",
+     "p": [
+      "Pada paling banyak sekali, pengirim melepas pesan tanpa menunggu balasan. Pada paling sedikit sekali, penerima wajib mengirim tanda terima dan pengirim akan mengulang bila tanda itu belum datang.",
+      "Pada tepat sekali, kedua pihak bertukar empat langkah konfirmasi agar pesan dijamin tidak hilang sekaligus tidak masuk dua kali."
+     ]
+    },
+    {
+     "h": "Mengapa pesan ganda diatasi dengan nomor pesan, bukan membuang nilai yang sama?",
+     "p": [
+      "Dua bacaan hujan berturut-turut bisa saja sama-sama bernilai 5 mm karena hujannya stabil. Jika server membuang setiap angka kembar, catatan curah hujan menjadi kurang dari kenyataan.",
+      "Dengan nomor pesan unik, server tahu nomor 42 yang datang dua kali adalah kiriman ulang, sedangkan nomor 43 bernilai sama adalah pengukuran baru."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Alat di koperasi mengirim koperasi/ruang1/suhu, koperasi/ruang1/lampu, koperasi/ruang2/suhu, dan koperasi/ruang1/kulkas/suhu. Apa yang diterima pelanggan koperasi/+/suhu?",
+     "steps": [
+      "Pecah pola menjadi 3 tingkat: koperasi, bebas satu tingkat, lalu suhu.",
+      "Cocokkan satu per satu: koperasi/ruang1/suhu (cocok, 3 tingkat) dan koperasi/ruang2/suhu (cocok, 3 tingkat).",
+      "koperasi/ruang1/lampu tidak berakhiran suhu, dan koperasi/ruang1/kulkas/suhu memiliki 4 tingkat."
+     ],
+     "ans": "koperasi/ruang1/suhu dan koperasi/ruang2/suhu"
+    },
+    {
+     "q": "Sebuah pos debit air mengirim nomor pesan 101 (4 L), 102 (4 L), 102 (4 L), 103 (3 L), 104 (4 L) dengan tingkat paling sedikit sekali. Berapa total volume air yang benar?",
+     "steps": [
+      "Buang hanya nomor pesan yang berulang, yaitu 102 yang kedua.",
+      "Nomor pesan unik yang tersisa: 101 (4 L), 102 (4 L), 103 (3 L), dan 104 (4 L).",
+      "Jumlahkan keempat nilai: 4 + 4 + 3 + 4 = 15 L."
+     ],
+     "ans": "15 L"
+    },
+    {
+     "q": "Pelanggan memantau 12 topik yang masing-masing mengirim 5 pesan per menit, tetapi ia hanya butuh 3 topik. Berapa pesan per menit yang terbuang bila ia berlangganan semua lalu menyaring sendiri?",
+     "steps": [
+      "Total pesan masuk bila berlangganan semua: 12 × 5 = 60 pesan per menit.",
+      "Pesan yang benar-benar dibutuhkan: 3 × 5 = 15 pesan per menit.",
+      "Pesan terbuang: 60 − 15 = 45 pesan per menit (75%)."
+     ],
+     "ans": "45 pesan per menit"
+    }
+   ],
+   "life": "Pada layanan informasi transportasi atau stasiun pemantau udara di beberapa kota Indonesia, satu server perantara melayani papan jadwal halte, aplikasi warga, dan ruang kendali dinas sekaligus. Tiap penerima cukup berlangganan topik wilayah dan jenis data yang menjadi tugasnya."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kata sandi bawaan pabrik menjadi celah paling mendesak?",
+     "p": [
+      "Perangkat dari satu pabrik sering memakai nama pengguna dan kata sandi awal yang sama di seluruh dunia serta tertulis di buku panduan bebas.",
+      "Karena itu, mengganti kata sandi bawaan menjadi kata sandi unik pada setiap perangkat adalah langkah pertahanan pertama yang wajib dikerjakan."
+     ]
+    },
+    {
+     "h": "Mengapa enkripsi belum cukup membuat sebuah perangkat aman?",
+     "p": [
+      "Enkripsi hanya mengacak isi pesan selama berjalan di jaringan agar pihak di tengah jalan tidak dapat membacanya.",
+      "Jika kata sandi perangkat lemah atau program di dalamnya masih memiliki celah lama, keamanan sistem tetap terbuka. Keamanan bekerja berlapis, bukan mengandalkan satu kunci."
+     ]
+    },
+    {
+     "h": "Mengapa nomor versi dibandingkan per bagian sebagai bilangan bulat?",
+     "p": [
+      "Nomor versi tiga bagian seperti 1.10.0 terdiri dari bagian utama (1), tambahan (10), dan perbaikan (0), bukan bilangan desimal satu koma sepuluh.",
+      "Karena 10 lebih besar daripada 9, maka 1.10.0 lebih baru daripada 1.9.3. Kesalahan membaca sebagai desimal sering membuat perangkat yang sudah aman dikira usang."
+     ]
+    },
+    {
+     "h": "Mengapa enam kemampuan dasar NIST IR 8259A saling melengkapi?",
+     "p": [
+      "Kerangka NIST IR 8259A merangkum enam kemampuan dasar: pengenal alat, pengaturan, perlindungan data, akses antarmuka, pembaruan program, dan kesadaran keadaan keamanan.",
+      "Tanpa pengenal yang jelas, petugas tidak tahu alat mana yang harus diperbarui. Tanpa catatan keadaan keamanan, percobaan gangguan tidak akan pernah terlihat."
+     ]
+    },
+    {
+     "h": "Mengapa pembahasan keamanan ini hanya dari sudut pertahanan?",
+     "p": [
+      "Modul ini membahas prinsip keamanan perangkat secara konseptual dan latihan kelas agar siswa mampu melindungi alat buatan sendiri.",
+      "Tidak ada panduan menyerang, menyadap, atau meretas sistem nyata, dan semua angka perangkat yang dipakai merupakan kasus latihan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Bandingkan versi terpasang 2.12.1 terhadap batas versi aman terendah 2.9.8. Apakah perangkat ini sudah memenuhi syarat versi?",
+     "steps": [
+      "Bagian pertama sama: 2 = 2.",
+      "Bandingkan bagian kedua sebagai bilangan bulat: 12 dibandingkan 9, sehingga 12 lebih besar.",
+      "Tidak perlu melihat bagian ketiga karena bagian kedua sudah lebih besar."
+     ],
+     "ans": "Ya, 2.12.1 lebih baru daripada 2.9.8"
+    },
+    {
+     "q": "Suatu papan pompa memakai kata sandi bawaan pabrik, versi 3.4.0 (batas aman 3.2.0), dan jalur teks terbuka. Dengan urutan audit kata sandi, versi program, lalu enkripsi, mana tindakan pertama?",
+     "steps": [
+      "Langkah 1: periksa kata sandi. Statusnya masih bawaan pabrik.",
+      "Karena syarat pertama sudah gagal, tindakan pertama langsung ditetapkan tanpa melompat ke enkripsi.",
+      "Setelah kata sandi diganti menjadi unik, barulah jalur enkripsi dinyalakan."
+     ],
+     "ans": "Ganti kata sandi"
+    },
+    {
+     "q": "Pada sebuah gedung ada 25 alat. Sebanyak 15 alat sudah terenkripsi, tetapi 4 di antaranya masih memakai kata sandi bawaan pabrik. Berapa alat terenkripsi yang sebenarnya belum aman karena kata sandi?",
+     "steps": [
+      "Dari 15 alat terenkripsi, periksa lapis kata sandi.",
+      "Ada 4 alat yang masih memakai kata sandi bawaan pabrik.",
+      "Persentase alat terenkripsi yang tetap terbuka karena sandi: 4 / 15 × 100% ≈ 26,7%."
+     ],
+     "ans": "4 alat (sekitar 26,7% dari yang terenkripsi)"
+    }
+   ],
+   "life": "Pada perangkat jaringan rumah, kamera pengawas sekolah, atau timbangan digital di koperasi yang terhubung ke internet, langkah pertama pemasangan yang benar adalah segera mengganti kata sandi bawaan stiker pabrik, memperbarui perangkat lunak ke versi aman, dan mengaktifkan jalur terenkripsi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pembaruan serentak ke ratusan alat berisiko tinggi?",
+     "p": [
+      "Bila versi program baru ternyata memiliki cacat yang baru muncul setelah beberapa jam, pembaruan serentak menyebarkan cacat itu ke seluruh kota dalam satu kali langkah.",
+      "Dengan membagi penyebaran menjadi beberapa kelompok yang makin besar, kerugian dapat dihentikan sejak kelompok pertama."
+     ]
+    },
+    {
+     "h": "Mengapa kelompok pertama harus cukup besar?",
+     "p": [
+      "Jika pembaruan cacat menggagalkan rata-rata 10% alat, maka pada kelompok 4 alat rata-rata kegagalan yang terlihat hanya 0,4 alat sehingga cacatnya sangat sering lolos tanpa terlihat.",
+      "Menaikkan ukuran kelompok pertama ke 20 alat membuat rata-rata kegagalan cacat menjadi 2 alat sehingga tanda bahaya jauh lebih mungkin tertangkap."
+     ]
+    },
+    {
+     "h": "Mengapa angka kegagalan selalu ditulis sebagai rata-rata?",
+     "p": [
+      "Kegagalan di lapangan dipengaruhi hal acak seperti kualitas sinyal dan tegangan sesaat. Rata-rata 2 kegagalan dari 20 alat tidak menjamin hasilnya selalu persis 2 setiap kali.",
+      "Bisa saja pada satu kejadian muncul 1 atau 3 alat gagal, sehingga keputusan harus memakai ambang batas yang masuk akal."
+     ]
+    },
+    {
+     "h": "Mengapa ambang berhenti diletakkan di antara gagal wajar dan gagal cacat?",
+     "p": [
+      "Jika ambang terlalu rendah (misalnya di bawah tingkat gagal wajar 2%), pembaruan yang sehat akan terlalu sering dihentikan hanya karena gangguan sinyal normal.",
+      "Jika ambang terlalu tinggi (misalnya di atas 10%), pembaruan yang cacat dibiarkan lolos ke kelompok berikutnya yang jauh lebih besar."
+     ]
+    },
+    {
+     "h": "Mengapa waktu tunggu harus lebih lama daripada waktu munculnya gejala?",
+     "p": [
+      "Sebagian cacat baru terlihat ketika penyangga penuh, jadwal tertentu berjalan, atau setelah alat bekerja selama beberapa jam.",
+      "Bila kelompok kedua dimulai sebelum waktu munculnya gejala terlewati, kegagalan baru meledak ketika kedua kelompok sudah sama-sama terpasang versi cacat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Program cacat menggagalkan rata-rata 12% alat. Hitung rata-rata kegagalan yang terlihat pada kelompok 5 alat dan 25 alat.",
+     "steps": [
+      "Untuk 5 alat: 12% × 5 = 0,6 alat gagal rata-rata.",
+      "Untuk 25 alat: 12% × 25 = 3 alat gagal rata-rata.",
+      "Kelompok 25 alat jauh lebih jelas memperlihatkan cacat."
+     ],
+     "ans": "0,6 alat dan 3 alat"
+    },
+    {
+     "q": "Terdapat 450 alat. Kelompok pertama 30 alat, lalu tiap kelompok berikutnya 3 kali lebih besar daripada kelompok sebelumnya. Berapa tahap dan total waktunya bila waktu tunggu 8 jam?",
+     "steps": [
+      "Tahap 1: 30 alat (terkumpul 30).",
+      "Tahap 2: 90 alat (terkumpul 120).",
+      "Tahap 3: 270 alat (terkumpul 390).",
+      "Tahap 4: sisa 60 alat (terkumpul 450). Total 4 × 8 jam = 32 jam."
+     ],
+     "ans": "4 tahap dan 32 jam"
+    },
+    {
+     "q": "Pada alat sehat rata-rata 3% gagal. Pada pembaruan 50 alat, ternyata 7 alat gagal setelah waktu tunggu habis. Hitung tingkat gagalnya dan bandingkan dengan gagal wajar.",
+     "steps": [
+      "Rata-rata gagal wajar: 3% × 50 = 1,5 alat.",
+      "Tingkat gagal nyata: 7 / 50 × 100% = 14%.",
+      "Karena 14% jauh di atas 3%, penyebaran perlu dihentikan untuk pemeriksaan catatan."
+     ],
+     "ans": "14% (jauh di atas 3%, hentikan penyebaran)"
+    }
+   ],
+   "life": "Pembaruan sistem pada jaringan lampu jalan pintar, mesin pembayaran elektronik, atau ratusan ponsel pengguna di Indonesia biasanya digulirkan bertahap ke sebagian kecil wilayah dahulu. Tim pengelola memantau laporan gangguan sebelum membukanya ke seluruh pengguna nasional."
+  }
+ ]
+}

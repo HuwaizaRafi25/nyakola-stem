@@ -73,16 +73,16 @@
     {{-- Ajuan mentor (staf saja) --}}
     @if($isStaff && $pendingModules->isNotEmpty())
         <section class="space-y-4" aria-labelledby="pending-title">
-            <h2 id="pending-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">{{ $authUser->isAdmin() ? 'Menunggu kurasi' : 'Modul ajuanmu' }} <span class="text-sm font-semibold text-nyakola-forest/60">· {{ $pendingModules->count() }}</span></h2>
+            <h2 id="pending-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">{{ $authUser->isAdmin() ? 'Menunggu tinjauan' : 'Modul ajuanmu' }} <span class="text-sm font-semibold text-nyakola-forest/60">· {{ $pendingModules->count() }}</span></h2>
             <div class="grid md:grid-cols-2 gap-4">
                 @foreach($pendingModules as $pmod)
                     <article class="rounded-3xl bg-white border-2 border-nyakola-yellow/60 p-5 flex flex-col gap-3">
                         <div class="flex items-center justify-between gap-2 text-xs font-bold">
-                            <span class="text-nyakola-fresh">{{ $pmod->code }} · {{ $pmod->placementLabel() }}</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-yellow/35 text-nyakola-forest">{{ $pmod->status === 'pending_review' ? 'Menunggu kurasi' : 'Draf' }}</span>
+                            <span class="text-nyakola-fresh">{{ $pmod->curriculumCode() }} · {{ $pmod->placementLabel() }}{{ $pmod->isRevision() ? ' · Revisi' : '' }}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-yellow/35 text-nyakola-forest">{{ $pmod->status === 'pending_review' ? 'Menunggu tinjauan' : 'Draf' }}</span>
                         </div>
                         <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $pmod->title }}</h3>
-                        <p class="text-xs text-nyakola-forest/65">Oleh {{ $pmod->author->name ?? 'Mentor' }}</p>
+                        <p class="text-xs text-nyakola-forest/65">Oleh {{ $pmod->authorName() ?? 'Mentor' }}</p>
                         <div class="flex flex-wrap gap-2 pt-1">
                             <a href="{{ route('learn.overview', $pmod->slug) }}" class="px-4 py-2 rounded-full bg-nyakola-mint text-nyakola-forest text-xs font-bold">Pratinjau</a>
                             @if($authUser->isAdmin() || $pmod->author_id === $authUser->id)
@@ -121,10 +121,7 @@
                     </a>
                     <div class="p-6 pt-5 flex flex-col gap-4 flex-1">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
-                            <x-module-tier :module="$mod" />
-                        </span>
+                        <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }} · {{ $mod->placementLabel() }}</span>
                         @if($stage)
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ in_array($stage, ['tuntas', 'kokoh']) ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-mint text-nyakola-forest' }}">{{ Curriculum::stageMeta($stage)['label'] }}</span>
                         @endif

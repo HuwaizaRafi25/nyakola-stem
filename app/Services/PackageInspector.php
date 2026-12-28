@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\JsLiteral;
+use App\Support\SafeText;
 use Throwable;
 
 /**
@@ -14,6 +15,9 @@ class PackageInspector
 {
     /** @var bool apakah digit pada tag konsep benar-benar menunjuk nomor topik */
     private bool $topicDigits = false;
+
+    /** Setiap modul topik NYAKOLA berisi tepat tiga topik. */
+    public const TOPIC_COUNT = 3;
 
     /** Fungsi/variabel global yang dipakai jembatan progres. */
     public const REQUIRED_SYMBOLS = [
@@ -86,11 +90,14 @@ class PackageInspector
             $errors[] = 'Ada ID soal yang dipakai lebih dari sekali.';
         }
 
-        if (count($topics) !== 3) {
-            $warnings[] = 'Standar modul memakai tiga topik; paket ini memiliki '.count($topics).'.';
+        // TITLES atau LESSONS yang tidak terbaca sudah dilaporkan di atas; di sini hanya jumlah yang memang terbaca.
+        if (is_array($titles) && count($topics) !== self::TOPIC_COUNT) {
+            $errors[] = 'Setiap modul NYAKOLA berisi tepat 3 topik (Topik I, II, dan III). Paket ini berisi '.count($topics).' topik. Minta chat AI menyusun ulang menjadi 3 topik, lalu unggah lagi.';
+        } elseif (is_array($titles) && $checks['LESSONS'] && count($lessonQuizzes) !== self::TOPIC_COUNT) {
+            $errors[] = 'Paket ini punya 3 judul topik, tetapi materi dan soal latihannya terbaca untuk '.count($lessonQuizzes).' topik. Lengkapi isi Topik I, II, dan III, lalu unggah lagi.';
         }
         if (count($diag) < 5) {
-            $warnings[] = 'Diagnostik berisi '.count($diag).' soal (standar: 5).';
+            $warnings[] = 'Cek awal berisi '.count($diag).' soal (standar: 5).';
         }
         if (count($post) < 10) {
             $warnings[] = 'Evaluasi berisi '.count($post).' soal (standar: 10).';
@@ -101,14 +108,14 @@ class PackageInspector
             }
         }
         if (! $this->topicDigits) {
-            $warnings[] = 'Tag konsep diagnostik/evaluasi belum menunjuk nomor topik (pakai pola T1-..., T2-..., T3-...), sehingga soal itu dicatat sebagai lintas topik.';
+            $warnings[] = 'Tag konsep soal Cek awal dan Evaluasi belum menunjuk nomor topik (pakai pola T1-..., T2-..., T3-...), sehingga soal itu dicatat sebagai lintas topik.';
         }
         if (str_contains($html, 'hdrAruBtn')) {
             $warnings[] = 'Tombol pengembang "Pasang aru.png" masih ada di paket. NYAKOLA menyembunyikannya otomatis.';
         }
 
         if (! array_filter(array_column($questions, 'level'))) {
-            $warnings[] = 'Soal belum diberi level kognitif (tambahkan level:\'C2\' s.d. \'C6\' pada tiap soal), sehingga soal HOTS di paket belum terhitung.';
+            $warnings[] = 'Soal belum diberi level kognitif (tambahkan level:\'C2\' s.d. \'C6\' pada tiap soal), sehingga soal penalaran (HOTS) di paket belum terhitung.';
         }
 
         $missingExplanation = count(array_filter($questions, fn ($q) => trim($q['explanation']) === ''));
@@ -186,8 +193,8 @@ class PackageInspector
         foreach (array_values($q['opts']) as $i => $text) {
             $options[] = [
                 'key' => $keys[$i] ?? (string) $i,
-                'text' => trim(strip_tags((string) $text)),
-                'why' => trim(strip_tags((string) ($why[$i] ?? ''))),
+                'text' => SafeText::plain($text),
+                'why' => SafeText::plain($why[$i] ?? ''),
             ];
         }
 
@@ -200,10 +207,10 @@ class PackageInspector
             'external_id' => (string) ($q['id'] ?? ''),
             'phase' => $phase,
             'topic_index' => $topicIndex ?? $this->guessTopic((string) ($q['concept'] ?? '')),
-            'stem' => trim(strip_tags((string) $q['q'])),
+            'stem' => SafeText::plain($q['q']),
             'options' => $options,
             'answer' => $options[$answerIndex]['key'],
-            'explanation' => trim(strip_tags((string) ($q['exp'] ?? ''))),
+            'explanation' => SafeText::plain($q['exp'] ?? ''),
             'concept' => isset($q['concept']) ? (string) $q['concept'] : null,
             // Opsional: level kognitif per soal (C1–C6). C4 ke atas dihitung sebagai HOTS.
             'level' => preg_match('/^C[1-6]$/', strtoupper((string) ($q['level'] ?? ''))) ? strtoupper((string) $q['level']) : null,

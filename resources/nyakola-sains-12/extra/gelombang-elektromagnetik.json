@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa gelombang elektromagnetik tidak membutuhkan medium seperti bunyi?",
+     "p": [
+      "Bunyi adalah rapatan dan renggangan partikel zat; tanpa udara atau air, tidak ada partikel yang bisa saling menumbuk untuk meneruskan getaran.",
+      "Sebaliknya, gelombang elektromagnetik terdiri atas medan listrik dan medan magnet yang saling berubah dan saling membangkitkan. Pasangan medan ini dapat merambat lurus menembus ruang hampa antarplanet."
+     ]
+    },
+    {
+     "h": "Mengapa medan listrik dan medan magnet harus saling tegak lurus?",
+     "p": [
+      "Menurut persamaan Maxwell, perubahan medan magnet ke satu arah menghasilkan medan listrik melingkar di bidang yang tegak lurus terhadap arah perubahan magnet tersebut, dan begitu pula sebaliknya.",
+      "Saling ketegantungan ini mengunci arah getar medan E, medan B, dan arah rambat v dalam tiga sumbu yang saling tegak lurus seperti sudut sebuah kubus."
+     ]
+    },
+    {
+     "h": "Mengapa semua pita spektrum bergerak secepat cahaya di ruang hampa?",
+     "p": [
+      "Nilai cepat rambat di ruang hampa ditentukan oleh dua tetapan dasar ruang kosong: permitivitas listrik dan permeabilitas magnetik, bukan oleh besar frekuensi atau panjang gelombang.",
+      "Karena itu, sinyal radio yang panjang gelombangnya ratusan meter dan sinar gamma yang panjang gelombangnya lebih pendek dari ukuran atom sama-sama melesat pada c = 3 × 10⁸ m/s."
+     ]
+    },
+    {
+     "h": "Mengapa kita perlu berhati-hati mengubah satuan mikrometer dan nanometer?",
+     "p": [
+      "Rentang spektrum inframerah, cahaya tampak, dan ultraviolet memakai awalan satuan sangat kecil yang sering mirip di mata: µm (mikrometer) dan nm (nanometer).",
+      "Satu mikrometer bernilai 10⁻⁶ m, sedangkan satu nanometer bernilai 10⁻⁹ m. Artinya 1 µm tepat sama dengan 1.000 nm; salah satu pangkat saja langsung menggeser gelombang ke pita yang keliru."
+     ]
+    },
+    {
+     "h": "Mengapa batas antar pita spektrum di buku kadang sedikit berbeda?",
+     "p": [
+      "Spektrum elektromagnetik sesungguhnya berupa satu rentang kontinu tanpa garis pagar tajam di alam. Pembagian menjadi tujuh pita dibuat manusia berdasarkan cara penghasilannya dan cara deteksinya.",
+      "Oleh sebab itu, dalam perhitungan sekolah kita memakai angka acuan jelas yang berada di tengah pita agar bebas dari perbatasan yang kabur."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah pemancar cuaca maritim bekerja pada frekuensi f = 30 MHz di ruang bebas (c = 3 × 10⁸ m/s). Tentukan panjang gelombangnya.",
+     "steps": [
+      "Ubah frekuensi ke Hz: f = 30 MHz = 3,0 × 10⁷ Hz.",
+      "λ = c / f = (3 × 10⁸ m/s) / (3,0 × 10⁷ Hz).",
+      "λ = 10 m (termasuk pita radio)."
+     ],
+     "ans": "10 m"
+    },
+    {
+     "q": "Sinyal sensor inframerah memiliki panjang gelombang λ = 50 µm. Berapa frekuensinya dalam terahertz (THz)?",
+     "steps": [
+      "Ubah panjang gelombang ke meter: λ = 50 µm = 5,0 × 10⁻⁵ m.",
+      "f = c / λ = (3 × 10⁸ m/s) / (5,0 × 10⁻⁵ m) = 6,0 × 10¹² Hz.",
+      "Karena 1 THz = 10¹² Hz, maka f = 6,0 THz."
+     ],
+     "ans": "6,0 THz"
+    },
+    {
+     "q": "Cahaya biru muda memiliki panjang gelombang 480 nm di udara. Hitung frekuensinya di ruang bebas.",
+     "steps": [
+      "λ = 480 nm = 4,8 × 10⁻⁷ m.",
+      "f = (3 × 10⁸ m/s) / (4,8 × 10⁻⁷ m) = 6,25 × 10¹⁴ Hz.",
+      "Nilainya berada jelas di pita cahaya tampak."
+     ],
+     "ans": "6,25 × 10¹⁴ Hz"
+    }
+   ],
+   "life": "Stasiun pemantauan cuaca BMKG di berbagai kepulauan Indonesia memanfaatkan beberapa pita sekaligus: satelit cuaca menangkap pantulan cahaya tampak dan inframerah awan dari angkasa, sedangkan radar cuaca memakai gelombang mikro untuk menembus hujan lebat dan memetakan sebaran badai secara waktu nyata."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa intensitas turun menurut kuadrat jarak, bukan garis lurus?",
+     "p": [
+      "Energi yang dipancarkan sumber isotropik tidak lenyap di jalan; energi itu harus menyebar merata ke permukaan kulit bola khayalan yang menyelubungi sumber.",
+      "Luas permukaan bola adalah A = 4πr². Jadi ketika jari-jari r digandakan menjadi 2r, luas area yang berbagi energi menjadi 4 kali lipat sehingga setiap meter persegi hanya menerima seperempatnya."
+     ]
+    },
+    {
+     "h": "Mengapa energi gelombang bergantung pada kuadrat amplitudo?",
+     "p": [
+      "Sama seperti gelombang tali yang membutuhkan usaha lebih besar untuk diayunkan makin tinggi, medan listrik E dan medan magnet B yang berosilasi dengan amplitudo lebih besar menyimpan rapat energi lebih besar.",
+      "Rapat energi elektromagnetik sebanding dengan E² sehingga menggandakan amplitudo medan listrik melipatgandakan intensitas menjadi empat kali lipat."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi pemancar selalu lebih kecil dari 100%?",
+     "p": [
+      "Ketika daya listrik disuplai ke rangkaian pemancar, tidak seluruhnya berhasil diubah menjadi gelombang EM yang terpancar ke udara.",
+      "Sebagian energi berubah menjadi panas di komponen elektronik dan kawat penghantar. Selisih P − P_rad itulah yang disebut rugi panas dan harus dibuang lewat pendingin."
+     ]
+    },
+    {
+     "h": "Mengapa dua sekat tipis yang disusun seri saling mengalikan redaman?",
+     "p": [
+      "Sekat pertama meneruskan sebagian intensitas sebesar τ₁ dari nilai awal. Gelombang yang keluar dari sekat pertama itulah yang kemudian datang mengenai sekat kedua.",
+      "Sekat kedua pun hanya meneruskan pecahan τ₂ dari yang diterimanya, sehingga hasil akhirnya adalah τ₁ × τ₂ × I_awal, bukan hasil pengurangan langsung."
+     ]
+    },
+    {
+     "h": "Mengapa antena BTS nyata tidak benar-benar memancar isotropik penuh?",
+     "p": [
+      "Model isotropik mengandaikan pancaran seragam ke atas, ke bawah, dan ke samping. Pada menara BTS nyata, energi diarahkan secara horizontal menuju rumah penduduk agar tidak terbuang percuma ke angkasa.",
+      "Meski begitu, pada rentang jarak jauh di depan pancaran utama, kecenderungan penurunan intensitas terhadap kuadrat jarak tetap menjadi pendekatan awal yang sangat berguna."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah lampu tanda navigasi pulau berdaya isotropik efektif 188,4 W (π = 3,14). Hitung intensitasnya pada jarak 3 m.",
+     "steps": [
+      "Hitung luas kulit bola: A = 4 × 3,14 × 3² = 113,04 m².",
+      "I = P / A = 188,4 W / 113,04 m² ≈ 1,67 W/m².",
+      "Intensitas pada jarak 3 m adalah sekitar 1,67 W/m²."
+     ],
+     "ans": "1,67 W/m²"
+    },
+    {
+     "q": "Intensitas sinyal uji di jarak 5 m terbaca 1,8 W/m². Berapa intensitasnya bila detektor dipindahkan ke jarak 15 m pada daya tetap?",
+     "steps": [
+      "Rasio jarak: r₂ / r₁ = 15 m / 5 m = 3.",
+      "Menurut hukum kuadrat terbalik: I₂ = I₁ / 3² = 1,8 W/m² / 9.",
+      "I₂ = 0,20 W/m²."
+     ],
+     "ans": "0,20 W/m²"
+    },
+    {
+     "q": "Pemancar model memiliki daya masukan 250 W dan efisiensi 84%. Jika berkas di jarak uji mengalami intensitas 40 W/m² lalu melewati sekat τ = 0,30, hitung rugi panas dan intensitas akhir.",
+     "steps": [
+      "Daya radiasi: P_rad = 0,84 × 250 W = 210 W.",
+      "Rugi panas: P_rugi = 250 W − 210 W = 40 W.",
+      "Intensitas keluar sekat: I_akhir = 0,30 × 40 W/m² = 12 W/m²."
+     ],
+     "ans": "40 W dan 12 W/m²"
+    }
+   ],
+   "life": "Di pedesaan Indonesia, perencana menara BTS (Base Transceiver Station) memperhitungkan pelemahan sinyal terhadap jarak agar warga di lembah dan dusun pinggiran tetap menerima sinyal telepon yang cukup kuat, sekaligus memastikan ruang di dekat antena tetap berada pada jarak aman sesuai standar regulasi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kata \"radiasi\" sering menimbulkan salah paham di masyarakat?",
+     "p": [
+      "Dalam fisika, radiasi semata berarti energi yang memancar ke luar dari suatu sumber, termasuk panas matahari pagi, cahaya lampu belajar, dan siaran radio lokal.",
+      "Karena orang sering mengaitkan kata itu hanya dengan kecelakaan nuklir, edukasi publik perlu selalu menegaskan perbedaan antara radiasi non-ionisasi dan radiasi ionisasi."
+     ]
+    },
+    {
+     "h": "Mengapa timbal dipakai di ruang rontgen, bukan papan kayu atau kaca biasa?",
+     "p": [
+      "Sinar-X dapat melesat menembus ruang antaratom pada material ringan seperti kayu, plastik, atau kulit manusia.",
+      "Timbal memiliki massa jenis besar dan elektron per atom yang rapat sehingga sangat efektif menyerap energi sinar-X sebelum mencapai sisi seberang."
+     ]
+    },
+    {
+     "h": "Mengapa memperbesar jarak sering menjadi cara paling murah menekan dosis?",
+     "p": [
+      "Berbeda dengan membeli sekat logam tebal yang mahal dan berat, mundur selangkah atau memperpanjang tongkat pegangan sumber tidak membutuhkan biaya material besar.",
+      "Berkat hukum kuadrat terbalik, menggandakan jarak saja langsung memangkas laju paparan menjadi seperempat dari nilai sebelumnya."
+     ]
+    },
+    {
+     "h": "Mengapa pembatasan waktu tetap penting meski perisai sudah terpasang?",
+     "p": [
+      "Tidak ada perisai praktis yang menyerap 100% radiasi ionisasi; selalu ada sedikit pecahan kecil yang masih lolos melewati dinding atau apron.",
+      "Karena total energi paparan sebanding dengan hasil kali intensitas dan waktu (Dosis ∝ I × t), mempersingkat durasi kerja tetap memperkecil paparan kumulatif."
+     ]
+    },
+    {
+     "h": "Mengapa radiasi UV matahari tetap perlu diwaspadai meski bukan sinar-X?",
+     "p": [
+      "Sebagian ultraviolet Matahari (terutama UV-A dan sebagian UV-B) berhasil menembus atmosfer hingga permukaan Bumi, apalagi di wilayah tropis seperti Indonesia yang mendapat penyinaran terik sepanjang tahun.",
+      "Paparan berlebih tanpa pelindung dapat membakar kulit dan mengganggu kesehatan mata, sehingga berteduh, kacamata berfilter UV, dan tabir surya sangat dianjurkan saat tengah hari."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Petugas memindahkan posisi kerja dari jarak 2 m menjadi 8 m dari sumber radiasi model. Berapa kali lebih kecil intensitas yang diterimanya?",
+     "steps": [
+      "Hitung perbandingan jarak: r₂ / r₁ = 8 m / 2 m = 4.",
+      "Faktor intensitas baru: (r₁ / r₂)² = (1/4)² = 1/16.",
+      "Intensitas turun menjadi 1/16 kali semula (6,25%)."
+     ],
+     "ans": "1/16 kali semula"
+    },
+    {
+     "q": "Operator memangkas waktu kerja di dekat sumber model dari 12 s menjadi 3 s sambil menjaga jarak tetap. Berapa persen paparan total yang berkurang?",
+     "steps": [
+      "Paparan sisa = (3 s / 12 s) × 100% = 25%.",
+      "Pengurangan paparan = 100% − 25% = 75%.",
+      "Total paparan berkurang sebesar 75%."
+     ],
+     "ans": "75%"
+    },
+    {
+     "q": "Dua lapis kaca timbal model masing-masing meneruskan 30% intensitas (τ = 0,30) dipasang berurutan. Jika intensitas masuk 200 mW/m², berapa intensitas yang keluar?",
+     "steps": [
+      "Transmisi gabungan = 0,30 × 0,30 = 0,09.",
+      "I_keluar = 0,09 × 200 mW/m² = 18 mW/m².",
+      "Sebanyak 18 mW/m² masih lolos melewati kedua lapis."
+     ],
+     "ans": "18 mW/m²"
+    }
+   ],
+   "life": "Di ruang radiologi rumah sakit dan puskesmas Indonesia, petugas menjalankan pemeriksaan rontgen atas indikasi dokter dengan menggabungkan ketiga pilar proteksi: waktu eksposur dalam hitungan milidetik hingga detik singkat, jarak kendali dari ruang terpisah, serta dinding dan apron berlapis timbal yang diawasi secara resmi."
+  }
+ ]
+}

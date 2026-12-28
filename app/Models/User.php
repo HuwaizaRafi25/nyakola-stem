@@ -88,9 +88,25 @@ class User extends Authenticatable
         return $this->isMentor() || $this->isAdmin();
     }
 
+    /** Halaman utama sesuai peran. Mentor dan admin tidak pernah diarahkan ke dasbor atau perkenalan siswa. */
+    public function homeUrl(): string
+    {
+        return route(match (true) {
+            $this->isAdmin() => 'admin.dashboard',
+            $this->isMentor() => 'mentor.dashboard',
+            default => 'dashboard',
+        });
+    }
+
     public function hasPendingMentorRequest(): bool
     {
         return $this->mentor_request_status === 'pending' && $this->role === 'student';
+    }
+
+    /** Semua jalur hapus akun lewat sini, jadi nama penyusun modul tidak pernah hilang bersama akunnya. */
+    protected static function booted(): void
+    {
+        static::deleting(fn (User $user) => app(\App\Services\ModuleHistory::class)->keepOwner($user));
     }
 
     public function authoredModules()

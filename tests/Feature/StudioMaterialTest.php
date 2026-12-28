@@ -134,8 +134,6 @@ class StudioMaterialTest extends TestCase
         $this->actingAs($other)->post(route('mentor.studio.extra', $module), ['extra' => $this->upload(['topics' => []], 'm.json')])->assertForbidden();
         $this->actingAs($other)->post(route('mentor.studio.questions.import', $module), ['bank' => $this->upload(['items' => []], 'b.json')])->assertForbidden();
 
-        foreach (['format-bank-soal', 'contoh-bank-soal', 'contoh-materi-pendalaman'] as $file) {
-            $this->actingAs($owner)->get(route('mentor.studio.kit', $file))->assertOk()->assertDownload();
-        }
+        $this->actingAs($owner)->get(route('mentor.studio.kit', 'contoh-materi-pendalaman'))->assertOk()->assertDownload();
     }
 }

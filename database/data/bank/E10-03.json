@@ -47,11 +47,11 @@
           "Radius ditetapkan oleh pin."
         ],
         [
-          "Menghentikan rotasi engkol",
+          "Menghentikan rotasi engkol motor",
           "Engkol tetap berputar."
         ],
         [
-          "Membatasi gerak peluncur sepanjang satu sumbu",
+          "Membatasi gerak pada satu sumbu",
           ""
         ]
       ]
@@ -74,11 +74,11 @@
           "Motor berputar."
         ],
         [
-          "Rel menahan yoke agar hanya bergeser mendatar",
+          "Rel menahan yoke agar hanya bergeser datar",
           ""
         ],
         [
-          "Pin berhenti bergerak vertikal",
+          "Pin berhenti bergerak vertikal di celah",
           "Pin tetap menempuh lingkaran."
         ]
       ]
@@ -93,7 +93,7 @@
       "e": "Panjang langkah adalah selisih ekstrem, bukan jarak total satu siklus.",
       "o": [
         [
-          "Langkah B 12 cm",
+          "Langkah B 12 cm karena bolak-balik",
           "Itu jarak pergi-pulang satu siklus."
         ],
         [
@@ -182,7 +182,7 @@
           "RPM tidak menentukan panjang."
         ],
         [
-          "A menyelesaikan dua kali siklus, langkah tetap sama",
+          "Siklus A dua kali B, langkahnya sama",
           ""
         ],
         [
@@ -201,11 +201,11 @@
       "e": "Komponen mekanis menghubungkan dua bentuk gerak.",
       "o": [
         [
-          "Semua bagian bergerak sama",
+          "Semua bagian bergerak dengan cara sama",
           "Pin dan peluncur bergerak berbeda."
         ],
         [
-          "Gerak putar masukan berubah menjadi gerak lurus berulang",
+          "Gerak putar berubah menjadi gerak lurus",
           ""
         ],
         [
@@ -461,7 +461,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih langkah",
       "q": "Target langkah minimal 7 cm; hasil model r=2,5 cm. Berapa kekurangan panjang langkah (cm)?",
       "a": {
@@ -477,7 +477,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "audit frekuensi",
       "q": "Motor tercatat 90 rpm. Pengamatan 8 s mencatat 10 siklus. Berapa kekurangan siklus dibanding prediksi ideal?",
       "a": {
@@ -534,11 +534,11 @@
       "e": "Transmisi dapat mengubah arah, putaran, dan torsi.",
       "o": [
         [
-          "Meneruskan gerak putar dan menyesuaikan karakter keluaran",
+          "Meneruskan putaran dan mengatur torsinya",
           ""
         ],
         [
-          "Menciptakan energi baru",
+          "Menciptakan energi baru bagi mesin",
           "Transmisi tidak menciptakan energi."
         ],
         [
@@ -642,15 +642,15 @@
       "e": "Daya putar bergantung pada torsi dan laju putaran.",
       "o": [
         [
-          "RPM turun menjadi seperempat sehingga daya ideal sama",
+          "RPM turun seperempat, daya ideal sama",
           ""
         ],
         [
-          "Daya naik 4 kali",
+          "Daya memang naik 4 kali lipat",
           "Mengabaikan turunnya rpm."
         ],
         [
-          "Torsi tetap",
+          "RPM tetap, sehingga daya ikut naik",
           "Torsi ideal naik empat kali."
         ],
         [
@@ -723,11 +723,11 @@
       "e": "Tanpa selip, laju kontak sabuk dan puli sama.",
       "o": [
         [
-          "Semua puli punya rpm sama",
+          "Semua puli mempunyai rpm yang sama",
           "Ukuran puli bisa berbeda."
         ],
         [
-          "Kecepatan linear sabuk sama dengan permukaan puli",
+          "Kecepatan sabuk sama dengan tepi puli",
           ""
         ],
         [
@@ -967,7 +967,7 @@
     {
       "t": 1,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih torsi",
       "q": "Torsi input 4 N·m dan i=3. Torsi keluaran terukur 9 N·m. Berapa selisih terhadap torsi ideal (N·m)?",
       "a": {
@@ -1040,7 +1040,7 @@
       "e": "Rol menggerakkan sabuk yang membawa paket.",
       "o": [
         [
-          "Roda gigi keluaran saja",
+          "Roda gigi keluaran saja di motor",
           "Meneruskan rotasi, bukan langsung membawa paket."
         ],
         [
@@ -1202,7 +1202,7 @@
       "e": "Pilih laju menurut kebutuhan proses.",
       "o": [
         [
-          "B karena lebih cepat",
+          "B karena paketnya lebih cepat",
           "Hanya 2,5 s."
         ],
         [
@@ -1473,7 +1473,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "batas kecepatan",
       "q": "Konveyor melintas 0,9 m dalam 3 s, target laju maksimal 0,25 m/s. Berapa kelebihan lajunya (m/s)?",
       "a": {

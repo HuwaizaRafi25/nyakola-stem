@@ -37,16 +37,22 @@ class TopicStudioTest extends TestCase
     }
 
     /** Cek awal selesai lewat state; topik pertama diisi sesuai keperluan tes. */
-    private function afterCekAwal(User $user, Module $module, array $topic0 = []): void
+    private function afterCekAwal(User $user, Module $module, array $topic0 = [], bool $allOpen = false): void
     {
         $diag = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->get();
-        app(TopicFlow::class)->apply($module, $user, function (array $s) use ($diag, $topic0) {
+        app(TopicFlow::class)->apply($module, $user, function (array $s) use ($diag, $topic0, $allOpen) {
             $s['diag'] = [
                 'answers' => $diag->mapWithKeys(fn ($q) => [$q->external_id => $q->answer_json['key']])->all(),
                 'conf' => $diag->mapWithKeys(fn ($q) => [$q->external_id => 'medium'])->all(),
                 'done' => true,
             ];
             $s['topics'][0] = $topic0 + $s['topics'][0];
+            if ($allOpen) {
+                // Topik yang pernah dibaca tetap terbuka, jadi studionya bisa diperiksa satu per satu.
+                foreach (array_keys($s['topics']) as $k) {
+                    $s['topics'][$k]['learnDone'] = true;
+                }
+            }
 
             return $s;
         });
@@ -89,10 +95,10 @@ class TopicStudioTest extends TestCase
             ->assertRedirect(route('learn.diagnostic', $module->slug));
 
         $this->afterCekAwal($user, $module);
-        $this->actingAs($user)->get(route('learn.simulation', ['slug' => $module->slug, 'topik' => 2]))
+        $this->actingAs($user)->get(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]))
             ->assertOk()
-            ->assertSee('Baca materi Topik II dulu')
-            ->assertSee(route('learn.chapter', [$module->slug, 2]));
+            ->assertSee('Baca materi Topik I dulu')
+            ->assertSee(route('learn.chapter', [$module->slug, 1]));
     }
 
     public function test_topic_pages_never_ship_answer_keys(): void
@@ -100,7 +106,7 @@ class TopicStudioTest extends TestCase
         foreach (['E10-02', 'T10-02', 'S10-04'] as $code) {
             $module = $this->module($code);
             $user = $this->student();
-            $this->afterCekAwal($user, $module, ['learnDone' => true]);
+            $this->afterCekAwal($user, $module, ['learnDone' => true], true);
             $flow = app(TopicFlow::class);
 
             foreach ([1, 2, 3] as $n) {

@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa data uji wajib dipisahkan sejak paling awal?",
+     "p": [
+      "Jika sebuah model diuji memakai contoh yang pernah dipelajari, nilai tinggi yang muncul belum membuktikan kemampuan memahami pola umum. Pemisahan sejak awal meniru situasi lapangan ketika data baru belum pernah dilihat sebelumnya.",
+      "Dengan begitu, keputusan memperbaiki atau memasang model didasarkan pada bukti yang jujur."
+     ]
+    },
+    {
+     "h": "Mengapa normalisasi dari seluruh data termasuk kebocoran data?",
+     "p": [
+      "Menghitung rata-rata atau nilai maksimum-minimum dari gabungan seluruh data membuat distribusi data uji diam-diam ikut membentuk angka masukan data latih.",
+      "Urutan yang aman selalu membagi data terlebih dahulu, menghitung parameter skala hanya dari data latih, lalu menerapkan rumus skala yang sama pada data uji."
+     ]
+    },
+    {
+     "h": "Mengapa data duplikat dan augmentasi dini berbahaya?",
+     "p": [
+      "Ketika foto yang sama digandakan atau diputar sebelum dibagi, versi asli dapat masuk ke data latih sementara salinannya masuk ke data uji. Model cukup mengenali kemiripan salinan itu sehingga skor uji naik semu.",
+      "Pembersihan duplikat dilakukan sebelum pembagian, sedangkan augmentasi baru boleh dijalankan di kantong data latih saja."
+     ]
+    },
+    {
+     "h": "Mengapa sampel yang representatif sama pentingnya dengan pembagian rapi?",
+     "p": [
+      "Walaupun pemisahan 80/20 dilakukan tanpa bocor, model tetap akan kesulitan di lapangan jika seluruh data hanya berasal dari satu musim, satu wilayah, atau satu jam tertentu saja.",
+      "Cakupan data yang beragam membuat pola yang dipelajari benar-benar mencerminkan pengguna nyata."
+     ]
+    },
+    {
+     "h": "Mengapa data deret waktu tidak boleh diacak sembarangan?",
+     "p": [
+      "Pada catatan cuaca harian, penjualan bulanan, atau beban listrik, urutan waktu menyimpan sebab-akibat. Mengacak baris membuat model mengintip masa depan untuk menebak masa lalu.",
+      "Gunakan potongan kronologis: periode lebih awal sebagai data latih dan periode berikutnya sebagai data uji."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Koperasi sekolah memiliki 400 catatan transaksi dan memilih pembagian 75% latih serta 25% uji. Berapa jumlah masing-masing bagian?",
+     "steps": [
+      "Data latih = 0,75 × 400 = 300 catatan.",
+      "Data uji = 0,25 × 400 = 100 catatan.",
+      "Pemeriksaan: 300 + 100 = 400 catatan."
+     ],
+     "ans": "300 latih dan 100 uji"
+    },
+    {
+     "q": "Rentang kadar air gabah pada data latih adalah minimum 12% sampai maksimum 28%. Hitung nilai normalisasi rentang untuk sampel uji berkadar air 20%.",
+     "steps": [
+      "Rentang latih = 28% − 12% = 16%.",
+      "Normalisasi = (20% − 12%) / 16% = 8% / 16%.",
+      "Hasil = 0,50."
+     ],
+     "ans": "0,50"
+    },
+    {
+     "q": "Sebuah proyek memiliki 500 catatan: 70% latih, 10% validasi, dan 20% uji. Tentukan jumlah baris setiap kantong.",
+     "steps": [
+      "Data latih = 0,70 × 500 = 350 baris.",
+      "Data validasi = 0,10 × 500 = 50 baris.",
+      "Data uji = 0,20 × 500 = 100 baris."
+     ],
+     "ans": "350 latih, 50 validasi, 100 uji"
+    }
+   ],
+   "life": "Di UMKM kuliner dan koperasi sekolah di Indonesia, pembukuan penjualan harian sering dipakai untuk memperkirakan stok bahan esok hari. Memisahkan catatan bulan-bulan lalu sebagai data latih dan minggu terakhir sebagai data uji membantu pemilik usaha menilai ramalan secara jujur sebelum membeli bahan baku dalam jumlah besar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa jenis keluaran menentukan pilihan regresi atau klasifikasi?",
+     "p": [
+      "Pertanyaan \"berapa rupiah\" atau \"berapa menit\" membutuhkan besaran angka kontinu sehingga diselesaikan dengan regresi. Pertanyaan \"lulus atau mengulang\" atau \"jenis buah apa\" membutuhkan label kategori sehingga diselesaikan dengan klasifikasi.",
+      "Memilih tugas yang tepat sejak awal mencegah kesalahan pemakaian rumus galat dan metrik evaluasi."
+     ]
+    },
+    {
+     "h": "Mengapa kode angka pada label kategori bukan berarti regresi?",
+     "p": [
+      "Komputer sering menyimpan label seperti organik, anorganik, dan B3 menjadi kode 0, 1, dan 2. Angka itu hanya tanda pengenal, bukan besaran yang sah dijumlahkan atau dicari nilai tengahnya.",
+      "Memaksa model regresi menebak kode kategori akan menghasilkan angka aneh seperti 1,4 yang tidak memiliki arti nyata."
+     ]
+    },
+    {
+     "h": "Mengapa MAE mudah dipahami untuk menilai regresi?",
+     "p": [
+      "MAE memakai satuan yang persis sama dengan targetnya, misalnya rupiah, kg, atau menit. Nilai MAE 2,0 kg langsung berarti tebakan model rata-rata meleset 2,0 kg dari kenyataan.",
+      "Tanda nilai mutlak memastikan kesalahan positif dan negatif tidak saling menghapus menjadi nol palsu."
+     ]
+    },
+    {
+     "h": "Mengapa ambang keputusan klasifikasi perlu dipilih dengan cermat?",
+     "p": [
+      "Pada klasifikasi biner berbasis skor peluang atau fitur, menggeser garis ambang mengubah keseimbangan antara kesalahan salah positif dan salah negatif.",
+      "Ambang terlalu rendah membuat banyak kasus negatif ikut terlabel positif, sedangkan ambang terlalu tinggi membuat banyak kasus positif terlewat."
+     ]
+    },
+    {
+     "h": "Mengapa k-NN sering memakai nilai k ganjil pada klasifikasi biner?",
+     "p": [
+      "k-NN menentukan label dari suara terbanyak tetangga terdekat. Pada masalah dua kelas, nilai k genap seperti 4 berisiko menghasilkan seri dua lawan dua.",
+      "Memilih k ganjil seperti 3 atau 5 memastikan selalu ada satu kelas pemenang yang jelas."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Model regresi menaksir berat paket [2, 5, 7, 10] kg dengan nilai aktual [3, 4, 9, 8] kg. Hitung nilai MAE.",
+     "steps": [
+      "Selisih mutlak: |3−2| = 1, |4−5| = 1, |9−7| = 2, |8−10| = 2.",
+      "Jumlah galat = 1 + 1 + 2 + 2 = 6 kg.",
+      "MAE = 6 kg / 4 = 1,5 kg."
+     ],
+     "ans": "1,5 kg"
+    },
+    {
+     "q": "Sebuah garis regresi memiliki persamaan ŷ = 3x + 5. Hitung prediksi untuk fitur masukan x = 4 dan selisih mutlaknya bila nilai aktual y = 20.",
+     "steps": [
+      "ŷ = 3 × 4 + 5 = 12 + 5 = 17.",
+      "Selisih mutlak = |20 − 17| = 3.",
+      "Tebakan meleset 3 satuan dari nilai aktual."
+     ],
+     "ans": "Prediksi 17 (galat 3)"
+    },
+    {
+     "q": "Pada klasifikasi k-NN dengan k = 5 untuk mutu biji kopi, lima tetangga terdekat berlabel: Baik, Cacat, Baik, Baik, Cacat. Apa prediksi kelasnya?",
+     "steps": [
+      "Hitung label Baik = 3 tetangga.",
+      "Hitung label Cacat = 2 tetangga.",
+      "Suara terbanyak adalah Baik (3 dibanding 2)."
+     ],
+     "ans": "Baik"
+    }
+   ],
+   "life": "Koperasi petani dan layanan ekspedisi desa di Indonesia dapat memanfaatkan kedua tugas ini sekaligus: regresi untuk memperkirakan jumlah kg hasil panen atau durasi antar paket berdasarkan jarak, dan klasifikasi untuk memilah kelas mutu biji kopi atau kategori berat barang."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa galat latih yang mendekati nol justru patut dicurigai?",
+     "p": [
+      "Data nyata hampir selalu mengandung derau acak, seperti pencahayaan foto berubah atau salah ketik kecil. Model yang mencapai galat latih nyaris nol kemungkinan besar ikut menghafal derau tersebut.",
+      "Ketika bertemu data baru yang deraunya berbeda, model semacam itu justru meleset tajam."
+     ]
+    },
+    {
+     "h": "Mengapa akurasi tidak cukup saat jumlah kelas timpang?",
+     "p": [
+      "Jika 95 dari 100 barang dalam kondisi baik dan hanya 5 yang rusak, program sederhana yang selalu menjawab \"Baik\" langsung mendapat akurasi 95%, padahal gagal menemukan seluruh barang rusak.",
+      "Presisi dan recall membantu membedah keberhasilan model tepat pada kelas penting yang jumlahnya sedikit."
+     ]
+    },
+    {
+     "h": "Mengapa presisi dan recall sama-sama perlu dibaca?",
+     "p": [
+      "Presisi tinggi menjamin peringatan positif yang dikeluarkan jarang salah bunyi (FP rendah). Recall tinggi menjamin sedikit sekali kejadian penting nyata yang terlewat (FN rendah).",
+      "Pada saringan penyakit berbahaya kita biasanya memprioritaskan recall, sedangkan pada tindakan berbiaya besar kita menjaga presisi tetap tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa kesenjangan galat latih dan uji mengungkap underfitting vs overfitting?",
+     "p": [
+      "Underfitting terlihat saat galat latih dan galat uji sama-sama tinggi karena model terlalu kaku. Overfitting terlihat saat galat latih sangat rendah tetapi galat uji jauh lebih besar.",
+      "Model pas berada di titik seimbang: galat uji rendah sekaligus selisihnya tipis terhadap galat latih."
+     ]
+    },
+    {
+     "h": "Mengapa validasi silang membantu memilih kompleksitas model?",
+     "p": [
+      "Pada dataset berukuran kecil, satu kali pemotongan acak bisa kebetulan menghasilkan skor terlalu bagus atau terlalu buruk. Validasi silang memutar peran bagian uji beberapa kali.",
+      "Rata-rata skor antarlipatan memberikan gambaran kestabilan model yang jauh lebih dapat dipercaya."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Uji pemilah keripik mencatat TP = 28, FP = 4, FN = 7, dan TN = 61 dari 100 bungkus. Hitung presisi dan recall-nya.",
+     "steps": [
+      "Presisi = 28 / (28 + 4) = 28 / 32 = 0,875 atau 87,5%.",
+      "Recall = 28 / (28 + 7) = 28 / 35 = 0,80 atau 80%.",
+      "Akurasi = (28 + 61) / 100 = 89%."
+     ],
+     "ans": "Presisi 87,5% dan recall 80%"
+    },
+    {
+     "q": "Model A mencatat galat latih 5% dan galat uji 23%, sedangkan Model B mencatat galat latih 9% dan galat uji 12%. Hitung selisih galat masing-masing dan tentukan model yang lebih seimbang.",
+     "steps": [
+      "Selisih Model A = 23% − 5% = 18 poin persen (overfitting).",
+      "Selisih Model B = 12% − 9% = 3 poin persen (model pas).",
+      "Model B lebih rendah galat ujinya sekaligus jauh lebih stabil."
+     ],
+     "ans": "Model B (selisih 3 pp)"
+    },
+    {
+     "q": "Pada deteksi hama padi dari 50 foto uji, diketahui TP = 18, FP = 6, FN = 2, dan TN = 24. Hitung akurasi dan recall.",
+     "steps": [
+      "Akurasi = (18 + 24) / 50 = 42 / 50 = 84%.",
+      "Recall = 18 / (18 + 2) = 18 / 20 = 90%.",
+      "Presisi sebagai tambahan = 18 / (18 + 6) = 75%."
+     ],
+     "ans": "Akurasi 84% dan recall 90%"
+    }
+   ],
+   "life": "Pelaku UMKM makanan kemasan dan pengelola lab sekolah di Indonesia memakai prinsip evaluasi ini saat memilih alat pemilah cacat produk atau pengenalan daun sakit. Model yang terlalu rumit dan menghafal foto ruang tertentu akan gagal saat pencahayaan berubah di ruang produksi sebenarnya."
+  }
+ ]
+}

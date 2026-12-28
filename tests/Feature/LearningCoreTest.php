@@ -15,6 +15,7 @@ use App\Services\PackageProgressService;
 use App\Services\TopicFlow;
 use App\Support\Curriculum;
 use App\Support\JsLiteral;
+use App\Support\DiagnosticGate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -57,6 +58,13 @@ class LearningCoreTest extends TestCase
                 $expected[] = sprintf('%s10-%02d', $letter, $n);
             }
         }
+        array_push(
+            $expected,
+            'S11-01', 'S11-02', 'S11-03', 'S11-04',
+            'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
+            'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
+        );
+        sort($expected);
         $this->assertSame($expected, $packages->pluck('code')->all());
         foreach ($packages as $m) {
             $this->assertSame((int) substr($m->code, 1, 2), $m->grade);
@@ -84,7 +92,11 @@ class LearningCoreTest extends TestCase
         $slots = Module::whereNotNull('grade')->pluck('code');
         $this->assertCount(72, $slots);
         $this->assertCount(72, $slots->unique());
-        $this->assertGreaterThan(40, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
+        // 33 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; E11-06 dan E12-02 memakai baris lama; draf Mikrohidro di luar peta.
+        $published = Module::whereNotNull('grade')->where('status', 'published')->count();
+        $nonComingSoon = Module::whereNotNull('grade')->where('status', '!=', 'coming_soon')->count();
+        $this->assertSame(35, $published);
+        $this->assertSame(72 - $nonComingSoon, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
     }
 
     public function test_js_literal_parser_reads_data_without_executing_code(): void
@@ -184,9 +196,11 @@ class LearningCoreTest extends TestCase
         $module = $this->newton();
         $trial = route('learn.topic.trial', [$module->slug, 1, 'A']);
 
-        // Tamu boleh mencoba studio, tetapi hasilnya tidak disimpan. Membaca topik sebagai langkah tercatat perlu akun.
+        // Tamu mengikuti urutan yang sama dengan siswa, tetapi langkahnya hanya diingat di sesi.
+        $this->postJson($trial, ['summary' => []])->assertStatus(409);
+        $this->withCredentials()->withCookie(DiagnosticGate::COOKIE, (string) $module->id);
+        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]));
         $this->postJson($trial, ['summary' => []])->assertOk();
-        $this->post(route('learn.topic.read', [$module->slug, 1]))->assertRedirect(route('login'));
 
         $this->actingAs(User::where('role', 'mentor')->firstOrFail());
         $this->post(route('learn.topic.read', [$module->slug, 1]))
@@ -206,9 +220,9 @@ class LearningCoreTest extends TestCase
         $this->get(route('learn.diagnostic', $module->slug))->assertOk();
         $this->assertSame(0, LearningDay::where('user_id', $student->id)->count());
 
-        $item = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->orderBy('id')->firstOrFail();
+        $items = QuestionItem::where('module_id', $module->id)->where('source', 'package')->where('origin_phase', 'diagnostik')->orderBy('id')->get();
         $this->postJson(route('learn.diagnostic.submit', $module->slug), [
-            'phase' => 'pre', 'answers' => [$item->id => $item->answer_json['key']], 'confidences' => [$item->id => 'medium'],
+            'phase' => 'pre', 'answers' => $items->mapWithKeys(fn ($q) => [$q->id => $q->answer_json['key']])->all(), 'confidences' => $items->mapWithKeys(fn ($q) => [$q->id => 'medium'])->all(),
         ])->assertOk();
         $this->assertSame(1, LearningDay::where('user_id', $student->id)->count());
     }
@@ -323,6 +337,11 @@ class LearningCoreTest extends TestCase
 
     private function startMastery(User $student): AssessmentAttempt
     {
+        // Ujian Ketuntasan hanya terbuka untuk siswa yang sudah Paham.
+        UserModuleProgress::updateOrCreate(
+            ['user_id' => $student->id, 'module_id' => $this->newton()->id],
+            ['pre_score' => 60, 'post_score' => 90, 'module_passed' => true, 'mastery_level' => 'nyakola_tuntas']
+        );
         $this->actingAs($student)->get(route('assess.start', ['hukum-newton', 'mastery']))->assertRedirect();
 
         return AssessmentAttempt::where('user_id', $student->id)->latest('id')->firstOrFail();
@@ -416,6 +435,7 @@ class LearningCoreTest extends TestCase
     public function test_drill_gives_feedback_per_item_but_mastery_does_not(): void
     {
         $student = $this->student();
+        UserModuleProgress::updateOrCreate(['user_id' => $student->id, 'module_id' => $this->newton()->id], ['pre_score' => 60]);
         $this->actingAs($student)->get(route('assess.start', ['hukum-newton', 'drill']).'?topik=2')->assertRedirect();
         $drill = AssessmentAttempt::where('user_id', $student->id)->where('kind', 'drill')->firstOrFail();
         $this->assertSame(1, $drill->topic_index);
@@ -445,6 +465,7 @@ class LearningCoreTest extends TestCase
         $attempt = $this->startMastery($student);
         $itemId = $attempt->item_ids_json[0]['id'];
 
+        $this->answerAll($attempt, fn ($item) => $this->correctAnswer($item), 'medium');
         foreach (range(1, 30) as $i) {
             $this->postJson(route('assess.respond', $attempt), ['item_id' => $itemId, 'answer' => 'A', 'time_ms' => $i])->assertOk();
         }
@@ -472,9 +493,9 @@ class LearningCoreTest extends TestCase
         $admin = User::where('role', 'admin')->firstOrFail();
         $this->actingAs($mentor);
 
-        $this->get(route('mentor.studio.create', ['kode' => 'T11-01']))->assertOk()->assertSee('Pemrograman Lanjutan');
-        $this->post(route('mentor.studio.store'), ['code' => 'T11-01', 'title' => 'Pemrograman Lanjutan'])->assertRedirect();
-        $module = Module::where('code', 'T11-01')->firstOrFail();
+        $this->get(route('mentor.studio.create', ['kode' => 'T12-01']))->assertOk()->assertSee('Artificial Intelligence (AI)');
+        $this->post(route('mentor.studio.store'), ['code' => 'T12-01', 'title' => 'Artificial Intelligence (AI)'])->assertRedirect();
+        $module = Module::where('code', 'T12-01')->firstOrFail();
         $this->assertSame('draft', $module->status);
         $this->assertSame($mentor->id, $module->author_id);
 
@@ -483,7 +504,7 @@ class LearningCoreTest extends TestCase
         $this->assertSame('draft', $module->fresh()->status);
 
         $this->post(route('mentor.studio.identity', $module), [
-            'title' => 'Pemrograman Lanjutan',
+            'title' => 'Artificial Intelligence (AI)',
             'subtitle' => 'Memecah masalah, mengenali pola, dan merumuskan langkah.',
             'mystery_hook' => 'Bagaimana koperasi sekolah menyiapkan 300 paket alat tulis dalam satu jam?',
             'summary' => 'Kamu belajar dekomposisi, pengenalan pola, dan abstraksi.',
@@ -506,10 +527,19 @@ class LearningCoreTest extends TestCase
         ])->assertRedirect();
         $this->assertTrue(QuestionItem::where('module_id', $module->id)->where('type', 'essay')->where('is_hots', true)->exists());
 
+        // Bank tambahan dan materi pendalaman adalah saran kualitas yang tetap bisa diunggah sebelum diajukan.
+        $bank = UploadedFile::fake()->createWithContent('bank.json', File::get(database_path('data/bank/S10-04.json')));
+        $this->post(route('mentor.studio.questions.import', $module), ['bank' => $bank])->assertRedirect()->assertSessionHas('import_report.ok', true);
+        $extra = UploadedFile::fake()->createWithContent('materi.json', File::get(resource_path('nyakola-sains-10/extra/hukum-newton.json')));
+        $this->post(route('mentor.studio.extra', $module), ['extra' => $extra])->assertRedirect()->assertSessionHas('extra_report.ok', true);
+
         $this->post(route('mentor.studio.submit', $module))->assertRedirect();
         $this->assertSame('pending_review', $module->fresh()->status);
 
-        $this->actingAs($admin)->post(route('admin.modules.approve', $module))->assertRedirect();
+        // Admin wajib menyatakan sudah meninjau isinya.
+        $this->actingAs($admin)->post(route('admin.modules.approve', $module))->assertSessionHasErrors('tinjauan');
+        $this->assertSame('pending_review', $module->fresh()->status);
+        $this->post(route('admin.modules.approve', $module), ['tinjauan' => '1', 'pengajuan' => $module->fresh()->internal('pengajuan')['nomor']])->assertRedirect();
         $this->assertSame('published', $module->fresh()->status);
     }
 
@@ -517,8 +547,8 @@ class LearningCoreTest extends TestCase
     {
         $this->isolateStorage();
         $mentor = User::where('role', 'mentor')->firstOrFail();
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M11-01', 'title' => 'Komposisi dan Invers Fungsi'])->assertRedirect();
-        $module = Module::where('code', 'M11-01')->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M12-06', 'title' => 'Pemodelan Matematika'])->assertRedirect();
+        $module = Module::where('code', 'M12-06')->firstOrFail();
 
         $bad = UploadedFile::fake()->createWithContent('modul.html', '<html><body>bukan paket</body></html>');
         $this->post(route('mentor.studio.package', $module), ['package' => $bad])->assertRedirect()->assertSessionHas('upload_report.ok', false);
@@ -527,7 +557,7 @@ class LearningCoreTest extends TestCase
         $intruder = User::create(['name' => 'Mentor Lain', 'email' => 'lain@nyakola.id', 'password' => 'rahasia123', 'role' => 'mentor']);
         $this->actingAs($intruder)->get(route('mentor.studio.show', $module))->assertForbidden();
 
-        $this->actingAs(User::where('role', 'admin')->first())->post(route('admin.modules.approve', $module->fresh()));
+        $this->actingAs(User::where('role', 'admin')->first())->post(route('admin.modules.approve', $module->fresh()), ['tinjauan' => '1'])->assertStatus(422);
         $this->assertNotSame('published', $module->fresh()->status);
     }
 

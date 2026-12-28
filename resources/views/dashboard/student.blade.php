@@ -110,7 +110,7 @@
                         {{ $step['cta'] }}
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/></svg>
                     </a>
-                    @if($stepModule && $stepModule->isPackage() && in_array($step['kind'], ['learn', 'exam'], true))
+                    @if($stepModule && $stepModule->isPackage() && $stepProgress?->pre_score !== null && in_array($step['kind'], ['learn', 'exam'], true))
                         <a href="{{ route('assess.start', [$stepModule->slug, 'drill']) }}" class="inline-flex items-center px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">Latihan Asah 10 soal</a>
                     @endif
                 </div>
@@ -227,7 +227,7 @@
                             <li class="p-4 rounded-2xl bg-nyakola-cream/70 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
                                 <div class="min-w-0">
                                     <span class="text-[11px] font-bold text-nyakola-fresh">{{ $item->module->code ?? '' }}{{ $item->topic_index !== null ? ' · Topik '.($roman[$item->topic_index] ?? $item->topic_index + 1) : '' }}</span>
-                                    <p class="text-sm text-nyakola-forest line-clamp-2 hc-ink">{{ \Illuminate\Support\Str::limit(strip_tags($item->stem), 160) }}</p>
+                                    <p class="text-sm text-nyakola-forest line-clamp-2 hc-ink">{{ \Illuminate\Support\Str::limit(\App\Support\SafeText::plain($item->stem), 160) }}</p>
                                 </div>
                                 @if($item->module)
                                     <a href="{{ route('assess.start', [$item->module->slug, 'drill']) }}{{ $item->topic_index !== null ? '?topik='.($item->topic_index + 1) : '' }}" class="shrink-0 text-xs font-bold text-nyakola-forest px-4 py-2 rounded-full bg-nyakola-mint hover:bg-nyakola-yellow transition">Latih topik ini</a>

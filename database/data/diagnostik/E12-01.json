@@ -1,0 +1,527 @@
+{
+  "module": "E12-01",
+  "note": "Soal Cek awal (pre) dan Evaluasi (post) modul bab. topic_index mulai dari 0 (bab 1 = 0). \"existing\" menandai fase soal awal dari DatabaseSeeder, dicocokkan dengan awal teksnya. \"replaces\" berisi sidik (sha1) versi resmi sebelumnya: baris yang masih sama dengan versi itu diperbarui, suntingan mentor dibiarkan.",
+  "existing": [
+    {
+      "starts_with": "Mengapa menghubungkan panel surya (Vmp 18V–36V) langsung",
+      "phase": "pre",
+      "topic_index": 1,
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tidak berbahaya, sambungan langsung justru paling efisien karena tanpa komponen perantara.",
+          "misconception_tag": "DIRECT_CONNECT_OVERCHARGE",
+          "misconception_title": "Bahaya Direct Charging: Mengabaikan risiko overvoltage dan overcharging baterai"
+        },
+        {
+          "key": "B",
+          "text": "Baterai terisi berlebih tanpa pemutus tegangan, lalu panas dan rusak permanen.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "C",
+          "text": "Panel surya menghasilkan listrik AC, sementara baterai membutuhkan listrik DC.",
+          "misconception_tag": "SOLAR_AC_CONFUSION",
+          "misconception_title": "Tertukar Jenis Arus: Mengira panel surya menghasilkan arus bolak-balik (AC)"
+        },
+        {
+          "key": "D",
+          "text": "Baterai hanya dapat diisi pada malam hari saat suhu udaranya dingin.",
+          "misconception_tag": "NIGHT_CHARGE_MYTH",
+          "misconception_title": "Salah memahami siklus pengisian energi fotovoltaik"
+        }
+      ],
+      "replaces": [
+        "04fadc244953c9db2a15e9fadc9e4cb6ad053b6e"
+      ]
+    },
+    {
+      "starts_with": "Pada metode pengisian CC-CV, apa yang dilakukan",
+      "phase": "pre",
+      "topic_index": 2,
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menahan tegangan tetap pada batas aman sambil arusnya turun bertahap.",
+          "misconception_tag": null,
+          "misconception_title": null
+        },
+        {
+          "key": "B",
+          "text": "Melipatgandakan arus sebesar-besarnya agar sisa 20% kapasitas penuh seketika.",
+          "misconception_tag": "CV_HIGH_CURRENT",
+          "misconception_title": "Fase Akhir Pengisian: Mengira arus diperbesar saat baterai hampir penuh"
+        },
+        {
+          "key": "C",
+          "text": "Membalikkan kutub positif dan negatif untuk mendinginkan baterai.",
+          "misconception_tag": "POLARITY_REVERSAL",
+          "misconception_title": "Kesalahan konsep polaritas rangkaian elektrokimia"
+        },
+        {
+          "key": "D",
+          "text": "Memutus tegangan menjadi 0 Volt sejak SoC 80% sehingga baterai tidak pernah bisa penuh.",
+          "misconception_tag": "CV_EARLY_CUTOFF",
+          "misconception_title": "Mengira tahap Absorption langsung memutus pengisian total"
+        }
+      ],
+      "replaces": [
+        "027f91f9825b38e3a00bbf9b8063ce9435b6696e"
+      ]
+    },
+    {
+      "starts_with": "Jika baterai PLTS Posyandu 100 Ah dikuras rutin",
+      "phase": "post",
+      "topic_index": 2,
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Baterai makin awet karena seluruh muatannya dikosongkan tuntas setiap hari.",
+          "misconception_tag": "DOD_100_MYTH",
+          "misconception_title": "Mitos Pengosongan Penuh: Mengira baterai PLTS awet bila dikuras hingga DoD > 90%"
+        },
+        {
+          "key": "B",
+          "text": "Kapasitas nominal baterai bertambah menjadi 200 Ah secara otomatis.",
+          "misconception_tag": "CAPACITY_GROWTH_MYTH",
+          "misconception_title": "Kesalahan konsep konservasi kapasitas elektrokimia"
+        },
+        {
+          "key": "C",
+          "text": "Tidak ada dampaknya, karena Depth of Discharge tidak berpengaruh pada umur baterai.",
+          "misconception_tag": "DOD_NO_EFFECT",
+          "misconception_title": "Mengabaikan kurva hubungan DoD dengan Cycle Life baterai"
+        },
+        {
+          "key": "D",
+          "text": "Umur siklus (Cycle Life) baterai menyusut drastis karena sering dikuras dalam.",
+          "misconception_tag": null,
+          "misconception_title": null
+        }
+      ],
+      "replaces": [
+        "7704b188fb35caa9032848b5ba1763f8c92ae0b7"
+      ]
+    },
+    {
+      "starts_with": "Sebuah baterai LiFePO4 12.8V 100 Ah memiliki batas",
+      "phase": "pre",
+      "topic_index": 4,
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 Ampere, agar baterai tetap dingin selama diisi.",
+          "misconception_tag": "CRATE_FACTOR_10X_LOW",
+          "misconception_title": "Salah menggeser koma desimal saat mengalikan C-Rate dengan kapasitas Ah"
+        },
+        {
+          "key": "B",
+          "text": "200 Ampere, agar baterai terisi penuh dalam 30 menit.",
+          "misconception_tag": "CRATE_OVER_LIMIT",
+          "misconception_title": "Mengira laju 0.2C lebih besar daripada kapasitas nominal 1C"
+        },
+        {
+          "key": "C",
+          "text": "12,8 Ampere, mengikuti nilai tegangan sistem baterai.",
+          "misconception_tag": "VOLT_AS_CRATE",
+          "misconception_title": "Tertukar antara satuan tegangan (Volt) dan kapasitas muatan (Ah)"
+        },
+        {
+          "key": "D",
+          "text": "20 Ampere, yaitu 0,2 × kapasitas 100 Ah.",
+          "misconception_tag": null,
+          "misconception_title": null
+        }
+      ],
+      "replaces": [
+        "6fafa826fa567ace2c5f64e18465301c8fc944c1"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cek-1",
+      "phase": "pre",
+      "topic_index": 0,
+      "question_text": "Sebuah rumah di desa hanya memakai panel surya, tanpa baterai dan tanpa jaringan listrik. Siang hari lampunya menyala normal. Apa yang terjadi pada pukul 20.00?",
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lampu tetap menyala karena panel menyimpan cahaya siang.",
+          "misconception_tag": "PANEL_STORES_LIGHT",
+          "misconception_title": "Mengira panel surya menyimpan energi seperti baterai"
+        },
+        {
+          "key": "B",
+          "text": "Lampu tetap menyala karena cahaya bulan cukup untuk panel.",
+          "misconception_tag": "MOONLIGHT_POWER",
+          "misconception_title": "Mengira cahaya bulan cukup untuk menggerakkan beban"
+        },
+        {
+          "key": "C",
+          "text": "Lampu padam karena tidak ada energi yang disimpan."
+        },
+        {
+          "key": "D",
+          "text": "Lampu menyala lebih terang karena panelnya sudah dingin.",
+          "misconception_tag": "COLD_PANEL_NIGHT",
+          "misconception_title": "Mengira panel yang dingin menghasilkan listrik tanpa cahaya"
+        }
+      ],
+      "scientific_explanation": "Panel mengubah cahaya menjadi listrik saat itu juga dan tidak menyimpannya. Untuk malam hari, energi siang perlu disimpan di baterai.",
+      "replaces": [
+        "6d928ec3f26c4e9f9fa551cadd77871554cf652a"
+      ]
+    },
+    {
+      "id": "cek-2",
+      "phase": "pre",
+      "topic_index": 3,
+      "question_text": "Baterai 100 Ah menyalakan beban 4 A selama 10 jam. Berapa bagian kapasitas baterai yang terpakai?",
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "40%"
+        },
+        {
+          "key": "B",
+          "text": "4%",
+          "misconception_tag": "CURRENT_AS_PERCENT",
+          "misconception_title": "Menganggap angka arus sebagai persentase kapasitas"
+        },
+        {
+          "key": "C",
+          "text": "60%",
+          "misconception_tag": "DOD_SOC_SWAP",
+          "misconception_title": "Tertukar antara kapasitas yang terpakai (DoD) dan yang tersisa (SoC)"
+        },
+        {
+          "key": "D",
+          "text": "25%",
+          "misconception_tag": "CAPACITY_DIV_CURRENT",
+          "misconception_title": "Membagi kapasitas dengan arus tanpa menghitung lama pemakaian"
+        }
+      ],
+      "scientific_explanation": "Muatan terpakai = 4 A × 10 jam = 40 Ah. Dari 100 Ah, itu 40%. Sisanya 60% adalah SoC.",
+      "replaces": [
+        "e714dde7e295496373c38513e9fa14c2662d48b9"
+      ]
+    },
+    {
+      "id": "eval-1",
+      "phase": "post",
+      "topic_index": 0,
+      "question_text": "Sebuah desa memakai panel surya hanya untuk pompa yang mengisi tandon air pada siang hari. Warga mengambil air dari tandon kapan saja. Apakah sistem ini wajib memakai bank baterai besar?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "Wajib, karena semua panel surya rusak bila tidak dihubungkan ke baterai.",
+          "misconception_tag": "PANEL_NEEDS_BATTERY",
+          "misconception_title": "Mengira panel surya selalu membutuhkan baterai agar tidak rusak"
+        },
+        {
+          "key": "B",
+          "text": "Tidak wajib, karena air di tandon sudah menjadi simpanan untuk malam hari."
+        },
+        {
+          "key": "C",
+          "text": "Wajib, karena baterai menambah jumlah energi yang dihasilkan panel.",
+          "misconception_tag": "BATTERY_ADDS_ENERGY",
+          "misconception_title": "Mengira baterai menghasilkan energi tambahan"
+        },
+        {
+          "key": "D",
+          "text": "Tidak wajib, karena pompa tetap bekerja pada malam hari tanpa listrik.",
+          "misconception_tag": "LOAD_WITHOUT_ENERGY",
+          "misconception_title": "Mengira beban dapat bekerja tanpa pasokan energi"
+        }
+      ],
+      "scientific_explanation": "Penyimpanan dibutuhkan saat waktu produksi dan waktu pemakaian berbeda. Di sini yang disimpan adalah air. Baterai menjadi penting untuk beban yang harus menyala malam hari, seperti lampu dan kulkas vaksin.",
+      "replaces": [
+        "77b838cd9cf5ae7709ad6264de17780fd9b22b3e"
+      ]
+    },
+    {
+      "id": "eval-2",
+      "phase": "post",
+      "topic_index": 0,
+      "question_text": "Baterai PLTS sebuah balai desa mati setelah delapan bulan, sedangkan panelnya masih menghasilkan daya normal. Apa yang paling masuk akal diperiksa lebih dulu?",
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "Jumlah panel, karena baterai mati bila panelnya kurang banyak.",
+          "misconception_tag": "MORE_PANELS_FIX",
+          "misconception_title": "Mengira semua masalah PLTS selesai dengan menambah panel"
+        },
+        {
+          "key": "B",
+          "text": "Merek lampu, karena lampu menentukan umur baterai.",
+          "misconception_tag": "LAMP_BRAND",
+          "misconception_title": "Mengira jenis lampu adalah penyebab utama kematian dini baterai"
+        },
+        {
+          "key": "C",
+          "text": "Pengendali pengisian dan seberapa dalam baterai dikuras setiap malam."
+        },
+        {
+          "key": "D",
+          "text": "Arah hadap panel, karena panel yang miring merusak baterai.",
+          "misconception_tag": "TILT_KILLS_BATTERY",
+          "misconception_title": "Mengira kemiringan panel merusak baterai"
+        }
+      ],
+      "scientific_explanation": "Penyebab umum kematian dini baterai adalah pengisian tanpa kendali dan pengosongan yang terlalu dalam. Keduanya diperiksa sebelum mengganti atau menambah komponen."
+    },
+    {
+      "id": "eval-3",
+      "phase": "post",
+      "topic_index": 1,
+      "question_text": "Panel bekerja pada 30 V dan 8 A. MPPT dengan efisiensi 95% mengisi baterai pada 14,25 V. Berapa arus yang masuk ke baterai?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "8 A",
+          "misconception_tag": "PWM_CURRENT_FOR_MPPT",
+          "misconception_title": "Mengira arus keluar MPPT sama dengan arus panel seperti pada PWM"
+        },
+        {
+          "key": "B",
+          "text": "16 A"
+        },
+        {
+          "key": "C",
+          "text": "3,8 A",
+          "misconception_tag": "BUCK_CURRENT_INVERTED",
+          "misconception_title": "Mengira arus ikut turun saat tegangan diturunkan"
+        },
+        {
+          "key": "D",
+          "text": "16,8 A",
+          "misconception_tag": "EFFICIENCY_IGNORED",
+          "misconception_title": "Mengabaikan efisiensi pengendali"
+        }
+      ],
+      "scientific_explanation": "Daya panel = 30 × 8 = 240 W. Setelah efisiensi 95% tersisa 228 W. Arus ke baterai = 228 / 14,25 = 16 A."
+    },
+    {
+      "id": "eval-4",
+      "phase": "post",
+      "topic_index": 1,
+      "question_text": "Seorang siswa berkata, \"MPPT menciptakan energi, buktinya arus 8 A dari panel menjadi 16 A di baterai.\" Penilaian mana yang tepat?",
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keliru, karena arusnya naik saat tegangannya diturunkan."
+        },
+        {
+          "key": "B",
+          "text": "Benar, karena arus yang lebih besar selalu berarti energi yang lebih besar.",
+          "misconception_tag": "CURRENT_IS_ENERGY",
+          "misconception_title": "Menyamakan arus dengan energi tanpa memperhatikan tegangan"
+        },
+        {
+          "key": "C",
+          "text": "Benar, asalkan mataharinya terik dan panelnya tidak terbayangi.",
+          "misconception_tag": "MPPT_CREATES_ENERGY",
+          "misconception_title": "Mengira MPPT dapat menciptakan energi"
+        },
+        {
+          "key": "D",
+          "text": "Keliru, karena MPPT tidak pernah mengubah arus dari panel.",
+          "misconception_tag": "MPPT_NO_CONVERSION",
+          "misconception_title": "Mengira MPPT hanya sakelar yang meneruskan arus panel"
+        }
+      ],
+      "scientific_explanation": "MPPT menurunkan tegangan sambil menaikkan arus. Daya = tegangan × arus, dan sebagian kecil hilang menjadi panas, jadi daya keluarnya tidak pernah melebihi daya masuk.",
+      "replaces": [
+        "a7ad69943a29157deccbb0eb449b3deeb71d4f9e"
+      ]
+    },
+    {
+      "id": "eval-6",
+      "phase": "post",
+      "topic_index": 2,
+      "question_text": "Baterai sistem 12 V sudah penuh pada pukul 13.00, padahal matahari masih terik. Apa yang seharusnya dilakukan pengendali?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "Menahan 14,4 V dengan arus penuh sampai matahari terbenam.",
+          "misconception_tag": "CV_HIGH_CURRENT",
+          "misconception_title": "Mengira arus besar tetap aman saat baterai sudah penuh"
+        },
+        {
+          "key": "B",
+          "text": "Mengosongkan baterai dulu supaya bisa diisi ulang lagi.",
+          "misconception_tag": "DISCHARGE_BEFORE_CHARGE",
+          "misconception_title": "Mengira baterai harus dikosongkan sebelum menerima isi lagi"
+        },
+        {
+          "key": "C",
+          "text": "Melepas semua beban supaya baterai tidak rusak.",
+          "misconception_tag": "LOAD_CAUSES_OVERCHARGE",
+          "misconception_title": "Mengira beban menyebabkan pengisian berlebih"
+        },
+        {
+          "key": "D",
+          "text": "Menurunkan tegangan ke mode jaga (sekitar 13,6 V)."
+        }
+      ],
+      "scientific_explanation": "Setelah tahap CV selesai, pengendali masuk ke tahap float. Tegangannya diturunkan ke sekitar 13,6 V, cukup untuk mengganti muatan yang hilang tanpa memaksa arus masuk.",
+      "replaces": [
+        "23e8a20c9c6a89d094366c63f55bf3d44d46908c"
+      ]
+    },
+    {
+      "id": "eval-7",
+      "phase": "post",
+      "topic_index": 3,
+      "question_text": "Posyandu memakai beban 6 A selama 12 jam pada malam hari dari baterai 120 Ah. Pagi harinya SoC tidak boleh kurang dari 20%. Berapa SoC minimal pada sore hari?",
+      "correct_option": "B",
+      "options": [
+        {
+          "key": "A",
+          "text": "60%",
+          "misconception_tag": "RESERVE_IGNORED",
+          "misconception_title": "Lupa menambahkan cadangan SoC minimal"
+        },
+        {
+          "key": "B",
+          "text": "80%"
+        },
+        {
+          "key": "C",
+          "text": "72%",
+          "misconception_tag": "AH_AS_PERCENT",
+          "misconception_title": "Menganggap angka Ah sebagai persentase kapasitas"
+        },
+        {
+          "key": "D",
+          "text": "40%",
+          "misconception_tag": "RESERVE_SUBTRACTED",
+          "misconception_title": "Mengurangkan cadangan, padahal seharusnya ditambahkan"
+        }
+      ],
+      "scientific_explanation": "Muatan terpakai = 6 × 12 = 72 Ah, yaitu 72 / 120 = 60% kapasitas. Ditambah cadangan 20%, SoC sore minimal 80%.",
+      "replaces": [
+        "cd9a745c59528dba6c9addc262c8e697f0f96567"
+      ]
+    },
+    {
+      "id": "eval-8",
+      "phase": "post",
+      "topic_index": 3,
+      "question_text": "Baterai 100 Ah berada pada SoC 40% dan harus mencapai 75%. MPPT mengisi rata-rata 14 A. Kira-kira berapa lama waktunya, bila rugi pengisian diabaikan?",
+      "correct_option": "C",
+      "options": [
+        {
+          "key": "A",
+          "text": "5,4 jam",
+          "misconception_tag": "CHARGE_FROM_ZERO",
+          "misconception_title": "Menghitung dari baterai kosong, bukan dari SoC awal"
+        },
+        {
+          "key": "B",
+          "text": "2,9 jam",
+          "misconception_tag": "USES_INITIAL_SOC",
+          "misconception_title": "Memakai SoC awal sebagai muatan yang harus diisi"
+        },
+        {
+          "key": "C",
+          "text": "2,5 jam"
+        },
+        {
+          "key": "D",
+          "text": "4,3 jam",
+          "misconception_tag": "CHARGE_TO_FULL",
+          "misconception_title": "Menghitung sampai penuh, bukan sampai target SoC"
+        }
+      ],
+      "scientific_explanation": "Muatan yang perlu ditambah = 75% − 40% = 35% dari 100 Ah, yaitu 35 Ah. Waktunya 35 / 14 = 2,5 jam.",
+      "replaces": [
+        "1af38cd243372fbe2ac03bcb1761fb9b430bd43d"
+      ]
+    },
+    {
+      "id": "eval-9",
+      "phase": "post",
+      "topic_index": 4,
+      "question_text": "Sebuah sekolah butuh 1200 Wh per hari dan cadangan untuk 2 hari mendung. Sistemnya 12 V dengan DoD maksimal 80%. Bila rugi sistem diabaikan, berapa kapasitas baterainya?",
+      "correct_option": "A",
+      "options": [
+        {
+          "key": "A",
+          "text": "250 Ah"
+        },
+        {
+          "key": "B",
+          "text": "125 Ah",
+          "misconception_tag": "AUTONOMY_IGNORED",
+          "misconception_title": "Lupa mengalikan kebutuhan dengan jumlah hari cadangan"
+        },
+        {
+          "key": "C",
+          "text": "200 Ah",
+          "misconception_tag": "DOD_IGNORED",
+          "misconception_title": "Lupa memperhitungkan batas DoD"
+        },
+        {
+          "key": "D",
+          "text": "160 Ah",
+          "misconception_tag": "DOD_MULTIPLIED",
+          "misconception_title": "Mengalikan dengan DoD, padahal seharusnya membagi"
+        }
+      ],
+      "scientific_explanation": "Energi cadangan = 1200 × 2 = 2400 Wh. Kapasitas = 2400 / (12 × 0,8) = 250 Ah. Pembagian dengan DoD membuat baterai lebih besar supaya 20% isinya tetap tersisa.",
+      "replaces": [
+        "ce8f7904bb2c8c59430eb160df435efc4949ca33"
+      ]
+    },
+    {
+      "id": "eval-10",
+      "phase": "post",
+      "topic_index": 4,
+      "question_text": "BMS memutus lampu balai desa saat SoC turun ke 20%. Warga ingin melepas BMS supaya lampu menyala lebih lama. Saran mana yang paling tepat?",
+      "correct_option": "D",
+      "options": [
+        {
+          "key": "A",
+          "text": "BMS dilepas, karena 20% terakhir memang disediakan untuk dipakai setiap malam.",
+          "misconception_tag": "DOD_100_MYTH",
+          "misconception_title": "Mengira baterai aman dikuras sampai habis setiap malam"
+        },
+        {
+          "key": "B",
+          "text": "BMS dilepas saat malam dan dipasang lagi saat siang.",
+          "misconception_tag": "BMS_ONLY_CHARGING",
+          "misconception_title": "Mengira BMS hanya berguna saat pengisian"
+        },
+        {
+          "key": "C",
+          "text": "Tegangan pengisian dinaikkan supaya kapasitas baterainya bertambah.",
+          "misconception_tag": "VOLTAGE_ADDS_CAPACITY",
+          "misconception_title": "Mengira tegangan pengisian lebih tinggi menambah kapasitas baterai"
+        },
+        {
+          "key": "D",
+          "text": "BMS tetap dipasang; kurangi beban malam atau tambah kapasitas baterai."
+        }
+      ],
+      "scientific_explanation": "BMS memutus beban untuk melindungi sel dari pengosongan yang terlalu dalam. Jika lampu padam terlalu cepat, yang perlu diperbaiki adalah besar beban atau kapasitasnya, bukan pelindungnya.",
+      "replaces": [
+        "116a472dd21c0b2b7f2c9bb9b1b6a7cb7b9b5ccb"
+      ]
+    }
+  ]
+}

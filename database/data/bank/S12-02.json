@@ -1,0 +1,1634 @@
+{
+ "module": "S12-02",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kuat arus dan aliran muatan",
+   "q": "Arah arus listrik konvensional ditetapkan mengalir dari potensial tinggi ke potensial rendah, berlawanan dengan arah gerak elektron bebas di dalam kawat logam.",
+   "a": "B",
+   "e": "Secara konvensi, arus listrik searah aliran muatan positif (tinggi ke rendah), sedangkan elektron negatif bergerak dari rendah ke tinggi."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kuat arus dan aliran muatan",
+   "q": "Sebuah lampu sepeda listrik bekerja dengan arus DC konstan. Pernyataan mana yang benar tentang aliran elektron di dalam filamen lampu?",
+   "o": [
+    [
+     "Jumlah elektron yang keluar dan masuk sama, energinya yang berkurang",
+     ""
+    ],
+    [
+     "Arus listrik berkurang karena sebagian elektron habis dipakai lampu",
+     "Muatan listrik kekal; elektron tidak hilang di dalam filamen."
+    ],
+    [
+     "Elektron menumpuk di dalam lampu sehingga lampu menyala terang",
+     "Tidak ada penumpukan muatan; aliran masuk dan keluar seimbang."
+    ],
+    [
+     "Arus mengalir hanya dari baterai ke lampu tanpa perlu kembali",
+     "Arus hanya mengalir dalam rangkaian tertutup."
+    ]
+   ],
+   "a": "A",
+   "e": "Muatan bersifat kekal sehingga I masuk = I keluar. Lampu mengubah energi tiap muatan menjadi cahaya dan panas."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kuat arus dan aliran muatan",
+   "q": "Di laboratorium sekolah, pengisi daya aki DC mengalirkan arus 1,5 A selama 40 detik. Berapa muatan listrik yang lewat dalam coulomb?",
+   "a": {
+    "accepted": [
+     "60",
+     "60 C"
+    ],
+    "numeric": 60,
+    "tolerance": 0.01
+   },
+   "e": "Q = I × t = 1,5 A × 40 s = 60 C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kuat arus dan aliran muatan",
+   "q": "Selama 50 detik, muatan 125 C melewati kabel sebuah alat ukur model latihan di bengkel SMK. Berapa kuat arus listriknya?",
+   "o": [
+    [
+     "0,4 A",
+     "Waktu dibagi muatan (50 / 125), padahal I = Q / t."
+    ],
+    [
+     "6.250 A",
+     "Muatan dikalikan waktu (125 × 50), bukan dibagi waktu."
+    ],
+    [
+     "2,5 A",
+     ""
+    ],
+    [
+     "75 A",
+     "Muatan dikurangkan waktu (125 − 50) alih-alih dibagi."
+    ]
+   ],
+   "a": "C",
+   "e": "I = Q / t = 125 C / 50 s = 2,5 A."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hambatan jenis dan ukuran kawat",
+   "q": "Dua kawat tembaga punya panjang sama, tetapi kawat pertama berpenampang jauh lebih tebal daripada kawat kedua. Bagaimana perbandingan hambatannya?",
+   "o": [
+    [
+     "Kawat pertama memiliki hambatan lebih besar karena massanya lebih banyak",
+     "Hambatan tidak bergantung pada massa, melainkan berbanding terbalik dengan luas penampang."
+    ],
+    [
+     "Keduanya sama karena bahan tembaganya sama",
+     "Selain bahan (ρ), panjang L dan luas A ikut menentukan hambatan."
+    ],
+    [
+     "Kawat kedua memiliki hambatan nol karena tipis",
+     "Makin tipis kawat, makin besar hambatannya."
+    ],
+    [
+     "Kawat pertama memiliki hambatan lebih kecil karena ruang lintasannya lebih luas",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada R = ρL/A, luas penampang A berada di penyebut sehingga kawat tebal memiliki hambatan lebih kecil."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hambatan jenis dan ukuran kawat",
+   "q": "Kawat uji berbahan nikrom di klub sains memiliki ρ = 1,0 Ω·mm²/m, panjang 8 m, dan luas penampang 0,4 mm². Berapa hambatannya dalam ohm?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 Ω"
+    ],
+    "numeric": 20,
+    "tolerance": 0.01
+   },
+   "e": "R = ρL / A = (1,0 × 8) / 0,4 = 20 Ω."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hambatan jenis dan ukuran kawat",
+   "q": "Kawat tembaga (ρ = 0,02 Ω·mm²/m) panjang 50 m berluas 0,5 mm². Berapa hambatannya?",
+   "o": [
+    [
+     "2 Ω",
+     ""
+    ],
+    [
+     "0,5 Ω",
+     "Hambatan jenis dikali panjang lalu dikali luas (0,02 × 50 × 0,5), bukan dibagi luas."
+    ],
+    [
+     "1 Ω",
+     "Luas penampang 0,5 mm² diabaikan sehingga hanya menghitung 0,02 × 50."
+    ],
+    [
+     "20 Ω",
+     "Hambatan jenis meleset satu koma menjadi 0,2 sehingga 0,2 × 50 / 0,5."
+    ]
+   ],
+   "a": "A",
+   "e": "R = ρL / A = (0,02 × 50) / 0,5 = 1 / 0,5 = 2 Ω."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hambatan jenis dan ukuran kawat",
+   "q": "Seorang siswa menguji dua kawat dari bahan yang sama: Kawat K (panjang 6 m, luas 0,5 mm²) dan Kawat L (panjang 3 m, luas 0,25 mm²). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Hambatan Kawat K sama besar dengan hambatan Kawat L.",
+     ""
+    ],
+    [
+     "Jika dipasang pada baterai DC yang sama, arus pada Kawat K dan Kawat L sama besar.",
+     ""
+    ],
+    [
+     "Perbandingan L/A kedua kawat sama-sama bernilai 12 m/mm².",
+     ""
+    ],
+    [
+     "Kawat K punya hambatan dua kali Kawat L karena panjangnya dua kali.",
+     "Luas penampang Kawat K juga dua kali Kawat L sehingga perbandingan L/A tetap sama."
+    ],
+    [
+     "Kawat L punya hambatan lebih besar karena lebih tipis.",
+     "Kawat L memang separuh tebalnya, tetapi panjangnya juga separuh sehingga saling mengimbangi."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "L/A untuk K = 6/0,5 = 12 dan untuk L = 3/0,25 = 12. Karena bahan sama (ρ sama), hambatan dan arusnya sama."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hambatan jenis dan ukuran kawat",
+   "q": "Kawat X dan Y terbuat dari logam yang sama dengan panjang sama. Diameter X adalah 3 mm dan diameter Y adalah 1 mm. Jika hambatan X sebesar 2 Ω, berapa hambatan Y?",
+   "o": [
+    [
+     "6 Ω",
+     "Rasio diameter dipakai langsung (3 × 2), lupa bahwa luas sebanding kuadrat diameter."
+    ],
+    [
+     "9 Ω",
+     "Rasio kuadrat diameter dihitung (3² = 9) tetapi lupa dikalikan hambatan awal 2 Ω."
+    ],
+    [
+     "0,22 Ω",
+     "Perbandingan luas dibalik menjadi 2 / 9 sehingga kawat tipis malah lebih mudah menghantarkan arus."
+    ],
+    [
+     "18 Ω",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "A ∝ d² sehingga A_X / A_Y = 3² / 1² = 9. Karena R ∝ 1/A, R_Y = 9 × R_X = 9 × 2 = 18 Ω."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Pada rangkaian uji kawat DC sederhana, amperemeter harus dipasang seri dengan kawat uji agar seluruh arus kawat melewatinya.",
+   "a": "B",
+   "e": "Amperemeter berhambatan sangat kecil dan dipasang seri agar arus yang sama mengalir melaluinya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Bagaimana cara memasang voltmeter pada sebuah resistor dalam rangkaian latihan DC?",
+   "o": [
+    [
+     "Dipasang seri tepat di sebelum resistor",
+     "Voltmeter berhambatan sangat besar sehingga bila dipasang seri arus rangkaian hampir terhenti."
+    ],
+    [
+     "Dipasang seri tepat di sesudah resistor",
+     "Beda potensial harus diukur antara dua titik berbeda, bukan di satu lintasan tunggal."
+    ],
+    [
+     "Dipasang paralel di antara kedua ujung resistor",
+     ""
+    ],
+    [
+     "Hanya menyentuh satu ujung resistor saja",
+     "Voltmeter mengukur selisih potensial sehingga wajib terhubung ke dua ujung."
+    ]
+   ],
+   "a": "C",
+   "e": "Voltmeter dipasang paralel untuk membaca beda potensial di antara dua ujung komponen."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Sebuah resistor 18 Ω diberi beda potensial DC 9 V di papan uji. Berapa kuat arus yang mengalir dalam ampere?",
+   "a": {
+    "accepted": [
+     "0,5",
+     "0.5",
+     "0,5 A",
+     "0.5 A"
+    ],
+    "numeric": 0.5,
+    "tolerance": 0.01
+   },
+   "e": "I = V / R = 9 V / 18 Ω = 0,5 A."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Arus 0,75 A mengalir melalui resistor 20 Ω (model latihan DC). Berapa tegangan di kedua ujung resistor?",
+   "o": [
+    [
+     "26,7 V",
+     "Hambatan dibagi arus (20 / 0,75), padahal V = I × R."
+    ],
+    [
+     "15 V",
+     ""
+    ],
+    [
+     "0,0375 V",
+     "Arus dibagi hambatan (0,75 / 20) alih-alih dikalikan."
+    ],
+    [
+     "20,75 V",
+     "Arus dan hambatan dijumlahkan alih-alih dikalikan."
+    ]
+   ],
+   "a": "B",
+   "e": "V = I × R = 0,75 A × 20 Ω = 15 V."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Sebuah penghantar logam memiliki hambatan 12 Ω pada suhu ruang. Jika arusnya 2,5 A, berapa muatan listrik yang mengalir selama 10 detik (dalam coulomb)?",
+   "a": {
+    "accepted": [
+     "25",
+     "25 C"
+    ],
+    "numeric": 25,
+    "tolerance": 0.01
+   },
+   "e": "Q = I × t = 2,5 A × 10 s = 25 C (nilai hambatan tidak mengubah hasil bila I sudah diketahui)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Tabel uji dua kawat pada tegangan DC: Kawat P (4 V → 0,5 A; 8 V → 1,0 A; 12 V → 1,5 A); Kawat Q (4 V → 0,5 A; 8 V → 0,8 A; 12 V → 1,0 A). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Kawat P dan Kawat Q sama-sama ohmik karena arusnya selalu naik.",
+     "Sifat ohmik menuntut rasio V/I tetap konstan, bukan sekadar arus naik."
+    ],
+    [
+     "Hambatan Kawat Q meningkat dari 8 Ω menjadi 12 Ω saat tegangan naik.",
+     ""
+    ],
+    [
+     "Kawat P bersifat ohmik dengan hambatan konstan 8 Ω.",
+     ""
+    ],
+    [
+     "Pada tegangan 12 V, hambatan Kawat P lebih besar daripada Kawat Q.",
+     "Pada 12 V, R_P = 8 Ω sedangkan R_Q = 12 Ω."
+    ],
+    [
+     "Kawat Q kemungkinan mengalami kenaikan suhu yang memperbesar hambatannya.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "R_P selalu 8 Ω (4/0,5 = 8/1 = 12/1,5). R_Q berubah: 4/0,5 = 8 Ω, 8/0,8 = 10 Ω, 12/1,0 = 12 Ω."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Jika baterai 9 V dipindahkan dari resistor 3 Ω ke resistor 9 Ω, arus listrik yang diberikan baterai tetap sama besar karena baterainya sama.",
+   "a": "S",
+   "e": "Baterai ideal menjaga tegangan tetap, bukan arus tetap. Arus turun dari 3 A menjadi 1 A."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Seorang siswa mengukur kawat pemanas kecil DC (ρ = 0,8 Ω·mm²/m, L = 2 m, A = 0,4 mm²) pada catu daya 12 V. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Dalam 20 detik, muatan yang mengalir 60 C.",
+     ""
+    ],
+    [
+     "Jika kawat dipotong menjadi separuh panjangnya, arus turun menjadi 1,5 A.",
+     "Panjang separuh membuat R turun menjadi 2 Ω sehingga arus naik menjadi 6 A."
+    ],
+    [
+     "Hambatan kawat tersebut 4 Ω.",
+     ""
+    ],
+    [
+     "Arus listrik yang mengalir 3 A.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "R = (0,8 × 2)/0,4 = 4 Ω; I = 12/4 = 3 A; Q = 3 × 20 = 60 C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Resistor R dihubungkan ke baterai 6 V sehingga arusnya 1,2 A. Jika resistor yang sama dihubungkan ke baterai 15 V (suhu tetap), berapa arus yang mengalir?",
+   "o": [
+    [
+     "3 A",
+     ""
+    ],
+    [
+     "1,2 A",
+     "Arus dianggap tetap sama seperti saat memakai baterai 6 V."
+    ],
+    [
+     "0,48 A",
+     "Perbandingan tegangan dipakai terbalik (1,2 × 6 / 15)."
+    ],
+    [
+     "7,5 A",
+     "Nilai tegangan 15 V dibagi 2 alih-alih dibagi R = 5 Ω."
+    ]
+   ],
+   "a": "A",
+   "e": "R = 6 / 1,2 = 5 Ω. Saat V = 15 V, I = 15 / 5 = 3 A."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Temanmu mengusulkan mengganti kabel sambungan pengisi daya DC yang terasa panas dengan kabel sejenis yang lebih panjang dan lebih tipis. Penilaian mana yang paling tepat?",
+   "o": [
+    [
+     "Benar, karena hambatan besar akan membuang panas keluar lebih cepat",
+     "Hambatan besar justru memperbesar rugi daya I²R menjadi panas di sepanjang kabel."
+    ],
+    [
+     "Benar, karena kabel tipis selalu menghantarkan arus lebih lancar",
+     "Kabel tipis memiliki luas penampang kecil sehingga hambatannya besar."
+    ],
+    [
+     "Keliru, ukuran kabel sama sekali tidak memengaruhi hambatan listrik",
+     "Rumus R = ρL/A membuktikan panjang dan luas menentukan hambatan."
+    ],
+    [
+     "Keliru, kabel panjang dan tipis justru memperbesar hambatan dan panas",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Untuk kabel penyalur, gunakan kawat lebih pendek dan lebih tebal agar hambatan R kecil dan panas berkurang."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Untuk rangkaian sensor kebun bertenaga aki 12 V, dibutuhkan arus antara 1,5 A sampai 2,0 A. Dari empat kawat berikut (ρ = 0,6 Ω·mm²/m), mana yang memenuhi syarat?",
+   "o": [
+    [
+     "Panjang 2 m dan luas 0,5 mm²",
+     "Hambatannya 2,4 Ω sehingga arus 5 A, melampaui batas 2,0 A."
+    ],
+    [
+     "Panjang 6 m dan luas 0,5 mm²",
+     ""
+    ],
+    [
+     "Panjang 10 m dan luas 0,3 mm²",
+     "Hambatannya 20 Ω sehingga arus 0,6 A, terlalu kecil."
+    ],
+    [
+     "Panjang 4 m dan luas 0,8 mm²",
+     "Hambatannya 3 Ω sehingga arus 4 A, melampaui batas 2,0 A."
+    ]
+   ],
+   "a": "B",
+   "e": "Untuk L = 6 m dan A = 0,5 mm²: R = (0,6 × 6)/0,5 = 7,2 Ω → I = 12/7,2 = 1,67 A (dalam rentang 1,5–2,0 A)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Data percobaan sebuah resistor misterius: ketika V = 4 V, I = 0,8 A; saat V = 8 V, I = 1,6 A. Seorang siswa menuliskan tiga klaim berikut. Pilih semua klaim yang TEPAT.",
+   "o": [
+    [
+     "Pada tegangan 10 V (bila suhu tetap), arus diperkirakan 2,0 A.",
+     ""
+    ],
+    [
+     "Jika V diubah ke 12 V, hambatan pasti berubah menjadi 15 Ω.",
+     "Nilai 15 Ω didapat dengan menganggap arus tetap 0,8 A; bila ohmik R tetap 5 Ω."
+    ],
+    [
+     "Jika resistor itu disambung ke 20 V dan hambatannya tetap, muatan 8 C lewat dalam 2 detik.",
+     ""
+    ],
+    [
+     "Hambatan resistor bernilai 5 Ω.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "R = 4/0,8 = 8/1,6 = 5 Ω. Pada 10 V → 2,0 A. Pada 20 V → 4,0 A sehingga dalam 2 s mengalir 8 C."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Sebuah kawat tembaga sepanjang 25 m dan luas penampang 0,5 mm² (ρ = 0,02 Ω·mm²/m) dipakai mengalirkan arus DC dari aki 12 V ke lampu kebun. Jelaskan mengapa pada jarak lebih jauh (50 m) lampu terasa lebih redup, dan hitung hambatan kedua kawat tersebut.",
+   "a": {
+    "model_answer": "Pada 25 m: R₁ = (0,02 × 25)/0,5 = 1 Ω. Pada 50 m: R₂ = (0,02 × 50)/0,5 = 2 Ω. Karena hambatan kabel berlipat dua pada jarak 50 m, jatuh tegangan di kabel (I × R) lebih besar sehingga tegangan yang sampai ke lampu turun dan lampu tampak lebih redup.",
+    "rubric": [
+     "Menghitung hambatan kawat 25 m sebesar 1 Ω.",
+     "Menghitung hambatan kawat 50 m sebesar 2 Ω.",
+     "Menjelaskan hubungan R = ρL/A bahwa panjang dua kali membuat hambatan dua kali.",
+     "Menyimpulkan bahwa tegangan yang tersisa di lampu berkurang sehingga lebih redup."
+    ]
+   },
+   "e": "Panjang kawat menaikkan hambatan dan memperbesar jatuh tegangan pada saluran."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C3",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Sebuah pemanas kecil DC (model latihan) memakai hambatan 6 Ω dan diberi tegangan 12 V. Hitunglah: (a) kuat arus yang mengalir, dan (b) jumlah muatan listrik yang melewati kawat selama 30 detik.",
+   "a": {
+    "model_answer": "(a) I = V / R = 12 V / 6 Ω = 2 A. (b) Q = I × t = 2 A × 30 s = 60 C. Selama 30 detik, muatan sebesar 60 coulomb melewati setiap penampang kawat secara terus-menerus.",
+    "rubric": [
+     "Menggunakan hukum Ohm I = V / R dengan benar.",
+     "Memperoleh kuat arus 2 A lengkap dengan satuan.",
+     "Menggunakan rumus Q = I × t dengan benar.",
+     "Memperoleh muatan 60 C lengkap dengan satuan."
+    ]
+   },
+   "e": "Pastikan satuan SI dipakai konsisten: volt, ohm, ampere, sekon, dan coulomb."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Hukum Ohm dan pembacaan alat ukur",
+   "q": "Rancang sebuah kawat uji untuk praktikum kelas XII dengan sumber baterai DC 6 V. Syaratnya: arus listrik harus antara 1,0 A dan 1,5 A, serta bahan yang tersedia memiliki ρ = 0,8 Ω·mm²/m dengan pilihan luas penampang 0,4 mm² atau 0,8 mm². Tentukan pilihan luas penampang dan rentang panjang kawat yang aman, lalu berikan satu contoh ukuran yang rapi.",
+   "a": {
+    "model_answer": "Rentang hambatan: untuk I = 1,5 A, R min = 6/1,5 = 4 Ω; untuk I = 1,0 A, R maks = 6/1,0 = 6 Ω. Maka R harus antara 4 Ω dan 6 Ω. Karena L = R × A / ρ: jika memilih A = 0,4 mm², maka L = 4×0,4/0,8 = 2 m sampai 6×0,4/0,8 = 3 m (contoh rapi: L = 2,5 m → R = 5 Ω → I = 1,2 A). Jika memilih A = 0,8 mm², maka L = 4 m sampai 6 m (contoh rapi: L = 5 m → R = 5 Ω → I = 1,2 A).",
+    "rubric": [
+     "Menentukan rentang hambatan yang diperlukan yaitu 4 Ω sampai 6 Ω.",
+     "Menurunkan rentang panjang kawat dari L = R × A / ρ sesuai luas penampang yang dipilih.",
+     "Menyebutkan satu contoh rancangan konkret lengkap dengan nilai ρ, A, dan L.",
+     "Memverifikasi kembali bahwa contoh tersebut menghasilkan arus antara 1,0 A dan 1,5 A."
+    ]
+   },
+   "e": "Dalam merancang penghantar, ubah batas arus menjadi batas hambatan lalu pilih ukuran fisik yang tersedia."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Pada rangkaian paralel dengan dua resistor berbeda nilai, kedua ujung masing-masing resistor memiliki beda potensial yang sama besar.",
+   "a": "B",
+   "e": "Cabang paralel terhubung ke pasangan simpul yang sama sehingga tegangannya selalu sama."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Tiga lampu identik dipasang paralel pada aki 12 V. Jika satu lampu putus, bagaimana keadaan dua lampu lainnya?",
+   "o": [
+    [
+     "Ikut padam karena lintasan arus terputus seluruhnya",
+     "Hanya rangkaian seri yang seluruhnya padam ketika satu lampu putus."
+    ],
+    [
+     "Tetap menyala dengan terang yang sama seperti semula",
+     ""
+    ],
+    [
+     "Menjadi lebih terang karena arus lampu yang putus pindah ke keduanya",
+     "Tegangan aki ideal tetap 12 V sehingga arus tiap lampu yang tersisa tidak berubah."
+    ],
+    [
+     "Menjadi redup karena hambatan total berkurang",
+     "Menghapus satu cabang paralel justru menaikkan hambatan total, tetapi tegangan tiap cabang tetap 12 V."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada sumber tegangan ideal, cabang paralel bekerja saling bebas karena masing-masing terhubung langsung ke 12 V."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Tiga resistor 4 Ω, 6 Ω, dan 10 Ω dirangkai seri. Berapa hambatan totalnya dalam ohm?",
+   "a": {
+    "accepted": [
+     "20",
+     "20 Ω"
+    ],
+    "numeric": 20,
+    "tolerance": 0.01
+   },
+   "e": "R_s = 4 + 6 + 10 = 20 Ω."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Dua resistor 12 Ω dan 24 Ω dirangkai paralel. Berapa hambatan penggantinya dalam ohm?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 Ω"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "1/R_p = 1/12 + 1/24 = 3/24, sehingga R_p = 24/3 = 8 Ω."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Dua resistor 5 Ω dan 15 Ω dirangkai paralel, lalu hasilnya dirangkai seri dengan resistor 2,25 Ω. Berapa hambatan total rangkaian?",
+   "o": [
+    [
+     "22,25 Ω",
+     "Ketiga resistor dijumlahkan langsung seperti seri seluruhnya."
+    ],
+    [
+     "3,75 Ω",
+     "Resistor seri 2,25 Ω lupa ditambahkan ke hambatan paralel 3,75 Ω."
+    ],
+    [
+     "12,25 Ω",
+     "Hambatan paralel salah dihitung sebagai rata-rata (5 + 15)/2 = 10 Ω lalu ditambah 2,25 Ω."
+    ],
+    [
+     "6 Ω",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "R_p = (5×15)/(5+15) = 75/20 = 3,75 Ω. R_tot = 3,75 + 2,25 = 6 Ω."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hambatan pengganti seri dan paralel",
+   "q": "Dua resistor identik masing-masing R dihubungkan paralel. Bagaimana nilai hambatan penggantinya?",
+   "o": [
+    [
+     "Setengah dari R",
+     ""
+    ],
+    [
+     "Dua kali R",
+     "Itu hasil susunan seri, bukan paralel."
+    ],
+    [
+     "Sama dengan R",
+     "Dua lintasan paralel mempermudah arus sehingga hambatan turun."
+    ],
+    [
+     "Seperempat dari R",
+     "Hambatan seperempat terjadi bila ada empat resistor identik paralel."
+    ]
+   ],
+   "a": "A",
+   "e": "1/R_p = 1/R + 1/R = 2/R → R_p = R/2."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Hukum Kirchhoff I (KCL) di simpul",
+   "q": "Menurut hukum Kirchhoff I, jumlah arus listrik yang masuk ke suatu simpul cabang selalu sama dengan jumlah arus yang keluar dari simpul tersebut.",
+   "a": "B",
+   "e": "KCL menyatakan kekekalan muatan listrik di setiap simpul: ΣI masuk = ΣI keluar."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Kirchhoff I (KCL) di simpul",
+   "q": "Pada sebuah simpul papan rangkaian, arus 4,5 A masuk. Dua cabang keluar masing-masing membawa 1,8 A dan x. Berapa nilai x dalam ampere?",
+   "a": {
+    "accepted": [
+     "2,7",
+     "2.7",
+     "2,7 A",
+     "2.7 A"
+    ],
+    "numeric": 2.7,
+    "tolerance": 0.01
+   },
+   "e": "KCL: 4,5 = 1,8 + x → x = 4,5 − 1,8 = 2,7 A."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Kirchhoff I (KCL) di simpul",
+   "q": "Tiga cabang bertemu di sebuah simpul: masuk 2,4 A dan 1,6 A, sedangkan satu cabang keluar 2,8 A. Berapa arus di cabang keempat?",
+   "o": [
+    [
+     "1,2 A masuk ke simpul",
+     "Total arus masuk (4,0 A) sudah melebihi 2,8 A sehingga sisa arus harus keluar."
+    ],
+    [
+     "6,8 A keluar dari simpul",
+     "Seluruh nilai arus dijumlahkan tanpa memisahkan arah masuk dan keluar."
+    ],
+    [
+     "1,2 A keluar dari simpul",
+     ""
+    ],
+    [
+     "0,4 A keluar dari simpul",
+     "Arus masuk 1,6 A terlewat sehingga hanya menghitung selisih 2,8 A dan 2,4 A."
+    ]
+   ],
+   "a": "C",
+   "e": "Masuk: 2,4 + 1,6 = 4,0 A. Keluar: 2,8 + I₄ = 4,0 A → I₄ = 1,2 A keluar."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Kirchhoff I (KCL) di simpul",
+   "q": "Cabang paralel berisi resistor 4 Ω dan 12 Ω diberi arus total 4 A dari simpul utama. Berapa arus yang melalui resistor 4 Ω?",
+   "o": [
+    [
+     "1 A",
+     "Itu arus yang mengalir melalui resistor 12 Ω (hambatan lebih besar)."
+    ],
+    [
+     "3 A",
+     ""
+    ],
+    [
+     "2 A",
+     "Arus dianggap terbagi dua sama rata tanpa melihat perbandingan hambatan."
+    ],
+    [
+     "4 A",
+     "Seluruh arus utama dianggap melewati resistor 4 Ω saja."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada paralel arus terbagi berbanding terbalik dengan hambatan. R_p = (4×12)/16 = 3 Ω, V_p = 4×3 = 12 V, sehingga I₄Ω = 12/4 = 3 A."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Kirchhoff I (KCL) di simpul",
+   "q": "Sebuah simpul cabang memiliki data arus: I₁ = 3,5 A masuk, I₂ = 1,2 A keluar, I₃ = 0,8 A keluar, dan I₄ belum diketahui. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Arah arus I₄ adalah keluar dari simpul.",
+     ""
+    ],
+    [
+     "Jumlah seluruh arus keluar sama dengan 3,5 A.",
+     ""
+    ],
+    [
+     "Arah I₄ pasti masuk ke simpul karena I₁ lebih besar daripada I₂.",
+     "Arus masuk 3,5 A sudah lebih besar daripada jumlah keluar (2,0 A) sehingga I₄ harus keluar."
+    ],
+    [
+     "Besar arus I₄ adalah 5,5 A karena semua angka dijumlahkan.",
+     "Arus keluar harus mengimbangi arus masuk, bukan ditambahkan."
+    ],
+    [
+     "Besar arus I₄ adalah 1,5 A.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Masuk = 3,5 A. Keluar diketahui = 1,2 + 0,8 = 2,0 A. Maka I₄ = 3,5 − 2,0 = 1,5 A keluar."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Arti fisis dari hukum Kirchhoff II (ΣΔV = 0 pada satu loop tertutup) adalah ...",
+   "o": [
+    [
+     "Energi per muatan dari sumber sama dengan yang dipakai komponen",
+     ""
+    ],
+    [
+     "Arus listrik dalam loop selalu bernilai nol",
+     "Arus tetap mengalir; yang berjumlah nol adalah jumlah aljabar perubahan tegangan."
+    ],
+    [
+     "Baterai tidak menghasilkan tegangan selama loop tertutup",
+     "Baterai justru memberikan kenaikan tegangan positif yang diseimbangkan jatuh tegangan resistor."
+    ],
+    [
+     "Semua resistor dalam loop wajib memiliki nilai hambatan sama",
+     "Resistor boleh berbeda nilai; tegangan jatuhnya akan sebanding dengan masing-masing hambatan."
+    ]
+   ],
+   "a": "A",
+   "e": "KVL adalah wujud kekekalan energi listrik dalam satu lintasan tertutup."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Satu loop DC memiliki baterai 20 V dan tiga resistor seri 2 Ω, 3 Ω, dan 5 Ω. Berapa tegangan jatuh pada resistor 3 Ω (dalam volt)?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 V"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "R_tot = 2 + 3 + 5 = 10 Ω. I = 20/10 = 2 A. V₃Ω = 2 × 3 = 6 V."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Baterai 24 V dihubungkan seri dengan resistor R₁ = 2 Ω dan cabang paralel R₂ = 6 Ω serta R₃ = 12 Ω. Berapa arus total dari baterai?",
+   "o": [
+    [
+     "1,2 A",
+     "Semua resistor dijumlahkan seri (2 + 6 + 12 = 20 Ω) lalu membagi 24 V."
+    ],
+    [
+     "6 A",
+     "Resistor seri 2 Ω diabaikan sehingga 24 V hanya dibagi R_p = 4 Ω."
+    ],
+    [
+     "12 A",
+     "Seluruh tegangan 24 V dianggap hanya bekerja pada resistor 2 Ω."
+    ],
+    [
+     "4 A",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "R_p = (6×12)/18 = 4 Ω. R_tot = 2 + 4 = 6 Ω. I_tot = 24 / 6 = 4 A."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Pada rangkaian DC dengan baterai 24 V, resistor seri R₁ = 2 Ω, serta cabang paralel R₂ = 6 Ω dan R₃ = 12 Ω, berapa tegangan pada cabang paralel R₂?",
+   "o": [
+    [
+     "8 V",
+     "Angka 8 V adalah jatuh tegangan pada resistor seri R₁ (4 A × 2 Ω), bukan cabang paralel."
+    ],
+    [
+     "24 V",
+     "Jatuh tegangan pada R₁ lupa dikurangkan dari tegangan sumber."
+    ],
+    [
+     "16 V",
+     ""
+    ],
+    [
+     "12 V",
+     "Tegangan sumber dibagi dua rata tanpa menghitung perbandingan R₁ dan R_p."
+    ]
+   ],
+   "a": "C",
+   "e": "V₁ = I_tot × R₁ = 4 × 2 = 8 V. Menurut KVL, V_p = 24 − 8 = 16 V."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Rangkaian model latihan memiliki baterai 18 V, sakelar tertutup, resistor seri 2 Ω, lalu cabang paralel 6 Ω dan 12 Ω. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Arus total yang keluar dari baterai 3 A.",
+     ""
+    ],
+    [
+     "Arus pada cabang 6 Ω adalah 1 A dan pada cabang 12 Ω adalah 2 A.",
+     "Cabang lebih kecil mendapat arus lebih besar: I₆Ω = 12/6 = 2 A dan I₁₂Ω = 12/12 = 1 A."
+    ],
+    [
+     "Tegangan pada kedua cabang paralel sama-sama 12 V.",
+     ""
+    ],
+    [
+     "Hambatan total rangkaian bernilai 6 Ω.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "R_p = 4 Ω, R_tot = 6 Ω, I_tot = 3 A, V₁ = 6 V, V_p = 12 V, I₆Ω = 2 A, I₁₂Ω = 1 A."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Pada rangkaian dengan tiga lampu paralel 10 Ω di sumber DC 10 V, jika satu lampu lagi ditambahkan secara paralel maka arus total dari sumber turun dari 3 A menjadi 2,25 A.",
+   "a": "S",
+   "e": "Menambah cabang paralel justru menurunkan hambatan total sehingga arus sumber naik dari 3 A menjadi 4 A."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Dari data tiga papan uji DC pada sumber 12 V: Papan A (seri 4 Ω dan 8 Ω); Papan B (paralel 4 Ω dan 8 Ω); Papan C (seri 2 Ω dan paralel 4 Ω dan 4 Ω). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Arus total terbesar ditarik oleh Papan B.",
+     ""
+    ],
+    [
+     "Hambatan total Papan A lebih kecil daripada Papan C.",
+     "R_A = 12 Ω, sedangkan R_C = 2 + 2 = 4 Ω."
+    ],
+    [
+     "Tegangan pada resistor 4 Ω di Papan B sama dengan 12 V.",
+     ""
+    ],
+    [
+     "Papan A dan Papan C menarik arus total yang berbeda.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "R_A = 12 Ω (1 A); R_B = 2,67 Ω (4,5 A); R_C = 4 Ω (3 A). Jadi arus terbesar ada pada Papan B."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Sebuah lampu 6 Ω di koperasi desa dipasang seri dengan resistor pelindung R_x pada aki 12 V. Agar arus lampu tepat 1,2 A, berapa nilai R_x?",
+   "o": [
+    [
+     "10 Ω",
+     "Angka 10 Ω adalah hambatan total rangkaian (12/1,2), lupa dikurangi hambatan lampu 6 Ω."
+    ],
+    [
+     "4 Ω",
+     ""
+    ],
+    [
+     "6 Ω",
+     "Resistor pelindung dianggap harus sama besar dengan hambatan lampu 6 Ω."
+    ],
+    [
+     "16 Ω",
+     "Hambatan total dijumlahkan dengan hambatan lampu alih-alih dikurangkan."
+    ]
+   ],
+   "a": "B",
+   "e": "R_tot = 12 / 1,2 = 10 Ω. Karena seri, R_x = 10 − 6 = 4 Ω."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Seorang siswa berkata, \"Baterai 12 V yang dihubungkan ke dua lampu paralel 6 Ω pasti memberi arus total lebih kecil daripada saat seri karena arusnya harus dibagi dua.\" Evaluasi klaim itu.",
+   "o": [
+    [
+     "Keliru, hambatan paralel 3 Ω lebih kecil daripada seri 12 Ω, jadi arusnya naik",
+     ""
+    ],
+    [
+     "Benar, karena arus yang dibagi ke dua cabang mengecilkan keluaran baterai",
+     "Tiap cabang justru mendapat tegangan penuh 12 V sehingga menarik 2 A per cabang."
+    ],
+    [
+     "Benar, karena energi baterai terbatas sehingga arusnya selalu tetap",
+     "Baterai ideal menjaga tegangan tetap, bukan arus tetap."
+    ],
+    [
+     "Keliru, arus total paralel sama dengan arus seri yaitu 1 A",
+     "Seri menarik 1 A, sedangkan paralel menarik 2 A + 2 A = 4 A."
+    ]
+   ],
+   "a": "A",
+   "e": "Seri: R = 12 Ω → I = 1 A. Paralel: R = 3 Ω → I = 4 A (2 A di tiap lampu)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Tim sekolah menyusun beban pada aki 12 V: resistor seri 2 Ω lalu dua cabang paralel R₂ = 6 Ω dan R₃ = 3 Ω. Pilih semua penilaian yang benar terhadap klaim berikut.",
+   "o": [
+    [
+     "Tegangan jatuh pada resistor seri 2 Ω adalah 6 V.",
+     ""
+    ],
+    [
+     "Klaim bahwa arus utama sama dengan 1 A karena R₂ + R₃ + R₁ = 11 Ω adalah benar.",
+     "R₂ dan R₃ terhubung paralel (R_p = 2 Ω), bukan seri."
+    ],
+    [
+     "Hambatan totalnya 4 Ω sehingga arus utama 3 A.",
+     ""
+    ],
+    [
+     "Arus cabang R₃ (3 Ω) adalah 2 A, dua kali lebih besar daripada arus cabang R₂ (6 Ω).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "R_p = (6×3)/9 = 2 Ω; R_tot = 4 Ω; I_tot = 3 A; V₁ = 6 V; V_p = 6 V; I₂ = 1 A; I₃ = 2 A."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Rangkaian latihan DC 15 V terdiri dari resistor seri R₁ = 2 Ω yang terhubung ke cabang paralel R₂ = 6 Ω dan R₃ = 3 Ω. Hitung R_p, R_tot, I_tot, V_p, serta arus masing-masing cabang, lalu buktikan hukum Kirchhoff I dan II terpenuhi.",
+   "a": {
+    "model_answer": "R_p = (6×3)/(6+3) = 2 Ω. R_tot = 2 + 2 = 4 Ω. I_tot = 15/4 = 3,75 A. V₁ = 3,75×2 = 7,5 V. V_p = 3,75×2 = 7,5 V. I₂ = 7,5/6 = 1,25 A dan I₃ = 7,5/3 = 2,50 A. Cek KCL: 1,25 + 2,50 = 3,75 A = I_tot. Cek KVL: 15 − 7,5 − 7,5 = 0.",
+    "rubric": [
+     "Menghitung hambatan paralel 2 Ω dan hambatan total 4 Ω dengan benar.",
+     "Menghitung arus utama 3,75 A serta tegangan seri dan paralel masing-masing 7,5 V.",
+     "Menghitung arus cabang I₂ = 1,25 A dan I₃ = 2,50 A.",
+     "Membuktikan KCL (I₂ + I₃ = I_tot) dan KVL (Vs − V₁ − V_p = 0)."
+    ]
+   },
+   "e": "Kerjakan bertahap dari cabang paling dalam ke luar, lalu cek balik dengan KCL dan KVL."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Pemilik warung meminta instalasi dua lampu teras yang tetap menyala terang meski satu lampu putus. Ia bingung antara memasang seri atau paralel. Berikan rekomendasi beserta dua alasan fisika berdasarkan hukum Kirchhoff dan hambatan.",
+   "a": {
+    "model_answer": "Rekomendasi: pasang kedua lampu secara paralel. Alasan pertama, pada susunan paralel setiap lampu terhubung langsung ke tegangan penuh sumber sehingga masing-masing menyala terang penuh. Alasan kedua, bila satu lampu putus hanya satu cabang yang terbuka sementara cabang lainnya tetap membentuk loop tertutup sehingga lampu lain tetap menyala. Sebaliknya, pada seri tegangan terbagi dan satu lampu putus memadamkan semuanya.",
+    "rubric": [
+     "Merekomendasikan rangkaian paralel secara jelas.",
+     "Menjelaskan bahwa tegangan tiap cabang paralel sama dengan tegangan sumber.",
+     "Menjelaskan bahwa putusnya satu cabang paralel tidak memutus lintasan cabang lain.",
+     "Membandingkan kelemahan rangkaian seri bila salah satu lampu putus."
+    ]
+   },
+   "e": "Instalasi penerangan rumah tangga selalu menggunakan hubungan paralel pada tiap titik lampu."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Hukum Kirchhoff II (KVL) dan rangkaian campuran",
+   "q": "Rancang sebuah rangkaian seri-paralel sederhana pada baterai DC 12 V (satu resistor seri R₁ dan dua resistor paralel identik R₂ = R₃). Syaratnya: arus total sumber tepat 2 A dan tegangan pada kedua lampu paralel tepat 6 V. Tentukan nilai R₁ dan R₂ (serta R₃), lalu periksa KCL dan KVL.",
+   "a": {
+    "model_answer": "Karena V_p = 6 V dan V_s = 12 V, maka jatuh tegangan seri V₁ = 12 − 6 = 6 V. Dengan I_tot = 2 A, R₁ = V₁/I_tot = 6/2 = 3 Ω. Hambatan paralel R_p = V_p/I_tot = 6/2 = 3 Ω. Karena R₂ = R₃ identik paralel, R_p = R₂/2 → R₂ = R₃ = 6 Ω. Cek KCL: arus tiap cabang = 6/6 = 1 A, jumlah 1 + 1 = 2 A = I_tot. Cek KVL: 12 − 6 − 6 = 0.",
+    "rubric": [
+     "Menentukan tegangan jatuh seri V₁ = 6 V dari KVL.",
+     "Menghitung hambatan seri R₁ = 3 Ω.",
+     "Menentukan R_p = 3 Ω sehingga memperoleh R₂ = R₃ = 6 Ω.",
+     "Membuktikan KCL (1 A + 1 A = 2 A) dan KVL (12 − 6 − 6 = 0)."
+    ]
+   },
+   "e": "Gunakan syarat batas arus dan tegangan untuk memecahkan nilai tiap komponen secara sistematis."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep daya listrik dan rumus",
+   "q": "Satuan internasional untuk energi listrik adalah joule (J), sedangkan watt (W) adalah satuan daya listrik.",
+   "a": "B",
+   "e": "Daya (W) mengukur laju energi tiap detik (J/s), sedangkan energi listrik dinyatakan dalam joule atau kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep daya listrik dan rumus",
+   "q": "Sebuah lampu 60 W dan lampu 10 W sama-sama dihubungkan ke tegangan rumah model latihan 200 V. Pernyataan mana yang benar tentang daya kedua lampu?",
+   "o": [
+    [
+     "Lampu 60 W pasti selalu memakai energi total lebih besar meski hanya menyala 1 menit",
+     "Energi total bergantung pada daya dikali waktu nyala, bukan daya saja."
+    ],
+    [
+     "Lampu 10 W memiliki arus lebih besar daripada lampu 60 W",
+     "Pada tegangan sama, I = P/V sehingga lampu 60 W menarik arus lebih besar."
+    ],
+    [
+     "Lampu 60 W mengubah energi listrik enam kali lebih cepat setiap detiknya",
+     ""
+    ],
+    [
+     "Keduanya menarik arus yang sama besar karena tegangannya sama",
+     "Arus bergantung pada daya masing-masing lampu pada tegangan tetap."
+    ]
+   ],
+   "a": "C",
+   "e": "Daya P = W/t adalah energi per detik. 60 W berarti 60 J setiap detik, enam kali lebih cepat dari 10 W."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Konsep daya listrik dan rumus",
+   "q": "Pemanas air model DC bekerja pada tegangan 20 V dengan arus 3,5 A. Berapa daya listriknya dalam watt?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 W"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "P = V × I = 20 V × 3,5 A = 70 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep daya listrik dan rumus",
+   "q": "Arus 2 A mengalir melewati resistor pemanas 15 Ω (model latihan). Berapa daya panas yang dihasilkan?",
+   "o": [
+    [
+     "60 W",
+     ""
+    ],
+    [
+     "30 W",
+     "Arus lupa dikuadratkan (2 × 15), padahal P = I² × R."
+    ],
+    [
+     "450 W",
+     "Hambatan yang dikuadratkan (2 × 15²) alih-alih arusnya."
+    ],
+    [
+     "17 W",
+     "Arus dan hambatan dijumlahkan alih-alih memakai rumus I²R."
+    ]
+   ],
+   "a": "A",
+   "e": "P = I² × R = 2² × 15 = 4 × 15 = 60 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konsep daya listrik dan rumus",
+   "q": "Sebuah pemanas kecil berhambatan 40 Ω dihubungkan ke sumber latihan 120 V. Berapa daya listriknya?",
+   "o": [
+    [
+     "3 W",
+     "Tegangan lupa dikuadratkan (120 / 40), padahal P = V²/R."
+    ],
+    [
+     "360 W",
+     ""
+    ],
+    [
+     "4.800 W",
+     "Tegangan dikalikan hambatan (120 × 40)."
+    ],
+    [
+     "14.400 W",
+     "Tegangan sudah dikuadratkan (120²) tetapi lupa dibagi hambatan 40 Ω."
+    ]
+   ],
+   "a": "B",
+   "e": "P = V² / R = 120² / 40 = 14.400 / 40 = 360 W."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Satu kilowatt-jam (1 kWh) setara dengan energi sebesar 3.600.000 joule (3,6 MJ).",
+   "a": "B",
+   "e": "1 kWh = 1.000 W × 3.600 s = 3.600.000 J."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Mengapa membandingkan dua alat listrik hanya dari angka watt pada labelnya bisa menyesatkan saat memperkirakan tagihan bulanan?",
+   "o": [
+    [
+     "Karena label watt hanya berlaku pada hari libur",
+     "Label watt menyatakan daya nominal alat, terlepas dari hari pemakaian."
+    ],
+    [
+     "Karena meteran kWh hanya mengukur kuat arus tanpa tegangan",
+     "Meteran kWh mengukur energi listrik (V × I × t)."
+    ],
+    [
+     "Karena alat berdaya kecil tidak tercatat oleh meteran listrik",
+     "Semua beban yang aktif tetap tercatat akumulasi energinya."
+    ],
+    [
+     "Karena tagihan dihitung dari daya dikali lama pemakaian",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Alat berdaya kecil yang menyala sangat lama dapat menghabiskan kWh lebih banyak daripada alat berdaya besar yang dipakai sebentar."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Televisi LED berdaya 50 W menyala selama 6 menit. Berapa energi yang digunakan dalam joule?",
+   "a": {
+    "accepted": [
+     "18000",
+     "18.000",
+     "18000 J",
+     "18.000 J"
+    ],
+    "numeric": 18000,
+    "tolerance": 0
+   },
+   "e": "t = 6 × 60 = 360 s. W = 50 W × 360 s = 18.000 J."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Setrika model latihan berdaya 400 W dipakai selama 2,5 jam. Berapa energi yang tercatat dalam kWh?",
+   "a": {
+    "accepted": [
+     "1",
+     "1,0",
+     "1.0",
+     "1 kWh",
+     "1,0 kWh"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "P = 0,4 kW. W = 0,4 kW × 2,5 jam = 1,0 kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Sebuah pompa air kecil 250 W menyala 4 jam sehari. Pada tarif latihan Rp1.500/kWh, berapa biaya pemakaian pompa itu selama 10 hari?",
+   "o": [
+    [
+     "Rp15.000.000",
+     "Satuan watt lupa diubah ke kilowatt (dibagi 1.000)."
+    ],
+    [
+     "Rp1.500",
+     "Ini biaya untuk satu hari saja (1 kWh), belum dikalikan 10 hari."
+    ],
+    [
+     "Rp15.000",
+     ""
+    ],
+    [
+     "Rp3.750",
+     "Lama pemakaian 4 jam per hari lupa dikalikan (hanya 0,25 kW × 10 hari × Rp1.500)."
+    ]
+   ],
+   "a": "C",
+   "e": "Per hari: 0,25 kW × 4 jam = 1 kWh. Selama 10 hari: 10 kWh × Rp1.500 = Rp15.000."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Kipas angin posyandu 80 W menyala 5 jam setiap hari selama 30 hari. Berapa total energinya dalam kWh?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 kWh"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "P = 0,08 kW. Total waktu = 5 × 30 = 150 jam. W = 0,08 × 150 = 12 kWh."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Data pemakaian harian sebuah warung kopi kecil (tarif latihan Rp1.500/kWh): lampu total 100 W selama 10 jam; ketel listrik 1.000 W selama 0,5 jam; kipas 50 W selama 8 jam. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Biaya harian ketel listrik sebesar Rp1.500.",
+     "Energi ketel 0,5 kWh sehingga biayanya 0,5 × Rp1.500 = Rp750."
+    ],
+    [
+     "Energi lampu 1,0 kWh.",
+     ""
+    ],
+    [
+     "Energi ketel listrik lebih kecil daripada energi lampu.",
+     ""
+    ],
+    [
+     "Total energi harian warung 1,9 kWh.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Lampu: 0,1×10 = 1,0 kWh; Ketel: 1,0×0,5 = 0,5 kWh; Kipas: 0,05×8 = 0,4 kWh. Total = 1,9 kWh (Rp2.850)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Dua lampu LED masing-masing 15 W menggantikan dua lampu pijar masing-masing 75 W. Jika dinyalakan 6 jam per hari, berapa penghematan energi dalam 10 hari?",
+   "o": [
+    [
+     "9 kWh",
+     "Itu energi total dua lampu pijar lama sebelum dikurangi energi lampu LED baru."
+    ],
+    [
+     "7,2 kWh",
+     ""
+    ],
+    [
+     "1,8 kWh",
+     "Itu energi total dua lampu LED baru, bukan selisih penghematannya."
+    ],
+    [
+     "3,6 kWh",
+     "Hanya menghitung penghematan satu lampu, bukan dua lampu."
+    ]
+   ],
+   "a": "B",
+   "e": "Selisih daya total = 2 × (75 − 15) = 120 W = 0,12 kW. Total waktu = 6 × 10 = 60 jam. Hemat = 0,12 × 60 = 7,2 kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Energi listrik (joule dan kWh) serta biaya",
+   "q": "Dua resistor identik 20 Ω dipasang pada sumber DC 20 V secara bergantian: rangkaian I dipasang seri, rangkaian II dipasang paralel. Perbandingan daya total P_II terhadap P_I adalah ...",
+   "o": [
+    [
+     "Empat kali lebih besar (40 W dibanding 10 W)",
+     ""
+    ],
+    [
+     "Setengahnya (5 W dibanding 10 W)",
+     "Susunan paralel menurunkan hambatan total sehingga daya justru meningkat."
+    ],
+    [
+     "Dua kali lebih besar (20 W dibanding 10 W)",
+     "Rasio hambatan seri ke paralel adalah 40 : 10 = 4 kali, bukan 2 kali."
+    ],
+    [
+     "Sama besar karena kedua resistornya sama",
+     "Pada tegangan tetap, P = V²/R berbanding terbalik dengan hambatan total."
+    ]
+   ],
+   "a": "A",
+   "e": "Seri: R = 40 Ω → P_I = 400/40 = 10 W. Paralel: R = 10 Ω → P_II = 400/10 = 40 W. Rasio = 4 kali."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Pada panel rumah model latihan 200 V dengan MCB 5 A, alat 800 W dan alat 400 W dapat dinyalakan bersamaan dengan aman.",
+   "a": "S",
+   "e": "Total daya 1.200 W menghasilkan arus 1.200 / 200 = 6 A, melampaui batas MCB 5 A (maks. 1.000 W)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Apa fungsi utama pemutus arus (MCB) pada model instalasi listrik rumah tangga?",
+   "o": [
+    [
+     "Mengubah arus searah menjadi arus bolak-balik",
+     "MCB bukan inverter; tugasnya memutus arus berlebih."
+    ],
+    [
+     "Menurunkan tarif listrik per kilowatt-jam",
+     "MCB tidak menghitung tarif maupun menghemat energi secara langsung."
+    ],
+    [
+     "Menambah tegangan listrik agar lampu lebih terang",
+     "MCB tidak menaikkan tegangan sumber."
+    ],
+    [
+     "Memutus arus otomatis bila melebihi batas aman",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "MCB melindungi kabel dari panas berlebih akibat kelebihan beban atau hubung singkat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Asrama sekolah (model simulasi 200 V) memiliki MCB 6 A. Saat ini lampu 200 W dan komputer 300 W sedang aktif. Pilih semua alat tambahan yang AMAN dinyalakan serentak bersama keduanya.",
+   "o": [
+    [
+     "Dispenser air 500 W.",
+     ""
+    ],
+    [
+     "Oven mini 900 W.",
+     "Total menjadi 1.400 W (7,0 A), melampaui batas 6 A."
+    ],
+    [
+     "Pemanas 800 W.",
+     "Total menjadi 1.300 W (6,5 A), melampaui batas 6 A."
+    ],
+    [
+     "Setrika 600 W.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Batas MCB = 200 × 6 = 1.200 W. Beban aktif = 500 W, sisa kapasitas = 700 W. Hanya dispenser 500 W dan setrika 600 W yang ≤ 700 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Pemilik kos ingin membatasi biaya listrik simulasi harian maksimal Rp3.000 (tarif Rp1.500/kWh). Jika lampu 100 W sudah menyala 10 jam sehari, berapa jam maksimal pemanas 500 W boleh dipakai?",
+   "o": [
+    [
+     "4 jam",
+     "Energi lampu 1 kWh lupa dikurangkan sehingga jatah 2 kWh dipakai seluruhnya untuk pemanas."
+    ],
+    [
+     "1 jam",
+     "Sisa energi 1 kWh dibagi 1 kW, bukan dibagi 0,5 kW."
+    ],
+    [
+     "2 jam",
+     ""
+    ],
+    [
+     "6 jam",
+     "Anggaran Rp3.000 langsung dibagi angka 500 W tanpa memakai tarif Rp1.500/kWh dan tanpa mengurangi lampu."
+    ]
+   ],
+   "a": "C",
+   "e": "Batas energi = 3.000/1.500 = 2 kWh. Lampu memakai 0,1 × 10 = 1 kWh. Sisa 1 kWh / 0,5 kW = 2 jam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Seorang siswa berkata, \"Pemanas 1.000 W selalu membuat tagihan lebih mahal daripada kipas 100 W.\" Penilaian mana yang paling tepat?",
+   "o": [
+    [
+     "Benar, karena daya pemanas selalu sepuluh kali daya kipas",
+     "Benar hanya bila lama pemakaian keduanya sama persis."
+    ],
+    [
+     "Keliru, tagihan bergantung pada daya dan juga lama pemakaiannya",
+     ""
+    ],
+    [
+     "Benar, karena pemanas selalu menarik arus berlebih yang didenda meteran",
+     "Meteran kWh mencatat energi, bukan arus sesaat."
+    ],
+    [
+     "Keliru, karena kipas angin tidak menggunakan energi listrik",
+     "Kipas tetap memakai energi sebesar P × t."
+    ]
+   ],
+   "a": "B",
+   "e": "Tagihan bergantung pada hasil kali P × t. Pemanas 0,25 jam = 0,25 kWh; kipas 10 jam = 1,0 kWh."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Tiga rencana pemakaian alat pada model 200 V dengan MCB 5 A: Rencana A (pemanas 800 W · 1 jam dan lampu 200 W · 5 jam serentak); Rencana B (setrika 600 W · 1 jam dan kipas 100 W · 6 jam serentak); Rencana C (pemanas 1.000 W · 0,5 jam dan lampu 200 W · 4 jam serentak). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Rencana C akan memutus MCB 5 A saat kedua alat dinyalakan serentak.",
+     ""
+    ],
+    [
+     "Rencana A memakai energi lebih kecil daripada Rencana B.",
+     "Rencana A memakai 0,8 + 1,0 = 1,8 kWh, lebih besar dari B (1,2 kWh)."
+    ],
+    [
+     "Rencana A aman terhadap MCB 5 A karena daya serentaknya tepat 1.000 W.",
+     ""
+    ],
+    [
+     "Rencana B memiliki total energi 1,2 kWh.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Batas MCB = 1.000 W. A: 1.000 W (aman), 1,8 kWh. B: 700 W (aman), 1,2 kWh. C: 1.200 W (memutus MCB), 1,3 kWh."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Bandingkan dua pilihan pengganti ketel listrik di kantin sekolah (simulasi 200 V, MCB 5,5 A): Ketel X (1.000 W, mendidih dalam 0,15 jam) dan Ketel Y (500 W, mendidih dalam 0,35 jam). Saat kantin sudah menyalakan lampu 200 W, pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Ketel Y aman menyala bersama lampu 200 W (total 700 W atau 3,5 A).",
+     ""
+    ],
+    [
+     "Energi sekali mendidih Ketel X (0,15 kWh) lebih hemat daripada Ketel Y (0,175 kWh).",
+     ""
+    ],
+    [
+     "Ketel X akan memutus MCB bila menyala bersama lampu 200 W.",
+     ""
+    ],
+    [
+     "Ketel X dan Ketel Y pasti menghabiskan biaya listrik sama persis setiap mendidih.",
+     "Energi keduanya berbeda: 0,15 kWh dibanding 0,175 kWh."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Batas MCB = 1.100 W. Ketel X + lampu = 1.200 W (6 A > 5,5 A). Ketel Y + lampu = 700 W (aman). Energi X = 0,15 kWh; Y = 0,175 kWh."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C3",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Di sebuah rumah model latihan (tarif Rp1.500/kWh), keluarga ingin menekan tagihan lampu tanpa mengurangi jam nyala 8 jam per hari. Mereka mengganti lima lampu pijar 40 W dengan lima lampu LED 8 W. Hitung penghematan energi harian (kWh) dan penghematan biaya selama 30 hari.",
+   "a": {
+    "model_answer": "Daya awal = 5 × 40 = 200 W = 0,2 kW. Daya baru = 5 × 8 = 40 W = 0,04 kW. Selisih daya = 0,16 kW. Hemat harian = 0,16 × 8 = 1,28 kWh. Hemat 30 hari = 1,28 × 30 = 38,4 kWh. Hemat biaya = 38,4 × Rp1.500 = Rp57.600.",
+    "rubric": [
+     "Menghitung daya total awal 200 W dan daya baru 40 W.",
+     "Mengubah satuan ke kW dan menghitung hemat energi harian 1,28 kWh.",
+     "Menghitung hemat energi 30 hari sebesar 38,4 kWh.",
+     "Menghitung penghematan biaya sebesar Rp57.600."
+    ]
+   },
+   "e": "Penggantian ke lampu hemat energi menurunkan daya tanpa memengaruhi lama pemakaian."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Sebuah usaha laundri kecil memakai model simulasi 200 V dengan MCB 6 A. Mereka memiliki dua setrika masing-masing 700 W. Pemilik ingin menyalakan kedua setrika sekaligus sambil menyalakan lampu 100 W. Berikan penilaian dengan perhitungan dan usulkan solusi operasional tanpa menaikkan daya MCB.",
+   "a": {
+    "model_answer": "Daya serentak = 700 + 700 + 100 = 1.500 W. Arus = 1.500 / 200 = 7,5 A, melebihi batas MCB 6 A (maks. 1.200 W) sehingga MCB pasti turun. Solusi operasional: nyalakan setrika secara bergantian. Saat satu setrika (700 W) dan lampu (100 W) menyala, daya hanya 800 W (4 A), aman di bawah 6 A.",
+    "rubric": [
+     "Menghitung batas daya MCB 6 A pada 200 V yaitu 1.200 W.",
+     "Menghitung daya serentak 1.500 W (7,5 A) dan menyimpulkan MCB akan turun.",
+     "Mengusulkan penggunaan setrika secara bergantian.",
+     "Memverifikasi bahwa daya bergantian (800 W atau 4 A) aman di bawah batas MCB."
+    ]
+   },
+   "e": "Pengaturan jadwal bergantian menjaga arus puncak tetap aman."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Pemutus arus (MCB) dan efisiensi pemakaian",
+   "q": "Rancang jadwal pemakaian harian tiga alat di pos belajar desa (model simulasi 200 V, MCB 5 A, tarif latihan Rp1.500/kWh). Alat tersedia: lampu 100 W (wajib 6 jam), pemanas air 800 W (wajib minimal 0,5 jam), dan kipas angin 100 W (wajib 4 jam). Batas biaya harian maksimal Rp2.400. Susun jadwal aman (apakah boleh serentak?) dan buktikan semua syarat terpenuhi.",
+   "a": {
+    "model_answer": "Batas MCB = 200 × 5 = 1.000 W. Daya serentak ketiga alat = 100 + 800 + 100 = 1.000 W (tepat 5 A, masih aman serentak; namun agar lebih aman pemanas bisa dinyalakan bergantian dengan kipas). Batas energi = Rp2.400 / Rp1.500 = 1,6 kWh. Lampu: 0,1 × 6 = 0,6 kWh. Kipas: 0,1 × 4 = 0,4 kWh. Sisa energi untuk pemanas = 1,6 − 1,0 = 0,6 kWh, sehingga pemanas 0,8 kW maksimal dipakai 0,6 / 0,8 = 0,75 jam (45 menit). Contoh jadwal: lampu 18.00–24.00 (6 jam), kipas 14.00–18.00 (4 jam), pemanas 18.00–18.30 (0,5 jam → 0,4 kWh). Total energi = 1,4 kWh, biaya Rp2.100, arus puncak 4,5 A (< 5 A).",
+    "rubric": [
+     "Menghitung batas daya MCB 1.000 W dan batas energi harian 1,6 kWh.",
+     "Menghitung energi wajib lampu 0,6 kWh dan kipas 0,4 kWh.",
+     "Menentukan lama maksimum pemanas (0,75 jam) atau memilih jadwal yang memenuhi syarat ≥ 0,5 jam.",
+     "Membuktikan rancangan akhir aman terhadap MCB (≤ 5 A) dan biaya (≤ Rp2.400)."
+    ]
+   },
+   "e": "Memisahkan jam nyala alat berat memberi cadangan aman bagi MCB dan tetap memenuhi anggaran kWh."
+  }
+ ]
+}

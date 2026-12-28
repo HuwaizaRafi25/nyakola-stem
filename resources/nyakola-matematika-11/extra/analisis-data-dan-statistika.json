@@ -1,0 +1,160 @@
+{
+  "topics": [
+    {
+      "life": "Dua perpustakaan kelas berbeda jumlah pengunjung. Rerata peminjaman per pengunjung perlu dibobot dengan banyak pengunjung tiap kelas.",
+      "sections": [
+        {
+          "h": "Menggabungkan laporan",
+          "p": [
+            "Ubah rerata menjadi jumlah dengan perkalian ukuran kelompok, gabungkan semua jumlah, lalu bagi dengan total ukuran kelompok. Rerata sederhana dua rerata hanya aman jika bobot sama atau kedua rerata identik."
+          ]
+        },
+        {
+          "h": "Pengaruh satu data pada rerata",
+          "p": [
+            "Bila satu data naik sebesar d, jumlahnya naik d dan reratanya naik d/n. Pada lima data, kenaikan 10 menaikkan rerata sebesar 2.",
+            "Makin banyak datanya, makin kecil pengaruh satu nilai. Karena itu satu hari festival sangat terasa pada catatan lima hari, tetapi hampir tidak terasa pada catatan satu tahun."
+          ]
+        },
+        {
+          "h": "Rerata tidak harus ada di dalam data",
+          "p": [
+            "Rerata 3, 4, 6, 7, dan 5 adalah 5, dan angka itu kebetulan ada. Bila hari kelima 10, reratanya 6 dan juga ada. Bila hari kelima 7, reratanya 5,4. Tidak ada hari dengan 5,4 buku.",
+            "Rerata adalah titik imbang. Jumlah selisih data di bawahnya selalu sama dengan jumlah selisih data di atasnya. Itu artinya, bukan nilai yang paling sering muncul."
+          ]
+        },
+        {
+          "h": "Menentukan median dengan benar",
+          "p": [
+            "Urutkan datanya dulu. Bila banyaknya ganjil, ambil yang di tengah. Bila genap, ambil rerata dua nilai tengah. Untuk 3, 5, 8, 20, mediannya (5 + 8)/2 = 6,5.",
+            "Bila ada nilai yang sangat berbeda, cari tahu sebabnya dulu. Nilai itu bisa salah catat, bisa juga hari istimewa yang benar terjadi. Menghapusnya tanpa alasan membuat laporan menyesatkan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Lima hari peminjaman mencatat 3, 4, 6, 7, dan t. Berapa t agar reratanya 6? Apakah mediannya juga 6?",
+          "steps": [
+            "Total yang diperlukan 5 × 6 = 30.",
+            "Empat hari pertama berjumlah 20, jadi t = 10.",
+            "Data terurutnya 3, 4, 6, 7, 10. Nilai ketiganya 6."
+          ],
+          "ans": "t = 10, dan mediannya juga 6."
+        },
+        {
+          "q": "Kelas A berisi 20 siswa dengan rerata 75. Setelah digabung dengan kelas B yang berisi 30 siswa, reratanya 81. Berapa rerata kelas B?",
+          "steps": [
+            "Jumlah nilai gabungan 50 × 81 = 4.050.",
+            "Jumlah nilai kelas A 20 × 75 = 1.500.",
+            "Jumlah nilai kelas B 4.050 − 1.500 = 2.550."
+          ],
+          "ans": "Rerata kelas B 2.550/30 = 85."
+        }
+      ]
+    },
+    {
+      "life": "Dua tim dengan rerata skor sama dapat memiliki tingkat konsistensi berbeda. Pengelola latihan perlu melihat sebaran selain rerata.",
+      "sections": [
+        {
+          "h": "Membaca keragaman",
+          "p": [
+            "Jangkauan hanya memakai dua titik ekstrem. Mengganti nilai di tengah bisa tidak mengubah jangkauan. Kuartil bawah Q₁ dan atas Q₃ memberi ukuran lain yaitu jangkauan antarkuartil Q₃ − Q₁."
+          ]
+        },
+        {
+          "h": "Data digeser dan dikalikan",
+          "p": [
+            "Bila semua skor ditambah 5, nilai terbesar dan terkecil sama-sama naik 5. Jangkauannya tetap, begitu juga simpangan bakunya.",
+            "Bila semua skor dikalikan 3, semua jarak antardata juga dikalikan 3. Jangkauan dan simpangan baku menjadi tiga kali, sedangkan varians menjadi sembilan kali karena memakai kuadrat."
+          ]
+        },
+        {
+          "h": "Rerata sama, sebaran berbeda",
+          "p": [
+            "Tim A mendapat 9, 10, 11 dan tim B mendapat 4, 10, 16. Rerata keduanya 10.",
+            "Jangkauan A hanya 2, sedangkan B 12. Pelatih bisa memperkirakan skor A dengan cukup tepat, tetapi tidak dengan skor B. Karena itu rerata sebaiknya dilaporkan bersama satu ukuran sebaran."
+          ]
+        },
+        {
+          "h": "Dari varians ke simpangan baku",
+          "p": [
+            "Untuk 8, 9, 10, 11, 12, reratanya 10. Simpangannya −2, −1, 0, 1, 2 dan jumlahnya selalu nol, jadi tidak bisa dipakai langsung.",
+            "Kuadratkan dulu: 4, 1, 0, 1, 4 berjumlah 10. Varians populasinya 10/5 = 2 dan simpangan bakunya √2, sekitar 1,41. Bila data hanya sampel, pembaginya n − 1, jadi tentukan dulu jenis datanya."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Hitung varians dan simpangan baku populasi untuk skor 6, 9, 10, 11, 14.",
+          "steps": [
+            "Reratanya 50/5 = 10.",
+            "Simpangannya −4, −1, 0, 1, 4. Kuadratnya 16, 1, 0, 1, 16 dan jumlahnya 34.",
+            "Variansnya 34/5 = 6,8."
+          ],
+          "ans": "Varians 6,8 dan simpangan baku √6,8, sekitar 2,6 poin."
+        },
+        {
+          "q": "Data 2, 4, 5, 7, 8, 10, 12, 30. Apakah 30 termasuk pencilan menurut pagar 1,5 kali jangkauan antarkuartil?",
+          "steps": [
+            "Separuh bawah 2, 4, 5, 7 memberi Q₁ = 4,5. Separuh atas 8, 10, 12, 30 memberi Q₃ = 11.",
+            "Jangkauan antarkuartilnya 11 − 4,5 = 6,5.",
+            "Pagar atasnya 11 + 1,5 × 6,5 = 20,75."
+          ],
+          "ans": "Ya, 30 melewati pagar 20,75. Langkah berikutnya memeriksa sumbernya, bukan langsung menghapusnya."
+        }
+      ]
+    },
+    {
+      "life": "Pengurus kebun mengamati tinggi bibit setiap hari. Garis tren membantu merencanakan pengamatan tetapi tidak membuktikan laju pertumbuhan akan terus sama.",
+      "sections": [
+        {
+          "h": "Batas ramalan",
+          "p": [
+            "Garis kuadrat terkecil meminimalkan jumlah kuadrat selisih vertikal terhadap garis. Gradien diperoleh dari jumlah hasil kali simpangan terhadap rerata dibagi jumlah kuadrat simpangan masukan. Jika semua masukan sama, gradien tidak dapat ditentukan."
+          ]
+        },
+        {
+          "h": "Garis selalu melewati titik rerata",
+          "p": [
+            "Pada data bibit, rerata harinya 3 dan rerata tingginya 9 cm. Model memberi 2,4 × 3 + 1,8 = 9, tepat di titik itu.",
+            "Sifat ini berguna untuk memeriksa hitungan. Bila garismu tidak melewati titik rerata, pasti ada kesalahan pada gradien atau intersepnya."
+          ]
+        },
+        {
+          "h": "Menghitung gradien dari data",
+          "p": [
+            "Simpangan hari terhadap 3 adalah −2, −1, 0, 1, 2. Simpangan tinggi terhadap 9 adalah −4, −3, 0, 1, 6. Kalikan yang sepasang lalu jumlahkan: 8 + 3 + 0 + 1 + 12 = 24.",
+            "Jumlah kuadrat simpangan harinya 4 + 1 + 0 + 1 + 4 = 10. Gradiennya 24/10 = 2,4 cm per hari. Intersepnya 9 − 2,4 × 3 = 1,8. Bila semua pengukuran dilakukan pada hari yang sama, pembaginya nol dan gradien tidak bisa dihitung."
+          ]
+        },
+        {
+          "h": "Membaca residu",
+          "p": [
+            "Residu adalah tinggi nyata dikurangi prediksi. Untuk hari 1 sampai 5 hasilnya 0,8; −0,6; 0; −1,4; dan 1,2. Jumlahnya nol, jadi galat positif dan negatifnya seimbang.",
+            "Bila residunya membentuk lengkungan yang jelas, garis lurus kurang cocok. Prediksi di luar hari 1 sampai 5 juga perlu hati-hati. Bibit tidak tumbuh dengan laju yang sama selamanya."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Hitung residu hari ke-4 bila tinggi nyatanya 10 cm dan modelnya ŷ = 2,4t + 1,8.",
+          "steps": [
+            "Prediksinya 2,4 × 4 + 1,8 = 11,4 cm.",
+            "Residu = 10 − 11,4.",
+            "Tandanya negatif, jadi bibit lebih pendek dari prediksi."
+          ],
+          "ans": "Residunya −1,4 cm."
+        },
+        {
+          "q": "Data suhu air pada menit 1, 2, 3 adalah 30, 34, 35 °C. Tentukan garis kuadrat terkecilnya.",
+          "steps": [
+            "Rerata menitnya 2 dan rerata suhunya 33.",
+            "Hasil kali simpangannya (−1)(−3) + 0 × 1 + 1 × 2 = 5. Jumlah kuadrat simpangan menitnya 2.",
+            "Gradiennya 5/2 = 2,5. Intersepnya 33 − 2,5 × 2 = 28."
+          ],
+          "ans": "Garisnya ŷ = 2,5t + 28. Gradien 2,5 berarti suhu naik rata-rata 2,5 °C tiap menit."
+        }
+      ]
+    }
+  ]
+}

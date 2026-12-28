@@ -305,13 +305,13 @@ const SHORT = [
 ];
 const DIAGNOSTIC_Q = [
   {
-    "id": "D1",
+    "id": "D1", "level": "C2",
     "concept": "T1-kebutuhan",
     "q": "Siswa harus menyeberangi saluran air. Apa yang perlu diketahui sebelum memilih bentuk jembatan?",
     "ans": 0,
     "opts": [
       "Lebar saluran dan kebutuhan pengguna",
-      "Warna cat favorit",
+      "Warna cat dan bentuk yang disukai siswa",
       "Nama pembuat",
       "Harga cat saja"
     ],
@@ -324,7 +324,7 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D2",
+    "id": "D2", "level": "C2",
     "concept": "T1-batasan",
     "q": "Dana prototipe maksimal 54 kredit. Ini termasuk apa?",
     "ans": 2,
@@ -343,14 +343,14 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D3",
+    "id": "D3", "level": "C1",
     "concept": "T2-prototipe",
     "q": "Apa tujuan prototipe?",
     "ans": 1,
     "opts": [
       "Menjual produk jadi",
-      "Menguji gagasan sebelum membuat produk akhir",
-      "Menghilangkan semua batasan",
+      "Menguji gagasan sebelum produk akhir",
+      "Menghilangkan semua batasan desain",
       "Menentukan warna saja"
     ],
     "exp": "Prototipe adalah representasi untuk menguji gagasan.",
@@ -362,12 +362,12 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D4",
+    "id": "D4", "level": "C2",
     "concept": "T3-uji-adil",
     "q": "Agar pengaruh penguat dapat diketahui, apa yang harus dijaga sama?",
     "ans": 3,
     "opts": [
-      "Jumlah penguat",
+      "Jumlah penguat pada tiap uji",
       "Hasil akhir",
       "Kesimpulan",
       "Beban dan kondisi uji lainnya"
@@ -381,14 +381,14 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D5",
+    "id": "D5", "level": "C2",
     "concept": "T3-iterasi",
     "q": "Prototipe tidak memenuhi target. Apa langkah berikut yang tepat?",
     "ans": 0,
     "opts": [
       "Cari penyebab, perbaiki, uji ulang",
       "Abaikan hasil",
-      "Langsung nyatakan berhasil",
+      "Langsung nyatakan berhasil saja",
       "Buang semua data"
     ],
     "exp": "Iterasi menggunakan bukti untuk memperbaiki rancangan.",
@@ -489,12 +489,12 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T0-Q1",
+        "id": "T0-Q1", "level": "C2",
         "concept": "kriteria",
         "q": "Manakah kriteria keberhasilan penyeberangan?",
         "ans": 1,
         "opts": [
-          "Dana maksimal 50 kredit",
+          "Dana pembuatan maksimal 50 kredit",
           "Panjang menutup celah dan kedua tumpuan",
           "Bahan hanya kayu",
           "Waktu kerja satu hari"
@@ -508,7 +508,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q2",
+        "id": "T0-Q2", "level": "C3",
         "concept": "spesifikasi",
         "q": "Celah model 4 m dan tumpuan perlu 0,5 m pada tiap sisi. Panjang minimum?",
         "ans": 2,
@@ -527,7 +527,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q3",
+        "id": "T0-Q3", "level": "C2",
         "concept": "kebutuhan",
         "q": "Mengapa mengamati pengguna sebelum merancang?",
         "ans": 0,
@@ -535,7 +535,7 @@ const LESSONS = [
           "Supaya solusi sesuai masalah mereka",
           "Supaya biaya selalu nol",
           "Supaya bentuk pasti sama",
-          "Supaya uji tidak diperlukan"
+          "Supaya uji model tidak diperlukan"
         ],
         "exp": "Kebutuhan menjadi dasar keputusan.",
         "why": [
@@ -546,7 +546,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q4",
+        "id": "T0-Q4", "level": "C3",
         "concept": "batasan",
         "q": "Misi memakai celah 5 m, tumpuan 0,5 m tiap sisi, panjang maksimal 7 m. Mana yang memenuhi?",
         "ans": 3,
@@ -565,13 +565,13 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q5",
+        "id": "T0-Q5", "level": "C2",
         "concept": "rumusan",
         "q": "Rumusan masalah terbaik adalah...",
         "ans": 1,
         "opts": [
           "Bagaimana membuat jembatan paling cantik?",
-          "Bagaimana membuat model yang menutup celah dan memenuhi batas bahan?",
+          "Bagaimana menutup celah dengan bahan yang terbatas?",
           "Bagaimana meniru gambar tanpa data?",
           "Bagaimana menghindari pengujian?"
         ],
@@ -673,7 +673,7 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T1-Q1",
+        "id": "T1-Q1", "level": "C2",
         "concept": "alternatif",
         "q": "Dua rancangan memenuhi semua syarat. Apa yang tepat?",
         "ans": 2,
@@ -692,7 +692,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q2",
+        "id": "T1-Q2", "level": "C3",
         "concept": "biaya",
         "q": "Biaya dasar 30 kredit, tiap penguat 6 kredit. Biaya 3 penguat?",
         "ans": 0,
@@ -711,7 +711,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q3",
+        "id": "T1-Q3", "level": "C3",
         "concept": "kinerja",
         "q": "Skor model = 40 + 10 × jumlah penguat. Skor 2 penguat?",
         "ans": 3,
@@ -730,7 +730,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q4",
+        "id": "T1-Q4", "level": "C4",
         "concept": "kompromi",
         "q": "Target skor minimal 70, biaya maksimal 54. Mana yang valid?",
         "ans": 1,
@@ -749,15 +749,15 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q5",
+        "id": "T1-Q5", "level": "C2",
         "concept": "prototipe",
         "q": "Mengapa merakit model sebelum produksi?",
         "ans": 2,
         "opts": [
           "Agar tidak perlu data",
           "Agar semua bahan pasti cocok",
-          "Untuk memeriksa gagasan dengan sumber daya terbatas",
-          "Agar desain tidak boleh diubah"
+          "Untuk memeriksa gagasan dengan biaya kecil",
+          "Agar desain tidak boleh diubah lagi"
         ],
         "exp": "Prototipe memungkinkan belajar dari pengujian.",
         "why": [
@@ -857,7 +857,7 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T2-Q1",
+        "id": "T2-Q1", "level": "C2",
         "concept": "uji adil",
         "q": "Saat menguji pengaruh jumlah penguat, variabel mana yang diubah?",
         "ans": 3,
@@ -876,7 +876,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q2",
+        "id": "T2-Q2", "level": "C3",
         "concept": "data",
         "q": "Indeks perubahan bentuk = 60/(2+n). Jika n=2, indeksnya?",
         "ans": 0,
@@ -895,7 +895,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q3",
+        "id": "T2-Q3", "level": "C2",
         "concept": "evaluasi",
         "q": "Target indeks maksimal 15. Hasil 20. Apa artinya?",
         "ans": 1,
@@ -914,7 +914,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q4",
+        "id": "T2-Q4", "level": "C2",
         "concept": "iterasi",
         "q": "Setelah perbaikan, apa tindakan terbaik?",
         "ans": 2,
@@ -933,12 +933,12 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q5",
+        "id": "T2-Q5", "level": "C2",
         "concept": "model",
         "q": "Apa makna indeks 15 pada simulasi ini?",
         "ans": 3,
         "opts": [
-          "Jembatan nyata pasti aman",
+          "Jembatan nyata pasti aman dilalui",
           "Beban nyata 15 kg",
           "Lendutan nyata 15 mm",
           "Nilai dalam aturan virtual pembelajaran"
@@ -956,14 +956,14 @@ const LESSONS = [
 ];
 const POST_Q = [
   {
-    "id": "P1",
+    "id": "P1", "level": "C3",
     "concept": "T1-kebutuhan",
     "q": "Sekolah ingin jalur untuk kursi roda. Bukti mana paling relevan sebelum merancang?",
     "ans": 2,
     "opts": [
       "Warna seragam",
-      "Jumlah pohon",
-      "Ukuran jalur dan kebutuhan akses pengguna",
+      "Jumlah pohon di sekitar jalur",
+      "Ukuran jalur dan kebutuhan aksesnya",
       "Nama sekolah"
     ],
     "exp": "Akses pengguna dan ukuran menentukan spesifikasi.",
@@ -975,7 +975,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P2",
+    "id": "P2", "level": "C3",
     "concept": "T1-spesifikasi",
     "q": "Celah model 6 m, tumpuan 0,5 m di tiap sisi, panjang maksimum 8 m. Pilihan terpendek yang valid?",
     "ans": 0,
@@ -994,14 +994,14 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P3",
+    "id": "P3", "level": "C2",
     "concept": "T1-batasan",
     "q": "Tim menentukan biaya maksimal 50 dan cakupan minimal 5 m. Pernyataan tepat?",
     "ans": 3,
     "opts": [
       "Keduanya nama komponen",
       "Keduanya hasil uji",
-      "Biaya adalah kriteria panjang",
+      "Biaya adalah kriteria, cakupan adalah batasan",
       "Biaya adalah batasan, cakupan adalah kriteria"
     ],
     "exp": "Batasan membatasi sumber daya; cakupan menyatakan fungsi.",
@@ -1013,7 +1013,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P4",
+    "id": "P4", "level": "C3",
     "concept": "T2-biaya",
     "q": "Dalam katalog virtual, empat penguat dipasang. Biaya 30+6n adalah...",
     "ans": 1,
@@ -1032,7 +1032,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P5",
+    "id": "P5", "level": "C4",
     "concept": "T2-kompromi",
     "q": "A: skor 80 biaya 54; B: skor 70 biaya 48. Target skor ≥70 dan pilih biaya terendah. Pilih?",
     "ans": 2,
@@ -1051,7 +1051,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P6",
+    "id": "P6", "level": "C3",
     "concept": "T2-alternatif",
     "q": "Desain mahal memiliki skor tinggi tetapi melebihi anggaran. Apa langkah tepat?",
     "ans": 0,
@@ -1070,7 +1070,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P7",
+    "id": "P7", "level": "C2",
     "concept": "T2-prototipe",
     "q": "Tim membuat dua model untuk membandingkan penggunaan material. Mengapa?",
     "ans": 1,
@@ -1078,7 +1078,7 @@ const POST_Q = [
       "Supaya tidak perlu uji",
       "Agar keputusan didasarkan pada bukti",
       "Supaya model sama persis",
-      "Agar tidak perlu kriteria"
+      "Agar tidak perlu lagi memakai kriteria"
     ],
     "exp": "Alternatif prototipe memungkinkan perbandingan.",
     "why": [
@@ -1089,15 +1089,15 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P8",
+    "id": "P8", "level": "C4",
     "concept": "T3-data",
     "q": "Pada beban virtual 60, n=1 memberi indeks 20 dan n=3 memberi indeks 12. Kesimpulan terbatas yang tepat?",
     "ans": 3,
     "opts": [
-      "Semua jembatan nyata aman",
+      "Semua jembatan nyata berpenguat 3 aman",
       "Beban bertambah",
       "Biaya turun",
-      "Dalam model ini, penguat lebih banyak menurunkan indeks"
+      "Lebih banyak penguat menurunkan indeks model"
     ],
     "exp": "Data sesuai aturan 60/(2+n), bukan bukti keamanan nyata.",
     "why": [
@@ -1108,15 +1108,15 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P9",
+    "id": "P9", "level": "C4",
     "concept": "T3-uji-adil",
     "q": "Uji A memakai beban 60 dan satu penguat. Uji B memakai beban 90 dan tiga penguat. Apa kelemahannya?",
     "ans": 2,
     "opts": [
       "Data pasti salah",
-      "Jumlah penguat sama",
-      "Dua variabel berubah sehingga pengaruh sulit dipisahkan",
-      "Tidak ada perubahan"
+      "Jumlah penguat pada kedua uji sama",
+      "Dua variabel berubah sekaligus dalam satu uji",
+      "Tidak ada variabel yang berubah di antara kedua uji"
     ],
     "exp": "Beban dan penguat sama-sama berubah.",
     "why": [
@@ -1127,7 +1127,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P10",
+    "id": "P10", "level": "C4",
     "concept": "T3-iterasi",
     "q": "Target indeks ≤15 dan biaya ≤54. Untuk n=4, indeks 10 dan biaya 54. Apa keputusan?",
     "ans": 0,

@@ -301,6 +301,7 @@
                     <div class="space-y-1">
                         <h3 class="font-bold text-nyakola-forest hc-ink">Hapus akun untuk selamanya?</h3>
                         <p class="text-sm text-nyakola-forest/80 hc-muted">Kemajuan, jawaban, tetes, lencana, percakapan dengan Bara, serta pertanyaan dan jawabanmu di Balai Karsa ikut terhapus dan tidak bisa dikembalikan. Unduh datamu dulu bila ingin menyimpannya.</p>
+                        @if($u->isMentor())<p class="text-sm text-nyakola-forest/80 hc-muted">Modul yang kamu susun tetap tersedia untuk siswa, dan namamu tetap tercatat sebagai penyusunnya.</p>@endif
                     </div>
                     <div class="space-y-1.5 max-w-sm">
                         <label for="delete_password" class="block text-sm font-bold text-nyakola-forest hc-ink">Tulis kata sandimu untuk memastikan</label>

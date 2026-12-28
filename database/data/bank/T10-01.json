@@ -41,7 +41,7 @@
           "Jumlah sama sah bila semua cocok."
         ],
         [
-          "Berarti semua sudah membayar",
+          "Berarti semua siswa sudah membayar lunas",
           "Satu orang menyumbang dua bukti."
         ]
       ],
@@ -106,11 +106,11 @@
           "Daftar sudah rangkap."
         ],
         [
-          "Tugas tumpang tindih dan ada hasil yang terlewat",
+          "Tugas tumpang tindih dan ada yang terlewat",
           ""
         ],
         [
-          "Semua tugas sudah tercakup",
+          "Semua tugas panitia sudah tercakup lengkap",
           "Kartu belum dikerjakan."
         ]
       ],
@@ -175,7 +175,7 @@
           ""
         ],
         [
-          "Urutan nama petugas",
+          "Urutan nama petugas pencatat",
           "Urutan tidak mengubah satuan."
         ],
         [
@@ -217,7 +217,7 @@
       "y": "mcq",
       "o": [
         [
-          "Jumlah siswa sama",
+          "Jumlah siswa kedua kelas sama",
           "Banyak siswa tidak menentukan ketersediaan alat."
         ],
         [
@@ -366,11 +366,11 @@
       "y": "multi",
       "o": [
         [
-          "Menentukan nama pemasok",
+          "Menentukan nama pemasok kainnya",
           "Panjang tidak mengidentifikasi penjual."
         ],
         [
-          "Memilih motif favorit",
+          "Memilih motif yang disukai siswa",
           "Selera tidak dihitung dari panjang."
         ],
         [
@@ -509,11 +509,11 @@
           "Pemilihan itu mengabaikan bukti yang berlawanan."
         ],
         [
-          "Amati satu Jumat lagi saja",
+          "Amati satu Jumat lagi saja lalu bandingkan hasilnya",
           "Tanpa hari lain belum bisa membandingkan."
         ],
         [
-          "Bandingkan catatan Jumat dan hari lain selama beberapa pekan setara",
+          "Bandingkan Jumat dan hari lain selama beberapa pekan",
           ""
         ]
       ],
@@ -578,7 +578,7 @@
           ""
         ],
         [
-          "Pasti benar sebab berulang",
+          "Pasti benar sebab polanya terus berulang",
           "Pengulangan tidak mengisolasi penyebab."
         ],
         [
@@ -899,7 +899,7 @@
       "y": "mcq",
       "o": [
         [
-          "Nama peminjam",
+          "Nama peminjam terakhir",
           "Peminjam tidak menentukan edisi."
         ],
         [
@@ -949,7 +949,7 @@
           "Tanpa arti khusus warna tidak menunjukkan durasi."
         ],
         [
-          "Panjang rute saja",
+          "Panjang rute dalam kilometer",
           "Keduanya sama panjang."
         ],
         [
@@ -968,7 +968,7 @@
       "y": "mcq",
       "o": [
         [
-          "Pasti masing-masing 10",
+          "Pasti masing-masing 10 porsi",
           "Pembagian merata belum disyaratkan."
         ],
         [
@@ -995,11 +995,11 @@
           "Inisial makin mudah sama."
         ],
         [
-          "Hapus semua nama yang berulang",
+          "Hapus semua nama yang berulang dari daftar",
           "Siswa berbeda ikut terhapus."
         ],
         [
-          "Gunakan kode siswa unik untuk memeriksa pengambilan",
+          "Periksa pengambilan dengan kode siswa unik",
           ""
         ]
       ],
@@ -1014,7 +1014,7 @@
       "y": "mcq",
       "o": [
         [
-          "Jumlah kursi tiap ruang",
+          "Jumlah kursi di tiap ruang kelas",
           "Jumlah kursi tidak menunjukkan jalan."
         ],
         [
@@ -1091,7 +1091,7 @@
           "Panjang nama tidak menunjukkan kegunaan."
         ],
         [
-          "Pilih satu ukuran saja sebagai contoh",
+          "Pilih satu ukuran saja sebagai contoh pesanan",
           "Kasus itu menyembunyikan perbedaan."
         ]
       ],

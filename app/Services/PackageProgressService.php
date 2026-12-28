@@ -63,9 +63,9 @@ class PackageProgressService
             $missions = (int) $progress->missions_passed;
         }
 
+        // Syarat Paham sama dengan yang ditulis ke siswa. Skor keyakinan ditampilkan, tetapi bukan syarat.
         $passed = $post['done']
             && $post['pct'] >= 70
-            && $post['cbm'] >= 85
             && empty($post['critical'])
             && $topicsTotal > 0
             && $missions >= $topicsTotal;
@@ -241,6 +241,40 @@ class PackageProgressService
     }
 
     /**
+     * Jawaban Cek awal dan Evaluasi yang sudah selesai dari satu siswa, dinilai dari kunci di bank soal.
+     * $items: soal paket berkunci external_id.
+     *
+     * @return list<array{phase: string, item: QuestionItem, answer: string, confidence: string, correct: bool}>
+     */
+    public function assessmentAnswers($items, UserModuleProgress $progress): array
+    {
+        $state = json_decode((string) $progress->package_state_json, true) ?: [];
+        $isOpen = ! empty($state['diag']['done']) || $progress->pre_score !== null;
+        $out = [];
+        foreach (['diag' => ['Cek awal', 'diagnostik'], 'post' => ['Evaluasi', 'evaluasi']] as $bucket => [$label, $origin]) {
+            if (empty($state[$bucket]['done']) || ($bucket === 'post' && ! $isOpen)) {
+                continue;
+            }
+            foreach ($items->where('origin_phase', $origin) as $id => $item) {
+                $answer = $this->indexToKey($state[$bucket]['answers'][$id] ?? null);
+                if ($answer === null) {
+                    continue;
+                }
+                $confidence = $state[$bucket]['conf'][$id] ?? null;
+                $out[] = [
+                    'phase' => $label,
+                    'item' => $item,
+                    'answer' => $answer,
+                    'confidence' => in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low',
+                    'correct' => $answer === ($item->answer_json['key'] ?? null),
+                ];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * Skor satu fase (Cek awal atau Evaluasi). $items berkunci external_id, $bucket = {answers, conf, done}.
      *
      * @return array{done: bool, pct: ?int, cbm: ?int, critical: array<int, string>}
@@ -251,6 +285,11 @@ class PackageProgressService
         $conf = is_array($bucket['conf'] ?? null) ? $bucket['conf'] : [];
         $done = ! empty($bucket['done']);
         $total = $items->count();
+
+        // Dinilai dengan soal versi sebelumnya (lihat freeze). Mengerjakan ulang menulis bucket baru tanpa hasil ini.
+        if ($done && is_array($bucket['hasil'] ?? null)) {
+            return ['done' => true] + $bucket['hasil'];
+        }
 
         if (! $done || $total === 0) {
             return ['done' => false, 'pct' => null, 'cbm' => null, 'critical' => []];
@@ -279,6 +318,50 @@ class PackageProgressService
         ];
     }
 
+    /**
+     * Mengunci hasil siswa sebelum soal paket berganti versi: skor Cek awal dan Evaluasi, serta latihan topik yang sudah tuntas.
+     * Jawaban untuk soal yang isinya berubah ($stale, berkunci external_id) dilepas.
+     */
+    public function freeze(array $state, $items, array $stale): array
+    {
+        foreach (['diag' => 'diagnostik', 'post' => 'evaluasi'] as $key => $phase) {
+            if (is_array($state[$key] ?? null) && ! empty($state[$key]['done'])) {
+                $score = $this->scorePhase($items->where('origin_phase', $phase), $state[$key]);
+                if ($score['done']) {
+                    $state[$key]['hasil'] = array_diff_key($score, ['done' => true]);
+                }
+            }
+            foreach (['answers', 'conf'] as $part) {
+                if (is_array($state[$key][$part] ?? null)) {
+                    $state[$key][$part] = array_diff_key($state[$key][$part], $stale);
+                }
+            }
+        }
+        foreach ((array) ($state['topics'] ?? []) as $k => $t) {
+            if (! is_array($t)) {
+                continue;
+            }
+            if (self::quizComplete($t, $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys())) {
+                $t['quizDone'] = true;
+            }
+            foreach (['quizAns', 'quizConf', 'quizChecked'] as $part) {
+                $t[$part] = array_diff_key((array) ($t[$part] ?? []), $stale);
+            }
+            $state['topics'][$k] = $t;
+        }
+
+        return $state;
+    }
+
+    /** Latihan topik tuntas bila semua soalnya sudah diperiksa, atau sudah tuntas di versi modul sebelumnya. */
+    public static function quizComplete(array $topic, iterable $ids): bool
+    {
+        $ids = collect($ids);
+        $checked = is_array($topic['quizChecked'] ?? null) ? $topic['quizChecked'] : [];
+
+        return ! empty($topic['quizDone']) || ($ids->isNotEmpty() && $ids->every(fn ($id) => ! empty($checked[$id])));
+    }
+
     private function topicComplete($items, int $k, array $t): bool
     {
         foreach (['learnDone', 'trialA', 'trialB', 'cmpChecked', 'missionPassed', 'refChecked'] as $flag) {
@@ -287,10 +370,7 @@ class PackageProgressService
             }
         }
 
-        $checked = is_array($t['quizChecked'] ?? null) ? $t['quizChecked'] : [];
-        $quizIds = $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys();
-
-        return $quizIds->isNotEmpty() && $quizIds->every(fn ($id) => ! empty($checked[$id]));
+        return self::quizComplete($t, $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys());
     }
 
     private function indexToKey(mixed $index): ?string

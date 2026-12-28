@@ -12,7 +12,7 @@
       "e": "Terbarukan berkaitan dengan laju pemulihan sumber.",
       "o": [
         [
-          "Angin diperbarui secara alami pada skala waktu manusia, minyak bumi terbentuk sangat lama",
+          "Angin cepat diperbarui alam, minyak sangat lama",
           ""
         ],
         [
@@ -120,7 +120,7 @@
       "e": "Potensi dan keandalan membutuhkan data representatif.",
       "o": [
         [
-          "Kumpulkan profil angin dan surya lebih lama dengan kondisi sebanding",
+          "Kumpulkan data angin dan surya lebih lama",
           ""
         ],
         [
@@ -205,7 +205,7 @@
           "Sumbernya berbeda."
         ],
         [
-          "Pengambilan tidak boleh melampaui pemulihan jika ingin berkelanjutan",
+          "Pengambilan jangan melampaui pemulihan",
           ""
         ],
         [
@@ -267,7 +267,7 @@
       "e": "Data lokasi, waktu, dan teknologi diperlukan.",
       "o": [
         [
-          "Harga satu panel saja",
+          "Harga satu panel di toko terdekat",
           "Tidak cukup membandingkan sumber."
         ],
         [
@@ -283,7 +283,7 @@
           ""
         ],
         [
-          "Nama jalan sekolah saja",
+          "Alamat dan nama jalan sekolah",
           "Tidak menunjukkan potensi."
         ]
       ]
@@ -445,7 +445,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih energi",
       "q": "Panel ideal 0,3 kW, lokasi A 2,5 jam, B 4 jam. Berapa selisih energi harian (kWh)?",
       "a": {
@@ -477,7 +477,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "defisit",
       "q": "Kebutuhan model 1,5 kWh/hari. Panel 0,4 kW memperoleh 3 jam ekuivalen. Berapa kekurangan energi ideal (kWh)?",
       "a": {
@@ -534,7 +534,7 @@
       "e": "Turbin meneruskan energi mekanik ke generator.",
       "o": [
         [
-          "Mengubah sebagian energi aliran air menjadi putaran mekanik",
+          "Mengubah energi aliran menjadi putaran",
           ""
         ],
         [
@@ -600,7 +600,7 @@
           ""
         ],
         [
-          "Daya 1000 kali terlalu kecil",
+          "Daya terhitung 1000 kali terlalu kecil",
           "Angka input justru terlalu besar."
         ]
       ]
@@ -704,7 +704,7 @@
           "Sifat sumber tidak mengubah kekekalan energi."
         ],
         [
-          "Periksa perhitungan, satuan dan pengukuran karena efisiensi melebihi 100%",
+          "Periksa ulang sebab efisiensinya melebihi 100%",
           ""
         ],
         [
@@ -983,7 +983,7 @@
     {
       "t": 1,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih daya",
       "q": "Model daya air 160 W, efisiensi naik dari 50% menjadi 75% pada debit dan tinggi tetap. Berapa peningkatan daya listrik (W)?",
       "a": {
@@ -1060,7 +1060,7 @@
     {
       "t": 2,
       "y": "mcq",
-      "l": "C4",
+      "l": "C3",
       "c": "miks energi",
       "q": "Empat unit model: surya 0,6 kWh dan angin 0,3 kWh. Campuran X 1 surya, 3 angin; Y 2 surya, 2 angin. Berapa selisih energi Y terhadap X?",
       "a": "A",
@@ -1098,7 +1098,7 @@
           "Dua surya biaya 6 dan angin 4."
         ],
         [
-          "Energi menjadi nol",
+          "Energi totalnya menjadi nol kWh",
           "Campuran tetap menghasilkan energi."
         ],
         [
@@ -1175,7 +1175,7 @@
       "e": "Evaluasi meliputi sosial dan lingkungan.",
       "o": [
         [
-          "Tinjau dampak dan kebutuhan masyarakat sebelum memilih",
+          "Tinjau dampaknya bagi warga dahulu",
           ""
         ],
         [
@@ -1206,7 +1206,7 @@
           "Hari mendung kurang."
         ],
         [
-          "Keduanya defisit",
+          "Keduanya defisit terhadap kebutuhan",
           "Hari cerah lebih."
         ],
         [
@@ -1214,7 +1214,7 @@
           "Nilainya berbeda."
         ],
         [
-          "Hari cerah surplus 0,3, hari mendung defisit 0,3 kWh",
+          "Hari cerah surplus, hari mendung defisit",
           ""
         ]
       ]
@@ -1237,7 +1237,7 @@
           "Sumber masih bervariasi."
         ],
         [
-          "Menyediakan kemungkinan menggunakan energi yang disimpan pada waktu berbeda",
+          "Menyediakan energi untuk waktu berbeda",
           ""
         ],
         [
@@ -1456,7 +1456,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "batas anggaran",
       "q": "Ada empat unit, surya 3 kredit dan angin 2 kredit. Anggaran 10 kredit. Berapa unit surya maksimum?",
       "a": {
@@ -1472,7 +1472,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "defisit campuran",
       "q": "Campuran 1 surya (0,6 kWh) dan 3 angin (0,3 kWh/unit) harus mencapai 1,9 kWh. Berapa defisitnya (kWh)?",
       "a": {

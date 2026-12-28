@@ -8,6 +8,8 @@ services:
       - "18080:8080"
     volumes:
       - ./public/videos:/app/public/videos:ro
+      # Paket unggahan mentor, materi pendalamannya, dan arsip versinya. Tanpa volume ini semuanya hilang saat kontainer dibuat ulang.
+      - nyakola_module_files:/app/storage/app/modules
     environment:
       APP_NAME: NYAKOLA
       APP_ENV: production
@@ -25,8 +27,11 @@ services:
       QUEUE_CONNECTION: database
       MAIL_MAILER: log
       NYAKOLA_DEMO_LOGIN: ${NYAKOLA_DEMO_LOGIN:-true}
+      NYAKOLA_ADMIN_NAME: ${NYAKOLA_ADMIN_NAME:-Admin NYAKOLA}
+      NYAKOLA_ADMIN_EMAIL: ${NYAKOLA_ADMIN_EMAIL:-}
+      NYAKOLA_ADMIN_PASSWORD: ${NYAKOLA_ADMIN_PASSWORD:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
     depends_on:
       db:
         condition: service_healthy
@@ -51,3 +56,4 @@ services:
 
 volumes:
   nyakola_mysql_data:
+  nyakola_module_files:

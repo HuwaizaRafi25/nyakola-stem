@@ -7,6 +7,7 @@
     ];
     $initialMessages = $chatLogs->map(fn($c) => ['role' => $c->role, 'message' => $c->message])->values();
     $isAuthenticated = auth()->check();
+    $aiReady = \App\Services\NyakolaSystemService::hasGeminiKey();
     $positionClasses = $anchoredInStage
         ? 'absolute bottom-3 right-3 z-40 flex flex-col items-end'
         : 'fixed bottom-5 right-5 z-40 flex flex-col items-end';
@@ -17,6 +18,7 @@
         open: false,
         loading: false,
         input: '',
+        brief: @js(! $aiReady), // mode ringkas: jawaban dari isi modul, tanpa AI penuh
         messages: @js($initialMessages),
         async send(customText = null) {
             const text = (customText ?? this.input).trim();
@@ -51,6 +53,7 @@
                                 : (data.message || 'Bara belum dapat merespons sekarang. Coba kirim ulang sebentar lagi.')));
                     this.messages.push({ role: 'assistant', message: errMsg });
                 } else {
+                    this.brief = data.source !== 'gemini';
                     this.messages.push({ role: 'assistant', message: data.reply || 'Coba amati kembali perubahan grafik saat satu variabel kamu geser.' });
                 }
             } catch (e) {
@@ -87,7 +90,7 @@
                 </div>
                 <div>
                     <h3 class="font-display font-bold text-sm text-white">Bara — Pendamping Sokrates</h3>
-                    <p class="text-[11px] text-nyakola-yellow" x-text="loading ? 'Sedang menyusun pertanyaan penuntun...' : 'Terhubung langsung ke slider simulasimu'"></p>
+                    <p class="text-[11px] text-nyakola-yellow" x-text="loading ? 'Sedang menyusun pertanyaan penuntun...' : (brief ? 'Mode ringkas' : 'Membaca keadaan studiomu saat ini')"></p>
                 </div>
             </div>
             <button type="button" @click="open = false" class="text-xs font-semibold text-nyakola-mint/75 hover:text-white px-2 py-1">Tutup</button>
@@ -129,6 +132,9 @@
                 </div>
             </div>
 
+            <p x-show="brief" @if($aiReady) style="display:none" @endif class="px-4 pt-2.5 bg-nyakola-paper text-[11px] text-nyakola-forest/70 leading-relaxed hc-panel hc-muted">
+                Bara sedang di mode ringkas (tanpa AI penuh). Jawabannya diambil dari isi modul ini.
+            </p>
             <form @submit.prevent="send()" class="p-3 bg-nyakola-paper border-t border-nyakola-forest/10 flex items-center gap-2 hc-panel">
                 <input
                     type="text"

@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa pelampung tidak hanyut bersama ombak?",
+     "p": [
+      "Gelombang membawa gangguan dan energi dari satu titik ke titik lain melalui gaya saling tarik antar partikel medium. Setelah satu bagian naik lalu turun, ia menarik tetangganya untuk melakukan hal yang sama.",
+      "Karena itu pelampung di permukaan air hanya berosilasi naik-turun di sekitar posisi setimbangnya dan tidak terbawa sampai ke tepi kolam."
+     ]
+    },
+    {
+     "h": "Mengapa cepat rambat tali bergantung pada tegangan dan massa?",
+     "p": [
+      "Tegangan tali berperan sebagai gaya pemulih yang cepat mengembalikan tali ke garis setimbang. Semakin besar tegangan, semakin kuat tarikan pemulih sehingga gangguan menjalar lebih cepat.",
+      "Sebaliknya, rapat massa linear μ menggambarkan kelembaman tali. Tali yang lebih berat lebih lambat diubah geraknya sehingga cepat rambat turun sesuai v = √(F/μ)."
+     ]
+    },
+    {
+     "h": "Mengapa amplitudo tidak mengubah cepat rambat di tali yang sama?",
+     "p": [
+      "Saat amplitudo diperbesar, partikel tali memang menempuh jarak naik-turun lebih jauh, sehingga laju getar ke atas-bawah ikut bertambah. Namun gaya pemulih juga bertambah sebanding dengan simpangan.",
+      "Akibatnya waktu yang dibutuhkan untuk satu siklus tetap sama, sehingga cepat rambat rambatan ke sepanjang tali tidak berubah selama F dan μ tetap."
+     ]
+    },
+    {
+     "h": "Mengapa frekuensi tetap saat gelombang berpindah medium?",
+     "p": [
+      "Frekuensi ditentukan oleh laju getaran sumber, misalnya gerak naik-turun penggetar atau tangan yang menggoyangkan tali. Titik sambungan dua tali tidak bisa bergerak lebih sering atau lebih jarang daripada bagian yang mendorongnya.",
+      "Karena f tetap sedangkan v berubah di tali baru, panjang gelombang λ = v/f otomatis menyesuaikan diri."
+     ]
+    },
+    {
+     "h": "Mengapa ada perbedaan antara cepat rambat dan kecepatan getar?",
+     "p": [
+      "Cepat rambat v menyatakan seberapa cepat puncak gelombang berpindah secara mendatar di sepanjang tali. Nilainya tetap selama mediumnya seragam.",
+      "Kecepatan getar partikel menyatakan seberapa cepat titik tali bergerak naik-turun. Nilainya terus berubah dari nol di puncak sampai maksimum di garis setimbang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Gelombang laut memiliki jarak antar puncak 6 m dan periode 2 s. Berapa cepat rambatnya?",
+     "steps": [
+      "Gunakan rumus v = λ/T.",
+      "v = 6/2.",
+      "v = 3 m/s."
+     ],
+     "ans": "3 m/s"
+    },
+    {
+     "q": "Tali sepanjang 3 m bermassa 0,03 kg ditegangkan gaya 64 N. Berapa cepat rambat gelombang pada tali?",
+     "steps": [
+      "Hitung μ = 0,03/3 = 0,01 kg/m.",
+      "v = √(F/μ) = √(64/0,01) = √6.400.",
+      "v = 80 m/s."
+     ],
+     "ans": "80 m/s"
+    },
+    {
+     "q": "Gelombang bercepat rambat 36 m/s merambat dengan frekuensi 12 Hz. Berapa panjang gelombangnya?",
+     "steps": [
+      "Gunakan rumus λ = v/f.",
+      "λ = 36/12.",
+      "λ = 3 m."
+     ],
+     "ans": "3 m"
+    }
+   ],
+   "life": "Di pesisir Indonesia, nelayan dan penjaga pantai mengamati tinggi ombak (amplitudo) dan jarak antar gelombang (panjang gelombang) untuk memperkirakan energi gelombang yang menuju dermaga. Di bidang musik, pembuat sasando dan gitar memilih kawat berbeda ketebalan (μ) dan menyetel tegangannya (F) agar cepat rambat dan tinggi nadanya tepat."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa gelombang diam tampak tidak bergerak?",
+     "p": [
+      "Pada gelombang diam, gelombang datang dan gelombang pantul memiliki frekuensi serta amplitudo sama tetapi berlawanan arah. Di titik tertentu keduanya selalu saling meniadakan (simpul).",
+      "Di tengah antara dua simpul, keduanya saling menguatkan dengan fase yang sama sehingga terbentuk perut yang berayun naik-turun di tempat."
+     ]
+    },
+    {
+     "h": "Mengapa simpul selalu terbentuk di kedua ujung senar?",
+     "p": [
+      "Ujung senar diikat erat pada penumpu atau kayu gitar sehingga tidak bisa bergerak ke atas maupun ke bawah. Syarat batas fisik ini memaksa kedua ujung senar selalu menjadi simpul.",
+      "Oleh karena itu, panjang senar L harus memuat kelipatan bulat dari setengah panjang gelombang: L = n × ½λ."
+     ]
+    },
+    {
+     "h": "Mengapa pipa terbuka dan tertutup berbeda deret harmoniknya?",
+     "p": [
+      "Pipa terbuka memiliki perut di kedua mulutnya sehingga pola paling sederhana memuat ½λ. Kelipatan berikutnya memuat 1λ, 1½λ, sehingga muncul semua bilangan bulat (1 : 2 : 3).",
+      "Pipa tertutup memiliki satu simpul di dasar tertutup dan satu perut di mulut terbuka, sehingga nada dasar hanya memuat ¼λ. Pola berikutnya harus selalu simpul-perut, menghasilkan kelipatan ganjil (1 : 3 : 5)."
+     ]
+    },
+    {
+     "h": "Mengapa pipa tertutup menghemat setengah panjang pipa?",
+     "p": [
+      "Untuk menghasilkan frekuensi yang sama di udara sama, panjang gelombang λ harus sama. Pada pipa terbuka dibutuhkan L = ½λ, sedangkan pipa tertutup cukup L = ¼λ.",
+      "Itulah sebabnya alat tiup tertutup seperti tabung resonansi kecil dapat menghasilkan nada rendah dengan ukuran yang lebih ringkas."
+     ]
+    },
+    {
+     "h": "Mengapa suhu udara menggeser nada alat tiup?",
+     "p": [
+      "Cepat rambat bunyi di udara sedikit naik saat suhu ruangan meningkat. Karena panjang pipa logam atau bambu hampir tetap, naiknya v langsung menaikkan frekuensi f = v/(2L) atau v/(4L).",
+      "Itulah sebabnya pemain alat tiup biasanya menyetem ulang instrumennya setelah ruangan menjadi hangat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Senar panjang 0,5 m bergetar dengan cepat rambat 240 m/s. Berapa nada dasar dan nada atas pertamanya?",
+     "steps": [
+      "Nada dasar f₁ = v/(2L) = 240/(2 × 0,5) = 240 Hz.",
+      "Nada atas pertama f₂ = 2f₁ = 2 × 240.",
+      "f₁ = 240 Hz dan f₂ = 480 Hz."
+     ],
+     "ans": "240 Hz"
+    },
+    {
+     "q": "Pipa organa terbuka panjang 1,7 m di udara (v = 340 m/s). Berapa frekuensi nada dasarnya?",
+     "steps": [
+      "f₁ = v/(2L).",
+      "f₁ = 340/(2 × 1,7) = 340/3,4.",
+      "f₁ = 100 Hz."
+     ],
+     "ans": "100 Hz"
+    },
+    {
+     "q": "Pipa organa tertutup panjang 0,5 m di udara (v = 340 m/s). Berapa nada atas keduanya (n = 3)?",
+     "steps": [
+      "f₁ = 340/(4 × 0,5) = 170 Hz.",
+      "Nada atas kedua pipa tertutup adalah 5f₁ = 5 × 170.",
+      "f₅ = 850 Hz."
+     ],
+     "ans": "850 Hz"
+    }
+   ],
+   "life": "Pada suling bambu, saluang, maupun angklung di berbagai daerah Indonesia, panjang rongga tabung bambu menentukan nada dasar yang dihasilkan. Perajin mengatur panjang dan memotong tabung dengan teliti karena selisih beberapa sentimeter saja langsung menggeser tinggi nada resonansi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa bunyi melemah sangat cepat saat kita menjauh?",
+     "p": [
+      "Dari sumber di ruang terbuka, energi bunyi menyebar merata ke segala arah membentuk bola berluas 4πr². Jika jarak berlipat dua, luas bola berlipat empat.",
+      "Karena energi yang sama dibagi luas empat kali lebih besar, intensitas turun menjadi seperempat semula dan taraf intensitas turun sekitar 6 dB."
+     ]
+    },
+    {
+     "h": "Mengapa 60 dB ditambah 60 dB bukan 120 dB?",
+     "p": [
+      "Satuan desibel didefinisikan memakai logaritma basis 10 terhadap ambang dengar I₀ = 10⁻¹² W/m². Menggabungkan dua sumber identik berarti menggandakan intensitas (2I), bukan menjumlahkan angka dB.",
+      "Karena 10 log(2) ≈ 3,01, dua sumber 60 dB menghasilkan sekitar 63 dB. Untuk naik 10 dB diperlukan 10 sumber identik, bukan 2 sumber."
+     ]
+    },
+    {
+     "h": "Mengapa muka gelombang merapat di depan ambulans?",
+     "p": [
+      "Saat memancarkan puncak gelombang berikutnya, ambulans sudah bergeser lebih dekat ke muka gelombang sebelumnya yang berada di depan. Akibatnya jarak antar puncak di depan menyempit.",
+      "Sebaliknya di belakang ambulans, sumber terus menjauhi gelombang lama sehingga jarak antar muka gelombang melebar dan frekuensi yang diterima turun."
+     ]
+    },
+    {
+     "h": "Mengapa tanda pembilang dan penyebut Doppler berbeda?",
+     "p": [
+      "Pembilang (v ± v_p) menggambarkan gerak pendengar memotong muka gelombang: mendekat berarti memotong lebih sering (+), menjauh lebih jarang (−).",
+      "Penyebut (v ∓ v_s) menggambarkan perubahan panjang gelombang akibat gerak sumber: mendekat merapatkan gelombang (penyebut mengecil, −), menjauh meregangkan gelombang (penyebut membesar, +)."
+     ]
+    },
+    {
+     "h": "Mengapa rumus Doppler tidak berlaku jika sumber melebihi cepat rambat bunyi?",
+     "p": [
+      "Jika kelajuan sumber v_s menyamai atau melampaui v bunyi (supersonik), muka gelombang bertumpuk di depan membentuk kerucut gelombang kejut.",
+      "Persamaan Doppler klasik hanya berlaku saat v_s < v dan v_p < v di udara yang tenang dan seragam."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Satu klakson menghasilkan 10⁻⁴ W/m². Berapa taraf intensitasnya (I₀ = 10⁻¹² W/m²)?",
+     "steps": [
+      "TI = 10 log(I/I₀).",
+      "TI = 10 log(10⁻⁴/10⁻¹²) = 10 log(10⁸).",
+      "TI = 80 dB."
+     ],
+     "ans": "80 dB"
+    },
+    {
+     "q": "Satu alat bengkel memiliki taraf intensitas 64 dB. Berapa taraf intensitas 1.000 alat identik?",
+     "steps": [
+      "TI_n = TI₁ + 10 log(n).",
+      "TI = 64 + 10 log(1.000) = 64 + 30.",
+      "TI = 94 dB."
+     ],
+     "ans": "94 dB"
+    },
+    {
+     "q": "Sirene 510 Hz bergerak menjauh 20 m/s dari pendengar yang diam (v = 340 m/s). Berapa frekuensi yang terdengar?",
+     "steps": [
+      "Sumber menjauh: f_p = f_s × v/(v + v_s).",
+      "f_p = 510 × 340/(340 + 20) = 510 × 340/360.",
+      "f_p ≈ 481,7 Hz."
+     ],
+     "ans": "481,7 Hz"
+    }
+   ],
+   "life": "Di kota-kota Indonesia, pemahaman desibel dipakai untuk menjaga batas kebisingan di lingkungan sekolah, rumah sakit, dan permukiman dekat bengkel UMKM atau jalan raya. Efek Doppler pun kita rasakan setiap hari saat sirene ambulans atau klakson kereta api melintas di dekat palang pintu."
+  }
+ ]
+}

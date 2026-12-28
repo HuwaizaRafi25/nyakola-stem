@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa tubuh manusia dibagi menjadi sel sampai sistem organ?",
+     "p": [
+      "Tubuh manusia terlalu besar untuk mengandalkan satu jenis sel saja. Sel otot jantung khusus berkontraksi berulang kali, lalu berkumpul membentuk jaringan otot jantung.",
+      "Beberapa jaringan yang bekerja sama membentuk organ jantung. Akhirnya, jantung dan pembuluh darah bergabung menjadi sistem sirkulasi agar kebutuhan seluruh tubuh terpenuhi."
+     ]
+    },
+    {
+     "h": "Mengapa jantung punya empat ruang dan dua jalur?",
+     "p": [
+      "Pemisahan sisi kanan dan sisi kiri mencegah darah kaya oksigen bercampur dengan darah miskin oksigen. Dengan begitu, darah yang dikirim ke otak dan otot membawa kadar oksigen penuh.",
+      "Jalur pulmonal pendek hanya ke paru-paru, sedangkan jalur sistemik menjangkau ujung kepala sampai ujung kaki."
+     ]
+    },
+    {
+     "h": "Mengapa dinding ventrikel kiri jauh lebih tebal daripada ventrikel kanan?",
+     "p": [
+      "Bilik kiri harus menciptakan selisih tekanan yang jauh lebih besar untuk mendorong darah melewati ribuan cabang pembuluh ke seluruh tubuh.",
+      "Bilik kanan hanya memompa ke paru-paru yang letaknya tepat di sebelah jantung sehingga hambatannya jauh lebih rendah."
+     ]
+    },
+    {
+     "h": "Mengapa tidak semua arteri membawa darah kaya oksigen?",
+     "p": [
+      "Pengertian arteri dan vena didasarkan pada arah aliran terhadap jantung, bukan warnanya. Arteri selalu membawa darah keluar dari jantung, sedangkan vena selalu membawa darah masuk ke jantung.",
+      "Itulah sebabnya arteri pulmonalis membawa darah miskin oksigen ke paru, dan vena pulmonalis membawa darah kaya oksigen kembali ke jantung."
+     ]
+    },
+    {
+     "h": "Mengapa rumus Bernoulli ideal tidak cocok langsung untuk darah?",
+     "p": [
+      "Rumus Bernoulli ideal dari S11-04 berlaku untuk fluida tak kental tanpa gesekan di pipa kaku. Darah justru kental karena membawa sel darah dan protein.",
+      "Selain itu, pembuluh darah elastis dan terus bercabang halus sehingga sebagian energi tekanan hilang oleh hambatan gesekan. Untuk tingkat SMA, gunakan hubungan kualitatif selisih tekanan dan hambatan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Saat duduk rileks, HR = 64 denyut/menit dan SV = 75 mL/denyut. Hitung curah jantungnya dalam L/menit.",
+     "steps": [
+      "CO = HR × SV.",
+      "CO = 64 × 75 = 4.800 mL/menit.",
+      "Ubah ke liter: 4.800 / 1.000 = 4,8 L/menit."
+     ],
+     "ans": "4,8 L/menit"
+    },
+    {
+     "q": "Curah jantung seseorang 6.300 mL/menit saat HR = 90 denyut/menit. Berapa isi sekuncupnya (SV)?",
+     "steps": [
+      "SV = CO / HR.",
+      "SV = 6.300 / 90.",
+      "SV = 70 mL/denyut."
+     ],
+     "ans": "70 mL/denyut"
+    },
+    {
+     "q": "Saat bersepeda menanjak, CO mencapai 10,8 L/menit dengan SV = 90 mL/denyut. Berapa HR-nya?",
+     "steps": [
+      "Ubah CO ke mL/menit: 10,8 × 1.000 = 10.800 mL/menit.",
+      "HR = CO / SV = 10.800 / 90.",
+      "HR = 120 denyut/menit."
+     ],
+     "ans": "120 denyut/menit"
+    }
+   ],
+   "life": "Di puskesmas atau posyandu, perawat sering memeriksa denyut nadi di pergelangan tangan dan tekanan darah memakai tensimeter. Denyut nadi mencerminkan kerja jantung memompa darah elastis ke arteri, sedangkan tekanan darah memberi gambaran apakah hambatan pembuluh dan kekuatan pompa berada dalam batas aman."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa udara masuk saat diafragma turun?",
+     "p": [
+      "Udara tidak melompat masuk sendiri. Ketika otot diafragma berkontraksi dan turun mendatar, ruang rongga dada membesar sehingga tekanan udara di dalam paru turun sedikit di bawah udara luar.",
+      "Selisih tekanan itulah yang mendorong udara mengalir masuk dari hidung dan trakea sampai ke alveolus."
+     ]
+    },
+    {
+     "h": "Mengapa oksigen berpindah ke darah tanpa pompa di alveolus?",
+     "p": [
+      "Setiap gas bergerak spontan dari tempat bertekanan parsial tinggi ke rendah melalui proses difusi. Dinding alveolus dan kapiler sangat tipis sehingga jarak tempuh gas hanya sepersekian milimeter.",
+      "Selama pO₂ alveolus lebih tinggi daripada pO₂ darah kapiler, oksigen terus berdifusi masuk."
+     ]
+    },
+    {
+     "h": "Mengapa karbondioksida mudah keluar walau selisih tekanannya kecil?",
+     "p": [
+      "CO₂ dari metabolisme sel memiliki tekanan parsial lebih tinggi di kapiler paru daripada di udara alveolus, sehingga arah difusinya berlawanan dengan O₂.",
+      "Walaupun selisihnya hanya sekitar 5 mmHg, sifat kelarutan CO₂ yang tinggi dan luas total alveolus membuatnya sangat cepat berdifusi keluar."
+     ]
+    },
+    {
+     "h": "Mengapa hemoglobin jauh lebih efektif daripada plasma?",
+     "p": [
+      "Kelarutan oksigen dalam air plasma darah sangat rendah. Jika tubuh hanya mengandalkan plasma, jantung harus memompa puluhan liter darah setiap menit hanya untuk bertahan hidup.",
+      "Protein hemoglobin di dalam sel darah merah mampu mengikat sekitar 97% sampai 98% oksigen secara reversibel dan melepaskannya di jaringan yang membutuhkan."
+     ]
+    },
+    {
+     "h": "Mengapa kapasitas vital tidak sama dengan seluruh isi paru?",
+     "p": [
+      "Setelah kamu mengembuskan napas sekuat-kuatnya, masih ada udara sisa (volume residu) yang menahan dinding alveolus agar tidak kempis menempel.",
+      "Kapasitas vital hanya menjumlahkan udara yang benar-benar bisa digerakkan: volume tidal, volume cadangan inspirasi, dan volume cadangan ekspirasi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Seorang siswa memiliki VT = 420 mL, VCI = 2.680 mL, dan VCE = 1.000 mL. Berapa kapasitas vitalnya?",
+     "steps": [
+      "KV = VT + VCI + VCE.",
+      "KV = 420 + 2.680 + 1.000 = 4.100 mL.",
+      "Dalam liter: 4,1 L."
+     ],
+     "ans": "4,1 L"
+    },
+    {
+     "q": "Tekanan parsial O₂ di alveolus tercatat 96 mmHg dan di kapiler paru 38 mmHg. Berapa selisih tekanannya dan ke mana arah difusi?",
+     "steps": [
+      "ΔpO₂ = 96 − 38 = 58 mmHg.",
+      "Gas berdifusi dari tekanan parsial tinggi ke rendah.",
+      "Arah: dari alveolus menuju kapiler."
+     ],
+     "ans": "58 mmHg"
+    },
+    {
+     "q": "Volume tidal seorang pekerja saat santai 520 mL dengan frekuensi 12 napas/menit. Hitung volume udara per menitnya.",
+     "steps": [
+      "Ventilasi = VT × frekuensi napas.",
+      "520 × 12 = 6.240 mL/menit.",
+      "Dalam liter: 6,24 L/menit."
+     ],
+     "ans": "6,24 L/menit"
+    }
+   ],
+   "life": "Pendaki gunung di pegunungan tinggi Indonesia seperti Semeru atau Jayawijaya merasakan napas lebih terengah-engah karena udara tipis menurunkan tekanan parsial O₂ luar. Di kota besar, asap kendaraan dan debu juga dapat mengganggu saluran napas atau menebalkan permukaan pertukaran gas jika terhirup terus-menerus."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa tubuh perlu umpan balik negatif?",
+     "p": [
+      "Lingkungan sekitar berubah sepanjang hari: panas di lapangan, dingin saat hujan, lapar sebelum sarapan, atau kenyang sesudah makan. Umpan balik negatif selalu melawan arah perubahan agar kondisi dalam tubuh kembali ke rentang aman.",
+      "Tanpa mekanisme ini, kenaikan suhu atau glukosa darah akan terus meluncur naik tanpa kendali."
+     ]
+    },
+    {
+     "h": "Mengapa homeostasis bukan berarti angka tubuh beku?",
+     "p": [
+      "Suhu tubuh, denyut jantung, dan glukosa darah manusia tidak pernah berhenti persis di satu garis lurus. Nilai-nilai itu terus bergelombang kecil di dalam rentang sehat.",
+      "Keseimbangan yang dijaga lewat koreksi berulang disebut keseimbangan dinamis."
+     ]
+    },
+    {
+     "h": "Mengapa saraf bekerja jauh lebih cepat daripada hormon?",
+     "p": [
+      "Sinyal saraf merambat sebagai impuls listrik-kimia lewat jalur kabel serabut saraf langsung menuju otot atau kelenjar sasaran.",
+      "Sebaliknya, hormon dilepas ke dalam aliran darah sehingga harus menempuh sirkulasi terlebih dahulu sampai bertemu sel yang memiliki reseptor cocok."
+     ]
+    },
+    {
+     "h": "Mengapa tubuh tetap membutuhkan hormon walau lebih lambat?",
+     "p": [
+      "Banyak pengaturan tubuh seperti pertumbuhan, penyimpanan glukosa darah, dan penghematan air di ginjal justru butuh pengaruh yang merata ke banyak sel dan bertahan lama.",
+      "Hormon ideal untuk tugas ini karena sekali beredar di darah, efeknya berlangsung dari menit hingga jam atau hari."
+     ]
+    },
+    {
+     "h": "Mengapa ginjal dan kulit sama-sama menjadi efektor homeostasis?",
+     "p": [
+      "Saat kamu kepanasan di siang terik, kulit melepas panas lewat pelebaran pembuluh darah dan keringat. Saat tubuh kehilangan terlalu banyak air akibat berkeringat, ginjal menahan air lewat hormon ADH.",
+      "Jadi beberapa organ efektor bekerja saling melengkapi supaya suhu dan cairan tubuh tetap seimbang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Glukosa darah naik dari 82 mg/dL sebelum sarapan menjadi 138 mg/dL setengah jam sesudahnya. Berapa besar kenaikannya?",
+     "steps": [
+      "Selisih = nilai sesudah − nilai sebelum.",
+      "138 − 82 = 56 mg/dL.",
+      "Insulin akan bekerja menurunkannya kembali."
+     ],
+     "ans": "56 mg/dL"
+    },
+    {
+     "q": "Suhu tubuh seorang siswa saat upacara tercatat 38,1 °C. Bila batas atas normal latihan adalah 37,5 °C, berapa selisihnya di atas batas atas?",
+     "steps": [
+      "Selisih = 38,1 − 37,5.",
+      "= 0,6 °C.",
+      "Kulit melepas keringat untuk menurunkan suhu."
+     ],
+     "ans": "0,6 °C"
+    },
+    {
+     "q": "Sebuah refleks saraf terjadi dalam 0,2 detik, sedangkan respons hormon contoh membutuhkan 24 detik. Berapa kali lebih lama respons hormon?",
+     "steps": [
+      "Perbandingan = waktu hormon / waktu saraf.",
+      "24 / 0,2 = 120.",
+      "120 kali lebih lama."
+     ],
+     "ans": "120 kali"
+    }
+   ],
+   "life": "Saat olahraga siang di halaman sekolah atau bekerja di sawah, keringat membantu mendinginkan kulit. Karena banyak air keluar lewat keringat, rasa haus muncul dan ginjal menghemat air sehingga warna urine menjadi lebih kuning pekat. Minum air bersih yang cukup membantu mengembalikan keseimbangan cairan."
+  }
+ ]
+}

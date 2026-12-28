@@ -1,0 +1,209 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa tidak semua otomatisasi disebut AI belajar dari data?",
+     "p": [
+      "Program penghitung diskon, lampu berjadwal, dan alarm pengingat suhu bekerja berdasarkan aturan jika-maka yang ditulis tegas oleh manusia. Program itu sangat berguna, cepat, dan mudah diaudit, tetapi tidak menyimpulkan pola baru dari contoh data.",
+      "Sebaliknya, sistem belajar dari data dibutuhkan saat ragam masukan terlalu banyak untuk ditulis satu per satu sebagai daftar aturan, seperti mengenali foto daun berpenyakit atau suara percakapan sehari-hari."
+     ]
+    },
+    {
+     "h": "Mengapa akurasi saja dapat menyesatkan?",
+     "p": [
+      "Bayangkan ada 100 email dan hanya 5 yang benar-benar berbahaya. Sebuah program malas yang selalu menjawab \"Aman\" tetap memperoleh akurasi 95%, padahal tidak pernah menangkap satu pun email berbahaya.",
+      "Itulah sebabnya kita perlu memisahkan hitungan TP, TN, FP, dan FN lalu membaca presisi serta recall bersama-sama."
+     ]
+    },
+    {
+     "h": "Mengapa presisi dan recall sering tarik-menarik?",
+     "p": [
+      "Jika sebuah alarm dibuat sangat peka agar tidak ada kasus berbahaya yang terlewat, recall naik mendekati 100%, tetapi salah bunyi (FP) juga cenderung meningkat sehingga presisi turun.",
+      "Sebaliknya, bila sistem hanya berbunyi saat sangat yakin, presisi naik, namun sebagian kasus nyata bisa terlewat (FN bertambah, recall turun)."
+     ]
+    },
+    {
+     "h": "Mengapa pendekatan gabungan populer di dunia nyata?",
+     "p": [
+      "Aturan tetap unggul menjaga syarat hukum atau batas angka pasti tanpa salah tebak. Belajar dari data unggul menangani gambar, suara, atau teks bebas yang selalu berubah.",
+      "Menggabungkan keduanya menghasilkan sistem yang fleksibel sekaligus tetap mematuhi pagar aturan wajib."
+     ]
+    },
+    {
+     "h": "Mengapa batas modul ini berhenti pada evaluasi konsep?",
+     "p": [
+      "Sebelum melatih model sendiri, penting memahami dulu kapan AI perlu dipakai dan bagaimana membaca hasil pengujiannya. Langkah teknis seperti regresi, klasifikasi, pembagian data latih-uji, dan overfitting akan dipelajari khusus pada modul T12-02."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Alat pemilah jeruk manis vs masam menguji 120 buah: TP = 36, FN = 4, FP = 12, TN = 68. Hitung akurasinya.",
+     "steps": [
+      "Total buah = 36 + 4 + 12 + 68 = 120.",
+      "Akurasi = (TP + TN) / total = (36 + 68) / 120.",
+      "104 / 120 = 0,867 atau 86,7%."
+     ],
+     "ans": "86,7%"
+    },
+    {
+     "q": "Dari uji saringan pesan iklan pada ponsel diperoleh TP = 27 dan FP = 3. Berapa presisinya?",
+     "steps": [
+      "Presisi = TP / (TP + FP).",
+      "Presisi = 27 / (27 + 3) = 27 / 30.",
+      "0,90 atau 90%."
+     ],
+     "ans": "90%"
+    },
+    {
+     "q": "Alat deteksi kebocoran pipa air mencatat TP = 16 dan FN = 4. Berapa recall-nya?",
+     "steps": [
+      "Recall = TP / (TP + FN).",
+      "Recall = 16 / (16 + 4) = 16 / 20.",
+      "0,80 atau 80%."
+     ],
+     "ans": "80%"
+    }
+   ],
+   "life": "Di toko daring dan koperasi digital Indonesia, pemilahan ulasan spam atau verifikasi transaksi memakai pendekatan gabungan: syarat nominal batas dan daftar blokir ditangani aturan tetap, sedangkan pola kalimat penipuan baru dikenali dari contoh data."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa peta dimodelkan sebagai graf?",
+     "p": [
+      "Jalan raya penuh lekukan dan lampu lalu lintas. Dengan memodelkannya sebagai titik simpang (simpul) dan ruas jalan berbobot (sisi), komputer dapat membandingkan pilihan jalur secara sistematis tanpa bingung melihat detail gambar peta.",
+      "Bobot ruas dapat berupa jarak dalam meter, waktu tempuh dalam menit, atau biaya bahan bakar sesuai tujuan penggunanya."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah langkah sedikit belum tentu paling hemat?",
+     "p": [
+      "Pencarian melebar (BFS) menganggap semua ruas jalan sama beratnya. Padahal di kota besar, dua ruas jalan raya utama bisa lebih lambat daripada empat ruas jalan kampung yang lancar.",
+      "Itulah mengapa algoritma berbobot wajib menambahkan biaya langkah nyata g(n) pada tiap pilihan."
+     ]
+    },
+    {
+     "h": "Mengapa A* menggabungkan g(n) dan h(n)?",
+     "p": [
+      "Jika hanya memakai g(n), agen akan menyebar ke segala arah sama kuat seperti gelombang (Dijkstra). Jika hanya memakai h(n), agen bisa gegabah memilih arah yang tampak dekat tetapi ternyata berbiaya mahal di awal.",
+      "Penjumlahan f(n) = g(n) + h(n) menyeimbangkan biaya yang sudah pasti dibayar dengan arah perkiraan menuju tujuan."
+     ]
+    },
+    {
+     "h": "Mengapa heuristik tidak boleh melebih-lebihkan?",
+     "p": [
+      "Bila perkiraan sisa jarak h(n) dibuat lebih besar daripada biaya nyata tersisa, jalur yang sebenarnya termurah bisa terlihat terlalu mahal lalu diabaikan lebih awal.",
+      "Jarak garis lurus di peta selalu lebih pendek atau sama dengan panjang jalan darat, sehingga menjadi contoh heuristik aman (admissible)."
+     ]
+    },
+    {
+     "h": "Mengapa daftar sudah dikunjungi mencegah putaran?",
+     "p": [
+      "Dalam kota terdapat banyak jalan melingkar. Tanpa catatan simpang yang sudah selesai diperiksa, agen dapat mengira rute memutar itu kandidat baru dan mengulang pemeriksaan tanpa henti."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dari pos sekolah menuju stasiun, simpang A punya g = 7 dan h = 8, sedangkan simpang B punya g = 10 dan h = 3. Mana yang dipilih A*?",
+     "steps": [
+      "f(A) = 7 + 8 = 15.",
+      "f(B) = 10 + 3 = 13.",
+      "Karena 13 < 15, pilih simpang B."
+     ],
+     "ans": "Simpang B (f = 13)"
+    },
+    {
+     "q": "Kurir menempuh biaya g(J) = 9 ke simpang J, lalu melewati ruas berbiaya 4 menuju K yang memiliki h(K) = 5. Hitung f(K).",
+     "steps": [
+      "g(K) = g(J) + 4 = 9 + 4 = 13.",
+      "f(K) = g(K) + h(K) = 13 + 5.",
+      "f(K) = 18."
+     ],
+     "ans": "18"
+    },
+    {
+     "q": "Jarak nyata terpendek dari simpang M ke tujuan adalah 14 km. Tentukan apakah heuristik h(M) = 12 km aman dipakai.",
+     "steps": [
+      "Syarat aman: 0 <= h(M) <= biaya nyata tersisa.",
+      "12 km <= 14 km bernilai benar.",
+      "Ya, heuristik 12 km aman (admissible)."
+     ],
+     "ans": "Ya, aman (12 <= 14)"
+    }
+   ],
+   "life": "Aplikasi peta digital dan layanan antar makanan di kota-kota Indonesia memodelkan jalan sebagai graf berbobot waktu tempuh nyata. Itu sebabnya kamu kadang diarahkan melewati beberapa belokan kecil yang lancar alih-alih satu jalan lurus yang sedang macet."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa bias bisa muncul tanpa niat buruk?",
+     "p": [
+      "Pengembang jarang sengaja merugikan suatu kelompok. Namun jika 85% data contoh berasal dari satu wilayah atau satu kondisi pencahayaan saja, sistem wajar mengenali kelompok mayoritas jauh lebih baik dibanding kelompok minoritas.",
+      "Karena itu, audit keberagaman data harus dilakukan sebelum sistem dipasang luas."
+     ]
+    },
+    {
+     "h": "Mengapa FPR dan FNR dihitung terpisah per kelompok?",
+     "p": [
+      "Satu kelompok mungkin hanya berjumlah 20 orang sementara kelompok lain 200 orang. Membandingkan angka cacah mentah tidak adil karena 5 kesalahan pada 20 orang (25%) jauh lebih berat dampaknya dibanding 5 kesalahan pada 200 orang (2,5%).",
+      "Menghitung proporsi FPR dan FNR secara terpisah membuat ketimpangan langsung tampak jelas."
+     ]
+    },
+    {
+     "h": "Mengapa AI generatif tetap bisa berhalusinasi?",
+     "p": [
+      "Model bahasa besar dilatih untuk melanjutkan kata yang terdengar masuk akal berdasarkan pola teks. Ia tidak selalu memiliki cek fakta langsung ke sumber resmi.",
+      "Akibatnya, ia dapat merangkai kutipan buku, angka statistik, atau nomor aturan yang terdengar meyakinkan padahal fiktif."
+     ]
+    },
+    {
+     "h": "Mengapa data pribadi wajib dilindungi?",
+     "p": [
+      "Rapor siswa, rekam medis, foto wajah, dan rekaman suara adalah informasi sensitif. Sekali terunggah ke layanan publik tanpa kendali, data tersebut sulit ditarik kembali dan berisiko disalahgunakan.",
+      "Minimasi data, penyamaran identitas, dan izin jelas menjadi syarat dasar sebelum memakai alat AI."
+     ]
+    },
+    {
+     "h": "Mengapa tanggung jawab akhir tetap di tangan manusia?",
+     "p": [
+      "Perangkat lunak tidak memiliki kesadaran moral, rasa empati, maupun kedudukan hukum untuk diminta pertanggungjawaban. Bila hasil AI merugikan warga, lembaga dan pengambil keputusan manusia tetap memikul akibatnya.",
+      "Prinsip pengawas manusia (human-in-the-loop) menjaga agar AI tetap menjadi alat bantu, bukan pengganti nurani dan keahlian profesional."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Audit Kelompok A mencatat FP = 6 dari 60 sampel negatif, dan Kelompok B mencatat FP = 8 dari 40 sampel negatif. Hitung selisih FPR-nya.",
+     "steps": [
+      "FPR A = 6 / 60 = 10%.",
+      "FPR B = 8 / 40 = 20%.",
+      "Selisih = |20% - 10%| = 10 poin persen."
+     ],
+     "ans": "10 poin persen"
+    },
+    {
+     "q": "Pada kelompok penerima layanan, tercatat TP = 38 dan FN = 2. Berapa tingkat salah negatif (FNR)?",
+     "steps": [
+      "FNR = FN / (FN + TP).",
+      "FNR = 2 / (2 + 38) = 2 / 40.",
+      "0,05 atau 5%."
+     ],
+     "ans": "5%"
+    },
+    {
+     "q": "Audit sistem berdampak rendah menghasilkan FPR A = 12% dan FPR B = 26% (batas adil <= 10 poin persen). Apa putusan auditnya?",
+     "steps": [
+      "Selisih = |26% - 12%| = 14 poin persen.",
+      "14 poin persen > 10 poin persen.",
+      "Putusan: Perlu perbaikan data."
+     ],
+     "ans": "Perlu perbaikan data"
+    }
+   ],
+   "life": "Di sekolah dan instansi publik Indonesia, penggunaan AI untuk membantu merangkum laporan atau menyeleksi berkas selalu membutuhkan verifikasi guru atau petugas. Nilai rapor, bantuan sosial, dan keputusan kesehatan tidak boleh diserahkan penuh ke sistem otomatis tanpa hak sanggah manusia."
+  }
+ ]
+}

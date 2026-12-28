@@ -1,0 +1,1632 @@
+{
+ "module": "T12-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Lama sinyal dan putaran",
+   "q": "Putaran utama hanya dapat melihat perubahan sinyal saat program berada di baris pemeriksaan pin sinyal tersebut.",
+   "a": "B",
+   "e": "Karena perintah berjalan berurutan, sinyal yang datang dan hilang di antara dua baris pemeriksaan tidak terlihat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Lama sinyal dan putaran",
+   "q": "Papan utama menyelesaikan satu putaran setiap 45 ms. Sinyal pintu terbuka bertahan 60 ms. Apa kesimpulannya?",
+   "o": [
+    [
+     "Sinyal pasti terlewat karena lebih dari 45 ms",
+     "Sinyal yang lebih lama daripada satu putaran justru pasti melewati satu titik pemeriksaan."
+    ],
+    [
+     "Sinyal pasti terlihat minimal satu kali",
+     ""
+    ],
+    [
+     "Sinyal hanya terlihat jika mulai pada awal putaran",
+     "Karena lama 60 ms lebih panjang dari 45 ms, titik pemeriksaan pasti jatuh di dalam selangnya."
+    ],
+    [
+     "Sinyal membutuhkan rangkaian khusus agar terbaca",
+     "Sinyal sepanjang 60 ms sangat mudah dibaca oleh putaran utama 45 ms."
+    ]
+   ],
+   "a": "B",
+   "e": "Aturan tangkap pasti: lama sinyal ≥ lama satu putaran (60 ms ≥ 45 ms)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Lama sinyal dan putaran",
+   "q": "Putaran utama alat membutuhkan paling lama 35 ms. Berapa batas tanggapan terlama dalam ms menurut kesepakatan dua putaran?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 ms"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "Tanggapan terlama = 2 × 35 = 70 ms."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Lama sinyal dan putaran",
+   "q": "Sebuah pompa harus ditanggapi paling lambat 180 ms setelah tombol ditekan. Berapa lama satu putaran utama paling besar agar aturan dua putaran terpenuhi?",
+   "o": [
+    [
+     "180 ms",
+     "Jika satu putaran 180 ms, tanggapan terlama menjadi 360 ms, melewati batas 180 ms."
+    ],
+    [
+     "360 ms",
+     "Angka 180 justru dikali dua, bukan dibagi dua."
+    ],
+    [
+     "90 ms",
+     ""
+    ],
+    [
+     "45 ms",
+     "Angka 180 dibagi empat, padahal aturan tanggapan terlama adalah dua putaran."
+    ]
+   ],
+   "a": "C",
+   "e": "Lama putaran maksimal = 180 / 2 = 90 ms."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Lama sinyal dan putaran",
+   "q": "Alat pemantau ruang kelas memiliki putaran utama 50 ms (batas tanggap terlama 100 ms). Pilih semua sinyal yang cukup diperiksa di putaran utama.",
+   "o": [
+    [
+     "Lama 200 ms, batas tanggap 40 ms.",
+     "Batas tanggap 40 ms lebih cepat dari dua putaran (100 ms)."
+    ],
+    [
+     "Lama 55 ms, batas tanggap 100 ms.",
+     ""
+    ],
+    [
+     "Lama 10 ms, batas tanggap 20 ms.",
+     "Baik lama sinyal maupun batas tanggapnya terlalu singkat untuk putaran 50 ms."
+    ],
+    [
+     "Lama 120 ms, batas tanggap 250 ms.",
+     ""
+    ],
+    [
+     "Lama 20 ms, batas tanggap 300 ms.",
+     "Lama sinyal 20 ms lebih pendek dari 50 ms sehingga bisa terlewat."
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Putaran utama cukup bila lama ≥ 50 ms dan batas tanggap ≥ 100 ms."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kapan memakai interupsi",
+   "q": "Semua kejadian yang dianggap penting bagi pengguna wajib memakai interupsi, sekalipun sinyalnya sangat lama dan boleh ditanggapi lambat.",
+   "a": "S",
+   "e": "Pemilihan interupsi ditentukan oleh lama sinyal dan batas tanggapan, bukan sekadar label penting."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kapan memakai interupsi",
+   "q": "Putaran utama 100 ms dan interupsi menanggapi dalam 0,1 ms (tangkap ≥ 0,1 ms). Sinyal bertahan 5 ms dengan batas tanggap 500 ms. Jawab dengan 1 bila perlu interupsi, atau 0 bila cukup putaran utama.",
+   "a": {
+    "accepted": [
+     "1",
+     "interupsi",
+     "pakai interupsi"
+    ],
+    "numeric": 1,
+    "tolerance": 0.01
+   },
+   "e": "Lama sinyal 5 ms < 100 ms sehingga putaran utama bisa melewatkannya; 5 ms ≥ 0,1 ms dan 500 ms ≥ 0,1 ms maka pakai interupsi (1)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kapan memakai interupsi",
+   "q": "Putaran utama 60 ms. Interupsi menangkap ≥ 0,1 ms dan menanggapi ≤ 0,1 ms. Sinyal pulsa pengukur aliran bertahan 0,04 ms dan boleh ditanggapi 200 ms. Apa pilihan yang tepat?",
+   "o": [
+    [
+     "Periksa di putaran utama",
+     "Lama 0,04 ms jauh lebih singkat dari putaran 60 ms."
+    ],
+    [
+     "Pakai interupsi",
+     "Lama 0,04 ms di bawah batas tangkap interupsi (0,1 ms)."
+    ],
+    [
+     "Kurangi delay sedikit menjadi 50 ms",
+     "Pulsa 0,04 ms tetap jauh di bawah 50 ms."
+    ],
+    [
+     "Perlu rangkaian khusus",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena lama pulsa 0,04 ms < 0,1 ms, interupsi pun bisa melewatkannya sehingga butuh rangkaian khusus seperti pencacah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kapan memakai interupsi",
+   "q": "Empat sinyal masuk ke papan (putaran 40 ms, interupsi 0,1 ms): A (90 ms; 100 ms), B (10 ms; 100 ms), C (500 ms; 50 ms), D (0,03 ms; 50 ms). Sinyal mana saja yang memakai interupsi?",
+   "o": [
+    [
+     "B dan C",
+     ""
+    ],
+    [
+     "A dan B",
+     "Sinyal A memenuhi lama ≥ 40 ms dan tanggap ≥ 80 ms sehingga cukup di putaran utama."
+    ],
+    [
+     "C dan D",
+     "Sinyal D terlalu singkat (0,03 ms < 0,1 ms) sehingga butuh rangkaian khusus."
+    ],
+    [
+     "Hanya B",
+     "Sinyal C menuntut tanggap 50 ms (< 80 ms) sehingga juga wajib interupsi."
+    ]
+   ],
+   "a": "A",
+   "e": "B (lama 10 < 40) dan C (tanggap 50 < 80) sama-sama masih dalam kemampuan interupsi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Kapan memakai interupsi",
+   "q": "Seorang siswa berkata, \"Sensor kebakaran sangat penting, jadi untuk uji coba tombol alarm yang ditekan selama 500 ms dan boleh ditanggapi 1 detik pada papan berputaran 50 ms, kita tetap wajib memakai interupsi.\" Jelaskan apakah pendapat itu tepat secara waktu nyata.",
+   "a": {
+    "model_answer": "Secara waktu nyata, putaran utama 50 ms pasti menangkap tekanan 500 ms (500 ≥ 50) dan menanggapinya maksimal dalam 100 ms (≤ 1.000 ms). Jadi secara aturan waktu, putaran utama sudah cukup. Interupsi ditentukan oleh lama sinyal dan batas tanggapan, bukan tingkat pentingnya, walaupun pada sistem keselamatan nyata perlu diperhatikan agar tidak ada tugas pemblokir di putaran utama.",
+    "rubric": [
+     "Membandingkan lama tekanan 500 ms dengan putaran 50 ms.",
+     "Menghitung tanggapan terlama putaran 100 ms dan membandingkan dengan 1.000 ms.",
+     "Menjelaskan bahwa pemilihan interupsi ditentukan oleh waktu, bukan pentingnya.",
+     "Menyebut bahwa putaran utama harus bebas dari jeda pemblokir agar syarat tetap berlaku."
+    ]
+   },
+   "e": "Penting tidak selalu berarti butuh interupsi; periksa syarat waktunya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Penangan interupsi yang pendek",
+   "q": "Apa isi terbaik untuk sebuah penangan interupsi tombol pada sistem tertanam?",
+   "o": [
+    [
+     "Menampilkan tulisan panjang di layar LCD sampai selesai",
+     "Komunikasi layar lambat dan bisa menahan seluruh program."
+    ],
+    [
+     "Menunggu tombol dilepas dengan perulangan while panjang",
+     "Menunggu di dalam interupsi membekukan tugas lain selama tombol ditekan."
+    ],
+    [
+     "Mencatat tanda kejadian lalu segera kembali ke putaran utama",
+     ""
+    ],
+    [
+     "Mengirim seluruh riwayat data melalui pemancar radio",
+     "Pengiriman radio memakan detik sehingga melumpuhkan sistem waktu nyata."
+    ]
+   ],
+   "a": "C",
+   "e": "Penangan interupsi dibuat sependek mungkin: cukup ubah tanda atau penghitung lalu kembali."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Penangan interupsi yang pendek",
+   "q": "Setiap kali interupsi pulsa datang, penangan interupsi hanya membutuhkan 0,02 ms. Jika dalam 1 ms terjadi 10 interupsi, berapa total waktu prosesor (dalam ms) yang tersita untuk interupsi?",
+   "a": {
+    "accepted": [
+     "0,2",
+     "0.2",
+     "0,2 ms",
+     "0.2 ms"
+    ],
+    "numeric": 0.2,
+    "tolerance": 0.01
+   },
+   "e": "Total waktu = 10 × 0,02 = 0,2 ms (20% waktu prosesor)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penangan interupsi yang pendek",
+   "q": "Sebuah penangan interupsi memakan 0,08 ms sekali jalan. Jika sinyal pengganggu memicu 8.000 interupsi per detik, berapa persen waktu prosesor tersita?",
+   "o": [
+    [
+     "6,4%",
+     "Pembagi satuan milidetik meleset sepuluh kali (0,08 ms = 0,00008 s)."
+    ],
+    [
+     "64%",
+     ""
+    ],
+    [
+     "100%",
+     "Waktu 8.000 × 0,08 = 640 ms dari 1.000 ms, bukan seluruh detik."
+    ],
+    [
+     "80%",
+     "Waktu per interupsi dihitung 0,1 ms bukan 0,08 ms."
+    ]
+   ],
+   "a": "B",
+   "e": "8.000 × 0,08 ms = 640 ms per 1.000 ms = 64%."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penangan interupsi yang pendek",
+   "q": "Pilih semua aturan aman saat menulis penangan interupsi pada Arduino.",
+   "o": [
+    [
+     "Tandai variabel yang dibagi ke putaran utama dengan volatile.",
+     ""
+    ],
+    [
+     "Gunakan delay(200) untuk menghindari pantulan tombol.",
+     "Fungsi delay() tidak bekerja di dalam penangan interupsi pada Arduino."
+    ],
+    [
+     "Kirim paket data besar melalui jaringan di dalam interupsi.",
+     "Operasi lambat di interupsi menghambat tugas lain dan pewaktu."
+    ],
+    [
+     "Jaga agar isi fungsi sangat singkat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Pada Arduino, penangan interupsi harus pendek, tanpa delay(), dan variabel bersama wajib bertanda volatile."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penangan interupsi yang pendek",
+   "q": "Sebuah program sekolah menulis fungsi interupsi yang berisi `delay(1500);`, membaca sensor suhu lambat, lalu mengirim pesan panjang ke layar. Penulisnya berkata, \"Supaya begitu tombol ditekan, semua langsung selesai di sana.\" Nilailah program itu dan jelaskan perbaikannya.",
+   "a": {
+    "model_answer": "Rancangan itu keliru. Pada Arduino, delay() tidak bekerja di dalam penangan interupsi karena bergantung pada pewaktu yang terhenti sementara. Menjalankan pembacaan lambat dan pengiriman layar di dalam interupsi juga menahan putaran utama dan mengganggu sinyal lain. Perbaikannya: di dalam penangan interupsi cukup setel tanda bertanda `volatile` (misalnya `adaTekanan = true`), lalu pindahkan pembacaan sensor, jeda, dan tampilan ke putaran utama.",
+    "rubric": [
+     "Menilai program keliru karena penangan interupsi terlalu panjang dan memblokir.",
+     "Menyebut bahwa delay() tidak bekerja di dalam penangan interupsi Arduino.",
+     "Mengusulkan penandaan variabel bersama dengan volatile.",
+     "Memindahkan tugas lambat (sensor dan layar) ke putaran utama."
+    ]
+   },
+   "e": "Catat tanda secepatnya di interupsi; kerjakan tugas panjang di putaran utama."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Membaca garis waktu",
+   "q": "Sebuah garis waktu menunjukkan pemeriksaan putaran utama setiap 100 ms (0, 100, 200, 300 ms). Pilih semua pulsa yang pasti tertangkap.",
+   "o": [
+    [
+     "Pulsa dari 20 ms sampai 60 ms.",
+     "Pulsa selesai sebelum titik pemeriksaan 100 ms."
+    ],
+    [
+     "Pulsa dari 190 ms sampai 210 ms.",
+     ""
+    ],
+    [
+     "Pulsa dari 80 ms sampai 120 ms.",
+     ""
+    ],
+    [
+     "Pulsa dari 120 ms sampai 180 ms.",
+     "Pulsa berada seluruhnya di antara pemeriksaan 100 ms dan 200 ms."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Pulsa tertangkap bila melewati minimal satu titik pemeriksaan (80–120 melewati 100; 190–210 melewati 200)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca garis waktu",
+   "q": "Putaran utama memeriksa tombol tepat pada t = 0, 120, 240, 360, dan 480 ms. Jika pulsa datang dari 220 ms sampai 390 ms, berapa titik pemeriksaan yang melihat pulsa tersebut?",
+   "a": {
+    "accepted": [
+     "2",
+     "2 titik"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Titik 240 ms dan 360 ms berada di dalam selang 220–390 ms, jadi 2 titik."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca garis waktu",
+   "q": "Pemeriksaan terjadi setiap 150 ms mulai t = 0. Satu pulsa datang dari t = 40 ms sampai t = 130 ms. Berapa lama celah antara berakhirnya pulsa dan pemeriksaan berikutnya?",
+   "o": [
+    [
+     "20 ms",
+     ""
+    ],
+    [
+     "40 ms",
+     "Itu jarak dari awal pulsa ke pemeriksaan sebelumnya di t = 0."
+    ],
+    [
+     "90 ms",
+     "Angka 90 ms adalah lama pulsa (130 − 40), bukan jarak ke titik pemeriksaan."
+    ],
+    [
+     "110 ms",
+     "Jarak dihitung dari awal pulsa ke t = 150 (150 − 40 = 110), bukan akhir pulsa."
+    ]
+   ],
+   "a": "A",
+   "e": "Pemeriksaan berikutnya di t = 150 ms; selisih dari akhir pulsa = 150 − 130 = 20 ms."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca garis waktu",
+   "q": "Data garis waktu tiga kejadian (pemeriksaan tiap 80 ms: 0, 80, 160, 240 ms): E1 (10–60 ms), E2 (150–170 ms), E3 (190–220 ms). Jika memakai putaran utama, mana yang terlihat?",
+   "o": [
+    [
+     "E1 dan E2",
+     "E1 berakhir di 60 ms sebelum pemeriksaan 80 ms."
+    ],
+    [
+     "E2 dan E3",
+     "E3 seluruhnya berada di antara 160 ms dan 240 ms."
+    ],
+    [
+     "Tidak ada satu pun",
+     "E2 masih aktif tepat pada titik pemeriksaan 160 ms."
+    ],
+    [
+     "Hanya E2",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Hanya E2 yang melintasi titik pemeriksaan (t = 160 ms)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca garis waktu",
+   "q": "Pada garis waktu dengan pemeriksaan tiap 200 ms, sebuah pulsa berdurasi 100 ms mustahil pernah tertangkap oleh putaran utama.",
+   "a": "S",
+   "e": "Pulsa 100 ms tidak dijamin tertangkap, tetapi tetap BISA tertangkap bila kebetulan melintasi titik pemeriksaan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca garis waktu",
+   "q": "Garis waktu menunjukkan sinyal motor datang tiap 12 ms dengan lama 2 ms. Putaran utama butuh 30 ms. Seorang siswa mengklaim \"tambahkan satu pemeriksaan kedua di tengah putaran (tiap 15 ms) maka pasti semua pulsa motor tertangkap\". Penilaian tepat?",
+   "o": [
+    [
+     "Tepat, karena dua pemeriksaan dalam 30 ms menggandakan peluang menjadi 100%",
+     "Selama lama pulsa 2 ms masih jauh di bawah selang 15 ms, pulsa tetap bisa lewat di celahnya."
+    ],
+    [
+     "Keliru, pemeriksaan seharusnya dibuat makin jarang menjadi 60 ms",
+     "Pemeriksaan lebih jarang justru lebih banyak melewatkan pulsa."
+    ],
+    [
+     "Keliru, pemeriksaan tiap 15 ms tetap bisa melewatkan pulsa 2 ms yang datang tiap 12 ms",
+     ""
+    ],
+    [
+     "Tepat, asalkan tombol memakai tegangan lebih tinggi",
+     "Tegangan tidak mengubah ketepatan waktu sampling."
+    ]
+   ],
+   "a": "C",
+   "e": "Agar pasti tertangkap dengan polling, selang antar pemeriksaan harus ≤ 2 ms, jauh lebih rapat daripada 15 ms."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menata tugas alat dengan dua batas",
+   "q": "Sebuah papan bertugas membaca tiga hal (putaran utama 30 ms, tanggap terlama 60 ms; interupsi tangkap ≥ 0,1 ms, tanggap ≤ 0,1 ms). Pilih semua penetapan yang tepat dan paling sederhana.",
+   "o": [
+    [
+     "Tachometer roda (lama 2 ms, batas tanggap 10 ms) memakai putaran utama.",
+     "Lama 2 ms lebih singkat dari putaran 30 ms sehingga bisa terlewat."
+    ],
+    [
+     "Pulsa optik cepat (lama 0,05 ms, batas tanggap 100 ms) memakai rangkaian khusus.",
+     ""
+    ],
+    [
+     "Sakelar lampu (lama 250 ms, batas tanggap 300 ms) memakai putaran utama.",
+     ""
+    ],
+    [
+     "Sakelar lampu (lama 250 ms, batas tanggap 300 ms) memakai rangkaian khusus.",
+     "Sinyal lambat 250 ms tidak membutuhkan perangkat keras khusus."
+    ],
+    [
+     "Tachometer roda (lama 2 ms, batas tanggap 10 ms) memakai interupsi.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Gunakan cara paling sederhana yang tetap memenuhi batas lama sinyal dan batas tanggap."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menata tugas alat dengan dua batas",
+   "q": "Tim sekolah membangun penghitung sepeda lewat gerbang (putaran utama 40 ms, tanggap 80 ms; interupsi 0,1 ms). Sinyal sensor bertahan 0,05 ms, dan angka di layar cukup diperbarui tiap 500 ms. Satu anggota mengusulkan memakai interupsi saja karena \"layarnya santai\". Penilaian yang tepat?",
+   "o": [
+    [
+     "Tepat, karena batas tanggap layar 500 ms jauh lebih longgar dari 0,1 ms",
+     "Batas tanggap yang longgar tidak mencegah pulsa singkat 0,05 ms terlewat oleh interupsi."
+    ],
+    [
+     "Keliru, seharusnya cukup memakai putaran utama 40 ms",
+     "Pulsa 0,05 ms bahkan 800 kali lebih singkat daripada putaran utama 40 ms."
+    ],
+    [
+     "Tepat, asalkan kata kunci volatile ditambahkan pada layar",
+     "Kata kunci volatile tidak mengubah batas kecepatan tangkap perangkat keras."
+    ],
+    [
+     "Keliru, pulsa 0,05 ms butuh rangkaian khusus seperti pencacah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Lama sinyal menentukan apakah pulsa terlihat (0,05 ms < 0,1 ms). Gunakan rangkaian pencacah khusus lalu baca nilainya tiap 500 ms dari putaran utama."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menata tugas alat dengan dua batas",
+   "q": "Rancang pembagian tugas untuk papan pengering gabah sekolah (putaran utama 40 ms, tanggap 80 ms; interupsi 0,1 ms): (a) sensor suhu dibaca tiap 2 s (sinyal stabil, tanggap 1.000 ms), (b) tombol henti darurat mekanis (lama 150 ms, tanggap 20 ms), (c) pulsa kipas cepat (lama 0,02 ms, tanggap 500 ms), (d) lampu layar (perbarui tiap 500 ms). Jelaskan alasan tiap pilihan.",
+   "a": {
+    "model_answer": "Pembagian paling sederhana: (a) sensor suhu di putaran utama karena sinyal stabil dan tanggap 1.000 ms ≥ 80 ms; (b) tombol henti darurat di interupsi karena batas tanggap 20 ms < 80 ms (namun penangannya pendek, cukup pasang tanda henti volatile); (c) pulsa kipas di rangkaian khusus (pencacah) karena lama 0,02 ms < 0,1 ms; (d) lampu layar di putaran utama karena pembaruan 500 ms ≥ 80 ms. Pastikan tidak ada delay panjang di putaran utama.",
+    "rubric": [
+     "Menugaskan sensor suhu dan layar ke putaran utama dengan alasan waktu.",
+     "Menugaskan tombol henti darurat ke interupsi karena batas tanggap 20 ms < 80 ms.",
+     "Menugaskan pulsa kipas ke rangkaian khusus karena lama 0,02 ms < 0,1 ms.",
+     "Menyebut cara menjaga interupsi pendek (tanda volatile) atau putaran utama bebas hambatan."
+    ]
+   },
+   "e": "Pilih cara paling sederhana yang memenuhi dua batas waktu pada tiap tugas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Arus rata-rata",
+   "q": "Arus rata-rata alat bertenaga baterai dihitung dengan menjumlahkan muatan (arus × waktu) seluruh kegiatan dalam satu selang lalu membaginya dengan lama selang.",
+   "a": "B",
+   "e": "Pendekatan rata-rata berbobot menggabungkan mengukur, mengirim, dan tidur dalam satu satuan waktu yang sama."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Arus rata-rata",
+   "q": "Sebuah alat berada dalam mode tidur selama 594 detik dan aktif mengirim selama 6 detik dalam satu selang 10 menit. Bagian mana yang paling lama memakan waktu?",
+   "o": [
+    [
+     "Mode tidur (99% waktu)",
+     ""
+    ],
+    [
+     "Pengiriman radio",
+     "Pengiriman hanya 6 detik dari 600 detik, yaitu 1% waktu."
+    ],
+    [
+     "Keduanya sama lama",
+     "594 detik jauh lebih panjang daripada 6 detik."
+    ],
+    [
+     "Pengukuran sensor",
+     "Soal tidak menyebut kegiatan mengukur; hanya tidur dan kirim."
+    ]
+   ],
+   "a": "A",
+   "e": "594 / 600 = 0,99 atau 99% waktu dihabiskan dalam mode tidur."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Arus rata-rata",
+   "q": "Alat tidur 0,02 mA. Tiap 100 s ia bekerja 4 s pada 25 mA (angka latihan). Berapa arus rata-ratanya dalam mA dengan pendekatan modul?",
+   "a": {
+    "accepted": [
+     "1,02",
+     "1.02",
+     "1,02 mA",
+     "1.02 mA"
+    ],
+    "numeric": 1.02,
+    "tolerance": 0.01
+   },
+   "e": "Muatan aktif = 4 × 25 = 100 mA·s. Arus rata-rata = 0,02 + 100/100 = 1,02 mA."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Arus rata-rata",
+   "q": "Alat tidur 0,05 mA. Tiap 5 menit (300 s), sensor menyala 3 s pada 10 mA dan pemancar menyala 2 s pada 90 mA (angka latihan). Berapa arus rata-rata totalnya?",
+   "o": [
+    [
+     "0,70 mA",
+     "Arus tidur 0,05 mA lupa ditambahkan."
+    ],
+    [
+     "0,65 mA",
+     "Muatan ukur 30 mA·s lupa dijumlahkan (hanya 0,05 + 180/300)."
+    ],
+    [
+     "4,25 mA",
+     "Muatan aktif 210 mA·s dibagi 50 s, bukan 300 s."
+    ],
+    [
+     "0,75 mA",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Muatan aktif = (3 × 10) + (2 × 90) = 210 mA·s. Arus = 0,05 + 210/300 = 0,05 + 0,70 = 0,75 mA."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Arus rata-rata",
+   "q": "Data dua kegiatan per selang 600 s (angka latihan): tidur 0,05 mA; ukur 2 s @ 10 mA (= 20 mA·s); kirim 4 s @ 110 mA (= 440 mA·s). Pilih semua pernyataan benar.",
+   "o": [
+    [
+     "Pengukuran menyumbang lebih dari setengah konsumsi daya.",
+     "Pengukuran hanya 20 mA·s dari total 460 mA·s aktif (di bawah 5%)."
+    ],
+    [
+     "Memangkas waktu kirim menjadi setengahnya menghemat lebih banyak daya daripada memangkas waktu ukur menjadi setengahnya.",
+     ""
+    ],
+    [
+     "Beban rata-rata pengiriman jauh lebih besar daripada pengukuran.",
+     ""
+    ],
+    [
+     "Total arus rata-rata pendekatan sekitar 0,82 mA.",
+     ""
+    ],
+    [
+     "Arus tidur menyumbang lebih besar daripada pengiriman.",
+     "Tidur 0,05 mA, sedangkan pengiriman menyumbang 440/600 ≈ 0,73 mA."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Rata-rata kirim 440/600 ≈ 0,73 mA, ukur 20/600 ≈ 0,03 mA, tidur 0,05 mA; total ≈ 0,82 mA."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Umur baterai",
+   "q": "Untuk rancangan lapangan yang aman, seluruh 100% angka kapasitas pada label baterai selalu dapat dipakai penuh.",
+   "a": "S",
+   "e": "Faktor suhu, usia, dan batas tegangan kerja mengurangi kapasitas terpakai; modul ini memakai kesepakatan latihan 80%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Umur baterai",
+   "q": "Baterai 3.000 mAh memiliki kapasitas terpakai 80%. Jika arus rata-rata alat 0,4 mA (angka latihan), berapa perkiraan umurnya dalam hari?",
+   "a": {
+    "accepted": [
+     "250",
+     "250 hari"
+    ],
+    "numeric": 250,
+    "tolerance": 0.01
+   },
+   "e": "Kapasitas terpakai = 0,8 × 3.000 = 2.400 mAh. Umur = 2.400 / 0,4 = 6.000 jam = 250 hari."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Umur baterai",
+   "q": "Baterai 1.000 mAh (kapasitas terpakai 80%) memberi arus rata-rata 0,2 mA. Berapa hari alat bertahan?",
+   "o": [
+    [
+     "208 hari",
+     "Kapasitas label 1.000 mAh dipakai langsung tanpa dikali 80%."
+    ],
+    [
+     "167 hari",
+     ""
+    ],
+    [
+     "4.000 hari",
+     "Angka 4.000 masih dalam jam, belum dibagi 24 jam per hari."
+    ],
+    [
+     "83 hari",
+     "Baterai dihitung separuh dari 167 hari (hanya memakai 40% kapasitas)."
+    ]
+   ],
+   "a": "B",
+   "e": "Terpakai = 800 mAh. Jam = 800 / 0,2 = 4.000 jam. Hari = 4.000 / 24 ≈ 166,7 ≈ 167 hari."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Umur baterai",
+   "q": "Dua baterai berlabel 2.000 mAh (terpakai 80% = 1.600 mAh) dipakai pada dua alat: X (arus rata-rata 0,5 mA) dan Y (arus rata-rata 1,0 mA). Berapa selisih umur keduanya?",
+   "o": [
+    [
+     "X bertahan 133 hari lebih lama daripada Y",
+     "Itu umur penuh alat X, bukan selisih terhadap Y."
+    ],
+    [
+     "Y bertahan 67 hari lebih lama daripada X",
+     "Arus yang lebih besar justru membuat baterai lebih cepat habis."
+    ],
+    [
+     "X bertahan 67 hari lebih lama daripada Y",
+     ""
+    ],
+    [
+     "Keduanya bertahan sama lama karena baterainya sama",
+     "Baterai sama, tetapi arus rata-ratanya berbeda dua kali."
+    ]
+   ],
+   "a": "C",
+   "e": "X: 1.600 / 0,5 / 24 ≈ 133,3 hari. Y: 1.600 / 1,0 / 24 ≈ 66,7 hari. Selisih ≈ 66,7 ≈ 67 hari."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Umur baterai",
+   "q": "Sebuah brosur modul menulis \"baterai 2.500 mAh bertahan 500 hari pada arus rata-rata 0,25 mA\". Periksalah klaim itu dengan kesepakatan kapasitas terpakai 80% modul ini.",
+   "a": {
+    "model_answer": "Kapasitas terpakai = 0,8 × 2.500 = 2.000 mAh. Umur nyata perkiraan = 2.000 / 0,25 = 8.000 jam ≈ 333 hari. Bahkan bila memakai label 100% (2.500 mAh), umurnya hanya 10.000 jam ≈ 417 hari. Jadi klaim 500 hari terlalu tinggi dan keliru.",
+    "rubric": [
+     "Menghitung kapasitas terpakai 2.000 mAh (80% dari 2.500 mAh).",
+     "Menghitung umur perkiraan 333 hari.",
+     "Membandingkan hasil dengan klaim 500 hari (atau cek 100% ≈ 417 hari).",
+     "Menyimpulkan bahwa klaim brosur tidak sesuai dan terlalu optimistis."
+    ]
+   },
+   "e": "Uji klaim umur baterai selalu memakai kapasitas terpakai dan pembagi 24 jam/hari."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Penyangga dan bita",
+   "q": "Apa fungsi penyangga (buffer) pada sistem tertanam yang mengirim data secara berkala?",
+   "o": [
+    [
+     "Meningkatkan tegangan baterai agar pemancar lebih kuat",
+     "Penyangga adalah ruang memori, bukan penguat tegangan."
+    ],
+    [
+     "Mempercepat putaran utama menjadi dua kali lipat",
+     "Penyangga hanya menampung data, bukan mempercepat jam prosesor."
+    ],
+    [
+     "Menggantikan fungsi pengawas (watchdog)",
+     "Pengawas memantau tanda hidup, sedangkan penyangga menampung data."
+    ],
+    [
+     "Menyimpan catatan sementara sebelum dikirim sekaligus",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Penyangga menampung hasil pengukuran yang belum dikirim agar tidak hilang."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Penyangga dan bita",
+   "q": "Setiap catatan membutuhkan 18 bita (waktu, nilai sensor, dan pemeriksa). Jika alat menyimpan 8 catatan sebelum kirim, berapa bita ukuran penyangga minimal?",
+   "a": {
+    "accepted": [
+     "144",
+     "144 bita"
+    ],
+    "numeric": 144,
+    "tolerance": 0.01
+   },
+   "e": "Isi penyangga = 8 × 18 = 144 bita."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penyangga dan bita",
+   "q": "Ruang RAM yang tersisa untuk penyangga adalah 320 bita. Tiap catatan berukuran 20 bita. Berapa catatan maksimal yang muat sebelum meluap?",
+   "o": [
+    [
+     "16 catatan",
+     ""
+    ],
+    [
+     "300 catatan",
+     "Ukuran catatan 20 bita dikurangkan dari 320, padahal seharusnya dibagi."
+    ],
+    [
+     "6.400 catatan",
+     "Ruang 320 bita dikalikan 20, bukan dibagi 20."
+    ],
+    [
+     "12 catatan",
+     "Membagi 240 dengan 20, seolah ruangnya hanya 240 bita."
+    ]
+   ],
+   "a": "A",
+   "e": "Jumlah catatan maksimal = 320 / 20 = 16 catatan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penyangga dan bita",
+   "q": "Sebuah penyangga berukuran 120 bita menampung catatan sebelum dikirim. Pilih semua pasangan (jumlah catatan, ukuran per catatan) yang muat di dalam penyangga.",
+   "o": [
+    [
+     "6 catatan, 16 bita.",
+     ""
+    ],
+    [
+     "5 catatan, 24 bita.",
+     ""
+    ],
+    [
+     "4 catatan, 32 bita.",
+     "4 × 32 = 128 bita, melebihi batas 120 bita."
+    ],
+    [
+     "8 catatan, 20 bita.",
+     "8 × 20 = 160 bita, melebihi batas 120 bita."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Muat bila jumlah × ukuran ≤ 120 bita (120 dan 96 muat; 128 dan 160 meluap)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Penyangga dan bita",
+   "q": "Seorang siswa menghemat daya dengan menunda pengiriman sampai terkumpul 12 catatan (masing-masing 16 bita), padahal penyangga bebas hanya 128 bita. Penilaian tepat?",
+   "o": [
+    [
+     "Tepat, karena memori otomatis memadatkan data tanpa batas",
+     "Tanpa algoritma kompresi dan ruang tambahan, data baru akan menimpa atau hilang."
+    ],
+    [
+     "Keliru, karena 12 catatan hanya butuh 12 bita",
+     "Masing-masing catatan berukuran 16 bita, bukan 1 bita."
+    ],
+    [
+     "Keliru, 12 × 16 = 192 bita akan meluapkan penyangga sebesar 64 bita",
+     ""
+    ],
+    [
+     "Tepat, asalkan baterai diperbesar dua kali",
+     "Ukuran baterai tidak memperbesar ruang memori RAM."
+    ]
+   ],
+   "a": "C",
+   "e": "12 × 16 = 192 bita > 128 bita (selisih lebih 64 bita). Penyangga hanya muat maksimal 8 catatan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Ketika jumlah ukuran yang ditumpuk sebelum satu kali kirim dinaikkan (selang ukur tetap), pilih semua akibat yang muncul.",
+   "o": [
+    [
+     "Arus tidur otomatis menjadi nol.",
+     "Mode tidur tetap menarik arus kecilnya selama alat menunggu."
+    ],
+    [
+     "Kebutuhan memori penyangga naik.",
+     ""
+    ],
+    [
+     "Waktu kabar terlama menjadi lebih panjang.",
+     ""
+    ],
+    [
+     "Arus rata-rata dari pemancar turun.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Mengirim lebih jarang menukar penghematan daya dengan jeda kabar dan kebutuhan penyangga."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Pos pantau mengukur tiap 12 menit dan mengirim tiap 4 ukuran. Berapa waktu kabar terlama dalam menit?",
+   "a": {
+    "accepted": [
+     "48",
+     "48 menit"
+    ],
+    "numeric": 48,
+    "tolerance": 0.01
+   },
+   "e": "Waktu kabar terlama = 12 × 4 = 48 menit."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Agar waktu kabar tidak lebih dari 45 menit, alat mengukur tiap 15 menit. Berapa paling banyak ukuran yang boleh ditumpuk sebelum satu pengiriman?",
+   "o": [
+    [
+     "4 ukuran",
+     "4 × 15 = 60 menit, melewati batas 45 menit."
+    ],
+    [
+     "3 ukuran",
+     ""
+    ],
+    [
+     "30 ukuran",
+     "Angka 45 dikurangi 15, bukan dibagi 15."
+    ],
+    [
+     "60 ukuran",
+     "Angka 45 ditambah 15, bukan dibagi 15."
+    ]
+   ],
+   "a": "B",
+   "e": "Jumlah ukuran maksimal = 45 / 15 = 3 ukuran."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Alat mengukur tiap 5 menit (16 bita/catatan), batas kabar 20 menit, batas penyangga 80 bita. Rancangan kirim tiap N ukuran: P (N=2), Q (N=4), R (N=6). Mana yang paling hemat daya tetapi tetap memenuhi semua batas?",
+   "o": [
+    [
+     "P (kirim tiap 2 ukuran)",
+     "P memenuhi batas (10 menit, 32 bita), tetapi lebih sering mengirim sehingga lebih boros dari Q."
+    ],
+    [
+     "R (kirim tiap 6 ukuran)",
+     "R paling hemat, tetapi melanggar kabar (30 menit > 20) dan penyangga (96 bita > 80)."
+    ],
+    [
+     "P dan R sama-sama memenuhi",
+     "R melanggar kedua batas waktu kabar dan penyangga."
+    ],
+    [
+     "Q (kirim tiap 4 ukuran)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Q memberi kabar 20 menit (≤ 20) dan penyangga 64 bita (≤ 80), lebih hemat daripada P."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Jika waktu kabar harus cepat, satu-satunya cara memperpanjang umur baterai adalah memperkecil ukuran catatan menjadi 1 bita.",
+   "a": "S",
+   "e": "Ukuran catatan harus memuat data penting (waktu, tinggi air, pemeriksa). Penghematan juga bisa dicapai dengan memperbesar kapasitas baterai yang diizinkan atau menurunkan arus tidur."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Tukar rugi daya dan kabar",
+   "q": "Sebuah pos hujan mengukur tiap 10 menit dan mengirim tiap 6 ukuran (kabar 60 menit). Petugas ingin kabar maksimal 20 menit tetapi daya tetap awet. Pengurus mengusulkan \"ubah ukur jadi tiap 2 menit dan kirim tiap 10 ukuran\". Penilaian tepat?",
+   "o": [
+    [
+     "Keliru, kabar jadi 20 menit tetapi alat mengukur 5 kali lebih sering",
+     ""
+    ],
+    [
+     "Tepat, karena mengirim tiap 10 ukuran lebih jarang dari tiap 6 ukuran",
+     "Karena selang ukur diperpendek ke 2 menit, alat mengirim tiap 20 menit (3 kali lebih sering dari 60 menit)."
+    ],
+    [
+     "Keliru, karena kabar menjadi 60 menit",
+     "2 × 10 = 20 menit, bukan 60 menit."
+    ],
+    [
+     "Tepat, karena daya pemancar tidak dipengaruhi selang kirim",
+     "Daya pemancar justru sangat bergantung pada seberapa sering ia menyala."
+    ]
+   ],
+   "a": "A",
+   "e": "Usulan baru: ukur 5× lebih sering dan kirim tiap 20 menit (3× lebih sering), jauh lebih boros daripada cukup kirim tiap 2 ukuran pada selang 10 menit."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang jadwal alat lapangan",
+   "q": "Alat lapangan (ukur tiap 10 menit, 16 bita/catatan): batas penyangga 96 bita, batas kabar 50 menit. Pilih semua pilihan jumlah ukuran per kirim (N) yang memenuhi kedua batas.",
+   "o": [
+    [
+     "N = 5 ukuran.",
+     ""
+    ],
+    [
+     "N = 2 ukuran.",
+     ""
+    ],
+    [
+     "N = 8 ukuran.",
+     "Kabar 80 menit dan penyangga 128 bita, keduanya melewati batas."
+    ],
+    [
+     "N = 6 ukuran.",
+     "Kabar 6 × 10 = 60 menit, melewati batas 50 menit."
+    ],
+    [
+     "N = 4 ukuran.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Penyangga ≤ 96 bita memberi N ≤ 6; kabar ≤ 50 menit memberi N ≤ 5. Jadi yang memenuhi adalah N = 2, 4, dan 5."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang jadwal alat lapangan",
+   "q": "Alat pada contoh umur baterai harus bertahan minimal 150 hari. Usulan A: ukur tiap 30 menit dan kirim setiap ukuran. Usulan B: ukur tiap 5 menit dan kirim setiap 10 ukuran. Warga butuh data tinggi air tiap 5 menit, dan kabar boleh terlambat 60 menit. Nilailah keduanya.",
+   "a": {
+    "model_answer": "Pada contoh umur baterai (tidur 0,05 mA, ukur 2 s @ 15 mA = 30 mA·s, kirim 5 s @ 120 mA = 600 mA·s, kapasitas terpakai 2.000 mAh): Usulan A (selang 1.800 s, N = 1) memberi arus rata-rata 0,05 + 630/1.800 = 0,40 mA, umur 2.000/0,40/24 ≈ 208 hari. Usulan B (selang 300 s, N = 10) memberi arus rata-rata 0,05 + (30 + 60)/300 = 0,35 mA, umur 2.000/0,35/24 ≈ 238 hari. Keduanya memenuhi umur ≥ 150 hari dan kabar ≤ 60 menit, tetapi A kehilangan data di antara 30 menit. Pilih B.",
+    "rubric": [
+     "Menghitung arus rata-rata A sekitar 0,40 mA.",
+     "Menghitung arus rata-rata B sekitar 0,35 mA.",
+     "Mengubah keduanya menjadi hari (≈ 208 dan ≈ 238 hari) dan membandingkan dengan 150 hari.",
+     "Memilih B karena memenuhi kebutuhan data warga tiap 5 menit."
+    ]
+   },
+   "e": "Periksa seluruh batas kebutuhan warga sekaligus, bukan hanya umur baterai."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang jadwal alat lapangan",
+   "q": "Rancang jadwal untuk alat pengamat kelembapan tanah (tidur 0,05 mA, ukur 2 s @ 15 mA, kirim 5 s @ 120 mA, catatan 16 bita, baterai label 2.500 mAh terpakai 80% = 2.000 mAh). Batas: umur ≥ 200 hari, selang ukur ≤ 10 menit, kabar ≤ 60 menit, penyangga ≤ 96 bita. Tentukan selang ukur dan N kirim lalu periksa keempat batas.",
+   "a": {
+    "model_answer": "Pilih selang ukur S = 10 menit (600 s) dan kirim tiap N = 5 ukuran. Muatan per 600 s = 30 + 600/5 = 150 mA·s. Arus rata-rata = 0,05 + 150/600 = 0,30 mA. Umur = 2.000 / 0,30 / 24 ≈ 278 hari (≥ 200 hari). Pemeriksaan batas lain: selang 10 ≤ 10 menit; kabar = 10 × 5 = 50 menit (≤ 60 menit); penyangga = 5 × 16 = 80 bita (≤ 96 bita). Semua batas terpenuhi.",
+    "rubric": [
+     "Memilih pasangan selang ukur dan N kirim yang sah (misalnya S = 10 menit, N = 5 ukuran).",
+     "Menghitung arus rata-rata sesuai pilihan dengan satuan konsisten.",
+     "Mengubah kapasitas terpakai menjadi hari dan membandingkannya dengan 200 hari.",
+     "Memeriksa batas selang ukur, waktu kabar, dan isi penyangga."
+    ]
+   },
+   "e": "Rancangan lapangan harus memenuhi umur baterai, selang ukur, kabar, dan penyangga secara bersamaan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pengawas",
+   "q": "Pengawas (watchdog) akan menyalakan ulang mikrokontroler bila tidak menerima tanda hidup sampai batas waktunya.",
+   "a": "B",
+   "e": "Tanda hidup dikirim berkala oleh program yang berjalan normal; jika macet, pengawas mereset alat."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pengawas",
+   "q": "Mengapa program normal harus menyegarkan tanda hidup pengawas di putaran utama, bukan di dalam interupsi pewaktu terpisah?",
+   "o": [
+    [
+     "Karena pengawas tidak boleh dipakai bersamaan dengan interupsi",
+     "Pengawas boleh dipakai bersama interupsi, asalkan tanda hidup berasal dari putaran utama."
+    ],
+    [
+     "Karena tanda hidup di interupsi menghabiskan baterai dua kali lebih cepat",
+     "Menyegarkan pengawas hanya butuh satu perintah ringan."
+    ],
+    [
+     "Karena interupsi tetap menyegarkan pengawas walau putaran utama macet",
+     ""
+    ],
+    [
+     "Karena interupsi pewaktu selalu dimatikan setelah 8 s",
+     "Interupsi pewaktu tetap berjalan bahkan saat logika putaran utama macet."
+    ]
+   ],
+   "a": "C",
+   "e": "Jika tanda hidup dikirim oleh interupsi terpisah, pengawas terus tertipu bahwa alat sehat walau putaran utama sudah beku."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengawas",
+   "q": "Batas waktu pengawas diatur 12 s. Program normal mengirim tanda hidup setiap 3 s. Berapa kali tanda hidup diterima pengawas selama 12 s penuh sebelum meluap?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 kali"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "Jumlah tanda hidup = 12 / 3 = 4 kali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengawas",
+   "q": "Batas waktu pengawas adalah 8 s. Sebuah tugas normal memakan 5 s, lalu tugas lain memakan 4 s sebelum tanda hidup dikirim. Apa yang terjadi?",
+   "o": [
+    [
+     "Alat tetap normal karena tiap tugas masing-masing di bawah 8 s",
+     "Total jeda tanpa tanda hidup adalah 5 + 4 = 9 s."
+    ],
+    [
+     "Pengawas menyalakan ulang alat karena jeda 9 s melebihi 8 s",
+     ""
+    ],
+    [
+     "Pengawas menunggu sampai tugas kedua selesai lalu baru mereset",
+     "Pengawas menghitung mundur terus-menerus tanpa menunggu tugas."
+    ],
+    [
+     "Alat berhenti permanen karena tugas 5 s tidak didukung",
+     "Pengawas hanya mereset alat saat total jeda melewati 8 s."
+    ]
+   ],
+   "a": "B",
+   "e": "5 + 4 = 9 s > 8 s, sehingga pengawas menganggap program macet dan memicu mulai ulang."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pengawas",
+   "q": "Sebuah pos hujan menyala ulang 5 kali dalam semalam akibat pengawas 10 s. Pilih semua tindakan tindak lanjut yang tepat.",
+   "o": [
+    [
+     "Matikan pengawas agar alat tidak pernah menyala ulang lagi.",
+     "Mematikan pengawas justru membuat pos berhenti permanen bila macet."
+    ],
+    [
+     "Hapus catatan mulai ulang agar daftar terlihat rapi.",
+     "Catatan adalah bukti penting untuk menemukan akar masalah."
+    ],
+    [
+     "Periksa apakah ada bagian program atau komunikasi yang bisa menggantung > 10 s.",
+     ""
+    ],
+    [
+     "Baca catatan kejadian sebelum tiap mulai ulang untuk mencari penyebab.",
+     ""
+    ],
+    [
+     "Periksa tegangan baterai karena tegangan jatuh bisa membuat papan tidak stabil.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Pengawas memulihkan alat, tetapi tim tetap wajib mencari penyebab dari catatan dan tegangan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Angka pemeriksa",
+   "q": "Angka pemeriksa (sisa jumlah bita dibagi 256) selalu bernilai bilangan bulat antara 0 dan 255.",
+   "a": "B",
+   "e": "Sisa pembagian bilangan bulat oleh 256 selalu berada pada rentang 0 sampai 255 (pas satu bita)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Angka pemeriksa",
+   "q": "Hitung angka pemeriksa (sisa jumlah setelah dibagi 256) untuk tiga bita data: 220, 150, dan 90.",
+   "a": {
+    "accepted": [
+     "204"
+    ],
+    "numeric": 204,
+    "tolerance": 0.01
+   },
+   "e": "Jumlah = 220 + 150 + 90 = 460. Sisa: 460 − 256 = 204."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Angka pemeriksa",
+   "q": "Paket data (140, 110, 60) diterima dengan angka pemeriksa 54. Apa hasil pemeriksaannya?",
+   "o": [
+    [
+     "Cocok, karena 310 − 256 = 54",
+     ""
+    ],
+    [
+     "Tidak cocok, karena 310 melebihi 255",
+     "Aturan mengambil sisa dibagi 256 sehingga 310 menjadi 54."
+    ],
+    [
+     "Tidak cocok, karena sisa seharusnya 56",
+     "310 − 256 = 54, bukan 56 (keliru memakai pengurang 254)."
+    ],
+    [
+     "Tidak cocok, karena sisa seharusnya 202",
+     "Itu pengurangan terbalik 256 − 54 = 202."
+    ]
+   ],
+   "a": "A",
+   "e": "Jumlah = 140 + 110 + 60 = 310. 310 − 256 = 54, cocok dengan pemeriksa."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Angka pemeriksa",
+   "q": "Dua perubahan data terjadi selama pengiriman: bita pertama naik 12 dan bita kedua turun 12. Bagaimana pembacaan angka pemeriksa?",
+   "o": [
+    [
+     "Tidak cocok karena dua bita berubah sekaligus",
+     "Jumlah bita tidak berubah (+12 − 12 = 0) sehingga sisanya tetap sama."
+    ],
+    [
+     "Tidak cocok karena jumlahnya bertambah 24",
+     "Perubahannya +12 dan −12, jadi jumlahnya tidak bertambah 24."
+    ],
+    [
+     "Tetap cocok karena pemeriksa memperbaiki kedua bita",
+     "Pemeriksa sederhana tidak bisa memperbaiki data."
+    ],
+    [
+     "Tetap cocok karena kedua kerusakan saling menutupi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Perubahan +12 dan −12 saling menghilangkan, menunjukkan keterbatasan pemeriksa jumlah mod 256."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Angka pemeriksa",
+   "q": "Data cuaca (180, 90, 50) dikirim dengan angka pemeriksa 64. Saat diterima, nilainya tertulis (195, 75, 50) dengan angka pemeriksa 64. Buktikan apakah pemeriksa mendeteksi kerusakan dan jelaskan mengapa.",
+   "a": {
+    "model_answer": "Jumlah data asli = 180 + 90 + 50 = 320, sisa 320 − 256 = 64. Jumlah data diterima = 195 + 75 + 50 = 320, sisa 320 − 256 = 64. Jadi pemeriksa menyatakan cocok dan gagal mendeteksi kerusakan. Sebabnya adalah kenaikan +15 pada bita pertama dan penurunan −15 pada bita kedua saling menghapus sehingga jumlah akhirnya tetap sama.",
+    "rubric": [
+     "Menghitung jumlah data diterima 320 dan sisanya 64.",
+     "Menyatakan hasil pemeriksa cocok sehingga kerusakan tidak terdeteksi.",
+     "Menjelaskan perubahan +15 dan −15 saling menutupi.",
+     "Menyimpulkan bahwa pemeriksa cocok belum menjamin data pasti benar."
+    ]
+   },
+   "e": "Kerusakan yang saling mengimbangi selalu lolos dari pemeriksa jumlah sederhana."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Penghitung waktu yang kembali ke nol",
+   "q": "Kira-kira berapa hari sekali penghitung waktu 32 bit dalam milidetik (2³² = 4.294.967.296 ms) kembali ke nol?",
+   "o": [
+    [
+     "Sekitar 24 jam",
+     "Satu hari hanya 86.400.000 ms, jauh lebih kecil dari 2³² ms."
+    ],
+    [
+     "Sekitar 49,7 hari",
+     ""
+    ],
+    [
+     "Sekitar 7 hari",
+     "Satu minggu hanya 604.800.000 ms."
+    ],
+    [
+     "Sekitar 365 hari",
+     "Satu tahun sekitar 31,5 miliar ms, jauh melebihi batas 32 bit."
+    ]
+   ],
+   "a": "B",
+   "e": "4.294.967.296 ms / (1.000 × 3.600 × 24) ≈ 49,71 hari."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Penghitung waktu yang kembali ke nol",
+   "q": "Penghitung 32 bit membaca 4.294.967.292 ms lalu setelah melewati nol membaca 18 ms. Berapa selisih waktu (dalam ms) dengan pengurangan tanpa tanda?",
+   "a": {
+    "accepted": [
+     "22",
+     "22 ms"
+    ],
+    "numeric": 22,
+    "tolerance": 0.01
+   },
+   "e": "(4.294.967.296 − 4.294.967.292) + 18 = 4 + 18 = 22 ms."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penghitung waktu yang kembali ke nol",
+   "q": "Sesaat sebelum kembali ke nol, nilai penghitung 32 bit adalah 4.294.967.200 ms. Berapa milidetik lagi sampai menyentuh nol (4.294.967.296)?",
+   "o": [
+    [
+     "200 ms",
+     "Hanya membaca tiga digit akhir tanpa dikurangkan dari 296."
+    ],
+    [
+     "49 ms",
+     "Mengambil angka 49,7 hari lalu membacanya sebagai milidetik."
+    ],
+    [
+     "96 ms",
+     ""
+    ],
+    [
+     "196 ms",
+     "Salah mengurang ratusan: 296 − 100 = 196."
+    ]
+   ],
+   "a": "C",
+   "e": "4.294.967.296 − 4.294.967.200 = 96 ms."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penghitung waktu yang kembali ke nol",
+   "q": "Pilih semua cara menulis pemeriksaan jadwal yang aman terhadap kembalinya penghitung 32 bit ke nol.",
+   "o": [
+    [
+     "Simpan selisih dengan pengurangan tanpa tanda: `(sekarang - lalu) >= selang`.",
+     ""
+    ],
+    [
+     "Bandingkan langsung `sekarang >= target`, dengan `target = lalu + selang`.",
+     "Saat melewati nol, target bisa melompat ke nilai kecil sehingga memicu jadwal terus-menerus atau macet."
+    ],
+    [
+     "Matikan alat setiap hari ke-40 agar tidak pernah lewat nol.",
+     "Mematikan alat secara paksa justru memutus pemantauan dan tidak perlu bila rumusnya benar."
+    ],
+    [
+     "Gunakan tipe bilangan bulat 32 bit tanpa tanda (`unsigned long`).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Pengurangan tanpa tanda `(sekarang - lalu)` tetap menghasilkan selisih benar saat penghitung kembali ke nol."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Penghitung waktu yang kembali ke nol",
+   "q": "Sebuah pos berjalan mulus 49 hari, lalu tepat di hari ke-50 pengiriman berhenti karena memakai `if (millis() >= waktuBerikut)`. Penilaian tepat?",
+   "o": [
+    [
+     "Wajar, karena penghitung 32 bit kembali ke nol di sekitar 49,7 hari",
+     ""
+    ],
+    [
+     "Tidak mungkin karena penghitung 32 bit baru habis setelah 10 tahun",
+     "Batas 2³² ms hanya sekitar 49,7 hari."
+    ],
+    [
+     "Pasti akibat baterai habis tepat hari ke-50",
+     "Umur baterai jarang tepat di angka rollover 49,7 hari; pola waktunya sangat mengarah ke rollover."
+    ],
+    [
+     "Tambahkan delay(1000) agar penghitung kembali normal",
+     "Menambah delay tidak mengubah perbandingan bertanda/absolut yang keliru."
+    ]
+   ],
+   "a": "A",
+   "e": "Sekitar 49,7 hari adalah waktu kembali ke nol penghitung 32 bit; perbaikannya adalah memakai `(sekarang - lalu) >= selang`."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Membaca catatan gangguan",
+   "q": "Dalam daftar pemeriksaan latihan (batas tegangan 2,7 V, pengawas 8 s), pilih semua gejala yang langsung menandakan gangguan.",
+   "o": [
+    [
+     "Jeda tanpa tanda hidup 9,2 s.",
+     ""
+    ],
+    [
+     "Tegangan terendah 2,5 V.",
+     ""
+    ],
+    [
+     "Jeda tanpa tanda hidup 7,0 s pada tegangan 3,2 V dan pemeriksa cocok.",
+     "Jeda 7,0 s masih di bawah batas pengawas 8 s."
+    ],
+    [
+     "Angka pemeriksa tidak sama dengan sisa jumlah dibagi 256.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Gejala gangguan adalah tegangan < 2,7 V, jeda > 8 s, atau angka pemeriksa tidak cocok."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca catatan gangguan",
+   "q": "Sebuah catatan memuat data 95, 85, 76. Jika tidak ada masalah tegangan maupun jeda, berapa angka pemeriksa yang harus tertera agar catatan dianggap normal?",
+   "a": {
+    "accepted": [
+     "0"
+    ],
+    "numeric": 0,
+    "tolerance": 0.01
+   },
+   "e": "Jumlah = 95 + 85 + 76 = 256. Sisa 256 dibagi 256 adalah 0."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca catatan gangguan",
+   "q": "Catatan berbunyi: 2,8 V; jeda 8,2 s; data (40, 50, 60); pemeriksa 150. Sesuai aturan latihan (batas 2,7 V dan 8 s), apa putusannya?",
+   "o": [
+    [
+     "Tegangan jatuh",
+     "Tegangan 2,8 V masih di atas batas 2,7 V."
+    ],
+    [
+     "Data rusak",
+     "Jumlah 40 + 50 + 60 = 150, cocok dengan angka pemeriksa 150."
+    ],
+    [
+     "Tidak ada masalah",
+     "Jeda 8,2 s sudah melebihi batas pengawas 8 s."
+    ],
+    [
+     "Program macet",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tegangan aman (2,8 ≥ 2,7), tetapi jeda 8,2 > 8 s sehingga putusannya program macet."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca catatan gangguan",
+   "q": "Catatan pos: 2,3 V; jeda 11 s; data (100, 100, 100); pemeriksa 40. Sesuai urutan pemeriksaan (tegangan → jeda → pemeriksa), apa putusan pertamanya?",
+   "o": [
+    [
+     "Program macet",
+     "Jeda memang > 8 s, tetapi tegangan jatuh diperiksa lebih dulu."
+    ],
+    [
+     "Tegangan jatuh",
+     ""
+    ],
+    [
+     "Data rusak",
+     "Sisa 300 mod 256 = 44 ≠ 40, tetapi tegangan diperiksa paling awal."
+    ],
+    [
+     "Tidak ada masalah",
+     "Ketiga syarat semuanya dilanggar pada catatan ini."
+    ]
+   ],
+   "a": "B",
+   "e": "Saat tegangan jatuh di bawah 2,7 V, kerja papan dan memori tidak lagi dapat dipercaya sehingga tegangan jatuh selalu diputuskan lebih dulu."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca catatan gangguan",
+   "q": "Pada catatan dengan tegangan 2,9 V, jeda 8,0 s tepat, dan angka pemeriksa cocok, pengawas pasti telah memicu program macet.",
+   "a": "S",
+   "e": "Aturan latihan menyebut pengawas bekerja bila jeda lebih dari 8 s (8,0 s tepat belum melewati batas)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca catatan gangguan",
+   "q": "Catatan 30 hari menunjukkan 12 kali kejadian \"Tegangan jatuh\" terjadi selalu pada pukul 03.00 dini hari saat baterai mendingin dan pemancar menyala. Teknisi ingin memperbaiki kode program. Penilaian tepat?",
+   "o": [
+    [
+     "Tepat, semua kejadian reset pasti berasal dari kesalahan baris kode",
+     "Pola tegangan < 2,7 V saat suhu dingin dan kirim data khas untuk masalah sumber daya."
+    ],
+    [
+     "Kurang tepat, seharusnya angka pemeriksa diperbesar menjadi 16 bit",
+     "Angka pemeriksa tidak mencegah tegangan baterai turun."
+    ],
+    [
+     "Kurang tepat, pola itu menunjuk ke daya baterai saat beban puncak",
+     ""
+    ],
+    [
+     "Tepat, cukup hapus pencatatan tegangan",
+     "Menghapus catatan justru menyembunyikan penyebab sebenarnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Data waktu dan tegangan menunjukkan turunnya tegangan baterai saat dingin dan beban pemancar puncak; evaluasi baterai/kapasitor lebih tepat."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang urutan pemulihan",
+   "q": "Pilih semua langkah yang tepat ketika merancang mekanisme pemulihan alat lapangan jarak jauh.",
+   "o": [
+    [
+     "Ubah angka pemeriksa menjadi angka tetap 123 agar tidak pernah gagal.",
+     "Pemeriksa tetap tidak bisa mendeteksi kerusakan data sama sekali."
+    ],
+    [
+     "Periksa tegangan sebelum menyimpan data penting atau mengirim.",
+     ""
+    ],
+    [
+     "Gunakan pengawas untuk menyalakan ulang alat yang membeku.",
+     ""
+    ],
+    [
+     "Catat alasan mulai ulang (tegangan jatuh atau pengawas) agar mudah didiagnosis.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Pemulihan yang baik menggabungkan deteksi dini, pemulihan otomatis, dan pencatatan penyebab."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang urutan pemulihan",
+   "q": "Seorang pengelola ingin membuang pencatatan penyebab mulai ulang dari memori pos banjir supaya menghemat 1 bita per catatan. Ia beralasan \"yang penting pos tetap hidup kembali\". Nilailah keputusan itu.",
+   "a": {
+    "model_answer": "Keputusan itu kurang tepat. Menghemat 1 bita sangat kecil dibanding manfaat diagnosis jangka panjang. Tanpa catatan penyebab mulai ulang, tim tidak bisa membedakan apakah alat mati karena baterai melemah, program macet, atau kabel longgar. Akibatnya perawatan lapangan menjadi lambat dan gangguan yang sama terus berulang.",
+    "rubric": [
+     "Menilai keputusan kurang tepat.",
+     "Menyebut bahwa penghematan 1 bita tidak sebanding dengan hilangnya data diagnosis.",
+     "Menjelaskan perlunya membedakan penyebab mulai ulang (misalnya tegangan vs macet).",
+     "Menyimpulkan dampak bagi perawatan lapangan atau keandalan pos."
+    ]
+   },
+   "e": "Biaya 1 bita untuk penanda mulai ulang jauh lebih murah daripada kunjungan perbaikan buta ke lapangan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang urutan pemulihan",
+   "q": "Rancang format catatan singkat untuk pos banjir agar tim dapat membedakan \"mati daya (tegangan jatuh)\" dari \"program macet (pengawas)\". Sebutkan bidang yang dicatat, kapan penanda ditulis, cara membaca kedua kasus tersebut, dan batasannya.",
+   "a": {
+    "model_answer": "Rancangan catatan mencakup: (1) waktu kejadian, (2) penanda penyebab mulai ulang (misalnya 0 = nyala biasa/mati daya, 1 = tegangan jatuh, 2 = pengawas), (3) tegangan terendah sebelum kirim, dan (4) angka pemeriksa. Penanda penyebab dibaca dari register status reset papan saat alat baru menyala lalu disimpan ke penyangga. Jika terjadi mati daya, waktu berhenti lalu mulai lagi dengan penanda 0 atau 1 dan tegangan < 2,7 V. Jika program macet, jeda tanda hidup > 8 s dengan tegangan wajar dan penanda 2. Batasannya: catatan hanya membantu bila memori penyimpan tahan saat daya padam dan ambang tegangan sesuai lembar data alat.",
+    "rubric": [
+     "Menyebut minimal tiga bidang catatan (misalnya waktu, penanda reset, tegangan, atau pemeriksa).",
+     "Menjelaskan cara membedakan mati daya dari macet melalui penanda reset/tegangan/jeda.",
+     "Menjelaskan kapan atau bagaimana penanda itu dicatat saat mulai ulang.",
+     "Menyebut satu batasan (misalnya butuh memori tahan mati daya atau kesesuaian ambang nyata)."
+    ]
+   },
+   "e": "Catatan reset yang ringkas dan terstruktur mempercepat diagnosis gangguan lapangan."
+  }
+ ]
+}

@@ -24,7 +24,7 @@
           "Belum terkait fungsi."
         ],
         [
-          "Nama penjaga",
+          "Nama penjaga koperasi",
           "Tidak menjelaskan kebutuhan penyimpanan."
         ]
       ]
@@ -39,7 +39,7 @@
       "e": "Kriteria harus menghasilkan keputusan berdasarkan pengukuran.",
       "o": [
         [
-          "Terlihat bagus",
+          "Terlihat bagus dan rapi",
           "Belum memiliki ukuran."
         ],
         [
@@ -97,11 +97,11 @@
           "Tidak mengatasi panjang."
         ],
         [
-          "Laporkan konflik dan tinjau asumsi atau sumber daya",
+          "Laporkan konflik dan tinjau asumsinya",
           ""
         ],
         [
-          "Pakai 7 m dan nyatakan lulus",
+          "Pakai bahan 7 m dan nyatakan lulus",
           "Syarat panjang belum dipenuhi."
         ],
         [
@@ -132,7 +132,7 @@
           "Tidak terkait sampel."
         ],
         [
-          "Semua pengguna pasti cocok",
+          "Semua pengguna pasti cocok dengan A",
           "A tidak mewakili B."
         ]
       ]
@@ -147,7 +147,7 @@
       "e": "Pisahkan syarat wajib dari preferensi.",
       "o": [
         [
-          "B karena estetika selalu utama",
+          "B karena estetika selalu paling utama",
           "Fungsi wajib belum lulus."
         ],
         [
@@ -213,7 +213,7 @@
           "Mengukur massa."
         ],
         [
-          "Stopwatch",
+          "Stopwatch dengan skala detik",
           "Mengukur waktu."
         ]
       ]
@@ -446,7 +446,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "diagnosis celah",
       "q": "Celah awal 4 m direvisi menjadi 4,7 m. Model lama 5 m, tumpuan masing-masing 0,5 m. Berapa tambahan panjang minimum (m)?",
       "a": {
@@ -592,11 +592,11 @@
           "Biaya dan skor tersedia."
         ],
         [
-          "Y karena kinerja sama dengan biaya lebih rendah",
+          "Y karena skornya sama dan lebih murah",
           ""
         ],
         [
-          "X karena mahal lebih baik",
+          "X karena yang mahal pasti lebih baik",
           "Skor terukur sama."
         ]
       ]
@@ -638,11 +638,11 @@
       "e": "Kesimpulan dibatasi variabel yang diukur.",
       "o": [
         [
-          "Bentuk dan skor model dapat dibandingkan; ketahanan cuaca belum diketahui",
+          "Bentuk dan skornya bisa dibandingkan",
           ""
         ],
         [
-          "Tahan cuaca karena digital",
+          "Model tahan cuaca karena digital",
           "Ketahanan tidak diuji."
         ],
         [
@@ -673,7 +673,7 @@
           "Daftar bukan model."
         ],
         [
-          "Menghapus semua kendala",
+          "Menghapus semua kendala biaya",
           "Kendala tetap berlaku."
         ],
         [
@@ -696,7 +696,7 @@
           "Tujuan utama adalah massa lebih rendah dan B masih masuk dana."
         ],
         [
-          "B karena massa lebih kecil dan biaya sesuai batas",
+          "B karena lebih ringan dan masih sesuai dana",
           ""
         ],
         [
@@ -948,7 +948,7 @@
     {
       "t": 1,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih target",
       "q": "Model saat ini 1 penguat dan skor 50. Target dinaikkan menjadi 80. Berapa penguat tambahan jika kenaikan per penguat 10?",
       "a": {
@@ -964,7 +964,7 @@
     {
       "t": 1,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "kelayakan biaya",
       "q": "Target skor 90 membutuhkan 5 penguat pada model virtual. Biaya awal 30 dan biaya penguat 6. Anggaran 54. Berapa kekurangan kredit?",
       "a": {
@@ -1048,7 +1048,7 @@
       "e": "Uji satu faktor pada satu waktu sambil menjaga faktor lainnya sama.",
       "o": [
         [
-          "Ya, pasti bentuk kaki",
+          "Ya, pasti bentuk kaki penyebabnya",
           "Jenis karton juga berubah."
         ],
         [
@@ -1075,7 +1075,7 @@
       "e": "Anomali perlu pemeriksaan, bukan penghapusan otomatis.",
       "o": [
         [
-          "Hapus 25 diam-diam",
+          "Hapus 25 karena beda sendiri",
           "Menghilangkan bukti."
         ],
         [
@@ -1087,7 +1087,7 @@
           "Mengubah kriteria tanpa alasan."
         ],
         [
-          "Periksa prosedur dan ulangi uji sambil menyimpan ketiga hasil",
+          "Periksa prosedur lalu ulangi uji",
           ""
         ]
       ]
@@ -1114,7 +1114,7 @@
           ""
         ],
         [
-          "Lulus keseluruhan",
+          "Lulus keseluruhan karena 13 < 15",
           "Salah satu syarat gagal."
         ]
       ]
@@ -1129,7 +1129,7 @@
       "e": "Bukti hanya mendukung kapasitas dalam kondisi pengujian tersebut.",
       "o": [
         [
-          "Versi 2 berkinerja lebih baik pada uji kapasitas ini",
+          "Versi 2 lebih baik pada uji kapasitas ini",
           ""
         ],
         [
@@ -1141,7 +1141,7 @@
           "Biaya tidak diketahui."
         ],
         [
-          "Versi 2 aman untuk semua beban",
+          "Versi 2 aman untuk semua beban nyata",
           "Hasil terbatas pada kondisi uji."
         ]
       ]
@@ -1164,7 +1164,7 @@
           "Tidak terkait penyebab."
         ],
         [
-          "Mengganti semua variabel acak",
+          "Mengganti semua variabel secara acak",
           "Pengaruh sulit ditelusuri."
         ],
         [
@@ -1218,11 +1218,11 @@
           "Versi lama berguna."
         ],
         [
-          "Memperbaiki rancangan berdasarkan evaluasi dan menguji kembali",
+          "Memperbaiki rancangan lalu mengujinya lagi",
           ""
         ],
         [
-          "Mengulang tanpa perubahan selalu",
+          "Mengulang rancangan tanpa perubahan",
           "Iterasi desain memasukkan pembelajaran."
         ]
       ]
@@ -1435,7 +1435,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "margin kinerja",
       "q": "Model punya 3 penguat, indeks 60/(2+3). Target maksimum 15. Berapa selisih indeks dari batas?",
       "a": {
@@ -1451,7 +1451,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "minimal iterasi",
       "q": "Model tanpa penguat ingin mencapai indeks maksimal 10 pada beban tetap 60, rumus 60/(2+n). Berapa penguat minimal?",
       "a": {

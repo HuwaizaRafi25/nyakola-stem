@@ -1,0 +1,1635 @@
+{
+ "module": "T12-05",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pertanyaan penelitian dan jenis sampel",
+   "q": "Dalam statistika survei, sampel adalah sebagian kecil anggota populasi yang dipilih untuk diamati.",
+   "a": "B",
+   "e": "Populasi mencakup seluruh kelompok sasaran, sedangkan sampel adalah bagian darinya yang benar-benar diukur."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pertanyaan penelitian dan jenis sampel",
+   "q": "Di sebuah koperasi sekolah, rumusan pertanyaan penelitian manakah yang paling terukur dan netral?",
+   "o": [
+    [
+     "Berapa persen anggota yang membeli alat tulis minimal dua kali?",
+     ""
+    ],
+    [
+     "Mengapa pelayanan koperasi sudah sangat memuaskan semua siswa?",
+     "Pertanyaan memuat asumsi positif yang belum tentu benar dan mengarahkan jawaban."
+    ],
+    [
+     "Apakah koperasi sekolah kita terasa nyaman?",
+     "Kata \"nyaman\" terlalu subjektif dan tidak punya ukuran serta rentang waktu jelas."
+    ],
+    [
+     "Bukankah harga buku di koperasi lebih murah dari toko luar?",
+     "Kalimat ini menggiring responden untuk menyetujui satu pendapat tertentu."
+    ]
+   ],
+   "a": "A",
+   "e": "Pertanyaan terukur menyebut populasi, perilaku yang diamati, dan batas waktu tanpa menggiring jawaban."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pertanyaan penelitian dan jenis sampel",
+   "q": "Cara pengambilan responden manakah yang termasuk sampel acak berstrata?",
+   "o": [
+    [
+     "Menanyai sepuluh pengunjung pertama yang datang ke warung kopi pagi ini",
+     "Ini adalah sampel kenyamanan karena hanya menjangkau orang yang paling mudah ditemui."
+    ],
+    [
+     "Membagi daftar seluruh warga per RT lalu mengundi secara proporsional dari tiap RT",
+     ""
+    ],
+    [
+     "Membagikan formulir terbuka di kolom komentar media sosial sekolah",
+     "Ini adalah sampel sukarela daring yang rentan bias seleksi."
+    ],
+    [
+     "Memilih hanya ketua kelas dari tiap jurusan untuk mewakili semua siswa",
+     "Perwakilan tertentu bisa memiliki kebiasaan berbeda dari anggota kelas lainnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Sampel acak berstrata membagi populasi ke subkelompok relevan lalu mengundi responden secara adil dari tiap kelompok."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Pertanyaan penelitian dan jenis sampel",
+   "q": "Pilih semua pernyataan yang benar mengenai bias seleksi dalam survei.",
+   "o": [
+    [
+     "Otomatis hilang bila hasil persentase ditulis dengan dua angka di belakang koma.",
+     "Pembulatan atau desimal panjang tidak memperbaiki cara pengambilan sampel."
+    ],
+    [
+     "Tetap dapat merusak kesimpulan walaupun jumlah responden sangat besar.",
+     ""
+    ],
+    [
+     "Dapat dikurangi dengan pemilihan acak dari kerangka populasi lengkap.",
+     ""
+    ],
+    [
+     "Muncul ketika sebagian kelompok dalam populasi memiliki peluang lebih kecil untuk terpilih.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Bias seleksi bersumber dari cara memilih responden, bukan dari ukuran sampel maupun jumlah desimal."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pertanyaan penelitian dan jenis sampel",
+   "q": "Sampel kenyamanan cocok dipakai untuk menarik kesimpulan pasti bagi seluruh penduduk kota selama respondennya minimal seratus orang.",
+   "a": "S",
+   "e": "Jumlah seratus atau bahkan ribuan responden dari satu lokasi tetap mengandung bias seleksi sehingga tidak sah mewakili seluruh kota."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Survei acak terhadap 200 warga desa mencatat 136 warga setuju pembangunan poskamling baru. Berapa persen proporsi sampel p̂ tersebut?",
+   "a": {
+    "accepted": [
+     "68",
+     "68%",
+     "68 %"
+    ],
+    "numeric": 68,
+    "tolerance": 0.01
+   },
+   "e": "p̂ = x / n = 136 / 200 = 0,68 atau 68%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Sebuah koperasi memiliki 800 anggota: 520 ibu rumah tangga (65%) dan 280 pedagang (35%). Jika dipilih sampel acak berstrata proporsional sebesar n = 120 orang, berapa orang dari kelompok ibu rumah tangga yang harus terpilih?",
+   "a": {
+    "accepted": [
+     "78",
+     "78 orang",
+     "78 anggota"
+    ],
+    "numeric": 78,
+    "tolerance": 0.01
+   },
+   "e": "Jatah proporsional ibu rumah tangga = 65% × 120 = 78 orang."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Suatu desa terdiri atas 500 KK: 300 petani (60%) dan 200 pengrajin (40%). Survei mengambil 40 petani (75% setuju pelatihan) dan 40 pengrajin (50% setuju). Berapa persen estimasi terbobot sesuai proporsi populasi desa?",
+   "a": {
+    "accepted": [
+     "65",
+     "65%",
+     "65 %"
+    ],
+    "numeric": 65,
+    "tolerance": 0.01
+   },
+   "e": "Estimasi terbobot = (0,60 × 75%) + (0,40 × 50%) = 45% + 20% = 65%."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Dari sampel acak 160 pengunjung perpustakaan daerah, sebanyak 44 orang meminjam novel. Berapa persen proporsi sampel p̂ peminjam novel?",
+   "a": {
+    "accepted": [
+     "27,5",
+     "27.5",
+     "27,5%",
+     "27.5%",
+     "27,5 %"
+    ],
+    "numeric": 27.5,
+    "tolerance": 0.01
+   },
+   "e": "p̂ = 44 / 160 = 0,275 atau 27,5%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Dari 250 pengunjung pasar tradisional yang dipilih acak, 140 membawa tas kain sendiri. Berapa proporsi sampel p̂ pengunjung yang membawa tas kain?",
+   "o": [
+    [
+     "44%",
+     "44% adalah proporsi pengunjung yang tidak membawa tas kain (110 / 250)."
+    ],
+    [
+     "140%",
+     "140 adalah cacah x yang belum dibagi ukuran sampel n = 250."
+    ],
+    [
+     "56%",
+     ""
+    ],
+    [
+     "78,6%",
+     "78,6% muncul karena membagi sisa 110 dengan 140, bukan 140 dengan total 250."
+    ]
+   ],
+   "a": "C",
+   "e": "p̂ = x / n = 140 / 250 = 0,56 = 56%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Sekolah memiliki 1.000 siswa: 250 kelas X (25%), 350 kelas XI (35%), dan 400 kelas XII (40%). Untuk sampel acak berstrata proporsional n = 200 siswa, berapa jatah kelas XII?",
+   "o": [
+    [
+     "50 siswa",
+     "50 siswa adalah jatah kelas X (25% × 200), bukan kelas XII."
+    ],
+    [
+     "70 siswa",
+     "70 siswa adalah jatah kelas XI (35% × 200), bukan kelas XII."
+    ],
+    [
+     "67 siswa",
+     "67 siswa muncul bila membagi rata 200 / 3 tanpa memperhatikan bobot ukuran kelas."
+    ],
+    [
+     "80 siswa",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Jatah kelas XII = 40% × 200 = 80 siswa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Populasi 1.200 warga terdiri dari 900 warga dataran rendah (75%) dan 300 warga perbukitan (25%). Survei mengambil 50 warga tiap wilayah: 40% di dataran rendah setuju dan 80% di perbukitan setuju. Berapa estimasi terbobot yang benar?",
+   "o": [
+    [
+     "50%",
+     ""
+    ],
+    [
+     "60%",
+     "60% adalah rata-rata mentah sampel (40% + 80%) / 2 tanpa memperhitungkan bobot populasi."
+    ],
+    [
+     "70%",
+     "70% terjadi bila bobot ditukar: 0,25 × 40% + 0,75 × 80% = 10% + 60%."
+    ],
+    [
+     "30%",
+     "30% hanya menghitung bagian dataran rendah (0,75 × 40%) dan lupa menambahkan bagian perbukitan."
+    ]
+   ],
+   "a": "A",
+   "e": "Estimasi terbobot = (0,75 × 40%) + (0,25 × 80%) = 30% + 20% = 50%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Proporsi sampel dan stratifikasi",
+   "q": "Proporsi sebenarnya seluruh siswa yang menyukai teh tawar adalah 45%. Sebuah sampel kenyamanan di depan stan minuman manis menemukan 20 dari 80 siswa menyukai teh tawar. Berapa selisih mutlak (skor bias) sampel terhadap populasi?",
+   "o": [
+    [
+     "25 poin persen",
+     "25% adalah proporsi sampel (20 / 80), belum dikurangi proporsi populasi 45%."
+    ],
+    [
+     "20 poin persen",
+     ""
+    ],
+    [
+     "45 poin persen",
+     "45% adalah angka populasi asli, bukan selisih terhadap sampel."
+    ],
+    [
+     "70 poin persen",
+     "70 poin persen muncul karena menjumlahkan 25% + 45%, bukan mencari selisihnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Proporsi sampel p̂ = 20 / 80 = 25%. Selisih mutlak = |25% - 45%| = 20 poin persen."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Sebuah aplikasi belanja daring ingin mengetahui kepuasan seluruh warga kabupaten, tetapi hanya menanyai pembeli yang rutin memesan setiap pekan (n = 1.500). Apa cacat utamanya?",
+   "o": [
+    [
+     "Ukuran sampel 1.500 selalu terlalu kecil untuk populasi kabupaten",
+     "Persoalan pokok di sini bukan kecilnya n, melainkan siapa yang tersaring keluar."
+    ],
+    [
+     "Persentase tidak dapat dihitung dari lebih dari 1.000 orang",
+     "Perhitungan proporsi x / n tetap sah pada ukuran sampel berapa pun."
+    ],
+    [
+     "Warga yang jarang berbelanja daring tidak punya peluang terpilih",
+     ""
+    ],
+    [
+     "Penggunaan aplikasi membuat semua jawaban otomatis benar",
+     "Justru saluran tunggal memicu bias keterwakilan."
+    ]
+   ],
+   "a": "C",
+   "e": "Jumlah responden besar tidak menutupi bias seleksi akibat menyingkirkan kelompok bukan pelanggan aktif."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Dalam survei desa tentang jadwal layanan posyandu, 85% responden berasal dari dusun pusat sementara dusun terpencil hanya 5% padahal porsinya di populasi 30%. Tindakan perbaikan terbaik adalah...",
+   "o": [
+    [
+     "Hapus seluruh data dusun terpencil karena jumlahnya paling sedikit",
+     "Menghapus kelompok kecil justru memperparah bias dan menghilangkan suara warga terpencil."
+    ],
+    [
+     "Gandakan saja jumlah responden di dusun pusat hingga 500 orang",
+     "Menambah responden dari wilayah yang sudah terlalu dominan memperbesar ketimpangan."
+    ],
+    [
+     "Laporkan rata-rata mentah tanpa menyebut asal dusun",
+     "Menyembunyikan komposisi sampel menyesatkan pembaca laporan."
+    ],
+    [
+     "Gunakan stratifikasi proporsional dan jangkau dusun terpencil",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Memastikan tiap dusun terwakili sesuai proporsi populasinya meminimalkan bias seleksi geografis."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Survei mengenai minat klub panahan disebarkan lewat angket kertas hanya kepada anggota OSIS dan mendapat p̂ = 60%. Apakah angka 60% layak digeneralisasikan ke seluruh 900 siswa sekolah?",
+   "o": [
+    [
+     "Tidak layak karena anggota OSIS berbeda dari siswa pada umumnya",
+     ""
+    ],
+    [
+     "Layak karena anggota OSIS dipilih oleh teman-temannya sendiri",
+     "Keterwakilan administratif bukan pengganti pemilihan acak dari populasi target."
+    ],
+    [
+     "Layak asalkan angket diisi menggunakan tinta hitam",
+     "Alat tulis tidak memengaruhi validitas statistik sampel."
+    ],
+    [
+     "Layak karena 60% berada di atas batas mayoritas 50%",
+     "Angka di atas 50% tetap tidak sah jika diperoleh dari sampel yang bias."
+    ]
+   ],
+   "a": "A",
+   "e": "Pengurus OSIS umumnya lebih aktif berorganisasi sehingga bukan sampel acak dari seluruh siswa."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Perhatikan rancangan survei kantin: panitia mewawancarai 250 siswa yang mengantre tepat pukul 12.15 dengan pertanyaan \"Setujukah kamu es kopi kantin sangat nikmat?\" Pilih semua kelemahan rancangan ini.",
+   "o": [
+    [
+     "Bias seleksi waktu dan tempat karena hanya menjangkau pembeli jam siang.",
+     ""
+    ],
+    [
+     "Siswa pembawa bekal dari rumah tidak punya peluang terpilih.",
+     ""
+    ],
+    [
+     "Tidak memakai ukuran sampel lebih dari sepuluh ribu siswa.",
+     "Masalah utamanya adalah bias seleksi dan kata pertanyaan, bukan keharusan sepuluh ribu responden."
+    ],
+    [
+     "Pertanyaan mengarahkan karena memuat kata \"sangat nikmat\".",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Rancangan ini sekaligus bermasalah pada cakupan populasi, bias waktu/tempat, dan netralitas kalimat."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Perhatikan daftar ciri berikut untuk menilai survei fasilitas perpustakaan desa. Pilih semua situasi yang menimbulkan bias seleksi walaupun jumlah respondennya besar.",
+   "o": [
+    [
+     "Formulir hanya ditaruh di meja ruang komputer sehingga pengunjung rak buku tidak terjangkau.",
+     ""
+    ],
+    [
+     "Responden diundi acak dari seluruh kartu anggota perpustakaan aktif dan pasif.",
+     "Pemilihan acak dari kerangka lengkap justru mengurangi bias seleksi."
+    ],
+    [
+     "Pewawancara hanya mencatat jawaban warga yang sedang tidak terburu-buru di pagi hari.",
+     ""
+    ],
+    [
+     "Survei disebarkan lewat tautan media sosial aktif yang menyingkirkan warga tanpa internet.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Bias seleksi terjadi kapan pun sebagian kelompok populasi terlewat dari mekanisme pemilihan, berapa pun jumlah respondennya."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Jika survei acak menggunakan kerangka populasi lengkap tetapi 70% orang yang terpilih menolak mengisi kuesioner, risiko bias tetap ada.",
+   "a": "B",
+   "e": "Bias nonrespons tetap dapat merusak keterwakilan jika kelompok yang menolak menjawab berbeda pendapat dari yang bersedia mengisi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Panitia desa menyurvei minat pasar malam lewat tautan di grup WhatsApp pemuda (n = 300, x = 240 setuju), padahal penduduk desa meliputi lansia dan keluarga tanpa ponsel pintar. Hitung p̂ sampel dan jelaskan mengapa n = 300 tetap tidak membebaskan survei dari bias seleksi.",
+   "a": {
+    "model_answer": "Proporsi sampel p̂ = 240 / 300 = 0,80 atau 80%. Walau n = 300 cukup besar, survei ini hanya menjangkau pemuda pengguna ponsel pintar yang aktif di grup tersebut. Kelompok lansia dan warga tanpa ponsel pintar sama sekali tidak memiliki peluang terpilih (bias seleksi). Menggandakan responden di grup yang sama tidak akan memperbaiki ketiadaan suara kelompok yang terlewat.",
+    "rubric": [
+     "Menghitung proporsi sampel p̂ = 240/300 = 80% dengan benar.",
+     "Mengidentifikasi kelompok yang terlewat (lansia/warga tanpa ponsel pintar).",
+     "Menjelaskan bahwa ini termasuk bias seleksi akibat metode tautan grup tertentu.",
+     "Menegaskan bahwa n besar (300) tidak otomatis menghilangkan bias seleksi."
+    ]
+   },
+   "e": "Bias seleksi merusak validitas kesimpulan berapa pun ukuran sampelnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Seorang analis menyatakan: \"Survei daring sukarela kami mengumpulkan 5.000 suara sehingga pasti jauh lebih akurat daripada survei acak berstrata 400 warga.\" Penilaian terbaik adalah...",
+   "o": [
+    [
+     "Benar mutlak karena 5.000 selalu lebih baik dari 400 dalam keadaan apa pun",
+     "Ukuran sampel besar hanya menekan variasi acak, bukan bias seleksi."
+    ],
+    [
+     "Keliru; survei acak 400 warga lebih layak dipercaya daripada suara sukarela",
+     ""
+    ],
+    [
+     "Benar asalkan semua 5.000 pengisi memakai nama samaran",
+     "Anonimitas tidak menjadikan sampel sukarela mewakili populasi."
+    ],
+    [
+     "Keliru karena survei tidak boleh memakai lebih dari 1.000 responden",
+     "Tidak ada larangan jumlah besar asalkan pemilihannya acak dan tidak bias."
+    ]
+   ],
+   "a": "B",
+   "e": "Dalam analisis data, keterwakilan bebas bias jauh lebih utama daripada semata besarnya jumlah responden."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Pilih semua tindakan yang tepat saat kamu menemukan survei masyarakat mengabaikan kelompok minoritas (misalnya warga difabel atau dusun pinggiran).",
+   "o": [
+    [
+     "Revisi desain dengan stratifikasi agar kelompok minoritas mendapat jatah responden.",
+     ""
+    ],
+    [
+     "Catat keterbatasan cakupan secara jujur di laporan bila data sudah terlanjur dikumpulkan.",
+     ""
+    ],
+    [
+     "Sembunyikan fakta ketiadaan kelompok minoritas agar laporan tampak rapi.",
+     "Menyembunyikan keterbatasan melanggar etika analisis data."
+    ],
+    [
+     "Gunakan pembobotan populasi hanya bila sampel kelompok kecil tetap terukur memadai.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Keterwakilan minoritas perlu dijaga lewat stratifikasi, transparansi keterbatasan, atau pembobotan hati-hati."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Bandingkan dua usulan survei tingkat literasi kecamatan: Usulan 1 memakai sensus daring sukarela di satu kafe besar (n = 600); Usulan 2 memakai sampel acak berstrata per kelurahan lewat kunjungan rumah (n = 180). Nilailah usulan mana yang lebih tepat dipilih dan berikan alasannya.",
+   "a": {
+    "model_answer": "Usulan 2 lebih tepat dipilih. Walaupun ukuran sampelnya lebih kecil (180 vs 600), Usulan 2 mengambil sampel secara acak berstrata dari seluruh kelurahan sehingga setiap lapisan warga memiliki peluang terpilih yang adil dan bias seleksi dapat ditekan. Sebaliknya, Usulan 1 hanya menjaring pengunjung satu kafe dan pengisi daring sukarela sehingga hasilnya bias ke kelompok ekonomi atau usia tertentu meski berjumlah 600.",
+    "rubric": [
+     "Memilih Usulan 2 secara tegas.",
+     "Menjelaskan keunggulan acak berstrata per kelurahan dalam mencegah bias seleksi.",
+     "Menjelaskan kelemahan bias seleksi pada Usulan 1 (lokasi tunggal dan sukarela).",
+     "Menegaskan bahwa n besar (600) tidak menyelamatkan desain yang bias."
+    ]
+   },
+   "e": "Kualitas desain pengambilan sampel menentukan kelayakan kesimpulan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Evaluasi bias seleksi dan keterwakilan",
+   "q": "Rancanglah prosedur pengambilan sampel 4 langkah untuk meneliti kebiasaan transportasi seluruh siswa di sekolahmu yang memiliki tiga jenjang kelas (X, XI, XII) dan dua kelompok domisili (dalam kota dan pinggiran), lengkap dengan pertanyaan penelitian netral.",
+   "a": {
+    "model_answer": "Prosedur 4 langkah: (1) Pertanyaan netral: \"Berapa persen siswa kelas X hingga XII yang menempuh perjalanan ke sekolah lebih dari 30 menit pada semester ini?\" (2) Tentukan kerangka populasi lengkap dari daftar induk siswa dan kelompokkan menjadi 6 strata (3 jenjang × 2 domisili). (3) Hitung jatah sampel proporsional tiap strata berdasarkan persentase populasinya untuk target total minimal n = 150 siswa. (4) Lakukan undian acak di tiap strata lalu hubungi siswa terpilih pagi/siang dengan pencatatan tingkat respons agar tidak timbul bias nonrespons.",
+    "rubric": [
+     "Menulis pertanyaan penelitian yang spesifik, terukur, dan netral.",
+     "Membagi kerangka populasi ke dalam strata jenjang kelas dan domisili.",
+     "Menetapkan alokasi sampel proporsional dengan target n memadai.",
+     "Menjelaskan langkah undian acak serta pencegahan bias saat pengumpulan data."
+    ]
+   },
+   "e": "Rancangan sampel lengkap mencakup pertanyaan netral, kerangka strata, proporsi jatah, dan pengacakan."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Makna korelasi r dan variabel pengganggu",
+   "q": "Nilai koefisien korelasi linear r selalu berada di antara -1 dan +1.",
+   "a": "B",
+   "e": "Nilai r = -1 menunjukkan hubungan linear negatif sempurna, r = +1 positif sempurna, dan r = 0 tidak ada hubungan linear."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Makna korelasi r dan variabel pengganggu",
+   "q": "Hasil pengamatan 80 kios mencatat korelasi r = +0,85 antara jumlah payung yang terjual dan jumlah pembeli mi kuah hangat. Apa arti angka tersebut?",
+   "o": [
+    [
+     "Membeli payung otomatis menyebabkan orang menjadi lapar",
+     "Korelasi tidak membuktikan hubungan sebab-akibat."
+    ],
+    [
+     "85% pembeli payung pasti membeli mi kuah di hari yang sama",
+     "Nilai r bukan persentase orang yang membeli keduanya."
+    ],
+    [
+     "Keduanya cenderung naik bersama mengikuti pola garis lurus yang kuat",
+     ""
+    ],
+    [
+     "Kedua variabel pasti memiliki pengaruh saling meniadakan",
+     "Tanda positif berarti arah searah, bukan berlawanan."
+    ]
+   ],
+   "a": "C",
+   "e": "Nilai r = +0,85 menyatakan hubungan linear positif kuat; pengganggu yang masuk akal adalah cuaca hujan atau dingin."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Makna korelasi r dan variabel pengganggu",
+   "q": "Jumlah siswa yang mengenakan jaket tebal dan pemakaian lampu kelas siang hari sama-sama meningkat tajam. Variabel pengganggu paling masuk akal adalah...",
+   "o": [
+    [
+     "Warna tas punggung siswa",
+     "Warna tas tidak berhubungan dengan suhu maupun kecerahan ruang kelas."
+    ],
+    [
+     "Nama mata pelajaran hari Selasa",
+     "Nama mata pelajaran tidak berubah mengikuti suhu udara."
+    ],
+    [
+     "Merek kapur tulis di papan",
+     "Merek kapur tulis tidak memicu pemakaian jaket maupun lampu."
+    ],
+    [
+     "Cuaca mendung dan suhu udara dingin",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Cuaca mendung dingin memicu siswa memakai jaket sekaligus membuat ruang kelas gelap sehingga lampu dinyalakan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Makna korelasi r dan variabel pengganggu",
+   "q": "Pilih semua pernyataan yang benar mengenai koefisien korelasi linear r.",
+   "o": [
+    [
+     "Nilai r dekat 0 belum tentu berarti tidak ada hubungan melengkung.",
+     ""
+    ],
+    [
+     "Nilai r = +0,95 secara otomatis membuktikan bahwa A menyebabkan B.",
+     "Korelasi kuat tetap tidak membuktikan sebab-akibat tanpa kontrol pengganggu."
+    ],
+    [
+     "Nilai r hanya sah jika berada di antara 0 sampai 100.",
+     "Rentang nilai r adalah -1 hingga +1."
+    ],
+    [
+     "Nilai r mendekati -1 menunjukkan hubungan linear negatif yang kuat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Korelasi r mengukur arah dan kekuatan hubungan linear, bukan hubungan kausal maupun pola lengkung."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Makna korelasi r dan variabel pengganggu",
+   "q": "Dalam studi sebab-akibat, variabel pengganggu adalah faktor ketiga yang memengaruhi kedua variabel yang sedang dibandingkan sekaligus.",
+   "a": "B",
+   "e": "Karena memengaruhi A dan B secara bersamaan, variabel pengganggu dapat menciptakan korelasi semu di antara keduanya."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Korelasi gabungan antara penggunaan kipas dan tagihan listrik toko tercatat r = +0,86. Setelah dikontrol pada hari bersuhu sama, korelasinya menjadi r = +0,11. Berapa besar penurunan nilai r tersebut?",
+   "a": {
+    "accepted": [
+     "0,75",
+     "0.75"
+    ],
+    "numeric": 0.75,
+    "tolerance": 0.01
+   },
+   "e": "Penurunan = 0,86 - 0,11 = 0,75."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Data kota menunjukkan korelasi gabungan r = -0,74, sedangkan saat dikelompokkan pada warga berpendapatan sama menjadi r = -0,14. Berapa selisih kekuatan |r| sebelum dan sesudah dikontrol?",
+   "a": {
+    "accepted": [
+     "0,60",
+     "0.60",
+     "0,6",
+     "0.6"
+    ],
+    "numeric": 0.6,
+    "tolerance": 0.01
+   },
+   "e": "Selisih kekuatan = |-0,74| - |-0,14| = 0,74 - 0,14 = 0,60."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Sebuah uji acak terkendali (RCT) diikuti 160 peserta yang dibagi rata menjadi satu kelompok perlakuan dan satu kelompok pembanding. Berapa jumlah peserta di masing-masing kelompok?",
+   "a": {
+    "accepted": [
+     "80",
+     "80 peserta",
+     "80 orang"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "160 / 2 = 80 peserta per kelompok."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Rentang teoretis koefisien korelasi linear Pearson membentang dari -1 hingga +1. Berapa panjang total rentang tersebut?",
+   "a": {
+    "accepted": [
+     "2",
+     "2,0",
+     "2.0"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Panjang rentang = 1 - (-1) = 2."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Di antara keempat koefisien korelasi berikut, manakah yang menunjukkan hubungan linear paling kuat?",
+   "o": [
+    [
+     "r = -0,89",
+     ""
+    ],
+    [
+     "r = +0,62",
+     "Kekuatan linear diukur dari |r|; nilai 0,62 masih lebih kecil daripada 0,89."
+    ],
+    [
+     "r = +0,05",
+     "Nilai 0,05 sangat dekat nol sehingga hampir tidak ada hubungan linear."
+    ],
+    [
+     "r = -0,45",
+     "Kekuatan |-0,45| = 0,45 jauh lebih lemah dibandingkan |-0,89| = 0,89."
+    ]
+   ],
+   "a": "A",
+   "e": "Kekuatan linear ditentukan oleh jarak dari nol (|r|). Karena |-0,89| = 0,89 paling besar, hubungan ini paling kuat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Studi X mencatat korelasi r = -0,75 dan Studi Y mencatat r = +0,25. Berapa selisih kekuatan hubungan linear (|r|) kedua studi tersebut?",
+   "o": [
+    [
+     "1,00",
+     "1,00 adalah jarak bertanda 0,25 - (-0,75), bukan selisih kekuatan |r|."
+    ],
+    [
+     "0,50",
+     ""
+    ],
+    [
+     "0,25",
+     "0,25 hanya mengambil nilai Studi Y tanpa membandingkannya dengan Studi X."
+    ],
+    [
+     "0,75",
+     "0,75 hanya mengambil nilai mutlak Studi X tanpa mengurangkan Studi Y."
+    ]
+   ],
+   "a": "B",
+   "e": "Kekuatan Studi X = |-0,75| = 0,75; Studi Y = |+0,25| = 0,25. Selisihnya = 0,75 - 0,25 = 0,50."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Urutkan ketiga nilai korelasi berikut dari hubungan linear terlemah hingga terkuat: +0,12 ; -0,48 ; +0,83.",
+   "o": [
+    [
+     "-0,48 ; +0,12 ; +0,83",
+     "Urutan itu mengurutkan tanda minus paling kiri, bukan kekuatan nilai mutlak |r|."
+    ],
+    [
+     "+0,83 ; -0,48 ; +0,12",
+     "Urutan ini terbalik dari yang terkuat ke yang terlemah."
+    ],
+    [
+     "+0,12 ; -0,48 ; +0,83",
+     ""
+    ],
+    [
+     "+0,12 ; +0,83 ; -0,48",
+     "Kekuatan |-0,48| = 0,48 lebih kecil daripada |+0,83| = 0,83."
+    ]
+   ],
+   "a": "C",
+   "e": "Nilai mutlaknya berturut-turut 0,12 < 0,48 < 0,83."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca nilai r dan kontrol pengganggu",
+   "q": "Eksperimen acak melibatkan 240 siswa yang terdiri dari 80 siswa kelas X, 80 kelas XI, dan 80 kelas XII. Setiap jenjang dibagi rata secara acak ke kelompok perlakuan dan pembanding. Berapa siswa kelas XI di kelompok perlakuan?",
+   "o": [
+    [
+     "80 siswa",
+     "80 adalah seluruh peserta kelas XI sebelum dibagi ke perlakuan dan pembanding."
+    ],
+    [
+     "120 siswa",
+     "120 adalah setengah dari total 240 siswa semua jenjang, bukan khusus kelas XI."
+    ],
+    [
+     "20 siswa",
+     "20 didapat jika membagi 80 dengan 4, padahal hanya ada 2 kelompok."
+    ],
+    [
+     "40 siswa",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "80 siswa kelas XI dibagi rata ke 2 kelompok menghasilkan 40 siswa di kelompok perlakuan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Data perkebunan mencatat korelasi r = +0,80 antara jumlah orang-orangan sawah dan hasil panen padi. Namun setelah luas lahan sawah dikontrol per hektare, korelasi turun menjadi r = +0,04. Simpulan yang tepat adalah...",
+   "o": [
+    [
+     "Luas lahan merupakan variabel pengganggu yang menjelaskan korelasi awal",
+     ""
+    ],
+    [
+     "Orang-orangan sawah terbukti meningkatkan hasil panen secara langsung",
+     "Setelah luas lahan dikontrol, korelasi hampir nol sehingga tidak mendukung klaim kausal."
+    ],
+    [
+     "Semakin besar r setelah kontrol berarti data asli rusak",
+     "Justru penurunan r setelah kontrol menyingkap adanya faktor pengganggu."
+    ],
+    [
+     "Nilai r awal sebesar +0,80 tidak mungkin dihitung dari data sawah",
+     "Data sawah nyata dapat menghasilkan korelasi kuat bila luas lahan berbeda-beda."
+    ]
+   ],
+   "a": "A",
+   "e": "Sawah lebih luas memakai lebih banyak orang-orangan sekaligus menghasilkan lebih banyak gabah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Manakah skenario yang paling mungkin mengalami salah arah sebab-akibat (kausalitas terbalik)?",
+   "o": [
+    [
+     "Suhu ruang pendingin yang dinaikkan secara acak mempercepat mencairnya es balok",
+     "Ini intervensi terkontrol dengan mekanisme fisika searah yang jelas."
+    ],
+    [
+     "Petugas keamanan berkorelasi dengan keributan, lalu dianggap memicu keributan",
+     ""
+    ],
+    [
+     "Pada uji acak, siswa penerima latihan pernapasan merasa lebih tenang",
+     "Pengacakan mencegah kausalitas terbalik antara perlakuan dan hasil."
+    ],
+    [
+     "Menambah ukuran sampel acak menurunkan margin of error",
+     "Ini hubungan matematis langsung dari rumus 1/√n."
+    ]
+   ],
+   "a": "B",
+   "e": "Petugas keamanan ditempatkan karena area tersebut rawan keributan, bukan sebaliknya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Sebuah sekolah mendapati murid yang memiliki banyak buku di rumah cenderung memperoleh nilai matematika lebih tinggi. Mengapa kita tidak boleh langsung menyimpulkan \"membeli lebih banyak buku otomatis menaikkan nilai\"?",
+   "o": [
+    [
+     "Buku matematika tidak pernah bisa dipakai belajar di rumah",
+     "Buku tentu berguna, tetapi data korelasi saja tidak memisahkan pengaruh lingkungan belajar."
+    ],
+    [
+     "Nilai matematika tidak boleh dibandingkan dengan data jumlah buku",
+     "Keduanya boleh dibandingkan secara statistik, hanya saja bukan bukti kausal."
+    ],
+    [
+     "Kondisi ekonomi keluarga bisa menjadi pengganggu yang memengaruhi keduanya",
+     ""
+    ],
+    [
+     "Hubungan ini pasti memiliki korelasi negatif sempurna",
+     "Narasi justru menyebutkan arah hubungan positif (sama-sama tinggi)."
+    ]
+   ],
+   "a": "C",
+   "e": "Faktor sosial-ekonomi dan dukungan keluarga merupakan pengganggu klasik dalam data pendidikan observasional."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Pilih semua cara yang membantu mengendalikan variabel pengganggu dalam penelitian.",
+   "o": [
+    [
+     "Menyembunyikan data kelompok pembanding agar korelasi terlihat lebih besar.",
+     "Tindakan ini memanipulasi bukti dan justru menghilangkan kontrol."
+    ],
+    [
+     "Menjaga kondisi lingkungan seperti waktu dan tempat tetap sama bagi kedua kelompok.",
+     ""
+    ],
+    [
+     "Menganalisis hubungan secara terpisah di dalam kelompok kondisi yang seragam (stratifikasi/kontrol).",
+     ""
+    ],
+    [
+     "Membagi peserta secara acak ke kelompok perlakuan dan kelompok pembanding (RCT).",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Pengacakan, stratifikasi kontrol, dan penyamaan kondisi lingkungan meredam pengaruh variabel pengganggu."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Data 150 desa memperlihatkan korelasi r = +0,77 antara banyaknya menara pemancar sinyal dan jumlah toko buku. Pilih semua kesimpulan yang benar dari temuan observasional tersebut.",
+   "o": [
+    [
+     "Temuan ini tidak membuktikan menara sinyal menyebabkan berdirinya toko buku.",
+     ""
+    ],
+    [
+     "Korelasi positif menunjukkan kedua variabel cenderung meningkat bersama.",
+     ""
+    ],
+    [
+     "Membangun lebih banyak menara sinyal di hutan kosong pasti memunculkan toko buku.",
+     "Klaim kausal semacam ini mengabaikan variabel pengganggu kepadatan penduduk."
+    ],
+    [
+     "Jumlah penduduk dan tingkat ekonomi wilayah dapat berperan sebagai variabel pengganggu.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Korelasi observasional hanya memetakan keterkaitan linear, sehingga dugaan pengganggu harus diperiksa sebelum menyimpulkan sebab-akibat."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Jika nilai korelasi linear antara dua besaran sama dengan 0,00, keduanya dijamin tidak memiliki hubungan berbentuk melengkung sama sekali.",
+   "a": "S",
+   "e": "Korelasi r hanya membaca pola garis lurus. Hubungan berbentuk parabola atau huruf U dapat menghasilkan r dekat nol meski sangat berkaitan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Di sebuah kecamatan, data bulanan menunjukkan korelasi r = +0,82 antara penjualan obat batuk dan jumlah masker terjual. Jelaskan mengapa data ini tidak membuktikan masker menyebabkan batuk, serta identifikasi variabel pengganggu C yang masuk akal.",
+   "a": {
+    "model_answer": "Korelasi r = +0,82 hanya menunjukkan kedua angka bergerak naik dan turun bersama, tidak menunjukkan mana sebab dan mana akibat. Saat musim pancaroba atau saat kualitas udara memburuk, banyak warga terserang batuk sehingga membeli obat batuk sekaligus memakai masker untuk pencegahan atau menghindari penularan. Jadi variabel pengganggu C adalah musim penyakit pernapasan atau polusi udara.",
+    "rubric": [
+     "Menegaskan bahwa r = +0,82 hanya mengukur arah dan kekuatan linear, bukan sebab-akibat.",
+     "Menolak klaim bahwa masker menyebabkan batuk.",
+     "Mengidentifikasi variabel pengganggu C yang masuk akal (cuaca/pancaroba/polusi/wabah flu).",
+     "Menjelaskan bagaimana C memicu naiknya penjualan obat batuk dan masker sekaligus."
+    ]
+   },
+   "e": "Membedakan korelasi dari sebab-akibat membutuhkan penelusuran faktor pengganggu C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Iklan minuman sereal menyatakan: \"Anak yang sarapan produk kami 90% lebih sering menang lomba catur; terbukti sereal kami mencerdaskan!\" Evaluasi terbaik adalah...",
+   "o": [
+    [
+     "Klaim sahih karena angka 90% terdengar sangat meyakinkan",
+     "Angka besar tanpa desain pembanding terkontrol tetap bukan bukti kausal."
+    ],
+    [
+     "Klaim otomatis benar karena berasal dari iklan televisi resmi",
+     "Status iklan tidak menjamin keabsahan metode analisis data."
+    ],
+    [
+     "Klaim benar jika ditambahkan 100 testimoni orang tua",
+     "Testimoni pribadi tidak menggantikan uji acak terkendali."
+    ],
+    [
+     "Klaim tidak sahih karena korelasinya tidak mengontrol pengganggu",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tanpa kelompok pembanding acak, faktor kebiasaan latihan dan pola hidup keluarga bercampur dengan konsumsi produk."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Pilih semua pertanyaan kritis yang wajib diajukan sebelum mempercayai judul berita \"A terbukti menyebabkan B\".",
+   "o": [
+    [
+     "Apakah warna huruf judul beritanya terlihat menarik?",
+     "Tampilan visual judul tidak memengaruhi keabsahan bukti kausal."
+    ],
+    [
+     "Apakah penelitian memakai pembagian acak dengan kelompok pembanding (RCT)?",
+     ""
+    ],
+    [
+     "Apakah arah sebab-akibat bisa terbalik (B justru memicu A)?",
+     ""
+    ],
+    [
+     "Adakah variabel pengganggu ketiga (C) yang bisa memengaruhi A dan B sekaligus?",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Tiga uji kritis klaim kausal adalah memeriksa pengacakan, variabel pengganggu, dan potensi kausalitas terbalik."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Sebuah sekolah membandingkan rata-rata nilai ujian dua kelas: Kelas A memakai aplikasi latihan baru dan Kelas B tidak. Ternyata Kelas A memang kelas unggulan sejak semester lalu. Nilailah keabsahan klaim \"aplikasi terbukti menaikkan nilai\" dan sarankan perbaikan desainnya.",
+   "a": {
+    "model_answer": "Klaim tersebut tidak sahih karena terdapat variabel pengganggu berupa kemampuan awal siswa (Kelas A sudah unggulan sejak awal). Perbedaan nilai ujian bisa saja muncul karena siswa Kelas A memang lebih mahir meski tanpa aplikasi. Perbaikan desain: gabungkan siswa lalu bagi secara acak ke kelompok pemakai aplikasi dan kelompok pembanding (atau pastikan kedua kelompok memiliki kemampuan awal setara sebelum perlakuan dimulai).",
+    "rubric": [
+     "Menolak keabsahan klaim sebab-akibat saat ini.",
+     "Mengidentifikasi kemampuan awal/status kelas unggulan sebagai variabel pengganggu.",
+     "Menjelaskan mengapa pengganggu merusak perbandingan Kelas A vs B.",
+     "Menyarankan perbaikan dengan pengacakan atau penyetaraan kelompok awal (RCT)."
+    ]
+   },
+   "e": "Uji perbandingan tanpa penyetaraan kelompok awal rentan dikacaukan variabel pengganggu."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menguji klaim sebab-akibat",
+   "q": "Rancanglah kerangka eksperimen acak terkendali (RCT) sederhana di sekolah untuk menguji apakah jeda peregangan 5 menit sebelum pelajaran siang meningkatkan skor kuis singkat. Sertakan pembagian kelompok, variabel yang dikontrol, ukuran hasil, dan alasan mencegah bias.",
+   "a": {
+    "model_answer": "Rancangan RCT 4 poin: (1) Pembagian kelompok: dari 60 siswa relawan, bagi secara undian acak menjadi 30 siswa kelompok perlakuan (peregangan 5 menit) dan 30 siswa kelompok pembanding (duduk membaca bebas 5 menit). (2) Variabel dikontrol: waktu siang yang sama, suhu ruang setara, tingkat kesulitan kuis sama, serta durasi istirahat sebelumnya seragam. (3) Ukuran hasil: skor kuis singkat 10 soal yang dinilai guru tanpa mengetahui siapa masuk kelompok mana. (4) Pencegahan bias: pengacakan meratakan perbedaan kemampuan awal dan rasa kantuk alami siswa sehingga perbedaan skor lebih kuat dikaitkan dengan jeda peregangan.",
+    "rubric": [
+     "Menjelaskan pembagian acak ke kelompok perlakuan dan pembanding.",
+     "Menyebut minimal dua variabel pengganggu yang dikontrol setara.",
+     "Menetapkan ukuran hasil yang terukur dan adil.",
+     "Menjelaskan alasan pengacakan/kontrol mencegah bias dan memperkuat bukti kausal."
+    ]
+   },
+   "e": "Desain RCT yang rapi mengisolasi efek perlakuan dari faktor pengganggu."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep MOE dan selang kepercayaan",
+   "q": "Margin of error (MOE) menggambarkan lebar rentang ketidakpastian akibat pengambilan sampel acak di sekitar estimasi titik.",
+   "a": "B",
+   "e": "Selang kepercayaan dibentuk dengan mengurangkan dan menambahkan MOE dari estimasi titik p̂."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep MOE dan selang kepercayaan",
+   "q": "Mengapa survei dengan 100 responden acak memiliki margin of error lebih besar daripada survei 1.000 responden acak?",
+   "o": [
+    [
+     "Karena n lebih kecil sehingga pengaruh kebetulannya lebih besar",
+     ""
+    ],
+    [
+     "Karena rumus MOE mengalikan persentase dengan 100",
+     "MOE berbanding terbalik dengan akar n, bukan dikali 100."
+    ],
+    [
+     "Karena survei 100 responden pasti dilakukan oleh siswa",
+     "Rumus MOE bergantung pada ukuran sampel n, bukan siapa penelitinya."
+    ],
+    [
+     "Karena angka 1.000 otomatis menghilangkan seluruh bias seleksi",
+     "Ukuran n besar tidak menghapus bias seleksi; ia hanya mempersempit MOE acak."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada rumus MOE ≈ 1/√n, n lebih kecil menghasilkan penyebut lebih kecil sehingga rentang galat lebih lebar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep MOE dan selang kepercayaan",
+   "q": "Jika sebuah laporan survei acak menggunakan rumus pendekatan MOE ≈ 1/√n, apakah angka MOE itu juga sudah mengukur kesalahan akibat pertanyaan yang menggiring responden?",
+   "o": [
+    [
+     "Ya; semua jenis kesalahan survei otomatis terhitung di dalam √n",
+     "Rumus matematis sampel acak tidak dapat mendeteksi kesalahan redaksi atau bias."
+    ],
+    [
+     "Tidak; rumus itu hanya mengukur ketidakpastian acak, bukan bias",
+     ""
+    ],
+    [
+     "Ya; selama tingkat kepercayaan diubah menjadi 95%",
+     "Mengubah tingkat kepercayaan hanya mengubah lebar batas acak, bukan bias metode."
+    ],
+    [
+     "Tidak; karena pertanyaan mengarahkan hanya memengaruhi survei kertas",
+     "Pertanyaan mengarahkan merusak validitas pada semua media survei."
+    ]
+   ],
+   "a": "B",
+   "e": "MOE hanya menggambarkan galat sampling acak. Kesalahan sistematik (bias) tidak tertangkap oleh rumus MOE."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep MOE dan selang kepercayaan",
+   "q": "Pilih semua unsur yang wajib dicantumkan saat menyampaikan hasil survei secara jujur kepada publik.",
+   "o": [
+    [
+     "Ukuran sampel (n) dan metode pemilihan sampel.",
+     ""
+    ],
+    [
+     "Rumus MOE yang dipakai (misalnya pendekatan 1/√n atau 1,96√(p̂(1-p̂)/n)).",
+     ""
+    ],
+    [
+     "Estimasi titik beserta margin of error atau selang kepercayaannya.",
+     ""
+    ],
+    [
+     "Empat angka desimal di belakang koma meskipun n sangat kecil.",
+     "Presisi desimal berlebihan pada sampel kecil justru menyesatkan pembaca."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Transparansi ukuran sampel, metode, rumus MOE, dan selang kepercayaan menjaga kejujuran informasi."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep MOE dan selang kepercayaan",
+   "q": "Pada selang kepercayaan 95%, jika estimasi titik p̂ = 50% dan MOE = 5%, maka batas bawahnya adalah 45% dan batas atasnya 55%.",
+   "a": "B",
+   "e": "Selang dihitung dari [p̂ - MOE, p̂ + MOE] = [50% - 5%, 50% + 5%] = [45%, 55%]."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Survei acak melibatkan n = 256 responden. Hitung margin of error pendekatan 95% menggunakan rumus MOE ≈ 1/√n dalam satuan persen.",
+   "a": {
+    "accepted": [
+     "6,25",
+     "6.25",
+     "6,25%",
+     "6.25%",
+     "6,25 %"
+    ],
+    "numeric": 6.25,
+    "tolerance": 0.01
+   },
+   "e": "√256 = 16. MOE ≈ 1/16 = 0,0625 atau 6,25%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Sebuah lembaga menginginkan target MOE pendekatan 95% (MOE ≈ 1/√n) paling besar 1,25% (0,0125). Berapa ukuran sampel minimum n yang diperlukan?",
+   "a": {
+    "accepted": [
+     "6400",
+     "6.400",
+     "6400 orang",
+     "6.400 orang",
+     "6400 responden",
+     "6.400 responden"
+    ],
+    "numeric": 6400,
+    "tolerance": 0
+   },
+   "e": "1/√n = 0,0125 -> √n = 1 / 0,0125 = 80 -> n = 80² = 6.400 responden."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Uji mutu acak terhadap n = 256 produk mencatat p̂ = 0,20 (20%) cacat ringan. Hitung MOE dalam satuan persen memakai rumus rinci 95%: MOE = 1,96√(p̂(1-p̂)/n).",
+   "a": {
+    "accepted": [
+     "4,9",
+     "4.9",
+     "4,9%",
+     "4.9%",
+     "4,9 %"
+    ],
+    "numeric": 4.9,
+    "tolerance": 0.01
+   },
+   "e": "p̂(1-p̂)/n = (0,20 × 0,80) / 256 = 0,16 / 256 = 0,000625. √0,000625 = 0,025. MOE = 1,96 × 0,025 = 0,049 = 4,9%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Uji coba prototipe pada n = 64 pengguna memakai rumus pendekatan 95% (MOE ≈ 1/√n). Berapa lebar total selang kepercayaan (dari batas bawah sampai batas atas) dalam satuan poin persen?",
+   "a": {
+    "accepted": [
+     "25",
+     "25%",
+     "25 pp",
+     "25 poin persen"
+    ],
+    "numeric": 25,
+    "tolerance": 0.01
+   },
+   "e": "MOE ≈ 1/√64 = 1/8 = 12,5%. Lebar total selang = 2 × MOE = 2 × 12,5% = 25 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Survei skala besar terhadap n = 40.000 responden acak memakai rumus pendekatan 95% (MOE ≈ 1/√n). Berapa margin of error-nya?",
+   "o": [
+    [
+     "0,25%",
+     "0,25% adalah setengah dari 0,5% (keliru membagi dua MOE)."
+    ],
+    [
+     "1%",
+     "1% adalah MOE untuk n = 10.000 (akar 100), bukan n = 40.000."
+    ],
+    [
+     "0,5%",
+     ""
+    ],
+    [
+     "2%",
+     "2% adalah MOE untuk n = 2.500 (akar 50), bukan n = 40.000."
+    ]
+   ],
+   "a": "C",
+   "e": "MOE ≈ 1 / √40.000 = 1 / 200 = 0,005 atau 0,5%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Uji coba acak terhadap n = 64 kemasan menemukan p̂ = 50% menyukai desain baru. Dengan rumus pendekatan 95% (MOE ≈ 1/√n), berapa selang kepercayaan 95%-nya?",
+   "o": [
+    [
+     "[43,75%, 56,25%]",
+     "Batas bawah 43,75% berasal dari pengurangan setengah margin. Geser pusat 50% sejauh 12,5 poin persen ke kiri dan ke kanan."
+    ],
+    [
+     "[50%, 62,5%]",
+     "Batas bawah p̂ - MOE lupa dikurangkan dari 50%."
+    ],
+    [
+     "[40%, 60%]",
+     "Rentang itu memakai MOE 10% (milik n = 100), bukan n = 64."
+    ],
+    [
+     "[37,5%, 62,5%]",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "MOE ≈ 1/√64 = 12,5%. Selang = [50% - 12,5%, 50% + 12,5%] = [37,5%, 62,5%]."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Survei acak terhadap n = 625 warga mencatat p̂ = 0,50 mendukung ruang terbuka hijau. Menggunakan rumus rinci 95% (MOE = 1,96√(p̂(1-p̂)/n)), berapa nilai MOE-nya?",
+   "o": [
+    [
+     "3,92%",
+     ""
+    ],
+    [
+     "4,00%",
+     "4,00% berasal dari rumus pendekatan 1/√625, bukan rumus rinci dengan 1,96."
+    ],
+    [
+     "1,96%",
+     "1,96% adalah setengah dari 3,92% (lupa tidak perlu membagi dua MOE)."
+    ],
+    [
+     "2,00%",
+     "2,00% adalah simpangan galat √(0,25/625) = 0,02 yang lupa dikalikan 1,96."
+    ]
+   ],
+   "a": "A",
+   "e": "√(0,50 × 0,50 / 625) = 0,5 / 25 = 0,02. MOE = 1,96 × 0,02 = 0,0392 atau 3,92%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan MOE dan selang kepercayaan",
+   "q": "Agar margin of error pendekatan 95% (MOE ≈ 1/√n) turun tepat menjadi setengahnya (misalnya dari 8% menjadi 4%), berapa kali lipat ukuran sampel n harus dinaikkan?",
+   "o": [
+    [
+     "2 kali lipat",
+     "Hubungan MOE dan n memuat akar kuadrat, bukan berbanding terbalik linear."
+    ],
+    [
+     "4 kali lipat",
+     ""
+    ],
+    [
+     "8 kali lipat",
+     "Mengubah 2 menjadi 2³ keliru; operasinya kuadrat (2²), bukan pangkat tiga."
+    ],
+    [
+     "16 kali lipat",
+     "16 kali lipat menurunkan MOE menjadi seperempatnya, bukan setengahnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Karena MOE = 1/√n, untuk mendapat MOE/2 kita memerlukan √n baru = 2√n sehingga n baru = 4n."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Dukungan pada Kandidat A berada di selang 95% [47%, 53%] dan Kandidat B di [49%, 55%] (keduanya n = 1.000 acak, MOE ≈ 1/√n). Kesimpulan paling tepat adalah...",
+   "o": [
+    [
+     "Kandidat B pasti menang mutlak karena batas atasnya 55% lebih tinggi",
+     "Tumpang tindih selang membuat urutan sebenarnya belum bisa dipastikan."
+    ],
+    [
+     "Kandidat A pasti menang karena batas bawahnya lebih rendah",
+     "Batas bawah lebih rendah tidak menunjukkan keunggulan."
+    ],
+    [
+     "Belum bisa dipastikan karena kedua selang bertindihan di [49%, 53%]",
+     ""
+    ],
+    [
+     "Survei pasti gagal karena kedua selang seharusnya terpisah jauh",
+     "Selang bertindihan adalah hasil wajar saat perbedaan populasi sangat tipis."
+    ]
+   ],
+   "a": "C",
+   "e": "Bila dua selang kepercayaan bertindihan nyata, kita tidak boleh gegabah menyimpulkan satu kandidat pasti unggul."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Dua media memberitakan survei yang sama (n = 150 acak, x = 93 setuju, MOE pendekatan 1/√150 ≈ 8,2%). Media X menulis \"62% (selang 95% sekitar 54% hingga 70%)\". Media Y menulis \"Tepat 62,00%\". Mana yang lebih akurat secara ilmiah?",
+   "o": [
+    [
+     "Media Y, karena menuliskan dua angka nol di belakang koma terkesan lebih tegas",
+     "Presisi dua desimal tanpa MOE menipu pembaca seolah tidak ada galat."
+    ],
+    [
+     "Keduanya sama salahnya karena tidak membulatkan 62% menjadi 100%",
+     "Membulatkan 62% ke 100% justru merusak informasi data."
+    ],
+    [
+     "Media Y, selama font judulnya dibuat sangat besar",
+     "Tata letak judul tidak mengubah kejujuran ilmiah data."
+    ],
+    [
+     "Media X, karena menyampaikan estimasi titik sekaligus rentang ketidakpastian wajar",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Menyajikan estimasi bulat beserta selang kepercayaan mencerminkan ketidakpastian nyata dari n = 150."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Sebuah laporan riset pasar UMKM memilih metode rumus rinci 1,96√(p̂(1-p̂)/n) dibanding pendekatan 1/√n ketika p̂ = 0,10 dan n = 900. Apa alasan matematisnya?",
+   "o": [
+    [
+     "Karena saat p̂ jauh dari 0,50, rumus rinci memberi MOE lebih tepat",
+     ""
+    ],
+    [
+     "Karena rumus 1/√n tidak boleh digunakan untuk angka n di atas 500",
+     "Rumus pendekatan 1/√n tetap berlaku untuk n besar, hanya bersifat konservatif."
+    ],
+    [
+     "Karena rumus rinci otomatis menghilangkan bias seleksi",
+     "Kedua rumus sama-sama hanya mengukur variasi sampling acak."
+    ],
+    [
+     "Karena rumus rinci selalu menghasilkan MOE sebesar 0%",
+     "Selama n berhingga dan 0 < p̂ < 1, MOE tidak pernah nol."
+    ]
+   ],
+   "a": "A",
+   "e": "Nilai p̂(1-p̂) maksimum saat p̂ = 0,50 (0,25). Saat p̂ = 0,10, p̂(1-p̂) = 0,09 sehingga rumus rinci memberi MOE 1,96% (jauh lebih sempit dari 3,3%)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Perhatikan hasil survei n = 400 acak: p̂ = 52%, MOE pendekatan 95% = 5%. Pilih semua kesimpulan yang tepat.",
+   "o": [
+    [
+     "Terbukti pasti lebih dari 50% seluruh penduduk mendukung.",
+     "Batas bawah selang masih mencapai 47%, di bawah 50%."
+    ],
+    [
+     "Selang kepercayaan 95%-nya adalah [47%, 57%].",
+     ""
+    ],
+    [
+     "Lebar total selang kepercayaan adalah 10 poin persen.",
+     ""
+    ],
+    [
+     "Masih masuk akal secara statistik bahwa proporsi populasi berada sedikit di bawah 50%.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Selang [47%, 57%] membentang 10 poin persen dan masih mencakup nilai di bawah 50%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Dua tim mengadakan survei acak tentang minat kelas musik (rumus MOE ≈ 1/√n): Tim 1 (n = 100) mendapat 58% [48%, 68%], sedangkan Tim 2 (n = 400) mendapat 55% [50%, 60%]. Pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Tim 2 memiliki ketidakpastian lebih sempit karena ukuran sampelnya 4 kali lebih besar.",
+     ""
+    ],
+    [
+     "Kedua hasil konsisten karena selang kepercayaannya bertindihan pada [50%, 60%].",
+     ""
+    ],
+    [
+     "Tim 1 terbukti salah total karena estimasi titiknya berbeda 3 poin persen dari Tim 2.",
+     "Perbedaan 3 poin persen berada jauh di dalam rentang MOE kedua tim."
+    ],
+    [
+     "Rumus pendekatan MOE menghasilkan 10% untuk Tim 1 dan 5% untuk Tim 2.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Tumpang tindih selang menunjukkan kedua tim melaporkan gambaran yang konsisten, dengan presisi lebih tinggi pada Tim 2."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Bila dua selang kepercayaan 95% bertindihan tipis (misalnya [44%, 52%] dan [50%, 58%]), kita otomatis boleh menyimpulkan kedua kelompok pasti berbeda nyata.",
+   "a": "S",
+   "e": "Tumpang tindih selang mengingatkan kita agar tidak buru-buru menyatakan perbedaan pasti sebelum pengujian statistik yang tepat."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Survei acak terhadap n = 900 warga (menggunakan rumus pendekatan 95% MOE ≈ 1/√n) menemukan 432 warga mendukung aturan pengurangan plastik. Hitung p̂, MOE, dan selang kepercayaan 95%-nya, lalu nilai apakah klaim \"sudah pasti mayoritas (>50%) warga mendukung\" tepat.",
+   "a": {
+    "model_answer": "Proporsi sampel p̂ = 432 / 900 = 0,48 atau 48%. MOE ≈ 1/√900 = 1/30 ≈ 0,033 (3,3%). Selang kepercayaan 95% = [48% - 3,3%, 48% + 3,3%] = [44,7%, 51,3%]. Klaim \"sudah pasti mayoritas\" tidak tepat karena sebagian besar selang berada di bawah 50% (bahkan estimasi titiknya 48%), sehingga dukungan belum terbukti melampaui separuh penduduk.",
+    "rubric": [
+     "Menghitung p̂ = 432/900 = 48% dengan benar.",
+     "Menghitung MOE ≈ 1/√900 ≈ 3,3% dengan benar.",
+     "Menyusun selang kepercayaan [44,7%, 51,3%] dengan benar.",
+     "Menolak klaim pasti mayoritas (>50%) dengan alasan yang tepat."
+    ]
+   },
+   "e": "Selang kepercayaan membantu menahan kesimpulan berlebihan di sekitar ambang 50%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Panitia survei sekolah hanya punya anggaran untuk n = 100 responden (MOE ≈ 10%), namun tetap melaporkan \"Kepuasan siswa tepat 73,42%\". Mengapa cara ini perlu dikoreksi?",
+   "o": [
+    [
+     "Karena persentase kepuasan tidak boleh lebih dari 70%",
+     "Nilai di atas 70% sahih secara hitung bila x/n memang demikian."
+    ],
+    [
+     "Dua angka desimal tanpa MOE menyamarkan ketidakpastian ±10%",
+     ""
+    ],
+    [
+     "Karena angka desimal hanya boleh ditulis untuk survei internasional",
+     "Aturan kewajaran presisi berlaku untuk semua skala survei."
+    ],
+    [
+     "Karena laporan sekolah tidak memerlukan angka sama sekali",
+     "Laporan tetap memuat angka estimasi bulat disertai rentang galat."
+    ]
+   ],
+   "a": "B",
+   "e": "Pelaporan etis menyelaraskan jumlah digit dengan lebar MOE agar pembaca tidak salah mengira hasil jauh lebih presisi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Pilih semua praktik komunikasi ketidakpastian yang baik untuk poster infografik sekolah atau desa.",
+   "o": [
+    [
+     "Menulis jelas ukuran sampel n, metode acak, dan nilai MOE.",
+     ""
+    ],
+    [
+     "Menyembunyikan nilai n agar infografik tampak lebih meyakinkan.",
+     "Menyembunyikan n membuat pembaca tidak dapat menilai kekuatan data."
+    ],
+    [
+     "Membulatkan angka persen ke bilangan bulat wajar saat MOE ≥ 1%.",
+     ""
+    ],
+    [
+     "Menampilkan batang estimasi titik dilengkapi garis rentang galat (whisker).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Komunikasi visual yang jujur memadukan grafik rentang galat, ukuran sampel, metode, dan pembulatan proporsional."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Seorang pejabat membaca dua survei kepuasan layanan desa (rumus MOE ≈ 1/√n): Layanan A mendapat 64% dari n = 100 (selang [54%, 74%]) dan Layanan B mendapat 61% dari n = 2.500 (selang [59%, 63%]). Ia menyimpulkan \"Layanan A pasti lebih unggul daripada B\". Nilailah kesimpulan itu.",
+   "a": {
+    "model_answer": "Kesimpulan tersebut keliru. Meskipun estimasi titik Layanan A (64%) lebih tinggi dari B (61%), ketidakpastian Layanan A sangat lebar (±10% hingga [54%, 74%]) sehingga seluruh selang Layanan B ([59%, 63%]) berada di dalamnya. Tidak ada bukti memadai bahwa A pasti lebih baik dari B. Bahkan untuk menilai kepuasan sebenarnya, hasil B jauh lebih presisi karena ukuran sampelnya 25 kali lebih besar.",
+    "rubric": [
+     "Menolak kesimpulan bahwa Layanan A pasti unggul.",
+     "Membandingkan lebar MOE A (±10%) dan B (±2%) berdasarkan ukuran sampelnya.",
+     "Menunjukkan bahwa selang B [59%, 63%] seluruhnya berada di dalam selang A [54%, 74%].",
+     "Menegaskan bahwa B memberi perkiraan yang jauh lebih presisi."
+    ]
+   },
+   "e": "Membandingkan estimasi titik tanpa memeriksa selang kepercayaan memicu kesimpulan keliru."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai klaim selang dan etika pelaporan",
+   "q": "Rancanglah sebuah paragraf ringkasan laporan survei (4 kalimat) yang jujur untuk publik dari data fiktif berikut: survei acak berstrata n = 400 warga kota (MOE pendekatan 1/√n), x = 232 setuju menambah jalur pedestrian. Sertakan estimasi titik, selang kepercayaan 95%, keterbatasan bias, dan peringatan agar tidak menyimpulkan kausalitas semu.",
+   "a": {
+    "model_answer": "Contoh ringkasan 4 kalimat: (1) Survei acak berstrata terhadap n = 400 warga kota (proporsional menurut kecamatan) mencatat 232 responden (p̂ = 58%) mendukung penambahan jalur pedestrian. (2) Menggunakan rumus margin of error pendekatan 95% (MOE ≈ 1/√n = 5%), selang kepercayaan hasil ini berada pada kisaran 53% hingga 63%. (3) Perlu dicatat bahwa MOE 5% hanya mengukur variasi acak dan belum mencakup kemungkinan bias nonrespons dari warga yang menolak diwawancarai. (4) Selain itu, data pendapat ini tidak membuktikan secara sebab-akibat bahwa penambahan jalur pedestrian otomatis menurunkan angka kecelakaan tanpa kajian teknis terkontrol lebih lanjut.",
+    "rubric": [
+     "Menyebutkan metode acak berstrata, n = 400, dan estimasi titik p̂ = 58% dengan benar.",
+     "Menghitung dan mencantumkan MOE = 5% serta selang [53%, 63%].",
+     "Menyebutkan batas MOE terhadap bias nonrespons atau bias seleksi.",
+     "Menambahkan catatan bahwa survei tidak otomatis membuktikan klaim sebab-akibat."
+    ]
+   },
+   "e": "Laporan analisis data yang matang menggabungkan pemilihan sampel, batas klaim kausal, dan kejujuran selang kepercayaan."
+  }
+ ]
+}

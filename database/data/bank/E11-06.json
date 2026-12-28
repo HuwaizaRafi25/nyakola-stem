@@ -1,0 +1,1639 @@
+{
+ "module": "E11-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Luas sapuan dan persamaan daya angin",
+   "q": "Dalam rumus daya angin P angin = ½ ρ A v³, luas sapuan rotor dihitung memakai luas lingkaran A = π R².",
+   "a": "B",
+   "e": "Ujung bilah berputar membentuk lingkaran berjari-jari R sehingga luas sapuannya A = πR²."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Luas sapuan dan persamaan daya angin",
+   "q": "Mengapa faktor kecepatan angin muncul sebagai pangkat tiga (v³) dalam rumus daya angin?",
+   "o": [
+    [
+     "Karena energi per kilogram ∝ v² dan laju massa udara ∝ v",
+     ""
+    ],
+    [
+     "Karena bilah turbin selalu berjumlah tiga buah",
+     "Jumlah bilah tidak mengubah eksponen kecepatan angin."
+    ],
+    [
+     "Karena udara hanya dapat mengalir dalam tiga arah utama",
+     "Aliran masuk dianggap satu arah; eksponen tiga berasal dari energi dan laju massa."
+    ],
+    [
+     "Karena massa jenis udara meningkat sebanding dengan v²",
+     "Pada kelajuan angin permukaan, kerapatan udara dianggap tetap 1,2 kg/m³."
+    ]
+   ],
+   "a": "A",
+   "e": "P = ½ (ρ A v) v² = ½ ρ A v³."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Luas sapuan dan persamaan daya angin",
+   "q": "Sebuah rotor turbin di halaman sekolah memiliki jari-jari bilah R = 6 m. Dengan π = 3,14, berapa luas sapuan lingkarannya dalam m²?",
+   "a": {
+    "accepted": [
+     "113,04",
+     "113.04",
+     "113,04 m²",
+     "113.04 m²"
+    ],
+    "numeric": 113.04,
+    "tolerance": 4.423213021939137e-05
+   },
+   "e": "A = 3,14 × 6² = 3,14 × 36 = 113,04 m²."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Luas sapuan dan persamaan daya angin",
+   "q": "Turbin kecil di tambak garam berjari-jari 3 m menerima angin 10 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa daya angin yang menembus rotor?",
+   "o": [
+    [
+     "1,70 kW",
+     "Kecepatan angin hanya dikuadratkan (v²), bukan dipangkatkan tiga (v³)."
+    ],
+    [
+     "16,96 kW",
+     ""
+    ],
+    [
+     "0,17 kW",
+     "Kecepatan angin tidak dipangkatkan sama sekali."
+    ],
+    [
+     "5,65 kW",
+     "Jari-jari bilah 3 m belum dikuadratkan pada rumus luas sapuan."
+    ]
+   ],
+   "a": "B",
+   "e": "A = 3,14 × 9 = 28,26 m². P = 0,5 × 1,2 × 28,26 × 1.000 = 16.956 W ≈ 16,96 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Luas sapuan dan persamaan daya angin",
+   "q": "Pilih semua pernyataan yang benar mengenai bagian depan turbin angin pada topik daya angin.",
+   "o": [
+    [
+     "Daya angin berbanding lurus dengan panjang jari-jari bilah tanpa kuadrat.",
+     "Luas sapuan A = πR² sehingga daya sebanding dengan R²."
+    ],
+    [
+     "Luas sapuan rotor bertambah empat kali bila jari-jari bilah digandakan.",
+     ""
+    ],
+    [
+     "Anemometer dipakai untuk mengukur kecepatan angin yang masuk ke rotor.",
+     ""
+    ],
+    [
+     "Nilai kerapatan udara latihan pesisir tropis adalah 1,2 kg/m³.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Luas sapuan sebanding dengan R², anemometer mengukur v, dan ρ latihan pesisir tropis adalah 1,2 kg/m³."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Jika kecepatan angin turun dari 8 m/s menjadi 4 m/s pada turbin yang sama, daya angin ikut turun menjadi setengahnya.",
+   "a": "S",
+   "e": "Kecepatan menjadi setengah (0,5×) membuat daya angin menjadi 0,5³ = 1/8 dari semula, bukan setengahnya."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Rotor berjari-jari 5 m diterpa angin pagi 4 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa daya anginnya dalam kW? (Tulis dua desimal.)",
+   "a": {
+    "accepted": [
+     "3,01",
+     "3.01",
+     "3,01 kW",
+     "3.01 kW",
+     "3,014",
+     "3,0144"
+    ],
+    "numeric": 3.01,
+    "tolerance": 0.01
+   },
+   "e": "A = 78,5 m², v³ = 64. P = 0,5 × 1,2 × 78,5 × 64 = 3.014,4 W ≈ 3,01 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Turbin di dermaga nelayan berjari-jari 6 m menerima angin 5 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa daya anginnya?",
+   "o": [
+    [
+     "1,70 kW",
+     "Kecepatan angin hanya dikuadratkan (5² = 25), bukan dipangkatkan tiga."
+    ],
+    [
+     "0,34 kW",
+     "Kecepatan angin tidak dipangkatkan (memakai 5)."
+    ],
+    [
+     "8,48 kW",
+     ""
+    ],
+    [
+     "1,41 kW",
+     "Jari-jari bilah 6 m belum dikuadratkan pada rumus luas sapuan."
+    ]
+   ],
+   "a": "C",
+   "e": "A = 3,14 × 36 = 113,04 m². P = 0,5 × 1,2 × 113,04 × 125 = 8.478 W ≈ 8,48 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Kecepatan angin meningkat dari 5 m/s menjadi 7 m/s pada turbin yang sama. Berapa kali daya angin setelah perubahan dibandingkan semula?",
+   "o": [
+    [
+     "1,4 kali",
+     "Itu rasio kecepatan v₂/v₁, belum dipangkatkan tiga."
+    ],
+    [
+     "1,96 kali",
+     "Rasio kecepatan hanya dikuadratkan (1,4²), bukan dipangkatkan tiga."
+    ],
+    [
+     "4,2 kali",
+     "Rasio 1,4 dikalikan 3 secara keliru, bukan dipangkatkan tiga."
+    ],
+    [
+     "2,74 kali",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "(7/5)³ = 1,4³ = 2,744 ≈ 2,74 kali."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Jari-jari bilah turbin diperpanjang dari 8 m menjadi 12 m pada kecepatan angin yang sama. Berapa kali daya angin menjadi?",
+   "a": {
+    "accepted": [
+     "2,25",
+     "2.25",
+     "2,25 kali",
+     "2.25 kali"
+    ],
+    "numeric": 2.25,
+    "tolerance": 0.01
+   },
+   "e": "Rasio luas sapuan = (12/8)² = 1,5² = 2,25 kali."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Turbin koperasi berjari-jari 2 m berada di angin 10 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa daya angin yang tersedia?",
+   "o": [
+    [
+     "0,75 kW",
+     "Kecepatan angin hanya dikuadratkan (v²), bukan v³."
+    ],
+    [
+     "7,54 kW",
+     ""
+    ],
+    [
+     "3,77 kW",
+     "Jari-jari 2 m belum dikuadratkan pada rumus luas sapuan."
+    ],
+    [
+     "15,07 kW",
+     "Faktor setengah (½) pada rumus daya angin belum dikalikan."
+    ]
+   ],
+   "a": "B",
+   "e": "A = 3,14 × 4 = 12,56 m². P = 0,5 × 1,2 × 12,56 × 1.000 = 7.536 W ≈ 7,54 kW."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Daya angin yang menembus rotor sebesar 15,072 kW pada angin 5 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa jari-jari bilahnya dalam m?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 m"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "A = 15.072 / (0,5 × 1,2 × 125) = 200,96 m². R² = 200,96 / 3,14 = 64 → R = 8 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya angin dan perbandingan parameter",
+   "q": "Pada angin tetap 6 m/s (ρ = 1,2 kg/m³, π = 3,14), turbin pasar desa memiliki jari-jari bilah 10 m. Berapa daya anginnya?",
+   "o": [
+    [
+     "6,78 kW",
+     "Kecepatan angin hanya dikuadratkan (36), bukan dipangkatkan tiga (216)."
+    ],
+    [
+     "4,07 kW",
+     "Jari-jari bilah tidak dikuadratkan (memakai 10, bukan 100)."
+    ],
+    [
+     "40,69 kW",
+     ""
+    ],
+    [
+     "81,39 kW",
+     "Faktor setengah (½) belum dikalikan."
+    ]
+   ],
+   "a": "C",
+   "e": "A = 314 m², v³ = 216. P = 0,5 × 1,2 × 314 × 216 = 40.694,4 W ≈ 40,69 kW."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Dua turbin dengan kecepatan angin sama akan menerima daya yang sama meskipun salah satu bilahnya lebih panjang.",
+   "a": "S",
+   "e": "Bilah yang lebih panjang memiliki luas sapuan πR² lebih besar sehingga menerima daya angin lebih besar."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Tabel uji pantai (ρ = 1,2 kg/m³, π = 3,14): Titik P (R = 6 m, v = 10 m/s) dan Titik Q (R = 12 m, v = 5 m/s). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Luas sapuan Titik Q adalah empat kali luas sapuan Titik P.",
+     ""
+    ],
+    [
+     "Daya angin Titik P sekitar 67,82 kW.",
+     ""
+    ],
+    [
+     "Daya angin Titik Q sekitar 33,91 kW.",
+     ""
+    ],
+    [
+     "Daya angin Titik Q lebih besar daripada Titik P karena bilahnya lebih panjang.",
+     "Meski R Q dua kali P, v Q hanya setengahnya sehingga daya Q setengah dari P."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "P(P) = 67,82 kW dan P(Q) = 33,91 kW; P dua kali lebih besar daripada Q."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Catatan angin harian di desa pesisir untuk R = 5 m (ρ = 1,2 kg/m³, π = 3,14): pagi 4 m/s, siang 7 m/s, malam 6 m/s. Berapa selisih daya angin siang dan pagi?",
+   "o": [
+    [
+     "13,14 kW",
+     ""
+    ],
+    [
+     "16,16 kW",
+     "Ini daya angin siang saja, belum dikurangi daya pagi."
+    ],
+    [
+     "3,01 kW",
+     "Ini daya angin pagi saja, bukan selisih siang dan pagi."
+    ],
+    [
+     "5,98 kW",
+     "Ini selisih siang (16,16 kW) dengan malam (10,17 kW), bukan pagi."
+    ]
+   ],
+   "a": "A",
+   "e": "P(7) = 16,155 kW; P(4) = 3,014 kW. Selisih ≈ 13,14 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Sebuah lokasi uji memiliki angin rata-rata 9 m/s, sedangkan lokasi pembanding 6 m/s (jari-jari bilah sama). Berapa persen lebih besar daya angin lokasi uji dibandingkan pembanding?",
+   "o": [
+    [
+     "50%",
+     "Angka 50% hanya selisih kecepatan (9 − 6)/6, belum dipangkatkan tiga."
+    ],
+    [
+     "125%",
+     "Itu kenaikan untuk kuadrat kecepatan (1,5² − 1), bukan pangkat tiga."
+    ],
+    [
+     "337,5%",
+     "Itu rasio totalnya (3,375 kali), bukan persen kenaikannya."
+    ],
+    [
+     "237,5%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "(9/6)³ = 1,5³ = 3,375 kali → kenaikan sebesar (3,375 − 1) × 100% = 237,5%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Batas daya angin turbin uji adalah 15 sampai 40 kW. Seorang siswa memeriksa dua lokasi (ρ = 1,2, π = 3,14): Lokasi A (R = 6 m, v = 8 m/s) dan Lokasi B (R = 4 m, v = 9 m/s). Putusan yang tepat adalah ...",
+   "o": [
+    [
+     "Hanya Lokasi A yang layak karena Lokasi B melebihi 40 kW",
+     "Daya Lokasi B hanya 21,97 kW, masih di bawah 40 kW."
+    ],
+    [
+     "Hanya Lokasi B yang layak karena Lokasi A kurang dari 15 kW",
+     "Daya Lokasi A mencapai 34,73 kW, jauh di atas 15 kW."
+    ],
+    [
+     "Keduanya layak karena berada di dalam rentang 15 sampai 40 kW",
+     ""
+    ],
+    [
+     "Keduanya kurang dari 15 kW sehingga ditolak",
+     "Hitungan ini terjadi bila kecepatan hanya dikuadratkan atau R tidak dikuadratkan."
+    ]
+   ],
+   "a": "C",
+   "e": "P(A) = 34,73 kW dan P(B) = 21,97 kW; keduanya berada dalam rentang 15 sampai 40 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Pilih semua pasangan (R, v) yang menghasilkan daya angin DI ATAS 40 kW pada ρ = 1,2 kg/m³ dan π = 3,14.",
+   "o": [
+    [
+     "R = 10 m, v = 9 m/s",
+     ""
+    ],
+    [
+     "R = 10 m, v = 6 m/s",
+     ""
+    ],
+    [
+     "R = 6 m, v = 10 m/s",
+     ""
+    ],
+    [
+     "R = 5 m, v = 4 m/s",
+     "Hanya menghasilkan sekitar 3,01 kW, jauh di bawah 40 kW."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "R=10,v=9 → 137,34 kW; R=6,v=10 → 67,82 kW; R=10,v=6 → 40,69 kW (semuanya > 40 kW)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Seorang siswa menghitung daya angin untuk R = 10 m dan v = 4 m/s (ρ = 1,2 kg/m³, π = 3,14) lalu memperoleh 3,01 kW. Jelaskan kekeliruannya dan hitung nilai yang benar.",
+   "a": {
+    "model_answer": "Siswa tersebut hanya mengkuadratkan kecepatan angin (v² = 16), sehingga memperoleh 0,5 × 1,2 × 314 × 16 = 3.014,4 W ≈ 3,01 kW. Rumus daya angin yang benar memakai pangkat tiga kecepatan (v³ = 64). Maka P angin = 0,5 × 1,2 × 314 × 64 = 12.057,6 W ≈ 12,06 kW, empat kali lebih besar daripada jawaban siswa.",
+    "rubric": [
+     "Mengidentifikasi kesalahan memakai v² bukan v³.",
+     "Menghitung luas sapuan A = 314 m² dengan tepat.",
+     "Menghitung v³ = 64.",
+     "Mendapatkan daya angin benar sebesar 12,06 kW."
+    ]
+   },
+   "e": "Membedakan kuadrat dan pangkat tiga mencegah kesalahan besar dalam survei energi angin."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Seorang pengelola tambak berkata, \"Daripada repot pindah ke lokasi berangin 6 m/s, kita tetap di tempat 4 m/s saja dan perpanjang bilah sedikit 10%.\" Penilaian terbaik adalah ...",
+   "o": [
+    [
+     "Benar; kenaikan R 10% pasti lebih besar daripada kenaikan v dari 4 ke 6 m/s",
+     "1,1² = 1,21 jauh lebih kecil daripada 1,5³ = 3,375."
+    ],
+    [
+     "Keliru; bilah 10% lebih panjang hanya menaikkan daya 21%, bukan 237,5%",
+     ""
+    ],
+    [
+     "Benar; panjang bilah dipangkatkan tiga sedangkan kecepatan hanya linear",
+     "Justru terbalik: panjang bilah berpangkat dua (R²) dan kecepatan berpangkat tiga (v³)."
+    ],
+    [
+     "Keliru; memperpanjang bilah justru selalu menurunkan daya angin",
+     "Memperpanjang bilah menaikkan daya sebesar kuadratnya, namun kenaikannya tidak sebesar v³."
+    ]
+   ],
+   "a": "B",
+   "e": "(1,1)² = 1,21 (+21%), sedangkan (6/4)³ = 3,375 (+237,5%)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Pilih semua hal yang memengaruhi ketelitian nilai daya angin saat memakai model latihan ρ = 1,2 kg/m³ dan π = 3,14.",
+   "o": [
+    [
+     "Kecepatan angin berfluktuasi sepanjang jam sehingga rata-rata sederhana bisa meremehkan daya.",
+     ""
+    ],
+    [
+     "Posisi pemasangan anemometer agar tidak tertutup bangunan atau berada di belakang rotor.",
+     ""
+    ],
+    [
+     "Perubahan warna cat menara turbin yang membuat rumus v³ tidak berlaku.",
+     "Warna cat tidak mengubah hukum fisika daya angin."
+    ],
+    [
+     "Perubahan suhu dan ketinggian tempat yang sedikit mengubah kerapatan udara nyata.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Kerapatan udara nyata, posisi anemometer, dan fluktuasi angin (karena v³) memengaruhi ketelitian."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Desa Pantai Baru ingin memilih satu lokasi pemasangan turbin uji R = 5 m (ρ = 1,2 kg/m³, π = 3,14): Lokasi Utara (angin stabil 7 m/s) atau Lokasi Selatan (angin rata-rata 5 m/s dengan sesekali hembusan 7 m/s). Nilailah mana yang jauh lebih potensial dan buktikan dengan hitung daya.",
+   "a": {
+    "model_answer": "Untuk Lokasi Utara (7 m/s): A = 3,14 × 25 = 78,5 m², v³ = 343, sehingga P angin = 0,5 × 1,2 × 78,5 × 343 = 16.155,3 W ≈ 16,16 kW. Untuk angin rata-rata Lokasi Selatan (5 m/s): v³ = 125, sehingga P angin = 0,5 × 1,2 × 78,5 × 125 = 5.887,5 W ≈ 5,89 kW. Karena hubungan v³, daya di Lokasi Utara sekitar 2,74 kali lebih besar dibandingkan kondisi rata-rata Lokasi Selatan. Maka Lokasi Utara jauh lebih potensial.",
+    "rubric": [
+     "Menghitung luas sapuan A = 78,5 m².",
+     "Menghitung daya Lokasi Utara sebesar 16,16 kW.",
+     "Menghitung daya rata-rata Lokasi Selatan sebesar 5,89 kW.",
+     "Menyimpulkan Lokasi Utara sekitar 2,74× lebih besar dan lebih potensial."
+    ]
+   },
+   "e": "Perbedaan kecil kecepatan angin rata-rata berdampak besar karena faktor v³."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis data dan evaluasi potensi angin",
+   "q": "Rancang satu spesifikasi uji turbin angin sederhana (nilai R dan kecepatan angin v) yang menghasilkan daya angin antara 20 kW dan 30 kW pada ρ = 1,2 kg/m³ dan π = 3,14. Jelaskan juga alasan pemilihan ukuran R agar tidak terlalu besar untuk halaman sekolah.",
+   "a": {
+    "model_answer": "Salah satu rancangan valid: pilih R = 5 m (diameter 10 m, cukup ringkas untuk area terbuka sekolah) dan v = 8 m/s. Hitung A = 3,14 × 25 = 78,5 m², v³ = 512, sehingga P angin = 0,5 × 1,2 × 78,5 × 512 = 24.115,2 W ≈ 24,12 kW. Nilai ini tepat berada di antara 20 kW dan 30 kW. Jika R terlalu besar misalnya 12 m, ruang bebas dan tinggi menara yang dibutuhkan menjadi berlebihan untuk halaman sekolah.",
+    "rubric": [
+     "Memilih pasangan R dan v yang masuk akal.",
+     "Menghitung A = πR² dengan π = 3,14 secara tepat.",
+     "Membuktikan P angin berada dalam rentang 20 sampai 30 kW.",
+     "Menjelaskan pertimbangan ukuran R terhadap ruang aman sekolah."
+    ]
+   },
+   "e": "Tugas desain terbuka: setiap pasangan R dan v yang memenuhi 20–30 kW dan dijelaskan dengan baik diterima."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tabung aliran dan hukum Betz",
+   "q": "Menurut batas Betz, koefisien daya maksimum teoritis sebuah rotor angin ideal adalah 16/27 atau sekitar 59,3%.",
+   "a": "B",
+   "e": "Hukum Betz menetapkan Cp maks = 16/27 ≈ 59,3%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tabung aliran dan hukum Betz",
+   "q": "Saat angin menyerahkan sebagian energinya ke rotor turbin, mengapa tabung aliran udara melebar di belakang rotor?",
+   "o": [
+    [
+     "Karena angin di belakang rotor memanas hingga ratusan derajat",
+     "Perubahan suhu akibat rotor sangat kecil dan bukan penyebab pelebaran tabung."
+    ],
+    [
+     "Karena generator meniupkan udara tambahan dari dalam menara",
+     "Generator mengubah energi mekanik menjadi listrik, bukan meniup angin."
+    ],
+    [
+     "Karena massa jenis udara hilang sebagian setelah melewati bilah",
+     "Massa udara tetap kekal saat melintasi rotor."
+    ],
+    [
+     "Karena udara melambat sehingga penampangnya harus melebar",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kontinuitas aliran menjaga laju massa tetap: saat v turun, luas penampang tabung aliran meningkat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Tabung aliran dan hukum Betz",
+   "q": "Sebuah turbin ideal memiliki daya angin 50 kW di rotornya. Dengan batas Betz 16/27, berapa daya mekanik maksimum teoritis yang dapat ditangkap rotor dalam kW? (Tulis satu desimal.)",
+   "a": {
+    "accepted": [
+     "29,6",
+     "29.6",
+     "29,6 kW",
+     "29.6 kW",
+     "29,63",
+     "29.63",
+     "29,63 kW",
+     "29.63 kW"
+    ],
+    "numeric": 29.6,
+    "tolerance": 0.01
+   },
+   "e": "50 × 16/27 = 800 / 27 ≈ 29,63 kW (29,6 kW)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tabung aliran dan hukum Betz",
+   "q": "Daya angin di rotor 40 kW melewati turbin dengan Cp = 0,35, ηm = 0,90, dan ηg = 0,85. Berapa daya listrik yang keluar?",
+   "o": [
+    [
+     "10,71 kW",
+     ""
+    ],
+    [
+     "14 kW",
+     "Efisiensi mekanis dan generator (0,90 × 0,85) belum ikut dikalikan."
+    ],
+    [
+     "12,6 kW",
+     "Perhitungan berhenti pada keluaran mekanis 12,6 kW. Rugi generator masih mengambil 15% dari daya itu."
+    ],
+    [
+     "30,6 kW",
+     "Koefisien daya Cp = 0,35 belum dikalikan pada daya angin."
+    ]
+   ],
+   "a": "A",
+   "e": "P listrik = 40 × 0,35 × 0,90 × 0,85 = 10,71 kW."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Tabung aliran dan hukum Betz",
+   "q": "Pilih semua pernyataan yang benar mengenai batas Betz dan koefisien daya Cp.",
+   "o": [
+    [
+     "Udara di belakang rotor tidak boleh berhenti total agar aliran baru dapat masuk.",
+     ""
+    ],
+    [
+     "Daya listrik keluaran harus memasukkan ηm dan ηg selain Cp.",
+     ""
+    ],
+    [
+     "Batas Betz dapat ditembus menjadi 90% cukup dengan memperbanyak jumlah bilah.",
+     "Menambah bilah tidak menghilangkan hukum kekekalan momentum aliran udara."
+    ],
+    [
+     "Koefisien daya Cp rotor nyata selalu lebih kecil daripada 59,3%.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Batas Betz berasal dari kekekalan massa dan momentum, bukan kekurangan jumlah bilah."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Dalam menghitung daya listrik dari daya angin, nilai Cp, ηm, dan ηg harus dijumlahkan.",
+   "a": "S",
+   "e": "Efisiensi berantai wajib dikalikan: P listrik = P angin × Cp × ηm × ηg."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Turbin menerima daya angin 60 kW dengan Cp = 0,42, ηm = 0,85, dan ηg = 0,90. Berapa daya listrik yang dihasilkan dalam kW? (Tulis dua desimal.)",
+   "a": {
+    "accepted": [
+     "19,28",
+     "19.28",
+     "19,28 kW",
+     "19.28 kW",
+     "19,278"
+    ],
+    "numeric": 19.28,
+    "tolerance": 0.01
+   },
+   "e": "P listrik = 60 × 0,42 × 0,85 × 0,90 = 19,278 kW ≈ 19,28 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Pembangkit angin pesisir menerima daya angin 100 kW dengan Cp = 0,40, ηm = 0,88, dan ηg = 0,90. Berapa daya listrik akhirnya?",
+   "o": [
+    [
+     "40 kW",
+     "Hanya Cp yang dikalikan; rugi mekanis dan generator diabaikan."
+    ],
+    [
+     "35,2 kW",
+     "Angka 35,2 kW mengandaikan generator tanpa rugi. Terapkan faktor konversi listrik 0,90 pada daya poros."
+    ],
+    [
+     "31,68 kW",
+     ""
+    ],
+    [
+     "79,2 kW",
+     "Koefisien daya Cp = 0,40 belum ikut dikalikan."
+    ]
+   ],
+   "a": "C",
+   "e": "P listrik = 100 × 0,40 × 0,88 × 0,90 = 31,68 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Untuk menghasilkan daya listrik 36 kW dari turbin dengan Cp = 0,40, ηm = 0,90, dan ηg = 0,90, berapa daya angin minimum yang harus melewati rotor?",
+   "o": [
+    [
+     "90 kW",
+     "Hanya dibagi Cp; efisiensi mekanis dan generator belum dipakai."
+    ],
+    [
+     "111,11 kW",
+     ""
+    ],
+    [
+     "100 kW",
+     "Efisiensi generator 0,90 lupa dibagi."
+    ],
+    [
+     "11,66 kW",
+     "Daya listrik dikalikan efisiensi total, bukan dibagi."
+    ]
+   ],
+   "a": "B",
+   "e": "Faktor total = 0,40 × 0,90 × 0,90 = 0,324. P angin = 36 / 0,324 ≈ 111,11 kW."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Daya angin 45 kW menghasilkan listrik 16,2 kW melalui sistem dengan ηm = 0,90 dan ηg = 0,90. Berapa nilai koefisien daya Cp turbin itu? (Tulis dua desimal.)",
+   "a": {
+    "accepted": [
+     "0,44",
+     "0.44",
+     "0,444",
+     "44,4%"
+    ],
+    "numeric": 0.44,
+    "tolerance": 0.01
+   },
+   "e": "Cp = 16,2 / (45 × 0,90 × 0,90) = 16,2 / 36,45 = 0,444... ≈ 0,44."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Koperasi desa memeriksa brosur turbin yang mengklaim 18 kW listrik dari daya angin 30 kW dengan ηm = 0,90 dan ηg = 0,85. Berapa nilai Cp klaimnya?",
+   "o": [
+    [
+     "78,4%",
+     ""
+    ],
+    [
+     "60%",
+     "Angka 60% lupa membagi dengan ηm × ηg = 0,765."
+    ],
+    [
+     "66,7%",
+     "Efisiensi generator 0,85 belum ikut dibagi."
+    ],
+    [
+     "45,9%",
+     "Efisiensi total dikalikan ke rasio 18/30, bukan membagi."
+    ]
+   ],
+   "a": "A",
+   "e": "Cp = 18 / (30 × 0,90 × 0,85) = 18 / 22,95 ≈ 0,784 = 78,4%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Klaim brosur menyebut P listrik 22 kW dari P angin 40 kW dengan ηm = 0,90 dan ηg = 0,90. Berapa persen Cp klaimnya? (Tulis satu desimal.)",
+   "a": {
+    "accepted": [
+     "67,9",
+     "67.9",
+     "67,9%",
+     "67.9%"
+    ],
+    "numeric": 67.9,
+    "tolerance": 0.01
+   },
+   "e": "Cp = 22 / (40 × 0,81) = 22 / 32,4 ≈ 0,679 = 67,9%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perhitungan rantai efisiensi turbin angin",
+   "q": "Turbin dengan P angin 32 kW, ηm = 0,80, dan ηg = 0,90 diklaim menghasilkan 16 kW listrik. Apa putusan terhadap klaim tersebut?",
+   "o": [
+    [
+     "Wajar karena 16 kW tepat 50% dari 32 kW",
+     "Mengabaikan rugi mekanis dan generator membuat klaim mustahil tampak wajar."
+    ],
+    [
+     "Terlalu optimistis tetapi masih di bawah Betz",
+     "Setelah dibagi 0,80 × 0,90 = 0,72, Cp menjadi 69,4% (> 59,3%)."
+    ],
+    [
+     "Daya listrik pasti 32 kW tanpa rugi apa pun",
+     "Generator dan rotor tidak mungkin bekerja dengan efisiensi 100%."
+    ],
+    [
+     "Melanggar batas Betz karena membutuhkan Cp sekitar 69,4%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Cp = 16 / (32 × 0,80 × 0,90) = 16 / 23,04 ≈ 69,4% > 59,3%."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Sebuah brosur yang mengklaim Cp sebesar 42% pada turbin tiga bilah komersial masih tergolong wajar.",
+   "a": "B",
+   "e": "Nilai 42% berada di bawah 45% dan jauh di bawah batas Betz 59,3%."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Pilih semua klaim brosur yang MELANGGAR batas Betz (Cp klaim > 59,3%) setelah memasukkan efisiensi mekanis dan generator.",
+   "o": [
+    [
+     "P angin 40 kW, ηm = 0,90, ηg = 0,90, klaim 22 kW listrik.",
+     ""
+    ],
+    [
+     "P angin 30 kW, ηm = 0,90, ηg = 0,85, klaim 18 kW listrik.",
+     ""
+    ],
+    [
+     "P angin 25 kW, ηm = 0,85, ηg = 0,90, klaim 14 kW listrik.",
+     ""
+    ],
+    [
+     "P angin 50 kW, ηm = 0,90, ηg = 0,90, klaim 16 kW listrik.",
+     "Cp klaimnya hanya 39,5%, masih wajar di bawah 45%."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Ketiga klaim pertama masing-masing menuntut Cp 73,2%, 67,9%, dan 78,4%, semuanya di atas 59,3%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Dua paket turbin menerima daya angin 50 kW. Paket I (Cp = 0,40, ηm = 0,90, ηg = 0,85) dan Paket II (Cp = 0,45, ηm = 0,80, ηg = 0,80). Manakah yang lebih menguntungkan?",
+   "o": [
+    [
+     "Paket II unggul karena nilai Cp-nya lebih tinggi 0,05",
+     "Rugi penggerak dan generator Paket II lebih besar sehingga hasil akhirnya kalah."
+    ],
+    [
+     "Paket I unggul 0,90 kW dibanding Paket II",
+     ""
+    ],
+    [
+     "Keduanya sama karena hasil jumlah Cp + ηm + ηg mirip",
+     "Efisiensi berantai wajib dikalikan, bukan dijumlahkan."
+    ],
+    [
+     "Paket II unggul 2,5 kW karena selisih Cp pada 50 kW adalah 2,5 kW",
+     "Belum memperhitungkan ηm dan ηg kedua paket."
+    ]
+   ],
+   "a": "B",
+   "e": "P(I) = 50 × 0,40 × 0,90 × 0,85 = 15,30 kW; P(II) = 50 × 0,45 × 0,80 × 0,80 = 14,40 kW. Selisih 0,90 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Mengapa seseorang yang lupa membagi dengan ηm dan ηg bisa tertipu oleh klaim brosur P listrik 14 kW pada P angin 25 kW (ηm = 0,85, ηg = 0,90)?",
+   "o": [
+    [
+     "Karena rasio 14/25 selalu menghasilkan 100%",
+     "Rasio 14/25 adalah 56%, bukan 100%."
+    ],
+    [
+     "Karena batas Betz turun menjadi 20% bila memakai generator",
+     "Batas Betz rotor tetap 59,3%; generator masuk lewat ηg."
+    ],
+    [
+     "Karena rasionya tampak 56%, padahal Cp aslinya 73,2%",
+     ""
+    ],
+    [
+     "Karena efisiensi mekanis menambah daya angin dari luar",
+     "Efisiensi mekanis selalu mengurangi daya mekanik, bukan menambah."
+    ]
+   ],
+   "a": "C",
+   "e": "14 / 25 = 56% (di bawah 59,3%), tetapi 14 / (25 × 0,85 × 0,90) = 73,2% (melanggar Betz)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Berapa persen daya angin awal yang hilang sebelum menjadi listrik pada sistem dengan Cp = 0,40, ηm = 0,90, dan ηg = 0,90?",
+   "o": [
+    [
+     "67,6%",
+     ""
+    ],
+    [
+     "32,4%",
+     "Itu adalah persentase daya yang berhasil menjadi listrik, bukan yang hilang."
+    ],
+    [
+     "60%",
+     "Angka 60% hanya menghitung kehilangan di rotor (1 − Cp)."
+    ],
+    [
+     "19%",
+     "Angka 19% hanya menghitung kehilangan di penggerak dan generator."
+    ]
+   ],
+   "a": "A",
+   "e": "Efisiensi total = 0,40 × 0,90 × 0,90 = 0,324 (32,4%). Daya hilang = 100% − 32,4% = 67,6%."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Pilih semua faktor nyata yang menyebabkan koefisien daya turbin tiga bilah lebih rendah dari 59,3%.",
+   "o": [
+    [
+     "Posisi matahari yang selalu berpindah dari timur ke barat.",
+     "Posisi matahari tidak memengaruhi batas aerodinamika Betz secara langsung."
+    ],
+    [
+     "Jumlah bilah yang berhingga bukan cakram ideal utuh.",
+     ""
+    ],
+    [
+     "Hambatan gesek udara pada permukaan bilah.",
+     ""
+    ],
+    [
+     "Pusaran udara di ujung bilah turbin.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Gesek udara, pusaran ujung bilah, dan jumlah bilah berhingga adalah penyebab utama Cp < 59,3%."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Sebuah sekolah menerima penawaran turbin R = 6 m untuk angin 7 m/s (ρ = 1,2 kg/m³, π = 3,14) dengan ηm = 0,80, ηg = 0,90, dan janji listrik 12 kW. Hitung daya angin dan Cp klaim, lalu putuskan apakah penawaran itu layak dipercaya.",
+   "a": {
+    "model_answer": "Hitung luas sapuan: A = 3,14 × 36 = 113,04 m². Daya angin: P angin = 0,5 × 1,2 × 113,04 × 7³ = 0,6 × 113,04 × 343 = 23.263,6 W ≈ 23,26 kW. Hitung Cp klaim = 12 / (23,2636 × 0,80 × 0,90) = 12 / 16,7498 ≈ 0,716 = 71,6%. Karena 71,6% melampaui batas Betz 59,3%, penawaran tersebut tidak layak dipercaya.",
+    "rubric": [
+     "Menghitung A = 113,04 m².",
+     "Menghitung daya angin sekitar 23,26 kW.",
+     "Menghitung Cp klaim sekitar 71,6% dengan memasukkan ηm dan ηg.",
+     "Menolak klaim karena melampaui batas Betz 59,3%."
+    ]
+   },
+   "e": "Uji Betz sederhana menyelamatkan pembeli dari spesifikasi brosur yang tidak realistis."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Seorang sales berkata, \"Turbin baru kami sangat canggih sehingga bisa memperlambat angin keluar sampai 0 m/s agar semua energi terserap.\" Bagaimana penilaian fisikamu?",
+   "o": [
+    [
+     "Benar; teknologi magnet baru dapat membuat angin berhenti tanpa menyumbat",
+     "Hukum kekekalan massa tetap melarang udara diam menumpuk di belakang rotor."
+    ],
+    [
+     "Benar asalkan menara dibuat dua kali lebih tinggi",
+     "Tinggi menara menambah kecepatan masuk, tetapi tetap tidak boleh menghentikan angin keluar."
+    ],
+    [
+     "Mustahil karena turbin seharusnya mempercepat angin keluar hingga dua kali lipat",
+     "Turbin yang mengambil energi memperlambat angin, bukan mempercepatnya."
+    ],
+    [
+     "Mustahil; bila angin keluar berhenti total, udara menumpuk dan aliran angin baru terhenti",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Agar energi terus mengalir, kecepatan udara keluar harus lebih kecil dari masuk tetapi tidak boleh nol."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Meninjau ulang evaluasi beberapa brosur turbin untuk posko pesisir, pilih semua langkah verifikasi yang benar.",
+   "o": [
+    [
+     "Hitung P angin lebih dulu dengan ρ, A = πR², dan v³.",
+     ""
+    ],
+    [
+     "Tolak klaim apa pun yang menuntut Cp di atas 59,3%.",
+     ""
+    ],
+    [
+     "Terima langsung klaim yang hanya menyebut besar watt tanpa kecepatan angin uji.",
+     "Tanpa kecepatan angin dan ukuran rotor, klaim watt tidak dapat diverifikasi."
+    ],
+    [
+     "Masukkan efisiensi mekanis ηm dan generator ηg sebelum mencari Cp klaim.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Verifikasi wajib memuat R, v, ρ, ηm, ηg, dan pembandingan terhadap batas Betz."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Dua brosur menawarkan turbin dengan daya angin sama 40 kW: Brosur X (Cp = 0,40, ηm = 0,90, ηg = 0,90) dengan harga lebih murah dan Brosur Y (Cp = 0,58, ηm = 0,90, ηg = 0,90) dengan harga jauh lebih mahal. Nilailah kewajaran teknis keduanya untuk proyek desa.",
+   "a": {
+    "model_answer": "Brosur X menghasilkan 40 × 0,40 × 0,81 = 12,96 kW dengan Cp = 40%, sangat wajar dan umum dicapai turbin tiga bilah komersial nyata. Brosur Y secara hitungan menghasilkan 18,79 kW, tetapi Cp = 58% terlalu dekat dengan batas Betz teoritis 59,3% yang mengandaikan rotor tanpa rugi gesekan maupun pusaran ujung bilah. Untuk proyek desa, Brosur X jauh lebih dapat dipercaya dan realistis secara teknis.",
+    "rubric": [
+     "Menghitung daya listrik Brosur X (12,96 kW).",
+     "Menghitung daya listrik Brosur Y (18,79 kW).",
+     "Menjelaskan bahwa Cp 58% terlalu optimistis terhadap batas ideal Betz 59,3%.",
+     "Merekomendasikan Brosur X karena realistis dan lebih aman untuk anggaran desa."
+    ]
+   },
+   "e": "Nilai teknis realistis lebih penting daripada angka puncak mendekati batas ideal di atas kertas."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Verifikasi klaim brosur dan perbandingan sistem",
+   "q": "Buatlah satu spesifikasi brosur turbin angin kecil yang JUJUR (wajar, bukan melanggar Betz) untuk angin 8 m/s dengan R = 5 m, ρ = 1,2 kg/m³, dan π = 3,14. Tentukan nilai Cp, ηm, ηg, lalu hitung daya listrik yang tertulis di brosur dan buktikan berada di bawah batas Betz.",
+   "a": {
+    "model_answer": "P angin = 0,5 × 1,2 × (3,14 × 25) × 8³ = 24,115 kW (≈ 24,12 kW). Pilih nilai realistis: Cp = 0,42 (wajar, ≤ 45%), ηm = 0,90, ηg = 0,88. Maka P listrik = 24,115 × 0,42 × 0,90 × 0,88 = 8,02 kW. Cek balik: Cp = 8,02 / (24,115 × 0,792) = 42,0% < 59,3%. Brosur ini jujur dan layak secara rekayasa.",
+    "rubric": [
+     "Menghitung daya angin sekitar 24,12 kW.",
+     "Memilih Cp realistis (≤ 0,45) serta ηm dan ηg (< 1).",
+     "Menghitung daya listrik secara konsisten dari hasil kali P angin × Cp × ηm × ηg.",
+     "Membuktikan nilai Cp berada jauh di bawah batas Betz 59,3%."
+    ]
+   },
+   "e": "Tugas desain terbuka: setiap spesifikasi jujur dengan Cp wajar dan hitungan konsisten diterima."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Bilah, sudut pitch, dan kurva daya",
+   "q": "Kecepatan angin paling rendah saat turbin mulai menghasilkan listrik disebut kecepatan cut-in.",
+   "a": "B",
+   "e": "Cut-in adalah ambang awal rotor mulai berputar efektif membangkitkan listrik."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bilah, sudut pitch, dan kurva daya",
+   "q": "Saat angin bertiup di antara kecepatan nominal (rated) dan kecepatan cut-out, mengapa daya listrik turbin dibuat tetap konstan?",
+   "o": [
+    [
+     "Karena energi angin mendadak habis di antara kedua kecepatan itu",
+     "Energi angin justru makin besar; hanya pengaturannya yang membatasi keluaran."
+    ],
+    [
+     "Agar generator dan struktur tidak kelebihan beban mekanik maupun listrik",
+     ""
+    ],
+    [
+     "Karena batas Betz otomatis berubah menjadi nol pada kecepatan rated",
+     "Batas Betz tetap berlaku; pembatasan dilakukan lewat sudut pitch."
+    ],
+    [
+     "Karena rem langsung menghentikan rotor pada kecepatan rated",
+     "Penghentian total baru terjadi pada kecepatan cut-out."
+    ]
+   ],
+   "a": "B",
+   "e": "Kendali sudut pitch (feathering) membatasi daya mekanik pada daya nominal generator."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Bilah, sudut pitch, dan kurva daya",
+   "q": "Turbin berdaya nominal 60 kW menghasilkan 12.960 kWh selama 30 hari (720 jam). Berapa persen faktor kapasitasnya?",
+   "a": {
+    "accepted": [
+     "30",
+     "30%"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "Energi maks = 60 × 720 = 43.200 kWh. FK = 12.960 / 43.200 = 0,30 = 30%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Bilah, sudut pitch, dan kurva daya",
+   "q": "Turbin sekolah berdaya nominal 80 kW bekerja selama 30 hari (720 jam) dan menghasilkan 20.160 kWh. Berapa faktor kapasitasnya?",
+   "o": [
+    [
+     "25,2%",
+     "Energi dibagi 80.000 bukan dibagi energi maksimum 57.600 kWh."
+    ],
+    [
+     "28%",
+     "Faktor kapasitas dihitung dengan pembagi jam 900 jam."
+    ],
+    [
+     "57,6%",
+     "Angka 57.600 kWh adalah energi maksimum teoretis, bukan faktor kapasitas."
+    ],
+    [
+     "35%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Energi maks = 80 × 720 = 57.600 kWh. FK = 20.160 / 57.600 = 0,35 = 35%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Bilah, sudut pitch, dan kurva daya",
+   "q": "Pilih semua pernyataan yang benar mengenai kurva daya dan kendali turbin angin.",
+   "o": [
+    [
+     "Semakin kencang angin melewati cut-out, daya listrik selalu makin tinggi tanpa batas.",
+     "Melewati cut-out turbin wajib berhenti sehingga keluarannya nol."
+    ],
+    [
+     "Di bawah kecepatan cut-in, daya listrik turbin bernilai nol.",
+     ""
+    ],
+    [
+     "Saat angin melampaui kecepatan cut-out, rotor dihentikan demi keselamatan.",
+     ""
+    ],
+    [
+     "Sudut pitch diatur untuk menjaga daya tetap aman saat angin melebihi rated.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Cut-in, rated (kendali pitch), dan cut-out menjaga turbin aman dan produktif."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Menempatkan turbin tepat di belakang bangunan tinggi yang menghalangi arah angin dominan dapat meningkatkan produksi listrik.",
+   "a": "S",
+   "e": "Halangan bangunan memperlambat angin dan menimbulkan turbulensi yang menurunkan daya secara drastis."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Turbin 30 kW memiliki faktor kapasitas 25%. Berapa kWh energi listrik yang dihasilkan selama 30 hari (720 jam)?",
+   "a": {
+    "accepted": [
+     "5400",
+     "5.400",
+     "5400 kWh",
+     "5.400 kWh"
+    ],
+    "numeric": 5400,
+    "tolerance": 0
+   },
+   "e": "Energi = 30 × 720 × 0,25 = 5.400 kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Pembangkit angin desa berdaya nominal 120 kW beroperasi selama 30 hari (720 jam) dengan faktor kapasitas 35%. Berapa energi yang dihasilkannya?",
+   "o": [
+    [
+     "30.240 kWh",
+     ""
+    ],
+    [
+     "86.400 kWh",
+     "Ini energi penuh 100% tanpa dikalikan faktor kapasitas 0,35."
+    ],
+    [
+     "4.200 kWh",
+     "Faktor kapasitas 0,35 lupa dikalikan jumlah jam 720 (hanya dikali 100)."
+    ],
+    [
+     "43.200 kWh",
+     "Perhitungan memakai faktor kapasitas 50%, bukan 35%."
+    ]
+   ],
+   "a": "A",
+   "e": "Energi = 120 × 720 × 0,35 = 30.240 kWh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Di lereng pantai, menara 10 m mencatat angin 5 m/s sedangkan menara 30 m mencatat 8 m/s (jari-jari bilah sama). Berapa kali daya angin pada menara 30 m dibandingkan 10 m?",
+   "o": [
+    [
+     "1,6 kali",
+     "Itu hanya rasio kecepatan 8/5, belum dipangkatkan tiga."
+    ],
+    [
+     "2,56 kali",
+     "Rasio kecepatan hanya dikuadratkan (1,6²), bukan dipangkatkan tiga."
+    ],
+    [
+     "4,10 kali",
+     ""
+    ],
+    [
+     "3 kali",
+     "Rasio tinggi menara 30/10 dipakai langsung untuk membandingkan daya."
+    ]
+   ],
+   "a": "C",
+   "e": "(8/5)³ = 1,6³ = 4,096 ≈ 4,10 kali."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Dalam 10 hari (240 jam), turbin 40 kW menghasilkan 2.880 kWh. Berapa persen faktor kapasitasnya?",
+   "a": {
+    "accepted": [
+     "30",
+     "30%"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "Energi maks = 40 × 240 = 9.600 kWh. FK = 2.880 / 9.600 = 0,30 = 30%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Turbin berjari-jari 8 m dipasang di pantai terbuka dengan angin 6 m/s (ρ = 1,2 kg/m³, π = 3,14), Cp = 0,40, dan efisiensi gabungan ηm·ηg = 0,75. Berapa daya listrik keluarannya?",
+   "o": [
+    [
+     "26,04 kW",
+     "Ini daya angin di rotor sebelum dikalikan Cp dan η."
+    ],
+    [
+     "10,42 kW",
+     "Efisiensi gabungan 0,75 belum ikut dikalikan."
+    ],
+    [
+     "19,53 kW",
+     "Koefisien daya Cp = 0,40 belum ikut dikalikan."
+    ],
+    [
+     "7,81 kW",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "P angin = 0,5 × 1,2 × (3,14 × 64) × 216 = 26,044 kW. P listrik = 26,044 × 0,40 × 0,75 ≈ 7,81 kW."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Menara tinggi mencatat angin 9 m/s sedangkan menara rendah 6 m/s (R sama). Berapa kali daya angin menara tinggi dibanding menara rendah?",
+   "a": {
+    "accepted": [
+     "3,375",
+     "3,38",
+     "3.38",
+     "3,375 kali"
+    ],
+    "numeric": 3.375,
+    "tolerance": 0.01
+   },
+   "e": "(9/6)³ = 1,5³ = 3,375 kali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Faktor kapasitas dan pengaruh lokasi menara",
+   "q": "Sebuah turbin di posko desa memiliki R = 6 m, v = 8 m/s (ρ = 1,2 kg/m³, π = 3,14), Cp = 0,42, dan ηm·ηg = 0,80. Berapa daya listriknya?",
+   "o": [
+    [
+     "34,73 kW",
+     "Ini daya angin di rotor sebelum dikalikan Cp dan efisiensi."
+    ],
+    [
+     "11,67 kW",
+     ""
+    ],
+    [
+     "14,58 kW",
+     "Efisiensi gabungan 0,80 lupa dikalikan."
+    ],
+    [
+     "27,78 kW",
+     "Koefisien daya Cp = 0,42 lupa dikalikan."
+    ]
+   ],
+   "a": "B",
+   "e": "P angin = 0,5 × 1,2 × (3,14 × 36) × 512 = 34,726 kW. P listrik = 34,726 × 0,42 × 0,80 ≈ 11,67 kW."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Anemometer untuk survei lokasi sebaiknya diletakkan setinggi poros rotor dan di ruang terbuka bebas halangan.",
+   "a": "B",
+   "e": "Posisi setinggi poros dan bebas halangan memberi data kecepatan angin yang mewakili kondisi kerja bilah."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Pilih semua strategi yang masuk akal bila hasil hitung turbin desa masih sedikit di bawah target daya, sedangkan ruang aman membatasi R ≤ 8 m.",
+   "o": [
+    [
+     "Memperpanjang bilah menjadi R = 12 m walau melanggar batas ruang desa.",
+     "Ini melanggar batas keselamatan ruang R ≤ 8 m."
+    ],
+    [
+     "Memilih paket penggerak dan generator dengan efisiensi ηm·ηg lebih tinggi.",
+     ""
+    ],
+    [
+     "Memindahkan lokasi ke tempat terbuka atau meninggikan menara agar lepas dari halangan.",
+     ""
+    ],
+    [
+     "Meningkatkan kualitas aerodinamika bilah (Cp) selama masih wajar di bawah batas Betz.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Bila R sudah menyentuh batas ruang, optimasi dilakukan pada lokasi/menara, Cp, dan efisiensi sistem."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Batas ruang desa menetapkan R ≤ 8 m dan target daya ≥ 13 kW (ρ = 1,2, π = 3,14). Opsi P (R = 8 m, v = 7 m/s, Cp = 0,40, η = 0,80) dan Opsi Q (R = 8 m, v = 6 m/s, Cp = 0,45, η = 0,80). Manakah yang memenuhi target?",
+   "o": [
+    [
+     "Hanya Opsi Q karena Cp-nya lebih tinggi (0,45)",
+     "Angin lebih rendah di Q memangkas daya jauh di bawah target meski Cp sedikit lebih tinggi."
+    ],
+    [
+     "Keduanya memenuhi karena jari-jari bilahnya sama-sama 8 m",
+     "Kecepatan angin dan efisiensi ikut menentukan daya listrik."
+    ],
+    [
+     "Hanya Opsi P (13,23 kW), sedangkan Opsi Q hanya 9,38 kW",
+     ""
+    ],
+    [
+     "Keduanya gagal karena di bawah 15 kW",
+     "Target soal adalah 13 kW, bukan 15 kW."
+    ]
+   ],
+   "a": "C",
+   "e": "P(P) = 13,23 kW (≥ 13 kW) dan P(Q) = 9,38 kW (< 13 kW)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Tabel angin di pesisir Sulawesi: angin 1,5 m/s (15% waktu), 6 m/s (55% waktu), 12 m/s (25% waktu), dan badai 28 m/s (5% waktu). Jika cut-in = 3 m/s, rated = 12 m/s, dan cut-out = 25 m/s, berapa persen waktu turbin menghasilkan daya listrik?",
+   "o": [
+    [
+     "80%",
+     ""
+    ],
+    [
+     "100%",
+     "Saat 1,5 m/s (< cut-in) dan 28 m/s (> cut-out), turbin tidak menghasilkan listrik."
+    ],
+    [
+     "85%",
+     "Kondisi badai 28 m/s masih dihitung berproduksi, padahal harus berhenti."
+    ],
+    [
+     "95%",
+     "Kondisi angin 1,5 m/s di bawah cut-in masih dihitung berproduksi."
+    ]
+   ],
+   "a": "A",
+   "e": "Turbin berproduksi pada 6 m/s (55%) dan 12 m/s (25%), total 80% waktu."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Turbin berjari-jari 7 m berada di angin 8 m/s (ρ = 1,2 kg/m³, π = 3,14) dengan Cp = 0,40 dan ηm·ηg = 0,75. Berapa daya listrik yang dihasilkan?",
+   "o": [
+    [
+     "47,27 kW",
+     "Ini daya angin di rotor sebelum dikalikan Cp dan efisiensi."
+    ],
+    [
+     "14,18 kW",
+     ""
+    ],
+    [
+     "18,91 kW",
+     "Efisiensi gabungan 0,75 lupa dikalikan."
+    ],
+    [
+     "35,45 kW",
+     "Koefisien daya Cp = 0,40 lupa dikalikan."
+    ]
+   ],
+   "a": "B",
+   "e": "P angin = 0,5 × 1,2 × (3,14 × 49) × 512 = 47,266 kW. P listrik = 47,266 × 0,40 × 0,75 ≈ 14,18 kW."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Pilih semua dampak negatif bila menara turbin dipasang terlalu rendah di dekat deretan pohon tinggi dan rumah warga.",
+   "o": [
+    [
+     "Kecepatan angin rata-rata turun karena terhalang.",
+     ""
+    ],
+    [
+     "Timbul turbulensi yang mempercepat kelelahan bilah dan poros.",
+     ""
+    ],
+    [
+     "Batas Betz naik menjadi 80% karena aliran udara lebih acak.",
+     "Turbulensi justru menurunkan Cp nyata, tidak menaikkan batas Betz."
+    ],
+    [
+     "Daya listrik turun tajam karena hubungan v³.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Halangan menyebabkan penurunan kecepatan, turbulensi, dan penurunan daya."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Desa Tepi Angin ingin memasang turbin di dekat gedung balai desa (v = 4 m/s) supaya kabel lebih pendek. Alternatifnya adalah puncak bukit terbuka (v = 6 m/s) yang berjarak 200 m. Evaluasi kedua pilihan dari sisi fisika daya angin dan keandalan aliran.",
+   "a": {
+    "model_answer": "Membandingkan kedua kecepatan: (6/4)³ = 1,5³ = 3,375 kali. Artinya untuk ukuran bilah, Cp, dan efisiensi yang sama, turbin di puncak bukit menghasilkan daya listrik lebih dari tiga kali lipat dibandingkan dekat gedung. Selain itu, dekat gedung menimbulkan turbulensi yang merusak keawetan bilah. Jadi meski butuh kabel lebih panjang, puncak bukit terbuka jauh lebih layak secara energi maupun keandalan.",
+    "rubric": [
+     "Menghitung rasio daya (6/4)³ = 3,375 kali.",
+     "Menjelaskan dampak negatif halangan/turbulensi di dekat gedung.",
+     "Membandingkan kompromi panjang kabel dengan lonjakan daya lebih dari 3×.",
+     "Merekomendasikan puncak bukit terbuka secara beralasan."
+    ]
+   },
+   "e": "Pemilihan lokasi selalu mengutamakan angin kencang dan bersih sebelum efisiensi jarak kabel kecil."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Mengapa angka kecepatan angin, faktor kapasitas, dan poin biaya pada modul ini tidak boleh langsung dipakai sebagai dokumen tender PLTB nyata?",
+   "o": [
+    [
+     "Karena rumus daya angin tidak berlaku di kepulauan Indonesia",
+     "Rumus fisika berlaku universal di seluruh dunia."
+    ],
+    [
+     "Karena batas Betz selalu berubah setiap bulan di daerah tropis",
+     "Batas Betz adalah konstanta fisika 16/27."
+    ],
+    [
+     "Karena proyek nyata memerlukan survei angin dan kajian ahli",
+     ""
+    ],
+    [
+     "Karena turbin nyata tidak memiliki komponen generator dan bilah",
+     "Turbin nyata tetap memiliki rotor, poros, dan generator."
+    ]
+   ],
+   "a": "C",
+   "e": "Rumus dasar tetap benar, tetapi proyek konstruksi nyata menuntut survei lapangan menyeluruh dan sertifikasi teknik."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Saat menilai usulan turbin angin untuk sekolah pesisir, pilih semua kriteria rekayasa yang wajib diperiksa bersamaan.",
+   "o": [
+    [
+     "Batas ruang aman diameter bilah terhadap gedung dan jalan.",
+     ""
+    ],
+    [
+     "Memilih turbin dengan daya terbesar tanpa melihat batas anggaran dan kecepatan cut-out.",
+     "Keamanan dan anggaran wajib dipertimbangkan bersama."
+    ],
+    [
+     "Kewajaran klaim Cp terhadap batas Betz dan rugi mekanis-generator.",
+     ""
+    ],
+    [
+     "Target daya listrik dan ketersediaan angin lokasi sepanjang tahun.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Rekayasa yang baik menyeimbangkan daya, lokasi, ruang aman, batas fisika, dan anggaran."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Tim siswa menemukan dua rencana turbin (target beban 12 kW, batas ruang R ≤ 8 m, anggaran ≤ 90 poin): Rencana A (R = 10 m, v = 6 m/s, P = 13,0 kW, biaya 82 poin) dan Rencana B (R = 8 m, v = 7 m/s, P = 13,2 kW, biaya 88 poin). Nilailah keduanya dan pilih rencana terbaik.",
+   "a": {
+    "model_answer": "Rencana A memenuhi target daya (13,0 ≥ 12 kW) dan lebih murah (82 ≤ 90 poin), tetapi MELANGGAR batas ruang karena R = 10 m (> 8 m, diameter 20 m > 16 m). Rencana B memenuhi ketiga syarat: R = 8 m (≤ 8 m), daya 13,2 kW (≥ 12 kW), dan biaya 88 poin (≤ 90 poin). Maka Rencana B harus dipilih.",
+    "rubric": [
+     "Memeriksa target daya kedua rencana (≥ 12 kW).",
+     "Memeriksa batas anggaran kedua rencana (≤ 90 poin).",
+     "Mengidentifikasi pelanggaran batas ruang pada Rencana A (R = 10 m > 8 m).",
+     "Memilih Rencana B karena memenuhi semua kendala sekaligus."
+    ]
+   },
+   "e": "Semua batas keselamatan dan ruang harus terpenuhi, bukan hanya biaya termurah."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Rancangan lokasi, ruang aman, dan anggaran",
+   "q": "Rancang satu lokasi dan spesifikasi turbin angin kecil untuk posko nelayan (ρ = 1,2 kg/m³, π = 3,14) yang memenuhi target daya listrik minimal 10 kW dengan batas ruang R ≤ 8 m. Pilih nilai R, kecepatan angin lokasi v, Cp (≤ 0,45), dan efisiensi gabungan ηm·ηg (≤ 0,82), lalu buktikan perhitungannya dan jelaskan alasan keselamatan.",
+   "a": {
+    "model_answer": "Salah satu rancangan valid: pilih R = 8 m (diameter 16 m, sesuai batas ruang), lokasi pesisir terbuka v = 7 m/s, Cp = 0,40, dan ηm·ηg = 0,80. Hitung A = 3,14 × 64 = 200,96 m². Daya angin P = 0,5 × 1,2 × 200,96 × 343 = 41,358 kW. Daya listrik = 41,358 × 0,40 × 0,80 = 13,23 kW (≥ 10 kW, ada cadangan). Pasang sistem pitch dan rem cut-out pada 25 m/s serta jauhkan dari permukiman dan pepohonan agar aliran tidak bergolak.",
+    "rubric": [
+     "Memilih R ≤ 8 m dan kecepatan angin lokasi v yang wajar.",
+     "Memilih Cp ≤ 0,45 dan efisiensi gabungan ≤ 0,82.",
+     "Membuktikan daya listrik ≥ 10 kW dengan langkah hitungan benar.",
+     "Menjelaskan pertimbangan keselamatan (cut-out atau bebas halangan)."
+    ]
+   },
+   "e": "Tugas desain terbuka: berbagai kombinasi valid diterima bila seluruh syarat dan keselamatan terpenuhi."
+  }
+ ]
+}

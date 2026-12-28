@@ -1,0 +1,1656 @@
+{
+ "module": "M12-02",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Laju rata-rata",
+   "q": "Laju perubahan rata-rata suatu fungsi pada selang tertutup [a, b] sama dengan gradien tali busur yang menghubungkan (a, f(a)) dan (b, f(b)).",
+   "a": "B",
+   "e": "Gradien garis hubung dua titik pada kurva adalah (f(b) − f(a))/(b − a), tepat rumus laju rata-rata."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Laju rata-rata",
+   "q": "Sebuah mobil menempuh posisi s(t) = 2t² + 1 (meter) pada t = 1 s hingga t = 3 s. Berapa kecepatan rata-ratanya?",
+   "o": [
+    [
+     "8 m/s",
+     ""
+    ],
+    [
+     "16 m/s",
+     "Angka 16 adalah selisih jarak s(3) − s(1) = 19 − 3, belum dibagi selang waktu 2 s."
+    ],
+    [
+     "6 m/s",
+     "Ini hasil membagi s(3) − 1 dengan 3, bukan selisih s(3) − s(1) dibagi 2."
+    ],
+    [
+     "12 m/s",
+     "Angka 12 adalah kecepatan sesaat di t = 3 s (4 × 3), bukan rata-rata selang 1 sampai 3 s."
+    ]
+   ],
+   "a": "A",
+   "e": "s(1) = 3 m dan s(3) = 19 m. Kecepatan rata-rata = (19 − 3)/(3 − 1) = 16/2 = 8 m/s."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Laju rata-rata",
+   "q": "Suhu air di wadah mengikuti T(t) = t² + 10 (°C, menit). Hitung laju kenaikan suhu rata-rata dari t = 2 menit sampai t = 6 menit dalam °C/menit.",
+   "a": {
+    "accepted": [
+     "8",
+     "8 °C/menit"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "T(2) = 14 °C dan T(6) = 46 °C. Laju rata-rata = (46 − 14)/(6 − 2) = 32/4 = 8 °C/menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Laju rata-rata",
+   "q": "Diketahui f(x) = x³ − x. Berapa laju perubahan rata-rata f pada selang x = 0 sampai x = 2?",
+   "o": [
+    [
+     "6",
+     "Angka 6 adalah perubahan f(2) − f(0) saja, belum dibagi lebar selang 2."
+    ],
+    [
+     "11",
+     "Angka 11 adalah nilai f′(2) = 3(4) − 1, bukan rata-rata pada selang [0, 2]."
+    ],
+    [
+     "3",
+     ""
+    ],
+    [
+     "2",
+     "Hanya nilai f(2) = 6 yang dibagi 3, bukan selisih dengan f(0) dibagi 2."
+    ]
+   ],
+   "a": "C",
+   "e": "f(0) = 0 dan f(2) = 8 − 2 = 6. Laju rata-rata = (6 − 0)/(2 − 0) = 6/2 = 3."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Laju rata-rata",
+   "q": "Tabel mencatat tinggi tanaman h(t): t = 0 minggu → 4 cm; t = 2 minggu → 10 cm; t = 4 minggu → 22 cm; t = 6 minggu → 22 cm. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Laju rata-rata pada 0–6 minggu lebih besar daripada pada 2–4 minggu.",
+     "Pada 0–6 minggu lajunya (22 − 4)/6 = 3 cm/minggu, lebih kecil dari 6 cm/minggu."
+    ],
+    [
+     "Laju pertumbuhan rata-rata pada 2–4 minggu adalah 6 cm/minggu.",
+     ""
+    ],
+    [
+     "Pada 4–6 minggu laju rata-ratanya 0 cm/minggu.",
+     ""
+    ],
+    [
+     "Laju pertumbuhan rata-rata pada 0–2 minggu adalah 3 cm/minggu.",
+     ""
+    ],
+    [
+     "Tinggi 22 cm di minggu ke-6 berarti laju tumbuh di minggu ke-6 juga 22 cm/minggu.",
+     "Tinggi bukan laju tumbuh; dari minggu ke-4 ke ke-6 tingginya tetap."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Hitung Δh/Δt per selang: 0–2 minggu → 6/2 = 3; 2–4 minggu → 12/2 = 6; 4–6 minggu → 0/2 = 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Turunan dari definisi",
+   "q": "Dalam rumus definisi f′(a) = lim (f(a + h) − f(a))/h untuk h → 0, arti bilangan h adalah...",
+   "o": [
+    [
+     "Ketinggian maksimum grafik di titik a",
+     "Ketinggian dibaca dari f(a), bukan dari h."
+    ],
+    [
+     "Hasil akhir turunan fungsi di x = a",
+     "Hasil akhirnya adalah f′(a), bukan h."
+    ],
+    [
+     "Jarak titik potong grafik dengan sumbu y",
+     "Titik potong sumbu y adalah f(0), tidak sama dengan h."
+    ],
+    [
+     "Lebar selang perubahan masukan x di sekitar a",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Nilai h menunjukkan selisih antara a + h dan a yang terus diperkecil mendekati 0."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Turunan dari definisi",
+   "q": "Dengan definisi limit, hitung turunan f(x) = 3x² + 1 di titik x = 2.",
+   "a": {
+    "accepted": [
+     "12"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "f(2 + h) − f(2) = 3(4 + 4h + h²) + 1 − 13 = 12h + 3h². Bagi h menjadi 12 + 3h; saat h → 0 nilainya 12."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Turunan dari definisi",
+   "q": "Hasil penyederhanaan bentuk (f(4 + h) − f(4))/h untuk f(x) = x² − 2x sebelum h → 0 adalah...",
+   "o": [
+    [
+     "8 + h",
+     "Suku −2x menyumbang −2h/h = −2, jadi 8 − 2 = 6, bukan tetap 8."
+    ],
+    [
+     "6 + h",
+     ""
+    ],
+    [
+     "6 + h²",
+     "Suku h² setelah dibagi h menjadi h, bukan tetap h²."
+    ],
+    [
+     "16 + h",
+     "Nilai f(4) = 8 seharusnya saling menghilangkan dengan konstanta penjabaran f(4 + h)."
+    ]
+   ],
+   "a": "B",
+   "e": "f(4 + h) − f(4) = (16 + 8h + h² − 8 − 2h) − 8 = 6h + h². Bagi h menjadi 6 + h."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Turunan dari definisi",
+   "q": "Siswa mencoba menghitung turunan f(x) = |x| di x = 0 memakai definisi limit. Apa hasil evaluasi dari kiri dan dari kanan?",
+   "o": [
+    [
+     "Dari kiri menuju −1 dan dari kanan menuju +1",
+     ""
+    ],
+    [
+     "Keduanya menuju 0 karena f(0) = 0",
+     "Bentuk |h|/h bernilai −1 untuk h < 0 dan +1 untuk h > 0, bukan 0."
+    ],
+    [
+     "Keduanya menuju +1 karena nilai mutlak selalu positif",
+     "Penyebut h tetap negatif di kiri 0 sehingga hasil baginya −1."
+    ],
+    [
+     "Tidak ada hasil karena penyebutnya selalu 1",
+     "Penyebutnya adalah h, yang mendekati 0 dari dua sisi berlawanan."
+    ]
+   ],
+   "a": "A",
+   "e": "Limit kiri lim |h|/h = −1 sedangkan limit kanan = +1. Karena berbeda, f′(0) tidak ada."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Turunan dari definisi",
+   "q": "Diketahui f(x) = 4x² − 3x. Pilih semua pernyataan yang benar tentang perhitungan f′(1) dari definisi limit.",
+   "o": [
+    [
+     "Kita boleh langsung mengganti h = 0 sebelum mencoret faktor h.",
+     "Mengganti h = 0 di awal memberi bentuk tak tentu 0/0."
+    ],
+    [
+     "Penjabaran f(1 + h) − f(1) menghasilkan 5h + 4h².",
+     ""
+    ],
+    [
+     "Setelah dibagi h (h ≠ 0) diperoleh 5 + 4h, sehingga f′(1) = 5.",
+     ""
+    ],
+    [
+     "Nilai f′(1) sama dengan 1 karena mengikuti nilai f(1).",
+     "f(1) = 1 adalah tinggi grafik, sedangkan kemiringannya f′(1) = 5."
+    ],
+    [
+     "Nilai f(1) adalah 1.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "f(1) = 4 − 3 = 1; f(1 + h) = 4(1 + 2h + h²) − 3 − 3h = 1 + 5h + 4h². Jadi (5h + 4h²)/h = 5 + 4h → 5."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Gradien dari grafik",
+   "q": "Garis lurus yang miring naik dari kiri ke kanan memiliki gradien garis singgung bertanda negatif.",
+   "a": "S",
+   "e": "Jika y bertambah saat x bertambah ke kanan, perubahan Δy/Δx bertanda positif."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Gradien dari grafik",
+   "q": "Sebuah grafik garis lurus melewati titik (−1, 5) dan (3, −3). Berapa nilai turunan fungsi itu di x = 1?",
+   "a": {
+    "accepted": [
+     "-2",
+     "−2"
+    ],
+    "numeric": -2,
+    "tolerance": 0.01
+   },
+   "e": "Kemiringan garis lurus konstan di semua titik: (−3 − 5)/(3 − (−1)) = −8/4 = −2."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Gradien dari grafik",
+   "q": "Grafik posisi s(t) berbentuk garis lurus dari (0, 2) ke (4, 10). Berapa kecepatan sesaat pada t = 2 s?",
+   "o": [
+    [
+     "2,5 m/s",
+     "Tinggi akhir 10 dibagi 4, melupakan posisi awal 2 m."
+    ],
+    [
+     "8 m/s",
+     "Perpindahan Δs = 10 − 2 = 8 m belum dibagi waktu Δt = 4 s."
+    ],
+    [
+     "2 m/s",
+     ""
+    ],
+    [
+     "6 m/s",
+     "Angka 6 adalah posisi s(2) pada titik tengah garis, bukan kemiringannya."
+    ]
+   ],
+   "a": "C",
+   "e": "Gradien garis = (10 − 2)/(4 − 0) = 8/4 = 2 m/s di setiap saat termasuk t = 2 s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Gradien dari grafik",
+   "q": "Pada sebuah grafik lengkung, titik P(1, 20) terletak di puncak mendatar sedangkan titik Q(4, 3) terletak di lereng yang naik tajam. Bagaimana perbandingan f′(1) dan f′(4)?",
+   "o": [
+    [
+     "f′(1) lebih besar karena titik P berada di ketinggian 20",
+     "Ketinggian titik bukan turunan; di puncak mendatar kemiringannya nol."
+    ],
+    [
+     "f′(4) lebih besar meskipun titik Q jauh lebih rendah",
+     ""
+    ],
+    [
+     "f′(1) dan f′(4) sama-sama bernilai positif besar",
+     "Di puncak mendatar, garis singgungnya mendatar sehingga f′(1) = 0."
+    ],
+    [
+     "f′(4) bernilai negatif karena posisinya lebih rendah dari P",
+     "Yang dilihat adalah arah lereng di sekitar Q; karena naik tajam, f′(4) positif."
+    ]
+   ],
+   "a": "B",
+   "e": "Di puncak mendatar P, f′(1) = 0. Di lereng naik tajam Q, f′(4) > 0, jadi f′(4) > f′(1)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Gradien dari grafik",
+   "q": "Aldi melihat grafik posisi seorang pejalan kaki yang melengkung tajam seperti huruf V terbalik di titik t = 3 s dan menyimpulkan: \"Kecepatannya di t = 3 s pasti nol karena puncak.\" Nilailah pernyataan Aldi.",
+   "a": {
+    "model_answer": "Pernyataan Aldi keliru. Puncak yang berupa sudut tajam (patah) berarti kemiringan sesaat sebelum t = 3 s bertanda positif dan tepat sesudah t = 3 s langsung berubah negatif tanpa melandai ke nol. Karena limit kiri dan limit kanan kemiringan tidak sama, turunan atau kecepatan sesaat di t = 3 s tidak ada (tidak terdefinisi), bukan nol.",
+    "rubric": [
+     "Menyatakan bahwa pernyataan Aldi keliru.",
+     "Membedakan puncak mulus (garis singgung mendatar) dari sudut tajam yang patah.",
+     "Menjelaskan bahwa kemiringan kiri positif dan kanan negatif tidak bertemu di satu nilai.",
+     "Menyimpulkan bahwa turunan di titik t = 3 s tidak ada, bukan sama dengan nol."
+    ]
+   },
+   "e": "Uraian Topik I: titik patah pada grafik kontinu tidak memiliki turunan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Memasangkan f dan f′",
+   "q": "Jika fungsi f(x) selalu naik dengan kemiringan yang tetap sepanjang grafik, maka bentuk grafik f′(x) adalah...",
+   "o": [
+    [
+     "Garis miring naik yang sejajar dengan f(x)",
+     "Garis miring naik berarti kemiringannya terus bertambah, bukan tetap."
+    ],
+    [
+     "Garis mendatar tepat pada sumbu x",
+     "Mendatar di sumbu x berarti f′(x) = 0, sehingga grafik f seharusnya datar."
+    ],
+    [
+     "Parabola yang terbuka ke atas",
+     "Parabola berarti laju perubahannya tidak tetap."
+    ],
+    [
+     "Garis mendatar di atas sumbu x",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kemiringan positif yang konstan digambarkan oleh nilai f′ tetap positif, yakni garis mendatar di atas sumbu x."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Memasangkan f dan f′",
+   "q": "Posisi benda mengikuti s(t) = 5t − t² (meter). Berapa kecepatan v(t) pada saat t = 4 s dalam m/s?",
+   "a": {
+    "accepted": [
+     "-3",
+     "−3",
+     "-3 m/s",
+     "−3 m/s"
+    ],
+    "numeric": -3,
+    "tolerance": 0.01
+   },
+   "e": "v(t) = s′(t) = 5 − 2t. Pada t = 4 s, v(4) = 5 − 8 = −3 m/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Memasangkan f dan f′",
+   "q": "Sebuah grafik f(x) berupa parabola terbuka ke atas dengan titik terendah di x = 3. Manakah ciri grafik f′(x) yang tepat?",
+   "o": [
+    [
+     "Garis lurus naik yang memotong sumbu x di x = 3",
+     ""
+    ],
+    [
+     "Garis lurus turun yang memotong sumbu x di x = 3",
+     "Jika turun, di kiri 3 positif dan di kanan 3 negatif, cocok untuk parabola terbuka ke bawah."
+    ],
+    [
+     "Parabola terbuka ke atas yang menyentuh sumbu x di x = 3",
+     "Turunan fungsi kuadrat selalu linear (garis lurus), bukan parabola."
+    ],
+    [
+     "Garis mendatar di atas sumbu x",
+     "Garis mendatar tidak berubah tanda sehingga tidak memiliki titik terendah."
+    ]
+   ],
+   "a": "A",
+   "e": "Di kiri x = 3 parabola turun (f′ < 0), di x = 3 mendatar (f′ = 0), di kanan naik (f′ > 0)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Memasangkan f dan f′",
+   "q": "Diketahui lima pola posisi selama t = 0..4 s. Pilih semua pasangan posisi dan kecepatan yang tepat.",
+   "o": [
+    [
+     "Posisi naik makin landai berpasangan dengan garis v yang naik tajam.",
+     "Makin landai berarti kemiringannya mengecil sehingga garis v harus turun."
+    ],
+    [
+     "Posisi datar di 7 m berpasangan dengan kecepatan tetap 7 m/s.",
+     "Tinggi posisi 7 m tidak berarti kecepatan 7 m/s; posisi tidak berubah berarti v = 0."
+    ],
+    [
+     "Posisi melengkung naik makin curam berpasangan dengan garis v yang naik.",
+     ""
+    ],
+    [
+     "Posisi turun lurus dengan kemiringan −3 berpasangan dengan garis mendatar v = −3.",
+     ""
+    ],
+    [
+     "Posisi datar di 7 m berpasangan dengan kecepatan tetap 0 m/s.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Pasangkan selalu dari perubahan kemiringan grafik posisi di tiap selang waktu."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Memasangkan f dan f′",
+   "q": "Grafik f′(x) berada di bawah sumbu x untuk x < 2, memotong sumbu x di x = 2, dan berada di atas sumbu x untuk x > 2. Apa yang terjadi pada grafik f(x) di x = 2?",
+   "o": [
+    [
+     "Grafik f(x) naik lalu turun sehingga memiliki puncak di x = 2",
+     "Di kiri x = 2 nilai f′ negatif, berarti f(x) turun, bukan naik."
+    ],
+    [
+     "Grafik f(x) berada tepat di y = 0 di x = 2",
+     "Nilai f′(2) = 0 tidak menentukan ketinggian f(2)."
+    ],
+    [
+     "Grafik f(x) turun lalu naik sehingga memiliki titik terendah lokal di x = 2",
+     ""
+    ],
+    [
+     "Grafik f(x) terus turun melewati x = 2",
+     "Untuk x > 2 nilai f′ positif, berarti f(x) justru naik."
+    ]
+   ],
+   "a": "C",
+   "e": "Perubahan tanda f′ dari negatif ke positif menandakan f turun sampai x = 2 lalu berbalik naik."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Memasangkan f dan f′",
+   "q": "Grafik kecepatan v(t) sebuah troli bernilai positif dari t = 0 sampai t = 3 s, nol di t = 3 s, dan negatif setelah t = 3 s. Pilih semua kesimpulan yang sah tentang grafik posisi s(t).",
+   "o": [
+    [
+     "Posisi s(t) terus bertambah selama 0 < t < 3 s.",
+     ""
+    ],
+    [
+     "Selama 0 < t < 3 s troli pasti bergerak dengan kelajuan tetap.",
+     "Positif hanya berarti maju; kelajuan tetap hanya jika v(t) mendatar."
+    ],
+    [
+     "Troli mencapai posisi terjauh (puncak lokal) pada t = 3 s.",
+     ""
+    ],
+    [
+     "Setelah t = 3 s troli bergerak mundur sehingga s(t) berkurang.",
+     ""
+    ],
+    [
+     "Troli pasti kembali ke titik asal tepat di t = 3 s.",
+     "Di t = 3 s kecepatan baru menjadi nol, jadi troli justru berada di titik terjauh, bukan asal."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Tanda kecepatan menunjukkan arah gerak: maju (+) sampai berhenti sesaat di t = 3 s, lalu mundur (−)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai tafsiran grafik",
+   "q": "Grafik posisi terhadap waktu yang berbentuk bukit menandakan bahwa benda tersebut pasti sedang mendaki jalan yang berbentuk bukit nyata.",
+   "a": "S",
+   "e": "Grafik posisi terhadap waktu menunjukkan jarak terhadap waktu, bukan foto bentuk lintasan fisik di tanah."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai tafsiran grafik",
+   "q": "Dina melihat grafik posisi s(t) terhadap waktu dari sebuah mobil mainan di lantai datar yang mula-mula naik, mendatar sebentar, lalu turun kembali ke 0. Dina berkata: \"Mobil itu melewati sebuah tanjakan tinggi, jalan rata di atas, lalu menuruni bukit.\" Nilailah tafsiran Dina dan berikan tafsiran yang benar.",
+   "a": {
+    "model_answer": "Tafsiran Dina keliru karena ia menyamakan grafik posisi-waktu dengan foto bentuk jalan. Di lantai datar, bagian grafik yang naik berarti mobil bergerak maju menjauhi titik awal, bagian yang mendatar berarti mobil berhenti diam (kecepatan 0), dan bagian yang turun berarti mobil bergerak mundur kembali ke titik awal.",
+    "rubric": [
+     "Menyatakan dengan tegas bahwa tafsiran Dina keliru.",
+     "Menjelaskan beda grafik posisi-waktu dengan bentuk jalan atau lintasan fisik.",
+     "Menafsirkan bagian naik sebagai gerak maju, datar sebagai berhenti, dan turun sebagai gerak mundur.",
+     "Menyebutkan peran kemiringan sebagai kecepatan pada tiap bagian grafik."
+    ]
+   },
+   "e": "Uraian patokan Topik I: menghindari salah tafsir grafik posisi sebagai bentuk jalan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai tafsiran grafik",
+   "q": "Rancanglah satu cerita gerak singkat (0 sampai 6 detik) dan tuliskan tabel posisi di t = 0, 2, 4, dan 6 detik sehingga: (1) kecepatannya positif pada 0–2 s, (2) berhenti pada 2–4 s, dan (3) kecepatannya negatif lebih cepat daripada saat maju pada 4–6 s. Tunjukkan hitungan kecepatannya.",
+   "a": {
+    "model_answer": "Contoh cerita: sepeda bergerak dari rumah ke warung, berhenti membeli air, lalu berbalik pulang lebih cepat. Tabel: t = 0 s → 0 m; t = 2 s → 6 m; t = 4 s → 6 m; t = 6 s → −2 m. Pemeriksaan: pada 0–2 s, v = (6 − 0)/2 = +3 m/s; pada 2–4 s, v = (6 − 6)/2 = 0 m/s; pada 4–6 s, v = (−2 − 6)/2 = −4 m/s (laju mundur 4 m/s lebih besar daripada 3 m/s).",
+    "rubric": [
+     "Menuliskan cerita gerak yang masuk akal dengan tiga tahap (maju, diam, mundur).",
+     "Menyusun tabel posisi lengkap untuk t = 0, 2, 4, dan 6 s.",
+     "Menghitung ketiga kecepatan rata-rata secara benar sesuai tanda positif, nol, dan negatif.",
+     "Memastikan besar laju mundur pada 4–6 s lebih besar daripada laju maju pada 0–2 s."
+    ]
+   },
+   "e": "Perancangan cerita gerak beserta pembuktian kemiringan di tiap selang waktu."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pangkat dan jumlah",
+   "q": "Turunan dari konstanta tunggal seperti f(x) = 17 selalu bernilai 0.",
+   "a": "B",
+   "e": "Fungsi konstanta membentuk garis mendatar sehingga laju perubahannya di semua titik sama dengan 0."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pangkat dan jumlah",
+   "q": "Turunan pertama dari p(x) = 6x⁴ − 3x² + 5 adalah...",
+   "o": [
+    [
+     "24x³ − 6x + 5",
+     "Konstanta 5 turunannya 0, tidak boleh disisakan di hasil."
+    ],
+    [
+     "24x³ − 6x",
+     ""
+    ],
+    [
+     "6x³ − 3x",
+     "Eksponen lama belum dikalikan ke koefisien masing-masing suku."
+    ],
+    [
+     "24x⁴ − 6x²",
+     "Pangkat tiap variabel x belum dikurangi 1."
+    ]
+   ],
+   "a": "B",
+   "e": "Aturan pangkat: 6(4x³) − 3(2x) + 0 = 24x³ − 6x."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pangkat dan jumlah",
+   "q": "Diketahui f(x) = 2x³ + 5x² − 4x + 9. Berapa nilai f′(1)?",
+   "a": {
+    "accepted": [
+     "12"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 6x² + 10x − 4. Pada x = 1: 6 + 10 − 4 = 12."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pangkat dan jumlah",
+   "q": "Jika g(x) = x⁵/5 − 2x³, maka g′(x) adalah...",
+   "o": [
+    [
+     "5x⁴ − 6x²",
+     "Pembagi 5 belum disederhanakan dengan pengali 5 dari turunan x⁵."
+    ],
+    [
+     "x⁴/5 − 2x²",
+     "Eksponen 5 dan 3 belum dikalikan ke depan."
+    ],
+    [
+     "x⁴ − 6x³",
+     "Pangkat suku kedua belum dikurangi dari 3 menjadi 2."
+    ],
+    [
+     "x⁴ − 6x²",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "(5/5)x⁴ − 2(3x²) = x⁴ − 6x²."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pangkat dan jumlah",
+   "q": "Diberikan q(x) = 3x⁴ − 8x³ + 2x − 11. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Nilai q′(0) = 2.",
+     ""
+    ],
+    [
+     "Nilai q′(1) sama dengan −14.",
+     "q′(1) = 12 − 24 + 2 = −10, bukan −14."
+    ],
+    [
+     "Suku 2x memiliki turunan 0.",
+     "Turunan dari ax adalah a, sehingga turunan 2x adalah 2."
+    ],
+    [
+     "Suku konstanta −11 tidak memengaruhi nilai q′(x).",
+     ""
+    ],
+    [
+     "q′(x) = 12x³ − 24x² + 2.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Turunkan suku demi suku: q′(x) = 12x³ − 24x² + 2; q′(0) = 2; q′(1) = −10."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hasil kali",
+   "q": "Bentuk rumus aturan hasil kali yang benar untuk u(x) · v(x) adalah...",
+   "o": [
+    [
+     "u′v + uv′",
+     ""
+    ],
+    [
+     "u′v′",
+     "Turunan hasil kali tidak boleh diturunkan sendiri-sendiri."
+    ],
+    [
+     "u′v − uv′",
+     "Tanda kurang dipakai pada pembilang aturan hasil bagi, bukan hasil kali."
+    ],
+    [
+     "uv + u′v′",
+     "Masing-masing suku harus mengandung satu turunan dan satu fungsi asal."
+    ]
+   ],
+   "a": "A",
+   "e": "Aturan hasil kali menghasilkan jumlah dua suku silang: u′v + uv′."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Hasil kali",
+   "q": "Diketahui f(x) = (x² + 1)(3x − 2). Berapa nilai f′(1)?",
+   "a": {
+    "accepted": [
+     "8"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "u = x² + 1 (u′ = 2x), v = 3x − 2 (v′ = 3). f′(1) = u′(1)v(1) + u(1)v′(1) = 2(1) + 2(3) = 2 + 6 = 8."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hasil kali",
+   "q": "Hitung turunan h(x) = x · cos x di x = 0 (dalam radian).",
+   "o": [
+    [
+     "0",
+     "Hanya suku uv′ = 0(−sin 0) = 0 yang dihitung; suku u′v = 1 · cos 0 = 1 terlewat."
+    ],
+    [
+     "−1",
+     "Turunan cos x adalah −sin x, namun di x = 0 nilai sin 0 = 0 dan cos 0 = +1."
+    ],
+    [
+     "1",
+     ""
+    ],
+    [
+     "2",
+     "Nilai u′(0) = 1 dan v(0) = 1 dikalikan menjadi 1, bukan dijumlahkan menjadi 2."
+    ]
+   ],
+   "a": "C",
+   "e": "h′(x) = cos x − x sin x. Di x = 0: cos(0) − 0 = 1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Hasil kali",
+   "q": "Temanmu menurunkan f(x) = (x³)(2x + 5) menjadi f′(x) = 3x²(2) = 6x². Berapa selisih nilai jawaban benar dengan jawaban keliru itu di x = 1?",
+   "o": [
+    [
+     "23",
+     "Angka 23 adalah nilai turunan yang benar di x = 1, belum dikurangi jawaban keliru 6."
+    ],
+    [
+     "17",
+     ""
+    ],
+    [
+     "6",
+     "Angka 6 adalah hasil jawaban keliru temanmu di x = 1, bukan selisihnya."
+    ],
+    [
+     "21",
+     "Angka 21 hanya berasal dari suku u′v = 3(7), belum ditambah suku uv′ = 2."
+    ]
+   ],
+   "a": "B",
+   "e": "f′(x) = 3x²(2x + 5) + x³(2). Di x = 1: 3(7) + 2 = 23. Selisihnya dengan 6(1)² = 6 adalah 23 − 6 = 17."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hasil kali",
+   "q": "Diberikan r(x) = x² · e^x. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Di x = 0, nilai r′(0) = 0.",
+     ""
+    ],
+    [
+     "Rumus r′(x) = 2xe^x + x²e^x = x(x + 2)e^x.",
+     ""
+    ],
+    [
+     "Di x = 1, nilai r′(1) = 2e.",
+     "r′(1) = (2 + 1)e¹ = 3e, bukan 2e."
+    ],
+    [
+     "Turunan r(x) cukup ditulis 2xe^x.",
+     "Suku kedua uv′ = x²e^x hilang jika diturunkan sendiri-sendiri."
+    ],
+    [
+     "Aturan hasil kali wajib digunakan karena x² dan e^x sama-sama mengandung x.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Gunakan u = x², v = e^x sehingga r′(x) = 2xe^x + x²e^x."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Fungsi bertingkat",
+   "q": "Pada fungsi bertingkat f(g(x)), kita cukup menurunkan bagian luar f lalu mengganti isinya dengan g(x) tanpa mengalikan g′(x).",
+   "a": "S",
+   "e": "Aturan rantai mewajibkan perkalian dengan turunan bagian dalam g′(x)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Fungsi bertingkat",
+   "q": "Hitung nilai f′(0) untuk f(x) = (4x + 1)³.",
+   "a": {
+    "accepted": [
+     "12"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 3(4x + 1)² · 4 = 12(4x + 1)². Di x = 0: 12(1)² = 12."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Fungsi bertingkat",
+   "q": "Turunan pertama dari y = (2x + 5)⁶ adalah...",
+   "o": [
+    [
+     "6(2x + 5)⁵",
+     "Turunan bagian dalam 2x + 5 sebesar 2 belum dikalikan."
+    ],
+    [
+     "2(2x + 5)⁵",
+     "Faktor pangkat luar sebesar 6 terlewat."
+    ],
+    [
+     "12(2x + 5)⁶",
+     "Pangkat kurung belum dikurangi 1 dari 6 menjadi 5."
+    ],
+    [
+     "12(2x + 5)⁵",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "y′ = 6(2x + 5)⁵ · 2 = 12(2x + 5)⁵."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Fungsi bertingkat",
+   "q": "Sebuah roda masuk memutar roda tengah 4× lebih cepat, dan roda tengah memutar roda akhir 3× lebih cepat. Pada saat yang sama, grafik komposisi f(g(x)) memiliki g′(2) = 4 dan f′(g(2)) = 3. Berapa (f ∘ g)′(2)?",
+   "o": [
+    [
+     "7",
+     "Kedua laju bertingkat dijumlahkan (4 + 3), padahal aturan rantai mengalikannya."
+    ],
+    [
+     "1",
+     "Kedua laju dikurangkan (4 − 3), bukan dikalikan."
+    ],
+    [
+     "12",
+     ""
+    ],
+    [
+     "3",
+     "Hanya laju luar f′(g(2)) = 3 yang diambil tanpa mengalikan g′(2) = 4."
+    ]
+   ],
+   "a": "C",
+   "e": "Sesuai aturan rantai: f′(g(2)) · g′(2) = 3 × 4 = 12."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Fungsi bertingkat",
+   "q": "Tito berkata: \"Untuk menurunkan y = (5x − 1)³, cukup turunkan pangkatnya menjadi 3(5x − 1)² lalu turunkan isinya saja menggantikan dalam kurung menjadi 3(5)² = 75.\" Jelaskan kesalahan Tito dan perbaiki jawabannya.",
+   "a": {
+    "model_answer": "Kesalahan Tito adalah mengganti isi kurung (5x − 1) dengan turunannya (5). Pada aturan rantai, isi kurung g(x) harus tetap utuh di dalam turunan luar, lalu hasil luar itu dikalikan dengan g′(x) di luar kurung. Perbaikan yang benar adalah y′ = 3(5x − 1)² · 5 = 15(5x − 1)².",
+    "rubric": [
+     "Menyatakan bahwa langkah Tito keliru.",
+     "Menunjukkan kesalahan mengganti isi kurung dengan turunannya.",
+     "Menjelaskan bahwa isi kurung tetap utuh lalu dikalikan g′(x) = 5 di luar.",
+     "Menuliskan jawaban benar y′ = 15(5x − 1)²."
+    ]
+   },
+   "e": "Membedakan substitusi isi dengan perkalian turunan bagian dalam."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Dalam satuan radian, pasangan turunan dasar yang benar adalah...",
+   "o": [
+    [
+     "(sin x)′ = cos x, (cos x)′ = −sin x, dan (eˣ)′ = eˣ",
+     ""
+    ],
+    [
+     "(sin x)′ = −cos x, (cos x)′ = sin x, dan (eˣ)′ = eˣ",
+     "Tanda negatif tertukar: turunan sinus positif kosinus, turunan kosinus negatif sinus."
+    ],
+    [
+     "(sin x)′ = cos x, (cos x)′ = −sin x, dan (eˣ)′ = x · eˣ⁻¹",
+     "Eksponen eˣ tidak memakai aturan pangkat xⁿ; turunannya tetap eˣ."
+    ],
+    [
+     "(sin x)′ = cos x, (cos x)′ = sin x, dan (eˣ)′ = eˣ",
+     "Tanda negatif pada turunan kosinus terlewat."
+    ]
+   ],
+   "a": "A",
+   "e": "Dalam radian: (sin x)′ = cos x, (cos x)′ = −sin x, dan karena sifat bilangan e, (eˣ)′ = eˣ."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Diketahui f(x) = 2e^(3x). Berapa nilai f′(0)?",
+   "a": {
+    "accepted": [
+     "6"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 2 · 3e^(3x) = 6e^(3x). Di x = 0: 6e⁰ = 6."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Tentukan turunan pertama dari k(x) = sin(4x) + cos(2x) untuk x dalam radian.",
+   "o": [
+    [
+     "4cos(4x) + 2sin(2x)",
+     "Turunan cos u adalah −sin u · u′, sehingga tanda suku kedua negatif."
+    ],
+    [
+     "4cos(4x) − 2sin(2x)",
+     ""
+    ],
+    [
+     "cos(4x) − sin(2x)",
+     "Turunan bagian dalam 4 dan 2 terlewat pada kedua suku."
+    ],
+    [
+     "4sin(4x) − 2cos(2x)",
+     "Fungsi trigonometri luar belum berubah (sin menjadi cos, cos menjadi −sin)."
+    ]
+   ],
+   "a": "B",
+   "e": "Gunakan aturan rantai tiap suku: cos(4x) · 4 + (−sin(2x)) · 2 = 4cos(4x) − 2sin(2x)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Pilih semua pernyataan yang benar mengenai turunan sinus, kosinus, dan eksponensial.",
+   "o": [
+    [
+     "Untuk pengayaan, aturan hasil bagi (u/v)′ = (u′v − uv′)/v² dipakai bila dua fungsi dibagi.",
+     ""
+    ],
+    [
+     "Aturan (sin x)′ = cos x menuntut sudut x dinyatakan dalam radian.",
+     ""
+    ],
+    [
+     "Turunan dari e^(3x) adalah 3x · e^(3x − 1).",
+     "Itu kekeliruan menerapkan aturan pangkat pada fungsi eksponensial."
+    ],
+    [
+     "Turunan dari e^(−x) adalah −e^(−x).",
+     ""
+    ],
+    [
+     "Jika sudut dalam derajat, (sin x°)′ tetap tepat sama dengan cos x°.",
+     "Dalam derajat muncul faktor pengali π/180, tidak tepat cos x°."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Periksa satuan radian untuk trigonometri dan gunakan aturan rantai untuk e^(kx)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Diketahui m(x) = e^(x²). Berapa nilai m′(1)?",
+   "o": [
+    [
+     "e",
+     "Turunan bagian dalam x² sebesar 2x di x = 1 bernilai 2, belum dikalikan."
+    ],
+    [
+     "e²",
+     "Nilai m′(1) memakai turunan e^(x²) yaitu 2x·e^(x²), sehingga pangkatnya 1² = 1, bukan 2."
+    ],
+    [
+     "2e²",
+     "Di x = 1, pangkat x² = 1 bukan 2, jadi hasilnya 2e¹ = 2e."
+    ],
+    [
+     "2e",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "m′(x) = e^(x²) · 2x. Di x = 1: 2(1)e^(1²) = 2e."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Sinus, kosinus, eksponensial",
+   "q": "Diberikan fungsi f(x) = e^x · sin x (x dalam radian). Pilih semua pernyataan yang benar tentang f′(x).",
+   "o": [
+    [
+     "Dengan aturan hasil kali, f′(x) = e^x(sin x + cos x).",
+     ""
+    ],
+    [
+     "Nilai f′(0) = 1.",
+     ""
+    ],
+    [
+     "Nilai f′(π) = −e^π.",
+     ""
+    ],
+    [
+     "Di x = 0, nilai f′(0) = 0 karena sin(0) = 0.",
+     "Nilai cos(0) = 1 sehingga e⁰(0 + 1) = 1."
+    ],
+    [
+     "Turunan f(x) cukup ditulis e^x · cos x.",
+     "Suku u′v = e^x sin x terlewat bila diturunkan sendiri-sendiri."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "f′(x) = e^x sin x + e^x cos x = e^x(sin x + cos x). Cek di 0 → 1 dan di π → −e^π."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menemukan dan memperbaiki kekeliruan",
+   "q": "Jika jawaban teman untuk turunan cos(4x) adalah −sin(4x), tanda negatifnya memang sudah benar tetapi jawabannya tetap salah karena melewatkan faktor 4.",
+   "a": "B",
+   "e": "Turunan cos(4x) yang lengkap adalah −4sin(4x) sesuai aturan rantai."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menemukan dan memperbaiki kekeliruan",
+   "q": "Fajar menurunkan f(x) = x · e^(3x) menjadi f′(x) = 1 · 3x·e^(3x − 1). Identifikasi dua kekeliruan berbeda yang dilakukan Fajar, lalu tuliskan jawaban yang benar.",
+   "a": {
+    "model_answer": "Kekeliruan pertama: Fajar menurunkan hasil kali sendiri-sendiri (u′v′) alih-alih memakai aturan hasil kali u′v + uv′. Kekeliruan kedua: ia menurunkan e^(3x) seperti aturan pangkat menjadi 3x·e^(3x − 1), padahal seharusnya memakai aturan eksponensial dan rantai menjadi 3e^(3x). Jawaban benar: f′(x) = 1·e^(3x) + x·3e^(3x) = (1 + 3x)e^(3x).",
+    "rubric": [
+     "Menyebut kekeliruan pertama (hasil kali diturunkan sendiri-sendiri).",
+     "Menyebut kekeliruan kedua (eksponen diperlakukan seperti pangkat).",
+     "Menuliskan turunan masing-masing faktor u′ = 1 dan v′ = 3e^(3x) dengan tepat.",
+     "Menghasilkan jawaban akhir (1 + 3x)e^(3x) secara lengkap."
+    ]
+   },
+   "e": "Audit ganda: memeriksa struktur hasil kali sekaligus turunan fungsi eksponensial."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menemukan dan memperbaiki kekeliruan",
+   "q": "Buatlah satu soal turunan fungsi bertingkat buatanmu sendiri, tuliskan penyelesaian yang benar dengan aturan rantai, lalu berikan satu contoh jawaban keliru yang sering dibuat siswa beserta alasan mengapa keliru.",
+   "a": {
+    "model_answer": "Contoh soal: tentukan turunan pertama dari f(x) = (6x − 2)⁴. Penyelesaian benar: bagian luar pangkat 4 menjadi 4(6x − 2)³, bagian dalam 6x − 2 turunannya 6. Dengan aturan rantai, f′(x) = 4(6x − 2)³ · 6 = 24(6x − 2)³. Contoh jawaban keliru: f′(x) = 4(6x − 2)³. Alasan keliru: siswa lupa mengalikan turunan bagian dalam (6) sehingga laju bertingkatnya tidak lengkap.",
+    "rubric": [
+     "Membuat satu fungsi bertingkat yang sah dan belum ada di materi inti.",
+     "Menuliskan langkah dan jawaban benar memakai aturan rantai secara lengkap.",
+     "Menyajikan satu contoh jawaban keliru yang masuk akal dan sering terjadi.",
+     "Menjelaskan dengan tepat penyebab kekeliruan itu."
+    ]
+   },
+   "e": "Uraian patokan Topik II: menyusun soal fungsi bertingkat beserta miskonsepsinya."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Garis singgung",
+   "q": "Persamaan garis singgung kurva y = f(x) di titik x = a berbentuk y − f(a) = f′(a)(x − a).",
+   "a": "B",
+   "e": "Garis lurus ditentukan oleh titik singgung (a, f(a)) dan gradien f′(a)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Garis singgung",
+   "q": "Untuk menentukan persamaan garis singgung y = f(x) di x = a, dua informasi utama yang wajib dicari adalah...",
+   "o": [
+    [
+     "Titik (a, 0) dan nilai f(0)",
+     "Garis singgung harus melalui kurva di x = a, bukan di sumbu x atau sumbu y."
+    ],
+    [
+     "Dua titik sembarang di luar kurva",
+     "Titik di luar kurva tidak menjamin garis hanya menyinggung di x = a."
+    ],
+    [
+     "Titik (a, f(a)) dan gradien f′(a)",
+     ""
+    ],
+    [
+     "Nilai a dan konstanta dari f(x)",
+     "Konstanta saja tidak memberi informasi kemiringan di x = a."
+    ]
+   ],
+   "a": "C",
+   "e": "Substitusi a ke f memberi titik singgung, substitusi a ke f′ memberi gradiennya."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Garis singgung",
+   "q": "Hitung gradien garis singgung kurva y = x³ − 2x di titik x = 2.",
+   "a": {
+    "accepted": [
+     "10"
+    ],
+    "numeric": 10,
+    "tolerance": 0.01
+   },
+   "e": "y′ = 3x² − 2. Di x = 2: 3(4) − 2 = 12 − 2 = 10."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Garis singgung",
+   "q": "Persamaan garis singgung kurva y = x² + 2x di titik x = 1 adalah...",
+   "o": [
+    [
+     "y = 4x − 1",
+     ""
+    ],
+    [
+     "y = 4x + 3",
+     "Tanda −4 saat memindah ruas dari y − 3 = 4(x − 1) salah dihitung menjadi +4 − 1."
+    ],
+    [
+     "y = 3x",
+     "Nilai fungsi y(1) = 3 dipakai sebagai gradien, bukan y′(1) = 4."
+    ],
+    [
+     "y = 4x − 4",
+     "Koordinat y(1) = 3 belum ditambahkan ke −4."
+    ]
+   ],
+   "a": "A",
+   "e": "Titik (1, 3), y′ = 2x + 2 → y′(1) = 4. Jadi y − 3 = 4(x − 1) → y = 4x − 1."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Garis singgung",
+   "q": "Sebuah kurva y = x³ − 3x + 2 memiliki garis singgung di x = 2. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Titik singgungnya adalah (2, 4).",
+     ""
+    ],
+    [
+     "Garis singgung itu melalui titik (0, 4).",
+     "Di x = 0, y = 9(0) − 14 = −14, bukan 4."
+    ],
+    [
+     "Gradien garis singgung di x = 2 adalah 9.",
+     ""
+    ],
+    [
+     "Persamaan garis singgungnya adalah y = 9x − 14.",
+     ""
+    ],
+    [
+     "Garis singgung di x = 2 mendatar.",
+     "Gradiennya 9 bukan 0; garis mendatar berada di x = −1 dan x = 1."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "y(2) = 8 − 6 + 2 = 4; y′(2) = 3(4) − 3 = 9; y − 4 = 9(x − 2) → y = 9x − 14."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Selang naik dan turun",
+   "q": "Jika f′(x) < 0 untuk seluruh nilai x di suatu selang, maka pada selang itu grafik f(x)...",
+   "o": [
+    [
+     "Naik dari kiri ke kanan",
+     "Grafik naik terjadi saat f′(x) > 0, bukan negatif."
+    ],
+    [
+     "Turun dari kiri ke kanan",
+     ""
+    ],
+    [
+     "Mendatar di bawah sumbu x",
+     "Grafik mendatar terjadi saat f′(x) = 0."
+    ],
+    [
+     "Tidak memiliki nilai fungsi",
+     "Tanda negatif turunan tetap berarti fungsi terdefinisi dan menurun."
+    ]
+   ],
+   "a": "B",
+   "e": "Turunan negatif menandakan setiap langkah ke kanan membuat nilai f(x) berkurang."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Selang naik dan turun",
+   "q": "Diketahui f(x) = x² − 8x + 7. Titik batas x tempat fungsi berganti dari turun menjadi naik adalah...",
+   "a": {
+    "accepted": [
+     "4"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 2x − 8 = 0 → x = 4. Untuk x < 4 turun, untuk x > 4 naik."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Selang naik dan turun",
+   "q": "Selang saat fungsi g(x) = −x² + 6x − 2 sedang naik adalah...",
+   "o": [
+    [
+     "x > 3",
+     "Untuk x > 3, g′(x) = −2x + 6 negatif sehingga grafik turun."
+    ],
+    [
+     "x < 6",
+     "Pembuat nol −2x + 6 = 0 adalah x = 3, bukan 6."
+    ],
+    [
+     "Semua bilangan real",
+     "Parabola terbuka ke bawah memiliki puncak sehingga hanya naik di kiri puncak."
+    ],
+    [
+     "x < 3",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "g′(x) = −2x + 6 > 0 → 2x < 6 → x < 3."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Selang naik dan turun",
+   "q": "Diketahui h(x) = x³ − 3x² − 9x + 1. Pada selang mana fungsi h sedang turun?",
+   "o": [
+    [
+     "x < −1 atau x > 3",
+     "Pada kedua selang luar itu, h′(x) = 3(x + 1)(x − 3) positif sehingga grafik naik."
+    ],
+    [
+     "−3 < x < 1",
+     "Akar-akar 3x² − 6x − 9 = 0 adalah −1 dan 3, bukan −3 dan 1."
+    ],
+    [
+     "−1 < x < 3",
+     ""
+    ],
+    [
+     "x > 1",
+     "Antara x = 1 dan 3 turun, tetapi setelah x = 3 grafik kembali naik."
+    ]
+   ],
+   "a": "C",
+   "e": "h′(x) = 3(x² − 2x − 3) = 3(x + 1)(x − 3). Nilainya negatif di antara −1 dan 3."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Selang naik dan turun",
+   "q": "Untuk f(x) = 2x³ − 6x, pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "f selalu naik karena koefisien x³ positif.",
+     "Di antara −1 dan 1 turunan bernilai negatif sehingga grafik sempat turun."
+    ],
+    [
+     "f naik pada x < −1 dan x > 1.",
+     ""
+    ],
+    [
+     "f turun pada −1 < x < 1.",
+     ""
+    ],
+    [
+     "f′(x) = 6(x − 1)(x + 1).",
+     ""
+    ],
+    [
+     "Di x = 0 fungsi f sedang naik.",
+     "f′(0) = −6 < 0, berarti di x = 0 fungsi sedang turun."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "f′(x) = 6x² − 6 = 6(x − 1)(x + 1). Uji tanda: + untuk |x| > 1, − untuk −1 < x < 1."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Titik puncak dan lembah",
+   "q": "Setiap titik yang memenuhi f′(a) = 0 pasti merupakan titik puncak lokal atau titik lembah lokal.",
+   "a": "S",
+   "e": "Syarat f′(a) = 0 baru calon; harus ada perubahan tanda f′ di kiri dan kanan a."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Titik puncak dan lembah",
+   "q": "Tentukan ordinat (nilai y) titik lembah lokal dari fungsi f(x) = x² − 4x + 9.",
+   "a": {
+    "accepted": [
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 2x − 4 = 0 → x = 2. f(2) = 4 − 8 + 9 = 5."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Titik puncak dan lembah",
+   "q": "Diketahui f(x) = x³ − 3x + 4. Pasangan titik puncak dan titik lembah lokal yang tepat adalah...",
+   "o": [
+    [
+     "Puncak (−1, 6) dan lembah (1, 2)",
+     ""
+    ],
+    [
+     "Puncak (1, 2) dan lembah (−1, 6)",
+     "Tanda f′(x) = 3(x − 1)(x + 1) berubah + ke − di x = −1, jadi puncak di −1."
+    ],
+    [
+     "Puncak (−1, 2) dan lembah (1, 6)",
+     "Substitusi nilai y tertukar: f(−1) = −1 + 3 + 4 = 6 dan f(1) = 1 − 3 + 4 = 2."
+    ],
+    [
+     "Hanya puncak di (0, 4)",
+     "Di x = 0 nilai f′(0) = −3 ≠ 0 sehingga bukan titik puncak."
+    ]
+   ],
+   "a": "A",
+   "e": "f′ = 3(x + 1)(x − 1) nol di −1 dan 1. Tanda +/−/+ → puncak (−1, 6) dan lembah (1, 2)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Titik puncak dan lembah",
+   "q": "Diketahui f′(x) = x²(x − 2). Bagaimana sifat titik x = 0 dan x = 2 pada grafik f(x)?",
+   "o": [
+    [
+     "x = 0 titik puncak dan x = 2 titik lembah",
+     "Faktor x² selalu ≥ 0, sehingga di sekitar 0 tanda f′ tetap negatif (− ke −)."
+    ],
+    [
+     "Keduanya titik lembah karena f′ bernilai 0",
+     "Perubahan tanda − ke + hanya terjadi di x = 2."
+    ],
+    [
+     "x = 0 titik lembah dan x = 2 titik puncak",
+     "Untuk x > 2 nilai f′ positif, sehingga x = 2 merupakan lembah."
+    ],
+    [
+     "x = 0 bukan ekstrem dan x = 2 titik lembah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tanda f′: untuk x < 0 (−), 0 < x < 2 (−), x > 2 (+). Jadi x = 0 datar tanpa belok puncak/lembah, x = 2 lembah."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Titik puncak dan lembah",
+   "q": "Dini berkata, \"f(x) = x³ punya titik puncak atau lembah di x = 0 karena f′(0) = 0.\" Nilailah pernyataannya, lalu beri satu fungsi yang memang punya titik lembah di x = 0.",
+   "a": {
+    "model_answer": "f′(x) = 3x² bernilai nol di 0, tetapi positif di kiri dan kanannya. Fungsi terus naik, jadi bukan puncak atau lembah. Contoh yang tepat: x², karena 2x berubah dari negatif ke positif.",
+    "rubric": [
+     "Menghitung f′(x) = 3x².",
+     "Memeriksa tanda di kiri dan kanan 0.",
+     "Menolak pernyataan dengan alasan tanda tidak berubah.",
+     "Memberi contoh yang benar beserta pemeriksaan tandanya."
+    ]
+   },
+   "e": "Uraian patokan Topik III persis dari brief: f′ = 0 baru menjadi calon."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sketsa dari tanda f′",
+   "q": "Untuk membuat sketsa kasar kurva y = f(x) dari grafik f′(x), langkah paling penting adalah membaca...",
+   "o": [
+    [
+     "Di mana f′ memiliki angka paling tinggi",
+     "Tinggi grafik f′ menunjukkan kecuraman, bukan apakah puncak f sudah tercapai."
+    ],
+    [
+     "Di mana f′ positif, nol, dan negatif",
+     ""
+    ],
+    [
+     "Berapa kali f′ memotong sumbu y",
+     "Titik potong sumbu y hanya memberi satu nilai gradien f′(0)."
+    ],
+    [
+     "Apakah grafik f′ berada di kuadran pertama",
+     "Tanda positif f′ juga terjadi di kuadran kedua bila x < 0."
+    ]
+   ],
+   "a": "B",
+   "e": "Posisi f′ di atas sumbu x (+), tepat di sumbu (0), atau di bawah (−) menentukan arah naik, mendatar, dan turun."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Sketsa dari tanda f′",
+   "q": "Jika f′(x) = 2x − 10 dan diketahui f(0) = 9, berapakah nilai lembah f(x) di x = 5?",
+   "a": {
+    "accepted": [
+     "-16",
+     "−16"
+    ],
+    "numeric": -16,
+    "tolerance": 0.01
+   },
+   "e": "f′(x) = 2x − 10 berasal dari f(x) = x² − 10x + c. Karena f(0) = 9, c = 9. Jadi f(5) = 25 − 50 + 9 = −16."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Sketsa dari tanda f′",
+   "q": "Jika grafik f′(x) berupa garis lurus turun yang memotong sumbu x di x = 2, bentuk grafik f(x) yang cocok adalah...",
+   "o": [
+    [
+     "Parabola terbuka ke atas dengan lembah di x = 2",
+     "Lembah butuh tanda berubah dari − ke +, yaitu garis lurus f′ yang naik."
+    ],
+    [
+     "Garis lurus yang menurun dari kiri ke kanan",
+     "Turunan garis lurus adalah garis mendatar, bukan miring."
+    ],
+    [
+     "Parabola terbuka ke bawah dengan puncak di x = 2",
+     ""
+    ],
+    [
+     "Kurva kubik dengan dua titik puncak",
+     "Satu pembuat nol f′ hanya menghasilkan satu titik stasioner."
+    ]
+   ],
+   "a": "C",
+   "e": "Untuk x < 2, f′ > 0 (naik); untuk x > 2, f′ < 0 (turun). Itu parabola terbuka ke bawah dengan puncak di x = 2."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Sketsa dari tanda f′",
+   "q": "Skema tanda f′(x): (+) untuk x < −2; (0) di x = −2; (−) untuk −2 < x < 1; (0) di x = 1; (−) untuk x > 1. Pilih semua ciri sketsa f(x) yang benar.",
+   "o": [
+    [
+     "Setelah x = 1 grafik naik kembali.",
+     "Untuk x > 1 tanda f′ negatif sehingga grafik turun."
+    ],
+    [
+     "Di x = 1 grafik mendatar sesaat tetapi tetap melanjutkan turun.",
+     ""
+    ],
+    [
+     "Ada titik puncak lokal di x = −2.",
+     ""
+    ],
+    [
+     "Ada titik lembah lokal di x = 1.",
+     "Di kiri dan kanan x = 1 tanda f′ sama-sama negatif, bukan − ke +."
+    ],
+    [
+     "Grafik naik sebelum x = −2.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Tanda berubah + ke − di x = −2 (puncak) dan tetap − melewati x = 1 (bukan lembah)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Sketsa dari tanda f′",
+   "q": "Manakah pasangan tanda f′(x) yang cocok untuk kurva yang memiliki puncak di x = 0 lalu lembah di x = 4?",
+   "o": [
+    [
+     "(+) di x < 0, (−) di 0 < x < 4, dan (+) di x > 4",
+     ""
+    ],
+    [
+     "(−) di x < 0, (+) di 0 < x < 4, dan (−) di x > 4",
+     "Pola itu menghasilkan lembah di x = 0 dan puncak di x = 4."
+    ],
+    [
+     "(+) di x < 0, (+) di 0 < x < 4, dan (−) di x > 4",
+     "Pola ini tetap positif melewati x = 0 (kurva terus naik) dan justru menghasilkan puncak di x = 4."
+    ],
+    [
+     "(−) di x < 0, (−) di 0 < x < 4, dan (+) di x > 4",
+     "Pola ini tetap negatif melewati x = 0 (kurva terus turun) sebelum akhirnya berbalik naik di x = 4."
+    ]
+   ],
+   "a": "A",
+   "e": "Puncak di 0 butuh + → −; lembah di 4 butuh − → +. Jadi urutannya +, −, +."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Sketsa dari tanda f′",
+   "q": "Suatu grafik f′(x) bernilai negatif di seluruh x ≠ 2 dan nol tepat di x = 2. Pilih semua pernyataan yang pasti benar tentang sketsa f(x).",
+   "o": [
+    [
+     "Grafik f(x) memiliki titik minimum lokal di x = 2.",
+     "Tanda f′ tidak berubah dari − ke + di x = 2."
+    ],
+    [
+     "Nilai f(2) harus sama dengan nol.",
+     "f′(2) = 0 hanya menunjukkan kemiringan, bukan ketinggian f(2)."
+    ],
+    [
+     "Grafik f(x) memiliki kemiringan mendatar tepat di x = 2.",
+     ""
+    ],
+    [
+     "Secara keseluruhan f(x) selalu bergerak turun dari kiri ke kanan.",
+     ""
+    ],
+    [
+     "Titik x = 2 bukan puncak maupun lembah lokal.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Seperti −(x − 2)³, grafik hanya mendatar sesaat di x = 2 lalu terus menurun."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Merancang fungsi dari syarat",
+   "q": "Untuk menjamin kurva f(x) memiliki titik puncak di x = 1, syarat f(1) = 0 wajib dipenuhi bersama f′(1) = 0.",
+   "a": "S",
+   "e": "Syarat puncak berkaitan dengan f′(1) = 0 dan perubahan tanda f′ dari + ke −; ketinggian f(1) boleh berapa saja."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang fungsi dari syarat",
+   "q": "Sebuah lintasan f(x) = ax³ + bx² + cx + 5 harus punya puncak di x = 0 dan lembah di x = 2 dengan f′(1) = −3. Tentukan a, b, dan c lalu periksa bahwa puncak dan lembahnya tidak tertukar.",
+   "a": {
+    "model_answer": "f′(x) = 3ax² + 2bx + c. Karena f′(0) = 0 maka c = 0. Karena f′(2) = 0 maka 12a + 4b = 0 → b = −3a. Dari f′(1) = −3: 3a + 2(−3a) = −3 → −3a = −3 → a = 1 dan b = −3. Pemeriksaan: f′(x) = 3x² − 6x = 3x(x − 2). Untuk x < 0 (+), 0 < x < 2 (−), x > 2 (+). Jadi puncak di x = 0 dan lembah di x = 2.",
+    "rubric": [
+     "Menurunkan f′(x) = 3ax² + 2bx + c dan menetapkan c = 0 dari f′(0) = 0.",
+     "Menyusun persamaan dari f′(2) = 0 dan f′(1) = −3 sehingga didapat a = 1 dan b = −3.",
+     "Memeriksa tanda f′ di sekitar x = 0 (+ ke −) sebagai puncak.",
+     "Memeriksa tanda f′ di sekitar x = 2 (− ke +) sebagai lembah."
+    ]
+   },
+   "e": "Perancangan koefisien polinomial dengan verifikasi uji turunan pertama."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang fungsi dari syarat",
+   "q": "Rancanglah satu fungsi kuadrat f(x) = ax² + bx + c yang memiliki: (1) titik puncak lokal di x = 2, (2) kemiringan di x = 0 sebesar 8, dan (3) melalui titik (0, 3). Tuliskan rumus lengkapnya dan periksa ketiga syaratnya.",
+   "a": {
+    "model_answer": "Dari syarat (3): f(0) = 3 → c = 3. Turunan f′(x) = 2ax + b. Dari syarat (2): f′(0) = 8 → b = 8. Dari syarat puncak di x = 2: f′(2) = 0 → 4a + 8 = 0 → a = −2. Rumus: f(x) = −2x² + 8x + 3. Pemeriksaan: f(0) = 3; f′(0) = 8; f′(x) = −4x + 8 yang berubah dari + (x < 2) ke − (x > 2), benar puncak di x = 2.",
+    "rubric": [
+     "Menentukan c = 3 dari syarat f(0) = 3.",
+     "Menentukan b = 8 dari syarat f′(0) = 8.",
+     "Menentukan a = −2 dari syarat f′(2) = 0.",
+     "Memeriksa perubahan tanda f′ dari positif ke negatif di x = 2."
+    ]
+   },
+   "e": "Perancangan fungsi kuadrat mandiri dari tiga syarat geometris dan kemiringan."
+  }
+ ]
+}

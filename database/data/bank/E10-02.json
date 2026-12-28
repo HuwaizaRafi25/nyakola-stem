@@ -47,11 +47,11 @@
           "Engsel tetap."
         ],
         [
-          "Gaya gravitasi bertambah",
+          "Gaya gravitasi pintu bertambah",
           "Bukan penyebab momen buka."
         ],
         [
-          "Jarak tegak lurus terhadap poros lebih besar",
+          "Jarak ke poros engsel lebih besar",
           ""
         ]
       ]
@@ -128,7 +128,7 @@
           "Panjang batang tetap."
         ],
         [
-          "Lengan beban membesar",
+          "Lengan beban membesar, lengan kuasa tetap",
           "Tumpu justru mendekati beban."
         ],
         [
@@ -205,7 +205,7 @@
           "Tangan tetap memberikan gaya."
         ],
         [
-          "Gerakan ujung beban dapat lebih besar daripada gerak tangan",
+          "Gerak ujung bebannya bisa lebih besar",
           ""
         ],
         [
@@ -301,11 +301,11 @@
       "e": "Keuntungan gaya dibayar dengan jarak masukan.",
       "o": [
         [
-          "Berat beban menjadi sepertiga",
+          "Berat beban yang diangkat ikut menjadi sepertiga",
           "Berat tidak dipengaruhi KM."
         ],
         [
-          "Gaya dan jarak sama-sama turun",
+          "Gaya dan jarak kuasa sama-sama turun menjadi sepertiga",
           "Jarak justru naik."
         ],
         [
@@ -440,7 +440,7 @@
     {
       "t": 0,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih momen",
       "q": "Momen kuasa 24 N·m dan momen beban 36 N·m yang berlawanan. Berapa tambahan momen kuasa agar seimbang (N·m)?",
       "a": {
@@ -637,7 +637,7 @@
       "e": "Tanpa sumber energi lain, keluaran tidak melebihi masukan.",
       "o": [
         [
-          "Catatan tidak konsisten, masukan 60 J sedangkan keluaran 80 J",
+          "Tidak konsisten, masukan 60 J, keluaran 80 J",
           ""
         ],
         [
@@ -699,7 +699,7 @@
           "Jarak tidak nol."
         ],
         [
-          "Ditarik sepanjang jumlah pemendekan semua ruas",
+          "Ditarik sejauh jumlah pemendekan ruas",
           ""
         ],
         [
@@ -978,7 +978,7 @@
     {
       "t": 1,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "batas sistem",
       "q": "Beban 160 N dengan batas gaya 45 N diangkat melalui katrol ideal. Berapa jumlah ruas minimum bilangan bulat agar memenuhi gaya itu?",
       "a": {
@@ -1047,7 +1047,7 @@
           "Itu h."
         ],
         [
-          "Alas mendatar",
+          "Alas mendatar di bawah ramp",
           "Bukan lintasan miring."
         ]
       ]
@@ -1089,7 +1089,7 @@
       "e": "Usaha A 30 J, B 48 J.",
       "o": [
         [
-          "A karena ramp lebih landai",
+          "A karena ramp-nya lebih landai",
           "Kenaikan energi A lebih kecil."
         ],
         [
@@ -1101,7 +1101,7 @@
           "Berat dan tinggi diketahui."
         ],
         [
-          "B karena kenaikan energi potensial lebih besar",
+          "B karena bebannya naik lebih tinggi",
           ""
         ]
       ]
@@ -1124,7 +1124,7 @@
           "Efisiensi B hanya 64%."
         ],
         [
-          "A karena efisiensi 80% lebih tinggi daripada 64%",
+          "A karena efisiensinya lebih tinggi",
           ""
         ],
         [
@@ -1484,7 +1484,7 @@
     {
       "t": 2,
       "y": "short",
-      "l": "C4",
+      "l": "C3",
       "c": "selisih prediksi",
       "q": "Ramp model 4 m idealnya memerlukan 25 N. Hasil pengukuran 32 N pada kecepatan tetap. Berapa selisih usaha masukan dari prediksi (J)?",
       "a": {

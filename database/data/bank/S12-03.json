@@ -1,0 +1,1627 @@
+{
+ "module": "S12-03",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Arah medan di sekitar arus",
+   "q": "Pada kaidah tangan kanan untuk kawat lurus, ibu jari menunjukkan arah arus.",
+   "a": "B",
+   "e": "Ibu jari searah arus, sedangkan jari yang melengkung menunjukkan arah medan yang melingkari kawat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Arah medan di sekitar arus",
+   "q": "Bagaimana bentuk garis medan magnet di sekitar kawat lurus panjang yang berarus?",
+   "o": [
+    [
+     "Lingkaran yang berpusat pada kawat",
+     ""
+    ],
+    [
+     "Garis lurus yang memancar keluar dari kawat",
+     "Pola memancar cocok untuk medan listrik kawat bermuatan, bukan medan magnet arus."
+    ],
+    [
+     "Garis lurus yang sejajar dengan kawat",
+     "Medan magnet arus selalu tegak lurus arah arusnya, jadi tidak sejajar kawat."
+    ],
+    [
+     "Satu titik kuat di tengah kawat saja",
+     "Medan ada di seluruh ruang sekitar kawat dan melemah perlahan bila menjauh."
+    ]
+   ],
+   "a": "A",
+   "e": "Serbuk besi di sekitar kawat berarus membentuk lingkaran-lingkaran yang berpusat pada kawat."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Arah medan di sekitar arus",
+   "q": "Mengapa jarum kompas kembali ke arah utara ketika arus pada kawat dimatikan?",
+   "o": [
+    [
+     "Kawat berubah menjadi magnet tetap",
+     "Tembaga tidak menjadi magnet tetap. Medannya hilang bersama arusnya."
+    ],
+    [
+     "Medan akibat arus hilang, tersisa medan bumi",
+     ""
+    ],
+    [
+     "Medan bumi baru muncul saat arus dimatikan",
+     "Medan bumi selalu ada, juga ketika arus mengalir."
+    ],
+    [
+     "Jarum kompas kehilangan sifat magnetnya",
+     "Jarum tetap magnet. Justru karena itu ia kembali mengikuti medan bumi."
+    ]
+   ],
+   "a": "B",
+   "e": "Selama arus mengalir, jarum mengikuti gabungan medan kawat dan medan bumi. Tanpa arus hanya medan bumi yang bekerja."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Arah medan di sekitar arus",
+   "q": "Pilih semua cara yang memperkuat medan di bagian tengah solenoida.",
+   "o": [
+    [
+     "Memperbesar arusnya.",
+     ""
+    ],
+    [
+     "Merapatkan lilitannya sehingga lilitan tiap meter bertambah.",
+     ""
+    ],
+    [
+     "Meregangkan solenoida tanpa menambah lilitan.",
+     "Meregangkan membuat lilitan tiap meter berkurang, jadi medannya melemah."
+    ],
+    [
+     "Membalik arah arusnya.",
+     "Membalik arus hanya membalik arah medan. Besarnya tetap."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "B = μ₀nI. Medan bertambah bila n atau I bertambah."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Arah medan di sekitar arus",
+   "q": "Medan magnet di sekitar kawat lurus menjadi dua kali lebih kuat bila jaraknya digandakan.",
+   "a": "S",
+   "e": "B berbanding terbalik dengan r. Bila jaraknya dua kali, medannya menjadi setengah."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Kawat lurus panjang berarus 3 A. Berapa medan magnet pada jarak 6 cm dalam μT?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 μT"
+    ],
+    "numeric": 10,
+    "tolerance": 0.01
+   },
+   "e": "B = 2 × 10⁻⁷ × 3 / 0,06 = 10⁻⁵ T = 10 μT. Jarak diubah ke meter lebih dulu."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Kumparan tipis 20 lilitan berjari-jari 5 cm dialiri arus 0,25 A. Berapa medan di pusatnya dalam μT? (π = 3,14)",
+   "a": {
+    "accepted": [
+     "62,8",
+     "62.8",
+     "62,8 μT"
+    ],
+    "numeric": 62.8,
+    "tolerance": 0.005
+   },
+   "e": "B = μ₀NI/(2R) = 12,56 × 10⁻⁷ × 20 × 0,25 / 0,10 = 6,28 × 10⁻⁵ T = 62,8 μT."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Solenoida 600 lilitan memiliki panjang 30 cm. Berapa banyak lilitan tiap meternya (n)?",
+   "a": {
+    "accepted": [
+     "2000",
+     "2.000",
+     "2000 lilitan/m"
+    ],
+    "numeric": 2000,
+    "tolerance": 0
+   },
+   "e": "n = N / panjang = 600 / 0,30 = 2.000 lilitan/m. Panjang harus dalam meter."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Medan pada jarak 4 cm dari kawat lurus panjang adalah 50 μT. Berapa arusnya dalam ampere?",
+   "a": {
+    "accepted": [
+     "10",
+     "10 A"
+    ],
+    "numeric": 10,
+    "tolerance": 0.01
+   },
+   "e": "I = B r / (2 × 10⁻⁷) = 5 × 10⁻⁵ × 0,04 / (2 × 10⁻⁷) = 10 A."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Kabel lurus panjang membawa arus 15 A. Berapa medan magnet pada jarak 10 cm?",
+   "o": [
+    [
+     "94,2 μT",
+     "Dipakai rumus pusat kawat melingkar μ₀I/(2R), padahal kabelnya lurus."
+    ],
+    [
+     "60 μT",
+     "Penyebutnya ditulis πr, faktor 2 pada 2πr terlewat."
+    ],
+    [
+     "30 μT",
+     ""
+    ],
+    [
+     "0,3 μT",
+     "Pembaginya ditulis 10, padahal 10 cm harus menjadi 0,10 m sebelum dibagi."
+    ]
+   ],
+   "a": "C",
+   "e": "B = 2 × 10⁻⁷ × 15 / 0,10 = 3 × 10⁻⁵ T = 30 μT."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Dua kawat lurus sejajar berjarak 10 cm dialiri arus 5 A dengan arah berlawanan. Berapa medan di titik tepat di tengah keduanya?",
+   "o": [
+    [
+     "0 μT",
+     "Kedua medan dianggap saling meniadakan. Itu terjadi bila arusnya searah."
+    ],
+    [
+     "20 μT",
+     "Baru satu kawat yang dihitung."
+    ],
+    [
+     "10 μT",
+     "Baru satu kawat yang dihitung, dan jaraknya memakai 10 cm, bukan 5 cm."
+    ],
+    [
+     "40 μT",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tiap kawat memberi 2 × 10⁻⁷ × 5 / 0,05 = 20 μT. Karena arusnya berlawanan, kedua medan di tengah searah, jadi totalnya 40 μT."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Solenoida 800 lilitan sepanjang 40 cm dialiri arus 0,5 A. Berapa medan di tengahnya? (π = 3,14)",
+   "o": [
+    [
+     "1,26 mT",
+     ""
+    ],
+    [
+     "0,50 mT",
+     "Banyak lilitan 800 dipakai langsung sebagai n."
+    ],
+    [
+     "2,51 mT",
+     "Hasil ini dua kali terlalu besar karena arusnya dianggap 1 A, bukan 0,5 A."
+    ],
+    [
+     "0,40 mT",
+     "Faktor π pada μ₀ terlewat."
+    ]
+   ],
+   "a": "A",
+   "e": "n = 800 / 0,40 = 2.000 lilitan/m. B = 12,56 × 10⁻⁷ × 2.000 × 0,5 = 1,256 × 10⁻³ T ≈ 1,26 mT."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung medan akibat arus",
+   "q": "Pada jarak berapa dari kawat lurus berarus 10 A medannya bernilai 25 μT?",
+   "o": [
+    [
+     "25,1 cm",
+     "Dipakai rumus pusat kawat melingkar sehingga hasilnya π kali terlalu besar."
+    ],
+    [
+     "8 cm",
+     ""
+    ],
+    [
+     "2,5 cm",
+     "Angka medan 25 langsung dibagi arus 10. Rumusnya r = 2 × 10⁻⁷ I/B, arus dibagi medan."
+    ],
+    [
+     "4 cm",
+     "Dipakai 10⁻⁷ I/B, faktor 2 pada 2 × 10⁻⁷ terlewat."
+    ]
+   ],
+   "a": "B",
+   "e": "r = 2 × 10⁻⁷ × 10 / (25 × 10⁻⁶) = 0,08 m = 8 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Kompas di bawah kawat mendatar menyimpang ke timur saat arus mengalir. Ketika kutub baterai dibalik, jarum menyimpang ke barat dengan sudut yang sama. Kesimpulan yang didukung adalah ...",
+   "o": [
+    [
+     "Kuat medan bertambah ketika arus dibalik",
+     "Sudut simpangannya sama, jadi kuat medannya tidak berubah."
+    ],
+    [
+     "Medan bumi berbalik bersama arusnya",
+     "Medan bumi tidak dipengaruhi baterai. Yang berbalik adalah medan kawat."
+    ],
+    [
+     "Arah medan ditentukan oleh arah arus",
+     ""
+    ],
+    [
+     "Kompas hanya peka terhadap kutub baterai",
+     "Kompas merasakan medan magnet, bukan kutub baterai secara langsung."
+    ]
+   ],
+   "a": "C",
+   "e": "Simpangan sama besar tetapi berlawanan arah. Jadi besar medan tetap dan arahnya mengikuti arah arus."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Sensor hanya boleh berada pada medan paling besar 20 μT. Kabel di dekatnya membawa arus 6 A. Tersedia empat dudukan: P (3 cm), Q (5 cm), R (6 cm), dan S (12 cm). Dudukan terdekat yang masih aman adalah ...",
+   "o": [
+    [
+     "Dudukan P",
+     "Medannya 40 μT, dua kali batas."
+    ],
+    [
+     "Dudukan Q",
+     "Medannya 24 μT, masih melewati batas 20 μT."
+    ],
+    [
+     "Dudukan S",
+     "Medannya 10 μT dan aman, tetapi bukan yang terdekat."
+    ],
+    [
+     "Dudukan R",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Jarak terkecil = 2 × 10⁻⁷ × 6 / (20 × 10⁻⁶) = 0,06 m = 6 cm, yaitu dudukan R."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Kawat lurus dan satu lingkaran kawat dialiri arus sama. Titik ukurnya berjarak d dari kawat lurus, dan jari-jari lingkarannya juga d. Medan mana yang lebih kuat?",
+   "o": [
+    [
+     "Pusat lingkaran, sekitar 3 kali lebih kuat",
+     ""
+    ],
+    [
+     "Keduanya sama kuat karena arus dan jaraknya sama",
+     "Bentuk kawat memengaruhi medan. Pada lingkaran, semua bagian kawat berjarak sama dari pusat."
+    ],
+    [
+     "Kawat lurus, sekitar 3 kali lebih kuat",
+     "Perbandingannya terbalik. Penyebut 2πd pada kawat lurus lebih besar daripada 2d."
+    ],
+    [
+     "Kawat lurus, sekitar 6 kali lebih kuat",
+     "Faktor 2π tidak muncul utuh, sebab penyebut lingkaran juga memuat angka 2."
+    ]
+   ],
+   "a": "A",
+   "e": "B lingkaran / B lurus = [μ₀I/(2d)] / [μ₀I/(2πd)] = π ≈ 3,14."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Kawat tegak dialiri arus ke atas. Titik A 3 cm di kanan kawat, dan titik B 6 cm di kiri kawat. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Medan di A dua kali medan di B.",
+     ""
+    ],
+    [
+     "Medan di B keluar dari bidang gambar.",
+     ""
+    ],
+    [
+     "Medan di A masuk ke bidang gambar.",
+     ""
+    ],
+    [
+     "Medan di A dan B searah karena arusnya sama.",
+     "Medan melingkari kawat, jadi di dua sisi yang berseberangan arahnya berlawanan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Kaidah tangan kanan memberi arah masuk di kanan dan keluar di kiri. Jarak B dua kali jarak A, jadi medannya setengah."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Data solenoida (lilitan; panjang; arus): K (200; 20 cm; 1 A), L (400; 40 cm; 1 A), M (200; 10 cm; 1 A), N (200; 20 cm; 2 A). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Medan L dua kali medan K karena lilitannya dua kali.",
+     "Panjang L juga dua kali, jadi lilitan tiap meternya tetap sama."
+    ],
+    [
+     "Medan M dan N sama besar.",
+     ""
+    ],
+    [
+     "Medan M dua kali medan K.",
+     ""
+    ],
+    [
+     "Medan K dan L sama besar.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Bandingkan n × I. K: 1.000 × 1. L: 1.000 × 1. M: 2.000 × 1. N: 1.000 × 2."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Dua kawat sejajar dialiri arus sama besar dan searah. Medan totalnya nol di titik tepat di tengah keduanya.",
+   "a": "B",
+   "e": "Di tengah, kedua medan sama besar karena jaraknya sama. Arahnya berlawanan karena titik itu berada di sisi yang berbeda dari tiap kawat."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Kabel lurus membawa arus 16 A. Kompas A berada 4 cm dari kabel dan kompas B 16 cm dari kabel. Hitung medan di kedua tempat, bandingkan dengan medan bumi 40 μT, lalu jelaskan kompas mana yang masih dapat dipakai untuk menunjuk utara.",
+   "a": {
+    "model_answer": "Medan di A = 2 × 10⁻⁷ × 16 / 0,04 = 8 × 10⁻⁵ T = 80 μT. Medan di B = 2 × 10⁻⁷ × 16 / 0,16 = 2 × 10⁻⁵ T = 20 μT. Di A medan kabel dua kali medan bumi, sehingga jarumnya lebih mengikuti kabel. Di B medannya setengah medan bumi. Jarum B lebih dekat ke utara, tetapi masih menyimpang. Jadi keduanya belum dapat dipercaya, dan B lebih baik daripada A. Kompas sebaiknya dijauhkan lagi.",
+    "rubric": [
+     "Menghitung medan di A 80 μT.",
+     "Menghitung medan di B 20 μT.",
+     "Membandingkan keduanya dengan 40 μT.",
+     "Menyimpulkan B lebih baik tetapi tetap menyimpang."
+    ]
+   },
+   "e": "Kompas menunjuk arah gabungan medan. Makin kecil medan kabel dibandingkan medan bumi, makin kecil simpangannya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Teknisi memasang kabel arus pergi dan kabel arus pulang saling rapat di dekat alat ukur yang peka. Rekannya menganggap dua kabel pasti membuat medan dua kali lipat. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Rekannya benar, sebab setiap kabel selalu menambah medan total",
+     "Medan adalah vektor. Arus berlawanan arah menghasilkan medan yang berlawanan di luar pasangan kabel."
+    ],
+    [
+     "Pemasangan rapat tepat, kedua medan hampir saling meniadakan",
+     ""
+    ],
+    [
+     "Keduanya keliru, sebab kabel berlapis plastik tidak membuat medan",
+     "Plastik mencegah sengatan listrik, tetapi tidak menghalangi medan magnet."
+    ],
+    [
+     "Rekannya benar bila kedua arusnya sama besar",
+     "Justru bila arusnya sama besar dan berlawanan, kedua medan hampir habis di tempat yang jauh."
+    ]
+   ],
+   "a": "B",
+   "e": "Dari titik yang jauh, kedua kabel berjarak hampir sama. Medannya hampir sama besar dan berlawanan arah, sehingga totalnya kecil."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Siswa merancang percobaan untuk menguji bahwa B berbanding terbalik dengan r pada kawat lurus. Pilih semua langkah yang tepat.",
+   "o": [
+    [
+     "Mengukur medan pada sekurangnya lima jarak yang berbeda.",
+     ""
+    ],
+    [
+     "Menjaga arus tetap dan mencatatnya dengan amperemeter.",
+     ""
+    ],
+    [
+     "Memeriksa apakah hasil kali B dan r hampir tetap.",
+     ""
+    ],
+    [
+     "Mengubah arus dan jarak bersamaan supaya cepat selesai.",
+     "Bila dua hal diubah bersamaan, penyebab perubahan medan tidak dapat dipisahkan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Percobaan yang adil mengubah satu hal saja. Hubungan berbanding terbalik terlihat dari hasil kali B × r yang tetap."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Sebuah kelompok menghitung medan di pusat kumparan 5 lilitan berjari-jari 10 cm dengan arus 2 A dan memperoleh 20 μT. Periksa hasilnya, tunjukkan kemungkinan kekeliruannya, dan beri satu cara mengujinya. (π = 3,14)",
+   "a": {
+    "model_answer": "Hasil yang benar: B = μ₀NI/(2R) = 12,56 × 10⁻⁷ × 5 × 2 / 0,20 = 6,28 × 10⁻⁵ T = 62,8 μT. Angka 20 μT diperoleh bila dipakai rumus kawat lurus: 2 × 10⁻⁷ × 5 × 2 / 0,10 = 2 × 10⁻⁵ T. Jadi kelompok itu menukar 2πr dengan 2R dan hasilnya π kali terlalu kecil. Hitungan dapat diuji dengan sensor medan di pusat kumparan, atau dengan melihat apakah medan menjadi dua kali saat arus digandakan.",
+    "rubric": [
+     "Menghitung hasil yang benar 62,8 μT.",
+     "Menunjukkan rumus kawat lurus menghasilkan 20 μT.",
+     "Menyebut kedua hasil berbeda π kali.",
+     "Memberi satu cara menguji dengan pengukuran."
+    ]
+   },
+   "e": "Periksa bentuk kawat sebelum memilih rumus. Perbandingan π adalah petunjuk rumusnya tertukar."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai susunan arus dan medan",
+   "q": "Rancang solenoida yang menghasilkan medan sekurangnya 2,0 mT di tengahnya. Batasnya: arus paling besar 2 A dan panjang solenoida 20-50 cm. Tentukan banyak lilitan, panjang, dan arusnya, lalu buktikan dengan hitungan. (π = 3,14)",
+   "a": {
+    "model_answer": "Salah satu rancangan: 500 lilitan, panjang 40 cm, dan arus 1,5 A. n = 500 / 0,40 = 1.250 lilitan/m. B = 12,56 × 10⁻⁷ × 1.250 × 1,5 = 2,355 × 10⁻³ T ≈ 2,36 mT, sudah melewati 2,0 mT. Arus 1,5 A di bawah 2 A dan panjangnya berada di antara 20 cm dan 50 cm. Rancangan lain diterima bila n × I sekurangnya sekitar 1.592 A/m dan kedua batas terpenuhi.",
+    "rubric": [
+     "Menulis lilitan, panjang, dan arus dengan satuannya.",
+     "Menghitung n dalam lilitan per meter.",
+     "Membuktikan medannya sekurangnya 2,0 mT.",
+     "Menunjukkan batas arus dan panjang terpenuhi."
+    ]
+   },
+   "e": "Mulailah dari n × I yang diperlukan, yaitu 2,0 × 10⁻³ / (12,56 × 10⁻⁷) ≈ 1.592 A/m."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Syarat dan arah gaya Lorentz",
+   "q": "Gaya Lorentz pada kawat berarus bernilai paling besar saat kawat tegak lurus medan magnet.",
+   "a": "B",
+   "e": "F = BIL sin θ. Nilai sin θ terbesar adalah 1, yaitu saat θ = 90°."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Syarat dan arah gaya Lorentz",
+   "q": "Muatan mana yang mengalami gaya magnet di dalam medan yang seragam?",
+   "o": [
+    [
+     "Muatan yang diam di tengah medan",
+     "Muatan diam memiliki v = 0, sehingga gaya magnetnya nol."
+    ],
+    [
+     "Muatan yang bergerak searah garis medan",
+     "Sudutnya 0°, jadi sin θ = 0 dan gayanya nol."
+    ],
+    [
+     "Muatan yang bergerak memotong garis medan",
+     ""
+    ],
+    [
+     "Muatan yang bergerak berlawanan garis medan",
+     "Sudutnya 180° dan sin 180° = 0, jadi gayanya juga nol."
+    ]
+   ],
+   "a": "C",
+   "e": "Gaya magnet memerlukan gerak dan bagian kecepatan yang tegak lurus medan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Syarat dan arah gaya Lorentz",
+   "q": "Kawat berarus dan medan magnet sama-sama mendatar dan saling tegak lurus. Ke mana kemungkinan arah gaya pada kawat?",
+   "o": [
+    [
+     "Mendatar, searah medan magnet",
+     "Gaya Lorentz tidak pernah searah medan."
+    ],
+    [
+     "Mendatar, searah arus",
+     "Gaya Lorentz tidak pernah searah arus."
+    ],
+    [
+     "Miring 45° di antara arus dan medan",
+     "Gaya harus tegak lurus arus dan medan sekaligus, jadi tidak berada di bidang keduanya."
+    ],
+    [
+     "Tegak, ke atas atau ke bawah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Arah yang tegak lurus dua garis mendatar hanyalah garis tegak. Arah arus dan medan menentukan ke atas atau ke bawah."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Syarat dan arah gaya Lorentz",
+   "q": "Pilih semua besaran yang memengaruhi besar gaya Lorentz pada kawat berarus.",
+   "o": [
+    [
+     "Kuat arus.",
+     ""
+    ],
+    [
+     "Sudut kawat terhadap medan.",
+     ""
+    ],
+    [
+     "Panjang kawat di dalam medan.",
+     ""
+    ],
+    [
+     "Warna lapisan kawat.",
+     "Warna lapisan tidak mengubah arus, medan, panjang, maupun sudut."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "F = BIL sin θ, jadi yang berpengaruh adalah B, I, L, dan θ."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Syarat dan arah gaya Lorentz",
+   "q": "Gaya magnet pada proton yang bergerak selalu searah dengan medan magnetnya.",
+   "a": "S",
+   "e": "Gaya magnet selalu tegak lurus medan dan tegak lurus kecepatan."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat 0,5 m berarus 2 A tegak lurus medan 0,3 T. Berapa gaya Lorentznya dalam newton?",
+   "a": {
+    "accepted": [
+     "0,3",
+     "0.3",
+     "0,30",
+     "0,3 N"
+    ],
+    "numeric": 0.3,
+    "tolerance": 0.005
+   },
+   "e": "Kawat tegak lurus medan, jadi sin θ = 1. F = BIL = 0,3 × 2 × 0,5 = 0,3 N."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat 0,25 m berarus 5 A berada dalam medan 0,8 T dengan sudut 30° (sin 30° = 0,50). Berapa gayanya dalam newton?",
+   "a": {
+    "accepted": [
+     "0,5",
+     "0.5",
+     "0,50",
+     "0,5 N"
+    ],
+    "numeric": 0.5,
+    "tolerance": 0.005
+   },
+   "e": "F = BIL sin θ = 0,8 × 5 × 0,25 × 0,50 = 0,5 N."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Muatan 4 μC bergerak 5.000 m/s tegak lurus medan 0,2 T. Berapa gayanya dalam milinewton (mN)?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 mN",
+     "4,0"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "F = qvB = 4 × 10⁻⁶ × 5.000 × 0,2 = 4 × 10⁻³ N = 4 mN."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat 0,2 m tegak lurus medan 0,6 T mengalami gaya 0,36 N. Berapa arusnya dalam ampere?",
+   "a": {
+    "accepted": [
+     "3",
+     "3 A",
+     "3,0"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "I = F / (BL) = 0,36 / (0,6 × 0,2) = 3 A."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat sepanjang 50 cm berarus 3,5 A tegak lurus medan 0,4 T. Berapa gaya Lorentznya?",
+   "o": [
+    [
+     "0,70 N",
+     ""
+    ],
+    [
+     "70 N",
+     "Panjang 50 cm belum diubah menjadi 0,50 m."
+    ],
+    [
+     "1,40 N",
+     "Panjang kawat belum dikalikan, baru B × I."
+    ],
+    [
+     "0,20 N",
+     "Kuat arus belum dikalikan, baru B × L."
+    ]
+   ],
+   "a": "A",
+   "e": "F = BIL = 0,4 × 3,5 × 0,50 = 0,70 N karena sin 90° = 1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat 0,3 m berarus 6 A membentuk sudut 53° terhadap medan 0,5 T (sin 53° = 0,80; cos 53° = 0,60). Berapa gayanya?",
+   "o": [
+    [
+     "0,90 N",
+     "Faktor sin 53° belum dikalikan."
+    ],
+    [
+     "0,72 N",
+     ""
+    ],
+    [
+     "0,54 N",
+     "Dikalikan cos 53°, padahal sudutnya diukur dari arah medan."
+    ],
+    [
+     "1,13 N",
+     "Dibagi sin 53°, padahal seharusnya dikalikan."
+    ]
+   ],
+   "a": "B",
+   "e": "F = 0,5 × 6 × 0,3 × 0,80 = 0,72 N."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Partikel bermuatan 2 μC bergerak 3 × 10⁵ m/s tegak lurus medan 0,4 T. Berapa gaya magnetnya?",
+   "o": [
+    [
+     "0,60 N",
+     "Medan 0,4 T belum dikalikan, baru q × v."
+    ],
+    [
+     "1,50 N",
+     "Hasil q × v dibagi medan, padahal seharusnya dikalikan."
+    ],
+    [
+     "0,24 N",
+     ""
+    ],
+    [
+     "0,12 N",
+     "Dikalikan sin 30°, padahal geraknya tegak lurus medan."
+    ]
+   ],
+   "a": "C",
+   "e": "F = qvB sin 90° = 2 × 10⁻⁶ × 3 × 10⁵ × 0,4 = 0,24 N."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung gaya Lorentz",
+   "q": "Kawat mendatar sepanjang 0,2 m memiliki berat 0,06 N dan berada dalam medan mendatar 0,15 T yang tegak lurus kawat. Berapa arus yang membuat kawat melayang?",
+   "o": [
+    [
+     "0,4 A",
+     "Berat hanya dibagi medan, panjang kawat terlewat."
+    ],
+    [
+     "0,3 A",
+     "Berat hanya dibagi panjang kawat, medannya terlewat."
+    ],
+    [
+     "0,5 A",
+     "Pembagiannya terbalik: B × L dibagi berat."
+    ],
+    [
+     "2 A",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kawat melayang bila BIL = berat. I = 0,06 / (0,15 × 0,2) = 2 A, dengan arah arus yang memberi gaya ke atas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Gaya pada kawat yang sama diukur pada beberapa sudut: 0° memberi 0 N, 30° memberi 0,20 N, dan 90° memberi 0,40 N. Kesimpulan yang didukung data adalah ...",
+   "o": [
+    [
+     "Gaya sebanding dengan sin θ",
+     ""
+    ],
+    [
+     "Gaya sebanding dengan besar sudut θ",
+     "Sudut 30° adalah sepertiga dari 90°, tetapi gayanya setengah, bukan sepertiga."
+    ],
+    [
+     "Gaya tidak bergantung pada sudut",
+     "Hasil ukurnya berubah dari 0 N sampai 0,40 N ketika sudutnya berubah."
+    ],
+    [
+     "Gaya terbesar saat kawat sejajar medan",
+     "Saat sejajar medan (0°) gaya justru nol."
+    ]
+   ],
+   "a": "A",
+   "e": "Nilai 0; 0,20; dan 0,40 sesuai dengan 0,40 × sin θ untuk 0°, 30°, dan 90°."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Kawat di antara dua kutub terdorong ke atas. Tindakan mana yang membuatnya terdorong ke bawah dengan besar gaya yang sama?",
+   "o": [
+    [
+     "Membalik arus dan menukar kutub magnet sekaligus",
+     "Dua pembalikan saling meniadakan, jadi gayanya tetap ke atas."
+    ],
+    [
+     "Membalik arus saja",
+     ""
+    ],
+    [
+     "Menggandakan arus tanpa mengubah arahnya",
+     "Gayanya menjadi dua kali, tetapi arahnya tetap ke atas."
+    ],
+    [
+     "Memutar kawat sampai sejajar medan",
+     "Gayanya menjadi nol, bukan berbalik."
+    ]
+   ],
+   "a": "B",
+   "e": "Arah gaya berbalik bila hanya satu dari arus atau medan yang dibalik."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Gaya pada kawat ingin dibuat tiga kali semula. Medan dan sudutnya tidak dapat diubah. Pasangan perubahan yang tepat adalah ...",
+   "o": [
+    [
+     "Arus 2 kali dan panjang tetap",
+     "Gayanya baru dua kali semula."
+    ],
+    [
+     "Arus 1,5 kali dan panjang 1,5 kali",
+     "Hasil kalinya 2,25, belum tiga kali. Faktornya dikalikan, bukan dijumlahkan."
+    ],
+    [
+     "Arus 2 kali dan panjang 1,5 kali",
+     ""
+    ],
+    [
+     "Arus 3 kali dan panjang 3 kali",
+     "Gayanya menjadi sembilan kali karena kedua faktor dikalikan."
+    ]
+   ],
+   "a": "C",
+   "e": "F sebanding dengan I × L. Faktor 2 × 1,5 = 3 memenuhi permintaan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Tiga partikel memasuki medan yang sama secara tegak lurus: P (q, v), Q (2q, v), dan R (−q, 2v). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Gaya pada R nol karena muatannya negatif.",
+     "Tanda muatan menentukan arah gaya, bukan menghapus besarnya."
+    ],
+    [
+     "Besar gaya pada Q dan R sama.",
+     ""
+    ],
+    [
+     "Gaya pada Q dua kali gaya pada P.",
+     ""
+    ],
+    [
+     "Gaya pada R berlawanan arah dengan gaya pada P bila arah geraknya sama.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Besar gaya sebanding dengan |q|v: P 1, Q 2, R 2. Tanda negatif membalik arah gayanya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Kawat 0,1 m dialiri arus 4 A. Di dalam medan 0,5 T terukur gaya 0,1 N. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Arusnya pasti sudah berubah menjadi 2 A.",
+     "Data menyebut arus 4 A. Gaya yang lebih kecil dapat dijelaskan oleh sudutnya."
+    ],
+    [
+     "Kawatnya tidak tegak lurus medan.",
+     ""
+    ],
+    [
+     "Nilai sin θ adalah 0,50.",
+     ""
+    ],
+    [
+     "Gaya terbesar yang mungkin adalah 0,2 N.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "F maks = 0,5 × 4 × 0,1 = 0,2 N. Gaya terukur setengahnya, jadi sin θ = 0,1 / 0,2 = 0,50."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Elektron dan proton yang memasuki medan magnet dengan kecepatan sama dibelokkan ke arah yang sama.",
+   "a": "S",
+   "e": "Muatannya berlawanan tanda, jadi arah gayanya berlawanan dan keduanya dibelokkan ke arah berlawanan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Kawat 0,25 m berarus 4 A berada dalam medan 0,6 T. Bandingkan gaya saat kawat tegak lurus medan, bersudut 30°, dan sejajar medan. Jelaskan mengapa hasilnya berbeda walaupun arusnya sama. (sin 30° = 0,50)",
+   "a": {
+    "model_answer": "Tegak lurus: F = 0,6 × 4 × 0,25 × 1 = 0,60 N. Bersudut 30°: F = 0,60 × 0,50 = 0,30 N. Sejajar: F = 0,60 × 0 = 0 N. Arus, medan, dan panjangnya tetap. Yang berubah adalah sin θ, yaitu bagian arah arus yang tegak lurus medan. Hanya bagian itu yang menghasilkan gaya.",
+    "rubric": [
+     "Menghitung 0,60 N untuk posisi tegak lurus.",
+     "Menghitung 0,30 N untuk sudut 30°.",
+     "Menghitung 0 N untuk posisi sejajar.",
+     "Menjelaskan peran bagian arus yang tegak lurus medan."
+    ]
+   },
+   "e": "Hitung dulu hasil kali BIL, lalu kalikan dengan sin θ masing-masing posisi."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Siswa mengukur gaya nol pada kawat berarus 10 A di dalam medan 0,5 T, lalu menyimpulkan magnetnya rusak. Pemeriksaan pertama yang paling tepat adalah ...",
+   "o": [
+    [
+     "Mengganti magnetnya dengan yang lebih kuat",
+     "Bila kawatnya sejajar medan, magnet sekuat apa pun tetap memberi gaya nol."
+    ],
+    [
+     "Menaikkan arusnya menjadi 20 A supaya gayanya muncul",
+     "Bila sin θ = 0, menaikkan arus tidak menolong dan kawatnya bisa terlalu panas."
+    ],
+    [
+     "Mencatat hasilnya sebagai bukti bahwa rumusnya salah",
+     "Rumusnya justru meramalkan gaya nol bila θ = 0°. Periksa susunannya lebih dulu."
+    ],
+    [
+     "Memeriksa apakah kawatnya sejajar dengan medan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Arus dan medan sudah diketahui ada. Gaya nol paling wajar dijelaskan oleh sin θ = 0, jadi periksa arah kawatnya."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Sebuah kelompok mengusulkan timbangan arus: gaya Lorentz mengangkat kawat dan beratnya dibandingkan dengan anak timbangan. Pilih semua pertimbangan yang tepat.",
+   "o": [
+    [
+     "Arus dibatasi supaya kawat tidak terlalu panas.",
+     ""
+    ],
+    [
+     "Kawat harus tegak lurus medan supaya sin θ = 1.",
+     ""
+    ],
+    [
+     "Panjang yang dihitung hanya bagian di dalam celah magnet.",
+     ""
+    ],
+    [
+     "Arah arus tidak perlu diperhatikan karena gayanya selalu ke atas.",
+     "Arah arus menentukan gaya ke atas atau ke bawah, jadi harus diperiksa."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Rancangan yang baik mengendalikan sudut, panjang efektif, arah arus, dan panas kawat."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Iklan sebuah alat menyebut, \"Magnet kuat kami menarik muatan listrik di air walaupun airnya diam.\" Nilai iklan itu berdasarkan gaya Lorentz dan sebutkan bukti yang perlu diminta.",
+   "a": {
+    "model_answer": "Klaim itu tidak didukung gaya Lorentz. Besar gaya magnet F = qvB sin θ, sehingga ion yang secara keseluruhan tidak bergerak (v = 0) tidak mendapat dorongan menuju magnet. Kalaupun air mengalir, gayanya tegak lurus medan dan tegak lurus aliran, bukan menuju kutub. Bukti yang perlu diminta: hasil ukur dengan pembanding tanpa magnet, kecepatan air, kuat medan, dan pengulangan percobaan.",
+    "rubric": [
+     "Menyebut muatan diam tidak mengalami gaya magnet.",
+     "Menyebut arah gaya tegak lurus medan, bukan menuju kutub.",
+     "Menilai klaim iklan tidak didukung.",
+     "Meminta bukti yang memakai pembanding tanpa magnet."
+    ]
+   },
+   "e": "Periksa dua hal pada setiap klaim gaya magnet: apakah muatannya bergerak, dan ke mana arah gayanya."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai dan merancang gaya magnet",
+   "q": "Rancang percobaan untuk menunjukkan bahwa gaya Lorentz sebanding dengan kuat arus. Tersedia magnet U, neraca digital, kawat kaku, catu daya 0-3 A, dan amperemeter. Tulis susunan alat, yang diubah, yang dijaga tetap, cara mengolah data, dan satu tindakan keselamatan.",
+   "a": {
+    "model_answer": "Magnet U diletakkan di atas neraca dan kawat kaku dijepit pada penyangga supaya melintang tegak lurus di celah magnet tanpa menyentuhnya. Yang diubah adalah arus: 0; 0,5; 1,0; 1,5; 2,0; dan 2,5 A. Yang dijaga tetap adalah magnet, panjang kawat di celah, dan sudut 90°. Perubahan bacaan neraca diubah menjadi gaya dengan F = Δm × g, lalu dibuat grafik F terhadap I. Bila titik-titiknya membentuk garis lurus lewat titik nol, F sebanding dengan I. Keselamatan: pakai tegangan rendah, nyalakan arus sebentar saja, dan jangan menyentuh kawat yang panas.",
+    "rubric": [
+     "Menulis susunan dengan kawat tegak lurus medan di celah magnet.",
+     "Menyebut arus sebagai yang diubah dan sekurangnya dua hal yang dijaga tetap.",
+     "Menjelaskan grafik F terhadap I atau hasil bagi F/I yang tetap.",
+     "Menyebut satu tindakan keselamatan yang sesuai."
+    ]
+   },
+   "e": "Hubungan sebanding ditunjukkan oleh garis lurus lewat titik nol, bukan hanya oleh dua titik data."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Bagian motor dan kerjanya",
+   "q": "Sikat pada motor DC ikut berputar bersama kumparan.",
+   "a": "S",
+   "e": "Sikat diam dan menempel pada komutator. Yang berputar adalah kumparan, poros, dan komutator."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bagian motor dan kerjanya",
+   "q": "Mengapa kedua sisi kumparan motor didorong ke arah berlawanan?",
+   "o": [
+    [
+     "Arus pada kedua sisi itu berlawanan arah",
+     ""
+    ],
+    [
+     "Medan magnet pada kedua sisi itu berlawanan arah",
+     "Medan di antara kedua kutub mengarah sama, dari utara ke selatan."
+    ],
+    [
+     "Satu sisi kumparan lebih berat daripada sisi lainnya",
+     "Dorongannya berasal dari gaya Lorentz, bukan dari perbedaan berat."
+    ],
+    [
+     "Sikat menarik satu sisi dan menolak sisi lainnya",
+     "Sikat hanya mengalirkan arus, tidak memberi gaya tarik atau tolak."
+    ]
+   ],
+   "a": "A",
+   "e": "Arus masuk lewat satu sisi dan kembali lewat sisi yang lain. Dalam medan yang sama, arah gayanya jadi berlawanan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Bagian motor dan kerjanya",
+   "q": "Pada posisi apa komutator membalik arah arus kumparan?",
+   "o": [
+    [
+     "Saat bidang kumparan tepat sejajar dengan medan",
+     "Di posisi itu torsinya paling besar dan arus belum perlu dibalik."
+    ],
+    [
+     "Saat bidang kumparan melewati posisi tegak lurus medan",
+     ""
+    ],
+    [
+     "Saat kumparan mulai bergerak untuk pertama kali saja",
+     "Pembalikan terjadi berulang, setiap setengah putaran."
+    ],
+    [
+     "Saat baterai hampir habis",
+     "Pembalikan ditentukan oleh posisi komutator, bukan isi baterai."
+    ]
+   ],
+   "a": "B",
+   "e": "Di posisi tegak lurus medan torsinya nol. Arus harus berbalik di sana supaya torsi berikutnya tetap searah putaran."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Bagian motor dan kerjanya",
+   "q": "Pilih semua bagian motor DC yang ikut berputar.",
+   "o": [
+    [
+     "Komutator belah.",
+     ""
+    ],
+    [
+     "Kumparan.",
+     ""
+    ],
+    [
+     "Poros.",
+     ""
+    ],
+    [
+     "Sikat karbon.",
+     "Sikat ditahan pada tempatnya dan hanya bergesekan dengan komutator."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Kumparan, komutator, dan poros terpasang menjadi satu. Sikat dan magnet tetap diam."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Bagian motor dan kerjanya",
+   "q": "Torsi kumparan motor paling besar saat bidang kumparan sejajar dengan medan magnet.",
+   "a": "B",
+   "e": "Saat bidangnya sejajar medan, garis normalnya tegak lurus medan (φ = 90°), sehingga sin φ = 1."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Kumparan 25 lilitan seluas 0,01 m² dialiri arus 2 A dalam medan 0,4 T. Berapa torsi terbesarnya dalam N·m?",
+   "a": {
+    "accepted": [
+     "0,2",
+     "0.2",
+     "0,20",
+     "0,2 N·m"
+    ],
+    "numeric": 0.2,
+    "tolerance": 0.002
+   },
+   "e": "Torsi terbesar terjadi saat φ = 90°: τ = NBIA = 25 × 0,4 × 2 × 0,01 = 0,2 N·m."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Kumparan persegi panjang 8 cm × 5 cm memiliki 200 lilitan. Arusnya 0,5 A dan medannya 0,1 T. Berapa torsi terbesarnya dalam N·m?",
+   "a": {
+    "accepted": [
+     "0,04",
+     "0.04",
+     "0,040",
+     "0,04 N·m"
+    ],
+    "numeric": 0.04,
+    "tolerance": 0.0005
+   },
+   "e": "A = 0,08 × 0,05 = 0,004 m². τ = 200 × 0,1 × 0,5 × 0,004 = 0,04 N·m."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Torsi terbesar sebuah motor 1,4 N·m. Berapa torsinya saat garis normal kumparan bersudut 30° terhadap medan (sin 30° = 0,50)? Tulis dalam N·m.",
+   "a": {
+    "accepted": [
+     "0,7",
+     "0.7",
+     "0,70",
+     "0,7 N·m"
+    ],
+    "numeric": 0.7,
+    "tolerance": 0.005
+   },
+   "e": "τ = τ maks sin φ = 1,4 × 0,50 = 0,7 N·m."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Motor dengan 50 lilitan seluas 0,008 m² dalam medan 0,2 T harus memberi torsi terbesar 0,12 N·m. Berapa arus yang diperlukan dalam ampere?",
+   "a": {
+    "accepted": [
+     "1,5",
+     "1.5",
+     "1,5 A"
+    ],
+    "numeric": 1.5,
+    "tolerance": 0.01
+   },
+   "e": "I = τ / (NBA) = 0,12 / (50 × 0,2 × 0,008) = 0,12 / 0,08 = 1,5 A."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Motor 60 lilitan seluas 0,01 m² dialiri arus 2 A dalam medan 0,25 T. Berapa torsi terbesarnya?",
+   "o": [
+    [
+     "0,005 N·m",
+     "Hanya satu lilitan yang dihitung. Torsi motor adalah jumlah torsi 60 lilitan."
+    ],
+    [
+     "30 N·m",
+     "Hasil kali N × B × I belum memuat ukuran kumparan, yaitu luasnya 0,01 m²."
+    ],
+    [
+     "0,30 N·m",
+     ""
+    ],
+    [
+     "0,15 N·m",
+     "Arusnya terlewat, sehingga torsinya setengah dari yang benar."
+    ]
+   ],
+   "a": "C",
+   "e": "τ = NBIA = 60 × 0,25 × 2 × 0,01 = 0,30 N·m saat φ = 90°."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Torsi terbesar motor 0,50 N·m. Berapa torsinya saat garis normal kumparan bersudut 53° terhadap medan? (sin 53° = 0,80; cos 53° = 0,60)",
+   "o": [
+    [
+     "0,50 N·m",
+     "Itu torsi terbesar, sudutnya belum diperhitungkan."
+    ],
+    [
+     "0,30 N·m",
+     "Dikalikan cos 53°, padahal φ diukur dari garis normal."
+    ],
+    [
+     "0,63 N·m",
+     "Dibagi sin 53°, hasilnya melebihi torsi terbesar."
+    ],
+    [
+     "0,40 N·m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "τ = 0,50 × sin 53° = 0,50 × 0,80 = 0,40 N·m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Motor satu kumparan berputar 1.500 putaran per menit. Berapa kali komutator membalik arus tiap detik?",
+   "o": [
+    [
+     "50 kali",
+     ""
+    ],
+    [
+     "25 kali",
+     "Itu banyak putaran tiap detik. Dalam satu putaran arus dibalik dua kali."
+    ],
+    [
+     "3.000 kali",
+     "Itu banyak pembalikan tiap menit, belum dibagi 60."
+    ],
+    [
+     "12,5 kali",
+     "Banyak putaran tiap detik dibagi dua, padahal seharusnya dikalikan dua."
+    ]
+   ],
+   "a": "A",
+   "e": "1.500 / 60 = 25 putaran tiap detik. Arus dibalik dua kali tiap putaran, jadi 25 × 2 = 50 kali."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung torsi motor",
+   "q": "Motor 90 lilitan seluas 0,01 m² berarus 2,5 A memberi torsi terbesar 0,45 N·m. Berapa kuat medannya?",
+   "o": [
+    [
+     "0,002 T",
+     "Luas 0,01 m² terlewat pada penyebut."
+    ],
+    [
+     "0,20 T",
+     ""
+    ],
+    [
+     "18 T",
+     "Banyak lilitan 90 terlewat pada penyebut."
+    ],
+    [
+     "0,50 T",
+     "Kuat arus 2,5 A terlewat pada penyebut."
+    ]
+   ],
+   "a": "B",
+   "e": "B = τ / (NIA) = 0,45 / (90 × 2,5 × 0,01) = 0,45 / 2,25 = 0,20 T."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Sebuah motor mainan tidak bergerak saat baterai dipasang, tetapi langsung berputar setelah porosnya disentil. Penjelasan yang paling cocok adalah ...",
+   "o": [
+    [
+     "Medan magnetnya baru muncul setelah porosnya berputar",
+     "Magnet tetap selalu bermedan, juga ketika motornya diam."
+    ],
+    [
+     "Arah arus baterainya terbalik sebelum disentil",
+     "Arus terbalik hanya membalik arah putaran, motornya tetap dapat mulai."
+    ],
+    [
+     "Kumparannya berhenti saat sikat di celah komutator",
+     ""
+    ],
+    [
+     "Lilitannya terlalu banyak untuk mulai berputar",
+     "Lilitan yang lebih banyak justru memperbesar torsi awal."
+    ]
+   ],
+   "a": "C",
+   "e": "Di celah komutator arusnya terputus dan torsinya nol. Sentilan menggeser kumparan sehingga sikat menyentuh keping lagi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Grafik torsi terhadap sudut sebuah kumparan selalu positif, tetapi turun ke nol setiap 180°. Bagian apa yang membuat torsinya tidak pernah negatif?",
+   "o": [
+    [
+     "Magnet yang lebih kuat",
+     "Magnet yang kuat memperbesar torsi, tetapi tandanya tetap berganti tanpa pembalik arus."
+    ],
+    [
+     "Poros yang licin",
+     "Poros licin mengurangi gesekan, tidak mengubah arah torsi."
+    ],
+    [
+     "Lilitan yang rapat",
+     "Lilitan menentukan besar torsi, bukan arahnya."
+    ],
+    [
+     "Komutator belah",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Komutator membalik arus tepat ketika torsi akan berganti arah, sehingga grafiknya tetap di sisi positif."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Tiga motor memakai magnet yang sama (lilitan; arus; luas): P (50; 2 A; 0,01 m²), Q (100; 1 A; 0,02 m²), R (80; 1,5 A; 0,01 m²). Urutan torsi terbesar dari yang paling besar adalah ...",
+   "o": [
+    [
+     "Q, R, P",
+     ""
+    ],
+    [
+     "P, R, Q",
+     "Urutan ini mengikuti kuat arus saja, lilitan dan luasnya terlewat."
+    ],
+    [
+     "Q, P, R",
+     "P dan R tertukar: hasil kali NIA untuk P 1,0 dan untuk R 1,2."
+    ],
+    [
+     "R, P, Q",
+     "Q justru terbesar karena luasnya dua kali luas motor lain."
+    ]
+   ],
+   "a": "A",
+   "e": "Bandingkan N × I × A. P: 1,0. Q: 2,0. R: 1,2. Medannya sama, jadi urutannya Q, R, P."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Sebuah motor DC bermagnet tetap berputar searah jarum jam. Pilih semua tindakan yang membuat putarannya berbalik.",
+   "o": [
+    [
+     "Membalik baterai dan menukar kutub magnet sekaligus.",
+     "Dua pembalikan saling meniadakan, jadi arah putarannya tetap."
+    ],
+    [
+     "Menukar kutub utara dan selatan magnetnya.",
+     ""
+    ],
+    [
+     "Menambah lilitan kumparan.",
+     "Menambah lilitan memperbesar torsi, bukan membalik arahnya."
+    ],
+    [
+     "Membalik sambungan baterai.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Arah gaya berbalik bila hanya arus atau hanya medan yang dibalik."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Kumparan motor berada pada posisi bidang tegak lurus medan. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Torsinya paling besar.",
+     "Torsi terbesar terjadi saat bidang kumparan sejajar medan."
+    ],
+    [
+     "Kumparan melewati posisi itu karena sudah telanjur berputar.",
+     ""
+    ],
+    [
+     "Sikat berada di celah antara dua keping komutator.",
+     ""
+    ],
+    [
+     "Torsinya nol.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Pada posisi itu φ = 0° atau 180°, jadi sin φ = 0. Kelembaman membawa kumparan melewatinya."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Bila arus dan medan pada motor sama-sama digandakan, torsi terbesarnya menjadi dua kali semula.",
+   "a": "S",
+   "e": "τ sebanding dengan B × I. Keduanya dua kali, jadi torsinya 2 × 2 = 4 kali semula."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Motor A memiliki 40 lilitan dengan arus 3 A, dan motor B memiliki 100 lilitan dengan arus 1,5 A. Luas kumparan keduanya 0,02 m² dan medannya 0,2 T. Bandingkan torsi terbesarnya dan jelaskan mengapa motor berarus lebih kecil bisa lebih kuat.",
+   "a": {
+    "model_answer": "Motor A: τ = 40 × 0,2 × 3 × 0,02 = 0,48 N·m. Motor B: τ = 100 × 0,2 × 1,5 × 0,02 = 0,60 N·m. Motor B lebih kuat walaupun arusnya setengah, sebab setiap lilitan menyumbang torsi dan lilitannya 2,5 kali lebih banyak. Yang menentukan adalah hasil kali N × I: 120 untuk A dan 150 untuk B.",
+    "rubric": [
+     "Menghitung torsi A 0,48 N·m.",
+     "Menghitung torsi B 0,60 N·m.",
+     "Membandingkan hasil kali N × I kedua motor.",
+     "Menjelaskan setiap lilitan ikut menyumbang torsi."
+    ]
+   },
+   "e": "Luas dan medannya sama, jadi cukup dibandingkan hasil kali lilitan dan arusnya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Siswa mengusulkan mengganti komutator belah dengan dua cincin utuh supaya gesekannya berkurang, dengan baterai yang sama. Penilaian yang tepat adalah ...",
+   "o": [
+    [
+     "Usulnya baik, putarannya lebih halus dan tetap searah",
+     "Cincin utuh tidak membalik arus, jadi torsinya berganti arah setelah posisi tegak."
+    ],
+    [
+     "Usulnya gagal, torsi berbalik setiap setengah putaran",
+     ""
+    ],
+    [
+     "Usulnya gagal, sebab cincin utuh tidak dapat mengalirkan arus",
+     "Cincin utuh tetap mengalirkan arus. Masalahnya, arah arusnya tidak pernah berbalik."
+    ],
+    [
+     "Usulnya baik asalkan magnetnya dibuat lebih kuat",
+     "Magnet kuat memperbesar torsi ke kedua arah, jadi kumparan tetap berayun."
+    ]
+   ],
+   "a": "B",
+   "e": "Dengan arus searah yang tidak dibalik, kumparan berayun di sekitar posisi tegak lurus medan lalu berhenti."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Sebuah tim ingin putaran motor lebih rata, tidak tersendat setiap setengah putaran. Pilih semua usul yang tepat.",
+   "o": [
+    [
+     "Mengurangi lilitan sampai tersisa satu.",
+     "Lilitan yang sedikit memperkecil torsi dan tidak meratakannya."
+    ],
+    [
+     "Memasang beberapa kumparan dengan sudut berbeda.",
+     ""
+    ],
+    [
+     "Menambah banyak keping komutator sesuai banyak kumparan.",
+     ""
+    ],
+    [
+     "Memasang roda pejal pada poros.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Beberapa kumparan saling mengisi saat torsi salah satunya nol. Roda pejal menyimpan gerak sehingga putarannya tidak mudah tersendat."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Pedagang menawarkan dua motor untuk mengangkat ember sumur. Motor P: 80 lilitan, 2 A, 0,015 m², 0,25 T. Motor Q: 80 lilitan, 4 A, 0,015 m², 0,15 T. Beban memerlukan torsi 0,55 N·m, dan kabel yang ada hanya aman sampai 3 A. Nilai motor mana yang dipilih.",
+   "a": {
+    "model_answer": "Torsi terbesar P = 80 × 0,25 × 2 × 0,015 = 0,60 N·m. Torsi terbesar Q = 80 × 0,15 × 4 × 0,015 = 0,72 N·m. Keduanya melewati 0,55 N·m, tetapi Q memerlukan arus 4 A yang melebihi batas kabel 3 A. Motor P dipilih karena torsinya cukup dan arusnya aman. Sisa torsi P tidak banyak, dan torsi kumparan tunggal turun ke nol pada posisi tertentu, sehingga perlu diuji dengan beban sebenarnya.",
+    "rubric": [
+     "Menghitung torsi P 0,60 N·m.",
+     "Menghitung torsi Q 0,72 N·m.",
+     "Memeriksa arus terhadap batas kabel 3 A.",
+     "Memilih P dengan alasan torsi dan keamanan."
+    ]
+   },
+   "e": "Torsi terbesar bukan satu-satunya syarat. Batas arus kabel dapat menggugurkan pilihan yang lebih kuat."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Mendiagnosis dan merancang motor",
+   "q": "Rancang motor DC sederhana dengan torsi terbesar sekurangnya 0,05 N·m. Tersedia magnet 0,1 T, arus paling besar 2 A, dan luas kumparan paling besar 0,005 m². Tentukan banyak lilitan, arus, dan luasnya, buktikan torsinya, lalu jelaskan cara membuat putarannya tidak berhenti.",
+   "a": {
+    "model_answer": "Salah satu rancangan: 60 lilitan, arus 2 A, dan luas 0,005 m². τ = 60 × 0,1 × 2 × 0,005 = 0,06 N·m, lebih dari 0,05 N·m. Arus dan luasnya tepat pada batas yang diizinkan. Ujung kumparan disambungkan ke komutator belah dua, dan sikat dipasang supaya berada di celah ketika bidang kumparan tegak lurus medan. Dengan begitu arus berbalik setiap setengah putaran dan torsinya tetap searah. Rancangan lain diterima bila N × I × A sekurangnya 0,5 A·m² dan semua batas terpenuhi.",
+    "rubric": [
+     "Menulis lilitan, arus, dan luas dalam batas yang ada.",
+     "Membuktikan torsinya sekurangnya 0,05 N·m.",
+     "Memakai komutator belah untuk membalik arus.",
+     "Menjelaskan letak celah komutator saat bidang kumparan tegak lurus medan."
+    ]
+   },
+   "e": "Cari dulu N × I × A yang diperlukan, yaitu 0,05 / 0,1 = 0,5 A·m², baru pilih lilitannya."
+  }
+ ]
+}

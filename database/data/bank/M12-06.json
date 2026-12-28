@@ -1,0 +1,1613 @@
+{
+ "module": "M12-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Variabel, parameter, asumsi kunci, dan domain",
+   "q": "Dalam pemodelan matematika, besaran yang nilainya ditetapkan konstan selama satu situasi disebut parameter.",
+   "a": "B",
+   "e": "Parameter seperti tarif per lembar atau kapasitas maksimum tetap bernilai konstan selama analisis satu kasus, berbeda dari variabel masukan yang berubah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Variabel, parameter, asumsi kunci, dan domain",
+   "q": "Posyandu memantau berat badan balita tiap bulan untuk melihat tren pertumbuhan. Dalam grafik berat terhadap umur, apakah variabel terikatnya?",
+   "o": [
+    [
+     "Berat badan balita",
+     ""
+    ],
+    [
+     "Umur balita dalam bulan",
+     "Umur berjalan di sumbu mendatar sebagai masukan waktu, bukan hasil yang dipengaruhi."
+    ],
+    [
+     "Standar ukuran timbangan digital",
+     "Ketelitian alat timbang berperan sebagai kondisi pengukuran konstan."
+    ],
+    [
+     "Nomor antrean pemeriksaan",
+     "Urutan antrean tidak menentukan perubahan fisik pertumbuhan anak."
+    ]
+   ],
+   "a": "A",
+   "e": "Berat badan diukur sebagai keluaran yang berubah mengikuti bertambahnya umur balita."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Variabel, parameter, asumsi kunci, dan domain",
+   "q": "Model tarif ojek lokal ditulis T(d) = 5.000 + 3.000d (rupiah), dengan d jarak dalam km. Apa arti angka 5.000 dalam model itu?",
+   "o": [
+    [
+     "Variabel bebas yang dapat diganti penumpang",
+     "Masukan jarak yang diubah penumpang adalah d, bukan konstanta tetap."
+    ],
+    [
+     "Parameter biaya awal tetap saat jarak masih nol km",
+     ""
+    ],
+    [
+     "Tarif tambahan setiap satu kilometer",
+     "Laju per kilometer diwakili oleh koefisien 3.000 yang menempel pada d."
+    ],
+    [
+     "Batas maksimum jarak tempuh kendaraan",
+     "Domain jarak tidak ditentukan oleh konstanta biaya pembuka."
+    ]
+   ],
+   "a": "B",
+   "e": "Saat d = 0 km, diperoleh T(0) = 5.000 rupiah sehingga konstanta itu adalah biaya tetap awal."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Variabel, parameter, asumsi kunci, dan domain",
+   "q": "Model matematika yang akurat pada selang waktu awal pasti tetap akurat jika dipakai jauh di luar batas domain pengamatan.",
+   "a": "S",
+   "e": "Ekstrapolasi jauh di luar domain sering gagal karena asumsi penyederhanaan (seperti tanpa batas daya dukung atau laju tetap) tidak lagi berlaku."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Variabel, parameter, asumsi kunci, dan domain",
+   "q": "Pilih semua pernyataan yang tepat tentang asumsi kunci dalam pemodelan matematika.",
+   "o": [
+    [
+     "Dapat mengabaikan batas domain fisik selama rumusnya tampak rapi.",
+     "Melanggar batas domain fisik justru membuat keluaran menjadi tidak masuk akal."
+    ],
+    [
+     "Membantu menyederhanakan masalah nyata agar dapat dirumuskan menjadi persamaan.",
+     ""
+    ],
+    [
+     "Menjamin seluruh gangguan lapangan menghilang secara nyata.",
+     "Asumsi hanya menyederhanakan perhitungan di atas kertas, tidak mengubah kejadian lapangan."
+    ],
+    [
+     "Wajib dicatat dengan jujur agar pengguna tahu kapan model mulai tidak berlaku.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Asumsi kunci adalah kesepakatan penyederhanaan terukur yang harus selalu diuji bersama batas domainnya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Bakteri awal P₀ = 200 sel tumbuh dengan laju r = 0,25 per jam dalam cawan berdaya dukung K = 1.000 sel. Menggunakan P(t+1) = P(t) + r·P(t)·(1 − P(t)/K), berapa populasi pada t = 1?",
+   "o": [
+    [
+     "250 sel",
+     "Hasil 200 × 1,25 diperoleh bila faktor pengerem (1 − 200/1.000) tidak ikut dikalikan."
+    ],
+    [
+     "200 sel",
+     "Pertambahan 40 sel belum ditambahkan kembali ke nilai awal 200 sel."
+    ],
+    [
+     "240 sel",
+     ""
+    ],
+    [
+     "280 sel",
+     "Pertambahan 0,25 × 200 = 50 justru dikalikan faktor 1,6 alih-alih 0,8."
+    ]
+   ],
+   "a": "C",
+   "e": "Faktor daya dukung = 1 − 200/1.000 = 0,8. Maka P(1) = 200 + 0,25 × 200 × 0,8 = 200 + 40 = 240 sel."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Koperasi mencetak undangan rapat dengan model biaya B(n) = 75.000 + 2.500n rupiah. Jika panitia hanya punya anggaran Rp200.000, berapa jumlah maksimum undangan utuh yang dapat dicetak?",
+   "a": {
+    "accepted": [
+     "50",
+     "50 undangan",
+     "50 lembar"
+    ],
+    "numeric": 50,
+    "tolerance": 0
+   },
+   "e": "Sisa anggaran sesudah biaya desain: 200.000 − 75.000 = 125.000 rupiah. Maka n = 125.000 / 2.500 = 50 lembar."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Ketinggian air tandon setelah keran dibuka dimodelkan h(t) = 180 − 12t cm (t dalam menit). Berapa batas atas domain waktu t sebelum tandon kosong?",
+   "o": [
+    [
+     "12 menit",
+     "Angka 12 adalah laju turunnya tinggi air tiap menit, bukan durasi pengosongan."
+    ],
+    [
+     "18 menit",
+     "Pembagian 180 dengan 10 dilakukan karena salah membaca laju 12 cm/menit."
+    ],
+    [
+     "168 menit",
+     "Tinggi awal 180 cm langsung dikurangi 12 tanpa dibagi oleh laju penurunan."
+    ],
+    [
+     "15 menit",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Syarat fisik h(t) ≥ 0 menghasilkan 180 − 12t ≥ 0, sehingga 12t ≤ 180 dan t ≤ 15 menit."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Sebuah kolam bibit lele memiliki daya dukung K = 800 ekor. Awalnya diisi P₀ = 200 ekor dengan laju r = 0,4 per bulan. Hitung pertambahan bersih populasi pada bulan pertama (dalam ekor).",
+   "a": {
+    "accepted": [
+     "60",
+     "60 ekor"
+    ],
+    "numeric": 60,
+    "tolerance": 0
+   },
+   "e": "Pertambahan = 0,4 × 200 × (1 − 200/800) = 80 × 0,75 = 60 ekor."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Seorang petani memodelkan hasil panen cabai H(x) = 4x (kg) untuk x petak kecil dengan total lahan hanya 12 petak. Manakah penulisan domain yang tepat?",
+   "o": [
+    [
+     "Bilangan bulat dari 0 sampai 12 petak",
+     ""
+    ],
+    [
+     "Semua bilangan real positif tanpa batas atas",
+     "Lahan hanya menampung 12 petak sehingga angka lebih dari 12 melanggar batas fisik."
+    ],
+    [
+     "Semua bilangan real antara −12 dan 12",
+     "Jumlah petak tanaman tidak mungkin bernilai negatif."
+    ],
+    [
+     "Hanya nilai x lebih besar dari 12 petak",
+     "Rentang itu berada seluruhnya di luar kapasitas kebun yang tersedia."
+    ]
+   ],
+   "a": "A",
+   "e": "Banyaknya petak utuh dimulai dari 0 dan dibatasi kapasitas lahan 12 petak."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Sebuah mobil tangki melaju memakai model jarak s(t) = 60t km. Jika kapasitas bahan bakar hanya cukup 4 jam perjalanan, jarak maksimum dalam domain valid adalah...",
+   "o": [
+    [
+     "64 km",
+     "Angka kecepatan 60 dijumlahkan dengan waktu 4 jam, bukan dikalikan."
+    ],
+    [
+     "15 km",
+     "Kecepatan 60 justru dibagi oleh durasi 4 jam."
+    ],
+    [
+     "240 km",
+     ""
+    ],
+    [
+     "300 km",
+     "Durasi dihitung 5 jam sehingga melewati batas ketersediaan bahan bakar 4 jam."
+    ]
+   ],
+   "a": "C",
+   "e": "Dengan batas 0 ≤ t ≤ 4 jam, diperoleh jarak maksimum s(4) = 60 km/jam × 4 jam = 240 km."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Populasi tanaman hidroponik awal P₀ = 100 dengan laju r = 0,5 per minggu dimodelkan tanpa batas P(t) = 100 × 1,5ᵗ. Hitung populasi pada t = 2 minggu (dalam tanaman).",
+   "a": {
+    "accepted": [
+     "225",
+     "225 tanaman"
+    ],
+    "numeric": 225,
+    "tolerance": 0
+   },
+   "e": "P(2) = 100 × 1,5² = 100 × 2,25 = 225 tanaman."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menghitung model sederhana & batas domain",
+   "q": "Perhatikan model pengisian bak mandi V(t) = 40 + 16t liter dengan kapasitas maksimum bak 200 liter. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Angka 16 berperan sebagai variabel terikat.",
+     "Laju 16 L/menit merupakan parameter tetap debit keran, bukan keluaran."
+    ],
+    [
+     "Nilai awal air di dalam bak sebelum keran dibuka adalah 40 liter.",
+     ""
+    ],
+    [
+     "Pada t = 12 menit, model memprediksi volume 232 liter yang masih aman ditampung bak.",
+     "Kapasitas bak hanya 200 liter sehingga air akan meluap sesudah menit ke-10."
+    ],
+    [
+     "Domain waktu valid berlangsung dari t = 0 sampai t = 10 menit.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Syarat V(t) ≤ 200 memberi 16t ≤ 160 sehingga t ≤ 10 menit. Nilai 40 adalah volume awal."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Siswa memodelkan jumlah penonton lomba sekolah mengikuti pertumbuhan eksponensial tanpa batas berdasarkan dua jam pertama pembukaan tiket. Mengapa simpulan \"10.000 penonton akan hadir di jam ke-6\" keliru?",
+   "o": [
+    [
+     "Karena rumus eksponensial tidak boleh dipakai pada penjualan tiket",
+     "Pada awal pembukaan selama kursi masih sangat kosong, lonjakan cepat memang bisa terjadi."
+    ],
+    [
+     "Kapasitas kursi gedung terbatas sehingga asumsi tanpa daya dukung tidak berlaku",
+     ""
+    ],
+    [
+     "Karena dua jam pertama selalu memiliki laju lebih lambat dari jam terakhir",
+     "Keramaian tiket justru memuncak di awal sebelum mendekati kapasitas gedung."
+    ],
+    [
+     "Karena variabel waktu tidak dapat mencapai angka 6 jam",
+     "Waktu 6 jam wajar, yang bermasalah adalah ketiadaan batas daya dukung tempat."
+    ]
+   ],
+   "a": "B",
+   "e": "Jumlah penonton tidak mungkin melewati kapasitas gedung atau total warga sekolah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Model pendinginan kopi panas di ruang ber-AC bersuhu 24 °C ditulis memakai garis lurus T(t) = 80 − 4t °C. Di menit ke berapa model ini mulai melanggar hukum alam?",
+   "o": [
+    [
+     "Pada menit ke-2 karena suhu kopi masih 72 °C",
+     "Suhu 72 °C masih sangat wajar berada di antara suhu awal 80 °C dan suhu ruang 24 °C."
+    ],
+    [
+     "Sesudah menit ke-20 karena suhu tepat menjadi 0 °C",
+     "Model sudah melanggar batas ruang sejak menyentuh 24 °C pada menit ke-14."
+    ],
+    [
+     "Sesudah menit ke-14 karena suhu kopi diprediksi turun di bawah suhu ruang 24 °C",
+     ""
+    ],
+    [
+     "Tidak pernah melanggar karena garis lurus selalu akurat untuk suhu",
+     "Kopi di ruangan terbuka tidak dapat mendingin sendiri melampaui suhu udara sekitarnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Selesaikan 80 − 4t = 24 → 4t = 56 → t = 14 menit. Sesudah itu prediksi linear melanggar batas suhu ruang."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "UMKM keripik pisang membuat model laba L(x) = 8.000x − 200.000 rupiah untuk x bungkus. Asumsi tersembunyi manakah yang paling rawan dilanggar saat produksi dinaikkan dari 50 menjadi 2.000 bungkus?",
+   "o": [
+    [
+     "Harga bahan dan upah per bungkus tetap sama",
+     ""
+    ],
+    [
+     "Setiap bungkus tetap berisi keripik pisang",
+     "Jenis produk tidak otomatis berubah hanya karena skala produksi diperbesar."
+    ],
+    [
+     "Laba total tetap dihitung dalam mata uang rupiah",
+     "Satuan mata uang tidak mengganggu bentuk linear rumus."
+    ],
+    [
+     "Jumlah bungkus x berupa bilangan bulat tak negatif",
+     "Sifat diskrit jumlah barang justru tetap berlaku pada produksi 2.000 bungkus."
+    ]
+   ],
+   "a": "A",
+   "e": "Skala produksi besar biasanya memicu perubahan parameter seperti harga grosir bahan, biaya sewa tambahan, atau upah lembur."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Mengabaikan hambatan udara pada model gerak bola tenis masih dapat diterima untuk lemparan pelan jarak pendek, tetapi mulai meleset besar pada laju sangat tinggi.",
+   "a": "B",
+   "e": "Pada kelajuan rendah, gaya hambat udara kecil relatif terhadap berat bola sehingga asumsi tersebut cukup baik; pada kelajuan tinggi, hambat udara memengaruhi lintasan secara nyata."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Tangki pengomposan berisi 500 g kultur awal (daya dukung 2.000 g). Laju awal r = 0,4 per hari. Jika seseorang keliru mengabaikan daya dukung, berapa gram lebih tinggi prediksinya dibanding model berbatas pada hari ke-1?",
+   "a": {
+    "accepted": [
+     "50",
+     "50 g",
+     "50 gram"
+    ],
+    "numeric": 50,
+    "tolerance": 0
+   },
+   "e": "Tanpa batas: 500 + 0,4(500) = 700 g. Dengan batas: 500 + 0,4(500)(1 − 500/2.000) = 500 + 150 = 650 g. Selisihnya 700 − 650 = 50 g."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Dinas desa memodelkan antrean layanan surat memakai rata-rata 6 warga per jam. Pilih semua faktor nyata yang jika diabaikan dapat merusak akurasi model.",
+   "o": [
+    [
+     "Warna seragam yang dikenakan warga.",
+     "Warna pakaian tidak memengaruhi kecepatan layanan atau laju kedatangan."
+    ],
+    [
+     "Keterbatasan kursi tunggu saat terjadi puncak antrean.",
+     ""
+    ],
+    [
+     "Lonjakan warga pada jam buka pagi dan hari Senin.",
+     ""
+    ],
+    [
+     "Waktu istirahat petugas pada tengah hari.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Variasi jam sibuk, jeda layanan, dan kapasitas ruang tunggu secara langsung melanggar asumsi laju konstan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Sebuah kantin sekolah memodelkan kebutuhan beras harian y = 0,15x (kg) dengan x jumlah siswa yang hadir. Sebutkan variabel bebas, variabel terikat, parameter tetap, dan dua asumsi kunci agar rumus itu layak dipakai!",
+   "a": {
+    "model_answer": "Variabel bebas: jumlah siswa hadir (x). Variabel terikat: kebutuhan beras harian (y kg). Parameter tetap: konsumsi rata-rata 0,15 kg per siswa. Asumsi kunci: porsi makan siswa relatif seragam tiap hari dan semua siswa hadir membeli makan di kantin (tidak membawa bekal sendiri), dengan domain bilangan bulat 0 sampai kapasitas sekolah.",
+    "rubric": [
+     "Menyebutkan variabel bebas (x, jumlah siswa) dan variabel terikat (y, kebutuhan beras) dengan benar.",
+     "Mengidentifikasi angka 0,15 kg/siswa sebagai parameter tetap model.",
+     "Menuliskan minimal dua asumsi kunci yang relevan dengan perilaku makan siswa atau stok kantin.",
+     "Mencantumkan batas domain yang logis (bilangan bulat non-negatif hingga kapasitas siswa)."
+    ]
+   },
+   "e": "Identifikasi komponen model memisahkan apa yang diatur (x), diukur (y), dan dianggap konstan (0,15) beserta keterbatasannya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Dua model prediksi pemakaian listrik sekolah dibandingkan: Model P memakai 12 parameter rumit tanpa data riwayat; Model Q memakai 2 parameter sederhana dari rata-rata tagihan 12 bulan. Model mana yang lebih tepat untuk rencana anggaran awal?",
+   "o": [
+    [
+     "Model P karena makin banyak parameter otomatis membuat hasil selalu lebih benar",
+     "Parameter tambahan tanpa data pendukung hanya menambah risiko salah tebak dan sulit diaudit."
+    ],
+    [
+     "Model P karena sekolah besar wajib memakai minimal 10 parameter",
+     "Pemilihan model ditentukan oleh kecukupan bukti dan konteks, bukan banyaknya suku rumus."
+    ],
+    [
+     "Keduanya tidak bisa dipakai karena tagihan listrik tidak pernah mengandung angka tetap",
+     "Meskipun ada fluktuasi, komponen beban rutin tetap membentuk tren rata-rata yang berguna."
+    ],
+    [
+     "Model Q karena asumsi lebih transparan, parameter berbasis data, dan tidak menumpuk dugaan tak teruji",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Prinsip parsimoni: pilih model sesederhana mungkin yang tetap berlandaskan data dan asumsi yang jelas."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Evaluasi pernyataan tentang dua model penyebaran informasi di grup warga RT (total 120 kepala keluarga). Pilih semua kritik yang sah.",
+   "o": [
+    [
+     "Model tanpa batas yang memprediksi 450 keluarga di minggu ke-6 melanggar daya dukung 120 kepala keluarga.",
+     ""
+    ],
+    [
+     "Asumsi bahwa semua warga membuka ponsel tiap menit selalu terpenuhi sepanjang hari.",
+     "Pada jam tidur atau jam kerja, laju baca pesan berubah drastis."
+    ],
+    [
+     "Menambahkan batas K = 120 membuat kurva melandai realistis saat hampir semua warga sudah menerima pesan.",
+     ""
+    ],
+    [
+     "Model tidak boleh memakai satuan waktu minggu.",
+     "Satuan waktu bebas dipilih selama konsisten dengan data pengamatan."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Batas daya dukung K = 120 dan keaslian perilaku baca pesan menentukan kewajaran model penyebaran."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Seorang siswa menyusun model pertumbuhan bibit pohon jati di lahan sekolah seluas 100 m² memakai P(t) = 20 × 1,5ᵗ (pohon) tanpa batas. Berikan kritik terhadap kelemahan asumsi dan jelaskan perubahan apa yang wajib dilakukan!",
+   "a": {
+    "model_answer": "Model eksponensial tanpa batas akan memprediksi ribuan pohon dalam beberapa tahun (misalnya pada t = 10 sekitar 1.153 pohon) di lahan sempit 100 m². Perubahan wajib: tetapkan batas daya dukung K sesuai jarak tanam ideal lahan (misalnya maksimal 25 atau 30 pohon dewasa) sehingga model beralih ke bentuk logistik atau dibatasi domain waktunya.",
+    "rubric": [
+     "Menunjukkan bukti kuantitatif atau logis mengapa pertumbuhan tanpa batas gagal di lahan 100 m².",
+     "Menyebutkan faktor fisik pembatas (ruang akar, cahaya matahari, air, atau jarak tanam).",
+     "Menyarankan penambahan batas daya dukung K atau beralih ke model logistik.",
+     "Menegaskan perlunya batas domain waktu atau penghentian penanaman saat lahan penuh."
+    ]
+   },
+   "e": "Kritik model wajib menghubungkan rumus matematika kembali dengan kendala fisik lahan nyata."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai & merancang asumsi model",
+   "q": "Rancang kerangka pemodelan matematika sederhana untuk memperkirakan stok air minum galon mingguan di asrama sekolah! Sertakan variabel bebas, variabel terikat, dua parameter, satu asumsi kunci, dan batas domain.",
+   "a": {
+    "model_answer": "Variabel bebas: jumlah penghuni asrama yang aktif pada minggu tersebut (n) atau waktu (t minggu). Variabel terikat: total kebutuhan galon air per minggu (G). Parameter: rata-rata konsumsi air per siswa per minggu (c, dalam liter/orang) dan volume 1 galon (19 L), sehingga G = (c × n) / 19 (dibulatkan ke atas). Asumsi kunci: tingkat aktivitas dan cuaca relatif seragam tanpa kebocoran galon. Domain: bilangan bulat n dari 0 sampai kapasitas maksimum penghuni asrama.",
+    "rubric": [
+     "Merumuskan variabel bebas dan variabel terikat yang tepat untuk kebutuhan galon asrama.",
+     "Menetapkan minimal dua parameter tetap beserta satuan yang jelas (misal konsumsi per orang dan isi galon 19 L).",
+     "Menyatakan minimal satu asumsi kunci yang realistis (cuaca, aktivitas, atau tanpa kebocoran).",
+     "Menetapkan batas domain fisik yang valid (bilangan bulat non-negatif hingga kapasitas asrama dan pembulatan galon utuh)."
+    ]
+   },
+   "e": "Perancangan kerangka awal mencegah kebingungan sebelum masuk ke pengumpulan data dan pencocokan model."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Pola beda pertama, beda kedua, rasio, dan logistik",
+   "q": "Pada tabel data dengan jarak x seragam, beda pertama yang konstan selalu menjadi ciri khas model linear.",
+   "a": "B",
+   "e": "Fungsi linear y = mx + c memiliki perubahan tetap Δy = m setiap kali x bertambah satu satuan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pola beda pertama, beda kedua, rasio, dan logistik",
+   "q": "Ciri khas tabel data yang paling tepat dimodelkan dengan fungsi kuadrat adalah...",
+   "o": [
+    [
+     "Beda pertama bernilai tepat sama pada semua pasangan titik",
+     "Beda pertama konstan menghasilkan garis lurus linear, bukan kurva kuadrat."
+    ],
+    [
+     "Beda pertama tidak sama, tetapi beda kedua bernilai konstan tak nol",
+     ""
+    ],
+    [
+     "Rasio antar nilai y berurutan bernilai tetap di atas 1",
+     "Rasio konstan adalah ciri pertumbuhan eksponensial."
+    ],
+    [
+     "Nilai y tetap mendatar tidak berubah sama sekali",
+     "Nilai tetap menghasilkan fungsi konstan dengan beda pertama maupun kedua nol."
+    ]
+   ],
+   "a": "B",
+   "e": "Untuk y = ax² + bx + c dengan langkah 1, beda keduanya selalu tetap bernilai 2a."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pola beda pertama, beda kedua, rasio, dan logistik",
+   "q": "Manakah barisan nilai y (pada x = 0, 1, 2, 3) yang menunjukkan pola eksponensial murni?",
+   "o": [
+    [
+     "4, 10, 16, 22",
+     "Selisihnya konstan +6 sehingga ini merupakan pola linear, bukan eksponensial."
+    ],
+    [
+     "4, 7, 14, 25",
+     "Beda pertamanya 3, 7, 11 memberi beda kedua konstan 4 (pola kuadrat)."
+    ],
+    [
+     "4, 18, 28, 32",
+     "Pertambahannya 14, 10, 4 makin melambat, bukan berasio konstan."
+    ],
+    [
+     "4, 12, 36, 108",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Cek rasio: 12/4 = 3, 36/12 = 3, 108/36 = 3. Rasio konstan 3 membuktikan pola eksponensial."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pola beda pertama, beda kedua, rasio, dan logistik",
+   "q": "Sebuah kurva logistik terus menanjak makin curam selamanya tanpa pernah melambat.",
+   "a": "S",
+   "e": "Kurva logistik hanya tumbuh cepat di awal dan tengah, kemudian melambat tajam mendekati garis batas daya dukung."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Pola beda pertama, beda kedua, rasio, dan logistik",
+   "q": "Pilih semua pasangan ciri tabel dan keluarga model yang tepat (untuk x berjarak seragam).",
+   "o": [
+    [
+     "Rasio berurutan tetap → model eksponensial.",
+     ""
+    ],
+    [
+     "Beda pertama tetap → model linear.",
+     ""
+    ],
+    [
+     "Laju naik cepat lalu melandai → model linear.",
+     "Kenaikan yang berubah kecepatan lalu melandai merupakan ciri model logistik, bukan garis lurus."
+    ],
+    [
+     "Beda kedua tetap tak nol → model kuadrat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Empat uji pola (Δy, Δ²y, rasio, dan bentuk S) membedakan keempat keluarga model utama."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Tabel mencatat x = (0, 1, 2, 3, 4) dan y = (15, 21, 27, 33, 39). Model linear manakah yang mewakili data itu?",
+   "o": [
+    [
+     "y = 6x + 15",
+     ""
+    ],
+    [
+     "y = 15x + 6",
+     "Nilai awal 15 dan gradien beda pertama 6 tertukar posisinya di dalam rumus."
+    ],
+    [
+     "y = 6x + 21",
+     "Nilai y(1) = 21 keliru dimasukkan sebagai intersep y saat x = 0."
+    ],
+    [
+     "y = 24x + 15",
+     "Rentang total 39 − 15 = 24 dipakai sebagai gradien tanpa dibagi 4 langkah."
+    ]
+   ],
+   "a": "A",
+   "e": "Beda pertama tetap +6 menjadi gradien m, dan nilai awal y(0) = 15 menjadi konstanta c. Jadi y = 6x + 15."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Sebuah data kuadrat pada x = 0, 1, 2, 3, 4 memiliki nilai y = 1, 4, 11, 22, 37. Hitung nilai beda keduanya yang konstan.",
+   "a": {
+    "accepted": [
+     "4"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Beda pertama: 3, 7, 11, 15. Beda kedua: 7 − 3 = 4, 11 − 7 = 4, 15 − 11 = 4."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Data pertumbuhan kultur ragi dicatat tiap jam: 50, 75, 112,5. Jika pola eksponensial berlanjut, berapakah nilai prediksi pada jam berikutnya?",
+   "o": [
+    [
+     "150",
+     "Pertambahan 37,5 tidak dihitung memakai rasio 1,5; angka 150 hanya memakai beda linear 37,5."
+    ],
+    [
+     "137,5",
+     "Penambahan konstan +25 dari langkah pertama terus dipakai tanpa mengikuti pola perkalian."
+    ],
+    [
+     "168,75",
+     ""
+    ],
+    [
+     "225",
+     "Rasio pertumbuhan keliru dianggap 2 alih-alih 75/50 = 1,5."
+    ]
+   ],
+   "a": "C",
+   "e": "Rasio berurutan = 75/50 = 1,5 dan 112,5/75 = 1,5. Maka nilai berikutnya 112,5 × 1,5 = 168,75."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Dari model kuadrat y = 2x² − 3x + 5, berapakah nilai beda kedua konstan bila x naik bertahap 1 satuan?",
+   "a": {
+    "accepted": [
+     "4"
+    ],
+    "numeric": 4,
+    "tolerance": 0
+   },
+   "e": "Untuk y = ax² + bx + c dengan langkah Δx = 1, beda kedua selalu 2a = 2 × 2 = 4."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Jumlah obat aktif di dalam tubuh tiap 2 jam tercatat: 200 mg, 100 mg, 50 mg, 25 mg. Berapakah rasio berurutan dan jenis modelnya?",
+   "o": [
+    [
+     "Rasio 2; pertumbuhan eksponensial",
+     "Hasil bagi 200/100 membalik urutan suku baru dibagi suku lama."
+    ],
+    [
+     "Beda −100 mg; model linear menurun",
+     "Selisih langkah kedua hanya −50 mg, bukan −100 mg."
+    ],
+    [
+     "Beda kedua +50 mg; model kuadrat",
+     "Beda kedua langkah berikutnya hanya +25 mg sehingga tidak konstan."
+    ],
+    [
+     "Rasio 0,5; peluruhan eksponensial",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Rasio = 100/200 = 0,5; 50/100 = 0,5; 25/50 = 0,5. Karena berada antara 0 dan 1, terjadi peluruhan eksponensial."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Jika suatu tabel x = (0, 1, 2, 3) memiliki y = (2, 7, 16, 29), nilai y pada x = 4 jika pola kuadratnya konsisten adalah...",
+   "o": [
+    [
+     "42",
+     "Beda pertama terakhir 13 langsung ditambah lagi tanpa menambah beda kedua sebesar 4."
+    ],
+    [
+     "46",
+     ""
+    ],
+    [
+     "58",
+     "Suku 29 dikalikan dua seperti pola eksponensial."
+    ],
+    [
+     "38",
+     "Beda pertama rata-rata 9 ditambahkan ke 29 alih-alih melanjutkan pola 5, 9, 13, 17."
+    ]
+   ],
+   "a": "B",
+   "e": "Beda pertama: 5, 9, 13 (naik +4 tiap langkah). Beda pertama berikutnya = 17, sehingga y(4) = 29 + 17 = 46."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Pada tabel linear x = (0, 1, 2, 3) dan y = (8, 15, 22, 29), tentukan nilai y pada x = 6.",
+   "a": {
+    "accepted": [
+     "50"
+    ],
+    "numeric": 50,
+    "tolerance": 0
+   },
+   "e": "Model y = 7x + 8 memberi y(6) = 7(6) + 8 = 42 + 8 = 50."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menghitung & mencocokkan persamaan dari tabel",
+   "q": "Data x = (0, 1, 2, 3, 4) mempunyai y = (10, 20, 40, 80, 160). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Persamaan yang cocok sempurna adalah y = 10 × 2ˣ.",
+     ""
+    ],
+    [
+     "Rasio berurutannya konstan sebesar 2.",
+     ""
+    ],
+    [
+     "Beda keduanya konstan bernilai 10.",
+     "Beda keduanya adalah 10, 20, 40 yang tidak konstan."
+    ],
+    [
+     "Beda pertamanya tetap sebesar 10.",
+     "Beda pertamanya adalah 10, 20, 40, 80 yang terus berlipat ganda."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Rasio konstan 2 dengan nilai awal 10 langsung memberi bentuk y = 10 × 2ˣ."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Pengguna wifi gratis di balai desa tercatat tiap bulan: 6, 18, 46, 74, 86 warga (maksimal perangkat 92 warga). Model apa yang paling tepat?",
+   "o": [
+    [
+     "Eksponensial karena jumlah pengguna naik terus setiap bulan",
+     "Rasio berurutannya 3,0 → 2,56 → 1,61 → 1,16 terus menyusut drastis."
+    ],
+    [
+     "Linear karena selisih awal dan akhir dibagi 4 sama dengan 20",
+     "Kenaikan riil per bulan 12, 28, 28, 12 sangat melengkung di tengah."
+    ],
+    [
+     "Logistik karena kenaikannya memuncak lalu turun menuju batas 92",
+     ""
+    ],
+    [
+     "Kuadrat terbuka ke atas karena nilai bulan terakhir paling tinggi",
+     "Pada bulan ke-4 dan ke-5 kenaikan melambat (beda kedua negatif)."
+    ]
+   ],
+   "a": "C",
+   "e": "Kenaikan +12, +28, +28, +12 menunjukkan percepatan lalu pelambatan saat mendekati batas daya dukung 92 perangkat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Seorang siswa memilih model eksponensial untuk tabel y = (5, 11, 21, 35, 53) karena angkanya naik tajam. Bagaimana cara paling cepat membuktikan pilihannya keliru?",
+   "o": [
+    [
+     "Tunjukkan bahwa angka pertama bernilai ganjil 5",
+     "Model eksponensial sah memakai nilai awal ganjil maupun genap."
+    ],
+    [
+     "Hapus titik terakhir 53 agar angkanya lebih kecil",
+     "Menghapus data valid hanya merusak bukti pola sebenarnya."
+    ],
+    [
+     "Ubah nilai x menjadi negatif lalu hitung ulang",
+     "Menggeser sumbu x tidak mengubah sifat rasio eksponensial."
+    ],
+    [
+     "Tunjukkan rasionya berubah dari 2,2 menjadi 1,51",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Uji rasio membantah eksponensial, sementara beda pertama (6, 10, 14, 18) dan beda kedua (4, 4, 4) membuktikan model kuadrat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Tabel penjualan buku bekas selama 5 pekan: (1, 10), (2, 16), (3, 22), (4, 28), (5, 34). Jika seorang staf memilih model kuadrat y = x² + 9, di titik mana kesalahan terbesarnya terlihat?",
+   "o": [
+    [
+     "Pada x = 3 dan x = 4 karena kuadrat di bawah data",
+     ""
+    ],
+    [
+     "Pada x = 1 karena nilainya sama-sama 10",
+     "Kedua model tepat menghasilkan 10 pada x = 1."
+    ],
+    [
+     "Pada x = 5 karena y = 5² + 9 = 34 juga cocok",
+     "Di titik ujung x = 5 kuadrat kebetulan berimpit di 34."
+    ],
+    [
+     "Tidak ada kesalahan karena kedua ujungnya cocok",
+     "Kecocokan di dua titik ujung tidak menjamin ketepatan titik-titik tengah."
+    ]
+   ],
+   "a": "A",
+   "e": "Di x = 3, data 22 sedangkan kuadrat memberi 18 (meleset −4). Pola beda pertama konstan +6 jelas menunjuk model linear y = 6x + 4."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Pada data lapangan yang mengandung derau ukur kecil, beda pertama 9,8; 10,2; 9,9; 10,1 tetap lebih mengarah ke model linear daripada kuadrat.",
+   "a": "B",
+   "e": "Fluktuasi tipis di sekitar rata-rata 10 tanpa tren naik atau turun yang sistematis menandakan pola dasar linear dengan derau acak."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Pada data x = (0, 1, 2, 3, 4) dengan y = (2, 5, 12, 23, 38), hitung besar nilai mutlak residual terbesar bila dipaksakan garis lurus ŷ = 9x + 2.",
+   "a": {
+    "accepted": [
+     "8",
+     "8 unit"
+    ],
+    "numeric": 8,
+    "tolerance": 0
+   },
+   "e": "Di x = 2: y = 12 dan ŷ = 9(2) + 2 = 20. Residual = 12 − 20 = −8, nilai mutlaknya 8."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Dua siswa memperdebatkan data x = (0, 1, 2, 3, 4), y = (1, 3, 9, 27, 81). Pilih semua argumen yang valid secara matematis.",
+   "o": [
+    [
+     "Model y = 3ˣ menghasilkan residual nol di kelima titik.",
+     ""
+    ],
+    [
+     "Beda pertamanya 2, 6, 18, 54 sehingga ini model linear.",
+     "Beda pertama terus berubah tiga kali lipat sehingga jelas bukan linear."
+    ],
+    [
+     "Model kuadrat y = x² + 1 cocok di semua titik.",
+     "Pada x = 3, kuadrat memberi 10, jauh dari data 27."
+    ],
+    [
+     "Rasio tiap suku berurutan tepat sama dengan 3.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Hanya fungsi eksponensial y = 3ˣ yang cocok tepat dengan kelima titik data tersebut."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Jelaskan langkah sistematis membedakan apakah sebuah tabel data (dengan jarak x sama) paling cocok dimodelkan linear, kuadrat, eksponensial, atau logistik!",
+   "a": {
+    "model_answer": "Langkah 1: hitung beda pertama Δy. Jika hampir konstan, pilih linear. Langkah 2: jika tidak konstan, hitung beda kedua Δ²y. Jika Δ²y hampir konstan tak nol, pilih kuadrat. Langkah 3: hitung rasio y(i+1)/y(i). Jika rasio hampir konstan, pilih eksponensial. Langkah 4: jika Δy awalnya membesar lalu mengecil mendekati batas atas (rasio terus turun mendekati 1), pilih logistik.",
+    "rubric": [
+     "Menyebutkan uji beda pertama konstan untuk model linear.",
+     "Menyebutkan uji beda kedua konstan tak nol untuk model kuadrat.",
+     "Menyebutkan uji rasio berurutan konstan untuk model eksponensial.",
+     "Menjelaskan ciri pelandaian / kurva S (laju naik lalu melambat mendekati batas) untuk model logistik."
+    ]
+   },
+   "e": "Urutan uji analitik mencegah siswa menebak model hanya dari kesan visual naik atau turun."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Data pengguna perpustakaan digital sekolah dari tahun 1 sampai 4 adalah 40, 80, 160, 320 siswa (total warga sekolah 400 siswa). Untuk meramal tahun ke-5, model mana yang paling bijak?",
+   "o": [
+    [
+     "Lanjutkan model eksponensial menjadi 640 siswa karena rasionya tepat 2",
+     "Tidak mungkin jumlah peminjam aktif melebihi total 400 siswa di sekolah."
+    ],
+    [
+     "Beralih ke model logistik dengan daya dukung 400 siswa",
+     ""
+    ],
+    [
+     "Gunakan model kuadrat supaya tahun ke-5 tetap melesat di atas 500 siswa",
+     "Prediksi melebihi 400 tetap melanggar kendala nyata sekolah."
+    ],
+    [
+     "Ganti seluruh data tahun 1 sampai 4 menjadi garis datar 150 siswa",
+     "Menghapus tren pertumbuhan menghilangkan informasi penting adopsi awal."
+    ]
+   ],
+   "a": "B",
+   "e": "Rasio tepat 2 pada 4 titik awal tidak bisa diekstrapolasi melampaui daya dukung 400 warga sekolah."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Perhatikan data pertumbuhan bakteri pada 5 jam: 100, 140, 196, 274, 384 (batas cawan 5.000). Pilih semua keputusan pemodelan yang tepat.",
+   "o": [
+    [
+     "Model linear y = 100 + 40t sudah memberi galat nol di jam ke-4.",
+     "Di jam ke-4, linear memberi 260 padahal data mencapai 384."
+    ],
+    [
+     "Untuk rentang 0 sampai 5 jam, model eksponensial rasio 1,4 memberi kecocokan sangat baik.",
+     ""
+    ],
+    [
+     "Rasio 1,4 membuktikan populasi akan menembus 5.000 lalu terus tumbuh selamanya.",
+     "Saat mendekati kapasitas 5.000, keterbatasan nutrisi akan mengerem pertumbuhan."
+    ],
+    [
+     "Untuk prediksi jangka panjang sampai 20 jam, perlu disiapkan peralihan ke model logistik berbatas 5.000.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Kombinasi akurasi jangka pendek dan kesadaran batas daya dukung menjaga keputusan jangka panjang tetap valid."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Mengapa dua titik awal dan akhir tidak pernah cukup untuk membedakan model linear, kuadrat, eksponensial, dan logistik? Berikan ilustrasi singkat dengan angka!",
+   "a": {
+    "model_answer": "Melalui dua titik sembarang (misalnya (0, 2) dan (4, 38)) kita selalu bisa menggambar garis lurus y = 9x + 2, kurva kuadrat y = 2x² + x + 2, maupun kurva eksponensial yang melengkung berbeda di tengah. Di x = 2, garis lurus memberi 20 sementara kuadrat memberi 12. Tanpa titik-titik perantara, kelengkungan dan pola beda pertama/kedua tidak bisa terlihat.",
+    "rubric": [
+     "Menjelaskan bahwa banyak keluarga kurva berbeda dapat melewati tepat dua titik ujung yang sama.",
+     "Menyertakan ilustrasi angka konkret minimal pada satu titik tengah.",
+     "Menyebutkan peran titik perantara untuk menghitung beda kedua atau rasio.",
+     "Menarik kesimpulan tentang perlunya minimal 3 sampai 5 titik untuk mengenali pola model."
+    ]
+   },
+   "e": "Memilih model dari dua titik ujung adalah kekeliruan umum yang menyembunyikan kelengkungan data."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Membandingkan, mengaudit, dan memilih model terbaik",
+   "q": "Buatlah satu contoh tabel pengamatan berjarak x = 0, 1, 2, 3, 4 (lengkap dengan konteks Indonesia) yang memiliki pola kuadrat murni, lalu buktikan lewat tabel beda pertama dan beda kedua serta tuliskan rumusnya!",
+   "a": {
+    "model_answer": "Contoh konteks: total kotak paket terjual kumulatif oleh usaha katering sekolah dari hari ke-0 sampai ke-4. Misalkan y = x² + 2x + 3 → tabel: x = (0, 1, 2, 3, 4) dan y = (3, 6, 11, 18, 27). Beda pertama: 3, 5, 7, 9. Beda kedua: 2, 2, 2 (konstan tak nol). Karena beda kedua = 2a = 2, maka a = 1; y(0) = 3 → c = 3; y(1) = 1 + b + 3 = 6 → b = 2. Jadi y = x² + 2x + 3.",
+    "rubric": [
+     "Membuat konteks nyata yang jelas dengan 5 pasang data (x = 0 sampai 4).",
+     "Menghitung beda pertama keempat pasangan secara benar dan konsisten.",
+     "Menghitung beda kedua yang konstan tak nol secara tepat.",
+     "Menurunkan atau memverifikasi rumus kuadrat y = ax² + bx + c sesuai seluruh angka tabel."
+    ]
+   },
+   "e": "Merancang tabel sendiri menguji pemahaman hubungan terbalik antara koefisien kuadrat dan beda kedua."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Residual, MAE, MAPE, dan uji sensitivitas",
+   "q": "Residual suatu titik pengamatan dihitung dengan mengurangkan hasil prediksi model dari nilai nyata pengamatan (r = y − ŷ).",
+   "a": "B",
+   "e": "Urutan baku residual adalah nilai nyata dikurangi prediksi: rᵢ = yᵢ − ŷᵢ."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Residual, MAE, MAPE, dan uji sensitivitas",
+   "q": "Arti dari residual rᵢ yang bernilai negatif pada suatu titik pengamatan adalah...",
+   "o": [
+    [
+     "Nilai data nyata berada jauh di atas kurva model",
+     "Kondisi itu menghasilkan nilai y − ŷ bertanda positif."
+    ],
+    [
+     "Model sudah menghasilkan galat tepat nol pada titik tersebut",
+     "Galat nol berarti prediksi sama persis dengan data nyata."
+    ],
+    [
+     "Hasil prediksi model berada lebih tinggi daripada nilai data nyata",
+     ""
+    ],
+    [
+     "Data pengamatan tersebut tidak masuk ke dalam domain",
+     "Residual negatif tetap sah di dalam domain valid model."
+    ]
+   ],
+   "a": "C",
+   "e": "Jika r = y − ŷ bernilai negatif, berarti ŷ melebihi y (model menebak terlalu tinggi)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Residual, MAE, MAPE, dan uji sensitivitas",
+   "q": "Mengapa pada rumus MAE setiap residual diambil nilai mutlaknya |rᵢ| sebelum dirata-ratakan?",
+   "o": [
+    [
+     "Agar galat positif dan negatif tidak saling meniadakan",
+     ""
+    ],
+    [
+     "Agar galat besar mendapat bobot lebih daripada galat kecil",
+     "Itu akibat pengkuadratan, seperti pada MSE. Nilai mutlak memberi bobot sebanding."
+    ],
+    [
+     "Agar model dengan residual negatif selalu dinilai lebih baik",
+     "Tanda residual hanya menunjukkan arah melesetnya, bukan mutu modelnya."
+    ],
+    [
+     "Agar satuan galat berubah menjadi persen terhadap nilai y",
+     "Mengubah ke persen dilakukan oleh MAPE, bukan oleh tanda mutlak pada MAE."
+    ]
+   ],
+   "a": "A",
+   "e": "Tanpa nilai mutlak, sisaan +10 dan −10 akan berjumlah nol seolah-olah model sempurna."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Residual, MAE, MAPE, dan uji sensitivitas",
+   "q": "Nilai MAPE sangat aman dihitung walaupun banyak titik pengamatan memiliki nilai nyata yᵢ tepat sama dengan nol.",
+   "a": "S",
+   "e": "Pada MAPE terdapat pembagian |rᵢ| / |yᵢ|. Jika yᵢ = 0, pembagian dengan nol menjadi tidak terdefinisi."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Residual, MAE, MAPE, dan uji sensitivitas",
+   "q": "Pilih semua pernyataan yang benar mengenai pola grafik residual terhadap waktu.",
+   "o": [
+    [
+     "Jika semua titik berada di atas garis nol, model cenderung selalu menaksir terlalu rendah.",
+     ""
+    ],
+    [
+     "Residual yang seluruhnya bernilai positif menjamin model sangat akurat.",
+     "Semua positif menandakan bias sistematis di satu arah (rata-rata prediksi terlalu kecil)."
+    ],
+    [
+     "Pola titik acak di sekitar garis nol menandakan bentuk model sudah sesuai.",
+     ""
+    ],
+    [
+     "Pola melengkung berbentuk U menandakan model linear perlu direvisi menjadi bentuk melengkung.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pemeriksaan pola residual melengkapi angka tunggal MAE/MAPE untuk mendeteksi bias bentuk model."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Nilai nyata dan prediksi untuk 4 pengukuran adalah y = [10, 20, 30, 40] dan ŷ = [12, 18, 29, 45]. Berapakah nilai MAE-nya?",
+   "o": [
+    [
+     "0",
+     "Penjumlahan tanpa nilai mutlak (−2 + 2 + 1 − 5 = −4) bahkan tidak nol dan salah konsep."
+    ],
+    [
+     "10",
+     "Jumlah nilai mutlak residual 2 + 2 + 1 + 5 belum dibagi banyaknya titik data 4."
+    ],
+    [
+     "−1",
+     "Angka −1 muncul karena rata-rata diambil dengan tanda minus tetap disertakan."
+    ],
+    [
+     "2,5",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Residual: −2, +2, +1, −5. MAE = (2 + 2 + 1 + 5) / 4 = 10 / 4 = 2,5."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Sebuah model memprediksi penjualan harian dengan residual pada 5 hari: +3, −1, −4, +2, dan 0. Hitung nilai MAE model (dalam unit).",
+   "a": {
+    "accepted": [
+     "2",
+     "2 unit"
+    ],
+    "numeric": 2,
+    "tolerance": 0
+   },
+   "e": "MAE = (|3| + |−1| + |−4| + |2| + |0|) / 5 = 10 / 5 = 2."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Untuk dua hari uji tercatat (y, ŷ) yaitu (20, 22) dan (50, 45). Berapakah nilai MAPE-nya?",
+   "o": [
+    [
+     "3,5%",
+     "Nilai 3,5 adalah rata-rata galat mutlak MAE dalam satuan barang, bukan persen."
+    ],
+    [
+     "10%",
+     ""
+    ],
+    [
+     "20%",
+     "Jumlah kedua persen galat (10% dan 10%) belum dibagi jumlah pengamatan 2."
+    ],
+    [
+     "7%",
+     "Hanya selisih mutlak total 7 yang langsung diberi lambang persen."
+    ]
+   ],
+   "a": "B",
+   "e": "Galat persen: |20−22|/20 = 10% dan |50−45|/50 = 10%. Rata-rata MAPE = (10% + 10%) / 2 = 10%."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Dari data nyata y = 80 dan prediksi model ŷ = 72, hitung besar galat persentase absolut (MAPE satu titik) dalam persen.",
+   "a": {
+    "accepted": [
+     "10",
+     "10%",
+     "10 persen"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "Galat = |80 − 72| / 80 × 100% = 8 / 80 × 100% = 10%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Pada model y = 50 + 4t di t = 5, parameter laju 4 digeser +10% menjadi 4,4. Berapa persen perubahan keluaran y yang terjadi?",
+   "o": [
+    [
+     "10%",
+     "Persentase perubahan parameter tidak langsung sama dengan persen perubahan keluaran karena ada konstanta tetap 50."
+    ],
+    [
+     "20%",
+     "Kenaikan absolut 2 unit dikalikan sepuluh akibat salah letak desimal."
+    ],
+    [
+     "2,86%",
+     ""
+    ],
+    [
+     "0,4%",
+     "Nilai kenaikan parameter 0,4 langsung dipakai tanpa dibandingkan dengan keluaran awal 70."
+    ]
+   ],
+   "a": "C",
+   "e": "Keluaran awal: 50 + 20 = 70. Setelah ubah laju: 50 + 22 = 72. Perubahan = (72 − 70) / 70 × 100% ≈ 2,86%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Dua model dievaluasi pada data sama: Model X memiliki MAE = 1,8 dan Model Y memiliki MAE = 4,2. Jika keduanya sama-sama punya residual acak, mana yang lebih layak dipilih?",
+   "o": [
+    [
+     "Model X karena rata-rata melesetnya jauh lebih kecil",
+     ""
+    ],
+    [
+     "Model Y karena rentang angkanya lebih lebar",
+     "Galat lebih lebar justru menunjukkan prediksi makin jauh dari kenyataan."
+    ],
+    [
+     "Keduanya sama baik karena residualnya sama-sama acak",
+     "Setelah pola residual sama-sama acak, akurasi ditentukan oleh galat terkecil."
+    ],
+    [
+     "Model X ditolak karena MAE tidak boleh di bawah 2",
+     "Makin kecil nilai MAE mendekati nol berarti prediksi makin akurat."
+    ]
+   ],
+   "a": "A",
+   "e": "MAE yang lebih kecil menandakan rata-rata jarak prediksi ke data nyata lebih rapat."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Jika nilai nyata y = [25, 50, 100] dan prediksi ŷ = [20, 45, 110], hitung nilai MAPE model (tulis dalam persen).",
+   "a": {
+    "accepted": [
+     "13,33",
+     "13,33%",
+     "13,3",
+     "13,3%",
+     "13.33",
+     "13.33%"
+    ],
+    "numeric": 13.33,
+    "tolerance": 0.05
+   },
+   "e": "Galat persen: 5/25 = 20%; 5/50 = 10%; 10/100 = 10%. MAPE = (20% + 10% + 10%) / 3 = 40% / 3 ≈ 13,33%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menghitung MAE, MAPE, dan sensitivitas",
+   "q": "Model penjualan kantin punya data y = [21, 25, 37, 49, 69] dan prediksi ŷ = [20, 26, 36, 50, 68]. Pilih semua perhitungan yang benar.",
+   "o": [
+    [
+     "Nilai MAE-nya tepat sebesar 1,0.",
+     ""
+    ],
+    [
+     "Tanda residualnya berganti arah sebanyak 4 kali (pola acak).",
+     ""
+    ],
+    [
+     "Urutan residualnya adalah [+1, −1, +1, −1, +1].",
+     ""
+    ],
+    [
+     "Nilai MAPE-nya melebihi 10%.",
+     "Persentase galat tiap titik paling tinggi 1/21 ≈ 4,76%, sehingga rata-rata MAPE hanya 2,99%."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Residual kecil bergantian tanda dengan MAE 1,0 dan MAPE 2,99% menandakan kecocokan yang sangat kuat."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Model linear memiliki rata-rata residual tepat nol pada 6 titik waktu, tetapi urutan residualnya [+8, +2, −5, −6, −2, +3]. Mengapa model ini tetap gagal uji diagnostik?",
+   "o": [
+    [
+     "Karena rata-rata residual seharusnya bernilai positif besar",
+     "Rata-rata idealnya dekat nol, namun sebarannya wajib acak bukan melengkung."
+    ],
+    [
+     "Karena pola residual berbentuk U menandakan bias bentuk",
+     ""
+    ],
+    [
+     "Karena semua residual harus sama besar satu sama lain",
+     "Residual yang sama besar menandakan bias konstan ke satu sisi."
+    ],
+    [
+     "Karena titik waktu ke-3 tidak boleh berresidual negatif",
+     "Residual negatif wajar terjadi selama bergantian acak dengan yang positif."
+    ]
+   ],
+   "a": "B",
+   "e": "Pola positif-negatif-positif yang teratur menandakan model linear tidak menangkap kelengkungan data."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Sebuah model anggaran desa sangat peka pada harga beras (perubahan harga +10% menaikkan total biaya +7,5%) dan tidak peka pada harga garam (+10% hanya menaikkan +0,1%). Apa tindak lanjut praktis terbaik?",
+   "o": [
+    [
+     "Fokuskan pengawasan hanya pada harga garam karena nominalnya mudah dicatat",
+     "Fluktuasi harga garam hampir tidak menggeser total anggaran."
+    ],
+    [
+     "Hapus beras dari rumus biaya agar model tidak sensitif",
+     "Menghapus komponen utama membuat anggaran kehilangan akurasi nyata."
+    ],
+    [
+     "Anggap seluruh biaya tidak mungkin berubah selama satu tahun",
+     "Uji sensitivitas justru menunjukkan adanya risiko besar dari harga beras."
+    ],
+    [
+     "Perbarui survei harga beras lebih sering dan siapkan dana cadangan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Uji sensitivitas menunjukkan di mana ketidakpastian parameter memberi dampak finansial terbesar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Model X mempunyai MAE = 1,2 pada data bulan 1 sampai 6 tetapi melonjak menjadi MAE = 14,5 pada data uji bulan 7 sampai 9. Apa diagnosis paling masuk akal?",
+   "o": [
+    [
+     "Terjadi perubahan pola atau overfitting sehingga perlu direvisi",
+     ""
+    ],
+    [
+     "Data bulan 7 sampai 9 pasti salah catat dan wajib dibuang",
+     "Galat besar di data baru adalah sinyal validasi berharga, bukan alasan membuang fakta."
+    ],
+    [
+     "Nilai MAE 1,2 menjamin model akan tetap baik sepanjang masa",
+     "Akurasi hanya terbukti baik pada rentang yang diuji, bukan otomatis di masa depan."
+    ],
+    [
+     "Tingkatkan derajat polinom terus hingga galat bulan 1 sampai 9 nol",
+     "Menumpuk derajat tinggi memperparah risiko meleset di bulan berikutnya."
+    ]
+   ],
+   "a": "A",
+   "e": "Perbedaan tajam galat data latih vs data uji menandakan asumsi awal sudah tidak mewakili kondisi terkini."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Jika dua model diuji pada data yang memakai satuan berbeda (ribu rupiah vs juta rupiah), MAPE lebih adil dipakai untuk membandingkan tingkat ketepatan relatif dibanding MAE.",
+   "a": "B",
+   "e": "MAPE berbentuk persentase bebas satuan, sedangkan MAE terikat pada satuan asli data yang sedang diukur."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Pada fungsi eksponensial y = 100 × 1,2ᵗ di t = 5, jika laju r = 0,2 naik +10% menjadi 0,22, hitung selisih persentase kenaikan y terhadap nilai dasarnya (1 desimal, tanpa tanda %).",
+   "a": {
+    "accepted": [
+     "8,6",
+     "8,6%",
+     "8.6",
+     "8.6%"
+    ],
+    "numeric": 8.6,
+    "tolerance": 0.15
+   },
+   "e": "Dasar: 100 × 1,2⁵ ≈ 248,83. Naik 10%: 100 × 1,22⁵ ≈ 270,27. Kenaikan = (270,27 − 248,83) / 248,83 × 100% ≈ 8,6%."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Tim sekolah menemukan seluruh 5 residual model penjualan bakso bertanda positif [+4, +5, +4, +6, +5]. Pilih semua langkah revisi yang masuk akal.",
+   "o": [
+    [
+     "Amati apakah memang ada lonjakan musiman baru yang belum masuk model.",
+     ""
+    ],
+    [
+     "Biarkan model apa adanya karena selisihnya seragam.",
+     "Bias konsisten +4,8 unit berarti rata-rata stok selalu kurang hampir 5 porsi."
+    ],
+    [
+     "Periksa apakah konstanta intersep model perlu dinaikkan sekitar +4,8 unit.",
+     ""
+    ],
+    [
+     "Kurangi intersep model sebesar 5 unit agar residual makin besar.",
+     "Mengurangi intersep justru menjauhkan garis prediksi dari data nyata."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Seluruh residual positif seragam menandakan prediksi sistematis terlalu rendah sebesar rata-rata sisaannya."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Sebuah bank sampah desa membandingkan dua model setoran bulanan (dalam kg). Model A: MAE = 3,0 kg dengan residual acak. Model B: MAE = 2,6 kg tetapi residualnya membentuk lengkungan U [+5, +1, −4, −4, +1, +5]. Model mana yang kamu rekomendasikan untuk proyeksi tahun depan? Jelaskan alasannya!",
+   "a": {
+    "model_answer": "Model A lebih aman direkomendasikan walaupun MAE-nya sedikit lebih besar (selisih 0,4 kg). Pola residual Model B yang membentuk lengkungan U menunjukkan adanya bias bentuk model (kelengkungan data belum tertangkap), sehingga bila diekstrapolasi ke tahun depan galatnya bisa melebar drastis. Sementara Model A yang berresidual acak menangkap struktur tren dengan lebih jujur.",
+    "rubric": [
+     "Memilih Model A sebagai pilihan yang lebih aman untuk ekstrapolasi.",
+     "Menjelaskan bahwa pola U pada Model B adalah bukti bias struktural / salah bentuk model.",
+     "Membandingkan risiko ekstrapolasi jangka panjang kedua model (bukan sekadar melihat selisih 0,4 kg).",
+     "Menyarankan pemeriksaan ulang atau revisi bentuk kurva bila ingin menurunkan galat Model A lebih jauh."
+    ]
+   },
+   "e": "Keputusan evaluasi tidak boleh terpaku pada satu angka MAE terkecil tanpa membaca grafik residualnya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Untuk memprediksi suhu pendinginan minuman dari 85 °C menuju suhu ruang 25 °C, revisi model manakah yang paling tepat saat model linear mulai memberi nilai negatif?",
+   "o": [
+    [
+     "Geser garis lurus ke atas dan pertahankan kemiringan negatifnya untuk semua t",
+     "Berapa pun tingginya intersep, garis miring ke bawah pasti tetap menembus di bawah 25 °C."
+    ],
+    [
+     "Ganti satuan suhu menjadi Fahrenheit dan pertahankan bentuk garis lurusnya",
+     "Mengubah satuan tidak memperbaiki perilaku garis lurus yang terus turun tak terbatas."
+    ],
+    [
+     "Ganti ke model peluruhan menuju asimtot suhu ruang 25 °C dan batasi domain t ≥ 0",
+     ""
+    ],
+    [
+     "Batasi domain t hanya pada menit pertama dan pertahankan garis lurusnya",
+     "Memotong domain terlalu sempit membuat model tidak berguna untuk pemantauan menit."
+    ]
+   ],
+   "a": "C",
+   "e": "Revisi struktural ke fungsi peluruhan berasimtot T = 25 + 60·kᵗ menjaga model konsisten dengan hukum pendinginan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Dalam audit model biaya produksi UMKM tas kain, pilih semua prinsip evaluasi yang sehat sebelum model dipakai mengambil keputusan bisnis.",
+   "o": [
+    [
+     "Lakukan uji sensitivitas ±10% pada parameter paling dominan seperti harga kain dan upah.",
+     ""
+    ],
+    [
+     "Catat batas domain produksi yang membuat model masih berlaku.",
+     ""
+    ],
+    [
+     "Hapus satu-satunya indikator galat dan hanya andalkan dugaan pemilik usaha.",
+     "Data kuantitatif dan pengalaman lapangan sebaiknya saling melengkapi, bukan saling meniadakan."
+    ],
+    [
+     "Uji akurasi model menggunakan data bulan terbaru yang tidak ikut dipakai menyusun rumus.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Validasi data baru, uji sensitivitas parameter, dan catatan batas domain menjaga keputusan tetap terukur."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Jelaskan mengapa model eksponensial jauh lebih sensitif terhadap ketidakpastian laju r dibandingkan model linear pada rentang waktu yang panjang! Gunakan perbandingan angka untuk memperkuat jawabanmu.",
+   "a": {
+    "model_answer": "Pada model linear y = a + rt, perubahan laju r hanya menambah atau mengurangi nilai sekali secara sebanding dengan t (misal pada y = 100 + 2t di t = 10, naik +10% pada r hanya menggeser 120 menjadi 122 atau +1,67%). Pada model eksponensial y = a(1 + r)ᵗ, laju berada di dalam basis pangkat sehingga kesalahan kecil berlipat ganda berulang kali tiap periode (pada y = 100 × 1,2¹⁰, naik +10% pada r melonjakkan hasil dari 619,2 ke 730,5 atau +17,97%).",
+    "rubric": [
+     "Menjelaskan perbedaan mekanisme penjumlahan (linear) vs perpangkatan berulang (eksponensial).",
+     "Menyajikan perhitungan atau contoh numerik pembanding pada nilai waktu t tertentu.",
+     "Menghitung atau menunjukkan persen perubahan keluaran kedua model secara benar.",
+     "Menyimpulkan implikasi kehati-hatian dalam menaksir parameter r pada model eksponensial."
+    ]
+   },
+   "e": "Memahami dampak pangkat pada sensitivitas membantu menilai seberapa besar risiko ketidakpastian parameter."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Diagnostik, uji sensitivitas, & revisi model",
+   "q": "Susunlah prosedur lengkap 4 tahap untuk menguji dan merevisi sebuah model matematika yang sudah ada pada kasus stok penjualan es teh di kantin sekolah selama 4 minggu!",
+   "a": {
+    "model_answer": "Tahap 1 (Hitung residual): catat data nyata y dan prediksi ŷ tiap pekan, lalu hitung rᵢ = yᵢ − ŷᵢ. Tahap 2 (Ukur galat & baca pola): hitung MAE dan MAPE serta periksa apakah grafik residual acak di sekitar nol atau berpola/miring satu arah. Tahap 3 (Uji sensitivitas): geser parameter utama (misal efek suhu cuaca atau harga) ±10% untuk melihat seberapa peka kebutuhan stok. Tahap 4 (Revisi & batasi domain): jika galat besar atau berpola, perbaiki bentuk fungsi/parameter serta batasi domain pemakaian dan jadwal evaluasi ulang mingguan.",
+    "rubric": [
+     "Menjelaskan langkah menghitung residual tiap minggu dengan rumus r = y − ŷ.",
+     "Mencakup pengukuran MAE dan/atau MAPE beserta pemeriksaan pola residual (acak vs berpola).",
+     "Menyertakan uji sensitivitas parameter sebesar ±10% pada faktor penentu kantin.",
+     "Menjabarkan keputusan revisi model (bentuk/parameter/domain) dan evaluasi berkala."
+    ]
+   },
+   "e": "Prosedur uji dan revisi melengkapi siklus pemodelan matematika agar model selalu diperbarui berdasarkan bukti."
+  }
+ ]
+}

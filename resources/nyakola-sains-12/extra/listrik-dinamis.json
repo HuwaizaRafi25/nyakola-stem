@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa muatan bisa mengalir di dalam kawat?",
+     "p": [
+      "Ketika baterai atau sumber tegangan searah dihubungkan ke kedua ujung kawat, timbul beda potensial di sepanjang penghantar. Beda potensial itu menciptakan medan listrik yang mendorong elektron bebas berpindah terus-menerus.",
+      "Arus listrik didefinisikan sebagai banyaknya muatan yang melewati satu penampang setiap detik, yaitu I = Q/t. Semakin banyak muatan lewat tiap detik, semakin besar arusnya."
+     ]
+    },
+    {
+     "h": "Mengapa kawat panjang lebih menghambat arus?",
+     "p": [
+      "Elektron yang bergerak di dalam logam berulang kali menumbuk atom-atom kisi kristal. Makin panjang kawat yang ditempuh, makin banyak tumbukan yang terjadi.",
+      "Itulah sebabnya pada rumus R = ρL/A, hambatan berbanding lurus dengan panjang kawat L."
+     ]
+    },
+    {
+     "h": "Mengapa kawat tebal lebih mudah mengalirkan arus?",
+     "p": [
+      "Bayangkan jalan raya: makin lebar jalannya, makin banyak kendaraan yang bisa lewat secara bersamaan. Begitu pula kawat yang luas penampangnya besar memberi ruang lebih lapang bagi aliran elektron.",
+      "Karena itu hambatan berbanding terbalik dengan luas penampang A. Jika diameter kawat digandakan, luasnya naik empat kali sehingga hambatannya turun menjadi seperempat."
+     ]
+    },
+    {
+     "h": "Mengapa arus tidak habis dipakai oleh lampu?",
+     "p": [
+      "Aliran elektron dalam kawat bersifat kekal seperti air dalam pipa tertutup tanpa kebocoran. Elektron yang masuk ke satu ujung kawat lampu sama banyaknya dengan elektron yang keluar dari ujung lainnya.",
+      "Yang berkurang saat melewati lampu adalah energi tiap muatannya (potensial listrik), karena diubah menjadi cahaya dan panas."
+     ]
+    },
+    {
+     "h": "Mengapa hukum Ohm memiliki batas berlaku?",
+     "p": [
+      "Pada suhu yang tetap, perbandingan tegangan dan arus pada penghantar logam bernilai konstan sehingga disebut bersifat ohmik. Namun saat arus terlalu besar, kawat memanas.",
+      "Kenaikan suhu membuat atom kisi bergetar lebih kuat sehingga tumbukan elektron meningkat dan hambatan kawat ikut naik."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Arus DC sebesar 1,2 A mengalir pada lampu senter selama 15 detik. Berapa muatan total yang melewati lampu?",
+     "steps": [
+      "Q = I × t.",
+      "Q = 1,2 A × 15 s.",
+      "Q = 18 C."
+     ],
+     "ans": "18 C"
+    },
+    {
+     "q": "Kawat nikrom (ρ = 1,1 Ω·mm²/m) sepanjang 2 m memiliki luas penampang 0,55 mm². Berapa hambatannya?",
+     "steps": [
+      "R = ρL / A.",
+      "R = (1,1 × 2) / 0,55 = 2,2 / 0,55.",
+      "R = 4 Ω."
+     ],
+     "ans": "4 Ω"
+    },
+    {
+     "q": "Kawat berhambatan 8 Ω dihubungkan ke catu daya DC 10 V. Berapa kuat arus yang mengalir?",
+     "steps": [
+      "I = V / R.",
+      "I = 10 V / 8 Ω.",
+      "I = 1,25 A."
+     ],
+     "ans": "1,25 A"
+    }
+   ],
+   "life": "Di rumah maupun bengkel sekolah, kabel penghantar untuk alat berdaya besar selalu dipilih berpenampang lebih tebal agar hambatannya kecil dan tidak cepat panas. Sebaliknya, filamen lampu pijar lama dan elemen pemanas justru dibuat dari kawat panjang dan tipis berhambatan jenis tinggi supaya energi listrik banyak berubah menjadi panas atau cahaya. Ingat, jangan pernah memotong atau menguji langsung kabel listrik PLN."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa hambatan total rangkaian seri selalu bertambah?",
+     "p": [
+      "Pada rangkaian seri, arus harus melewati seluruh resistor satu per satu dalam satu lintasan tunggal. Hambatan dari komponen pertama ditambah komponen kedua dan seterusnya.",
+      "Hasilnya R_s = R₁ + R₂ + ..., selalu lebih besar daripada hambatan masing-masing komponen."
+     ]
+    },
+    {
+     "h": "Mengapa hambatan total rangkaian paralel justru mengecil?",
+     "p": [
+      "Menambah cabang paralel berarti membuka jalur baru bagi aliran muatan. Arus dari baterai kini memiliki lebih banyak pilihan lintasan sehingga hambatan gabungannya turun.",
+      "Karena 1/R_p = 1/R₁ + 1/R₂ + ..., nilai R_p selalu lebih kecil daripada hambatan cabang terkecil."
+     ]
+    },
+    {
+     "h": "Mengapa arus di tiap simpul selalu seimbang?",
+     "p": [
+      "Muatan listrik tidak dapat menumpuk atau menghilang di tengah sambungan kawat. Semua muatan yang datang ke simpul dalam satu detik harus langsung keluar melalui cabang-cabangnya.",
+      "Aturan ini dirangkum oleh hukum Kirchhoff I (KCL): jumlah arus masuk sama dengan jumlah arus keluar."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah perubahan tegangan dalam satu loop sama dengan nol?",
+     "p": [
+      "Jika sebuah muatan berjalan mengelilingi satu lintasan tertutup hingga kembali ke titik awal, energi per muatannya kembali ke nilai semula.",
+      "Kenaikan tegangan dari sumber baterai tepat dihabiskan oleh penurunan tegangan di seluruh hambatan dalam loop tersebut. Itulah hukum Kirchhoff II (KVL)."
+     ]
+    },
+    {
+     "h": "Mengapa lampu rumah dipasang paralel?",
+     "p": [
+      "Dengan sambungan paralel, tiap lampu menerima tegangan sumber secara penuh sehingga terangnya stabil. Selain itu, satu sakelar bisa memutus satu kamar tanpa memadamkan lampu lain.",
+      "Pada sambungan seri, bila satu lampu putus seluruh lintasan terputus dan tegangan baterai terbagi ke semua lampu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dua resistor 10 Ω dan 15 Ω dirangkai paralel. Berapa hambatan penggantinya?",
+     "steps": [
+      "1/R_p = 1/10 + 1/15 = 3/30 + 2/30 = 5/30.",
+      "R_p = 30 / 5.",
+      "R_p = 6 Ω."
+     ],
+     "ans": "6 Ω"
+    },
+    {
+     "q": "Pada satu simpul cabang, arus masuk 1,6 A dan 0,9 A. Salah satu cabang keluar membawa 1,1 A. Berapa arus pada cabang keluar lainnya?",
+     "steps": [
+      "Total masuk = 1,6 + 0,9 = 2,5 A.",
+      "I_masuk = I_keluar → 2,5 = 1,1 + I₂.",
+      "I₂ = 2,5 − 1,1 = 1,4 A."
+     ],
+     "ans": "1,4 A"
+    },
+    {
+     "q": "Baterai 24 V terhubung seri dengan resistor 3 Ω dan 5 Ω. Berapa tegangan pada resistor 5 Ω?",
+     "steps": [
+      "R_tot = 3 + 5 = 8 Ω.",
+      "I = 24 / 8 = 3 A.",
+      "V₅Ω = 3 × 5 = 15 V."
+     ],
+     "ans": "15 V"
+    }
+   ],
+   "life": "Stopkontak dan lampu di rumah, sekolah, serta warung UMKM dipasang secara paralel agar setiap alat mendapat tegangan kerja yang sama dan dapat dinyalakan terpisah. Sekering atau pemutus arus dipasang seri di dekat sumber utama supaya bisa memutus seluruh aliran ketika terjadi arus berlebih."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa daya listrik bisa ditulis dalam tiga bentuk?",
+     "p": [
+      "Dari definisi daya P = VI dan hukum Ohm V = IR, kita dapat mengganti V menjadi IR untuk memperoleh P = I²R. Kita juga bisa mengganti I menjadi V/R untuk memperoleh P = V²/R.",
+      "Bentuk I²R praktis saat arus yang sama melewati beberapa resistor seri, sedangkan V²/R praktis saat tegangan yang sama bekerja pada cabang paralel."
+     ]
+    },
+    {
+     "h": "Mengapa watt bukan satuan energi?",
+     "p": [
+      "Watt (W) menunjukkan laju pemakaian energi setiap detik (joule per sekon). Untuk mengetahui total energi yang benar-benar terpakai, daya wajib dikalikan lama waktu pemakaian.",
+      "Alat berdaya besar yang dinyalakan sangat singkat bisa memakai energi jauh lebih kecil daripada alat berdaya kecil yang menyala berjam-jam."
+     ]
+    },
+    {
+     "h": "Mengapa tagihan listrik memakai kWh, bukan joule?",
+     "p": [
+      "Satu joule sangat kecil untuk kebutuhan rumah tangga. Lampu 100 W saja menghabiskan 360.000 J dalam satu jam.",
+      "Dengan satuan kilowatt-jam (1 kWh = 1.000 W × 3.600 s = 3,6 juta joule), angka pada meteran rumah menjadi ringkas dan mudah dibaca."
+     ]
+    },
+    {
+     "h": "Mengapa MCB bisa memutus arus meski biaya bulanan rendah?",
+     "p": [
+      "Pemutus arus (MCB) tidak membaca total kWh harian, melainkan besar arus total yang ditarik pada satu saat yang sama.",
+      "Bila beberapa alat berdaya besar dinyalakan serentak selama beberapa detik saja sehingga arusnya melewati batas MCB, sakelar pengaman langsung memutus aliran."
+     ]
+    },
+    {
+     "h": "Mengapa perhitungan PLN nyata lebih rumit daripada model latihan?",
+     "p": [
+      "Model simulasi di kelas memakai beban resistif murni dan tarif tetap. Pada jaringan AC nyata, alat bermotor seperti pompa dan kulkas memiliki faktor daya, rugi kabel, dan golongan tarif berbeda.",
+      "Meski demikian, prinsip dasar P = VI dan W = Pt tetap menjadi pijakan utama untuk memahami penghematan listrik."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Lampu belajar 25 W menyala selama 4 menit. Berapa energi yang digunakan dalam joule?",
+     "steps": [
+      "t = 4 menit = 4 × 60 = 240 s.",
+      "W = P × t = 25 W × 240 s.",
+      "W = 6.000 J."
+     ],
+     "ans": "6.000 J"
+    },
+    {
+     "q": "Kipas angin 60 W menyala 5 jam sehari selama 10 hari. Berapa energi totalnya dalam kWh?",
+     "steps": [
+      "P = 60 W = 0,06 kW.",
+      "Total waktu = 5 × 10 = 50 jam.",
+      "W = 0,06 × 50 = 3 kWh."
+     ],
+     "ans": "3 kWh"
+    },
+    {
+     "q": "Model pemanas DC 12 V memiliki hambatan 6 Ω. Berapa daya yang dilepaskannya?",
+     "steps": [
+      "P = V² / R.",
+      "P = 12² / 6 = 144 / 6.",
+      "P = 24 W."
+     ],
+     "ans": "24 W"
+    }
+   ],
+   "life": "Di banyak rumah, kos pelajar, dan usaha laundri, pengguna sering bergantian menyalakan setrika, penanak nasi, dan pompa air agar MCB tidak turun. Mengganti lampu pijar berdaya besar ke lampu LED berdaya kecil juga menghemat kWh setiap bulan tanpa mengurangi terangnya ruangan."
+  }
+ ]
+}

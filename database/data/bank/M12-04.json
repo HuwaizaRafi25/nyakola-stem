@@ -1,0 +1,1593 @@
+{
+ "module": "M12-04",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep titik kritis dan stasioner",
+   "q": "Pada fungsi polinom, setiap nilai x yang membuat f′(x) = 0 disebut titik stasioner.",
+   "a": "B",
+   "e": "Definisi titik stasioner adalah titik tempat kemiringan garis singgung bernilai nol, yaitu f′(x) = 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep titik kritis dan stasioner",
+   "q": "Apa syarat umum sebuah titik di dalam domain disebut titik kritis?",
+   "o": [
+    [
+     "Turunan pertamanya nol atau tidak terdefinisi",
+     ""
+    ],
+    [
+     "Nilai fungsinya sendiri harus sama dengan nol",
+     "Titik potong sumbu x membuat f(x) = 0, bukan menentukan kemiringan datar atau puncak."
+    ],
+    [
+     "Turunan keduanya wajib bernilai negatif",
+     "Syarat turunan kedua negatif hanya berlaku untuk menguji maksimum lokal setelah titik kritis ditemukan."
+    ],
+    [
+     "Titik tersebut harus berada di ujung kanan selang",
+     "Ujung selang diuji terpisah untuk nilai ekstrem mutlak, bukan definisi titik kritis di dalam domain."
+    ]
+   ],
+   "a": "A",
+   "e": "Titik kritis adalah titik dalam domain saat f′(x) = 0 atau f′(x) tidak terdefinisi."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep titik kritis dan stasioner",
+   "q": "Setiap titik dengan f′(c) = 0 pasti merupakan maksimum lokal atau minimum lokal.",
+   "a": "S",
+   "e": "Tidak selalu. Contohnya f(x) = x³ memiliki f′(0) = 0 tetapi tanda f′ tetap positif di kiri dan kanan, sehingga membentuk titik belok mendatar."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep titik kritis dan stasioner",
+   "q": "Pilih semua pernyataan yang tepat mengenai uji turunan kedua di titik stasioner x₀.",
+   "o": [
+    [
+     "Uji turunan kedua dapat dipakai tanpa memeriksa apakah f′(x₀) = 0.",
+     "Syarat awalnya wajib titik stasioner f′(x₀) = 0; di luar itu nilai f″ hanya menjelaskan kecekungan."
+    ],
+    [
+     "Jika f″(x₀) negatif, grafik melengkung ke bawah sehingga x₀ adalah maksimum lokal.",
+     ""
+    ],
+    [
+     "Jika f″(x₀) bernilai nol, dapat dipastikan x₀ adalah titik belok mendatar.",
+     "Nilai nol berarti uji belum konklusif; contohnya f(x) = x⁴ justru minimum lokal di x = 0."
+    ],
+    [
+     "Jika f″(x₀) positif, grafik melengkung ke atas sehingga x₀ adalah minimum lokal.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Uji turunan kedua hanya menentukan jenis titik stasioner bila f″(x₀) ≠ 0."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Tentukan letak titik stasioner dari fungsi kuadrat f(x) = x² − 10x + 21.",
+   "o": [
+    [
+     "x = −5",
+     "Kesalahan tanda saat memindahkan suku −10 ke ruas kanan dari persamaan 2x − 10 = 0."
+    ],
+    [
+     "x = 5",
+     ""
+    ],
+    [
+     "x = 10",
+     "Angka 10 belum dibagi koefisien 2 dari turunan x² yaitu 2x."
+    ],
+    [
+     "x = 3",
+     "Akar pembuat nol fungsi f(x) = (x − 3)(x − 7) diambil alih-alih akar dari f′(x) = 0."
+    ]
+   ],
+   "a": "B",
+   "e": "f′(x) = 2x − 10 = 0 → 2x = 10 → x = 5."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Fungsi f(x) = −3x² + 18x + 4 mencapai maksimum lokal di x = 3. Hitung nilai maksimum lokal f(3).",
+   "a": {
+    "accepted": [
+     "31"
+    ],
+    "numeric": 31,
+    "tolerance": 0
+   },
+   "e": "f(3) = −3(9) + 18(3) + 4 = −27 + 54 + 4 = 31."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Berapakah nilai minimum lokal dari g(x) = x² + 6x − 5?",
+   "o": [
+    [
+     "−3",
+     "Angka −3 merupakan lokasi absis titik minimum x = −3, belum disubstitusikan ke g(x)."
+    ],
+    [
+     "4",
+     "Suku 6(−3) = −18 tertukar tandanya menjadi positif 18 saat menghitung g(−3)."
+    ],
+    [
+     "−14",
+     ""
+    ],
+    [
+     "−5",
+     "Nilai konstanta g(0) langsung dianggap sebagai nilai terkecil fungsi."
+    ]
+   ],
+   "a": "C",
+   "e": "g′(x) = 2x + 6 = 0 → x = −3. Karena g″(−3) = 2 (positif), minimum lokal g(−3) = 9 − 18 − 5 = −14."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Di nilai x manakah fungsi h(x) = 2x³ − 9x² + 12x + 1 memiliki titik-titik stasioner?",
+   "o": [
+    [
+     "x = −1 dan x = −2",
+     "Tanda akar pemfaktoran 6(x − 1)(x − 2) = 0 terbalik menjadi negatif."
+    ],
+    [
+     "x = 1 dan x = 3",
+     "Suku 12 tidak ikut dibagi 6 dengan benar saat memfaktorkan 6x² − 18x + 12."
+    ],
+    [
+     "x = 0 dan x = 2",
+     "Hanya memfaktorkan x dari dua suku pertama dan melupakan konstanta 12 pada turunannya."
+    ],
+    [
+     "x = 1 dan x = 2",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "h′(x) = 6x² − 18x + 12 = 6(x² − 3x + 2) = 6(x − 1)(x − 2) = 0 → x = 1 dan x = 2."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Dari fungsi h(x) = 2x³ − 9x² + 12x + 1, hitung nilai maksimum lokalnya (yang dicapai pada x = 1).",
+   "a": {
+    "accepted": [
+     "6"
+    ],
+    "numeric": 6,
+    "tolerance": 0
+   },
+   "e": "h″(1) = 12(1) − 18 = −6 (maksimum lokal). Nilai h(1) = 2 − 9 + 12 + 1 = 6."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menentukan titik stasioner dan ekstrem lokal",
+   "q": "Diketahui k(x) = x³ − 12x + 5. Berdasarkan uji turunan kedua di titik stasioner x = 2, sifat titik tersebut adalah...",
+   "o": [
+    [
+     "Minimum lokal bernilai −11",
+     ""
+    ],
+    [
+     "Maksimum lokal bernilai −11",
+     "Karena k″(2) = 6(2) = +12 bertanda positif, kurva membentuk lembah, bukan puncak."
+    ],
+    [
+     "Minimum lokal bernilai 21",
+     "Nilai 21 muncul di x = −2 yang merupakan maksimum lokal, bukan di x = 2."
+    ],
+    [
+     "Titik belok mendatar bernilai −11",
+     "Turunan kedua k″(2) = 12 tidak nol sehingga uji langsung memastikan minimum lokal."
+    ]
+   ],
+   "a": "A",
+   "e": "k′(x) = 3x² − 12 = 0 → x = 2 atau −2. Di x = 2, k″(2) = 12 (positif) dan k(2) = 8 − 24 + 5 = −11."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Nilai ekstrem mutlak pada selang tertutup",
+   "q": "Tentukan maksimum mutlak f(x) = −x² + 8x − 3 pada selang tertutup [0, 6].",
+   "o": [
+    [
+     "9",
+     "Angka 9 berasal dari ujung kanan f(6) tanpa menghitung titik puncak internal x = 4."
+    ],
+    [
+     "13",
+     ""
+    ],
+    [
+     "−3",
+     "Hanya mengecek ujung kiri f(0) = −3 yang justru menjadi minimum mutlak."
+    ],
+    [
+     "4",
+     "Absis titik puncak x = 4 langsung ditulis sebagai nilai fungsi maksimumnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Titik stasioner f′(x) = −2x + 8 = 0 → x = 4 (di dalam [0, 6]). Cek: f(0) = −3, f(4) = 13, f(6) = 9. Maksimum mutlak 13."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Nilai ekstrem mutlak pada selang tertutup",
+   "q": "Hitung nilai minimum mutlak dari f(x) = x² − 6x + 14 pada selang tertutup [1, 6].",
+   "a": {
+    "accepted": [
+     "5"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "f′(x) = 2x − 6 = 0 → x = 3 (masuk selang). Bandingkan: f(1) = 9, f(3) = 5, f(6) = 14. Minimum mutlak 5."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C3",
+   "c": "Nilai ekstrem mutlak pada selang tertutup",
+   "q": "Pilih semua pernyataan yang benar tentang fungsi f(x) = x³ − 3x + 2.",
+   "o": [
+    [
+     "Mempunyai minimum lokal di x = 1 dengan nilai 0.",
+     ""
+    ],
+    [
+     "Mempunyai maksimum lokal di x = −1 dengan nilai 4.",
+     ""
+    ],
+    [
+     "Mempunyai titik belok mendatar di x = 0.",
+     "f′(0) = −3 tidak nol, sehingga x = 0 bukan titik stasioner."
+    ],
+    [
+     "Nilai f″(−1) bernilai positif sehingga membentuk lembah.",
+     "f″(x) = 6x memberi f″(−1) = −6 yang bertanda negatif (puncak)."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "f′(x) = 3x² − 3 = 0 di x = ±1; f″(−1) = −6 (maks, y = 4) dan f″(1) = 6 (min, y = 0)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Dina menilai titik x = −1 pada fungsi f(x) = (x + 1)³ − 4 sebagai minimum lokal karena f′(−1) = 0. Penilaian manakah yang tepat?",
+   "o": [
+    [
+     "Benar; setiap fungsi pangkat tiga pasti memiliki minimum lokal di pusatnya",
+     "Bentuk (x + 1)³ terus naik tanpa lembah lokal di x = −1."
+    ],
+    [
+     "Keliru; seharusnya x = −1 adalah maksimum lokal karena nilai fungsinya negatif −4",
+     "Tanda negatif nilai y hanya menunjukkan posisi di bawah sumbu x, bukan sifat puncak."
+    ],
+    [
+     "Keliru; tanda f′(x) = 3(x + 1)² selalu positif di kiri dan kanan x = −1 sehingga titik belok mendatar",
+     ""
+    ],
+    [
+     "Benar; turunan kedua f″(−1) = 0 menjamin adanya titik lembah",
+     "Turunan kedua nol tidak konklusif, bukan bukti adanya minimum lokal."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena (x + 1)² tak negatif, f′(x) positif baik di kiri maupun kanan x = −1. Jadi (−1, −4) titik belok mendatar."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Tanda turunan pertama suatu fungsi kontinu berubah dari + ke − saat melewati x = −2, lalu dari − ke + saat melewati x = 3. Apa kesimpulannya?",
+   "o": [
+    [
+     "Minimum lokal di x = −2 dan maksimum lokal di x = 3",
+     "Arah naik-ke-turun justru membentuk bukit di x = −2, bukan lembah."
+    ],
+    [
+     "Keduanya merupakan titik belok mendatar",
+     "Titik belok mendatar tidak mengalami perubahan tanda f′ saat melewati titik kritis."
+    ],
+    [
+     "Maksimum lokal terjadi di kedua titik tersebut",
+     "Di x = 3 grafik turun terlebih dulu lalu menanjak, ciri khas lembah."
+    ],
+    [
+     "Maksimum lokal di x = −2 dan minimum lokal di x = 3",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Perubahan + → − menandai puncak lokal, sedangkan perubahan − → + menandai lembah lokal."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Perhatikan f(x) = x³ − 6x² + 9x pada selang tertutup [−1, 4]. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Nilai maksimum mutlaknya 4, tercapai di x = 1 dan juga di x = 4.",
+     ""
+    ],
+    [
+     "Nilai minimum mutlaknya −16, tercapai di ujung kiri x = −1.",
+     ""
+    ],
+    [
+     "Ujung selang tidak perlu diperiksa karena semua titik kritis berada di dalam [−1, 4].",
+     "Justru minimum mutlak −16 ditemukan pada ujung kiri x = −1."
+    ],
+    [
+     "Titik kritis x = 3 adalah minimum mutlak pada selang [−1, 4].",
+     "Di x = 3 nilainya 0, masih jauh di atas nilai ujung kiri f(−1) = −16."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "f′(x) = 3(x − 1)(x − 3). Evaluasi: f(−1) = −16, f(1) = 4, f(3) = 0, f(4) = 4."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Fungsi f(x) = x³ + px² − 9x + 2 memiliki titik stasioner di x = 1. Tentukan nilai konstanta p.",
+   "a": {
+    "accepted": [
+     "3"
+    ],
+    "numeric": 3,
+    "tolerance": 0
+   },
+   "e": "f′(x) = 3x² + 2px − 9. Masukkan x = 1: 3 + 2p − 9 = 0 → 2p = 6 → p = 3."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Meskipun f″(0) = 0 pada fungsi f(x) = −x⁴, titik x = 0 tetap merupakan maksimum lokal.",
+   "a": "B",
+   "e": "f′(x) = −4x³ bernilai positif di kiri nol dan negatif di kanan nol, sehingga grafik naik ke (0, 0) lalu turun: tetap maksimum lokal."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Grafik ketinggian jalan desa berbukit h(x) memiliki puncak lokal di x = 200 m dan lembah lokal di x = 500 m. Pilih semua pernyataan yang masuk akal.",
+   "o": [
+    [
+     "Antara x = 200 m dan x = 500 m, kemiringan jalan cenderung bernilai negatif (menurun).",
+     ""
+    ],
+    [
+     "Kemiringan jalan h′(x) bernilai nol tepat di x = 200 m dan x = 500 m.",
+     ""
+    ],
+    [
+     "Ketinggian jalan di x = 200 m pasti menjadi titik tertinggi di seluruh rute 0 m sampai 1.000 m.",
+     "Ujung rute x = 1.000 m atau bukit lain masih bisa lebih tinggi daripada puncak lokal tersebut."
+    ],
+    [
+     "Di titik x = 500 m, nilai turunan kedua h″(500) wajib negatif.",
+     "Lembah lokal mempunyai kelengkungan ke atas sehingga h″ bernilai positif atau nol."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Maksimum lokal hanya tertinggi di sekitarnya, sementara minimum lokal memiliki f′ berubah dari negatif ke positif."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Seorang analis ingin fungsi f(x) = ax³ − 12x (a positif) memiliki titik stasioner tepat di x = 2. Berapa nilai a yang memenuhi?",
+   "o": [
+    [
+     "a = 1",
+     ""
+    ],
+    [
+     "a = 2",
+     "Jika a = 2, maka f′(2) = 6(4) − 12 = 12, belum bernilai nol."
+    ],
+    [
+     "a = 3",
+     "Jika a = 3, maka f′(x) = 9x² − 12 memberi akar x = ±2/√3, bukan x = 2."
+    ],
+    [
+     "a = 4",
+     "Nilai 12 dibagi 3 tanpa mengalikan kuadrat x = 2 terlebih dulu."
+    ]
+   ],
+   "a": "A",
+   "e": "f′(x) = 3ax² − 12. Dari f′(2) = 0 diperoleh 3a(4) − 12 = 0 → 12a = 12 → a = 1."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Dari empat fungsi polinom berikut, manakah yang tepat mempunyai satu minimum lokal di x = 2 dan tidak punya titik belok mendatar?",
+   "o": [
+    [
+     "f(x) = −x² + 4x − 1",
+     "Uji turunan kedua f″(2) = −2 negatif sehingga di x = 2 terbentuk puncak, bukan lembah."
+    ],
+    [
+     "f(x) = x² − 4x + 5",
+     ""
+    ],
+    [
+     "f(x) = (x − 2)³ + 5",
+     "Tanda turunan pertamanya 3(x − 2)² tidak berganti, jadi x = 2 adalah titik belok mendatar."
+    ],
+    [
+     "f(x) = x³ − 6x² + 12x",
+     "Bentuknya sama dengan (x − 2)³ + 8 yang hanya mempunyai titik belok mendatar di x = 2."
+    ]
+   ],
+   "a": "B",
+   "e": "f(x) = x² − 4x + 5 memberi f′(2) = 0 dan f″(2) = +2 (positif), tepat satu minimum lokal di x = 2."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Jelaskan perbedaan antara maksimum lokal dan maksimum mutlak memakai ilustrasi catatan suhu harian ruang kelas sekolah dari pukul 06.00 hingga 16.00.",
+   "a": {
+    "model_answer": "Maksimum lokal adalah puncak sementara pada jam tertentu yang lebih panas dibanding beberapa menit sebelum dan sesudahnya (misalnya pukul 10.30 sebelum mendung turun). Maksimum mutlak adalah suhu paling tinggi sepanjang seluruh jam pengamatan 06.00–16.00, yang bisa terjadi di puncak lokal maupun di ujung selang pengamatan (misalnya pukul 14.00 atau tepat pukul 16.00 bila ruang terus memanas).",
+    "rubric": [
+     "Menjelaskan bahwa maksimum lokal hanya dibanding titik di sekitarnya.",
+     "Menjelaskan bahwa maksimum mutlak mencakup nilai tertinggi pada seluruh selang pengamatan.",
+     "Menyebutkan bahwa maksimum mutlak juga dapat berada di ujung selang waktu.",
+     "Memberikan ilustrasi konteks suhu ruang kelas yang runtut dan masuk akal."
+    ]
+   },
+   "e": "Pembedaan sifat lokal vs mutlak sangat penting ketika rentang waktu atau bahan dibatasi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Diberikan fungsi f(x) = x³ − 3x² − 9x + 15 pada selang tertutup [−2, 4]. Tentukan semua titik stasioner, uji jenis tiap titik, lalu cari maksimum dan minimum mutlaknya.",
+   "a": {
+    "model_answer": "f′(x) = 3x² − 6x − 9 = 3(x − 3)(x + 1) = 0, sehingga titik stasionernya x = −1 dan x = 3 (keduanya di dalam [−2, 4]). Uji turunan kedua: f″(x) = 6x − 6; f″(−1) = −12 (maksimum lokal), f″(3) = +12 (minimum lokal). Bandingkan semua titik kandidat: f(−2) = −8 − 12 + 18 + 15 = 13; f(−1) = −1 − 3 + 9 + 15 = 20; f(3) = 27 − 27 − 27 + 15 = −12; f(4) = 64 − 48 − 36 + 15 = −5. Jadi maksimum mutlak 20 (di x = −1) dan minimum mutlak −12 (di x = 3).",
+    "rubric": [
+     "Menurunkan f′(x) dengan benar dan menemukan x = −1 serta x = 3.",
+     "Menguji jenis kedua titik memakai f″(x) atau perubahan tanda f′ dengan tepat.",
+     "Menghitung keempat nilai kandidat termasuk ujung selang f(−2) = 13 dan f(4) = −5.",
+     "Menyimpulkan maksimum mutlak 20 di x = −1 dan minimum mutlak −12 di x = 3."
+    ]
+   },
+   "e": "Pada selang tertutup, selalu bandingkan seluruh titik kritis internal dan kedua ujung selang."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis tanda, audit, dan perancangan kurva",
+   "q": "Rancang sebuah fungsi kuadrat h(x) untuk lengkungan gapura desa yang menyentuh tanah di x = 0 m dan x = 6 m serta memiliki puncak setinggi 4 m tepat di tengahnya (x = 3 m). Buktikan dengan turunan bahwa x = 3 m adalah maksimum lokal.",
+   "a": {
+    "model_answer": "Karena akar berada di x = 0 dan x = 6, tulis h(x) = ax(x − 6). Masukkan titik puncak (3, 4): 4 = a(3)(−3) = −9a → a = −4/9. Jadi h(x) = −(4/9)x² + (8/3)x dengan domain 0 sampai 6 m. Turunan pertama h′(x) = −(8/9)x + 8/3 = 0 memberi x = 3 m. Turunan kedua h″(x) = −8/9 (negatif), membuktikan x = 3 m adalah maksimum lokal dengan tinggi 4 m.",
+    "rubric": [
+     "Menyusun bentuk fungsi kuadrat dengan akar x = 0 dan x = 6 (atau bentuk titik puncak).",
+     "Menentukan koefisien pembuka a = −4/9 secara tepat dari titik (3, 4).",
+     "Menghitung h′(x) = 0 untuk mendapatkan titik stasioner x = 3 m.",
+     "Membuktikan puncak sebagai maksimum lokal memakai h″(3) negatif atau perubahan tanda h′."
+    ]
+   },
+   "e": "Perancangan fungsi dari syarat geometri menghubungkan aljabar kuadrat dengan uji optimasi."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep perumusan dan domain fisik",
+   "q": "Dalam perumusan optimasi, persamaan kendala dipakai untuk melakukan eliminasi variabel agar fungsi sasaran hanya memuat satu peubah.",
+   "a": "B",
+   "e": "Mengganti salah satu peubah lewat persamaan kendala memungkinkan kita menurunkan fungsi sasaran terhadap satu variabel."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep perumusan dan domain fisik",
+   "q": "Mengapa kita wajib menentukan domain fisik sebelum mencari titik optimum pada soal kemasan kotak atau kebun?",
+   "o": [
+    [
+     "Supaya nilai turunan keduanya selalu berubah menjadi positif",
+     "Domain fisik membatasi rentang variabel nyata, bukan mengubah tanda turunan kedua."
+    ],
+    [
+     "Agar semua nilai konstanta dalam rumus otomatis hilang",
+     "Konstanta seperti sisi lembaran karton tetap ada sebagai bagian dari kendala."
+    ],
+    [
+     "Agar ukuran yang dipilih tetap positif dan masuk akal",
+     ""
+    ],
+    [
+     "Supaya persamaan tidak perlu diturunkan lagi",
+     "Turunan pertama tetap diperlukan di dalam domain fisik untuk mencari titik stasioner."
+    ]
+   ],
+   "a": "C",
+   "e": "Domain fisik menyaring akar aljabar yang tidak realistis (seperti panjang alas nol atau negatif)."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep perumusan dan domain fisik",
+   "q": "Setiap akar yang keluar dari persamaan V′(x) = 0 selalu boleh dipilih sebagai ukuran potongan sudut kotak terbuka.",
+   "a": "S",
+   "e": "Akar V′(x) = 0 bisa berada di ujung atau luar domain fisik, misalnya x = S/2 yang membuat lebar alas menjadi nol."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep perumusan dan domain fisik",
+   "q": "Pilih semua langkah yang tepat ketika merumuskan masalah optimasi kontekstual.",
+   "o": [
+    [
+     "Langsung memilih bilangan terbesar di luar domain agar hasilnya tinggi.",
+     "Nilai di luar domain melanggar kendala nyata seperti stok kawat atau ukuran karton."
+    ],
+    [
+     "Menentukan besaran yang hendak dioptimalkan sebagai fungsi sasaran.",
+     ""
+    ],
+    [
+     "Menuliskan batasan bahan atau keliling sebagai persamaan kendala.",
+     ""
+    ],
+    [
+     "Mengabaikan satuan panjang dan luas selama proses eliminasi.",
+     "Satuan yang tidak seragam seperti cm dan m dapat merusak hasil perhitungan volume atau biaya."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Langkah baku optimasi: variabel, fungsi sasaran, kendala, eliminasi, domain fisik, lalu uji turunan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Seutas kawat sepanjang 40 m dipakai membuat persegi panjang dengan panjang p dan lebar x. Fungsi luas L(x) setelah eliminasi p adalah...",
+   "o": [
+    [
+     "L(x) = x(40 − x)",
+     "Keliling penuh 40 m adalah 2p + 2x, sehingga p = 20 − x, bukan 40 − x."
+    ],
+    [
+     "L(x) = 2x(20 − x)",
+     "Rumus luas persegi panjang adalah p × x, tidak perlu dikalikan faktor 2 di depan."
+    ],
+    [
+     "L(x) = x(20 − 2x)",
+     "Persamaan p + 2x = 20 hanya dipakai bila tiga sisi yang dipagari, padahal di sini penuh empat sisi."
+    ],
+    [
+     "L(x) = x(20 − x)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Dari 2(p + x) = 40 m diperoleh p = 20 − x. Maka L(x) = x(20 − x)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Dua bilangan tak negatif berjumlah 24. Hitung hasil kali maksimum kedua bilangan tersebut.",
+   "a": {
+    "accepted": [
+     "144"
+    ],
+    "numeric": 144,
+    "tolerance": 0
+   },
+   "e": "P(x) = x(24 − x) = 24x − x². P′(x) = 24 − 2x = 0 → x = 12. Hasil kali maksimum 12 × 12 = 144."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Lembaran karton persegi 30 cm × 30 cm dipotong keempat sudutnya sebesar x cm untuk dibuat kotak terbuka. Volume maksimum kotak adalah...",
+   "o": [
+    [
+     "2.000 cm³",
+     ""
+    ],
+    [
+     "1.800 cm³",
+     "Dipakai potongan sudut x = 3 cm sehingga 3 × 24² = 1.728 cm³ (dibulatkan keliru), bukan titik optimum x = 5 cm."
+    ],
+    [
+     "3.200 cm³",
+     "Hanya satu sisi karton yang dikurangi 2x atau mengambil lebar alas 25 cm alih-alih 20 cm."
+    ],
+    [
+     "4.500 cm³",
+     "Mengabaikan penyusutan alas sehingga menghitung 5 cm × 30 cm × 30 cm."
+    ]
+   ],
+   "a": "A",
+   "e": "Titik optimum V′(x) = 0 terjadi di x = 30/6 = 5 cm. Alas 20 cm × 20 cm, tinggi 5 cm → V = 5 × 400 = 2.000 cm³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Tersedia 100 m pagar untuk memagari kebun persegi panjang 3 sisi (satu sisi menempel tebing). Luas maksimum kebun itu adalah...",
+   "o": [
+    [
+     "625 m²",
+     "Kawat 100 m dibagi empat sama rata menjadi persegi 25 m × 25 m tanpa memanfaatkan tebing."
+    ],
+    [
+     "1.250 m²",
+     ""
+    ],
+    [
+     "1.000 m²",
+     "Memilih ukuran 20 m × 50 m yang masih menghabiskan 90 m kawat sehingga menyisakan 10 m."
+    ],
+    [
+     "2.500 m²",
+     "Sisi panjang 50 m dikalikan 50 m, padahal tiga sisi sepanjang 50 m butuh 150 m kawat."
+    ]
+   ],
+   "a": "B",
+   "e": "p + 2l = 100 → L(l) = 100l − 2l². L′(l) = 100 − 4l = 0 → l = 25 m, p = 50 m, L = 1.250 m²."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Seutas kawat sepanjang 48 cm dibentuk menjadi bingkai persegi panjang. Berapa luas maksimum bingkai tersebut (dalam cm²)?",
+   "a": {
+    "accepted": [
+     "144",
+     "144 cm²"
+    ],
+    "numeric": 144,
+    "tolerance": 0
+   },
+   "e": "p + l = 24 cm. Luas terbesar saat persegi 12 cm × 12 cm: L = 144 cm²."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Biaya cetak x spanduk koperasi adalah B(x) = 2x² − 32x + 200 (dalam ribu rupiah). Berapa biaya minimum yang dapat dicapai?",
+   "o": [
+    [
+     "Rp200.000",
+     "Biaya 200 adalah biaya tetap saat x = 0, belum mengecek titik minimum x = 8."
+    ],
+    [
+     "Rp8.000",
+     "Nilai x = 8 merupakan jumlah spanduk optimum, bukan besar biayanya."
+    ],
+    [
+     "Rp72.000",
+     ""
+    ],
+    [
+     "Rp128.000",
+     "Hanya menghitung 2(8)² = 128 tanpa memasukkan −32(8) + 200."
+    ]
+   ],
+   "a": "C",
+   "e": "B′(x) = 4x − 32 = 0 → x = 8 spanduk. B(8) = 2(64) − 256 + 200 = 72 (Rp72.000)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Karton persegi panjang 16 cm × 24 cm dipotong sudut x cm × x cm untuk dilipat menjadi kotak terbuka. Domain fisik nilai x adalah...",
+   "o": [
+    [
+     "Antara 0 cm dan 12 cm",
+     "Memotong x = 10 cm sudah menghabiskan sisi terpendek 16 cm karena 16 − 20 bernilai negatif."
+    ],
+    [
+     "Antara 0 cm dan 16 cm",
+     "Potongan sudut memakan kedua ujung sisi, jadi batas atasnya setengah sisi terpendek, bukan sisi penuh."
+    ],
+    [
+     "Antara 0 cm dan 24 cm",
+     "Memakai sisi terpanjang penuh sebagai batas membuat kedua sisi kotak menjadi negatif."
+    ],
+    [
+     "Antara 0 cm dan 8 cm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Batas domain ditentukan oleh sisi terpendek: 16 − 2x positif → x kurang dari 8 cm. Jadi 0 sampai 8 cm."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Pendapatan panitia pentas seni dimodelkan R(p) = −2p² + 40p (puluh ribu rupiah), dengan p harga tiket dalam ribu rupiah. Hitung nilai p agar pendapatan maksimum.",
+   "a": {
+    "accepted": [
+     "10",
+     "10 ribu"
+    ],
+    "numeric": 10,
+    "tolerance": 0
+   },
+   "e": "R′(p) = −4p + 40 = 0 → p = 10 (ribu rupiah)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menyelesaikan model kemasan, pagar, dan biaya",
+   "q": "Pilih semua pernyataan yang tepat mengenai kotak terbuka dari karton persegi 24 cm × 24 cm dengan potongan sudut x cm.",
+   "o": [
+    [
+     "Domain fisiknya berada di antara 0 cm dan 12 cm.",
+     ""
+    ],
+    [
+     "Volume maksimum dicapai pada potongan sudut x = 4 cm.",
+     ""
+    ],
+    [
+     "Pada x = 4 cm, panjang sisi alas kotak menjadi 20 cm.",
+     "Sisi alas berkurang dari dua sisi: 24 − 2(4) = 16 cm, bukan 20 cm."
+    ],
+    [
+     "Volume maksimum kotak tersebut adalah 1.280 cm³.",
+     "V(4) = 4 × 16² = 4 × 256 = 1.024 cm³, bukan 1.280 cm³."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Pada S = 24 cm, titik optimum x = 24/6 = 4 cm, alas 16 × 16 cm, V = 1.024 cm³."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Siti menghitung V′(x) = 0 untuk karton 24 cm × 24 cm lalu memperoleh x = 4 cm dan x = 12 cm. Ia memilih x = 12 cm karena angkanya lebih besar. Kesalahan apa yang dilakukan Siti?",
+   "o": [
+    [
+     "Potongan x = 12 cm menghabiskan lebar alas sehingga volumenya 0",
+     ""
+    ],
+    [
+     "Seharusnya ia mengalikan 4 dan 12 sehingga memakai potongan 48 cm",
+     "Potongan 48 cm jauh melebihi ukuran lembaran karton 24 cm."
+    ],
+    [
+     "Akar x = 12 cm berasal dari kesalahan menurunkan suku kuadrat",
+     "Faktoring 12(x − 4)(x − 12) = 0 memang sah secara aljabar."
+    ],
+    [
+     "Ia lupa mengubah ukuran karton dari sentimeter menjadi meter",
+     "Konsistensi satuan cm sudah benar; masalahnya terletak pada uji domain fisik."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada x = 12 cm, alas 24 − 2(12) = 0 cm sehingga tidak ada ruang volume yang tersisa."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Sebuah kotak terbuka beralas persegi dirancang bervolume tetap 108 cm³. Luas permukaan bahannya L(s) = s² + 432/s. Panjang sisi alas s paling hemat bahan adalah...",
+   "o": [
+    [
+     "3 cm",
+     "Jika s = 3 cm, tinggi 12 cm dan luas bahan 9 + 144 = 153 cm², lebih boros dari sisi 6 cm."
+    ],
+    [
+     "6 cm",
+     ""
+    ],
+    [
+     "9 cm",
+     "Pada s = 9 cm, luas bahan 81 + 48 = 129 cm², melebihi titik minimum."
+    ],
+    [
+     "12 cm",
+     "Alas terlalu lebar menghasilkan luas bahan 144 + 36 = 180 cm²."
+    ]
+   ],
+   "a": "B",
+   "e": "L′(s) = 2s − 432/s² = 0 → 2s³ = 432 → s³ = 216 → s = 6 cm (tinggi 3 cm, luas minimum 108 cm²)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Pendapatan harian sebuah UMKM roti mengikuti R(x) = 60x − 3x² (dalam puluh ribu rupiah) dengan kapasitas oven 0 sampai 15 lusin. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Pendapatan maksimum tercapai pada x = 10 lusin.",
+     ""
+    ],
+    [
+     "Semakin banyak roti diproduksi, pendapatan selalu terus meningkat tanpa batas.",
+     "Setelah melewati x = 10 lusin, suku −3x² menarik grafik pendapatan turun."
+    ],
+    [
+     "Nilai pendapatan maksimumnya sebesar 600 (Rp6.000.000).",
+     "R(10) = 60(10) − 3(100) = 600 − 300 = 300 (Rp3.000.000)."
+    ],
+    [
+     "Jika memproduksi tepat pada batas penuh 15 lusin, pendapatan justru turun menjadi 225 (Rp2.250.000).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "R′(x) = 60 − 6x = 0 → x = 10 lusin dengan R(10) = 300; pada ujung R(15) = 225."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Peternak ikan memiliki 120 m kawat untuk membuat dua petak kolam berdampingan (total 2 sisi panjang p dan 3 sekat lebar l, jadi 2p + 3l = 120). Hitung luas total maksimum kedua kolam (dalam m²).",
+   "a": {
+    "accepted": [
+     "600",
+     "600 m²"
+    ],
+    "numeric": 600,
+    "tolerance": 0
+   },
+   "e": "p = 60 − 1,5l → L(l) = 60l − 1,5l². L′(l) = 60 − 3l = 0 → l = 20 m, p = 30 m. Luas total 20 × 30 = 600 m²."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Jika panjang kawat untuk membuat kandang persegi penuh digandakan dari 40 m menjadi 80 m, maka luas maksimumnya hanya menjadi dua kali lipat.",
+   "a": "S",
+   "e": "Sisi persegi naik dari 10 m ke 20 m sehingga luasnya melonjak empat kali lipat, dari 100 m² menjadi 400 m²."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Pilih semua keterbatasan nyata dari model matematika kotak terbuka V(x) = x(S − 2x)² di bengkel kemasan koperasi.",
+   "o": [
+    [
+     "Hasil x = S/6 berlaku sama meskipun ada syarat tutup tambahan.",
+     "Menambahkan tutup mengubah rumus luas permukaan dan titik optimumnya."
+    ],
+    [
+     "Ukuran potongan gunting di lapangan biasanya dibulatkan ke milimeter atau sentimeter terdekat.",
+     ""
+    ],
+    [
+     "Ketebalan karton dan lebar tekukan lem tidak diperhitungkan dalam rumus.",
+     ""
+    ],
+    [
+     "Rumus V(x) tetap tidak berubah meskipun bentuk lembaran diubah menjadi lingkaran.",
+     "Alas lingkaran akan mengubah fungsi volume menjadi tabung, bukan balok."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Model ideal selalu menyederhanakan ketebalan bahan, sisa potong, dan syarat bentuk kemasan nyata."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Seorang desainer kemasan harus membuat wadah terbuka beralas persegi bervolume tepat 256 cm³. Dari pilihan sisi alas s berikut, manakah yang memakai karton paling sedikit (L(s) = s² + 1.024/s)?",
+   "o": [
+    [
+     "s = 4 cm",
+     "Pada s = 4 cm, tinggi menjadi 16 cm dan luas bahan mencapai 16 + 256 = 272 cm²."
+    ],
+    [
+     "s = 16 cm",
+     "Pada s = 16 cm, luas permukaan 256 + 64 = 320 cm², jauh di atas kebutuhan minimum."
+    ],
+    [
+     "s = 8 cm",
+     ""
+    ],
+    [
+     "s = 6 cm",
+     "Pada s = 6 cm, luas bahan sekitar 36 + 170,7 = 206,7 cm², belum mencapai minimum."
+    ]
+   ],
+   "a": "C",
+   "e": "L′(s) = 2s − 1.024/s² = 0 → s³ = 512 → s = 8 cm (tinggi 4 cm, luas minimum 64 + 128 = 192 cm²)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Kawat sepanjang 24 cm dipotong menjadi dua bagian untuk membentuk dua bangun persegi bersisi a cm dan b cm (a + b = 6). Berapakah jumlah luas minimum kedua persegi itu?",
+   "o": [
+    [
+     "36 cm²",
+     "Nilai 36 cm² terjadi saat salah satu persegi nol (0 dan 6), yaitu titik maksimum, bukan minimum."
+    ],
+    [
+     "20 cm²",
+     "Pasangan a = 2 cm dan b = 4 cm memberi 4 + 16 = 20 cm², masih dapat diperkecil."
+    ],
+    [
+     "12 cm²",
+     "Tidak ada pembagian kawat 24 cm menjadi dua persegi yang jumlah luasnya sekecil 12 cm²."
+    ],
+    [
+     "18 cm²",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "J(a) = a² + (6 − a)² = 2a² − 12a + 36. J′(a) = 4a − 12 = 0 → a = 3 cm, b = 3 cm. Jumlah luas minimum 9 + 9 = 18 cm²."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Sebuah kebun sekolah dipagari 60 m kawat di tiga sisi (satu sisi menempel tembok). Tanpa syarat lain, optimum terjadi di lebar l = 15 m. Bagaimana jika lahan hanya memperbolehkan lebar antara 5 m sampai 12 m?",
+   "a": {
+    "model_answer": "Kendala p + 2l = 60 memberi L(l) = 60l − 2l² pada domain terbatas baru [5, 12]. Titik stasioner l = 15 m berada di luar domain ini sehingga tidak boleh dipilih. Untuk l kurang dari 15 m, turunan L′(l) = 60 − 4l selalu positif (luas terus membesar seiring bertambahnya l). Jadi kita uji ujung selang: l = 5 m memberi p = 50 m (L = 250 m²), dan l = 12 m memberi p = 36 m (L = 432 m²). Solusi terbaik bergeser ke l = 12 m, p = 36 m, luas 432 m².",
+    "rubric": [
+     "Menyadari bahwa l = 15 m berada di luar domain baru [5, 12].",
+     "Menunjukkan tanda L′(l) positif pada seluruh selang [5, 12].",
+     "Menghitung luas kedua ujung domain (250 m² dan 432 m²).",
+     "Menyimpulkan ukuran terbaik l = 12 m dan p = 36 m dengan luas 432 m²."
+    ]
+   },
+   "e": "Saat titik stasioner terhalang batas baru, nilai ekstrem mutlak berpindah ke salah satu ujung domain."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Lembaran karton persegi panjang berukuran 16 cm × 10 cm dipotong keempat sudutnya sebesar x cm × x cm lalu dilipat menjadi kotak terbuka. Tentukan domain fisik, rumus volume V(x), potongan sudut optimum, dan volume maksimumnya.",
+   "a": {
+    "model_answer": "Domain fisik ditentukan sisi terpendek: 10 − 2x positif sehingga x berada antara 0 cm dan 5 cm. Volume V(x) = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x. Turunan pertama V′(x) = 12x² − 104x + 160 = 4(3x² − 26x + 40) = 4(3x − 20)(x − 2) = 0. Akarnya x = 2 cm dan x = 20/3 ≈ 6,67 cm. Hanya x = 2 cm yang sah di dalam domain. Cek V″(2) = 24(2) − 104 = −56 (maksimum). Volume maksimum V(2) = 2 × 12 × 6 = 144 cm³.",
+    "rubric": [
+     "Menetapkan domain fisik 0 sampai 5 cm dari sisi terpendek 10 cm.",
+     "Menyusun V(x) = 4x³ − 52x² + 160x secara tepat.",
+     "Menemukan akar V′(x) = 0 dan menyaring hanya x = 2 cm yang sah.",
+     "Menghitung volume maksimum tepat 144 cm³ serta memverifikasi sifat maksimumnya."
+    ]
+   },
+   "e": "Contoh karton persegi panjang memperlihatkan mengapa penyaringan domain selalu wajib dilakukan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Audit, perancangan, dan batas model optimasi",
+   "q": "Susunlah satu rancangan masalah optimasi satu variabel bertema kantin sekolah (misalnya harga paket nasi atau ukuran nampan). Sertakan variabel, fungsi sasaran, kendala, domain fisik, hitungan titik optimum, dan satu saran nyata.",
+   "a": {
+    "model_answer": "Contoh jawaban: Kantin sekolah menjual paket nasi sehat. Pada harga x ribu rupiah per paket, jumlah pembeli harian diperkirakan n(x) = 100 − 5x. Domain fisik x antara 0 dan 20 (ribu rupiah). Fungsi pendapatan R(x) = x(100 − 5x) = 100x − 5x². Turunan pertama R′(x) = 100 − 10x = 0 memberi x = 10 (Rp10.000/paket). Karena R″(10) = −10 (negatif), ini maksimum dengan n(10) = 50 paket dan pendapatan R(10) = Rp500.000/hari. Saran: lakukan uji pasar dulu karena rumus pembeli linear hanyalah perkiraan.",
+    "rubric": [
+     "Menetapkan variabel dan konteks kantin sekolah secara jelas.",
+     "Menuliskan fungsi sasaran dan kendala/domain fisik yang konsisten.",
+     "Menghitung turunan pertama dan memperoleh nilai optimum yang benar secara aljabar.",
+     "Menyertakan saran praktis atau catatan keterbatasan model bagi pengelola kantin."
+    ]
+   },
+   "e": "Kemampuan merumuskan model sendiri adalah inti penerapan optimasi di kehidupan nyata."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konsep daerah layak dan titik pojok",
+   "q": "Pada daerah layak terbatas berbentuk poligon, fungsi objektif linear selalu mencapai nilai maksimum maupun minimum di titik pojoknya.",
+   "a": "B",
+   "e": "Teorema titik pojok menyatakan bahwa nilai ekstrem fungsi linear pada poligon tertutup terbatas selalu berada di salah satu sudutnya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konsep daerah layak dan titik pojok",
+   "q": "Apa arti istilah daerah layak dalam penyelesaian masalah program linear?",
+   "o": [
+    [
+     "Himpunan pasangan (x, y) yang memenuhi semua kendala",
+     ""
+    ],
+    [
+     "Titik potong antara sumbu x dan garis fungsi laba saja",
+     "Sumbu x hanya salah satu pembatas dan belum memperhitungkan kendala bahan lain."
+    ],
+    [
+     "Seluruh bagian bidang koordinat di kuadran pertama tanpa batas",
+     "Kuadran pertama saja belum memotong area yang melanggar keterbatasan bahan atau jam kerja."
+    ],
+    [
+     "Ruas garis yang menunjukkan keuntungan paling tinggi saja",
+     "Itu hanyalah satu posisi garis selidik, bukan himpunan semua kombinasi produksi yang sah."
+    ]
+   ],
+   "a": "A",
+   "e": "Daerah layak adalah area irisan dari seluruh pertidaksamaan kendala termasuk syarat tak negatif."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konsep daerah layak dan titik pojok",
+   "q": "Titik di luar daerah layak tetap sah dijadikan rencana produksi selama nilai fungsi labanya paling besar.",
+   "a": "S",
+   "e": "Titik di luar daerah layak melanggar setidaknya satu keterbatasan bahan atau waktu sehingga mustahil dikerjakan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konsep daerah layak dan titik pojok",
+   "q": "Pilih semua komponen utama yang wajib ada dalam sebuah model program linear.",
+   "o": [
+    [
+     "Persamaan turunan kedua Z″(x) untuk menguji kecekungan garis lurus.",
+     "Fungsi objektif linear berbentuk bidang datar sehingga tidak diuji dengan turunan kedua."
+    ],
+    [
+     "Variabel keputusan tak negatif seperti x ≥ 0 dan y ≥ 0.",
+     ""
+    ],
+    [
+     "Kumpulan kendala berbentuk fungsi pangkat tiga agar daerah melengkung.",
+     "Dalam program linear, seluruh kendala harus berbentuk pertidaksamaan linear."
+    ],
+    [
+     "Fungsi objektif linear Z = ax + by yang hendak dimaksimalkan atau diminimalkan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Model program linear terdiri dari variabel keputusan, kendala linear, dan fungsi objektif linear."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Pengrajin desa membuat x keranjang kecil dan y keranjang besar. Anyaman kecil butuh 3 jam, besar butuh 2 jam, dan tersedia 48 jam kerja per minggu. Kendala waktunya adalah...",
+   "o": [
+    [
+     "2x + 3y ≤ 48",
+     "Durasi kerja keranjang kecil (3 jam) dan besar (2 jam) tertukar posisinya."
+    ],
+    [
+     "3x + 2y ≤ 48",
+     ""
+    ],
+    [
+     "3x + 2y ≥ 48",
+     "Batas waktu tersedia berarti total jam kerja paling banyak 48 jam, bukan paling sedikit."
+    ],
+    [
+     "5(x + y) ≤ 48",
+     "Kedua durasi tidak boleh dijumlahkan jadi 5 untuk mengalikan jumlah masing-masing keranjang."
+    ]
+   ],
+   "a": "B",
+   "e": "Total jam kerja adalah 3x + 2y jam yang tidak boleh melewati 48 jam: 3x + 2y ≤ 48."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Hitung nilai fungsi objektif Z = 6x + 5y di titik pojok (4, 7).",
+   "a": {
+    "accepted": [
+     "59"
+    ],
+    "numeric": 59,
+    "tolerance": 0
+   },
+   "e": "Z(4, 7) = 6(4) + 5(7) = 24 + 35 = 59."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Titik pojok daerah layak adalah (0, 0), (6, 0), (3, 4), dan (0, 5). Nilai maksimum Z = 3x + 4y adalah...",
+   "o": [
+    [
+     "20",
+     "Nilai 20 berasal dari titik (0, 5), masih lebih rendah daripada titik potong (3, 4)."
+    ],
+    [
+     "18",
+     "Nilai 18 diperoleh pada titik (6, 0) yang tidak memaksimalkan variabel y."
+    ],
+    [
+     "25",
+     ""
+    ],
+    [
+     "38",
+     "Menggabungkan nilai terbesar sumbu (6, 5) yang jelas berada di luar poligon layak."
+    ]
+   ],
+   "a": "C",
+   "e": "Uji semua titik pojok: (0,0)→0, (6,0)→18, (3,4)→9+16=25, (0,5)→20. Nilai maksimum 25."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Tentukan titik potong garis batas kendala x + y = 9 dan x + 2y = 14.",
+   "o": [
+    [
+     "(5, 4)",
+     "Koordinat x = 4 dan y = 5 tertukar ketika ditulis sebagai pasangan berurutan."
+    ],
+    [
+     "(6, 3)",
+     "Memenuhi x + y = 9 tetapi pada garis kedua memberi 6 + 6 = 12, bukan 14."
+    ],
+    [
+     "(2, 7)",
+     "Pada persamaan kedua menghasilkan 2 + 14 = 16 sehingga meleset dari 14."
+    ],
+    [
+     "(4, 5)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Kurangkan x + y = 9 dari x + 2y = 14 → y = 5. Substitusi memberi x = 4. Jadi (4, 5)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Suatu daerah layak memiliki titik pojok (8, 0), (4, 3), (2, 6), dan (0, 10). Hitung nilai minimum biaya C = 5x + 3y.",
+   "a": {
+    "accepted": [
+     "28"
+    ],
+    "numeric": 28,
+    "tolerance": 0
+   },
+   "e": "C(8,0)=40, C(4,3)=20+9=29, C(2,6)=10+18=28, C(0,10)=30. Nilai minimumnya 28 di titik (2, 6)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Pasangan (x, y) manakah yang terletak di dalam atau batas daerah layak untuk 2x + 3y ≤ 12 dan x + y ≤ 5 (x, y ≥ 0)?",
+   "o": [
+    [
+     "(3, 2)",
+     ""
+    ],
+    [
+     "(4, 2)",
+     "Pada kendala pertama memberi 8 + 6 = 14 yang melanggar batas 12."
+    ],
+    [
+     "(1, 4)",
+     "Nilai 2 + 12 = 14 melampaui batas 12 walaupun x + y = 5."
+    ],
+    [
+     "(5, 1)",
+     "Jumlah x + y = 6 sekaligus 2x + 3y = 13 melanggar kedua syarat tersebut."
+    ]
+   ],
+   "a": "A",
+   "e": "Uji (3, 2): 2(3) + 3(2) = 12 (sah di batas) dan 3 + 2 = 5 (sah di batas)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Dengan kendala x + y ≤ 10, 2x + y ≤ 14, x ≥ 0, dan y ≥ 0, berapakah nilai maksimum Z = 20x + 15y?",
+   "o": [
+    [
+     "140",
+     "Angka 140 didapat dari titik (7, 0) yang berhenti sebelum mencapai titik potong (4, 6)."
+    ],
+    [
+     "150",
+     "Angka 150 berasal dari titik (0, 10) yang mengabaikan koefisien laba x lebih besar."
+    ],
+    [
+     "170",
+     ""
+    ],
+    [
+     "290",
+     "Menjumlahkan nilai batas kedua sumbu (7, 10) yang tidak layak."
+    ]
+   ],
+   "a": "C",
+   "e": "Titik pojok: (0,0), (7,0), (4,6), (0,10). Uji Z: 0, 140, 80+90=170, 150. Maksimum 170."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Dua kendala usaha roti adalah x + 2y ≤ 20 dan 2x + y ≤ 22. Hitung jumlah x + y tepat di titik potong kedua garis batas tersebut.",
+   "a": {
+    "accepted": [
+     "14"
+    ],
+    "numeric": 14,
+    "tolerance": 0
+   },
+   "e": "Dari x = 20 − 2y ke garis kedua: 40 − 4y + y = 22 → 3y = 18 → y = 6, x = 8. Jumlah x + y = 14."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C3",
+   "c": "Menyusun kendala dan menghitung nilai optimum",
+   "q": "Pilih semua pernyataan yang tepat mengenai garis selidik ax + by = Z.",
+   "o": [
+    [
+     "Garis selidik tidak perlu menyentuh daerah layak saat menentukan laba maksimum.",
+     "Titik yang dipilih wajib masih menyentuh daerah layak agar tidak melanggar kendala."
+    ],
+    [
+     "Mengubah nilai Z menggeser garis selidik secara sejajar tanpa mengubah kemiringannya.",
+     ""
+    ],
+    [
+     "Semua titik pada satu garis selidik yang sama menghasilkan nilai Z yang identik.",
+     ""
+    ],
+    [
+     "Semakin besar nilai Z, kemiringan garis selidik semakin curam tegak lurus.",
+     "Kemiringan garis adalah −a/b yang hanya bergantung pada koefisien fungsi objektif, bukan pada Z."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "Garis selidik sejajar satu sama lain karena rasio koefisien a dan b tetap."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Pada sebuah daerah layak, titik pojok (6, 0) dan (0, 3) sama-sama memberi nilai maksimum Z = 2x + 4y = 12 sepanjang batas x + 2y = 6. Apa maknanya?",
+   "o": [
+    [
+     "Model program linear tersebut gagal dan tidak mempunyai solusi sama sekali",
+     "Justru terdapat banyak solusi optimal, bukan tanpa solusi."
+    ],
+    [
+     "Hanya titik tengah (3, 1,5) yang dilarang menjadi solusi",
+     "Titik tengah (3, 1,5) juga menghasilkan Z = 6 + 6 = 12 sehingga tetap optimal."
+    ],
+    [
+     "Solusi maksimumnya berpindah ke titik asal (0, 0)",
+     "Di titik asal nilai Z = 0, jauh di bawah nilai maksimum 12."
+    ],
+    [
+     "Setiap titik di ruas (6, 0) hingga (0, 3) merupakan solusi optimal",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena garis selidik sejajar dengan garis batas aktif, seluruh segmen antara kedua pojok memberi nilai Z yang sama besar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Eko mengerjakan soal kendala x + y ≤ 12 dan 2x + y ≤ 18 (x, y ≥ 0) dengan Z = 5x + 4y, lalu menjawab optimal di (10, 0) dengan Z = 50. Kesalahan apa yang terjadi?",
+   "o": [
+    [
+     "Ia lupa bahwa titik (0, 12) memiliki Z = 60",
+     "Nilai Z(0, 12) = 4(12) = 48, masih kalah dibanding 54 di titik (6, 6)."
+    ],
+    [
+     "Titik (10, 0) melanggar kendala kedua; optimalnya (6, 6), Z = 54",
+     ""
+    ],
+    [
+     "Eko benar karena Z = 50 sudah paling tinggi di sumbu mendatar",
+     "Titik (10, 0) bahkan tidak sah secara kendala, sehingga tidak boleh dipakai."
+    ],
+    [
+     "Variabel x dan y harus selalu bernilai nol pada kendala kedua",
+     "Titik potong (6, 6) memenuhi kedua kendala dengan tepat tanpa nol."
+    ]
+   ],
+   "a": "B",
+   "e": "Uji (10, 0) ke 2x + y ≤ 18: 20 melebihi 18 (tak layak). Pojok sah (6, 6) memberi Z = 30 + 24 = 54."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Koperasi desa membatasi produksi paket keripik dengan 3x + y ≤ 30 dan x + 2y ≤ 20 (x, y ≥ 0). Pilih semua pasangan (x, y) yang sah.",
+   "o": [
+    [
+     "(10, 0)",
+     ""
+    ],
+    [
+     "(0, 12)",
+     "Kendala kedua menghasilkan 0 + 2(12) = 24 sehingga melanggar batas 20."
+    ],
+    [
+     "(8, 6)",
+     ""
+    ],
+    [
+     "(10, 5)",
+     "Kendala pertama menghasilkan 3(10) + 5 = 35 sehingga melanggar batas 30."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Cek (8, 6): 24+6=30 dan 8+12=20 (keduanya sah). Cek (10, 0): 30 dan 10 (sah)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Diketahui daerah layak berpojok (0, 0), (10, 0), (6, 4), dan (0, 8). Hitung nilai maksimum dari Z = 5x + 8y.",
+   "a": {
+    "accepted": [
+     "64"
+    ],
+    "numeric": 64,
+    "tolerance": 0
+   },
+   "e": "Uji Z: (0,0)→0, (10,0)→50, (6,4)→30+32=62, (0,8)→64. Nilai maksimumnya 64 di titik (0, 8)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Apabila kemiringan garis objektif tepat sama dengan garis batas aktif yang menghasilkan nilai maksimum, maka terdapat lebih dari satu solusi optimal.",
+   "a": "B",
+   "e": "Seluruh titik di ruas garis penghubung dua pojok pada batas aktif itu memberikan nilai Z maksimum yang sama."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Pilih semua keterbatasan nyata saat menerapkan model program linear pada usaha kecil menengah (UMKM).",
+   "o": [
+    [
+     "Solusi titik potong berbentuk pecahan kadang harus dibulatkan agar sesuai jumlah barang utuh.",
+     ""
+    ],
+    [
+     "Harga bahan baku dan laba per unit diasumsikan tetap tanpa potongan grosir.",
+     ""
+    ],
+    [
+     "Titik pojok daerah layak selalu menjamin nol risiko barang tidak laku di pasar.",
+     "Program linear hanya memodelkan kapasitas dan margin ideal, belum menangkap fluktuasi permintaan pembeli."
+    ],
+    [
+     "Garis kendala tidak boleh lebih dari dua buah dalam perhitungan nyata.",
+     "Dalam industri nyata, kendala linear dapat berjumlah puluhan hingga ribuan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Asumsi linearitas dan bilangan bulat selalu perlu ditinjau ulang saat diterapkan di lapangan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Pada daerah layak dengan titik pojok (0, 0), (5, 0), (3, 4), dan (0, 5), fungsi objektif Z = 2x + my (m positif). Pada rentang m manakah titik (3, 4) selalu menjadi satu-satunya titik optimal?",
+   "o": [
+    [
+     "m antara 1 dan 6",
+     ""
+    ],
+    [
+     "m kurang dari 1",
+     "Jika m = 0,5, nilai Z(5, 0) = 10 mengalahkan Z(3, 4) = 8."
+    ],
+    [
+     "m lebih dari 6",
+     "Jika m = 7, nilai Z(0, 5) = 35 mengalahkan Z(3, 4) = 34."
+    ],
+    [
+     "m antara 0 dan 2",
+     "Pada m = 0,5, titik (5, 0) sudah mengalahkan titik (3, 4)."
+    ]
+   ],
+   "a": "A",
+   "e": "Z(3,4) melebihi Z(5,0) → 6 + 4m melebihi 10 → m melebihi 1. Z(3,4) melebihi Z(0,5) → 6 + 4m melebihi 5m → m kurang dari 6."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Kelompok tani ingin membeli pupuk jenis A (x) dan B (y) agar memenuhi kendala unsur hara 2x + y ≥ 10 dan x + 2y ≥ 8 (x, y ≥ 0). Jika biaya C = 30x + 40y (ribu rupiah), rekomendasi pembelian paling hemat adalah...",
+   "o": [
+    [
+     "(8, 0) dengan biaya Rp240.000",
+     "Hanya membeli pupuk A memang sah tetapi Rp40.000 lebih mahal dibanding kombinasi (4, 2)."
+    ],
+    [
+     "(0, 10) dengan biaya Rp400.000",
+     "Hanya membeli pupuk B menghabiskan biaya dua kali lipat dari nilai minimumnya."
+    ],
+    [
+     "(2, 4) dengan biaya Rp220.000",
+     "Titik (2, 4) memberi 2(2) + 4 = 8 sehingga kurang dari batas minimal 10."
+    ],
+    [
+     "(4, 2) dengan biaya Rp200.000",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Titik pojok daerah layak bawah: (8, 0), (4, 2), (0, 10). Biaya: 240, 120 + 80 = 200, dan 400 (ribu rupiah)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Mengapa titik di luar daerah layak tidak sah dan mengapa titik di bagian dalam poligon jarang menjadi satu-satunya pemenang fungsi objektif linear?",
+   "a": {
+    "model_answer": "Titik di luar daerah layak melanggar sekurangnya satu kendala bahan atau waktu, sehingga tidak dapat dijalankan di lapangan. Sementara itu, bila garis selidik ax + by = Z melewati titik di bagian dalam poligon, garis tersebut masih dapat digeser sejajar ke arah yang meningkatkan (atau menurunkan) nilai Z hingga tepat menyentuh batas luar dan berhenti di salah satu titik pojok. Oleh karena itu, nilai optimum selalu dicapai di titik pojok (atau seluruh segmen batas jika sejajar).",
+    "rubric": [
+     "Menjelaskan alasan titik luar melanggar kendala sumber daya.",
+     "Menjelaskan sifat garis selidik yang masih bisa digeser dari titik bagian dalam.",
+     "Menghubungkan posisi terakhir garis selidik dengan titik pojok poligon.",
+     "Menyebut pengecualian segmen garis batas bila sejajar dengan fungsi objektif."
+    ]
+   },
+   "e": "Pemahaman geometris garis selidik mencegah siswa menghafal langkah tanpa alasan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Koperasi pengrajin membuat batik cap (x) dan batik tulis (y). Malam cukup untuk 2x + y ≤ 40, jam kerja canting x + 2y ≤ 50 (x, y ≥ 0). Jika laba Z = 60x + 50y (dalam ribu rupiah), tentukan semua titik pojok, nilai Z tiap pojok, dan rekomendasi produksinya.",
+   "a": {
+    "model_answer": "Garis batas memotong sumbu pada (20, 0), (0, 40), (50, 0), dan (0, 25). Titik pojok daerah layak yang memenuhi kedua syarat: O(0, 0), A(20, 0), C(0, 25), serta titik potong B dari 2x + y = 40 dan x + 2y = 50 → y = 40 − 2x → x + 80 − 4x = 50 → 3x = 30 → x = 10, y = 20, jadi B(10, 20). Uji nilai laba Z: O→0; A→1.200; B→600 + 1.000 = 1.600; C→1.250 (ribu rupiah). Rekomendasi: produksi 10 batik cap dan 20 batik tulis dengan laba maksimum Rp1.600.000.",
+    "rubric": [
+     "Menemukan semua titik pojok sah O(0, 0), A(20, 0), B(10, 20), dan C(0, 25).",
+     "Menghitung eliminasi/substitusi titik potong B(10, 20) dengan benar.",
+     "Menghitung nilai laba Z pada setiap titik pojok secara akurat.",
+     "Memberikan rekomendasi produksi 10 cap dan 20 tulis (Rp1.600.000)."
+    ]
+   },
+   "e": "Kasus UMKM tekstil menunjukkan mengapa campuran kedua produk sering mengalahkan produksi tunggal."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis kasus khusus, sensitivitas, dan keputusan UMKM",
+   "q": "Rancang satu masalah program linear sederhana dari usaha lokal di sekitarmu (misalnya gorengan, jahit, atau minuman). Tuliskan 2 variabel, 2 kendala linear, fungsi objektif, titik pojok, solusi optimal, serta satu keterbatasan modelmu.",
+   "a": {
+    "model_answer": "Contoh jawaban: Usaha minuman es jeruk (x gelas) dan teh tarik (y gelas). Gula cukup untuk x + y ≤ 30 gelas, susu/jeruk cukup untuk x + 2y ≤ 40 (x, y ≥ 0). Laba Z = 3x + 4y (ribu rupiah). Titik pojok: O(0, 0), A(30, 0), B(20, 10), dan C(0, 20). Nilai Z: O→0, A→90, B→60 + 40 = 100, C→80. Solusi optimal: 20 gelas es jeruk dan 10 gelas teh tarik (laba Rp100.000). Keterbatasan: mengabaikan sisa buah yang cepat busuk dan perubahan selera pembeli karena cuaca.",
+    "rubric": [
+     "Mendefinisikan dua variabel keputusan dan konteks usaha lokal dengan jelas.",
+     "Menuliskan minimal dua kendala linear beserta syarat tak negatif dan fungsi objektif.",
+     "Menghitung titik pojok dan solusi optimal yang benar secara matematis.",
+     "Mencatat minimal satu keterbatasan nyata asumsi linear di lapangan."
+    ]
+   },
+   "e": "Merancang masalah sendiri memastikan siswa mampu mentransfer teori program linear ke realitas."
+  }
+ ]
+}

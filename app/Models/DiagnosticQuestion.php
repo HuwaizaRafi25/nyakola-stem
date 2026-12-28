@@ -8,6 +8,8 @@ class DiagnosticQuestion extends Model
 {
     protected $fillable = [
         'module_id',
+        'phase',
+        'seed_key',
         'order_index',
         'topic_index',
         'question_text',

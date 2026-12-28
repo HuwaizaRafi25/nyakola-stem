@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa sudut fluks diukur terhadap garis normal, bukan bidang kumparan?",
+     "p": [
+      "Bayangkan jaring penangkap angin. Angin paling banyak melewati jaring saat permukaannya menghadap tegak lurus arah angin, bukan saat sejajar dengan angin.",
+      "Garis normal adalah garis yang tegak lurus permukaan jaring itu. Ketika arah medan B sejajar garis normal, sudut θ bernilai 0° dan cos 0° = 1 sehingga fluksnya maksimum."
+     ]
+    },
+    {
+     "h": "Mengapa magnet diam di dalam kumparan tidak menghasilkan arus?",
+     "p": [
+      "Hukum Faraday menyatakan GGL induksi bergantung pada laju perubahan fluks ΔΦ/Δt, bukan pada besarnya fluks Φ itu sendiri.",
+      "Selama magnet tidak bergerak dan kuat medannya tetap, jumlah garis medan yang menembus kumparan tidak bertambah maupun berkurang. Akibatnya ΔΦ = 0 sehingga ε = 0."
+     ]
+    },
+    {
+     "h": "Mengapa menambah lilitan kumparan memperbesar tegangan induksi?",
+     "p": [
+      "Setiap satu lilitan kawat bertindak seperti sumber tegangan kecil yang merasakan perubahan fluks yang sama.",
+      "Karena N lilitan terhubung seri satu sama lain, seluruh tegangan kecil itu saling dijumlahkan sehingga totalnya menjadi N kali lipat: ε = −N ΔΦ/Δt."
+     ]
+    },
+    {
+     "h": "Mengapa kita memakai simbol ε, bukan E, untuk GGL induksi?",
+     "p": [
+      "Pada modul S12-01 (Listrik Statis), huruf E sudah dipakai untuk kuat medan listrik bersatuan N/C atau V/m.",
+      "Simbol ε (epsilon) dipakai khusus untuk gaya gerak listrik (tegangan induksi, bersatuan volt) agar kamu tidak mencampuradukkan dua besaran fisika yang berbeda."
+     ]
+    },
+    {
+     "h": "Mengapa perubahan fluks sesaat perlu dihitung dengan turunan?",
+     "p": [
+      "Dalam banyak alat nyata, medan magnet berubah melengkung terhadap waktu (misalnya mengikuti fungsi kuadrat atau sinus), bukan garis lurus.",
+      "Seperti yang kamu pelajari di M12-02, turunan dΦ/dt memberi kemiringan tepat pada satu detik tertentu sehingga ε = −N dΦ/dt akurat di setiap saat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kumparan seluas 400 cm² ditembus medan seragam 0,25 T pada sudut 53° terhadap garis normal (cos 53° = 0,60). Berapa fluks magnetiknya?",
+     "steps": [
+      "Ubah luas ke m²: A = 400 cm² = 0,04 m².",
+      "Φ = B A cos θ = 0,25 T × 0,04 m² × 0,60.",
+      "Φ = 0,006 Wb = 6 mWb."
+     ],
+     "ans": "0,006 Wb"
+    },
+    {
+     "q": "Kumparan 80 lilitan mengalami kenaikan fluks dari 2 mWb menjadi 14 mWb dalam 0,16 s. Berapa besar GGL induksi rata-ratanya?",
+     "steps": [
+      "ΔΦ = 14 mWb − 2 mWb = 12 mWb = 0,012 Wb.",
+      "|ε| = N |ΔΦ| / Δt = 80 × 0,012 Wb / 0,16 s.",
+      "|ε| = 6,0 V."
+     ],
+     "ans": "6,0 V"
+    },
+    {
+     "q": "Fluks pada kumparan 40 lilitan berubah menurut Φ(t) = 0,05 t² + 0,02 t (Wb, t dalam s). Berapa besar GGL induksi saat t = 1 s?",
+     "steps": [
+      "Turunkan terhadap waktu: dΦ/dt = 0,10 t + 0,02 Wb/s.",
+      "Pada t = 1 s: dΦ/dt = 0,10(1) + 0,02 = 0,12 Wb/s.",
+      "|ε| = 40 × 0,12 = 4,8 V."
+     ],
+     "ans": "4,8 V"
+    }
+   ],
+   "life": "Sensor kecepatan roda pada sepeda motor modern, kartu tol elektronik (RFID), dan detektor logam di gerbang bandara memanfaatkan perubahan fluks. Ketika logam atau kartu melintas dekat kumparan pembaca, fluks berubah dan memicu pulsa tegangan induksi kecil sebagai sinyal bacaan."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa hukum Lenz tidak selalu melawan arah medan magnet asal?",
+     "p": [
+      "Banyak siswa mengira medan induksi harus selalu berlawanan arah dengan medan magnet batang. Padahal hukum Lenz menentang perubahan fluks, bukan arah medannya.",
+      "Saat magnet mendekat (fluks bertambah), medan lawan memang berlawanan arah. Namun saat magnet menjauh (fluks berkurang), medan induksi justru searah medan asal untuk mencegah penurunannya."
+     ]
+    },
+    {
+     "h": "Mengapa tangan terasa menahan sesuatu saat mendorong magnet masuk?",
+     "p": [
+      "Jika magnet yang kamu dorong masuk ke kumparan tertutup menimbulkan kutub sejenis di depannya, timbul gaya tolak yang nyata.",
+      "Dorongan tambahan dari tanganmu inilah sumber energi mekanik yang berubah menjadi energi listrik di dalam kawat kumparan."
+     ]
+    },
+    {
+     "h": "Mengapa rangka terbuka tidak merasakan gaya tahan hukum Lenz?",
+     "p": [
+      "Kumparan atau cincin yang terputus tetap mengalami GGL induksi saat fluks berubah, tetapi tidak bisa dialiri arus induksi karena rangkaiannya terbuka.",
+      "Tanpa arus induksi yang mengalir, tidak ada medan lawan yang terbentuk sehingga tidak muncul gaya tahan magnetik pada magnet yang bergerak."
+     ]
+    },
+    {
+     "h": "Mengapa rem elektromagnetik bisa bekerja tanpa gesekan kampas?",
+     "p": [
+      "Pada beberapa wahana permainan dan kereta cepat, piringan logam berputar melintasi celah magnet kuat. Perubahan fluks memunculkan arus pusar di dalam piringan.",
+      "Menurut hukum Lenz, arus pusar menimbulkan medan yang menahan gerak putar piringan. Energi gerak berubah menjadi panas ringan tanpa kampas yang aus bergesekan."
+     ]
+    },
+    {
+     "h": "Mengapa kutub U selalu berpasangan dengan arus berlawanan jarum jam?",
+     "p": [
+      "Gunakan aturan genggaman tangan kanan untuk kumparan: arahkan ibu jari keluar dari wajah kumparan menuju pengamat (arah garis keluar dari kutub U).",
+      "Keempat jari kananmu yang melengkung secara otomatis berputar berlawanan arah jarum jam (BAJ). Sebaliknya, bila ibu jari masuk (kutub S), jari melengkung searah jarum jam (SJ)."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kutub selatan magnet batang dijauhkan dari wajah depan kumparan tertutup. Kutub apa yang muncul di wajah depan dan ke mana arah arus dilihat dari sisi magnet?",
+     "steps": [
+      "Fluks masuk menuju kutub S berkurang karena magnet menjauh.",
+      "Untuk menahan pengurangan, kumparan menarik kutub S sehingga wajah depan menjadi kutub utara (U).",
+      "Arahkan ibu jari ke pengamat (U); keempat jari melengkung berlawanan arah jarum jam (BAJ)."
+     ],
+     "ans": "Kutub U, arus BAJ"
+    },
+    {
+     "q": "Magnet batang kutub U dijatuhkan melewati sebuah cincin kawat mendatar. Bagaimana sifat gaya kumparan terhadap magnet tepat saat magnet akan masuk dan tepat sesudah keluar di bawah?",
+     "steps": [
+      "Saat akan masuk dari atas, sisi atas cincin menjadi kutub U untuk menolak magnet (gaya ke atas).",
+      "Saat keluar di bawah, sisi bawah cincin menjadi kutub U untuk menarik kutub S yang menjauh (gaya tetap ke atas).",
+      "Jadi pada kedua tahap, hukum Lenz selalu menahan gerak jatuh magnet."
+     ],
+     "ans": "Selalu ke atas (menghambat)"
+    },
+    {
+     "q": "Dua kumparan identik dijatuhi magnet yang sama: kumparan X tersambung ke lampu kecil (tertutup), sedangkan kumparan Y terputus (terbuka). Mana yang memperlambat magnet?",
+     "steps": [
+      "Pada kumparan X tertutup, arus induksi mengalir sehingga timbul medan lawan penahan magnet.",
+      "Pada kumparan Y terbuka, GGL tetap ada tetapi arusnya nol sehingga tidak ada medan lawan.",
+      "Magnet melambat hanya di kumparan X."
+     ],
+     "ans": "Kumparan X"
+    }
+   ],
+   "life": "Kompor induksi di dapur rumah tangga memanfaatkan hukum Lenz dan arus pusar secara terkendali. Kumparan di bawah kaca menghasilkan medan magnet yang berubah cepat sehingga menimbulkan arus pusar di dasar panci baja atau besi. Panas muncul langsung di dasar panci sementara permukaan kaca tetap relatif lebih dingin."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa generator menghasilkan tegangan bolak-balik (AC), bukan searah?",
+     "p": [
+      "Ketika rotor kumparan berputar 360°, sudut θ terhadap garis normal berubah secara berkala sehingga fluks naik turun membentuk gelombang kosinus.",
+      "Turunan fungsi kosinus adalah negatif sinus (M12-02), sehingga GGL induksinya ε(t) = N B A ω sin ωt yang nilainya berganti positif dan negatif setiap setengah putaran."
+     ]
+    },
+    {
+     "h": "Mengapa PLN menaikkan tegangan untuk saluran transmisi jarak jauh?",
+     "p": [
+      "Kabel panjang di antara pembangkit dan kota tetap memiliki hambatan listrik R. Saat arus I mengalir, energi terbuang menjadi panas sebesar P_rugi = I² R.",
+      "Dengan menaikkan tegangan V memakai trafo penaik, arus I untuk daya yang sama turun drastis. Karena rugi panas bergantung pada kuadrat arus (I²), kehilangan energi di kabel ikut turun tajam."
+     ]
+    },
+    {
+     "h": "Mengapa trafo penaik tidak melanggar hukum kekekalan energi?",
+     "p": [
+      "Meskipun tegangan sekunder lebih besar daripada primer, arus sekunder turun pada perbandingan yang sama (ideal: Vp Ip = Vs Is).",
+      "Pada trafo nyata, selalu ada rugi panas di kawat dan inti besi sehingga daya keluar Ps selalu lebih kecil daripada daya masuk Pp."
+     ]
+    },
+    {
+     "h": "Mengapa inti besi transformator dibuat berlapis-lapis tipis?",
+     "p": [
+      "Bila inti besi dibuat satu balok padat, perubahan fluks akan memicu arus pusar yang besar di seluruh inti dan membuang banyak energi menjadi panas.",
+      "Memotong inti menjadi lembaran baja silikon tipis yang dilapisi isolasi memutus jalur arus pusar besar, sehingga efisiensi trafo dapat mencapai di atas 90%."
+     ]
+    },
+    {
+     "h": "Mengapa adaptor charger ponsel memakai trafo tetapi tidak boleh dibongkar sendiri?",
+     "p": [
+      "Pengisi daya ponsel menurunkan tegangan bolak-balik menjadi tegangan DC rendah yang aman bagi baterai. Bagian dalamnya bekerja pada jaringan listrik rumah (AC/PLN) yang sangat berbahaya.",
+      "Semua perhitungan generator dan transformator dalam modul ini adalah model latihan tegangan rendah. Jangan pernah menyentuh, memotong, atau membongkar peralatan yang terhubung ke stopkontak PLN tanpa pengawasan ahli."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Rotor generator model latihan memiliki 80 lilitan, luas 0,025 m², medan 0,40 T, dan berputar pada ω = 25 rad/s. Berapa GGL maksimumnya?",
+     "steps": [
+      "ε_maks = N B A ω.",
+      "ε_maks = 80 × 0,40 T × 0,025 m² × 25 rad/s.",
+      "ε_maks = 20 V."
+     ],
+     "ans": "20 V"
+    },
+    {
+     "q": "Sebuah trafo model ideal memiliki Np = 300 lilitan, Ns = 900 lilitan, Vp = 24 V AC, dan Ip = 1,5 A. Hitung Vs dan Is!",
+     "steps": [
+      "Vs = Vp × (Ns / Np) = 24 V × (900 / 300) = 72 V.",
+      "Is = Ip × (Np / Ns) = 1,5 A × (300 / 900) = 0,5 A.",
+      "Periksa daya: Pp = 24 × 1,5 = 36 W dan Ps = 72 × 0,5 = 36 W."
+     ],
+     "ans": "Vs = 72 V, Is = 0,5 A"
+    },
+    {
+     "q": "Trafo penurun model latihan menerima daya primer 120 W dan memiliki efisiensi 85%. Berapa daya sekunder dan rugi panasnya?",
+     "steps": [
+      "Ps = η × Pp = 0,85 × 120 W = 102 W.",
+      "Rugi panas = Pp − Ps = 120 W − 102 W = 18 W.",
+      "Rugi 18 W tersebut berubah menjadi panas di inti besi dan lilitan tembaga."
+     ],
+     "ans": "Ps = 102 W, rugi = 18 W"
+    }
+   ],
+   "life": "Di Indonesia, listrik dari pembangkit seperti PLTA atau PLTU dinaikkan tegangannya di gardu induk lewat trafo penaik menuju jaringan transmisi menara SUTET, lalu diturunkan bertahap di gardu distribusi hingga menjadi tegangan rumah tangga. Pengisi daya nirkabel (wireless charger) pada ponsel juga bekerja layaknya trafo udara berjarak sangat dekat dengan dua kumparan tanpa inti besi yang menyambung."
+  }
+ ]
+}

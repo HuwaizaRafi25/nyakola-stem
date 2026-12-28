@@ -34,16 +34,6 @@
         var c = navigator.connection;
         return !!((c && c.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2));
     }
-    /** Ringkasan uji yang tersimpan di server ({label: nilai}) menjadi bacaan yang sama bentuknya dengan hasil adegan. */
-    function storedReading(summary) {
-        if (!summary || typeof summary !== 'object') return null;
-        var clean = {};
-        Object.keys(summary).forEach(function (key) {
-            if (key !== 'selesai') clean[key] = summary[key];
-        });
-        return { read: '', summary: clean };
-    }
-
     window.nyakolaTopicStudio = function (cfg) {
         var s0 = cfg.state || {};
         var fb = cfg.feedback || {};
@@ -85,7 +75,8 @@
                 cmp: fb.cmp || null,
                 ref: fb.ref || null
             },
-            readings: { A: storedReading(s0.trialA), B: storedReading(s0.trialB), mission: null },
+            // Bacaan uji selalu datang dari server ({read, summary: {label: nilai}}), yang menerjemahkan nama variabel adegan.
+            readings: { A: s0.trialA || null, B: s0.trialB || null, mission: null },
             log: [],
             predChoice: isNum(s0.pred) ? Number(s0.pred) : null,
             cmpChoice: fb.cmp ? fb.cmp.choice : null,
@@ -312,11 +303,14 @@
                 var reading = { read: d.read || '', summary: d.summary || {} };
                 if (d.mode === 'A' || d.mode === 'B') {
                     var which = d.mode;
-                    this.readings[which] = reading;
-                    this.log.push({ key: 'u' + which + this.log.length, label: 'Uji ' + which, read: reading.read, detail: reading.read ? '' : this.detail(reading.summary) });
                     this.send(which === 'A' ? cfg.urls.trialA : cfg.urls.trialB, { summary: reading.summary }).then(function (res) {
                         if (!res || !res.ok) return;
-                        self.t['trial' + which] = Object.keys(reading.summary).length ? reading.summary : { selesai: '1' };
+                        var labelled = res.data.reading || {};
+                        // JSON server menulis ringkasan kosong sebagai larik.
+                        var shown = { read: reading.read || labelled.read || '', summary: Array.isArray(labelled.summary) ? {} : (labelled.summary || {}) };
+                        self.readings[which] = shown;
+                        self.log.push({ key: 'u' + which + self.log.length, label: 'Uji ' + which, read: shown.read, detail: shown.read ? '' : self.detail(shown.summary) });
+                        self.t['trial' + which] = shown;
                         self.feedback.tests[which] = res.data.result || null;
                     });
                 } else if (d.mode === 'mission') {

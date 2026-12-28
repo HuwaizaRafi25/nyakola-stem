@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita tidak langsung menulis rumus saat melihat masalah nyata?",
+     "p": [
+      "Masalah dunia nyata biasanya penuh gangguan kecil seperti cuaca, jeda istirahat, atau keterbatasan ruang. Jika semuanya langsung dimasukkan ke satu rumus, persamaan menjadi rumit dan sulit diuji.",
+      "Memisahkan variabel bebas, variabel terikat, parameter tetap, dan asumsi kunci membuat kerangka model jernih dan mudah diperiksa orang lain."
+     ]
+    },
+    {
+     "h": "Mengapa asumsi kunci harus ditulis secara terbuka?",
+     "p": [
+      "Setiap penyederhanaan membawa risiko meleset di kondisi tertentu. Misalnya anggapan biaya cetak per lembar tetap tidak lagi berlaku ketika percetakan memberi diskon grosir.",
+      "Menulis asumsi secara terbuka memberi tahu kapan model boleh dipakai dan kapan pengguna harus memperbaikinya."
+     ]
+    },
+    {
+     "h": "Mengapa batas domain fisik menyelamatkan kita dari hasil mustahil?",
+     "p": [
+      "Secara aljabar, sebuah rumus linear atau kuadrat bisa menerima angka negatif maupun jutaan. Namun jumlah kursi kelas, waktu tunggu, atau sisa air tangki selalu memiliki batas bawah dan batas atas nyata.",
+      "Batas domain mengurung rumus di rentang yang masuk akal secara fisik sehingga prediksi tidak berubah menjadi tebakan konyol."
+     ]
+    },
+    {
+     "h": "Mengapa batas daya dukung penting pada model pertumbuhan?",
+     "p": [
+      "Pada fase awal, ruang dan makanan terasa tak terbatas sehingga populasi tumbuh berlipat ganda. Saat jumlah individu makin padat, persaingan sumber daya mengerem laju pertumbuhan.",
+      "Faktor pengerem (1 − P/K) pada model logistik mencegah angka populasi melonjak melampaui kapasitas lingkungan K."
+     ]
+    },
+    {
+     "h": "Mengapa model sederhana sering mengalahkan model yang terlalu rumit?",
+     "p": [
+      "Model dengan belasan parameter tanpa dukungan data hanya menambah sumber kesalahan perkiraan dan sulit dijelaskan kepada pengambil keputusan.",
+      "Pendekatan sederhana berbasis data yang jelas jauh lebih mudah diaudit, dipahami, dan direvisi saat keadaan berubah."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung populasi ikan nila pada t = 1 dan t = 2 dengan P₀ = 100, r = 0,2 per periode, dan daya dukung K = 1.000 menggunakan model logistik diskrit.",
+     "steps": [
+      "t = 1: P(1) = 100 + 0,2(100)(1 − 100/1.000) = 100 + 20(0,9) = 118 ekor.",
+      "t = 2: P(2) = 118 + 0,2(118)(1 − 118/1.000) = 118 + 23,6(0,882) ≈ 138,8 ekor.",
+      "Bandingkan dengan model tanpa batas yang menghasilkan 120 dan 144 ekor."
+     ],
+     "ans": "118 ekor (t = 1), ≈138,8 ekor (t = 2)"
+    },
+    {
+     "q": "Tangki air sekolah berisi 240 liter dikosongkan dengan debit 16 liter per menit: V(t) = 240 − 16t. Tentukan batas domain waktu validnya.",
+     "steps": [
+      "Syarat waktu tidak negatif: t ≥ 0 menit.",
+      "Syarat volume tidak negatif: 240 − 16t ≥ 0 → 16t ≤ 240 → t ≤ 15 menit.",
+      "Gabungkan kedua syarat tersebut."
+     ],
+     "ans": "0 menit sampai 15 menit"
+    },
+    {
+     "q": "Percetakan koperasi memasang biaya desain Rp100.000 dan ongkos Rp3.000 per buklet. Berapa buklet utuh maksimal yang bisa dicetak dengan anggaran Rp250.000?",
+     "steps": [
+      "Susun model B(n) = 100.000 + 3.000n rupiah dengan n bilangan bulat tak negatif.",
+      "Sisa anggaran sesudah desain: 250.000 − 100.000 = 150.000 rupiah.",
+      "Bagi dengan tarif per buklet: n = 150.000 / 3.000 = 50 buklet."
+     ],
+     "ans": "50 buklet"
+    }
+   ],
+   "life": "Saat memodelkan penyebaran informasi pengumuman desa lewat grup pesan instan, jumlah warga yang sudah tahu pesan pada hari pertama sampai kedua tampak melesat cepat, tetapi akan melandai menuju batas daya dukung yaitu jumlah seluruh keluarga yang tergabung di grup tersebut."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa beda pertama yang konstan langsung menunjuk model linear?",
+     "p": [
+      "Pada fungsi linear y = mx + c, setiap kenaikan x sebesar 1 satuan selalu menghasilkan kenaikan y sebesar gradien m yang sama persis.",
+      "Karena itu, menghitung selisih berurutan Δy adalah cara tercepat menguji apakah sekumpulan data membentuk garis lurus."
+     ]
+    },
+    {
+     "h": "Mengapa beda kedua konstan menjadi sidik jari fungsi kuadrat?",
+     "p": [
+      "Ketika fungsi memiliki suku ax², laju pertambahannya sendiri berubah secara teratur sebesar 2a setiap satu langkah x.",
+      "Mengecek selisih dari selisih (Δ²y) langsung mengungkap kelengkungan kuadrat yang sering tersembunyi bila hanya melihat grafik sekilas."
+     ]
+    },
+    {
+     "h": "Mengapa rasio berurutan menguji pertumbuhan maupun peluruhan eksponensial?",
+     "p": [
+      "Pada fungsi eksponensial y = a·bˣ, setiap langkah tidak menambah angka tetap melainkan mengalikan nilai sebelumnya dengan faktor b yang konstan.",
+      "Jika b melebihi 1 terjadi pertumbuhan tajam; jika b berada di antara 0 dan 1 terjadi peluruhan seperti pendinginan atau sisa zat."
+     ]
+    },
+    {
+     "h": "Mengapa pola kurva S tidak boleh dipaksa menjadi eksponensial?",
+     "p": [
+      "Banyak fenomena di Indonesia seperti adopsi pembayaran digital atau pengguna layanan wifi desa awalnya tumbuh cepat sehingga mirip eksponensial.",
+      "Namun begitu kenaikan tahunan mulai menyusut dan rasio turun mendekati 1, pola kurva S jelas menuntut model logistik dengan batas atas."
+     ]
+    },
+    {
+     "h": "Mengapa dua titik ujung tidak cukup untuk memilih bentuk model?",
+     "p": [
+      "Dari dua titik mana pun kita selalu bisa menarik garis lurus sekaligus melengkungkan banyak parabola atau kurva eksponensial.",
+      "Minimal dibutuhkan tiga hingga lima titik perantara agar beda kedua, rasio, dan posisi kelengkungan bagian tengah terlihat nyata."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Identifikasi model dan rumus untuk tabel x = (0, 1, 2, 3, 4), y = (3, 8, 17, 30, 47).",
+     "steps": [
+      "Beda pertama: 5, 9, 13, 17 (tidak konstan).",
+      "Beda kedua: 4, 4, 4 (konstan tak nol → kuadrat, a = 4/2 = 2).",
+      "Dari y(0) = 3 diperoleh c = 3; dari y(1) = 2 + b + 3 = 8 diperoleh b = 3."
+     ],
+     "ans": "Kuadrat: y = 2x² + 3x + 3"
+    },
+    {
+     "q": "Tentukan model dan suku ke-4 (x = 4) dari tabel x = (0, 1, 2, 3), y = (12, 18, 27, 40,5).",
+     "steps": [
+      "Rasio: 18/12 = 1,5; 27/18 = 1,5; 40,5/27 = 1,5 (konstan → eksponensial).",
+      "Persamaan: y = 12 × 1,5ˣ.",
+      "Pada x = 4: y = 40,5 × 1,5 = 60,75."
+     ],
+     "ans": "Eksponensial, y(4) = 60,75"
+    },
+    {
+     "q": "Cek data stok air galon koperasi: hari 0 sampai 4 tercatat 140, 122, 104, 86, 68 galon. Kapan stok habis?",
+     "steps": [
+      "Beda pertama: −18, −18, −18, −18 (konstan → linear).",
+      "Persamaan: y = 140 − 18x.",
+      "Saat y = 0: x = 140 / 18 ≈ 7,78 hari (habis pada hari ke-8)."
+     ],
+     "ans": "Linear, habis pada hari ke-8"
+    }
+   ],
+   "life": "Pengelola stok koperasi sekolah dapat memantau tabel penjualan buku dan alat tulis setiap pekan. Pola beda pertama konstan memudahkan pemesanan rutin, sedangkan lonjakan musiman menjelang tahun ajaran baru menunjukkan pola melengkung yang tidak cukup ditaksir dengan garis lurus."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita tidak boleh menilai model hanya dari jumlah residual?",
+     "p": [
+      "Residual yang besar positif dan besar negatif bisa saling menghapus saat dijumlahkan, sehingga tampak seolah-olah total galatnya nol.",
+      "Mengambil nilai mutlak pada MAE memastikan setiap kesalahan baik ke atas maupun ke bawah dihitung sebagai jarak nyata dari pengamatan."
+     ]
+    },
+    {
+     "h": "Mengapa MAPE berguna saat membandingkan dua masalah bersatuan berbeda?",
+     "p": [
+      "MAE terikat pada satuan asli: galat 5 rupiah pada harga rumah tentu jauh berbeda maknanya dibanding galat 5 rupiah pada harga permen.",
+      "Karena MAPE dinyatakan dalam persen terhadap nilai nyata, ketepatan relatif dua model dapat dibandingkan secara adil asalkan tidak ada yᵢ = 0."
+     ]
+    },
+    {
+     "h": "Mengapa grafik pola residual wajib dilihat berdampingan dengan angka MAE?",
+     "p": [
+      "Dua model bisa mempunyai MAE hampir sama, tetapi yang satu menyebar acak di sekitar nol sementara yang lain membentuk lengkungan U.",
+      "Pola lengkung U adalah peringatan tegas bahwa bentuk fungsi salah sehingga risiko meleset saat ekstrapolasi jauh lebih besar."
+     ]
+    },
+    {
+     "h": "Mengapa uji sensitivitas ±10% membantu mengelola risiko?",
+     "p": [
+      "Di dunia nyata, parameter seperti laju pertumbuhan, suhu lingkungan, atau harga bahan baku jarang tepat persis seperti dugaan awal.",
+      "Menggeser satu parameter ±10% langsung memperlihatkan parameter mana yang sedikit berubah sudah mengguncang prediksi akhir."
+     ]
+    },
+    {
+     "h": "Mengapa revisi model adalah siklus yang tidak berhenti sekali?",
+     "p": [
+      "Ketika data baru berdatangan, asumsi lama bisa perlahan tidak relevan akibat perubahan jumlah warga, teknologi baru, atau kebijakan harga.",
+      "Membandingkan ulang residual pada data baru menjaga model tetap sehat dan siap disesuaikan kapan pun diperlukan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung MAE dan MAPE dari data y = [25, 50, 100] dan prediksi model ŷ = [20, 45, 110].",
+     "steps": [
+      "Residual r = [+5, +5, −10].",
+      "MAE = (5 + 5 + 10) / 3 = 20 / 3 ≈ 6,67 unit.",
+      "Galat persen: 5/25 = 20%; 5/50 = 10%; 10/100 = 10%. MAPE = (20% + 10% + 10%) / 3 ≈ 13,33%."
+     ],
+     "ans": "MAE ≈ 6,67; MAPE ≈ 13,33%"
+    },
+    {
+     "q": "Bandingkan model linear y = 100 + 2t dan eksponensial y = 100 × 1,2ᵗ di t = 10 bila laju naik +10%.",
+     "steps": [
+      "Linear: dari 100 + 2(10) = 120 menjadi 100 + 2,2(10) = 122 (+1,67%).",
+      "Eksponensial: dari 100 × 1,2¹⁰ ≈ 619,17 menjadi 100 × 1,22¹⁰ ≈ 730,46 (+17,97%).",
+      "Model eksponensial lebih dari sepuluh kali lipat lebih sensitif pada titik waktu ini."
+     ],
+     "ans": "Linear +1,67% vs Eksp. +17,97%"
+    },
+    {
+     "q": "Jika model penjualan memiliki residual [+4, +3, +5, +4, +4] pada 5 hari, perbaikan paling sederhana apa yang perlu dilakukan?",
+     "steps": [
+      "Seluruh residual bertanda positif dengan rata-rata (4 + 3 + 5 + 4 + 4) / 5 = +4,0.",
+      "Artinya prediksi selalu lebih rendah sekitar 4 unit (bias intersep).",
+      "Naikkan konstanta intersep sebesar +4,0 sehingga residual baru bergeser menjadi [0, −1, +1, 0, 0] dengan MAE 0,4."
+     ],
+     "ans": "Naikkan intersep +4,0; MAE turun ke 0,4"
+    }
+   ],
+   "life": "Pada pengamatan pendinginan teh atau kopi panas di warung dan ruang kelas bersuhu sekitar 25 °C, uji residual terhadap waktu langsung memperlihatkan bahwa garis lurus selalu meleset membentuk lengkungan, sehingga model harus direvisi ke peluruhan menuju suhu ruang."
+  }
+ ]
+}

@@ -57,7 +57,7 @@
       "a": "C",
       "o": [
         [
-          "Hanya matikan bit kanan",
+          "Hanya matikan bit paling kanan",
           "Itu menghasilkan enam."
         ],
         [
@@ -300,7 +300,7 @@
     },
     {
       "t": 0,
-      "l": "C4",
+      "l": "C3",
       "c": "Biner dan nilai tempat",
       "q": "Dari 1010, bit 8 dimatikan dan bit 1 dinyalakan. Berapa nilai akhir desimal?",
       "y": "short",
@@ -643,7 +643,7 @@
     },
     {
       "t": 1,
-      "l": "C4",
+      "l": "C3",
       "c": "Heksadesimal",
       "q": "Kode yang diharapkan 21 tetapi tampil 12 heksadesimal. Berapa selisih mutlak desimal?",
       "y": "short",
@@ -688,7 +688,7 @@
     },
     {
       "t": 1,
-      "l": "C4",
+      "l": "C3",
       "c": "Heksadesimal",
       "q": "Berapa kenaikan desimal dari 3F ke 40 heksadesimal?",
       "y": "short",
@@ -718,7 +718,7 @@
     },
     {
       "t": 1,
-      "l": "C4",
+      "l": "C3",
       "c": "Heksadesimal",
       "q": "Dari 5C ke 2C, berapa besar penurunan desimal?",
       "y": "short",
@@ -1046,7 +1046,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Gerbang logika",
       "q": "Berapa kali AND menyala selama urutan 11, 01, 11, 00, 10, 11? Hitung tiap pengamatan.",
       "y": "short",
@@ -1061,7 +1061,7 @@
     },
     {
       "t": 2,
-      "l": "C4",
+      "l": "C3",
       "c": "Gerbang logika",
       "q": "G OR O bernilai 0. Berapa nilai O?",
       "y": "short",

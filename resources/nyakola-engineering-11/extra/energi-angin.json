@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa angin yang bergerak membawa daya?",
+     "p": [
+      "Udara memang tampak ringan, tetapi dalam jumlah besar massanya sangat berarti. Saat angin melewati lingkaran sapuan rotor, setiap kilogram udara membawa energi kinetik sebesar setengah massa kali kuadrat kecepatannya.",
+      "Karena massa udara yang menembus rotor tiap detik juga bertambah seiring kecepatan, energi per detik (daya) bergantung kuat pada kerapatan udara, luas sapuan, dan kecepatan angin."
+     ]
+    },
+    {
+     "h": "Mengapa kecepatan angin berpangkat tiga pada rumus daya?",
+     "p": [
+      "Faktor kecepatan muncul dua kali di energi kinetik (v²) dan sekali lagi di laju aliran massa udara yang melewati rotor (ρ A v). Hasil kalinya menghasilkan v × v² = v³.",
+      "Itulah sebabnya kenaikan angin yang tampak kecil, misalnya dari 5 m/s ke 6 m/s (naik 20%), meningkatkan daya menjadi 1,2³ = 1,728 kali atau naik hampir 73%."
+     ]
+    },
+    {
+     "h": "Mengapa jari-jari bilah berpengaruh secara kuadrat?",
+     "p": [
+      "Bidang yang disapu oleh ujung bilah berbentuk lingkaran seluas A = πR². Jika jari-jari bilah diperpanjang dua kali, luas lingkarannya menjadi empat kali lipat sehingga empat kali lebih banyak udara yang ditangkap.",
+      "Meski begitu, bilah yang terlalu panjang menuntut menara lebih kokoh, lahan lebih luas, serta ruang aman yang memadai di lingkungan desa."
+     ]
+    },
+    {
+     "h": "Mengapa dipakai nilai kerapatan udara 1,2 kg/m³?",
+     "p": [
+      "Kerapatan udara berubah menurut suhu, tekanan, dan ketinggian tempat. Di wilayah pesisir tropis Indonesia yang hangat dan dekat permukaan laut, nilai ρ sekitar 1,2 kg/m³ dipakai sebagai nilai latihan yang konsisten.",
+      "Di dataran tinggi yang sejuk kerapatan udara sedikit lebih rendah, sedangkan di tempat yang sangat dingin udara lebih rapat."
+     ]
+    },
+    {
+     "h": "Mengapa anemometer selalu dipasang di depan atau setinggi rotor?",
+     "p": [
+      "Di belakang bilah, udara sudah melambat dan bergolak setelah sebagian energinya diserap turbin. Jika alat ukur dipasang di belakang atau terlalu dekat tanah, angka kecepatan yang terbaca tidak mewakili angin yang masuk.",
+      "Memasang anemometer setinggi poros dan bebas halangan memastikan hitungan potensi daya sesuai dengan kondisi nyata."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Turbin mini berjari-jari 4 m menerima angin 5 m/s (ρ = 1,2 kg/m³, π = 3,14). Berapa daya anginnya?",
+     "steps": [
+      "A = 3,14 × 4² = 50,24 m².",
+      "v³ = 5³ = 125 m³/s³.",
+      "P angin = 0,5 × 1,2 × 50,24 × 125 = 3.768 W = 3,77 kW."
+     ],
+     "ans": "3,77 kW"
+    },
+    {
+     "q": "Angin sepoi berkecepatan 3 m/s melewati rotor berjari-jari 10 m (ρ = 1,2 kg/m³, π = 3,14). Berapa daya anginnya?",
+     "steps": [
+      "A = 3,14 × 10² = 314 m².",
+      "v³ = 3³ = 27 m³/s³.",
+      "P angin = 0,5 × 1,2 × 314 × 27 = 5.086,8 W ≈ 5,09 kW."
+     ],
+     "ans": "5,09 kW"
+    },
+    {
+     "q": "Sebuah turbin R = 4 m menerima daya angin tepat 30,144 kW (ρ = 1,2 kg/m³, π = 3,14). Berapa kecepatan anginnya?",
+     "steps": [
+      "A = 3,14 × 16 = 50,24 m².",
+      "v³ = 30.144 / (0,5 × 1,2 × 50,24) = 1.000.",
+      "v = ∛1.000 = 10 m/s."
+     ],
+     "ans": "10 m/s"
+    }
+   ],
+   "life": "Di pesisir selatan Jawa, Nusa Tenggara Timur, dan Sulawesi Selatan seperti Sidrap serta Jeneponto, pemetaan kecepatan angin dilakukan selama berbulan-bulan sebelum menentukan ukuran bilah. Selisih angin 1 m/s saja di lokasi pantai sangat menentukan apakah proyek turbin layak secara ekonomi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa turbin ideal pun tidak bisa menyerap 100% energi angin?",
+     "p": [
+      "Jika turbin mengambil seluruh energi kinetik angin, kecepatan udara tepat di belakang rotor menjadi nol. Udara yang berhenti ini akan menumpuk seperti dinding dan mencegah udara baru mengalir masuk.",
+      "Karena udara harus tetap bergerak keluar, selalu ada sebagian energi kinetik yang terbawa pergi oleh angin belakang."
+     ]
+    },
+    {
+     "h": "Mengapa tabung aliran udara melebar di belakang rotor?",
+     "p": [
+      "Laju massa udara yang masuk dari depan sama dengan laju massa yang keluar di belakang. Saat kecepatan turun sesudah melewati rotor, penampang tabung aliran wajib melebar agar volume udara tetap dapat lewat.",
+      "Albert Betz memakai prinsip kekekalan massa dan momentum pada tabung ini untuk membuktikan batas maksimum efisiensi rotor sebesar 16/27 atau sekitar 59,3%."
+     ]
+    },
+    {
+     "h": "Mengapa koefisien daya Cp berbeda dengan efisiensi total sistem?",
+     "p": [
+      "Koefisien daya Cp hanya menggambarkan kemampuan aerodinamika rotor mengubah daya angin menjadi daya mekanik poros. Setelah itu masih ada rugi gesekan bantalan/girboks (ηm) dan rugi listrik di generator (ηg).",
+      "Daya listrik akhirnya selalu merupakan hasil kali berantai: P listrik = P angin × Cp × ηm × ηg."
+     ]
+    },
+    {
+     "h": "Mengapa turbin komersial bekerja di bawah 59,3%?",
+     "p": [
+      "Batas Betz mengandaikan rotor cakram ideal tanpa gesekan udara, tanpa pusaran di ujung bilah, dan tanpa celah antara bilah. Rotor tiga bilah nyata selalu mengalami rugi aerodinamika tersebut.",
+      "Karena itu turbin modern yang sangat baik biasanya memiliki Cp puncak sekitar 0,35 sampai 0,48 pada kecepatan kerja optimalnya."
+     ]
+    },
+    {
+     "h": "Mengapa kita perlu memeriksa klaim brosur dengan rumus Cp?",
+     "p": [
+      "Brosur yang tidak jujur kadang mencantumkan daya listrik besar pada kecepatan angin rendah tanpa menyebutkan apakah angka itu sudah memasukkan batas Betz dan rugi generator.",
+      "Dengan menghitung Cp klaim = P listrik / (P angin × ηm × ηg), siswa dan pengelola desa dapat langsung menolak klaim yang melampaui 59,3%."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Daya angin 60 kW melewati rotor dengan Cp = 0,38, ηm = 0,90, dan ηg = 0,90. Berapa daya listriknya?",
+     "steps": [
+      "ηm × ηg = 0,90 × 0,90 = 0,81.",
+      "P listrik = 60 × 0,38 × 0,81.",
+      "P listrik = 18,468 kW ≈ 18,47 kW."
+     ],
+     "ans": "18,47 kW"
+    },
+    {
+     "q": "Brosur mengklaim P listrik 12 kW dari daya angin 20 kW (ηm = 0,90, ηg = 0,90). Apakah melanggar batas Betz?",
+     "steps": [
+      "ηm × ηg = 0,81.",
+      "Cp klaim = 12 / (20 × 0,81) = 12 / 16,2 ≈ 0,741 = 74,1%.",
+      "Karena 74,1% > 59,3%, klaim melanggar batas Betz."
+     ],
+     "ans": "Melanggar (74,1%)"
+    },
+    {
+     "q": "Beban membutuhkan daya listrik 14,58 kW dengan Cp = 0,45, ηm = 0,90, dan ηg = 0,90. Berapa daya angin minimum yang diperlukan?",
+     "steps": [
+      "Faktor total = 0,45 × 0,90 × 0,90 = 0,3645.",
+      "P angin = 14,58 / 0,3645.",
+      "P angin = 40 kW."
+     ],
+     "ans": "40 kW"
+    }
+   ],
+   "life": "Saat sekolah atau koperasi desa berencana membeli turbin angin kecil untuk penerangan pesisir, memeriksa klaim brosur menggunakan rumus daya angin dan batas Betz bisa mencegah pembelian alat yang dayanya jauh di bawah janji penjual."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa menara turbin dibangun tinggi dan jauh dari bangunan?",
+     "p": [
+      "Permukaan tanah, deretan rumah, serta pepohonan menimbulkan gesekan yang memperlambat angin dan menciptakan turbulensi. Makin tinggi menara, aliran udara makin bebas, cepat, dan rata.",
+      "Karena daya angin bergantung pada v³, tambahan kecepatan beberapa meter per detik di atas puncak bukit bisa melipatgandakan listrik secara drastis."
+     ]
+    },
+    {
+     "h": "Mengapa turbin perlu sudut pitch yang dapat diatur?",
+     "p": [
+      "Pada angin sedang, bilah diarahkan ke sudut optimal agar torsi dan Cp tinggi. Ketika angin sudah melampaui kecepatan nominal (rated), sudut pitch diputar sedikit agar gaya angkat berkurang.",
+      "Teknik yang disebut feathering ini mencegah putaran berlebih sehingga daya mekanik tetap aman pada nilai nominal generator."
+     ]
+    },
+    {
+     "h": "Mengapa turbin harus punya kecepatan cut-in, rated, dan cut-out?",
+     "p": [
+      "Di bawah cut-in (sekitar 3 m/s), angin terlalu lemah untuk mengatasi gesekan awal sehingga keluaran nol. Di antara rated (sekitar 11–13 m/s) dan cut-out (sekitar 25 m/s), daya dijaga konstan.",
+      "Begitu badai melewati cut-out, rem mekanik dan pitch menghentikan rotor agar bilah tidak patah dan menara tetap utuh."
+     ]
+    },
+    {
+     "h": "Mengapa faktor kapasitas selalu di bawah 100%?",
+     "p": [
+      "Angin tidak selalu bertiup pada kecepatan nominal sepanjang 24 jam sehari dan 30 hari sebulan. Ada jam-jam sepi di bawah cut-in, angin sedang, serta jadwal perawatan rutin.",
+      "Faktor kapasitas menunjukkan rasio energi listrik nyata terhadap energi maksimum andaikan turbin bekerja penuh sepanjang waktu."
+     ]
+    },
+    {
+     "h": "Mengapa ukuran bilah dibatasi ruang dan anggaran desa?",
+     "p": [
+      "Memperbesar jari-jari bilah memang menaikkan luas sapuan secara kuadrat, tetapi juga menuntut jarak bebas aman dari rumah warga, jalan desa, dan jaringan kabel serta biaya fondasi jauh lebih mahal.",
+      "Rancangan yang baik selalu mencari keseimbangan antara target daya listrik, ketersediaan ruang, keamanan operasi, dan batas anggaran."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Turbin 40 kW menghasilkan energi 8.640 kWh selama 30 hari (720 jam). Berapa faktor kapasitasnya?",
+     "steps": [
+      "Energi maksimum = 40 × 720 = 28.800 kWh.",
+      "FK = 8.640 / 28.800 = 0,30.",
+      "Dalam persen: 30%."
+     ],
+     "ans": "30%"
+    },
+    {
+     "q": "Turbin berdaya nominal 25 kW memiliki faktor kapasitas 28%. Berapa energi yang dihasilkan dalam 8.000 jam operasi latihan?",
+     "steps": [
+      "Energi = P nominal × jam × FK.",
+      "Energi = 25 × 8.000 × 0,28.",
+      "Energi = 56.000 kWh."
+     ],
+     "ans": "56.000 kWh"
+    },
+    {
+     "q": "Menara rendah di dekat pohon mencatat 4 m/s, sedangkan menara tinggi di padang terbuka mencatat 6 m/s (R sama). Berapa kali daya angin di padang terbuka?",
+     "steps": [
+      "Rasio kecepatan = 6 / 4 = 1,5.",
+      "Rasio daya = 1,5³.",
+      "Rasio daya = 3,375 kali."
+     ],
+     "ans": "3,375 kali"
+    }
+   ],
+   "life": "Di Pembangkit Listrik Tenaga Bayu (PLTB) Sidrap dan Tolo Jeneponto di Sulawesi Selatan, menara baja tinggi dibangun di perbukitan terbuka yang minim halangan agar turbin menangkap angin laut yang kuat dan stabil sepanjang musim angin timur."
+  }
+ ]
+}

@@ -305,7 +305,7 @@ const SHORT = [
 ];
 const DIAGNOSTIC_Q = [
   {
-    "id": "D1",
+    "id": "D1", "level": "C1",
     "concept": "T1-sumber",
     "q": "Manakah sumber energi yang terbarukan?",
     "opts": [
@@ -324,7 +324,7 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D2",
+    "id": "D2", "level": "C2",
     "concept": "T1-energi",
     "q": "Panel berdaya 200 W secara ideal beroperasi setara 4 jam penuh. Satuan energi hasilnya dapat dinyatakan dalam…",
     "opts": [
@@ -343,13 +343,13 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D3",
+    "id": "D3", "level": "C2",
     "concept": "T2-konversi",
     "q": "Kincir air menggerakkan generator. Perubahan utama pada generator adalah…",
     "opts": [
       "Listrik menjadi air",
       "Massa menjadi suhu",
-      "Energi muncul dari nol",
+      "Energi listrik muncul dari nol",
       "Energi mekanik menjadi energi listrik"
     ],
     "ans": 3,
@@ -362,7 +362,7 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D4",
+    "id": "D4", "level": "C2",
     "concept": "T1-sumber",
     "q": "Mengapa keluaran turbin angin dapat berubah?",
     "opts": [
@@ -381,14 +381,14 @@ const DIAGNOSTIC_Q = [
     ]
   },
   {
-    "id": "D5",
+    "id": "D5", "level": "C2",
     "concept": "T3-pemilihan",
     "q": "Sebelum memilih teknologi listrik untuk desa, data penting adalah…",
     "opts": [
-      "Warna alat saja",
-      "Kebutuhan listrik, potensi sumber, dan batas anggaran",
+      "Warna dan bentuk alat yang tersedia",
+      "Kebutuhan listrik, potensi sumber, dan biaya",
       "Nama produk saja",
-      "Jumlah iklan"
+      "Jumlah iklan dan ulasan produk di internet"
     ],
     "ans": 1,
     "exp": "Solusi dipilih berdasarkan kondisi, kebutuhan, serta keterbatasan.",
@@ -489,11 +489,11 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T0-Q1",
+        "id": "T0-Q1", "level": "C2",
         "concept": "sumber",
         "q": "Mengapa batu bara bukan sumber energi terbarukan pada skala waktu manusia?",
         "opts": [
-          "Pembentukannya sangat lambat dibanding penggunaan",
+          "Pembentukannya sangat lambat",
           "Tidak mengandung energi",
           "Hanya dapat dipakai malam",
           "Selalu berasal dari angin"
@@ -508,7 +508,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q2",
+        "id": "T0-Q2", "level": "C3",
         "concept": "daya",
         "q": "Diketahui sebuah panel surya berkapasitas 200 W menghasilkan daya penuh secara konstan selama 3 jam. Hitunglah energi ekuivalen yang dihasilkan oleh panel tersebut!",
         "opts": [
@@ -527,13 +527,13 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q3",
+        "id": "T0-Q3", "level": "C2",
         "concept": "sumber",
         "q": "Biomassa dapat disebut terbarukan jika…",
         "opts": [
           "Semua pohon ditebang tanpa pulih",
           "Selalu tanpa emisi",
-          "Bahan organik dipulihkan dan dikelola secara berkelanjutan",
+          "Bahan organiknya dipulihkan kembali",
           "Bahan bakar fosil dicampur"
         ],
         "ans": 2,
@@ -546,14 +546,14 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q4",
+        "id": "T0-Q4", "level": "C2",
         "concept": "sumber",
         "q": "Jelaskan mengapa durasi jam matahari ekuivalen (equivalent sun hours) lebih singkat dibandingkan dengan lama waktu siang hari!",
         "opts": [
           "Matahari hanya ada dua jam",
           "Siang selalu 24 jam",
           "Panel menghasilkan daya penuh sepanjang siang",
-          "Intensitas radiasi berubah; jam ekuivalen menyetarakan energi"
+          "Intensitas radiasi berubah sepanjang siang"
         ],
         "ans": 3,
         "exp": "Jam ekuivalen merangkum energi radiasi terhadap kondisi acuan.",
@@ -565,7 +565,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T0-Q5",
+        "id": "T0-Q5", "level": "C3",
         "concept": "kriteria",
         "q": "Diketahui panel surya berkapasitas 200 W harus mampu memproduksi energi paling sedikit 0,8 kWh setiap harinya. Tentukan lokasi pada tabel data yang memenuhi syarat produksi energi tersebut!",
         "opts": [
@@ -673,13 +673,13 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T1-Q1",
+        "id": "T1-Q1", "level": "C2",
         "concept": "konversi",
         "q": "Apa rantai perubahan energi pada mikrohidro?",
         "opts": [
           "Potensial air → gerak turbin → listrik",
           "Listrik → air → batu bara",
-          "Cahaya → kimia → listrik",
+          "Cahaya matahari → kimia → listrik",
           "Tidak ada perubahan"
         ],
         "ans": 0,
@@ -692,7 +692,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q2",
+        "id": "T1-Q2", "level": "C3",
         "concept": "debit",
         "q": "Debit 3 L/s setara dengan…",
         "opts": [
@@ -711,7 +711,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q3",
+        "id": "T1-Q3", "level": "C3",
         "concept": "daya",
         "q": "Diketahui data sebuah model sistem mikrohidro: percepatan gravitasi g=10, massa jenis air ρ=1000, tinggi terjunan air H=3 m, efisiensi η=0,6, dan debit aliran  Q=2 L/s. Hitunglah besar daya listrik keluarannya!",
         "opts": [
@@ -730,7 +730,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q4",
+        "id": "T1-Q4", "level": "C3",
         "concept": "efisiensi",
         "q": "Diketahui daya air yang menggerakkan turbin adalah 100 W, sedangkan daya listrik yang dihasilkan oleh generator sebesar 60 W. Hitunglah besar efisiensi sistem tersebut!",
         "opts": [
@@ -749,7 +749,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T1-Q5",
+        "id": "T1-Q5", "level": "C4",
         "concept": "batasan",
         "q": "Diketahui sebuah sistem mikrohidro memiliki rasio daya 18 W per L/s dengan batas pengambilan air maksimum sebesar 4 L/s. Debit aliran air manakah yang dapat menghasilkan daya paling sedikit 54 W?",
         "opts": [
@@ -857,14 +857,14 @@ const LESSONS = [
     },
     quiz: [
       {
-        "id": "T2-Q1",
+        "id": "T2-Q1", "level": "C2",
         "concept": "sistem",
         "q": "Dalam pemilihan solusi, kebutuhan energi sebaiknya dibandingkan dengan…",
         "opts": [
-          "Perkiraan produksi energi pada periode yang sama",
+          "Perkiraan produksi pada periode sama",
           "Warna panel",
           "Daya tanpa durasi",
-          "Jumlah perangkat saja"
+          "Jumlah perangkat yang dipasang"
         ],
         "ans": 0,
         "exp": "Energi harian dibandingkan dengan kebutuhan harian.",
@@ -876,7 +876,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q2",
+        "id": "T2-Q2", "level": "C3",
         "concept": "energi",
         "q": "Diketahui suatu skenario pembangkit gabungan menggunakan 2 unit panel surya (masing-masing berkapasitas produksi 0,6 kWh/hari) serta 2 unit turbin angin (masing-masing 0,3 kWh/hari). Hitunglah total produksi energi harian dari seluruh unit tersebut!",
         "opts": [
@@ -895,7 +895,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q3",
+        "id": "T2-Q3", "level": "C3",
         "concept": "anggaran",
         "q": "Pada sebuah simulasi desain sistem energi, harga virtual satu unit panel surya ditetapkan 3 kredit, sedangkan satu unit turbin angin 2 kredit. Berapakah total kredit yang diperlukan untuk memasang 3 unit panel surya dan 1 unit turbin angin?",
         "opts": [
@@ -914,7 +914,7 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q4",
+        "id": "T2-Q4", "level": "C4",
         "concept": "pemilihan",
         "q": "Diketahui spesifikasi unit pembangkit: panel surya (0,6 kWh/hari; 3 kredit) dan turbin angin (0,3 kWh/hari; 2 kredit). Tentukan pilihan kombinasi berjumlah total 4 unit yang mampu menghasilkan energi paling sedikit 2 kWh/hari dengan biaya tidak melebihi 11 kredit!",
         "opts": [
@@ -933,14 +933,14 @@ const LESSONS = [
         ]
       },
       {
-        "id": "T2-Q5",
+        "id": "T2-Q5", "level": "C4",
         "concept": "dampak",
         "q": "Produksi harian melebihi kebutuhan. Apakah listrik pasti tersedia setiap saat?",
         "opts": [
-          "Belum tentu; waktu produksi dan konsumsi harus diperiksa",
+          "Belum tentu; waktunya harus diperiksa",
           "Pasti tersedia",
           "Tidak perlu data beban",
-          "Penyimpanan selalu gratis"
+          "Pasti; penyimpanan selalu gratis"
         ],
         "ans": 0,
         "exp": "Energi harian cukup tidak menjamin kesesuaian tiap jam.",
@@ -956,7 +956,7 @@ const LESSONS = [
 ];
 const POST_Q = [
   {
-    "id": "P1",
+    "id": "P1", "level": "C1",
     "concept": "T1-sumber",
     "q": "Sumber panas dari dalam bumi yang dapat dimanfaatkan disebut…",
     "opts": [
@@ -975,7 +975,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P2",
+    "id": "P2", "level": "C3",
     "concept": "T1-energi",
     "q": "Diketahui sebuah panel surya berkapasitas 300 W beroperasi ideal (tanpa kerugian energi) dengan durasi penyinaran ekuivalen 4 jam setiap hari. Hitunglah besar energi harian yang diproduksi panel tersebut!",
     "opts": [
@@ -994,7 +994,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P3",
+    "id": "P3", "level": "C3",
     "concept": "T1-sumber",
     "q": "Dua lokasi menggunakan panel identik. Lokasi A 2 jam ekuivalen, B 5 jam. Perbandingan energi B/A?",
     "opts": [
@@ -1013,7 +1013,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P4",
+    "id": "P4", "level": "C2",
     "concept": "T2-konversi",
     "q": "Pembangkit surya fotovoltaik mengubah…",
     "opts": [
@@ -1032,7 +1032,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P5",
+    "id": "P5", "level": "C3",
     "concept": "T2-daya",
     "q": "Diketahui data sebuah pembangkit mikrohidro: percepatan gravitasi g=10, massa jenis air ρ=1000, tinggi terjunan H=3 m, efisiensi η=0,6, dan debit aliran  Q=4 L/s. Hitunglah daya listrik keluarannya!",
     "opts": [
@@ -1051,7 +1051,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P6",
+    "id": "P6", "level": "C3",
     "concept": "T2-efisiensi",
     "q": "Diketahui daya mekanik yang masuk ke sebuah generator adalah 80 W, sedangkan daya listrik yang dihasilkan sebesar 64 W. Hitunglah besar efisiensi kerja generator tersebut!",
     "opts": [
@@ -1070,7 +1070,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P7",
+    "id": "P7", "level": "C3",
     "concept": "T2-konversi",
     "q": "Pada model mikrohidro, tinggi jatuh air digandakan, debit dan efisiensi sama. Daya listrik…",
     "opts": [
@@ -1089,13 +1089,13 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P8",
+    "id": "P8", "level": "C3",
     "concept": "T3-pemilihan",
     "q": "Diketahui kapasitas produksi 1 unit panel surya adalah 0,6 kWh dan 1 unit turbin angin adalah 0,3 kWh pada sistem berjumlah 4 unit. Apabila 1 unit angin digantikan oleh 1 unit surya, energi sistem tersebut…",
     "opts": [
       "Naik 0,3 kWh/hari",
       "Turun 0,3",
-      "Naik 0,9",
+      "Naik 0,9 kWh/hari",
       "Tetap"
     ],
     "ans": 0,
@@ -1108,7 +1108,7 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P9",
+    "id": "P9", "level": "C4",
     "concept": "T3-pemilihan",
     "q": "Diketahui dua pilihan konfigurasi pembangkit: Opsi A (4 unit angin: 1,2 kWh; 8 kredit) dan Opsi B (3 unit surya + 1 unit angin: 2,1 kWh; 11 kredit). Tentukan pilihan yang memenuhi syarat target energi minimal 2 kWh dan anggaran maksimal 11 kredit!",
     "opts": [
@@ -1127,14 +1127,14 @@ const POST_Q = [
     ]
   },
   {
-    "id": "P10",
+    "id": "P10", "level": "C4",
     "concept": "T3-dampak",
     "q": "Desa ingin memasang mikrohidro pada aliran sungai. Data yang harus ditinjau sebelum keputusan?",
     "opts": [
       "Debit sekali saja",
       "Hanya harga termurah",
-      "Debit musiman, kebutuhan air warga, ekologi, biaya, dan kebutuhan listrik",
-      "Hanya energi maksimum"
+      "Debit musiman, ekologi, dan biaya",
+      "Hanya energi maksimum turbin"
     ],
     "ans": 2,
     "exp": "Sumber terbarukan tetap mempunyai batas lingkungan dan sosial.",
