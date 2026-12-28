@@ -1,0 +1,1427 @@
+{
+  "module": "T11-03",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji10",
+      "q": "Berapa kode studio pada 0 V?",
+      "a": "B",
+      "e": "Kode = 0/5 × 255 = 0. Masukan nol selalu memberi kode terendah.",
+      "o": [
+        [
+          "1",
+          "Kode 1 mewakili tegangan sedikit di atas nol. Penomoran kode dimulai lebih awal."
+        ],
+        [
+          "0",
+          ""
+        ],
+        [
+          "5",
+          "5 adalah tegangan acuannya. Masukkan V = 0 ke rumus kode."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji11",
+      "q": "Masukan 1,5 V pada model studio menghasilkan kode apa?",
+      "a": "B",
+      "e": "1,5/5 × 255 = 76,5. Studio membulatkannya ke atas menjadi 77.",
+      "o": [
+        [
+          "150",
+          "1,5 kamu kalikan 100. Skala studio memakai 255 untuk 5 V."
+        ],
+        [
+          "77",
+          ""
+        ],
+        [
+          "76",
+          "Hasil baginya 76,5. Studio membulatkan ke kode terdekat, bukan memotong komanya."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji12",
+      "q": "Jenis jalur mana cocok membaca tegangan berubah halus sebagai banyak tingkat?",
+      "a": "C",
+      "e": "Masukan digital hanya membedakan tinggi dan rendah. ADC membaginya menjadi banyak tingkat.",
+      "o": [
+        [
+          "LED",
+          "LED menampilkan keluaran. Tegangan yang ingin dibaca harus masuk ke papan."
+        ],
+        [
+          "Keluaran digital biasa",
+          "Keluaran digital mengirim, bukan membaca. Selain itu, tingkatnya hanya dua."
+        ],
+        [
+          "Masukan analog dengan ADC",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji13",
+      "q": "Satu bit tambahan mengubah 128 kemungkinan menjadi berapa?",
+      "a": "B",
+      "e": "Bit tambahan bisa bernilai 0 atau 1, jadi setiap kombinasi lama menjadi dua: 128 × 2 = 256.",
+      "o": [
+        [
+          "255",
+          "Itu kode terbesarnya. Yang ditanyakan adalah banyaknya kemungkinan."
+        ],
+        [
+          "256",
+          ""
+        ],
+        [
+          "129",
+          "Satu bit bukan menambah satu kemungkinan. Setiap kemungkinan lama bisa berpasangan dengan 0 atau 1."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji14",
+      "q": "Kode tanpa tanda biner 00000101 mewakili angka apa?",
+      "a": "A",
+      "e": "Bit yang bernilai 1 mewakili 4 dan 1, jadi nilainya 4 + 1 = 5.",
+      "o": [
+        [
+          "5",
+          ""
+        ],
+        [
+          "6",
+          "Bit bernilai 2 berisi nol. Bit yang menyala adalah yang bernilai 4 dan 1."
+        ],
+        [
+          "101",
+          "Kamu membacanya sebagai bilangan desimal. Setiap posisi biner bernilai dua kali posisi di kanannya."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji15",
+      "q": "Dua sensor memberi 2 V dan 3 V pada kondisi sama. Apa yang perlu diperiksa sebelum menilai salah satu?",
+      "a": "C",
+      "e": "Tiap sensor bisa punya hubungan suhu dan tegangan yang berbeda. Bandingkan hasil konversinya, bukan voltasenya.",
+      "o": [
+        [
+          "Jumlah huruf pada nama tiap sensor",
+          "Panjang nama tidak mengubah tegangan. Pikirkan bagaimana tiap sensor mengubah kondisi menjadi volt."
+        ],
+        [
+          "Warna papan",
+          "Warna papan tidak masuk ke persamaan sensor. Dua sensor bisa benar walaupun keluarannya berbeda."
+        ],
+        [
+          "Karakteristik konversi masing-masing",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-uji16",
+      "q": "V wakil kode 51 pada rentang 0 sampai 10 V dengan 8 bit berapa?",
+      "a": "B",
+      "e": "V = 10 × 51/255 = 2 V. Kode 51 adalah seperlima dari kode tertinggi.",
+      "o": [
+        [
+          "51 V",
+          "51 adalah kodenya. Kode masih harus dikalikan besar satu langkah tegangan."
+        ],
+        [
+          "2 V",
+          ""
+        ],
+        [
+          "1 V",
+          "Itu jawaban untuk rentang 0 sampai 5 V. Rentang di soal dua kali lebih lebar."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji17",
+      "q": "Sebuah tim hendak menyimpan seluruh rentang ADC delapan bit dalam variabel tiga bit tanpa tanda. Nilai uji terkecil mana yang mengungkap kegagalan rancangan itu?",
+      "a": "B",
+      "e": "Tiga bit hanya bisa menyimpan 0 sampai 7. Angka 8 adalah nilai pertama yang tidak muat.",
+      "o": [
+        [
+          "0",
+          "Nol cukup disimpan dalam tiga bit. Uji ini lolos, jadi kegagalannya tidak terlihat."
+        ],
+        [
+          "8",
+          ""
+        ],
+        [
+          "7",
+          "Tiga bit bernilai 1 sama dengan 7, jadi masih muat. Kegagalan mulai tepat setelahnya."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji18",
+      "q": "Mengapa lampu tetap padam saat kode berubah dari 12 ke 140?",
+      "a": "C",
+      "e": "12 dan 140 sama-sama di bawah 153. Kodenya berubah, tetapi keputusannya tetap padam.",
+      "o": [
+        [
+          "Kepekaan nol",
+          "Kodenya berubah jauh, berarti sensornya merespons. Periksa aturan yang menyalakan lampunya."
+        ],
+        [
+          "ADC tidak membaca kode",
+          "Perubahan kode adalah bukti ADC membaca. Bandingkan kedua kode dengan ambang."
+        ],
+        [
+          "Keduanya di bawah ambang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-uji19",
+      "q": "Uji paling peka untuk memeriksa titik batas LED mana?",
+      "a": "A",
+      "e": "Keputusan berubah dari padam ke menyala tepat di antara 152 dan 153. Kesalahan batas terlihat di sana.",
+      "o": [
+        [
+          "152 dan 153",
+          ""
+        ],
+        [
+          "0 dan 10",
+          "Kedua kode jauh di bawah ambang. Kesalahan tanda batas tidak akan terlihat."
+        ],
+        [
+          "240 dan 255",
+          "Kedua kode sama-sama menyalakan lampu. Uji yang peka harus mengapit batasnya."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji20",
+      "q": "Pilih dua tugas yang sesuai untuk mikrokontroler.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Mikrokontroler membaca masukan, memprosesnya, lalu mengatur keluaran. Ia tidak dirancang untuk komputasi berat.",
+      "o": [
+        [
+          "Menciptakan energi",
+          "Mikrokontroler memakai energi dari catu daya. Ia hanya mengatur pemakaiannya."
+        ],
+        [
+          "Membaca sensor",
+          ""
+        ],
+        [
+          "Menghasilkan cahaya langsung dari kode tanpa komponen",
+          "Kode hanya angka. Untuk menghasilkan cahaya tetap dibutuhkan komponen pemancar."
+        ],
+        [
+          "Mengatur indikator",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji21",
+      "q": "Pilih kode delapan bit tanpa tanda yang sah.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Delapan bit tanpa tanda memuat 0 sampai 255. Bilangan negatif, pecahan, dan nilai di atas 255 tidak sah.",
+      "o": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "−1",
+          "Kode tanpa tanda tidak bisa mewakili bilangan negatif. Mulailah dari nol."
+        ],
+        [
+          "254",
+          ""
+        ],
+        [
+          "256",
+          "Delapan bit yang semuanya 1 belum mencapai angka ini. Kode terbesarnya satu lebih kecil."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-uji22",
+      "q": "Layar menerima kode 128 dari dua papan tetapi menunjukkan tegangan berbeda. Pemetaan linier dimulai dari nol. Pilih dua karakteristik yang perlu dibandingkan untuk menjelaskan perbedaan itu.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tegangan wakil = kode × acuan : kode tertinggi. Acuan atau jumlah bit yang berbeda mengubah hasilnya.",
+      "o": [
+        [
+          "Jumlah bit",
+          ""
+        ],
+        [
+          "Tegangan acuan",
+          ""
+        ],
+        [
+          "Durasi animasi",
+          "Lama animasi hanya tampilan. Tegangan dihitung dari kode dan pengaturan konverternya."
+        ],
+        [
+          "Warna lampu",
+          "Lampu bekerja setelah kode dibaca. Cari besaran yang masuk ke rumus konversi."
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-uji23",
+      "q": "Pilih dua kode yang menghasilkan LED aktif di studio.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "LED menyala mulai kode 153. Kode 153 tepat di batas dan 200 di atasnya, jadi keduanya menyala.",
+      "o": [
+        [
+          "200",
+          ""
+        ],
+        [
+          "100",
+          "Kode ini masih jauh di bawah ambang studio. Bandingkan dengan syarat \"minimal\"."
+        ],
+        [
+          "152",
+          "Kurang satu dari ambang tetap padam. Syaratnya harus tercapai, bukan hampir."
+        ],
+        [
+          "153",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji24",
+      "q": "Nilai analog bisa berubah tanpa mengubah hasil pembulatan.",
+      "a": "B",
+      "e": "Satu kode mewakili rentang tegangan yang sempit. Perubahan kecil di dalam rentang itu tidak mengubah kodenya."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji25",
+      "q": "Keluaran konverter delapan bit selalu mempunyai satuan volt.",
+      "a": "S",
+      "e": "Keluarannya bilangan tanpa satuan. Untuk mendapat volt, kode dikalikan acuan lalu dibagi 255."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-uji26",
+      "q": "Semakin besar acuan, semakin halus interval tegangan pada bit tetap.",
+      "a": "S",
+      "e": "Banyak kodenya tetap, sedangkan rentangnya melebar. Setiap langkah jadi mewakili tegangan yang lebih besar."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji27",
+      "q": "Berapa jumlah kode untuk ADC enam bit?",
+      "a": {
+        "accepted": [
+          "64"
+        ],
+        "numeric": 64.0,
+        "tolerance": 0.0001
+      },
+      "e": "Enam bit memberi 2⁶ = 64 kode, yaitu 0 sampai 63."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji28",
+      "q": "Hitung selisih kode studio saat tegangan berubah dari 1 ke 4 V.",
+      "a": {
+        "accepted": [
+          "153"
+        ],
+        "numeric": 153.0,
+        "tolerance": 0.0001
+      },
+      "e": "1 V menjadi kode 51 dan 4 V menjadi 204. Selisihnya 153."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji29",
+      "q": "Berapa jumlah interval antarkode dari 0 hingga 1023?",
+      "a": {
+        "accepted": [
+          "1023"
+        ],
+        "numeric": 1023.0,
+        "tolerance": 0.0001
+      },
+      "e": "Dari kode 0 ke 1023 ada 1023 langkah, walau banyak kodenya 1024."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-uji30",
+      "q": "Kode 85 pada ADC 8 bit dengan acuan 3 V. Berapa tegangan wakil dalam volt?",
+      "a": {
+        "accepted": [
+          "1"
+        ],
+        "numeric": 1.0,
+        "tolerance": 0.0001
+      },
+      "e": "V = 3 × 85/255 = 1 V, karena 85 adalah sepertiga dari 255."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji31",
+      "q": "Rancang pengujian fungsi pembanding lampu pada kode 153. Bedakan kesalahan operator dan ambang terbalik.",
+      "a": {
+        "model_answer": "Uji 152, 153, 154. Syarat minimal memberi 0,1,1. Operator lebih dari memberi 0,0,1. Kurang dari memberi 1,0,0. Bandingkan urutan hasil.",
+        "rubric": [
+          "Menguji tiga kode di sekitar batas: 152, 153, dan 154",
+          "Menulis hasil yang benar, yaitu 0, 1, 1",
+          "Menunjukkan operator \"lebih dari\" menghasilkan 0, 0, 1",
+          "Menunjukkan syarat terbalik menghasilkan 1, 0, 0"
+        ]
+      },
+      "e": "Titik tepat di batas dan kedua tetangganya cukup untuk membedakan kedua kesalahan."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-uji32",
+      "q": "Bandingkan rentang 0–5 V serta 0–10 V untuk sensor virtual 0–4 V pada ADC delapan bit. Pilih untuk resolusi.",
+      "a": {
+        "model_answer": "Keduanya mencakup 4 V. Interval 5/255 sekitar 19,6 mV dan 10/255 sekitar 39,2 mV. Rentang 5 V memberi langkah lebih halus pada model ideal.",
+        "rubric": [
+          "Memeriksa bahwa kedua rentang mencakup 4 V",
+          "Menghitung langkah 5/255 V, sekitar 19,6 mV",
+          "Menghitung langkah 10/255 V, sekitar 39,2 mV",
+          "Memilih rentang 0–5 V dan menyebut alasannya: langkahnya lebih halus"
+        ]
+      },
+      "e": "Pilih rentang terkecil yang masih memuat seluruh sinyal agar kode tidak terbuang."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji10",
+      "q": "Berapa detik untuk 750 ms?",
+      "a": "A",
+      "e": "1 s = 1000 ms, jadi 750 : 1000 = 0,75 s.",
+      "o": [
+        [
+          "0,75",
+          ""
+        ],
+        [
+          "750",
+          "Angkanya masih dalam milidetik. Satu sekon berisi seribu milidetik."
+        ],
+        [
+          "7,5",
+          "Kamu membagi dengan seratus. Awalan mili berarti seperseribu."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji11",
+      "q": "Jam sekarang 740 ms, terakhir 410. Periode 350 ms. Kapan paling awal jadwal berikut?",
+      "a": "B",
+      "e": "Jadwal berikutnya = waktu terakhir + periode = 410 + 350 = 760 ms. Pada 740 ms belum waktunya.",
+      "o": [
+        [
+          "740 ms",
+          "Baru 330 ms berlalu sejak pembacaan terakhir. Jadwalnya belum tiba."
+        ],
+        [
+          "760 ms",
+          ""
+        ],
+        [
+          "1090 ms",
+          "Periodenya kamu tambahkan ke jam sekarang. Jadwal dihitung dari pembacaan terakhir."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji12",
+      "q": "Berapa tik Studio untuk 1 Hz?",
+      "a": "B",
+      "e": "1 Hz berarti periodenya 1000 ms. Satu tik 100 ms, jadi perlu 10 tik.",
+      "o": [
+        [
+          "5",
+          "Lima tik berlangsung 500 ms, jadi kejadiannya berulang dua kali tiap sekon. Satu hertz lebih jarang dari itu."
+        ],
+        [
+          "10",
+          ""
+        ],
+        [
+          "1",
+          "Satu tik hanya 100 ms. Butuh beberapa tik untuk mencapai satu sekon."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji13",
+      "q": "Setiap putaran mengatur n nol lalu menambah satu. Berapa setelah 20 putaran?",
+      "a": "A",
+      "e": "Setiap putaran n dikembalikan ke nol lalu ditambah satu, jadi nilainya selalu berakhir 1.",
+      "o": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "0",
+          "Setelah dinolkan, masih ada penambahan sebelum putaran berakhir. Ikuti urutannya."
+        ],
+        [
+          "20",
+          "Kamu menganggap hitungannya menumpuk. Padahal setiap putaran menghapus hasil sebelumnya."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji14",
+      "q": "Pada f 2,5 Hz ideal, banyak siklus dalam 4 sekon?",
+      "a": "C",
+      "e": "Banyak siklus = frekuensi × waktu = 2,5 × 4 = 10.",
+      "o": [
+        [
+          "6,5",
+          "Frekuensi dan waktu kamu jumlahkan. Kalikan banyak siklus tiap sekon dengan lamanya."
+        ],
+        [
+          "1,6",
+          "Waktu kamu bagi dengan frekuensi. Semakin lama diamati, siklusnya semakin banyak."
+        ],
+        [
+          "10",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji15",
+      "q": "Jam menunjukkan 3 s, kode membandingkannya langsung dengan ambang 500 ms. Apa yang diperlukan?",
+      "a": "B",
+      "e": "3 s setara 3000 ms. Tanpa penyamaan, angka 3 dianggap 3 ms dan selalu di bawah ambang.",
+      "o": [
+        [
+          "Hapus waktu",
+          "Tanpa waktu, jadwal tidak bisa dibuat. Data waktunya ada, hanya ukurannya berbeda."
+        ],
+        [
+          "Samakan satuan",
+          ""
+        ],
+        [
+          "Bandingkan 3 dan 500",
+          "3 tampak lebih kecil daripada 500, padahal 3 s jauh lebih lama. Angka hanya bisa dibandingkan bila ukurannya sama."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji16",
+      "q": "Berapa sampel pada waktu 0 hingga 1 sekon termasuk kedua ujung jika periode 0,25 s dan awal di nol?",
+      "a": "C",
+      "e": "Waktu bacanya 0; 0,25; 0,5; 0,75; dan 1 s. Ada empat selang dan lima titik.",
+      "o": [
+        [
+          "4",
+          "Itu banyak selangnya. Sampel pertama di t = 0 juga ikut dihitung."
+        ],
+        [
+          "3",
+          "Kedua ujung kamu buang, padahal soal menyertakannya. Tulis semua waktu sampelnya."
+        ],
+        [
+          "5",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-uji17",
+      "q": "Laju dua sensor sama rata-rata. Apakah simpangan selangnya selalu sama?",
+      "a": "A",
+      "e": "Selang 100, 100 dan selang 50, 150 mempunyai rata-rata sama, tetapi keteraturannya berbeda.",
+      "o": [
+        [
+          "Tidak",
+          ""
+        ],
+        [
+          "Ya",
+          "Rata-rata sama bisa berasal dari selang yang rapi atau acak. Bandingkan 100, 100 dengan 50, 150."
+        ],
+        [
+          "Harus nol",
+          "Simpangan nol hanya terjadi bila semua selang persis sama. Tidak ada data yang menyatakan itu."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji18",
+      "q": "Tugas A dilakukan tiap siklus 100 ms, tugas B tiap siklus kelima. Berapa laju B?",
+      "a": "B",
+      "e": "Tugas B berjalan setiap 5 × 100 = 500 ms, jadi lajunya 2 kali tiap sekon.",
+      "o": [
+        [
+          "10 Hz",
+          "Itu laju tugas A. Tugas B melewatkan empat dari lima siklus."
+        ],
+        [
+          "2 Hz",
+          ""
+        ],
+        [
+          "50 Hz",
+          "Kamu mengalikan dengan lima. Tugas yang lebih jarang punya laju lebih kecil."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-uji19",
+      "q": "Pencatat mengambil 50 sampel per sekon tetapi hanya menyimpan satu dari lima. Berapa laju data tersimpan?",
+      "a": "B",
+      "e": "Yang disimpan hanya seperlima dari 50 sampel, yaitu 10 sampel tiap sekon.",
+      "o": [
+        [
+          "250 per sekon",
+          "Laju kamu kalikan lima. Menyimpan sebagian tidak mungkin menambah data."
+        ],
+        [
+          "10 per sekon",
+          ""
+        ],
+        [
+          "50 per sekon",
+          "Itu laju pembacaannya. Empat dari lima sampel tidak disimpan."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji20",
+      "q": "Pilih dua periode yang memberi laju minimal 4 Hz.",
+      "a": [
+        "A",
+        "D"
+      ],
+      "e": "4 Hz berarti periodenya 250 ms. Periode yang sama atau lebih pendek memberi laju minimal 4 Hz.",
+      "o": [
+        [
+          "100 ms",
+          ""
+        ],
+        [
+          "300 ms",
+          "Lajunya sekitar 3,3 Hz, masih kurang. Hitung periode terpanjang yang diizinkan."
+        ],
+        [
+          "500 ms",
+          "Dalam satu sekon hanya muat dua kejadian. Periode panjang berarti laju kecil."
+        ],
+        [
+          "250 ms",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-uji21",
+      "q": "Pilih dua catatan untuk menghitung frekuensi rata-rata dari beberapa siklus lengkap.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Frekuensi rata-rata = jumlah siklus : waktu total. Kedua angka itu harus dicatat.",
+      "o": [
+        [
+          "Tipe layar",
+          "Tipe layar tidak mengubah hitungan siklus. Pikirkan apa yang dibagi dengan apa."
+        ],
+        [
+          "Nama program",
+          "Nama program tidak memuat angka apa pun. Frekuensi butuh banyak kejadian dan lamanya."
+        ],
+        [
+          "Jumlah siklus",
+          ""
+        ],
+        [
+          "Durasi keseluruhan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji22",
+      "q": "Pilih risiko jeda yang menahan program tunggal.",
+      "a": [
+        "B",
+        "D"
+      ],
+      "e": "Selama program ditahan, tidak ada instruksi lain yang berjalan. Tombol yang ditekan singkat bisa tidak terbaca.",
+      "o": [
+        [
+          "Resolusi ADC otomatis naik",
+          "Resolusi ditentukan oleh banyak bit. Menunggu tidak menambah bit."
+        ],
+        [
+          "Respons tugas lain tertunda",
+          ""
+        ],
+        [
+          "Jeda menjadi negatif",
+          "Waktu tunggu paling kecil nol. Yang terganggu adalah tugas lain selama menunggu."
+        ],
+        [
+          "Tombol singkat bisa terlewat",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-uji23",
+      "q": "Pencatat harus menghasilkan 10 Hz dengan pekerjaan dan waktu tunggu berurutan. Pilih dua rancangan yang memenuhi target meski pembagian waktunya berbeda.",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "10 Hz berarti satu putaran 100 ms. 40 + 60 dan 20 + 80 sama-sama 100 ms.",
+      "o": [
+        [
+          "40 dan 60 ms",
+          ""
+        ],
+        [
+          "50 dan 25 ms",
+          "Satu putaran hanya 75 ms, sehingga lajunya lebih dari 13 Hz. Jumlahkan kerja dan tunggunya."
+        ],
+        [
+          "20 dan 80 ms",
+          ""
+        ],
+        [
+          "100 dan 10 ms",
+          "Satu putaran 110 ms, jadi lajunya sekitar 9 Hz. Totalnya masih lewat dari target."
+        ]
+      ]
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji24",
+      "q": "Dua kali lebih banyak tik berarti dua kali laju.",
+      "a": "S",
+      "e": "Tik lebih banyak membuat periodenya lebih panjang. Dua kali tik berarti lajunya menjadi setengah."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji25",
+      "q": "Jam dapat dipakai sebagai dasar jadwal pengambilan sampel.",
+      "a": "B",
+      "e": "Program membandingkan waktu sekarang dengan waktu baca terakhir. Bila selisihnya sudah cukup, sampel diambil."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-uji26",
+      "q": "Frekuensi 0,5 Hz dapat diwujudkan dengan satu kejadian tiap dua sekon.",
+      "a": "B",
+      "e": "T = 1/f = 1/0,5 = 2 s, jadi satu kejadian tiap dua sekon."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji27",
+      "q": "Berapa ms jeda untuk periode 80 ms dengan kerja berurutan 17 ms?",
+      "a": {
+        "accepted": [
+          "63"
+        ],
+        "numeric": 63.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kerja 17 ms sudah termasuk dalam periode. Jedanya tinggal 80 − 17 = 63 ms."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji28",
+      "q": "Berapa menit untuk 600 siklus pada 5 Hz?",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2.0,
+        "tolerance": 0.0001
+      },
+      "e": "600 siklus : 5 siklus per sekon = 120 s, sama dengan 2 menit."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji29",
+      "q": "Empat selang 100, 100, 140, 100 ms. Berapa rata-ratanya dalam ms?",
+      "a": {
+        "accepted": [
+          "110"
+        ],
+        "numeric": 110.0,
+        "tolerance": 0.0001
+      },
+      "e": "(100 + 100 + 140 + 100)/4 = 440/4 = 110 ms."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-uji30",
+      "q": "Berapa Hz frekuensi awal jika setelah periode dilipat tiga lajunya 4 Hz?",
+      "a": {
+        "accepted": [
+          "12"
+        ],
+        "numeric": 12.0,
+        "tolerance": 0.0001
+      },
+      "e": "Periode tiga kali membuat laju menjadi sepertiga. Jadi laju awalnya 3 × 4 = 12 Hz."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji31",
+      "q": "Sensor menghasilkan pulsa pada 250–300 ms. Bandingkan jadwal 100 dan 250 ms mulai nol untuk interval pulsa termasuk awal tanpa akhir.",
+      "a": {
+        "model_answer": "Jadwal 100 membaca 200 lalu 300, keduanya di luar pulsa. Jadwal 250 membaca tepat 250 sehingga mendeteksi. Posisi pembacaan juga menentukan keberhasilan.",
+        "rubric": [
+          "Menulis waktu baca di sekitar pulsa untuk jadwal 100 ms, yaitu 200 dan 300",
+          "Menunjukkan jadwal 100 ms melewatkan pulsa karena titik 300 tidak termasuk",
+          "Menunjukkan jadwal 250 ms membaca tepat di 250",
+          "Menyimpulkan posisi waktu baca ikut menentukan, bukan hanya kerapatannya"
+        ]
+      },
+      "e": "Agar pulsa 50 ms pasti tertangkap, selang bacanya tidak boleh lebih dari 50 ms."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-uji32",
+      "q": "Rancang pengujian target periode 200 ms saat kerja berubah 20 hingga 60 ms.",
+      "a": {
+        "model_answer": "Jeda tetap 180 menghasilkan 200 hingga 240 ms. Gunakan jam untuk memulai setiap 200 ms. Catat cap awal selama banyak siklus, periksa selisih terhadap 200 dan laporkan penyimpangan.",
+        "rubric": [
+          "Menghitung periode 200 sampai 240 ms bila jedanya tetap 180 ms",
+          "Memakai jam untuk memulai pekerjaan setiap 200 ms",
+          "Mencatat waktu mulai selama banyak siklus",
+          "Membandingkan selisih waktu mulai dengan 200 ms dan melaporkan penyimpangannya"
+        ]
+      },
+      "e": "Jeda tetap menambah waktu kerja ke periode. Jadwal berbasis jam tidak."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji10",
+      "q": "Pada 0,1,1,1,0, berapa tepi naik?",
+      "a": "A",
+      "e": "Dari keadaan awal rendah, perubahan 0 ke 1 hanya terjadi sekali. Sampel 1 berikutnya hanya lanjutan tekanan.",
+      "o": [
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          "Perubahan 1 ke 0 ikut kamu hitung. Tepi naik hanya memandang satu arah."
+        ],
+        [
+          "3",
+          "Itu banyak sampel tinggi. Selama ditahan, tidak ada tepi baru."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji11",
+      "q": "Jika awal 1 lalu 0,1, apakah ada tekanan baru?",
+      "a": "B",
+      "e": "Masukan turun ke 0, lalu naik ke 1. Perubahan 0 ke 1 itu adalah satu tekanan baru.",
+      "o": [
+        [
+          "Tidak karena akhir sama",
+          "Nilai akhir memang sama dengan awalnya, tetapi di tengahnya sinyal sempat turun. Telusuri setiap perpindahan."
+        ],
+        [
+          "Ya, setelah dilepas",
+          ""
+        ],
+        [
+          "Dua tekanan",
+          "Perpindahan pertama adalah pelepasan. Hanya perpindahan naik yang dihitung."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji12",
+      "q": "Batas diganti minimal lima. Berapa tekanan tambahan dari dua?",
+      "a": "B",
+      "e": "Batasnya sekarang 5 dan hitungannya baru 2, jadi perlu 5 − 2 = 3 tekanan lagi.",
+      "o": [
+        [
+          "4",
+          "Syaratnya \"minimal\", jadi cukup mencapai lima. Kamu menghitung sampai melewatinya."
+        ],
+        [
+          "3",
+          ""
+        ],
+        [
+          "5",
+          "Dua tekanan sudah tercatat. Kurangkan dari syarat barunya."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji13",
+      "q": "Program menaikkan c setiap sampel tinggi. Mana yang memicu galat paling jelas?",
+      "a": "C",
+      "e": "Selama tombol ditahan, setiap sampel tinggi menambah hitungan. Satu tekanan panjang jadi terhitung berkali-kali.",
+      "o": [
+        [
+          "Satu sampel tinggi",
+          "Dengan satu sampel tinggi, hitungan tingkat dan tepi sama-sama satu. Kesalahannya tersembunyi."
+        ],
+        [
+          "Tanpa tekanan",
+          "Tanpa tekanan, kedua cara memberi nol. Cari keadaan ketika satu tekanan memberi banyak sampel tinggi."
+        ],
+        [
+          "Tekanan panjang",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji14",
+      "q": "Jika palang tegak pada hitungan tiga, operator yang sesuai?",
+      "a": "A",
+      "e": "Tepat pada hitungan tiga palang sudah tegak, jadi angka 3 harus termasuk: c ≥ 3.",
+      "o": [
+        [
+          "c ≥ 3",
+          ""
+        ],
+        [
+          "c < 3",
+          "Tanda ini menegakkan palang saat hitungan belum mencapai tiga. Arahnya terbalik."
+        ],
+        [
+          "c > 3",
+          "Pada hitungan tepat tiga, syarat ini masih gagal. Kesamaan harus ikut diterima."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji15",
+      "q": "Penyaring mensyaratkan stabil lima sampel. Tekanan nyata hanya tiga sampel. Apa akibatnya?",
+      "a": "C",
+      "e": "Tekanan tiga sampel belum mencapai syarat lima sampel stabil, jadi dianggap gangguan dan diabaikan.",
+      "o": [
+        [
+          "Dihitung lima kali",
+          "Tekanan yang tidak lolos penyaring tidak menambah hitungan sama sekali. Lima adalah syarat stabilnya, bukan jumlah hitungan."
+        ],
+        [
+          "Selalu terdeteksi",
+          "Penyaring menolak sinyal yang terlalu singkat. Bandingkan lama tekanan dengan syaratnya."
+        ],
+        [
+          "Tekanan bisa diabaikan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji16",
+      "q": "Hitungan terus naik walau target tetap 90°. Mengapa?",
+      "a": "A",
+      "e": "Target hanya punya dua nilai, 0° dan 90°. Setelah batas tercapai, hitungan tambahan tidak mengubahnya.",
+      "o": [
+        [
+          "Target dibatasi dua keadaan",
+          ""
+        ],
+        [
+          "Memori pasti gagal menyimpan",
+          "Hitungannya tetap naik, jadi memori bekerja. Lihat bagaimana target ditentukan dari hitungan."
+        ],
+        [
+          "Tepian tak ada",
+          "Kalau tidak ada tepi, hitungannya tidak akan bertambah. Yang diam hanya targetnya."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji17",
+      "q": "Program selalu memberi nol atau satu setelah tiap putaran. Apa dugaan saat beberapa tekanan gagal membuka palang?",
+      "a": "B",
+      "e": "Bila hitungan dikosongkan di setiap putaran, nilainya tidak pernah mencapai batas tiga.",
+      "o": [
+        [
+          "Batas tekanan palang dipasang terlalu rendah",
+          "Ambang yang rendah membuat palang lebih cepat terbuka. Gejalanya justru sebaliknya."
+        ],
+        [
+          "Penghitung diinisialisasi ulang tiap putaran",
+          ""
+        ],
+        [
+          "Servo lambat",
+          "Servo hanya menerima target. Hitungan yang tidak pernah melewati satu berasal dari program."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-uji18",
+      "q": "Untuk tombol aktif rendah, peralihan saat mulai ditekan adalah apa?",
+      "a": "C",
+      "e": "Tombol aktif rendah bernilai 1 saat dilepas dan 0 saat ditekan. Jadi tekanan terlihat sebagai 1 ke 0.",
+      "o": [
+        [
+          "0 ke 1",
+          "Perubahan ini terjadi saat tombol aktif rendah dilepas. Keadaan ditekan justru bernilai rendah."
+        ],
+        [
+          "0 ke 0",
+          "Tanpa perubahan, tidak ada peralihan. Cari perpindahan dari keadaan lepas ke ditekan."
+        ],
+        [
+          "1 ke 0",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-uji19",
+      "q": "Dua rekaman sama-sama berisi tiga sampel tinggi. Mana pasti benar?",
+      "a": "C",
+      "e": "Tiga sampel tinggi berturut-turut bisa satu tekanan panjang. Bila terpisah, itu tiga tekanan.",
+      "o": [
+        [
+          "Keduanya tiga tekanan",
+          "Tiga sampel tinggi bisa berasal dari satu tekanan yang ditahan. Lihat apakah ada nol di antaranya."
+        ],
+        [
+          "Pasti satu tekanan",
+          "Sampel tinggi bisa terpisah oleh keadaan rendah. Banyak kelompoknya belum diketahui."
+        ],
+        [
+          "Jumlah tekanan bisa berbeda",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji20",
+      "q": "Penghitung berbasis tingkat sering mengira tiga sampel tinggi berarti tiga kejadian. Pilih pola yang seharusnya dibaca sebagai dua tekanan dari keadaan awal rendah.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Pada 101 dan 11001 ada dua kelompok angka 1 yang dipisahkan 0. Setiap kelompok adalah satu tekanan.",
+      "o": [
+        [
+          "010",
+          "Hanya ada satu kelompok angka 1. Kelompok kedua butuh nol sebagai pemisah."
+        ],
+        [
+          "111",
+          "Ketiga angka 1 bersambung, jadi tombolnya ditahan. Hitung berapa kali sinyal naik dari rendah."
+        ],
+        [
+          "101",
+          ""
+        ],
+        [
+          "11001",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-uji21",
+      "q": "Pilih dua informasi untuk mendeteksi tepi naik.",
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tepi naik terjadi bila nilai lama 0 dan nilai baru 1, jadi keduanya harus diketahui.",
+      "o": [
+        [
+          "Masukan baru",
+          ""
+        ],
+        [
+          "Masukan lama",
+          ""
+        ],
+        [
+          "Sudut servo",
+          "Sudut servo muncul setelah hitungan diolah. Tepi ditentukan di sisi tombol."
+        ],
+        [
+          "Jumlah pin",
+          "Banyak pin tidak memberi tahu perubahan sinyal. Bandingkan keadaan di dua saat berurutan."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji22",
+      "q": "Pilih dua uji batas untuk syarat minimal tiga.",
+      "a": [
+        "C",
+        "D"
+      ],
+      "e": "Dua tekanan harus gagal dan tiga harus berhasil. Kesalahan operator terlihat pada salah satunya.",
+      "o": [
+        [
+          "Enam tekanan",
+          "Enam sudah jauh melewati syarat. Kesalahan > dan ≥ tidak akan terlihat."
+        ],
+        [
+          "Nol tekanan",
+          "Nol terlalu jauh dari batas. Uji nilai yang tepat mengapit syarat tiga."
+        ],
+        [
+          "Dua tekanan",
+          ""
+        ],
+        [
+          "Tiga tekanan",
+          ""
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-uji23",
+      "q": "Apa yang dapat menghilangkan tekanan dari catatan?",
+      "a": [
+        "A",
+        "C"
+      ],
+      "e": "Tekanan singkat bisa berakhir sebelum syarat stabil terpenuhi, atau terjadi di antara dua pembacaan.",
+      "o": [
+        [
+          "Syarat stabil terlalu lama",
+          ""
+        ],
+        [
+          "Menyimpan hitungan benar",
+          "Penyimpanan yang benar menjaga catatan. Cari tahap yang bisa menolak atau melewatkan sinyal."
+        ],
+        [
+          "Pembacaan terlalu jarang",
+          ""
+        ],
+        [
+          "Mengubah warna indikator",
+          "Warna indikator bekerja di sisi tampilan. Catatan tombol tidak ikut berubah."
+        ]
+      ]
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji24",
+      "q": "Tombol yang tetap tinggi pasti menghasilkan satu tepi naik tiap putaran.",
+      "a": "S",
+      "e": "Tepi naik hanya terjadi saat berubah dari 0 ke 1. Tombol yang ditahan tinggi tidak berubah."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji25",
+      "q": "Penghitung dapat memengaruhi keputusan walau masukan saat ini sama.",
+      "a": "B",
+      "e": "Keputusan memakai hitungan yang tersimpan. Masukan yang sama bisa memberi hasil berbeda pada hitungan berbeda."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji26",
+      "q": "Posisi target selalu membuktikan posisi fisik.",
+      "a": "S",
+      "e": "Target adalah perintah. Palang bisa macet atau kehilangan daya, sehingga posisinya tidak sampai ke sana."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-uji27",
+      "q": "Tepi turun pada tombol aktif tinggi dapat dipakai untuk menghitung pelepasan.",
+      "a": "B",
+      "e": "Saat tombol aktif tinggi dilepas, nilainya berubah 1 ke 0. Setiap tepi turun berarti satu pelepasan."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji28",
+      "q": "Pola 10101101 mulai dari rendah. Berapa tekanan bersih?",
+      "a": {
+        "accepted": [
+          "4"
+        ],
+        "numeric": 4.0,
+        "tolerance": 0.0001
+      },
+      "e": "Kelompok angka 1-nya adalah 1, 1, 11, dan 1. Empat kelompok berarti empat tekanan."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji29",
+      "q": "Sampel tiap 10 ms. Berapa selang dari sampel pertama ke kelima dalam ms?",
+      "a": {
+        "accepted": [
+          "40"
+        ],
+        "numeric": 40.0,
+        "tolerance": 0.0001
+      },
+      "e": "Dari sampel pertama ke kelima ada empat selang: 4 × 10 = 40 ms."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji30",
+      "q": "Servo virtual bergerak seragam 45 derajat per sekon. Berapa sekon dari 0 ke 90 derajat?",
+      "a": {
+        "accepted": [
+          "2"
+        ],
+        "numeric": 2.0,
+        "tolerance": 0.0001
+      },
+      "e": "Waktu = sudut : laju = 90 : 45 = 2 sekon."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-uji31",
+      "q": "Tombol tinggi selama enam bacaan berurutan dari awal rendah. Berapa kelebihan hitungan bila menghitung setiap tinggi?",
+      "a": {
+        "accepted": [
+          "5"
+        ],
+        "numeric": 5.0,
+        "tolerance": 0.0001
+      },
+      "e": "Tekanan nyatanya satu, sedangkan sampel tingginya enam. Kelebihannya 6 − 1 = 5."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji32",
+      "q": "Bandingkan penghitung tingkat tinggi dan tepi naik untuk data 01101110. Tentukan posisi palang keduanya.",
+      "a": {
+        "model_answer": "Ada lima tinggi dan dua tepi naik. Metode tingkat memerintah 90°, metode tepi 0°. Untuk satu kejadian per tekanan gunakan tepi.",
+        "rubric": [
+          "Menghitung lima sampel tinggi",
+          "Menghitung dua tepi naik",
+          "Menentukan target palang 90° untuk cara tingkat dan 0° untuk cara tepi",
+          "Memilih penghitung tepi dan menjelaskan bahwa satu tekanan hanya dihitung sekali"
+        ]
+      },
+      "e": "Lama tombol ditekan tidak sama dengan berapa kali tombol ditekan."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-uji33",
+      "q": "Rancang uji pantulan pada model tombol dengan data 0101110. Bandingkan dengan aturan stabil dua pembacaan tinggi berturut sebelum menerima satu tekanan.",
+      "a": {
+        "model_answer": "Data mentah memiliki dua tepi naik. Tinggi tunggal ditolak, kelompok tiga diterima sekali sesudah tinggi kedua. Hasil satu tekanan, tetapi tekanan sah sangat singkat juga dapat hilang.",
+        "rubric": [
+          "Menunjukkan pola 0101110 mempunyai dua tepi naik",
+          "Menyebut hasil tanpa penyaring, yaitu dua tekanan",
+          "Menerapkan aturan dua sampel tinggi berturut-turut dan memperoleh satu tekanan",
+          "Menyebut risikonya: tekanan sah yang sangat singkat ikut hilang"
+        ]
+      },
+      "e": "Penyaring yang lebih ketat mengurangi hitungan palsu, tetapi bisa melewatkan tekanan singkat."
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa suhu dan kalor bukan hal yang sama?",
+     "p": [
+      "Suhu menunjukkan derajat panas dingin suatu benda dan menentukan arah aliran kalor. Kalor adalah energi yang berpindah karena perbedaan suhu, bukan zat yang tersimpan diam di dalam benda.",
+      "Benda bersuhu tinggi dan bermassa kecil bisa memindahkan kalor lebih sedikit daripada benda bersuhu sedang yang sangat besar, karena jumlah energi yang berpindah juga bergantung pada massa dan bahannya."
+     ]
+    },
+    {
+     "h": "Mengapa selisih suhu di Celsius sama dengan di kelvin?",
+     "p": [
+      "Skala Celsius dan kelvin hanya bergeser titik nolnya sebesar 273,15 (sering dibulatkan 273 pada soal sekolah). Ukuran satu derajat Celsius tepat sama dengan satu kelvin.",
+      "Saat menghitung ΔT = T₂ − T₁, angka 273 saling mengurangi. Karena itu kenaikan 15 °C selalu sama dengan kenaikan 15 K."
+     ]
+    },
+    {
+     "h": "Mengapa lubang logam ikut membesar saat dipanaskan?",
+     "p": [
+      "Bayangkan bagian lubang semula diisi cakram logam dari bahan yang sama. Ketika seluruh pelat dipanaskan, cakram itu akan memuai, sehingga ruang tempatnya juga ikut melebar.",
+      "Itulah sebabnya cincin, lubang baut, dan tutup toples logam membesar saat dihangatkan; cara ini sering dipakai untuk membuka tutup stoples yang macet."
+     ]
+    },
+    {
+     "h": "Mengapa bahan berbeda memuai tidak sama besar?",
+     "p": [
+      "Setiap zat padat memiliki ikatan antaratom dengan kekuatan berbeda. Saat suhu naik, atom bergetar lebih lebar. Bahan dengan ikatan lebih longgar, seperti aluminium, memiliki koefisien muai lebih besar daripada baja.",
+      "Pada panjang awal dan kenaikan suhu yang sama, pertambahan panjang sebanding dengan koefisien muai bahannya."
+     ]
+    },
+    {
+     "h": "Mengapa celah harus diperiksa pada dua suhu ekstrem?",
+     "p": [
+      "Sambungan jembatan harus tetap menyisakan celah saat siang terpanas agar ruas tidak saling menekan dan melengkung. Namun pada malam terdingin, ruas menyusut sehingga celah melebar.",
+      "Jika celah pemasangan terlalu lebar, kendaraan akan terguncang dan ban tersangkut saat cuaca dingin. Perancang selalu memeriksa suhu tertinggi sekaligus terendah."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Pipa kuningan sepanjang 8 m di ruang pemanas menghangat dari 20 °C menjadi 70 °C (α = 19 × 10⁻⁶ per °C). Berapa pertambahan panjangnya?",
+     "steps": [
+      "ΔT = 70 − 20 = 50 °C.",
+      "ΔL = αL₀ΔT = 19 × 10⁻⁶ × 8 × 50 = 0,0076 m.",
+      "ΔL = 7,6 mm."
+     ],
+     "ans": "7,6 mm"
+    },
+    {
+     "q": "Pelat aluminium seluas 2 m² (α = 25 × 10⁻⁶ per °C) menghangat 30 °C. Berapa pertambahan luasnya dalam cm²?",
+     "steps": [
+      "Koefisien muai luas β = 2α = 50 × 10⁻⁶ per °C.",
+      "ΔA = βA₀ΔT = 50 × 10⁻⁶ × 2 × 30 = 0,003 m².",
+      "ΔA = 0,003 × 10.000 = 30 cm²."
+     ],
+     "ans": "30 cm²"
+    },
+    {
+     "q": "Suhu ruang laboratorium naik dari 293 K menjadi 308 K. Nyatakan suhu awal, suhu akhir, dan kenaikan suhunya dalam °C (pakai 0 °C = 273 K).",
+     "steps": [
+      "Suhu awal: 293 − 273 = 20 °C.",
+      "Suhu akhir: 308 − 273 = 35 °C.",
+      "Selisih: ΔT = 35 − 20 = 15 °C (sama dengan 15 K)."
+     ],
+     "ans": "20 °C ke 35 °C, ΔT = 15 °C"
+    }
+   ],
+   "life": "Di jalan layang dan jembatan beton atau baja di Indonesia, sambungan siar muai (expansion joint) berbentuk sisir besi tampak melintang di permukaan jalan. Pengendara merasakan bunyi ketukan ringan saat melintasinya. Di jalur kereta api, celah sambungan rel yang dulu sangat terdengar kini juga diatur ketat atau dilas menerus dengan pengikat khusus agar aman pada terik siang dan sejuk dini hari."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa suhu berhenti naik saat es melebur?",
+     "p": [
+      "Energi yang diterima es selama melebur tidak dipakai untuk mempercepat gerak acak molekul sebagai kenaikan suhu. Energi itu dipakai untuk melepaskan ikatan teratur kristal es menjadi cairan.",
+      "Selama masih ada es dan air yang bercampur dengan baik pada tekanan udara normal, suhu campuran bertahan di 0 °C."
+     ]
+    },
+    {
+     "h": "Mengapa kalor lebur jauh lebih besar daripada memanaskan es?",
+     "p": [
+      "Untuk memanaskan 1 g es sebesar 10 °C hanya perlu 21 J. Sebaliknya, mengubah 1 g es 0 °C menjadi 1 g air 0 °C perlu 334 J, hampir enam belas kali lebih besar.",
+      "Karena itulah bongkahan es kecil mampu mendinginkan cukup banyak air minum, jauh lebih efektif daripada air dingin 0 °C bermassa sama."
+     ]
+    },
+    {
+     "h": "Mengapa suhu campuran tidak selalu rata-rata berbobot?",
+     "p": [
+      "Rumus rata-rata berbobot hanya berlaku bila kedua zat sejenis (kalor jenis sama) dan tidak ada yang berubah wujud. Bila es melebur, sebagian besar energi tersedot ke kalor lebur.",
+      "Karena energi terserap tanpa menaikkan suhu, suhu akhir selalu lebih rendah daripada tebakan rata-rata, bahkan bisa tertahan di 0 °C."
+     ]
+    },
+    {
+     "h": "Mengapa kalor uap air sangat besar dan terasa panas?",
+     "p": [
+      "Memisahkan molekul air menjadi uap butuh energi jauh lebih banyak daripada meleburkan es, yaitu sekitar 2.256 J per gram. Energi yang sama dilepaskan kembali saat uap mengembun.",
+      "Itu sebabnya uap air 100 °C pada kukusan menimbulkan luka bakar lebih parah daripada air mendidih 100 °C dengan massa yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa kapasitas kalor laut dan es berkaitan dengan iklim?",
+     "p": [
+      "Air memiliki kalor jenis yang besar sehingga lautan menyerap dan menyimpan banyak energi tanpa cepat panas, lalu melepaskannya perlahan. Es kutub dan gletser juga menyerap kalor sangat besar saat mencair.",
+      "Rincian angka perubahan iklim dan bacaan rujukan untuk bagian ini menunggu sumber resmi yang dipilih guru peninjau Fisika. [verifikasi guru]"
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Berapa kalor untuk memanaskan 300 g air dari 25 °C menjadi 65 °C (c air = 4,2 J/g°C)?",
+     "steps": [
+      "ΔT = 65 − 25 = 40 °C.",
+      "Q = mcΔT = 300 × 4,2 × 40 = 50.400 J.",
+      "Q = 50,4 kJ."
+     ],
+     "ans": "50,4 kJ"
+    },
+    {
+     "q": "Berapa kalor untuk menguapkan 50 g air yang sudah bersuhu 100 °C menjadi uap 100 °C (L uap = 2.256 J/g)?",
+     "steps": [
+      "Tidak ada kenaikan suhu, jadi pakai Q = mL uap.",
+      "Q = 50 × 2.256 = 112.800 J.",
+      "Q = 112,8 kJ."
+     ],
+     "ans": "112,8 kJ"
+    },
+    {
+     "q": "200 g air 80 °C dicampur dengan 300 g air 20 °C di termos tanpa berubah wujud. Berapa suhu akhirnya?",
+     "steps": [
+      "Karena zat sama dan tidak berubah wujud: Q lepas = Q terima.",
+      "200 × 4,2 × (80 − T) = 300 × 4,2 × (T − 20).",
+      "Bagi dengan 4,2 dan 100: 160 − 2T = 3T − 60, sehingga 5T = 220 dan T = 44 °C."
+     ],
+     "ans": "44 °C"
+    }
+   ],
+   "life": "Pedagang es teh dan minuman dingin di pasar Indonesia mengandalkan es batu, bukan sekadar air dingin. Saat es melebur di dalam gelas, kalor dari teh diserap terus-menerus pada suhu 0 °C sehingga minuman tetap segar lebih lama. Sebaliknya, pada dandang kukusan kue tradisional, uap panas yang mengembun di permukaan kue cepat mematangkan adonan karena melepaskan kalor pengembunan yang besar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa konduksi, konveksi, dan radiasi berbeda?",
+     "p": [
+      "Konduksi memindahkan energi melalui tumbukan antarpartikel dalam bahan yang bersentuhan tanpa perpindahan materi. Konveksi memindahkan energi melalui aliran zat cair atau gas. Radiasi memancarkan gelombang elektromagnetik tanpa butuh zat perantara.",
+      "Dalam kehidupan nyata ketiganya sering terjadi bersamaan, misalnya saat memasak air di atas kompor."
+     ]
+    },
+    {
+     "h": "Mengapa selimut dan busa bisa menjaga es tetap dingin?",
+     "p": [
+      "Selimut dan busa tidak menghasilkan panas maupun dingin. Keduanya menahan banyak kantong udara diam yang memiliki konduktivitas termal sangat rendah, sehingga laju perpindahan kalor melambat ke dua arah.",
+      "Selimut menjaga tubuh tetap hangat karena memperlambat kalor tubuh keluar, dan menjaga es tetap beku karena memperlambat kalor luar masuk."
+     ]
+    },
+    {
+     "h": "Mengapa dinding dua kali lebih tebal membuat laju kalor separuh?",
+     "p": [
+      "Pada persamaan konduksi Q/t = kAΔT/d, tebal dinding d berada di penyebut. Kalor harus menempuh jalur dua kali lebih panjang melalui lapisan penahan.",
+      "Bila bahan, luas, dan beda suhu kedua sisi tetap sama, menggandakan ketebalan dinding langsung memangkas laju kalor menjadi setengahnya."
+     ]
+    },
+    {
+     "h": "Mengapa rumus konduksi memakai suhu permukaan dinding?",
+     "p": [
+      "Udara di dekat kaca atau dinding memiliki lapisan tipis yang menahan kalor. Akibatnya suhu kedua permukaan kaca bisa jauh lebih dekat daripada suhu udara di dalam dan di luar ruangan.",
+      "Jika suhu udara dipakai langsung pada kaca tipis, laju kalor hasil hitungan akan jauh lebih besar daripada kenyataan."
+     ]
+    },
+    {
+     "h": "Mengapa kotak pendingin juga dibatasi ruang dan massa es?",
+     "p": [
+      "Menambah tebal busa memang memperlambat kalor masuk, tetapi mengurangi ruang dalam kotak untuk hasil tangkapan ikan. Menambah es menambah cadangan kalor lebur, tetapi menambah berat dan memakan tempat.",
+      "Perancangan wadah dingin yang baik selalu menyeimbangkan laju kalor, massa es, dan volume berguna secara bersamaan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Batang baja pengaduk (k = 80 W/m·K) memiliki luas penampang 2 cm² dan panjang 0,2 m. Beda suhu kedua ujungnya 75 °C. Berapa laju konduksinya?",
+     "steps": [
+      "Ubah luas: 2 cm² = 2 × 10⁻⁴ m².",
+      "Q/t = kAΔT/d = 80 × 2 × 10⁻⁴ × 75 / 0,2.",
+      "Q/t = 1,2 / 0,2 = 6 W."
+     ],
+     "ans": "6 W"
+    },
+    {
+     "q": "Dinding ruang pendingin seluas 2 m² terbuat dari bahan penahan (k = 0,03 W/m·K) dengan beda suhu kedua sisi 18 °C. Bandingkan laju kalor pada tebal 3 cm dan 6 cm.",
+     "steps": [
+      "Tebal 3 cm (0,03 m): Q/t = 0,03 × 2 × 18 / 0,03 = 36 W.",
+      "Tebal 6 cm (0,06 m): Q/t = 0,03 × 2 × 18 / 0,06 = 18 W.",
+      "Tebal dua kali membuat laju kalor menjadi separuh (18 W)."
+     ],
+     "ans": "36 W dan 18 W"
+    },
+    {
+     "q": "Dinding kotak kayu (k = 0,12 W/m·K) seluas 1,5 m² dan tebal 3 cm memiliki beda suhu kedua sisi 5 °C. Berapa total kalor yang masuk selama 4 jam?",
+     "steps": [
+      "Laju kalor: Q/t = 0,12 × 1,5 × 5 / 0,03 = 30 W.",
+      "Waktu: 4 jam = 4 × 3.600 = 14.400 s.",
+      "Total kalor: Q = 30 × 14.400 = 432.000 J = 432 kJ."
+     ],
+     "ans": "432 kJ"
+    }
+   ],
+   "life": "Nelayan tradisional di pesisir Indonesia memakai kotak busa atau peti berlapis insulasi berisi es batu agar ikan tetap segar selama semalaman di laut. Di dapur, sendok kayu lebih nyaman dipegang daripada sendok logam ketika mengaduk sayur panas karena konduktivitas kayu jauh lebih kecil. Termos air panas bahkan menggabungkan tiga cara: dinding berlapis perak mengurangi radiasi, ruang hampa mencegah konduksi dan konveksi, dan tutup rapat menahan aliran udara."
+  }
+ ]
+}

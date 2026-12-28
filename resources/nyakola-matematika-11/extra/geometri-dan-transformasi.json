@@ -1,0 +1,160 @@
+{
+  "topics": [
+    {
+      "life": "Saat cap kain dipindahkan ke pola berikutnya, tandai satu sudut sebagai patokan. Jika sudut lain bergeser berbeda, hasilnya bukan translasi murni.",
+      "sections": [
+        {
+          "h": "Gerak bingkai cetak",
+          "p": [
+            "Dua titik P dan Q bergeser dengan vektor yang sama v. Selisih posisi baru adalah (Q + v) − (P + v) = Q − P. Panjang dan arah ruas tetap karena kedua tambahan saling menghapus."
+          ]
+        },
+        {
+          "h": "Menggabungkan dan membalik geseran",
+          "p": [
+            "Vektor (a, b) mengubah (x, y) menjadi (x + a, y + b). Gerak baliknya (−a, −b), karena jumlah kedua vektor harus nol.",
+            "Dua geseran berurutan cukup diganti satu geseran. Geser (3, −2) lalu (−1, 4) sama dengan geser (2, 2). Urutannya boleh ditukar karena penjumlahan bilangan juga boleh ditukar."
+          ]
+        },
+        {
+          "h": "Mengapa ukuran tidak berubah?",
+          "p": [
+            "Ambil A(1, 1) dan B(4, 5). Selisihnya (3, 4), jadi panjang AB = √(9 + 16) = 5.",
+            "Geser keduanya dengan (10, −2). A′(11, −1) dan B′(14, 3) masih berselisih (3, 4), jadi panjangnya tetap 5. Tambahan yang sama hilang saat dikurangkan. Ini berlaku untuk vektor apa pun, bukan hanya contoh ini."
+          ]
+        },
+        {
+          "h": "Panjang jalan dan jarak lurus",
+          "p": [
+            "Cap yang bergerak tiga petak ke kanan lalu empat petak ke atas menempuh lintasan tujuh petak. Jarak lurusnya hanya √(3² + 4²) = 5 petak.",
+            "Pakai lintasan bila yang ditanya jarak tempuh alat. Pakai jarak lurus bila yang ditanya seberapa jauh posisi akhir dari posisi awal. Keduanya hanya sama bila geraknya satu arah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Titik P(−3, 1) digeser menjadi P′(1, −2). Ke mana Q(2, 5) berpindah bila geserannya sama?",
+          "steps": [
+            "Cari vektor dari P ke P′: (1 − (−3), −2 − 1) = (4, −3).",
+            "Tambahkan vektor itu ke Q: (2 + 4, 5 − 3).",
+            "Periksa: selisih P ke Q sebelum dan sesudah sama, yaitu (5, 4)."
+          ],
+          "ans": "Q′(6, 2)."
+        },
+        {
+          "q": "Operator menggeser cap (5, 2), lalu ternyata posisi yang benar adalah geseran (2, 6) dari awal. Geseran perbaikan apa yang diperlukan?",
+          "steps": [
+            "Geseran total yang diinginkan (2, 6).",
+            "Geseran yang sudah dilakukan (5, 2).",
+            "Selisihnya (2 − 5, 6 − 2)."
+          ],
+          "ans": "Geser (−3, 4): tiga petak ke kiri dan empat petak ke atas."
+        }
+      ]
+    },
+    {
+      "life": "Teknisi mengatur dua lampu agar sama jauh dari garis tengah panggung. Koordinat nol pada denah boleh berada di tepi panggung.",
+      "sections": [
+        {
+          "h": "Panggung simetris",
+          "p": [
+            "Garis tengah bukan selalu sumbu y. Jarak bertanda mula-mula x − t. Setelah dibalik arahnya, posisi baru t − (x − t). Titik pada garis tengah tidak berpindah."
+          ]
+        },
+        {
+          "h": "Cermin mendatar",
+          "p": [
+            "Untuk cermin y = c, yang berubah adalah ordinatnya: y′ = 2c − y. Absisnya tetap karena titik bergerak tegak lurus cermin.",
+            "Contohnya titik (3, 1) dan cermin y = 4. Titik itu tiga satuan di bawah cermin, jadi bayangannya tiga satuan di atasnya: (3, 7). Rumusnya memberi hasil yang sama: 2 × 4 − 1 = 7."
+          ]
+        },
+        {
+          "h": "Mengapa rumusnya 2t − x?",
+          "p": [
+            "Cermin selalu berada tepat di tengah titik dan bayangannya. Jadi (x + x′)/2 = t. Kalikan dua lalu pindahkan x, diperoleh x′ = 2t − x.",
+            "Rumus ini juga menjelaskan mengapa bayangan tidak selalu di sisi negatif. Titik x = 1 dengan cermin t = 5 mempunyai bayangan di 9. Tanda negatif hanya muncul bila cerminnya cukup ke kiri."
+          ]
+        },
+        {
+          "h": "Dua cermin sejajar menjadi geseran",
+          "p": [
+            "Cerminkan x pada garis x = a, hasilnya 2a − x. Cerminkan lagi pada x = b, hasilnya 2b − (2a − x) = x + 2(b − a).",
+            "Dua pencerminan sejajar sama dengan geseran sejauh dua kali jarak antarcermin, dari cermin pertama ke cermin kedua. Bila urutannya dibalik, arah gesernya juga terbalik. Bila kedua cerminnya sama, titik kembali ke tempat semula."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Lampu di (1, 4) dan bayangannya di (9, 4). Di mana cermin tegaknya, dan ke mana lampu lain di (3, 0) dipantulkan?",
+          "steps": [
+            "Cermin ada di tengah: (1 + 9)/2 = 5, jadi x = 5.",
+            "Untuk titik kedua, x′ = 2 × 5 − 3 = 7.",
+            "Ordinatnya tetap 0."
+          ],
+          "ans": "Cerminnya x = 5 dan bayangan lampu kedua di (7, 0)."
+        },
+        {
+          "q": "Sebuah titik di x = 2 dicerminkan pada x = 1, lalu pada x = 4. Di mana posisi akhirnya? Bagaimana bila urutannya dibalik?",
+          "steps": [
+            "Cermin x = 1: 2 × 1 − 2 = 0. Cermin x = 4: 2 × 4 − 0 = 8.",
+            "Urutan dibalik: 2 × 4 − 2 = 6, lalu 2 × 1 − 6 = −4.",
+            "Bandingkan dengan geseran 2 × (4 − 1) = 6 ke kanan atau ke kiri."
+          ],
+          "ans": "Posisi akhirnya 8. Bila urutannya dibalik, posisi akhirnya −4."
+        }
+      ]
+    },
+    {
+      "life": "Desainer mengubah skala taman pada denah sambil mempertahankan posisi gerbang yang menjadi pusat dilatasi.",
+      "sections": [
+        {
+          "h": "Pusat pembesaran",
+          "p": [
+            "Misalkan O pusat dan P titik awal. Vektor OP dikalikan faktor t. Koordinat P′ = O + t(P − O). Langkah terakhir mengembalikan posisi relatif ke sistem koordinat semula."
+          ]
+        },
+        {
+          "h": "Panjang, luas, dan faktor skala",
+          "p": [
+            "Setiap panjang dikalikan t, jadi keliling juga dikalikan t. Luas dikalikan t² karena panjang dan lebarnya sama-sama berubah.",
+            "Hubungan ini bisa dibaca terbalik. Bila luas menjadi sembilan kali, sisinya menjadi √9 = 3 kali. Bila luasnya dua kali, sisinya √2 kali, sekitar 1,41, bukan dua kali."
+          ]
+        },
+        {
+          "h": "Mengapa luas memakai kuadrat?",
+          "p": [
+            "Bayangkan taman 2 m × 1 m dibagi menjadi ubin 1 m × 1 m. Ada dua ubin. Dengan faktor 3, tamannya 6 m × 3 m dan memuat 18 ubin.",
+            "Setiap ubin lama menjadi kotak 3 × 3 yang berisi sembilan ubin. Karena itu luasnya 2 × 3² = 18 m². Mengalikan luas dengan 3 saja hanya memperhitungkan satu arah."
+          ]
+        },
+        {
+          "h": "Skala denah",
+          "p": [
+            "Samakan satuan sebelum menghitung skala. 1 cm di denah untuk 1 m di lapangan berarti 1 banding 100, karena 1 m = 100 cm.",
+            "Untuk luas, skalanya dikuadratkan: 1 cm² mewakili 100 × 100 = 10.000 cm², yaitu 1 m². Petak 6 cm² di denah itu berarti 6 m² di lapangan."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Pusat dilatasi C(2, 1) dan faktor 3. Tentukan bayangan P(4, 2).",
+          "steps": [
+            "Selisih P terhadap pusat: (4 − 2, 2 − 1) = (2, 1).",
+            "Kalikan dengan 3: (6, 3).",
+            "Tambahkan kembali pusatnya: (6 + 2, 3 + 1)."
+          ],
+          "ans": "P′(8, 4). Bila langsung dikalikan 3, hasilnya (12, 6), dan itu salah karena pusatnya bukan titik asal."
+        },
+        {
+          "q": "Taman seluas 8 m² akan diperluas menjadi 50 m² tanpa mengubah bentuknya. Kelilingnya semula 12 m. Berapa keliling barunya?",
+          "steps": [
+            "Rasio luasnya 50/8 = 6,25.",
+            "Faktor panjangnya √6,25 = 2,5.",
+            "Kelilingnya 12 × 2,5."
+          ],
+          "ans": "Keliling barunya 30 m."
+        }
+      ]
+    }
+  ]
+}

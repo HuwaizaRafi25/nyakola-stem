@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa menggosok benda tidak menciptakan muatan baru?",
+     "p": [
+      "Atom tersusun dari inti bermuatan positif dan elektron bermuatan negatif. Ketika dua bahan berbeda seperti kain wol dan balon digosokkan, elektron berpindah dari bahan yang lebih mudah melepas ke bahan yang lebih mudah menangkap.",
+      "Benda yang kelebihan elektron menjadi bermuatan negatif, sedangkan yang kekurangan elektron menjadi positif dengan besar sama. Jumlah total muatan kedua benda selalu tetap."
+     ]
+    },
+    {
+     "h": "Mengapa awalan mikro, nano, dan piko dipakai pada muatan?",
+     "p": [
+      "Satu coulomb adalah muatan yang sangat besar untuk percobaan meja sekolah. Dua benda bermuatan masing-masing satu coulomb yang berjarak satu meter akan saling mendorong dengan gaya sembilan miliar newton.",
+      "Karena itu, muatan sehari-hari dan di laboratorium ditulis memakai mikro (10⁻⁶ C), nano (10⁻⁹ C), atau piko (10⁻¹² C). Biasakan mengubah semua satuan ke SI sebelum menghitung."
+     ]
+    },
+    {
+     "h": "Mengapa gaya tetap sama besar walau muatannya berbeda jauh?",
+     "p": [
+      "Di rumus hukum Coulomb, kedua muatan dikalikan bersama menjadi |q₁q₂|. Hasil perkalian tidak berubah ketika urutan q₁ dan q₂ ditukar.",
+      "Ini sejalan dengan hukum ketiga Newton tentang aksi dan reaksi: bola bermuatan besar dan bola bermuatan kecil saling mendorong dengan besar gaya yang persis sama, hanya arahnya berlawanan."
+     ]
+    },
+    {
+     "h": "Mengapa menggandakan jarak membuat gaya menjadi seperempat?",
+     "p": [
+      "Gaya Coulomb bekerja menyebar ke segala arah melalui ruang tiga dimensi, sehingga berbanding terbalik dengan kuadrat jarak (1/r²).",
+      "Bila jarak menjadi dua kali lipat, penyebutnya menjadi 2² = 4 kali lipat, sehingga gaya tinggal seperempat. Bila jarak menjadi tiga kali lipat, gaya turun menjadi sepersembilan."
+     ]
+    },
+    {
+     "h": "Mengapa rumus Coulomb punya batas bentuk benda?",
+     "p": [
+      "Persamaan F = k|q₁q₂|/r² berlaku tepat untuk muatan titik atau bola konduktor terisolasi yang jarak antarpusatnya jauh lebih besar daripada diameternya.",
+      "Ketika dua bola konduktor saling didekatkan terlalu rapat, muatan di permukaan masing-masing dapat bergeser akibat pengaruh bola di sebelahnya. Jarak efektif muatan tidak lagi sama dengan jarak antarpusat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dua debu bermuatan +12 nC dan −8,0 nC terpisah sejauh 6,0 cm. Berapa besar gaya tarik di antara keduanya?",
+     "steps": [
+      "Ubah ke SI: q₁ = 12 × 10⁻⁹ C, q₂ = 8,0 × 10⁻⁹ C, r = 0,060 m.",
+      "F = 9,0 × 10⁹ × (12 × 10⁻⁹) × (8,0 × 10⁻⁹) / (0,060)².",
+      "F = 8,64 × 10⁻⁷ / 0,0036 = 2,4 × 10⁻⁴ N = 0,24 mN, saling menarik."
+     ],
+     "ans": "0,24 mN, saling menarik"
+    },
+    {
+     "q": "Dua bola kecil bermuatan sama jenis terpisah 10 cm dan saling menolak dengan gaya 3,6 mN. Berapa gayanya jika jaraknya dijadikan 30 cm?",
+     "steps": [
+      "Jarak bertambah dari 10 cm ke 30 cm, artinya menjadi 3 kali semula.",
+      "Karena gaya berbanding terbalik dengan kuadrat jarak, faktornya 1 / 3² = 1/9.",
+      "F baru = 3,6 mN / 9 = 0,40 mN, tetap saling menolak."
+     ],
+     "ans": "0,40 mN"
+    },
+    {
+     "q": "Tiga muatan segaris dari kiri ke kanan: q₁ = +16 nC, q₂ = −5,0 nC, dan q₃ = +16 nC. Jarak q₁–q₂ adalah 20 cm dan jarak q₂–q₃ adalah 40 cm. Berapa gaya total pada q₂?",
+     "steps": [
+      "Gaya q₁ pada q₂ menarik ke kiri: F₁ = 9,0 × 10⁹ × 16 × 10⁻⁹ × 5,0 × 10⁻⁹ / 0,20² = 18 µN ke kiri.",
+      "Gaya q₃ pada q₂ menarik ke kanan: F₃ = 9,0 × 10⁹ × 16 × 10⁻⁹ × 5,0 × 10⁻⁹ / 0,40² = 4,5 µN ke kanan.",
+      "Resultan: 18 − 4,5 = 13,5 µN ke kiri."
+     ],
+     "ans": "13,5 µN ke kiri"
+    }
+   ],
+   "life": "Di Indonesia, saat musim kemarau dengan udara kering, seragam poliester atau selimut sintetis sering menimbulkan bunyi gemeretak halus dan menarik rambut halus. Gesekan memindahkan elektron antarpermukaan kain sehingga muncul muatan statis. Fenomena yang sama diperhatikan di bengkel pengecatan motor dan mobil di sini, yaitu saat butir cat diberi muatan agar menempel merata ke bodi logam tanpa banyak terbuang ke udara."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa medan listrik ada walau tanpa muatan uji?",
+     "p": [
+      "Medan listrik adalah sifat ruang yang ditimbulkan oleh muatan sumber. Muatan uji hanya berfungsi sebagai alat pengukur untuk merasakan keberadaan medan tersebut.",
+      "Seperti gravitasi bumi yang tetap ada di suatu titik meski tidak ada batu yang diletakkan di sana, medan listrik di sekitar sumber tetap bernilai sama ketika muatan uji diambil."
+     ]
+    },
+    {
+     "h": "Mengapa arah medan mengikuti muatan uji positif?",
+     "p": [
+      "Fisikawan sepakat mendefinisikan arah medan listrik sebagai arah gaya yang dialami muatan uji positif. Karena itu, medan selalu menjauhi sumber positif dan menuju sumber negatif.",
+      "Konsekuensinya, jika yang diletakkan di titik itu adalah muatan negatif seperti elektron atau butir debu bermuatan negatif, gaya yang dialaminya selalu berlawanan arah dengan panah medan."
+     ]
+    },
+    {
+     "h": "Mengapa medan dua sumber tidak boleh langsung dijumlah angkanya?",
+     "p": [
+      "Medan listrik adalah besaran vektor yang memiliki besar sekaligus arah. Dua sumber bermuatan positif yang sama besar dan sama jauh dari titik tengah menghasilkan dua panah yang berlawanan arah.",
+      "Jumlah vektor keduanya adalah nol. Sebaliknya, jika salah satu sumber diganti negatif, kedua panah justru searah sehingga medan totalnya berlipat ganda."
+     ]
+    },
+    {
+     "h": "Mengapa garis medan tidak pernah saling berpotongan?",
+     "p": [
+      "Setiap titik di ruang hanya memiliki satu arah medan listrik resultan yang pasti. Apabila dua garis medan berpotongan, titik potong itu seolah memiliki dua arah medan sekaligus, dan itu mustahil.",
+      "Makin rapat garis medan di suatu daerah, makin kuat pula medan listriknya. Di dekat muatan sumber, garis selalu tampak lebih rapat daripada di kejauhan."
+     ]
+    },
+    {
+     "h": "Mengapa medan listrik nol tidak berarti potensial nol?",
+     "p": [
+      "Medan listrik menunjukkan kecuraman perubahan potensial dan bersifat vektor sehingga bisa saling meniadakan. Potensial listrik bersifat skalar.",
+      "Di titik tepat di tengah dua muatan positif yang sama besar, dua panah medan saling menghilangkan menjadi nol, tetapi kedua muatan sama-sama menyumbang potensial positif yang tidak saling menghapus."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah muatan sumber −8,0 nC berada di meja uji. Berapa besar dan arah medan listrik pada titik 40 cm di sebelah kanannya?",
+     "steps": [
+      "Ubah ke SI: |q| = 8,0 × 10⁻⁹ C dan r = 0,40 m.",
+      "E = 9,0 × 10⁹ × 8,0 × 10⁻⁹ / 0,40² = 72 / 0,16 = 450 N/C.",
+      "Karena sumbernya negatif, arah medan menuju sumber, yaitu ke kiri."
+     ],
+     "ans": "450 N/C ke kiri"
+    },
+    {
+     "q": "Medan listrik di sebuah ruang penyaring adalah 1.200 N/C ke atas. Tentukan gaya listrik pada debu bermuatan −2,5 nC di titik itu.",
+     "steps": [
+      "Gunakan F = |q| × E = 2,5 × 10⁻⁹ × 1.200 = 3,0 × 10⁻⁶ N = 3,0 µN.",
+      "Karena muatan debu negatif, arah gaya berlawanan dengan arah medan.",
+      "Gaya bekerja ke bawah sebesar 3,0 µN."
+     ],
+     "ans": "3,0 µN ke bawah"
+    },
+    {
+     "q": "Dua muatan segaris: q₁ = +18 nC di x = 0 dan q₂ = +18 nC di x = 60 cm. Titik P ada di x = 20 cm. Berapa medan listrik total di P?",
+     "steps": [
+      "Jarak dari q₁ ke P adalah 0,20 m: E₁ = 9,0 × 10⁹ × 18 × 10⁻⁹ / 0,20² = 4.050 N/C ke kanan.",
+      "Jarak dari q₂ ke P adalah 0,40 m: E₂ = 9,0 × 10⁹ × 18 × 10⁻⁹ / 0,40² = 1.012,5 N/C ke kiri.",
+      "Resultan: E = 4.050 − 1.012,5 = 3.037,5 N/C ke kanan."
+     ],
+     "ans": "3.037,5 N/C ke kanan"
+    }
+   ],
+   "life": "Pada pembangkit listrik tenaga uap maupun pabrik semen di Indonesia, cerobong besar dilengkapi alat pengendap abu elektrostatik (electrostatic precipitator). Butir abu terbang diberi muatan listrik negatif, lalu dialirkan melewati celah di antara keping pengumpul bermuatan positif. Medan listrik menarik butir abu ke keping sehingga udara yang keluar dari cerobong jauh lebih bersih."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa medan di antara keping sejajar hampir seragam?",
+     "p": [
+      "Ketika dua keping konduktor lebar berhadapan dengan celah sangat sempit, kontribusi arah menyamping dari sisi kiri dan kanan saling meniadakan. Garis medan menjadi lurus, sejajar, dan berjarak rata.",
+      "Karena itulah hubungan E = V/d berlaku sangat baik di bagian dalam celah yang sempit. Di dekat tepi keping, garis medan mulai melengkung keluar sehingga rumus seragam itu tidak lagi akurat."
+     ]
+    },
+    {
+     "h": "Mengapa medan selalu menunjuk ke potensial yang lebih rendah?",
+     "p": [
+      "Muatan uji positif yang dilepas bebas akan terdorong menjauhi keping positif berpotensial tinggi menuju keping negatif berpotensial rendah.",
+      "Artinya, arah medan listrik selalu turun dari daerah berpotensial tinggi ke daerah berpotensial rendah, sama seperti air mengalir turun ke tempat yang lebih rendah."
+     ]
+    },
+    {
+     "h": "Mengapa kapasitor berjarak rapat menyimpan muatan lebih banyak?",
+     "p": [
+      "Pada tegangan baterai yang sama, memperkecil jarak keping d membuat medan di dalam celah makin kuat dan daya tarik antar keping berlawanan makin erat.",
+      "Rumus C = κε₀A/d menunjukkan kapasitansi berbanding terbalik dengan jarak. Jika d diperkecil menjadi separuh, kapasitansi C dan muatan Q = CV sama-sama menjadi dua kali lipat."
+     ]
+    },
+    {
+     "h": "Mengapa konstanta dielektrik dan kuat tembus bukan urutan yang sama?",
+     "p": [
+      "Konstanta dielektrik κ mengukur seberapa besar penyekat melemahkan medan di dalamnya sehingga menaikkan kapasitansi. Kuat tembus mengukur batas medan tertinggi sebelum penyekat bocor menjadi penghantar.",
+      "Kaca Pyrex memiliki κ lebih besar daripada Teflon, tetapi kuat tembus Teflon jauh lebih tinggi. Karena itu, bahan dengan κ terbesar belum tentu paling aman untuk tegangan tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa kapasitor yang sudah dilepas tetap berbahaya disentuh?",
+     "p": [
+      "Kapasitor menyimpan muatan dan energi listrik sebesar ½CV² di antara kedua kepingnya. Energi itu tidak langsung hilang begitu baterai atau sumber listrik dicabut.",
+      "Semua angka kapasitor dan tegangan di modul ini adalah model latihan untuk dihitung di layar, bukan panduan merakit atau menangani listrik bertegangan tinggi nyata."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dua keping sejajar berjarak 4,0 mm terhubung ke baterai 24 V (model latihan). Berapa besar medan listrik di bagian tengah celahnya?",
+     "steps": [
+      "Ubah jarak ke meter: d = 4,0 mm = 0,0040 m.",
+      "E = V / d = 24 / 0,0040 = 6.000 V/m (atau 6.000 N/C).",
+      "Medan menunjuk dari keping positif ke keping negatif."
+     ],
+     "ans": "6.000 V/m"
+    },
+    {
+     "q": "Kapasitor keping sejajar berluas 150 cm², jarak 0,5 mm, dan berisi kertas (κ = 3,7). Hitung kapasitansinya (ε₀ = 8,85 × 10⁻¹² F/m).",
+     "steps": [
+      "Ubah ke SI: A = 150 × 10⁻⁴ = 0,015 m² dan d = 0,5 × 10⁻³ = 0,0005 m.",
+      "C = 3,7 × 8,85 × 10⁻¹² × 0,015 / 0,0005.",
+      "C = 9,8235 × 10⁻¹⁰ F ≈ 0,98 nF (982 pF)."
+     ],
+     "ans": "982 pF"
+    },
+    {
+     "q": "Dua kapasitor identik masing-masing 40 µF dihubungkan ke sumber 10 V. Bandingkan kapasitansi total dan energi tersimpan saat dirangkai seri dan paralel.",
+     "steps": [
+      "Seri: C total = 40 / 2 = 20 µF. Energi = ½ × 20 × 10⁻⁶ × 10² = 1,0 mJ.",
+      "Paralel: C total = 40 × 2 = 80 µF. Energi = ½ × 80 × 10⁻⁶ × 10² = 4,0 mJ.",
+      "Susunan paralel menyimpan empat kali energi dibanding seri pada tegangan sama, tetapi tegangan tembusnya tetap sama dengan satu kapasitor."
+     ],
+     "ans": "Seri: 20 µF (1,0 mJ); Paralel: 80 µF (4,0 mJ)"
+    }
+   ],
+   "life": "Pada layar sentuh ponsel pintar yang banyak dipakai pelajar di Indonesia, terdapat lapisan kapasitor transparan tipis. Ketika jari menyentuh kaca, muatan kecil di titik itu berubah dan diukur oleh rangkaian ponsel untuk mengetahui letak sentuhan. Kapasitor juga ada di lampu kilat kamera dan papan catu daya televisi; ingat, jangan pernah membongkar perangkat elektronik bertegangan tinggi karena kapasitor di dalamnya dapat tetap menyimpan muatan berbahaya walau steker sudah dicabut."
+  }
+ ]
+}

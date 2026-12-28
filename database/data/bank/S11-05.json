@@ -1,0 +1,1619 @@
+{
+ "module": "S11-05",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Suhu, skala, dan selisih suhu",
+   "q": "Kalor adalah energi yang berpindah karena adanya perbedaan suhu, bukan besaran yang sama dengan suhu.",
+   "a": "B",
+   "e": "Suhu menunjukkan keadaan panas dingin benda dan arah aliran kalor, sedangkan kalor adalah energi yang berpindah."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Suhu, skala, dan selisih suhu",
+   "q": "Dua benda bersuhu berbeda disentuhkan di ruang tertutup. Apa yang menentukan arah aliran kalor di antara keduanya?",
+   "o": [
+    [
+     "Selisih suhu kedua benda",
+     ""
+    ],
+    [
+     "Massa benda yang lebih besar",
+     "Benda besar bersuhu rendah tetap menerima kalor dari benda kecil bersuhu tinggi."
+    ],
+    [
+     "Volume benda yang lebih kecil",
+     "Ukuran ruang benda tidak menentukan arah aliran energi kalor."
+    ],
+    [
+     "Jumlah kalor yang dikira tersimpan di dalam benda",
+     "Arah perpindahan energi ditentukan suhu, bukan perkiraan isi panas benda."
+    ]
+   ],
+   "a": "A",
+   "e": "Kalor selalu berpindah spontan dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Suhu, skala, dan selisih suhu",
+   "q": "Suhu air di laboratorium terbaca 35 °C. Nyatakan suhu tersebut dalam skala kelvin (pakai 0 °C = 273 K).",
+   "a": {
+    "accepted": [
+     "308",
+     "308 K"
+    ],
+    "numeric": 308,
+    "tolerance": 0.01
+   },
+   "e": "T(K) = 35 + 273 = 308 K."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Suhu, skala, dan selisih suhu",
+   "q": "Sebuah ruang pendingin turun suhunya dari 28 °C menjadi 4 °C. Berapa perubahan suhunya dalam kelvin?",
+   "o": [
+    [
+     "297 K",
+     "Angka 273 ditambahkan ke selisih suhu 24, padahal selisih suhu Celsius sama dengan kelvin."
+    ],
+    [
+     "24 K",
+     ""
+    ],
+    [
+     "32 K",
+     "Kedua angka suhu dijumlahkan, bukan dicari selisihnya."
+    ],
+    [
+     "249 K",
+     "Angka 273 dikurangi selisih suhu 24 tanpa dasar yang tepat."
+    ]
+   ],
+   "a": "B",
+   "e": "ΔT = 28 − 4 = 24 °C. Karena ukuran skala Celsius dan kelvin sama, penurunannya 24 K."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Suhu, skala, dan selisih suhu",
+   "q": "Tiga logam dicatat suhunya: P pada 300 K, Q pada 27 °C, dan R pada 310 K (pakai 0 °C = 273 K). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Kalor mengalir dari Q ke R karena 27 lebih kecil daripada 310.",
+     "Angka berbeda skala tidak boleh dibandingkan langsung; R (37 °C) lebih panas daripada Q (27 °C)."
+    ],
+    [
+     "P dan Q berada dalam keseimbangan termal bila disentuhkan.",
+     ""
+    ],
+    [
+     "Selisih suhu R dan Q adalah 10 K.",
+     ""
+    ],
+    [
+     "Suhu P lebih tinggi daripada Q karena 300 lebih besar daripada 27.",
+     "P adalah 300 − 273 = 27 °C, jadi suhunya tepat sama dengan Q."
+    ],
+    [
+     "Kalor akan mengalir dari R ke P bila disentuhkan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Konversikan dulu ke skala yang sama: P = 27 °C, Q = 27 °C, R = 37 °C. Selisih R dan Q adalah 10 °C = 10 K."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pemuaian panjang",
+   "q": "Dua batang sama panjang terbuat dari baja (α = 12 × 10⁻⁶/°C) dan kuningan (α = 19 × 10⁻⁶/°C). Keduanya dipanaskan sama besar. Pernyataan mana yang benar?",
+   "o": [
+    [
+     "Batang baja memuai lebih panjang karena lebih keras",
+     "Kekerasan bahan tidak menentukan besar pemuaian; nilai α kuningan lebih besar."
+    ],
+    [
+     "Keduanya memuai sama panjang karena kenaikan suhunya sama",
+     "Pada panjang dan kenaikan suhu sama, pemuaian tetap bergantung pada nilai α."
+    ],
+    [
+     "Batang kuningan memuai lebih panjang daripada batang baja",
+     ""
+    ],
+    [
+     "Keduanya menyusut bila suhu dinaikkan di bawah 100 °C",
+     "Baik baja maupun kuningan memuai saat suhu naik."
+    ]
+   ],
+   "a": "C",
+   "e": "ΔL = αL₀ΔT. Karena α kuningan > α baja, pertambahan panjang kuningan lebih besar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Pemuaian panjang",
+   "q": "Kawat baja sepanjang 20 m (α = 12 × 10⁻⁶/°C) menghangat 25 °C. Berapa pertambahan panjangnya dalam milimeter?",
+   "a": {
+    "accepted": [
+     "6",
+     "6 mm"
+    ],
+    "numeric": 6,
+    "tolerance": 0.01
+   },
+   "e": "ΔL = 12 × 10⁻⁶ × 20 × 25 = 0,006 m = 6 mm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemuaian panjang",
+   "q": "Pipa aluminium sepanjang 6 m (α = 25 × 10⁻⁶/°C) memuai 4,5 mm saat dialiri air panas. Berapa kenaikan suhu pipa itu?",
+   "o": [
+    [
+     "3 °C",
+     "Pemuaian 4,5 mm diubah menjadi 0,00045 m, meleset sepuluh kali."
+    ],
+    [
+     "300 °C",
+     "Pemuaian 4,5 mm diubah menjadi 0,045 m, meleset sepuluh kali."
+    ],
+    [
+     "15 °C",
+     "Hasil dibagi dua atau koefisien muai digandakan menjadi 50 × 10⁻⁶/°C."
+    ],
+    [
+     "30 °C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ΔT = ΔL / (αL₀) = 0,0045 / (25 × 10⁻⁶ × 6) = 30 °C."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Pemuaian panjang",
+   "q": "Tutup stoples logam macet di mulut kaca. Ibu merendam bagian tutup dalam air hangat sehingga mudah dibuka. Mengapa hal itu berhasil?",
+   "o": [
+    [
+     "Tutup logam memuai lebih besar daripada kaca sehingga lubangnya melebar",
+     ""
+    ],
+    [
+     "Tutup logam menyusut ke dalam sehingga terlepas dari kaca",
+     "Pemanasan membuat logam memuai, bukan menyusut."
+    ],
+    [
+     "Lubang di dalam tutup mengecil sambil mendorong kaca turun",
+     "Jika lubang mengecil, tutup justru makin menjepit kaca."
+    ],
+    [
+     "Air hangat mengubah kaca menjadi lunak dan mencair",
+     "Air hangat rumah tangga tidak melelehkan kaca."
+    ]
+   ],
+   "a": "A",
+   "e": "Logam memiliki koefisien muai lebih besar daripada kaca, dan diameter dalam tutup (seperti lubang) ikut membesar saat memuai."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Pemuaian panjang",
+   "q": "Seorang siswa berkata, \"Bila sebatang logam yang panjangnya 10 m diberi celah di tengah, lalu keduanya dipanaskan sama besar, celah di tengah akan selalu menyempit sama dengan pemuaian satu batang 10 m.\" Apakah pernyataan itu benar? Jelaskan untuk dua keadaan berbeda.",
+   "a": {
+    "model_answer": "Benar bila ujung luar kedua batang tertahan tetap sehingga pemuaian mendorong kedua batang saling mendekat menuju celah. Keliru bila kedua batang berada di atas bidang bebas dengan ujung luar bebas bergeser atau bila yang dipanaskan adalah pelat berlubang utuh: pada pelat utuh berlubang, jarak tepi lubang justru membesar saat dipanaskan.",
+    "rubric": [
+     "Menyatakan kapan celah bisa menyempit (ujung luar tertahan).",
+     "Menghubungkan pemuaian ΔL = αL₀ΔT dengan perubahan lebar celah.",
+     "Menjelaskan kasus lubang pada benda utuh yang justru membesar.",
+     "Menyimpulkan pernyataan siswa tidak selalu benar tanpa menyebut tumpuan atau kondisi batas."
+    ]
+   },
+   "e": "Arah perubahan celah bergantung pada apakah benda berlubang utuh atau dua batang terpisah yang tertahan ujungnya."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pemuaian luas dan volume",
+   "q": "Koefisien muai luas suatu pelat logam seragam sama dengan tiga kali koefisien muai panjangnya.",
+   "a": "S",
+   "e": "Untuk bahan isotropik seragam, koefisien muai luas β ≈ 2α, sedangkan 3α adalah koefisien muai volume (γ)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Pemuaian luas dan volume",
+   "q": "Pelat baja (α = 12 × 10⁻⁶/°C) seluas 5 m² menghangat 50 °C. Berapa pertambahan luasnya dalam cm²? (pakai β = 2α)",
+   "a": {
+    "accepted": [
+     "60",
+     "60 cm²"
+    ],
+    "numeric": 60,
+    "tolerance": 0.01
+   },
+   "e": "β = 24 × 10⁻⁶/°C. ΔA = 24 × 10⁻⁶ × 5 × 50 = 0,006 m² = 60 cm²."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemuaian luas dan volume",
+   "q": "Tangki logam berisi penuh 100 L cairan dengan koefisien muai volume γ = 200 × 10⁻⁶/°C. Suhu naik 25 °C. Bila pemuaian tangki diabaikan, berapa cairan yang tumpah?",
+   "o": [
+    [
+     "0,05 L",
+     "Faktor 10⁻⁶ meleset sepuluh kali sehingga hasil terlalu kecil."
+    ],
+    [
+     "5 L",
+     "Faktor 10⁻⁶ meleset sepuluh kali sehingga hasil terlalu besar."
+    ],
+    [
+     "0,5 L",
+     ""
+    ],
+    [
+     "0,25 L",
+     "Kenaikan suhu hanya dipakai separuhnya (12,5 °C) atau cairan 50 L."
+    ]
+   ],
+   "a": "C",
+   "e": "ΔV = γV₀ΔT = 200 × 10⁻⁶ × 100 × 25 = 0,5 L."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemuaian luas dan volume",
+   "q": "Sebuah kubus kuningan pejal (α = 19 × 10⁻⁶/°C) berongga bola di tengahnya dipanaskan merata 40 °C. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Volume rongga bola mengecil karena dinding mengembang ke dalam.",
+     "Semua dimensi benda homogen, termasuk rongga di dalamnya, ikut membesar."
+    ],
+    [
+     "Volume luar kubus bertambah.",
+     ""
+    ],
+    [
+     "Koefisien muai volume kuningan sekitar 57 × 10⁻⁶/°C.",
+     ""
+    ],
+    [
+     "Volume rongga bola di dalam kubus ikut bertambah.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "γ = 3α = 57 × 10⁻⁶/°C. Pemanasan merata memperbesar seluruh dimensi benda maupun rongganya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Pemuaian luas dan volume",
+   "q": "Pemilik bengkel menampung bahan bakar di drum baja yang diisi penuh sampai mulut pada pagi hari (20 °C). Siang hari suhunya 45 °C dan bahan bakar meluap. Koefisien muai volume bahan bakar jauh lebih besar daripada baja. Keputusan mana yang paling tepat?",
+   "o": [
+    [
+     "Ganti drum dengan warna lebih gelap agar lebih cepat menyerap panas",
+     "Drum lebih panas justru memperbesar pemuaian dan luapan bahan bakar."
+    ],
+    [
+     "Tutup drum sekencang mungkin tanpa ruang kosong",
+     "Cairan yang memuai dalam wadah tertutup rapat dapat menimbulkan tekanan berbahaya."
+    ],
+    [
+     "Gunakan drum kuningan yang diisi penuh agar tidak meluap",
+     "Pemuaian cairan masih jauh lebih besar daripada logam, jadi pengisian penuh tetap meluap."
+    ],
+    [
+     "Sisakan ruang kosong di atas permukaan bahan bakar saat mengisi pagi hari",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena ΔV cairan > ΔV drum saat suhu naik, harus ada ruang kosong (ullage) agar cairan bisa memuai dengan aman."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Data pemuaian dan celah",
+   "q": "Grafik pertambahan panjang ΔL terhadap kenaikan suhu ΔT untuk dua batang sejenis yang panjang awalnya berbeda berbentuk dua garis lurus dari titik nol. Bagaimana membaca kemiringannya?",
+   "o": [
+    [
+     "Batang yang lebih pendek memiliki garis yang lebih curam",
+     "Kemiringan garis adalah αL₀, jadi L₀ lebih besar memberi kemiringan lebih besar."
+    ],
+    [
+     "Batang yang lebih panjang memiliki garis yang lebih curam",
+     ""
+    ],
+    [
+     "Kedua garis selalu berimpit karena bahannya sama",
+     "Bahan sama hanya berarti α sama, bukan αL₀ sama."
+    ],
+    [
+     "Garisnya melengkung tajam ke bawah saat suhu naik",
+     "Pada model linear ΔL = αL₀ΔT, grafiknya berupa garis lurus naik."
+    ]
+   ],
+   "a": "B",
+   "e": "ΔL = (αL₀)ΔT. Kemiringan sama dengan αL₀, sehingga batang lebih panjang lebih curam."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Data pemuaian dan celah",
+   "q": "Tabel uji batang 10 m saat suhu naik 20 °C mencatat ΔL sebesar 3,8 mm. Berapa koefisien muai bahan batang itu?",
+   "o": [
+    [
+     "19 × 10⁻⁶ per °C",
+     ""
+    ],
+    [
+     "1,9 × 10⁻⁶ per °C",
+     "Pengubahan 3,8 mm menjadi 0,00038 m meleset sepuluh kali."
+    ],
+    [
+     "38 × 10⁻⁶ per °C",
+     "Kenaikan suhu 20 °C lupa ikut membagi, hanya dibagi 2."
+    ],
+    [
+     "190 × 10⁻⁶ per °C",
+     "Pengubahan 3,8 mm menjadi 0,038 m meleset sepuluh kali."
+    ]
+   ],
+   "a": "A",
+   "e": "α = ΔL / (L₀ΔT) = 0,0038 / (10 × 20) = 19 × 10⁻⁶ per °C."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Data pemuaian dan celah",
+   "q": "Ruas jembatan baja 15 m (α = 12 × 10⁻⁶/°C) dipasang dengan celah 9 mm pada 20 °C. Berapa milimeter celah yang tersisa saat suhu naik ke 50 °C?",
+   "a": {
+    "accepted": [
+     "3,6",
+     "3.6",
+     "3,6 mm"
+    ],
+    "numeric": 3.6,
+    "tolerance": 0.01
+   },
+   "e": "ΔT = 50 − 20 = 30 °C. ΔL = 12 × 10⁻⁶ × 15 × 30 = 0,0054 m = 5,4 mm. Celah sisa = 9 − 5,4 = 3,6 mm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Data pemuaian dan celah",
+   "q": "Sebuah jalan layang memakai ruas baja 20 m (α = 12 × 10⁻⁶/°C) yang dipasang pada 30 °C dengan celah 8 mm. Rentang suhu lokasi 10 °C sampai 55 °C. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Pada 55 °C ruas memuai 6 mm sehingga celah tersisa 2 mm.",
+     ""
+    ],
+    [
+     "Pada 10 °C celah menyempit menjadi 3,2 mm.",
+     "Saat suhu turun, ruas menyusut sehingga celah justru melebar (8 + 4,8 = 12,8 mm)."
+    ],
+    [
+     "Ruas akan saling menekan dan menutup celah pada 55 °C.",
+     "Pemuaian 6 mm lebih kecil daripada celah awal 8 mm, masih tersisa 2 mm."
+    ],
+    [
+     "Pada 10 °C ruas menyusut 4,8 mm sehingga celah menjadi 12,8 mm.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Ke 55 °C (ΔT = +25): ΔL = 6 mm, celah = 8 − 6 = 2 mm. Ke 10 °C (ΔT = −20): ΔL = −4,8 mm, celah = 8 + 4,8 = 12,8 mm."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Data pemuaian dan celah",
+   "q": "Jika dua batang logam dari bahan berbeda memiliki hasil kali α × L₀ yang sama, keduanya memuai sama panjang pada kenaikan suhu yang sama.",
+   "a": "B",
+   "e": "Karena ΔL = (αL₀)ΔT, nilai αL₀ yang sama menghasilkan ΔL yang sama untuk ΔT yang sama."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Data pemuaian dan celah",
+   "q": "Catatan inspeksi jembatan menunjukkan celah sambungan baja 30 m terukur 14 mm pada suhu 20 °C. Pada suhu terpanas 60 °C, apakah celah itu cukup jika syarat sisa celah minimal 1 mm?",
+   "o": [
+    [
+     "Cukup, karena celah masih tersisa 0,4 mm",
+     "Pemuaian 14,4 mm lebih besar daripada celah awal 14 mm, bukan lebih kecil."
+    ],
+    [
+     "Cukup, karena pada 60 °C celah hanya menyempit 7,2 mm",
+     "7,2 mm adalah pemuaian untuk ΔT 20 °C, padahal kenaikannya 40 °C."
+    ],
+    [
+     "Tidak cukup, karena ruas memuai 14,4 mm sehingga celah habis",
+     ""
+    ],
+    [
+     "Tidak bisa dinilai tanpa mengetahui berat jembatan",
+     "Perhitungan pemuaian bebas hanya membutuhkan α, L₀, dan ΔT."
+    ]
+   ],
+   "a": "C",
+   "e": "ΔT = 60 − 20 = 40 °C. ΔL = 12 × 10⁻⁶ × 30 × 40 = 0,0144 m = 14,4 mm > 14 mm, celah tertutup dan tidak tersisa 1 mm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang sambungan untuk dua suhu",
+   "q": "Rel baja sepanjang 20 m (α = 12 × 10⁻⁶/°C) dipasang pada suhu 25 °C. Suhu lapangan berkisar 15 °C sampai 55 °C. Syarat: celah sisa minimal 1 mm pada 55 °C, dan celah paling lebar 14 mm pada 15 °C. Pilih semua celah pemasangan yang memenuhi.",
+   "o": [
+    [
+     "11 mm",
+     ""
+    ],
+    [
+     "6 mm",
+     "Pada 55 °C pemuaian 7,2 mm menutup celah 6 mm."
+    ],
+    [
+     "13 mm",
+     "Pada 15 °C penyusutan 2,4 mm membuat celah melebar menjadi 15,4 mm, melewati batas 14 mm."
+    ],
+    [
+     "9 mm",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Ke 55 °C (ΔT = +30): ΔL = 7,2 mm, jadi celah awal ≥ 8,2 mm. Ke 15 °C (ΔT = −10): susut 2,4 mm, jadi celah awal ≤ 11,6 mm. Yang lolos: 9 mm dan 11 mm."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang sambungan untuk dua suhu",
+   "q": "Seorang teknisi menghitung celah rel baja 25 m hanya berdasarkan suhu terpanas. Saat dipasang pada suhu 20 °C, ia menyisakan celah 15 mm agar aman ketika suhu naik ke 60 °C (α = 12 × 10⁻⁶/°C). Suhu terdingin di lokasi adalah 0 °C dan batas celah terlebar agar roda aman adalah 18 mm. Nilailah rancangan teknisi tersebut.",
+   "a": {
+    "model_answer": "Pemuaian ke 60 °C (ΔT = +40 °C) adalah 12 × 10⁻⁶ × 25 × 40 = 12 mm, sehingga celah tersisa 15 − 12 = 3 mm (aman di suhu panas). Namun ke 0 °C (ΔT = −20 °C) rel menyusut 12 × 10⁻⁶ × 25 × 20 = 6 mm, sehingga celah melebar menjadi 15 + 6 = 21 mm, melewati batas 18 mm. Rancangan ini tidak aman pada suhu dingin; celah pemasangan seharusnya minimal 12 mm (bila batas sisa > 0) dan maksimal 12 mm untuk batas dingin 18 mm.",
+    "rubric": [
+     "Menghitung pemuaian ke suhu terpanas 12 mm dan sisa celah 3 mm.",
+     "Menghitung penyusutan ke suhu terdingin 6 mm.",
+     "Menghitung celah melebar menjadi 21 mm pada 0 °C dan membandingkannya dengan batas 18 mm.",
+     "Menyimpulkan rancangan hanya aman saat panas dan tidak lolos saat dingin karena mengabaikan suhu terendah."
+    ]
+   },
+   "e": "Celah sambungan wajib diuji pada suhu tertinggi maupun terendah agar tidak menutup atau melebar berlebihan."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang sambungan untuk dua suhu",
+   "q": "Rancang sambungan untuk jembatan baja dengan panjang ruas 30 m (α = 12 × 10⁻⁶/°C) di daerah bersuhu 10 °C sampai 50 °C. Syarat: sisa celah minimal 2 mm pada 50 °C, celah maksimal 18 mm pada 10 °C. Jika pemasangan dilakukan pada 20 °C, tentukan rentang celah pemasangan yang aman dan pilih satu nilai terbaik beserta alasannya.",
+   "a": {
+    "model_answer": "Dari 20 °C ke 50 °C (ΔT = +30 °C): ΔL = 12 × 10⁻⁶ × 30 × 30 = 10,8 mm. Agar tersisa ≥ 2 mm, celah awal ≥ 10,8 + 2 = 12,8 mm. Dari 20 °C ke 10 °C (ΔT = −10 °C): susut 12 × 10⁻⁶ × 30 × 10 = 3,6 mm. Agar celah ≤ 18 mm, celah awal ≤ 18 − 3,6 = 14,4 mm. Jadi rentang aman 12,8 sampai 14,4 mm. Pilihan terbaik di tengah rentang adalah 13,5 mm (atau 13,6 mm): pada 50 °C sisa 2,7 mm (≥ 2 mm) dan pada 10 °C lebar 17,1 mm (≤ 18 mm), memberi cadangan aman ke dua arah.",
+    "rubric": [
+     "Menghitung pemuaian ke 50 °C sebesar 10,8 mm dan batas bawah celah awal 12,8 mm.",
+     "Menghitung penyusutan ke 10 °C sebesar 3,6 mm dan batas atas celah awal 14,4 mm.",
+     "Menentukan rentang celah aman 12,8 sampai 14,4 mm.",
+     "Memilih satu nilai di rentang itu (mis. 13,5 atau 13,6 mm) dan memeriksa kedua suhu ekstremnya."
+    ]
+   },
+   "e": "Memilih nilai di tengah rentang memberi cadangan terhadap kesalahan ukur pemasangan maupun suhu tak terduga."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kalor jenis",
+   "q": "Kalor jenis suatu zat menyatakan banyaknya energi kalor yang dibutuhkan untuk menaikkan suhu 1 gram zat itu sebesar 1 °C.",
+   "a": "B",
+   "e": "Satuan kalor jenis yang digunakan di modul ini adalah J/g°C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kalor jenis",
+   "q": "Air (c = 4,2 J/g°C) dan minyak goreng (c ≈ 2,0 J/g°C) bermassa sama dipanaskan dengan kompor berdaya sama selama 2 menit tanpa mendidih. Mana yang suhunya naik lebih cepat?",
+   "o": [
+    [
+     "Minyak goreng, karena kalor jenisnya lebih kecil",
+     ""
+    ],
+    [
+     "Air, karena kalor jenisnya lebih besar",
+     "Kalor jenis lebih besar justru berarti butuh energi lebih banyak untuk naik 1 °C."
+    ],
+    [
+     "Keduanya naik sama cepat karena massanya sama",
+     "Persamaan Q = mcΔT menunjukkan ΔT = Q/(mc), bergantung juga pada c."
+    ],
+    [
+     "Minyak tidak naik suhunya sebelum seluruh air mendidih",
+     "Masing-masing wadah menerima kalor secara terpisah."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada Q dan m sama, ΔT berbanding terbalik dengan c. Karena c minyak lebih kecil, suhunya naik lebih cepat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kalor jenis",
+   "q": "Berapa kalor (dalam kJ) yang diperlukan untuk memanaskan 400 g es dari −15 °C menjadi −5 °C (c es = 2,1 J/g°C)?",
+   "a": {
+    "accepted": [
+     "8,4",
+     "8.4",
+     "8,4 kJ"
+    ],
+    "numeric": 8.4,
+    "tolerance": 0.01
+   },
+   "e": "ΔT = −5 − (−15) = 10 °C. Q = 400 × 2,1 × 10 = 8.400 J = 8,4 kJ."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kalor jenis",
+   "q": "Sebanyak 250 g cairan menyerap 12.600 J sehingga suhunya naik dari 20 °C menjadi 44 °C. Berapa kalor jenis cairan itu?",
+   "o": [
+    [
+     "1,15 J/g°C",
+     "Suhu akhir 44 °C dipakai langsung alih-alih selisih 24 °C."
+    ],
+    [
+     "4,2 J/g°C",
+     "Hasilnya digandakan dua kali, seolah menganggap cairan tersebut adalah air."
+    ],
+    [
+     "2,52 J/g°C",
+     "Suhu awal 20 °C dipakai sebagai pengganti selisih suhu."
+    ],
+    [
+     "2,1 J/g°C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ΔT = 44 − 20 = 24 °C. c = Q / (mΔT) = 12.600 / (250 × 24) = 2,1 J/g°C."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kalor jenis",
+   "q": "Data pemanasan 100 g dua cairan dari sumber kalor sama: cairan P naik 10 °C setelah menyerap 4.200 J, cairan Q naik 20 °C setelah menyerap 4.200 J. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Kalor jenis cairan P adalah 4,2 J/g°C.",
+     ""
+    ],
+    [
+     "Kalor jenis cairan Q adalah 2,1 J/g°C.",
+     ""
+    ],
+    [
+     "Cairan Q menahan perubahan suhu lebih baik daripada cairan P.",
+     "Justru cairan P punya kalor jenis dua kali lebih besar, sehingga suhunya berubah lebih lambat."
+    ],
+    [
+     "Untuk naik 5 °C, 100 g cairan Q butuh 2.100 J.",
+     "Q = 100 × 2,1 × 5 = 1.050 J, bukan 2.100 J."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "c P = 4.200 / (100 × 10) = 4,2 J/g°C. c Q = 4.200 / (100 × 20) = 2,1 J/g°C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kalor lebur dan uap",
+   "q": "Ketika air mendidih pada tekanan udara normal dan tetap dipanaskan di atas kompor, apa yang terjadi pada suhu air?",
+   "o": [
+    [
+     "Terus naik melewati 110 °C di dalam panci terbuka",
+     "Energi tambahan dipakai untuk mengubah wujud cair menjadi uap pada suhu tetap."
+    ],
+    [
+     "Turun perlahan ke 90 °C karena uap membawa dingin",
+     "Uap membawa energi kalor, tetapi suhu air mendidih tetap di 100 °C."
+    ],
+    [
+     "Tetap 100 °C selama masih ada air yang sedang menguap",
+     ""
+    ],
+    [
+     "Berubah menjadi 0 °C karena mengalami perubahan wujud",
+     "0 °C adalah titik lebur es, bukan titik didih air."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada panci terbuka bertekanan normal, perubahan wujud cair ke uap berlangsung pada suhu tetap 100 °C."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kalor lebur dan uap",
+   "q": "Berapa kalor (dalam kJ) yang dilepaskan ketika 30 g uap air 100 °C seluruhnya mengembun menjadi air 100 °C (L uap = 2.256 J/g)?",
+   "a": {
+    "accepted": [
+     "67,68",
+     "67.68",
+     "67,68 kJ"
+    ],
+    "numeric": 67.68,
+    "tolerance": 0.01
+   },
+   "e": "Pengembunan melepaskan Q = mL uap = 30 × 2.256 = 67.680 J = 67,68 kJ."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kalor lebur dan uap",
+   "q": "Kalor sebesar 16.700 J digunakan seluruhnya untuk meleburkan es bersuhu 0 °C (L es = 334 J/g). Berapa massa es yang melebur?",
+   "o": [
+    [
+     "5 g",
+     "Angka 16.700 dibagi 3.340, meleset sepuluh kali."
+    ],
+    [
+     "50 g",
+     ""
+    ],
+    [
+     "500 g",
+     "Angka 16.700 dibagi 33,4, meleset sepuluh kali."
+    ],
+    [
+     "25 g",
+     "Hasilnya hanya separuh dari massa sebenarnya."
+    ]
+   ],
+   "a": "B",
+   "e": "m = Q / L = 16.700 / 334 = 50 g."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Kalor lebur dan uap",
+   "q": "Mengapa uap air 100 °C jauh lebih berbahaya bagi kulit daripada air mendidih 100 °C dengan massa yang sama? Bandingkan energi yang dilepaskan 10 g uap air 100 °C dan 10 g air 100 °C ketika mendingin hingga suhu kulit 37 °C (c air = 4,2 J/g°C, L uap = 2.256 J/g).",
+   "a": {
+    "model_answer": "Untuk 10 g air 100 °C mendingin ke 37 °C (ΔT = 63 °C): Q = 10 × 4,2 × 63 = 2.646 J. Untuk 10 g uap air 100 °C, sebelum mendingin ke 37 °C ia harus mengembun dulu menjadi air 100 °C dan melepaskan Q embun = 10 × 2.256 = 22.560 J, lalu mendingin melepas 2.646 J lagi, sehingga total 25.206 J (hampir sepuluh kali lebih besar). Itulah sebabnya luka bakar akibat uap air jauh lebih parah.",
+    "rubric": [
+     "Menghitung kalor pendinginan 10 g air dari 100 °C ke 37 °C sebesar 2.646 J.",
+     "Menghitung kalor pengembunan 10 g uap air 100 °C sebesar 22.560 J.",
+     "Menjumlahkan total kalor yang dilepas uap sebesar 25.206 J.",
+     "Menyimpulkan bahwa energi besar dari pengembunan membuat uap air 100 °C jauh lebih berbahaya."
+    ]
+   },
+   "e": "Uap air 100 °C menyimpan kalor laten pengembunan yang sangat besar dibandingkan kalor penurunan suhu air."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kalor lebur dan uap",
+   "q": "Sebanyak 200 g es bersuhu −5 °C dipanaskan hingga tepat seluruhnya menjadi air 0 °C (c es = 2,1 J/g°C, L es = 334 J/g). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Kalor untuk memanaskan es dari −5 °C ke 0 °C adalah 2.100 J.",
+     ""
+    ],
+    [
+     "Kalor untuk meleburkan seluruh es pada 0 °C adalah 66.800 J.",
+     ""
+    ],
+    [
+     "Total kalor yang diperlukan adalah 68,9 kJ.",
+     ""
+    ],
+    [
+     "Sebagian besar kalor dipakai untuk menaikkan suhu es.",
+     "Peleburan menyerap 66.800 J (sekitar 97%), jauh lebih besar daripada 2.100 J."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Q₁ = 200 × 2,1 × 5 = 2.100 J; Q₂ = 200 × 334 = 66.800 J; total = 68.900 J = 68,9 kJ."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Grafik suhu–kalor",
+   "q": "Pada grafik suhu terhadap kalor untuk air, ruas yang mendatar menandakan bahwa zat tidak sedang menyerap kalor.",
+   "a": "S",
+   "e": "Kalor tetap masuk terus-menerus selama ruas mendatar, tetapi dipakai untuk mengubah wujud pada suhu tetap (0 °C atau 100 °C)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Grafik suhu–kalor",
+   "q": "Sebanyak 50 g es 0 °C dipanaskan hingga menjadi air 20 °C (c air = 4,2 J/g°C, L es = 334 J/g). Berapa total kalor yang diserap dalam joule?",
+   "a": {
+    "accepted": [
+     "20900",
+     "20.900",
+     "20900 J",
+     "20.900 J"
+    ],
+    "numeric": 20900,
+    "tolerance": 0.01
+   },
+   "e": "Q lebur = 50 × 334 = 16.700 J. Q air = 50 × 4,2 × 20 = 4.200 J. Total = 20.900 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Grafik suhu–kalor",
+   "q": "Pada grafik suhu–kalor dari air 0 °C ke uap 100 °C untuk massa 10 g, berapa panjang ruas mendatar di suhu 100 °C (L uap = 2.256 J/g)?",
+   "o": [
+    [
+     "4.200 J",
+     "Itu kalor memanaskan 10 g air dari 0 °C ke 100 °C, bukan menguapkan."
+    ],
+    [
+     "3.340 J",
+     "Kalor lebur es 334 J/g yang dipakai, bukan kalor uap air 2.256 J/g."
+    ],
+    [
+     "2.256 J",
+     "Kalor uap per gram belum dikalikan massa 10 g."
+    ],
+    [
+     "22.560 J",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Ruas datar 100 °C adalah penguapan: Q = 10 × 2.256 = 22.560 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Grafik suhu–kalor",
+   "q": "Sebuah grafik suhu–kalor untuk es dari −20 °C sampai air 20 °C memiliki dua ruas miring: ruas pertama (es) lebih curam daripada ruas kedua (air). Mengapa?",
+   "o": [
+    [
+     "Kalor jenis es lebih besar daripada air sehingga cepat panas",
+     "Kalor jenis lebih besar justru membuat grafik lebih landai."
+    ],
+    [
+     "Massa es berubah menjadi dua kali saat melebur menjadi air",
+     "Massa zat tidak berubah selama perubahan wujud."
+    ],
+    [
+     "Kalor jenis es (2,1) lebih kecil daripada kalor jenis air (4,2)",
+     ""
+    ],
+    [
+     "Ruas pertama menunjukkan pemanasan dengan dua kompor sekaligus",
+     "Grafik suhu–kalor menggunakan kalor Q di sumbu mendatar, bukan waktu."
+    ]
+   ],
+   "a": "C",
+   "e": "Kemiringan ΔT/Q = 1/(mc). Karena c es = ½ c air, ruas es dua kali lebih curam daripada ruas air."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Grafik suhu–kalor",
+   "q": "Data grafik suhu–kalor suatu sampel 100 g menunjukkan suhu naik dari −10 °C ke 0 °C setelah menerima 2,1 kJ, lalu datar dari 2,1 kJ sampai 18,8 kJ, lalu mulai naik di atas 0 °C. Klaim yang tepat adalah?",
+   "o": [
+    [
+     "Seluruh 100 g es telah melebur saat Q mencapai 18,8 kJ",
+     "Melebur 100 g es butuh 33,4 kJ (total 35,5 kJ), bukan 16,7 kJ."
+    ],
+    [
+     "Pada 18,8 kJ baru sekitar 50 g sampel yang telah melebur bila zatnya es murni",
+     ""
+    ],
+    [
+     "Sampel bukan es karena kalor memanaskan −10 °C ke 0 °C tidak cocok",
+     "100 × 2,1 × 10 = 2.100 J = 2,1 kJ cocok tepat dengan es."
+    ],
+    [
+     "Suhu harusnya langsung naik setelah 2,1 kJ karena sudah 0 °C",
+     "Peleburan memerlukan kalor laten pada suhu tetap 0 °C."
+    ]
+   ],
+   "a": "B",
+   "e": "Ruas datar menyerap 18,8 − 2,1 = 16,7 kJ = 16.700 J. Massa es yang melebur = 16.700 / 334 = 50 g dari 100 g."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Campuran es dan air",
+   "q": "Suhu akhir campuran es 0 °C dan air hangat selalu tepat sama dengan rata-rata berbobot kedua suhu awalnya.",
+   "a": "S",
+   "e": "Kalor lebur es menyerap energi besar tanpa menaikkan suhu, sehingga suhu akhir selalu lebih rendah daripada rata-rata berbobot."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Campuran es dan air",
+   "q": "Dua wadah berisi air tanpa perubahan wujud: 100 g air 60 °C dicampur 300 g air 20 °C. Berapa suhu akhir campurannya?",
+   "o": [
+    [
+     "30 °C",
+     ""
+    ],
+    [
+     "40 °C",
+     "Ini rata-rata sederhana (60 + 20)/2 yang mengabaikan perbedaan massa."
+    ],
+    [
+     "50 °C",
+     "Porsi massa 300 g dan 100 g tertukar dalam perhitungan rata-rata berbobot."
+    ],
+    [
+     "25 °C",
+     "Selisih 40 °C dibagi delapan alih-alih dibagi empat."
+    ]
+   ],
+   "a": "A",
+   "e": "T = (100×60 + 300×20) / (100 + 300) = 12.000 / 400 = 30 °C."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Campuran es dan air",
+   "q": "Sebanyak 200 g air 25 °C dicampur 100 g es 0 °C (c air = 4,2 J/g°C, L es = 334 J/g). Berapa gram es yang berhasil melebur? (bulatkan ke satu desimal)",
+   "a": {
+    "accepted": [
+     "62,9",
+     "62.9",
+     "62,9 g"
+    ],
+    "numeric": 62.9,
+    "tolerance": 0.02
+   },
+   "e": "Q air = 200 × 4,2 × 25 = 21.000 J. Q lebur semua = 33.400 J (tidak cukup). Es melebur = 21.000 / 334 ≈ 62,87 g ≈ 62,9 g."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Campuran es dan air",
+   "q": "Campuran 40 g es 0 °C dengan 200 g air 20 °C diamati di gelas terisolasi (c = 4,2 J/g°C, L = 334 J/g). Bagaimana keadaan akhirnya?",
+   "o": [
+    [
+     "Suhu akhir 0 °C dengan sebagian es masih tersisa",
+     "Kalor air 16.800 J lebih besar daripada kalor lebur es 13.360 J, jadi es habis."
+    ],
+    [
+     "Semua es meleleh dan suhu akhir 16,7 °C",
+     "Angka 16,7 °C adalah rata-rata berbobot yang melupakan kalor lebur es."
+    ],
+    [
+     "Semua es meleleh dan suhu akhir 3,4 °C",
+     ""
+    ],
+    [
+     "Semua es meleleh dan suhu akhir 10 °C",
+     "Ini rata-rata sederhana kedua suhu awal tanpa memperhitungkan massa dan kalor lebur."
+    ]
+   ],
+   "a": "C",
+   "e": "Q air = 200 × 4,2 × 20 = 16.800 J. Q lebur = 40 × 334 = 13.360 J. Sisa = 3.440 J untuk 240 g air → T = 3.440 / (240 × 4,2) ≈ 3,41 °C ≈ 3,4 °C."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Campuran es dan air",
+   "q": "Empat gelas berisi campuran berikut (kalor ke gelas diabaikan, c air = 4,2, c es = 2,1, L = 334). Pilih semua gelas yang masih menyisakan es pada suhu 0 °C.",
+   "o": [
+    [
+     "Gelas 1: 90 g es 0 °C dan 200 g air 30 °C.",
+     ""
+    ],
+    [
+     "Gelas 4: 50 g es 0 °C dan 250 g air 25 °C.",
+     "Q air = 26.250 J > Q lebur 16.700 J, semua es meleleh."
+    ],
+    [
+     "Gelas 3: 30 g es 0 °C dan 200 g air 20 °C.",
+     "Q air = 16.800 J > Q lebur 10.020 J, semua es meleleh."
+    ],
+    [
+     "Gelas 2: 60 g es −10 °C dan 150 g air 25 °C.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Gelas 1: Q air 25.200 < Q lebur 30.060 (sisa es). Gelas 2: Q air 15.750 < Q butuh 1.260 + 20.040 = 21.300 (sisa es)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Campuran es dan air",
+   "q": "Siswa membuat kesimpulan: \"Selama massa es lebih kecil daripada massa air, semua es pasti meleleh.\" Manakah bukti tandingan yang mematahkan kesimpulan itu?",
+   "o": [
+    [
+     "10 g es 0 °C dalam 200 g air 40 °C, karena semua es habis meleleh",
+     "Kasus ini mendukung, bukan mematahkan kesimpulan siswa."
+    ],
+    [
+     "100 g es 0 °C dalam 100 g air 90 °C, karena semua es meleleh pada 5,2 °C",
+     "Es sama besar dengan air dan tetap habis; ini tidak mematahkan klaim."
+    ],
+    [
+     "50 g es 0 °C dalam 250 g air 20 °C, karena Q air 21,0 kJ > Q lebur 16,7 kJ",
+     "Semua es meleleh pada kasus ini."
+    ],
+    [
+     "50 g es 0 °C dalam 100 g air 30 °C, karena Q air 12,6 kJ < Q lebur 16,7 kJ",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "50 g es lebih ringan daripada 100 g air, tetapi kalor air (100 × 4,2 × 30 = 12.600 J) kurang dari kalor lebur es (50 × 334 = 16.700 J)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai atau merancang pendinginan",
+   "q": "Kantin ingin mendinginkan 300 g teh hangat 40 °C menjadi tepat 10 °C dengan menambahkan es 0 °C (c air/teh = 4,2 J/g°C, L es = 334 J/g). Pilih semua pernyataan benar.",
+   "o": [
+    [
+     "Setiap gram es 0 °C menyerap 376 J untuk melebur lalu naik ke 10 °C.",
+     ""
+    ],
+    [
+     "Kalor yang harus dilepas teh agar turun ke 10 °C adalah 37.800 J.",
+     ""
+    ],
+    [
+     "Dibutuhkan sekitar 100,5 g es 0 °C.",
+     ""
+    ],
+    [
+     "Cukup menambahkan 50 g es 0 °C karena 50 × 334 sudah sangat besar.",
+     "50 g es hanya menyerap 50 × 376 = 18.800 J, separuh dari kebutuhan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Q lepas teh = 300 × 4,2 × 30 = 37.800 J. Tiap 1 g es menyerap 334 + 4,2 × 10 = 376 J. m es = 37.800 / 376 ≈ 100,5 g."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai atau merancang pendinginan",
+   "q": "Siti mencampur 150 g es 0 °C dengan 400 g air 25 °C, lalu meramal suhu akhirnya sekitar 18 °C dari rata-rata berbobot. Nilailah ramalannya. Kalor jenis air 4,2 J/g°C dan kalor lebur es 334 J/g.",
+   "a": {
+    "model_answer": "Air hanya bisa melepas 400 × 4,2 × 25 = 42.000 J sampai 0 °C. Melebur semua es butuh 150 × 334 = 50.100 J. Kalornya kurang, jadi akhirnya 0 °C dengan sekitar 42.000 / 334 ≈ 126 g es meleleh dan 24 g tersisa. Ramalan rata-rata berbobot keliru karena mengabaikan kalor lebur.",
+    "rubric": [
+     "Menghitung kalor yang tersedia 42.000 J.",
+     "Menghitung kalor lebur 50.100 J.",
+     "Menyimpulkan 0 °C dengan es tersisa (sekitar 126 g meleleh, 24 g tersisa).",
+     "Menjelaskan mengapa rata-rata tidak berlaku saat ada perubahan wujud."
+    ]
+   },
+   "e": "Periksa selalu apakah kalor air cukup untuk melebur es sebelum menghitung suhu akhir."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang pendinginan",
+   "q": "Rancang cara mendinginkan 500 g jus buah bersuhu 30 °C menjadi paling tinggi 10 °C dengan es 0 °C di dalam termos (c jus = 4,2 J/g°C, L es = 334 J/g). Massa es yang tersedia hanya dalam kelipatan 50 g dan wadah hanya sanggup menampung tambahan es paling banyak 200 g. Tentukan massa es minimum yang memenuhi dan periksa suhu akhirnya.",
+   "a": {
+    "model_answer": "Kalor yang dilepas jus dari 30 °C ke 10 °C: 500 × 4,2 × 20 = 42.000 J. Setiap 1 g es 0 °C menyerap 334 + 4,2 × 10 = 376 J untuk melebur lalu menghangat ke 10 °C. Massa es minimum = 42.000 / 376 ≈ 111,7 g. Karena es hanya tersedia dalam kelipatan 50 g, pilihan minimum yang lolos batas adalah 150 g (≤ 200 g). Pemeriksaan dengan 150 g es: Q butuh lebur = 50.100 J; Q jus ke 0 °C = 500 × 4,2 × 30 = 63.000 J; sisa 12.900 J untuk 650 g campuran memberi suhu akhir 12.900 / (650 × 4,2) ≈ 4,7 °C (≤ 10 °C, aman).",
+    "rubric": [
+     "Menghitung kalor jus yang harus dilepas ke 10 °C (42.000 J).",
+     "Menghitung kalor serap per gram es sampai 10 °C (376 J/g) dan massa minimum ≈ 111,7 g.",
+     "Memilih kelipatan 50 g yang memenuhi batas kapasitas (150 g).",
+     "Memeriksa suhu akhir campuran dengan 150 g es (≈ 4,7 °C, memenuhi syarat ≤ 10 °C)."
+    ]
+   },
+   "e": "Membulatkan kebutuhan ke kelipatan yang tersedia ke atas lalu memeriksa ulang suhu akhir menjamin syarat tercapai."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konduksi",
+   "q": "Konduksi adalah perpindahan kalor melalui aliran zat cair atau gas dari satu tempat ke tempat lain.",
+   "a": "S",
+   "e": "Perpindahan melalui aliran zat disebut konveksi; konduksi terjadi melalui sentuhan partikel tanpa perpindahan bahan secara keseluruhan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konduksi",
+   "q": "Mengapa gagang panci berbahan kayu atau plastik terasa lebih nyaman dipegang daripada gagang logam?",
+   "o": [
+    [
+     "Kayu memancarkan hawa dingin ke tangan yang memegangnya",
+     "Kayu tidak menghasilkan dingin, hanya menghambat laju kalor."
+    ],
+    [
+     "Konduktivitas termal kayu jauh lebih kecil daripada logam",
+     ""
+    ],
+    [
+     "Kayu memindahkan kalor melalui aliran udara di dalam batangnya",
+     "Benda padat memindahkan kalor terutama secara konduksi, bukan konveksi."
+    ],
+    [
+     "Kayu tidak dapat menghantarkan kalor sama sekali dalam kondisi apa pun",
+     "Kayu tetap menghantarkan kalor, hanya sangat lambat."
+    ]
+   ],
+   "a": "B",
+   "e": "Nilai k kayu sangat kecil dibanding logam sehingga laju konduksi Q/t ke tangan rendah."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Konduksi",
+   "q": "Lembar gabus seluas 0,8 m² setebal 2 cm (k = 0,04 W/m·K) berbeda suhu kedua sisi 15 °C. Berapa laju kalor konduksinya dalam watt?",
+   "a": {
+    "accepted": [
+     "24",
+     "24 W"
+    ],
+    "numeric": 24,
+    "tolerance": 0.01
+   },
+   "e": "d = 0,02 m. Q/t = 0,04 × 0,8 × 15 / 0,02 = 24 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konduksi",
+   "q": "Kaca jendela seluas 2 m² (k = 0,84 W/m·K) memiliki laju konduksi 672 W saat beda suhu kedua permukaannya 4 °C. Berapa tebal kaca tersebut?",
+   "o": [
+    [
+     "1 mm",
+     "Nilai d dalam meter 0,01 m dibagi 10 tanpa dasar."
+    ],
+    [
+     "100 mm",
+     "Pengubahan 0,01 m menjadi milimeter dikalikan 10.000, bukan 1.000."
+    ],
+    [
+     "10 mm",
+     ""
+    ],
+    [
+     "2,5 mm",
+     "Beda suhu 4 °C lupa dikalikan pada pembilang."
+    ]
+   ],
+   "a": "C",
+   "e": "d = kAΔT / (Q/t) = 0,84 × 2 × 4 / 672 = 0,01 m = 10 mm."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Konduksi",
+   "q": "Pada malam hari, udara dalam kamar 25 °C dan luar 15 °C. Siswa mengukur suhu kedua permukaan kaca tipis ternyata hanya 22 °C dan 20 °C. Jika ia menghitung laju kalor dengan beda suhu 2 °C dibandingkan 10 °C, kesimpulan mana yang benar?",
+   "o": [
+    [
+     "Hasil dengan beda 2 °C lebih tepat menggambarkan konduksi lewat kaca, hanya seperlima hitungan 10 °C",
+     ""
+    ],
+    [
+     "Hasil dengan beda 10 °C lebih tepat karena suhu udara yang selalu dirasakan kulit",
+     "Rumus konduksi dinding memakai suhu kedua permukaan dinding itu sendiri."
+    ],
+    [
+     "Kedua hasil sama karena bahan kacanya sama",
+     "Nilai ΔT berada di pembilang sehingga perbedaan lima kali mengubah hasil lima kali."
+    ],
+    [
+     "Kaca tidak mengalirkan kalor saat selisih permukaannya sekecil 2 °C",
+     "Konduksi tetap berlangsung selama ΔT tidak nol."
+    ]
+   ],
+   "a": "A",
+   "e": "ΔT permukaan = 2 °C, bukan 10 °C; 2 / 10 = 1/5 dari hasil hitung yang salah."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konveksi dan radiasi",
+   "q": "Bagaimana energi kalor dari Matahari bisa sampai ke Bumi melewati ruang hampa?",
+   "o": [
+    [
+     "Konduksi, karena sentuhan antarplanet",
+     "Tidak ada materi padat yang menghubungkan Matahari dan Bumi."
+    ],
+    [
+     "Konveksi, karena angin luar angkasa mengalirkan panas",
+     "Ruang antarplanet hampir hampa sehingga tidak ada aliran gas yang memadai."
+    ],
+    [
+     "Pemuaian, karena ukuran Matahari membesar sampai ke Bumi",
+     "Pemuaian bukan mekanisme perpindahan kalor."
+    ],
+    [
+     "Radiasi, karena tidak membutuhkan zat perantara",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Radiasi memancarkan energi melalui gelombang elektromagnetik tanpa zat perantara."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Konveksi dan radiasi",
+   "q": "Angin laut yang bertiup pada siang hari terjadi karena perbedaan pemanasan darat dan laut, merupakan contoh perpindahan kalor secara konveksi.",
+   "a": "B",
+   "e": "Udara di atas darat yang lebih hangat naik, lalu udara dingin dari atas laut mengalir menggantikannya (konveksi)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konveksi dan radiasi",
+   "q": "Seseorang berada dekat api unggun pada malam yang tenang. Tangan yang menghadap api terasa hangat jauh lebih cepat daripada punggung tangan. Cara perpindahan kalor utama yang langsung mengenai telapak tangan adalah?",
+   "o": [
+    [
+     "Konduksi melalui tanah di bawah kaki",
+     "Pemanasan terasa langsung di permukaan tangan yang menghadap api."
+    ],
+    [
+     "Radiasi",
+     ""
+    ],
+    [
+     "Konveksi ke arah bawah menuju kaki",
+     "Udara panas justru bergerak naik ke atas api, bukan mendatar kencang."
+    ],
+    [
+     "Kalor lebur dari bara api unggun",
+     "Tidak ada peleburan es pada telapak tangan yang menghangat."
+    ]
+   ],
+   "a": "B",
+   "e": "Panas yang terasa di sisi tubuh yang menghadap api berasal terutama dari radiasi inframerah."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Konveksi dan radiasi",
+   "q": "Termos air panas memiliki dinding kaca ganda berlapis perak, ruang hampa di antaranya, dan tutup gabus/plastik rapat. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Ruang hampa mencegah konduksi dan konveksi lewat dinding.",
+     ""
+    ],
+    [
+     "Lapisan perak memantulkan kembali radiasi kalor.",
+     ""
+    ],
+    [
+     "Lapisan perak menghasilkan panas baru agar air tetap mendidih.",
+     "Termos tidak menghasilkan energi, hanya memperlambat perpindahan ke luar."
+    ],
+    [
+     "Tutup rapat mengurangi kehilangan kalor secara konveksi dan penguapan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Ketiga mekanisme perpindahan kalor (konduksi, konveksi, radiasi) ditekan sekaligus oleh rancangan termos."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Konveksi dan radiasi",
+   "q": "Dua pendaki memakai jaket di pegunungan. Pendaki pertama memakai satu lapis jaket padat setebal 2 cm. Pendaki kedua memakai dua lapis jaket tipis masing-masing 0,8 cm dengan celah udara diam 0,4 cm di antaranya (total tebal sama-sama 2 cm). Jelaskan jaket mana yang menahan kalor tubuh lebih baik dan apa syarat agar keunggulan itu tercapai.",
+   "a": {
+    "model_answer": "Jaket berlapis menahan kalor tubuh lebih baik. Udara diam memiliki konduktivitas termal yang sangat rendah sehingga celah udara di antara kedua lapisan menjadi penghambat konduksi yang efektif. Syaratnya, udara di celah tersebut harus terjebak (tidak bebas mengalir atau tertiup angin) agar tidak terjadi konveksi yang membuang kalor.",
+    "rubric": [
+     "Memilih dua lapis jaket tipis dengan celah udara diam sebagai penahan lebih baik.",
+     "Menyebut bahwa udara diam memiliki konduktivitas termal rendah (menghambat konduksi).",
+     "Menjelaskan syarat udara harus terjebak agar tidak memicu konveksi.",
+     "Menyebut bahwa fungsi pakaian hanya memperlambat kehilangan kalor tubuh, bukan menghasilkan panas."
+    ]
+   },
+   "e": "Udara yang diam dan terjebak di antara lapisan kain meningkatkan hambatan termal tanpa menambah berat berlebih."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tebal, luas, dan bahan",
+   "q": "Sebuah kotak es melewatkan kalor 40 W. Jika luas dindingnya dibuat dua kali lipat dan tebal dinding tetap (bahan dan beda suhu sama), berapa laju kalor yang masuk?",
+   "o": [
+    [
+     "20 W",
+     "Laju kalor sebanding dengan luas A, bukan berbanding terbalik sehingga bukan dibagi dua."
+    ],
+    [
+     "40 W",
+     "Permukaan yang lebih luas memberi lebih banyak jalur kalor, sehingga nilainya bertambah."
+    ],
+    [
+     "80 W",
+     ""
+    ],
+    [
+     "160 W",
+     "Luas masuk pangkat satu di rumus Q/t = kAΔT/d, bukan kuadrat."
+    ]
+   ],
+   "a": "C",
+   "e": "Q/t = kAΔT/d. Jika A menjadi 2A, maka Q/t menjadi 2 × 40 = 80 W."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Tebal, luas, dan bahan",
+   "q": "Dinding papan seluas 1,5 m² setebal 3 cm (k = 0,12 W/m·K) berbeda suhu kedua sisi 10 °C. Berapa laju kalor konduksinya dalam watt?",
+   "a": {
+    "accepted": [
+     "60",
+     "60 W"
+    ],
+    "numeric": 60,
+    "tolerance": 0.01
+   },
+   "e": "d = 0,03 m. Q/t = 0,12 × 1,5 × 10 / 0,03 = 60 W."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Tebal, luas, dan bahan",
+   "q": "Dinding busa tertentu melewatkan kalor 36 W. Bila bahannya diganti yang nilai k-nya separuh, tebalnya dibuat 1,5 kali, dan luas serta beda suhunya tetap, berapa laju kalor yang baru dalam watt?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 W"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "Pengali baru = (1/2) / 1,5 = 1/3. Jadi Q/t baru = 36 / 3 = 12 W."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tebal, luas, dan bahan",
+   "q": "Untuk mengurangi laju kalor masuk ke kotak pendingin, manakah perubahan yang berhasil menekan Q/t menjadi lebih kecil?",
+   "o": [
+    [
+     "Memperkecil luas permukaan luar A yang terkena udara hangat.",
+     ""
+    ],
+    [
+     "Mengganti dinding ke bahan dengan konduktivitas termal k lebih kecil.",
+     ""
+    ],
+    [
+     "Menambah ketebalan dinding d.",
+     ""
+    ],
+    [
+     "Memperbesar beda suhu kedua sisi ΔT.",
+     "Memperbesar ΔT justru meningkatkan laju kalor masuk."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Dari Q/t = kAΔT/d, laju kalor mengecil bila k, A, atau ΔT diperkecil, atau bila d diperbesar."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Tebal, luas, dan bahan",
+   "q": "Dua penawar menawarkan dinding kotak ikan: Penawar 1 memakai kayu tebal 6 cm (k = 0,12). Penawar 2 memakai busa tebal 3 cm (k = 0,03). Untuk luas dan beda suhu sama, mana yang lebih baik menahan panas?",
+   "o": [
+    [
+     "Penawar 1, karena tebal 6 cm dua kali lebih tebal daripada 3 cm",
+     "Nilai k kayu empat kali lebih besar daripada busa, mengalahkan keunggulan tebalnya."
+    ],
+    [
+     "Keduanya sama baik karena perbandingan k dan tebalnya setara",
+     "k/d kayu = 0,12/0,06 = 2, sedangkan busa = 0,03/0,03 = 1; tidak sama."
+    ],
+    [
+     "Penawar 1, karena kayu lebih berat sehingga lebih dingin",
+     "Berat bahan tidak menentukan kemampuan menahan kalor; yang menentukan adalah k/d."
+    ],
+    [
+     "Penawar 2, karena laju kalor lewat busa hanya setengah dari kayu",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Bandingkan k/d: kayu = 0,12/0,06 = 2,0 W/m²·K; busa = 0,03/0,03 = 1,0 W/m²·K. Busa meloloskan kalor separuh kayu."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Membaca data penahan panas",
+   "q": "Selimut atau busa yang baik hanya memperlambat perpindahan kalor dari hangat ke dingin, sehingga bisa dipakai untuk menjaga benda panas tetap panas maupun es tetap dingin.",
+   "a": "B",
+   "e": "Penahan panas memperlambat aliran energi ke kedua arah tanpa menghasilkan panas atau dingin sendiri."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca data penahan panas",
+   "q": "Sebuah kotak berbahan penahan menerima kalor masuk tetap sebesar 20 W. Berapa total kalor yang masuk selama 2 jam?",
+   "o": [
+    [
+     "144 kJ",
+     ""
+    ],
+    [
+     "40 kJ",
+     "Angka 20 dikalikan 2 jam tanpa mengubah jam menjadi detik."
+    ],
+    [
+     "72 kJ",
+     "Waktu 2 jam dihitung sebagai 3.600 s, bukan 7.200 s."
+    ],
+    [
+     "1.440 kJ",
+     "Besaran joule dibagi 100 alih-alih 1.000, sehingga hasil dalam kilojoule meleset sepuluh kali terlalu besar."
+    ]
+   ],
+   "a": "A",
+   "e": "2 jam = 2 × 3.600 = 7.200 s. Q = 20 × 7.200 = 144.000 J = 144 kJ."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca data penahan panas",
+   "q": "Sebanyak 3 kg es 0 °C (L = 334 J/g) disimpan di kotak yang menerima kalor konduksi tetap 27,83 W. Berapa jam es bertahan hingga seluruhnya meleleh? (bulatkan ke satu angka bulat)",
+   "a": {
+    "accepted": [
+     "10",
+     "10 jam"
+    ],
+    "numeric": 10,
+    "tolerance": 0.05
+   },
+   "e": "Q lebur = 3.000 × 334 = 1.002.000 J. t = 1.002.000 / 27,83 ≈ 36.004 s ≈ 10 jam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca data penahan panas",
+   "q": "Data uji tiga kotak (beda suhu sama 20 °C, luas sama 1 m²): Kotak A (k = 0,04; d = 2 cm), Kotak B (k = 0,03; d = 3 cm), Kotak C (k = 0,06; d = 4 cm). Berapa laju kalor masing-masing dari A ke C?",
+   "o": [
+    [
+     "40 W, 30 W, dan 20 W",
+     "Nilai Kotak B (0,03×20/0,03 = 20 W) dan C (0,06×20/0,04 = 30 W) tertukar."
+    ],
+    [
+     "40 W, 20 W, dan 30 W",
+     ""
+    ],
+    [
+     "0,4 W, 0,2 W, dan 0,3 W",
+     "Tebal dalam sentimeter belum diubah ke meter (meleset 100 kali)."
+    ],
+    [
+     "20 W, 10 W, dan 15 W",
+     "Semua hasil benar dibagi dua, seolah tebal dinding digandakan dua kali."
+    ]
+   ],
+   "a": "B",
+   "e": "A: 0,04×1×20/0,02 = 40 W. B: 0,03×1×20/0,03 = 20 W. C: 0,06×1×20/0,04 = 30 W."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca data penahan panas",
+   "q": "Dalam uji pendingin, dinding A meloloskan 15 W dan dinding B meloloskan 30 W. Keduanya diberi es 2 kg pada 0 °C (L = 334 J/g). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Es di kotak B habis dalam waktu sekitar 6,2 jam.",
+     ""
+    ],
+    [
+     "Es di kotak A habis dalam waktu sekitar 6,2 jam.",
+     "Kotak A meloloskan separuh laju kotak B, jadi bertahan sekitar 12,4 jam."
+    ],
+    [
+     "Es di kotak A bertahan dua kali lebih lama daripada di kotak B.",
+     ""
+    ],
+    [
+     "Kalor lebur total es di masing-masing kotak adalah 668 kJ.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Q = 2.000 × 334 = 668.000 J. B: 668.000 / 30 ≈ 22.267 s ≈ 6,19 jam. A: 668.000 / 15 ≈ 44.533 s ≈ 12,37 jam."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca data penahan panas",
+   "q": "Grafik massa es tersisa terhadap waktu pada dua kotak (kondisi awal sama): garis kotak P lebih landai daripada kotak Q. Penilaian mana yang paling didukung data?",
+   "o": [
+    [
+     "Kotak Q menahan kalor lebih baik karena esnya lebih cepat berubah jadi air",
+     "Cepat meleleh berarti laju kalor yang masuk lebih besar."
+    ],
+    [
+     "Massa awal es di kotak Q pasti dua kali lipat kotak P",
+     "Soal menyatakan kondisi awal kedua kotak sama."
+    ],
+    [
+     "Kotak P menahan kalor lebih baik karena laju peleburannya lebih kecil",
+     ""
+    ],
+    [
+     "Kedua kotak memiliki laju kalor masuk yang persis sama",
+     "Kemiringan garis berbeda berarti laju peleburan berbeda."
+    ]
+   ],
+   "a": "C",
+   "e": "Kemiringan lebih landai berarti massa es berkurang lebih lambat tiap jam, artinya Q/t masuk lebih kecil."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang wadah dengan beberapa batas",
+   "q": "Sebuah kotak es seluas 1 m² dengan ΔT kedua sisi 25 °C harus memiliki laju kalor masuk paling besar 25 W. Pilih semua pasangan bahan dan tebal yang memenuhi.",
+   "o": [
+    [
+     "Busa (k = 0,04 W/m·K) setebal 4 cm.",
+     ""
+    ],
+    [
+     "Kayu (k = 0,12 W/m·K) setebal 6 cm.",
+     "Q/t = 0,12 × 1 × 25 / 0,06 = 50 W, melewati batas 25 W."
+    ],
+    [
+     "Busa (k = 0,04 W/m·K) setebal 2 cm.",
+     "Q/t = 0,04 × 1 × 25 / 0,02 = 50 W, melewati batas 25 W."
+    ],
+    [
+     "Busa (k = 0,03 W/m·K) setebal 3 cm.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Syarat k/d ≤ 25 / (1 × 25) = 1 W/m²·K. Yang lolos: k=0,03 d=0,03 (1,0) dan k=0,04 d=0,04 (1,0)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang wadah dengan beberapa batas",
+   "q": "Nelayan ingin es di kotak perahu bertahan lebih lama. Ia mengusulkan memakai papan kayu setebal 6 cm (k = 0,12 W/m·K) daripada busa setebal 3 cm (k = 0,03 W/m·K) karena kayu terasa lebih berat dan kokoh. Nilailah usulannya jika luas dinding 0,8 m² dan beda suhu kedua sisi 30 °C.",
+   "a": {
+    "model_answer": "Laju kalor kayu: Q/t = 0,12 × 0,8 × 30 / 0,06 = 48 W. Laju kalor busa: Q/t = 0,03 × 0,8 × 30 / 0,03 = 24 W. Meski dua kali lebih tebal, kayu meloloskan kalor dua kali lebih cepat daripada busa karena konduktivitas termalnya empat kali lebih besar. Usulan kayu keliru untuk tujuan menahan es; sebaiknya pakai busa 3 cm (dan bila butuh kokoh, beri rangka luar tipis terpisah).",
+    "rubric": [
+     "Menghitung laju kalor dinding kayu sebesar 48 W.",
+     "Menghitung laju kalor dinding busa sebesar 24 W.",
+     "Menjelaskan bahwa berat bahan tidak menentukan sifat penahan kalor (yang menentukan k/d).",
+     "Menyimpulkan usulan kayu tidak baik untuk daya tahan es dan memilih busa."
+    ]
+   },
+   "e": "Membandingkan bahan penahan panas selalu menggunakan rasio k/d, bukan berat atau ketebalan semata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang wadah dengan beberapa batas",
+   "q": "Rancang wadah pengantar makanan hangat untuk sekolah (luas dinding 0,8 m², suhu dalam 60 °C, sisi luar 30 °C). Pilihan bahan: busa tipis (k = 0,04 W/m·K, maks 4 cm) atau busa padat (k = 0,03 W/m·K, tersedia 2 cm, 3 cm, 5 cm). Syarat: laju kalor hilang paling besar 20 W, dan tebal dinding maksimal 4 cm agar kotak tetap muat di keranjang motor. Tentukan pilihan bahan dan tebalnya serta periksa apakah semua batas terpenuhi.",
+   "a": {
+    "model_answer": "Beda suhu kedua sisi ΔT = 60 − 30 = 30 °C. Syarat Q/t ≤ 20 W: k/d ≤ 20 / (0,8 × 30) = 0,833 W/m²·K, sehingga untuk d ≤ 0,04 m diperlukan k ≤ 0,033 W/m·K. Uji busa tipis (k = 0,04) di tebal maksimum 4 cm: Q/t = 0,04 × 0,8 × 30 / 0,04 = 24 W (gagal, > 20 W). Uji busa padat (k = 0,03): pada 2 cm → 36 W (gagal); pada 3 cm → 24 W (gagal); pada 5 cm → 14,4 W (gagal batas tebal 4 cm!). Dengan pilihan yang ada tidak ada satu pun yang lolos sekaligus. Solusinya: pakai busa padat 4 cm (0,03 × 0,8 × 30 / 0,04 = 18 W ≤ 20 W dan d = 4 cm), atau lapisi bagian dalam aluminium foil untuk menekan radiasi sembari mengubah spesifikasi tebal keranjang.",
+    "rubric": [
+     "Menghitung beda suhu 30 °C dan batas k/d ≤ 0,833 W/m²·K.",
+     "Menguji pilihan busa tipis 4 cm (24 W, tidak lolos).",
+     "Menguji pilihan busa padat 2 cm, 3 cm, dan 5 cm terhadap kedua batas.",
+     "Menyimpulkan secara jujur konflik batas dari daftar pilihan dan memberi rancangan perbaikan yang lolos (mis. busa padat 4 cm memberi 18 W)."
+    ]
+   },
+   "e": "Memeriksa semua opsi secara jujur juga dapat mengungkap bahwa tidak ada kombinasi yang lolos tanpa penyesuaian tebal."
+  }
+ ]
+}

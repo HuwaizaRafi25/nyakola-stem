@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa suhu harus diubah ke kelvin dalam persamaan gas?",
+     "p": [
+      "Skala Celsius memiliki angka nol di titik beku air, sehingga suhu 40 °C bukan dua kali lebih panas secara energi daripada 20 °C. Pada persamaan gas ideal, tekanan dan volume berbanding lurus dengan energi gerak rata-rata partikel.",
+      "Skala kelvin memulai titik nol di nol mutlak (0 K), sehingga perbandingan T₂/T₁ mencerminkan perbandingan energi gerak partikel yang sebenarnya."
+     ]
+    },
+    {
+     "h": "Mengapa bacaan alat ukur berbeda dari tekanan mutlak?",
+     "p": [
+      "Sebagian besar alat ukur tekanan ban dan tabung bekerja dengan membandingkan tekanan di dalam wadah terhadap tekanan udara luar di sekitarnya. Saat alat tidak terhubung ke wadah berisi gas bertekanan, jarumnya menunjuk nol meskipun udara luar tetap menekan sebesar sekitar 100 kPa.",
+      "Untuk memakai rumus gas ideal, tekanan total yang menahan partikel di dalam wadah adalah tekanan mutlak: bacaan alat ukur ditambah tekanan udara luar 100 kPa."
+     ]
+    },
+    {
+     "h": "Mengapa tekanan naik tidak selalu berarti jumlah gas bertambah?",
+     "p": [
+      "Menurut hubungan pV/T = konstan (bila jumlah gas tetap), tekanan mutlak dapat naik karena suhu meningkat saat volume tetap, atau karena volume diperkecil saat suhu tetap.",
+      "Untuk memastikan adanya kebocoran atau tambahan gas, ketiga besaran (p mutlak, V, dan T mutlak) wajib dibandingkan sekaligus lewat rasio pV/T."
+     ]
+    },
+    {
+     "h": "Mengapa udara nyata cukup dekat dengan model gas ideal?",
+     "p": [
+      "Pada suhu ruang dan tekanan atmosfer biasa, jarak antarpartikel udara jauh lebih besar daripada ukuran molekulnya sendiri sehingga gaya tarik antarmolekul sangat lemah.",
+      "Model ini mulai menyimpang cukup besar ketika gas ditekan sangat padat atau didinginkan mendekati titik cairnya."
+     ]
+    },
+    {
+     "h": "Mengapa rasio pV/T bisa mendeteksi kebocoran tanpa menimbang tabung?",
+     "p": [
+      "Menimbang tabung uji baja yang berat untuk mengetahui sedikit gas yang keluar sering sulit dan tidak teliti. Dengan membaca alat ukur, volume wadah, dan suhu, kita dapat membandingkan nilai pV/T sebelum dan sesudah.",
+      "Jika pV/T akhir lebih kecil daripada awal, artinya jumlah partikel gas di dalam tabung berkurang (bocor)."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Alat ukur tekanan ban motor menunjuk 140 kPa pada suhu 27 °C. Setelah dipakai di jalan terik, suhu udara ban menjadi 77 °C pada volume tetap (tekanan udara luar 100 kPa). Berapa bacaan alat ukur yang baru?",
+     "steps": [
+      "Ubah ke mutlak dan kelvin: p₁ = 140 + 100 = 240 kPa, T₁ = 300 K, T₂ = 77 + 273 = 350 K.",
+      "Volume tetap: p₂ = 240 × (350 / 300) = 280 kPa mutlak.",
+      "Bacaan alat ukur = 280 − 100 = 180 kPa."
+     ],
+     "ans": "180 kPa"
+    },
+    {
+     "q": "Sebuah suntikan udara tertutup berisi 12 L gas pada tekanan mutlak 100 kPa. Jika gas dimampatkan perlahan pada suhu tetap hingga volumenya menjadi 4 L, berapa tekanan mutlaknya?",
+     "steps": [
+      "Pada suhu tetap berlaku p₁V₁ = p₂V₂.",
+      "p₂ = (100 × 12) / 4 = 300 kPa.",
+      "Tekanan mutlak menjadi tiga kali semula karena volumenya menjadi sepertiga."
+     ],
+     "ans": "300 kPa"
+    },
+    {
+     "q": "Tabung uji udara dicatat dua kali (udara luar 100 kPa): awal alat 300 kPa, 5 L, 127 °C; akhir alat 200 kPa, 4 L, 27 °C. Apakah jumlah gas tetap?",
+     "steps": [
+      "Awal: p₁ = 400 kPa, V₁ = 5 L, T₁ = 400 K → p₁V₁/T₁ = 400 × 5 / 400 = 5.",
+      "Akhir: p₂ = 300 kPa, V₂ = 4 L, T₂ = 300 K → p₂V₂/T₂ = 300 × 4 / 300 = 4.",
+      "Rasio n akhir ÷ n awal = 4 / 5 = 0,8, sehingga 20% gas telah keluar."
+     ],
+     "ans": "0,8 (bocor 20%)"
+    }
+   ],
+   "life": "Di bengkel dan SPBU di Indonesia, petugas sering menyarankan memeriksa tekanan ban pada pagi hari saat ban masih dingin. Saat kendaraan melaju di aspal panas siang hari, udara di dalam ban menghangat sehingga bacaan alat ukur naik meski anginnya tidak bertambah. Selain itu, kantong makanan ringan kemasan tertutup yang dibawa ke dataran tinggi seperti Dieng tampak menggembung karena tekanan udara luar turun sehingga gas di dalamnya memuai."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kerja bergantung pada jalan proses pada grafik p–V?",
+     "p": [
+      "Kerja yang dilakukan gas saat memuai dihitung sebagai luas di bawah kurva tekanan terhadap volume. Dua proses dapat bermula di titik yang sama dan berakhir di volume yang sama, tetapi melewati tinggi tekanan yang berbeda di tengah perjalanan.",
+      "Karena luas di bawah garis lurus tinggi berbeda dari luas di bawah kurva melengkung yang lebih rendah, besar kerjanya pun berbeda."
+     ]
+    },
+    {
+     "h": "Mengapa memampatkan gas tidak selalu menaikkan suhunya?",
+     "p": [
+      "Pada pemampatan, kerja dilakukan dari luar ke gas (W negatif). Jika wadah terisolasi sehingga tidak ada kalor keluar (Q = 0), seluruh kerja itu menaikkan energi dalam sehingga suhu gas naik.",
+      "Namun jika pemampatan dilakukan sangat perlahan di wadah yang menghantarkan panas, kalor sempat keluar sebesar kerja yang masuk (Q = W), sehingga energi dalam dan suhu gas tetap."
+     ]
+    },
+    {
+     "h": "Mengapa kerja pada proses volume tetap selalu nol?",
+     "p": [
+      "Gas hanya melakukan kerja mekanis ketika batas wadahnya, seperti piston, bergerak mengubah volume. Pada wadah kaku bervolume tetap, ΔV = 0 sehingga luas di bawah garis tegak di grafik p–V adalah nol.",
+      "Dalam keadaan ini seluruh kalor yang masuk langsung mengubah energi dalam gas (ΔU = Q)."
+     ]
+    },
+    {
+     "h": "Mengapa buku fisika lain bisa menulis hukum pertama berbeda tanda?",
+     "p": [
+      "Hukum kekekalan energi selalu sama secara fisika. Perbedaannya hanya pada pilihan sudut pandang: apakah W didefinisikan sebagai kerja yang dilakukan gas ke lingkungan (ΔU = Q − W) atau kerja yang dilakukan lingkungan pada gas (ΔU = Q + W).",
+      "Selalu periksa kesepakatan tanda di awal soal atau bab buku agar tidak terbalik saat menghitung."
+     ]
+    },
+    {
+     "h": "Mengapa setelah satu siklus tertutup nilai ΔU sama dengan nol?",
+     "p": [
+      "Energi dalam gas ideal hanya bergantung pada suhunya (besaran keadaan). Ketika siklus kembali tepat ke titik awal pada grafik p–V, tekanan, volume, dan suhunya kembali seperti semula sehingga ΔU = 0.",
+      "Akibatnya, dalam satu siklus penuh, kerja bersih yang dihasilkan gas sama dengan kalor bersih yang diserapnya (W bersih = Q bersih)."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Gas di dalam pompa dikenai kerja dari luar sebesar 350 J sambil melepas kalor 120 J ke dinding tabung. Berapa perubahan energi dalamnya (ΔU = Q − W)?",
+     "steps": [
+      "Gas melepas kalor: Q = −120 J. Gas dikenai kerja: W = −350 J.",
+      "ΔU = Q − W = −120 − (−350) = −120 + 350.",
+      "ΔU = +230 J (energi dalam naik 230 J)."
+     ],
+     "ans": "+230 J"
+    },
+    {
+     "q": "Uap gas mendorong piston pada tekanan tetap 180 kPa sehingga volumenya membesar dari 1,0 L menjadi 4,0 L. Berapa kerja yang dilakukan gas?",
+     "steps": [
+      "Perubahan volume: ΔV = 4,0 − 1,0 = 3,0 L.",
+      "W = pΔV = 180 × 3,0 = 540 J.",
+      "Satu kPa·L tepat sama dengan satu joule."
+     ],
+     "ans": "540 J"
+    },
+    {
+     "q": "Siklus gas berbentuk persegi panjang searah jarum jam pada grafik p–V dibatasi tekanan 80 kPa dan 200 kPa serta volume 2 L dan 5 L. Berapa kerja bersih tiap siklus?",
+     "steps": [
+      "Tinggi persegi panjang: Δp = 200 − 80 = 120 kPa.",
+      "Lebar persegi panjang: ΔV = 5 − 2 = 3 L.",
+      "Luas searah jarum jam: W bersih = 120 × 3 = +360 J."
+     ],
+     "ans": "+360 J"
+    }
+   ],
+   "life": "Saat memompa ban sepeda dengan cepat di rumah, ujung bawah tabung pompa terasa hangat di tangan. Hal itu terjadi karena kita melakukan kerja memampatkan udara dengan cepat sehingga kalor tidak sempat keluar seluruhnya; energi dalam dan suhu udara di dalam pompa pun naik. Di mesin sepeda motor dan mobil, siklus pembakaran menekan dan memuaikan gas berulang kali sehingga menghasilkan kerja bersih yang memutar roda."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa energi yang kekal belum cukup membuktikan mesin itu mungkin?",
+     "p": [
+      "Hukum pertama hanya memeriksa apakah jumlah energi masuk sama dengan jumlah kerja dan energi buang. Ia tidak melarang panas berubah 100% menjadi kerja atau mengalir sendiri dari dingin ke panas.",
+      "Hukum kedua menambahkan aturan arah proses: mesin kalor wajib membuang sebagian kalor ke pembuangan, dan efisiensinya tidak boleh melebihi batas Carnot."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi mesin kalor tidak mungkin mencapai 100%?",
+     "p": [
+      "Dari rumus batas Carnot, η maks = 1 − T rendah / T tinggi. Agar efisiensi mencapai 100%, suhu pembuangan T rendah harus tepat 0 K (nol mutlak) atau suhu sumber harus tak terhingga.",
+      "Karena pembuangan di Bumi berada di sekitar suhu lingkungan (sekitar 300 K), sebagian panas selalu harus dibuang."
+     ]
+    },
+    {
+     "h": "Mengapa menaikkan suhu sumber membantu menaikkan batas Carnot?",
+     "p": [
+      "Dengan pembuangan tetap di suhu lingkungan (misalnya 300 K), menaikkan T tinggi memperkecil pecahan T rendah/T tinggi. Hasilnya, nilai 1 − T rendah/T tinggi menjadi lebih besar.",
+      "Itulah sebabnya pembangkit uap modern dirancang dengan uap bertekanan dan bersuhu sangat tinggi agar lebih efisien, sejauh bahan mesin masih kuat menahannya."
+     ]
+    },
+    {
+     "h": "Mengapa mesin nyata selalu kalah dari batas Carnot?",
+     "p": [
+      "Batas Carnot hanya berlaku pada siklus ideal yang berlangsung sangat pelan, tanpa gesekan, dan tanpa kebocoran panas sehingga prosesnya bisa dibalik sempurna (reversibel).",
+      "Pada mesin nyata selalu ada gesekan antarkomponen, turbulensi gas, dan kehilangan panas ke dinding, sehingga prosesnya tidak bisa dibalik sempurna."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi pembangkit berkaitan dengan emisi dan perubahan iklim?",
+     "p": [
+      "Semakin rendah efisiensi sebuah pembangkit berbahan bakar fosil, semakin besar energi bahan bakar yang terbuang sebagai panas untuk menghasilkan jumlah energi listrik yang sama.",
+      "Kaitan rinci dan angka emisi untuk pembahasan perubahan iklim di modul ini menunggu sumber resmi yang ditetapkan guru peninjau Fisika. [verifikasi guru]"
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah turbin mini menerima kalor 1.600 J setiap siklus dan menghasilkan kerja 480 J. Hitung efisiensi dan kalor yang dibuang.",
+     "steps": [
+      "Efisiensi: η = W / Q masuk = 480 / 1.600 = 0,30 = 30%.",
+      "Dari hukum pertama: Q buang = Q masuk − W = 1.600 − 480 = 1.120 J.",
+      "Sebanyak 70% energi dibuang ke sisi dingin."
+     ],
+     "ans": "30%; Q buang 1.120 J"
+    },
+    {
+     "q": "Hitung batas efisiensi Carnot untuk mesin yang bekerja antara sumber panas 247 °C dan pembuangan 52 °C.",
+     "steps": [
+      "Ubah ke kelvin: T tinggi = 247 + 273 = 520 K, T rendah = 52 + 273 = 325 K.",
+      "η maks = 1 − 325 / 520 = 1 − 0,625 = 0,375.",
+      "Batas efisiensi tertinggi = 37,5%."
+     ],
+     "ans": "37,5%"
+    },
+    {
+     "q": "Sebuah lemari es mengambil kalor 900 J dari ruang dingin dengan bantuan kerja listrik 300 J. Berapa kalor yang dibuang ke udara di belakang lemari es?",
+     "steps": [
+      "Hukum pertama pada mesin pendingin: Q buang = Q dingin + W.",
+      "Q buang = 900 + 300 = 1.200 J.",
+      "Karena itu bagian belakang kulkas terasa hangat."
+     ],
+     "ans": "1.200 J"
+    }
+   ],
+   "life": "Pembangkit listrik tenaga uap (PLTU) di pesisir Indonesia sering memanfaatkan air laut sebagai sisi pembuangan (kondensor), sehingga tampak uap atau air hangat kembali ke saluran keluar. Di rumah tangga, pendingin ruangan (AC) memiliki unit luar yang mengembuskan udara panas karena kalor yang diambil dari kamar ditambah kerja listrik kompresor harus dibuang ke luar ruangan."
+  }
+ ]
+}

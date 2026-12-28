@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kendali umpan balik lebih tenang daripada kendali nyala-mati?",
+     "p": [
+      "Pada kendali nyala-mati (yang dipelajari di E11-04), pemanas hanya punya dua pilihan: daya penuh 100% atau mati 0%. Akibatnya suhu selalu berayun bolak-balik di antara dua ambang.",
+      "Dengan umpan balik proporsional, besar bukaan katup atau daya berubah secara halus mengikuti selisih suhu. Saat suhu makin dekat ke target, dorongan pemanas ikut melemah sehingga suhu berhenti jauh lebih tenang."
+     ]
+    },
+    {
+     "h": "Mengapa tanda galat harus selalu ditulis r dikurangi y?",
+     "p": [
+      "Konvensi e(t) = r(t) − y(t) memastikan bahwa saat keluaran masih kurang dari target (y lebih kecil dari r), nilai galat bertanda positif. Tanda positif secara alami memerintahkan aktuator untuk menambah pasokan energi atau aliran.",
+      "Bila seseorang tidak sengaja membalik menjadi y − r tanpa menyesuaikan arah aktuator, muncul umpan balik terbalik yang membuat pemanas justru mati saat ruangan dingin dan menyala penuh saat ruangan kepanasan."
+     ]
+    },
+    {
+     "h": "Mengapa lup terbuka tetap dipakai pada sebagian alat sederhana?",
+     "p": [
+      "Lup terbuka tidak membutuhkan sensor ukur, kabel balik, maupun pengendali pembanding sehingga biayanya murah dan perawatannya mudah. Contohnya adalah pemanggang roti berpewaktu atau kipas angin manual tiga kecepatan.",
+      "Namun begitu gangguan beban atau perubahan lingkungan muncul, lup terbuka tidak mampu menyesuaikan diri karena ia tidak pernah memeriksa hasil akhirnya."
+     ]
+    },
+    {
+     "h": "Mengapa kendali proporsional murni masih menyisakan galat saat ada gangguan tetap?",
+     "p": [
+      "Pada model tangki Uji B Topik I, ketika beban dingin 10 °C terus bekerja, katup membutuhkan bukaan tambahan +12% di atas bukaan dasar agar suhu bertahan stabil.",
+      "Tambahan bukaan berasal dari perkalian Kp × e. Jika galat e benar-benar nol, tambahan bukaan ikut hilang menjadi nol sehingga suhu kembali turun. Karena itu selalu tersisa selisih kecil yang disebut galat mantap."
+     ]
+    },
+    {
+     "h": "Mengapa angka tangki di modul ini disebut model latihan?",
+     "p": [
+      "Sistem pemanas nyata memiliki keterlambatan rambat panas, batas maksimum katup, kehilangan panas tidak linear, serta aturan keselamatan listrik yang ketat.",
+      "Model sederhana y = 40 + 0,5 u − d dirancang agar kamu dapat menghitung pengaruh umpan balik dengan tangan sebelum kelak bekerja di laboratorium di bawah pengawasan guru."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Inkubator telur UMKM memiliki target r = 38 °C, bukaan dasar pemanas u₀ = 40%, dan penguatan Kp = 5 %/°C. Saat pintu dibuka sebentar, sensor membaca y = 35 °C. Hitung galat e dan daya pemanas u.",
+     "steps": [
+      "Hitung galat: e = r − y = 38 °C − 35 °C = +3 °C.",
+      "Hitung tambahan daya proporsional: Kp × e = 5 %/°C × 3 °C = +15%.",
+      "Jumlahkan dengan bukaan dasar: u = 40% + 15% = 55%."
+     ],
+     "ans": "e = +3 °C dan u = 55%"
+    },
+    {
+     "q": "Pada tangki model y = 30 + 0,5 u − d (u₀ = 40%, target r = 50 °C), masuk gangguan dingin d = 8 °C. Bandingkan suhu akhir lup terbuka (u tetap 40%) dan lup tertutup P dengan Kp = 2 %/°C.",
+     "steps": [
+      "Lup terbuka: y = 30 + 0,5 × 40 − 8 = 30 + 20 − 8 = 42 °C (galat e = 8 °C).",
+      "Lup tertutup P: y = 30 + 0,5 × (40 + 2 × (50 − y)) − 8 = 92 − y.",
+      "Selesaikan: 2y = 92 sehingga y = 46 °C (galat e = 4 °C, bukaan u = 48%)."
+     ],
+     "ans": "Lup terbuka 42 °C; lup tertutup P 46 °C"
+    },
+    {
+     "q": "Sebuah sistem pengatur level kolam ikan memiliki target 100 cm. Dalam tiga pencatatan berurutan tiap 1 s, sensor membaca 92 cm, 98 cm, dan 103 cm. Hitung barisan galat e_k.",
+     "steps": [
+      "Langkah 1: e_1 = 100 cm − 92 cm = +8 cm (air masih kurang).",
+      "Langkah 2: e_2 = 100 cm − 98 cm = +2 cm (mendekati target).",
+      "Langkah 3: e_3 = 100 cm − 103 cm = −3 cm (air sudah melewati target)."
+     ],
+     "ans": "+8 cm, +2 cm, −3 cm"
+    }
+   ],
+   "life": "Pengatur suhu AC inverter di ruang kelas dan perkantoran Indonesia memakai sensor termistor untuk membaca suhu ruangan secara kontinu. Ketika ruangan panas atau pintu terbuka, daya kompresor dinaikkan bertahap; saat suhu mendekati target, putaran kompresor diturunkan halus sehingga udara tetap nyaman tanpa suara jeglek berulang."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa suku proporsional, integral, dan derivatif sering digambarkan sebagai masa kini, masa lalu, dan masa depan?",
+     "p": [
+      "Suku proporsional (P) hanya melihat galat saat ini sehingga bekerja cepat menanggapi penyimpangan yang sedang terjadi. Suku integral (I) menjumlahkan seluruh galat masa lalu untuk menutup beban tetap hingga galat mantap hilang.",
+      "Sementara itu, suku derivatif (D) membaca laju perubahan galat sehingga mampu memperkirakan arah gerak sistem dan bertindak sebagai pengerem sebelum suhu melonjak melewati target."
+     ]
+    },
+    {
+     "h": "Mengapa suku integral dapat menutup gangguan walaupun galat sudah nol?",
+     "p": [
+      "Ketika keluaran sudah tepat kembali ke target (e = 0), perkalian Kp × e menjadi nol dan laju perubahan galat juga nol. Pada saat itu hanya jumlah kumulatif galat masa lalu (∑ e_j Δt) yang nilainya tidak nol.",
+      "Suku integral terus menyuplai daya kompensasi tepat sebesar gangguan sehingga keluaran dapat diam tenang di garis target."
+     ]
+    },
+    {
+     "h": "Mengapa suku derivatif sering bernilai negatif saat sistem sedang menuju target?",
+     "p": [
+      "Ketika suhu naik cepat mendekati target, jarak antara target dan suhu (galat e) makin mengecil. Artinya nilai galat sekarang lebih kecil daripada langkah sebelumnya (e_k − e_{k−1} bertanda negatif).",
+      "Tanda negatif ini justru sangat bermanfaat: ia mengurangi sebagian dorongan P dan I sebagai efek pengereman agar suhu tidak bablas melampaui sasaran."
+     ]
+    },
+    {
+     "h": "Mengapa bentuk PID diskret memakai selang cuplik Δt?",
+     "p": [
+      "Komputer atau mikrokontroler tidak mengukur suhu secara terus-menerus tanpa jeda, melainkan mengambil sampel setiap Δt detik (misalnya tiap 0,2 s atau 0,5 s).",
+      "Agar hasil penjumlahan mewakili luas daerah di bawah kurva galat, tiap galat dikalikan Δt. Agar hasil pengurangan mewakili laju perubahan, selisih dua galat dibagi Δt."
+     ]
+    },
+    {
+     "h": "Mengapa nilai Ki yang terlalu besar berbahaya bagi mutu proses?",
+     "p": [
+      "Bila suhu lama berada di bawah target (misalnya saat pintu oven terbuka), jumlah kumulatif galat menumpuk sangat besar. Efek ini disebut penumpukan integral atau windup.",
+      "Dengan Ki terlalu besar, akumulasi tersebut terus memaksa pemanas bekerja maksimal bahkan setelah suhu melewati target, memicu lonjakan dan ayunan lambat yang lama mereda."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kendali PID diskret ruang pengering teh memiliki Δt = 0,5 s, Kp = 1,6, Ki = 0,4, Kd = 0,3. Tercatat e_{k−1} = 10 °C, e_k = 8 °C, dan jumlah kumulatif ∑ e_j = 25 °C. Hitung sinyal kendali u_k.",
+     "steps": [
+      "Suku P = 1,6 × 8 = 12,8%.",
+      "Suku I = 0,4 × (25 × 0,5) = 0,4 × 12,5 = 5,0%.",
+      "Suku D = 0,3 × (8 − 10) / 0,5 = 0,3 × (−4) = −1,2%.",
+      "Total u_k = 12,8 + 5,0 − 1,2 = 16,6%."
+     ],
+     "ans": "16,6%"
+    },
+    {
+     "q": "Pada pemanas air kopi, gangguan dingin tetap membutuhkan tambahan daya sebesar 12% saat galat sudah kembali nol. Jika Ki = 0,6, berapa akumulasi galat waktu ∑ e_j Δt yang diperlukan?",
+     "steps": [
+      "Saat e = 0, suku P = 0 dan D = 0, sehingga Ki × ∑ e_j Δt = 12%.",
+      "Bagi kedua sisi dengan Ki = 0,6: ∑ e_j Δt = 12 / 0,6 = 20 °C·s."
+     ],
+     "ans": "20 °C·s"
+    },
+    {
+     "q": "Ukur suku derivatif saja bila Δt = 0,25 s, Kd = 0,5, dan galat turun dari 6 °C menjadi 4 °C dalam satu cuplikan.",
+     "steps": [
+      "Hitung perubahan galat: e_k − e_{k−1} = 4 − 6 = −2 °C.",
+      "Bagi dengan Δt: −2 / 0,25 = −8 °C/s.",
+      "Kalikan dengan Kd: D = 0,5 × (−8) = −4,0%."
+     ],
+     "ans": "−4,0%"
+    }
+   ],
+   "life": "Oven pemanggang roti dan kue milik UMKM sering memakai modul pengendali suhu digital berbasis PID agar suhu ruang panggang tetap rata ketika pintu dibuka untuk memasukkan loyang adonan baru. Suku P langsung mengejar suhu yang turun, suku I menahan kehilangan panas lewat dinding, dan suku D mencegah panas melonjak yang dapat menghanguskan permukaan kue."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa mengejar waktu naik tercepat sering mengorbankan kestabilan?",
+     "p": [
+      "Untuk membuat kurva melesat cepat ke target, orang cenderung menaikkan penguatan Kp sangat besar. Akibatnya aktuator memberi dorongan maksimal hingga suhu melaju terlalu kencang melewati sasaran.",
+      "Pada sistem nyata yang memiliki kelembaman dan jeda waktu, dorongan terlalu besar membuat koreksi berbalik terlambat sehingga memicu osilasi yang bisa membesar tak terkendali."
+     ]
+    },
+    {
+     "h": "Mengapa pita mantap ditetapkan sebesar ±2% di sekitar target?",
+     "p": [
+      "Di dunia fisik, selalu ada getaran kecil dan batas ketelitian sensor sehingga keluaran jarang berhenti tepat di satu angka tak bergerak. Pita ±2% (misalnya 49–51 °C untuk target 50 °C) memberi patokan yang jelas dan seragam.",
+      "Sistem dianggap sudah mantap pada waktu paling awal sejak saat itu seluruh kurva tetap berada di dalam pita tersebut tanpa keluar lagi."
+     ]
+    },
+    {
+     "h": "Mengapa tunda waktu satu langkah membuat sistem lebih mudah berosilasi?",
+     "p": [
+      "Pada persamaan diskret y_k = 1,6 y_{k−1} − 0,68 y_{k−2} + 0,08 u_{k−2}, sinyal kendali yang dihitung saat ini baru memengaruhi keluaran dua langkah kemudian.",
+      "Keterlambatan itu menyebabkan sinyal rem atau dorong tiba ketika kondisi sudah berubah, mirip seperti mengatur setir mobil dengan jeda satu detik: makin kencang putaran setir, makin liar mobil berayun."
+     ]
+    },
+    {
+     "h": "Mengapa nilai parameter optimal jarang berada di ujung paling kecil atau paling besar?",
+     "p": [
+      "Di ujung minimum (Kp, Ki, Kd terlalu kecil), respons merayap sangat lambat dan gagal menghapus galat. Di ujung maksimum, penguatan berlebih memicu lonjakan tinggi dan osilasi lama.",
+      "Karena itu penyetelan PID selalu mencari kompromi di zona tengah yang memenuhi seluruh batas lewat target, waktu mantap, dan galat mantap secara bersamaan."
+     ]
+    },
+    {
+     "h": "Mengapa setiap mesin nyata wajib disetel ulang dan diuji aman di bawah pengawasan?",
+     "p": [
+      "Setiap oven, inkubator, maupun tangki memiliki massa, kapasitas panas, kekuatan pemanas, dan posisi sensor yang berbeda. Angka PID dari simulasi latihan belum memperhitungkan derau sensor, batas daya listrik PLN, maupun pengaman suhu lebih.",
+      "Karena itu di bengkel SMK atau industri, penyetelan dilakukan bertahap menggunakan batas pengaman perangkat keras dan diawasi guru atau teknisi berpengalaman."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Target kenaikan suhu inkubator latihan adalah 40 °C (mulai dari 0 °C). Jika puncak respons mencapai 43,2 °C dan berakhir tenang di 39,8 °C, hitung lewat target (OS), rentang pita mantap ±2%, dan galat mantap akhir.",
+     "steps": [
+      "Lewat target: OS = (43,2 − 40) / 40 × 100% = 3,2 / 40 × 100% = 8,0%.",
+      "Pita mantap ±2%: 40 × 0,02 = ±0,8 °C → rentang 39,2 °C sampai 40,8 °C.",
+      "Galat mantap akhir: e_ss = |40 − 39,8| = 0,2 °C."
+     ],
+     "ans": "OS = 8,0%, pita 39,2–40,8 °C, e_ss = 0,2 °C"
+    },
+    {
+     "q": "Periksa penguatan statik (DC gain) dari plant diskret y_k = 1,4 y_{k−1} − 0,5 y_{k−2} + 0,2 u_{k−2}. Berapa keluaran mantap y bila masukan u tetap 25?",
+     "steps": [
+      "Saat mantap semua nilai y sama: y = 1,4 y − 0,5 y + 0,2 u.",
+      "Pindahkan suku y ke kiri: y(1 − 1,4 + 0,5) = 0,2 u → 0,1 y = 0,2 u.",
+      "Penguatan statik y/u = 0,2 / 0,1 = 2,0. Untuk u = 25, y mantap = 2,0 × 25 = 50."
+     ],
+     "ans": "Penguatan statik = 2,0; y mantap = 50"
+    },
+    {
+     "q": "Sebuah sistem target 50 °C (pita mantap 49–51 °C) mencatat data suhu: t=2 s (54 °C), t=4 s (47 °C), t=6 s (51,8 °C), t=7,4 s (50,9 °C), dan sejak t=7,4 s selalu di antara 49,6–50,6 °C. Tentukan lewat target dan waktu mantapnya.",
+     "steps": [
+      "Nilai puncak y_maks = 54 °C → OS = (54 − 50) / 50 × 100% = 8,0%.",
+      "Pada t=6 s suhu masih 51,8 °C (di atas batas atas 51 °C).",
+      "Sejak t=7,4 s seluruh nilai berada di dalam 49–51 °C, sehingga t_s = 7,4 s."
+     ],
+     "ans": "OS = 8,0% dan waktu mantap t_s = 7,4 s"
+    }
+   ],
+   "life": "Inkubator penetas telur otomatis milik peternak desa menuntut kestabilan suhu ketat di sekitar 37,5–38 °C selama tiga minggu penuh. Bila penyetelan terlalu agresif dan menimbulkan lewat target berlebih, embrio telur bisa rusak; sebaliknya bila terlalu lamban, suhu lama pulih setiap kali pintu dibuka untuk memeriksa telur."
+  }
+ ]
+}

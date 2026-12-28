@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa jumlah derajat kebebasan harus disesuaikan kebutuhan?",
+     "p": [
+      "Setiap sendi putar atau geser menambah satu parameter gerak yang harus dikendalikan. Pada meja datar yang hanya meminta perpindahan koordinat mendatar, dua sendi putar sudah memadai untuk mencapai seluruh titik di dalam ruang kerjanya.",
+      "Menambah sendi ekstra memang memperbanyak pilihan orientasi, tetapi ikut menaikkan harga motor, berat struktur lengan, serta kerumitan perhitungan sudut."
+     ]
+    },
+    {
+     "h": "Mengapa ruang kerja lengan berbeda panjang berbentuk gelang?",
+     "p": [
+      "Ketika kedua batang lengan diluruskan searah, ujung penjepit mencapai jarak terjauh sebesar jumlah kedua panjang batang. Ketika kedua batang dilipat berlawanan arah, ujungnya hanya bisa mendekat sampai selisih panjang keduanya.",
+      "Jika panjang kedua batang tidak sama, ada daerah kosong melingkar di dekat bahu yang tidak pernah bisa disentuh oleh penjepit."
+     ]
+    },
+    {
+     "h": "Mengapa sudut sendi siku dijumlahkan dengan sudut bahu?",
+     "p": [
+      "Sudut batang kedua diukur relatif terhadap arah batang pertama, bukan langsung terhadap sumbu mendatar meja. Karena batang pertama sudah miring sebesar sudut bahu, arah absolut batang kedua terhadap meja adalah jumlah kedua sudut itu.",
+      "Itu sebabnya rumus koordinat ujung memakai cos(θ₁ + θ₂) dan sin(θ₁ + θ₂) untuk komponen batang kedua."
+     ]
+    },
+    {
+     "h": "Mengapa koordinat negatif tetap bisa dijangkau?",
+     "p": [
+      "Tanda negatif pada koordinat mendatar atau tegak hanya menunjukkan posisi berada di sisi kiri atau di belakang titik asal sendi bahu. Panjang batang dan jarak lurus tidak pernah bernilai negatif.",
+      "Selama sendi dapat berputar ke kuadran tersebut dan jarak lurus √(x² + y²) berada di antara batas dalam serta batas luar, target tetap terjangkau."
+     ]
+    },
+    {
+     "h": "Mengapa ruang kerja nyata lebih sempit dari model ideal?",
+     "p": [
+      "Pada model pengantar, kita menganggap kedua sendi bebas berputar penuh 360 derajat. Di bengkel nyata, kabel motor, tiang dudukan, dan baut penghenti membatasi sudut putar sendi.",
+      "Perancang selalu menyisakan ruang bebas dari batas mekanik agar lengan tidak menabrak bodinya sendiri."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Lengan 2-DOF memiliki L₁ = 26 cm dan L₂ = 10 cm. Tentukan jarak jangkauan minimum dan maksimumnya.",
+     "steps": [
+      "r min = |L₁ − L₂| = |26 − 10| = 16 cm.",
+      "r maks = L₁ + L₂ = 26 + 10 = 36 cm.",
+      "Rentang jangkauan: 16 cm sampai 36 cm."
+     ],
+     "ans": "16 cm dan 36 cm"
+    },
+    {
+     "q": "Lengan planar L₁ = 16 cm dan L₂ = 12 cm membentuk θ₁ = 0° dan θ₂ = 90°. Berapa jarak lurus ujungnya dari bahu?",
+     "steps": [
+      "x = 16 cos 0° + 12 cos 90° = 16 cm.",
+      "y = 16 sin 0° + 12 sin 90° = 12 cm.",
+      "r = √(16² + 12²) = √400 = 20 cm."
+     ],
+     "ans": "20 cm"
+    },
+    {
+     "q": "Sebuah titik terletak di (18 cm, 24 cm) dari sendi bahu. Berapa jarak lurusnya ke bahu?",
+     "steps": [
+      "Gunakan rumus jarak r = √(x² + y²).",
+      "r = √(18² + 24²) = √(324 + 576).",
+      "r = √900 = 30 cm."
+     ],
+     "ans": "30 cm"
+    }
+   ],
+   "life": "Lengan pemindah botol di pabrik minuman ringan atau mesin penjual otomatis di stasiun memakai prinsip koordinat dan jangkauan ruang kerja yang sama. Di bengkel las kendaraan maupun klinik laboratorium, lengan dirakit sesuai jumlah sendi yang benar-benar diperlukan agar tetap cepat, presisi, dan hemat biaya."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa torsi beban selalu dikalikan faktor keamanan?",
+     "p": [
+      "Rumus dasar berat dikali jarak hanya menghitung kondisi lengan saat diam mendatar. Ketika motor mulai mengangkat, mengerem mendadak, atau menghadapi gesekan sendi, torsi nyata yang diperlukan naik melampaui angka statis tersebut.",
+      "Faktor keamanan memberi cadangan tenaga supaya motor tidak cepat panas, selip, atau berhenti di tengah tugas."
+     ]
+    },
+    {
+     "h": "Mengapa roda gigi penurun putaran menolong motor kecil?",
+     "p": [
+      "Motor kecil biasanya berputar cepat tetapi bertorsi rendah. Kotak roda gigi menukar kecepatan putar dengan torsi yang lebih besar sesuai rasionya.",
+      "Karena gesekan selalu hadir pada gigi yang saling bersinggungan, hasil akhir torsi wajib dikalikan efisiensi kurang dari satu."
+     ]
+    },
+    {
+     "h": "Mengapa encoder tidak langsung mengukur jarak di lantai?",
+     "p": [
+      "Cakram encoder hanya menghitung berapa banyak pulsa putaran yang terjadi pada poros roda. Jarak diperoleh dengan mengalikan jumlah putaran tersebut dengan keliling roda.",
+      "Bila roda tergelincir di lantai basah atau berpasir, pulsa tetap bertambah padahal badan robot tidak maju sejauh angka hitungan."
+     ]
+    },
+    {
+     "h": "Mengapa sensor ultrasonik bisa gagal pada bidang miring?",
+     "p": [
+      "Sensor ultrasonik menunggu pantulan gema suara kembali ke penerima. Pada dinding tegak lurus, gema memantul tepat balik ke sensor sehingga waktu tempuh dapat diukur akurat.",
+      "Saat permukaan miring tajam, gema memantul ke arah lain menjauhi penerima. Sensor pun mengira rintangan jauh atau tidak terbaca."
+     ]
+    },
+    {
+     "h": "Mengapa cahaya sekitar memengaruhi sensor inframerah?",
+     "p": [
+      "Sensor inframerah pantul murah menyorotkan cahaya tak tampak lalu membaca kuat pantulannya. Sinar matahari luar ruang juga mengandung gelombang inframerah yang kuat sehingga mengacaukan pembacaan.",
+      "Selain itu, permukaan berwarna hitam menyerap lebih banyak cahaya dibanding warna putih sehingga jarak deteksi tampak lebih pendek."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Lengan menahan benda 0,4 kg pada jarak 0,5 m (g = 10 m/s²) dengan FS = 1,5. Berapa torsi minimum yang diperlukan?",
+     "steps": [
+      "τ statis = 0,4 × 10 × 0,5 = 2,0 N·m.",
+      "Kalikan faktor keamanan: 2,0 × 1,5.",
+      "τ butuh = 3,0 N·m."
+     ],
+     "ans": "3,0 N·m"
+    },
+    {
+     "q": "Roda berjari-jari 7 cm (π = 22/7) memakai encoder 44 PPR. Berapa jarak tempuh saat terbaca 132 pulsa?",
+     "steps": [
+      "Jumlah putaran = 132 / 44 = 3 putaran.",
+      "Keliling roda = 2 × (22/7) × 7 = 44 cm.",
+      "s = 3 × 44 = 132 cm."
+     ],
+     "ans": "132 cm"
+    },
+    {
+     "q": "Motor 1,6 N·m terhubung ke roda gigi rasio 3 : 1 berefisiensi 0,75. Berapa torsi keluarnya?",
+     "steps": [
+      "τ keluar = τ motor × i × η.",
+      "τ keluar = 1,6 × 3 × 0,75.",
+      "τ keluar = 3,6 N·m."
+     ],
+     "ans": "3,6 N·m"
+    }
+   ],
+   "life": "Sensor parkir mobil di rumah maupun perumahan memakai gelombang ultrasonik yang cara kerjanya sama dengan sensor jarak robot, sehingga lebih awet saat hujan gerimis dibanding kamera sederhana. Sementara itu, roda encoder banyak dijumpai pada printer, mesin potong kertas, hingga sepeda listrik untuk membaca kecepatan dan jarak tempuh."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa robot harus mengikuti urutan indra, putus, dan gerak?",
+     "p": [
+      "Aktuator tidak bisa mengetahui lingkungan sendiri tanpa laporan dari sensor. Jika robot diperintah bergerak sebelum data sensor dibandingkan dengan batas aman, tabrakan atau salah gerak tidak dapat dicegah.",
+      "Menjalankan indra lebih dulu lalu putus dan gerak menjaga setiap tindakan selalu didasarkan pada kondisi lingkungan terbaru."
+     ]
+    },
+    {
+     "h": "Mengapa waktu respons muncul di setiap robot?",
+     "p": [
+      "Sekali siklus kendali memerlukan waktu untuk membaca tegangan atau pulsa sensor, menjalankan perbandingan logika di mikrokontroler, lalu membangun arus penggerak pada motor.",
+      "Walau hanya sepersekian detik, jumlah ketiga jeda itu tetap memberi ruang bagi robot atau benda untuk berpindah tempat."
+     ]
+    },
+    {
+     "h": "Mengapa kelajuan tinggi memperbesar risiko tabrakan?",
+     "p": [
+      "Jarak yang ditempuh selama latensi sama dengan kelajuan dikalikan waktu respons. Saat robot berjalan dua kali lebih cepat, jarak meluncur sebelum rem bekerja juga berlipat dua.",
+      "Karena itulah robot pemilah di pabrik harus diuji ulang setiap kali kecepatan ban berjalan dinaikkan."
+     ]
+    },
+    {
+     "h": "Mengapa ambang deteksi tidak boleh terlalu pendek maupun terlalu jauh?",
+     "p": [
+      "Ambang yang terlalu pendek tidak menyisakan ruang untuk jarak respons dan pengereman sehingga robot terlambat bereaksi. Sebaliknya, ambang yang terlalu jauh memicu robot berhenti atau berbelok meski rintangan masih jauh.",
+      "Perancang mencari titik seimbang antara ruang aman yang cukup dan kelancaran gerak di jalur sempit."
+     ]
+    },
+    {
+     "h": "Mengapa siklus kendali wajib diulang terus-menerus?",
+     "p": [
+      "Lingkungan sekitar robot selalu berubah: pintu terbuka, orang lewat, atau benda bergeser. Program yang hanya membaca sensor satu kali saat awal menyala tidak akan mengetahui rintangan baru di tengah perjalanan.",
+      "Pengulangan tertutup (loop) membuat robot terus memperbaiki geraknya dari waktu ke waktu."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Robot melaju 0,5 m/s dengan waktu respons total 0,3 s. Berapa jarak meluncurnya sebelum rem mulai aktif?",
+     "steps": [
+      "d = v × t respons.",
+      "d = 0,5 × 0,3 = 0,15 m.",
+      "Konversi ke sentimeter: 15 cm."
+     ],
+     "ans": "15 cm"
+    },
+    {
+     "q": "Waktu baca sensor 0,05 s, olah logika 0,03 s, dan tanggap motor 0,12 s. Pada kelajuan 1,0 m/s, berapa jarak responsnya?",
+     "steps": [
+      "t respons = 0,05 + 0,03 + 0,12 = 0,20 s.",
+      "d = 1,0 × 0,20 = 0,20 m.",
+      "d = 20 cm."
+     ],
+     "ans": "20 cm"
+    },
+    {
+     "q": "Ambang sensor robot dibatasi 45 cm dan jarak pengereman 15 cm. Bila waktu respons 0,3 s, berapa kelajuan maksimum amannya?",
+     "steps": [
+      "Sisa jarak untuk latensi = 45 − 15 = 30 cm = 0,30 m.",
+      "v maks = d / t = 0,30 / 0,3.",
+      "v maks = 1,0 m/s."
+     ],
+     "ans": "1,0 m/s"
+    }
+   ],
+   "life": "Prinsip indra, putus, dan gerak juga terjadi pada pengendara sepeda motor di jalan raya: mata melihat kendaraan berhenti, otak memutuskan mengerem, lalu tangan menarik tuas rem. Karena ada waktu reaksi manusia, aturan jaga jarak aman sangat penting terutama saat berkendara lebih cepat atau saat jalanan basah."
+  }
+ ]
+}

@@ -1,0 +1,1647 @@
+{
+ "module": "E11-02",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Daya, torsi, putaran",
+   "q": "Satuan SI baku yang menyatakan besar torsi pada poros adalah...",
+   "o": [
+    [
+     "newton meter (N·m)",
+     ""
+    ],
+    [
+     "watt (W)",
+     "Watt adalah satuan daya, bukan gaya puntir pada poros."
+    ],
+    [
+     "radian per sekon (rad/s)",
+     "Radian per sekon adalah satuan kecepatan sudut, bukan torsi."
+    ],
+    [
+     "putaran per menit (rpm)",
+     "Rpm adalah satuan frekuensi putaran, bukan besaran torsi."
+    ]
+   ],
+   "a": "A",
+   "e": "Torsi didefinisikan sebagai gaya dikalikan lengan gaya tegak lurus sehingga satuannya N·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Daya, torsi, putaran",
+   "q": "Sebuah generator mini digerakkan oleh poros dengan daya tetap. Jika putaran poros diturunkan menjadi seperempatnya, bagaimana torsi yang bekerja?",
+   "o": [
+    [
+     "Torsi turun menjadi seperempatnya",
+     "Ini mengira torsi berbanding lurus dengan putaran, padahal keduanya berbanding terbalik pada daya tetap."
+    ],
+    [
+     "Torsi naik menjadi empat kali lipat",
+     ""
+    ],
+    [
+     "Torsi tetap sama persis karena dayanya tidak berubah",
+     "Daya adalah hasil kali torsi dan kecepatan sudut; bila salah satu berubah, yang lain ikut menyesuaikan."
+    ],
+    [
+     "Torsi naik menjadi enam belas kali lipat",
+     "Torsi berbanding terbalik lurus dengan ω, bukan dengan kuadratnya."
+    ]
+   ],
+   "a": "B",
+   "e": "Dari P = τω tetap, menurunkan ω menjadi ω/4 menaikkan τ menjadi 4τ."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Daya, torsi, putaran",
+   "q": "Sebuah poros pompa menerima daya 420 W pada kecepatan sudut tetap 28 rad/s. Berapa torsi yang bekerja pada poros tersebut? (satuan: N·m)",
+   "a": {
+    "accepted": [
+     "15",
+     "15,0",
+     "15 N·m"
+    ],
+    "numeric": 15.0,
+    "tolerance": 0.0033333333333333335
+   },
+   "e": "τ = P / ω = 420 / 28 = 15 N·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Daya, torsi, putaran",
+   "q": "Sebuah motor kecil mampu memberi torsi 8 N·m saat berputar dengan kecepatan sudut 50 rad/s. Berapa daya mekanik yang dihasilkannya?",
+   "o": [
+    [
+     "6,25 W",
+     "Kecepatan sudut dibagi torsi (50 / 8), padahal daya adalah hasil kali torsi dan kecepatan sudut."
+    ],
+    [
+     "58 W",
+     "Torsi dan kecepatan sudut dijumlahkan (8 + 50), bukan dikalikan."
+    ],
+    [
+     "400 W",
+     ""
+    ],
+    [
+     "40 W",
+     "Satu nol terlewat saat mengalikan 8 dengan 50."
+    ]
+   ],
+   "a": "C",
+   "e": "P = τ × ω = 8 N·m × 50 rad/s = 400 W."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Daya, torsi, putaran",
+   "q": "Dua motor memiliki daya keluaran sama. Motor yang berputar lebih cepat selalu menghasilkan torsi lebih besar di porosnya.",
+   "a": "S",
+   "e": "Pada daya tetap, torsi τ = P / ω berbanding terbalik dengan kecepatan sudut. Motor yang lebih cepat justru menghasilkan torsi lebih kecil."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Mengubah rpm",
+   "q": "Untuk memakai rumus daya putar P = τω dalam satuan SI, putaran dalam rpm harus dibagi 60 lalu dikalikan 2π.",
+   "a": "B",
+   "e": "Satu menit adalah 60 sekon dan satu putaran penuh adalah 2π radian, sehingga ω = 2πn / 60 rad/s."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Mengubah rpm",
+   "q": "Sebuah poros kipas berputar 1.200 rpm. Hitung kecepatan sudutnya dalam rad/s (gunakan π = 3,14, satu desimal).",
+   "a": {
+    "accepted": [
+     "125,6",
+     "125,7",
+     "125.6",
+     "125.7",
+     "125,6 rad/s"
+    ],
+    "numeric": 125.6,
+    "tolerance": 0.0015923566878980893
+   },
+   "e": "ω = 2 × 3,14 × 1.200 / 60 = 125,6 rad/s (atau 125,7 rad/s dengan π penuh)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Mengubah rpm",
+   "q": "Sebuah mesin bor bertenaga 628 W berputar pada 600 rpm. Berapa torsi poros bor tersebut?",
+   "o": [
+    [
+     "1,05 N·m",
+     "Daya 628 W langsung dibagi 600 rpm tanpa konversi ke radian per sekon."
+    ],
+    [
+     "20 N·m",
+     "Putaran 600 rpm hanya dikalikan π / 60 = 31,4 rad/s, lupa faktor 2 pada 2π."
+    ],
+    [
+     "100 N·m",
+     "Kesalahan desimal sepuluh kali lebih besar saat membagi 628 dengan 62,8."
+    ],
+    [
+     "10 N·m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "ω = 2 × 3,14 × 600 / 60 = 62,8 rad/s. τ = 628 / 62,8 = 10 N·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Mengubah rpm",
+   "q": "Seorang siswa menghitung torsi motor 942 W pada 900 rpm dan mendapat hasil 1,05 N·m. Kekeliruan apa yang paling mungkin terjadi?",
+   "o": [
+    [
+     "Ia langsung membagi daya dengan rpm tanpa mengubahnya menjadi rad/s",
+     ""
+    ],
+    [
+     "Ia mengalikan daya dengan kecepatan sudut alih-alih membaginya",
+     "Jika dikalikan, hasilnya akan mencapai puluhan ribu, bukan 1,05 N·m."
+    ],
+    [
+     "Ia lupa faktor 2 pada rumus 2πn/60",
+     "Lupa faktor 2 memberi hasil sekitar 20 N·m (dua kali lebih besar dari 10 N·m), bukan 1,05 N·m."
+    ],
+    [
+     "Ia membagi 900 dengan 60 namun lupa membagi ke daya",
+     "900 / 60 = 15, bukan 1,05; angka 1,05 persis berasal dari 942 / 900."
+    ]
+   ],
+   "a": "A",
+   "e": "942 / 900 = 1,047 ≈ 1,05 N·m. Nilai sebenarnya: ω = 2π × 900 / 60 = 94,25 rad/s, sehingga τ = 942 / 94,25 = 10 N·m."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Mengubah rpm",
+   "q": "Pilih semua pasangan putaran dan kecepatan sudut yang bernilai setara (gunakan pendekatan π = 3,14).",
+   "o": [
+    [
+     "1.800 rpm setara dengan 94,2 rad/s",
+     "94,2 rad/s adalah hasil πn/60 (lupa faktor 2); nilai benar 188,4 rad/s."
+    ],
+    [
+     "600 rpm setara dengan 62,8 rad/s",
+     ""
+    ],
+    [
+     "300 rpm setara dengan 30 rad/s",
+     "300 / 60 = 5 putaran/s; dikali 2π hasilnya 31,4 rad/s, bukan 30 rad/s."
+    ],
+    [
+     "120 rpm setara dengan 12,56 rad/s",
+     ""
+    ],
+    [
+     "60 rpm setara dengan 6,28 rad/s",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Gunakan ω = 2 × 3,14 × n / 60 = 0,10467 × n: 60 rpm → 6,28; 120 rpm → 12,56; 600 rpm → 62,8 rad/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Poros dan bantalan",
+   "q": "Kondisi kerja mana yang paling tepat menggunakan bushing sederhana dibandingkan bantalan gelinding?",
+   "o": [
+    [
+     "Poros gerinda listrik yang berputar 10.000 rpm terus-menerus",
+     "Pada putaran sangat tinggi, gesekan luncur bushing menimbulkan panas berlebih dan cepat aus."
+    ],
+    [
+     "Engsel berbeban ringan yang berputar lambat atau sesekali saja",
+     ""
+    ],
+    [
+     "Poros motor pompa berkecepatan 3.000 rpm tanpa henti",
+     "Putaran tinggi yang bekerja terus lebih sesuai memakai bantalan gelinding."
+    ],
+    [
+     "Poros kipas pendingin industri berkecepatan 2.800 rpm",
+     "Bushing tidak dirancang untuk putaran tinggi berjam-jam."
+    ]
+   ],
+   "a": "B",
+   "e": "Bushing sederhana dan murah cocok untuk putaran rendah atau gerakan sesekali, sedangkan bantalan gelinding cocok untuk putaran tinggi."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Poros dan bantalan",
+   "q": "Sebuah motor 1.570 W menggerakkan poros dengan torsi izin maksimal 50 N·m. Berapa putaran minimum (rpm) agar torsi tidak melewati izin? (gunakan π = 3,14)",
+   "a": {
+    "accepted": [
+     "300",
+     "300,0",
+     "300 rpm"
+    ],
+    "numeric": 300.0,
+    "tolerance": 0.006666666666666667
+   },
+   "e": "ω min = P / τ izin = 1.570 / 50 = 31,4 rad/s. Putaran n = ω × 60 / (2 × 3,14) = 31,4 × 60 / 6,28 = 300 rpm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Poros dan bantalan",
+   "q": "Bantalan sebuah poros pengaduk memiliki batas putaran 1.200 rpm. Jika poros berputar 840 rpm, berapa sisa cadangan putaran sebelum mencapai batas bantalan?",
+   "o": [
+    [
+     "2.040 rpm",
+     "Putaran kerja ditambahkan ke batas bantalan (1.200 + 840), bukan dikurangkan."
+    ],
+    [
+     "420 rpm",
+     "Setengah dari putaran kerja, bukan selisih terhadap batas bantalan."
+    ],
+    [
+     "360 rpm",
+     ""
+    ],
+    [
+     "1.200 rpm",
+     "Ini adalah nilai batas bantalan sendiri, belum dikurangi putaran kerja."
+    ]
+   ],
+   "a": "C",
+   "e": "Sisa cadangan = 1.200 − 840 = 360 rpm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Poros dan bantalan",
+   "q": "Sebuah poros memiliki torsi izin 25 N·m dan bantalan dengan batas putaran 1.800 rpm. Manakah pasangan motor yang aman dipasang langsung pada poros tersebut?",
+   "o": [
+    [
+     "Motor 1.800 W pada 600 rpm",
+     "Pada 600 rpm (62,8 rad/s), torsinya 28,6 N·m sehingga melebihi torsi izin 25 N·m."
+    ],
+    [
+     "Motor 1.200 W pada 2.100 rpm",
+     "Putaran 2.100 rpm melebihi batas bantalan 1.800 rpm meski torsinya hanya 5,5 N·m."
+    ],
+    [
+     "Motor 3.000 W pada 900 rpm",
+     "Pada 900 rpm (94,2 rad/s), torsinya 31,8 N·m sehingga melampaui torsi izin 25 N·m."
+    ],
+    [
+     "Motor 1.800 W pada 1.500 rpm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Motor 1.800 W pada 1.500 rpm (157,1 rad/s) memberi torsi 11,5 N·m (≤ 25 N·m) dan putaran 1.500 rpm (≤ 1.800 rpm)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Poros dan bantalan",
+   "q": "Bengkel berencana mengganti motor cepat 1.500 W berputaran 2.400 rpm menjadi motor lambat 1.500 W berputaran 480 rpm pada poros lama (torsi izin 20 N·m, batas bantalan 3.000 rpm). Nilailah keputusan tersebut bila poros tidak diganti.",
+   "a": {
+    "model_answer": "Motor lama memiliki ω = 2π × 2.400 / 60 = 251,3 rad/s dan torsi 1.500 / 251,3 = 6,0 N·m (aman). Motor baru berputar 5 kali lebih lambat (ω = 50,3 rad/s) sehingga torsinya naik menjadi 1.500 / 50,3 = 29,8 N·m. Meskipun putaran 480 rpm aman bagi bantalan, torsi 29,8 N·m melampaui izin poros 20 N·m. Jadi penggantian tidak aman tanpa mengganti poros ke ukuran berizin lebih besar.",
+    "rubric": [
+     "Menghitung torsi motor lama sekitar 6,0 N·m atau kecepatan sudut 251 rad/s.",
+     "Menghitung torsi motor baru sekitar 29,8 N·m (atau menyatakan torsi naik lima kali).",
+     "Memeriksa batas bantalan (480 ≤ 3.000 rpm) dan batas torsi izin (29,8 > 20 N·m).",
+     "Menyimpulkan penggantian tidak aman tanpa meningkatkan kapasitas poros."
+    ]
+   },
+   "e": "Nilai yang sama besar pada daya dapat melampaui izin poros bila putaran turun drastis."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Data uji poros",
+   "q": "Pilih semua besaran yang wajib kamu periksa sebelum menyatakan sebuah poros beserta bantalannya aman dipakai.",
+   "o": [
+    [
+     "Putaran kerja poros dalam rpm dibandingkan batas putaran bantalan",
+     ""
+    ],
+    [
+     "Hanya besar daya listrik tanpa memeriksa putaran poros",
+     "Daya saja tidak cukup karena putaran rendah menghasilkan torsi jauh lebih besar."
+    ],
+    [
+     "Warna cat bodi luar motor listrik",
+     "Warna cat tidak memengaruhi kekuatan puntir maupun batas putaran bantalan."
+    ],
+    [
+     "Kesesuaian satuan kecepatan sudut saat menghitung torsi dari daya",
+     ""
+    ],
+    [
+     "Torsi kerja yang diterima poros dibandingkan torsi izin poros",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Penilaian aman mencakup perhitungan torsi yang tepat (mengubah rpm ke rad/s), perbandingan torsi izin, dan pemeriksaan batas putaran bantalan."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Data uji poros",
+   "q": "Data uji poros X mencatat daya 1.256 W dan putaran 400 rpm. Berapa torsi kerja poros X? (gunakan π = 3,14, satu angka bulat)",
+   "a": {
+    "accepted": [
+     "30",
+     "30,0",
+     "30 N·m"
+    ],
+    "numeric": 30.0,
+    "tolerance": 0.006666666666666667
+   },
+   "e": "ω = 2 × 3,14 × 400 / 60 = 41,87 rad/s. τ = 1.256 / 41,87 = 30,0 N·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Data uji poros",
+   "q": "Catatan meja uji menunjukkan sebuah poros menerima torsi 18 N·m dan memiliki batas torsi izin 30 N·m. Berapa sisa cadangan torsi sebelum mencapai batas izin?",
+   "o": [
+    [
+     "12 N·m",
+     ""
+    ],
+    [
+     "48 N·m",
+     "Torsi kerja ditambahkan ke torsi izin (30 + 18), bukan dikurangkan."
+    ],
+    [
+     "1,67 N·m",
+     "Ini adalah rasio perbandingan 30 / 18, bukan selisih cadangan dalam N·m."
+    ],
+    [
+     "18 N·m",
+     "Ini torsi kerja yang sedang berlangsung, bukan sisanya."
+    ]
+   ],
+   "a": "A",
+   "e": "Sisa cadangan torsi = 30 − 18 = 12 N·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Data uji poros",
+   "q": "Tabel uji memuat: Poros K (1.100 W, 1.000 rpm, izin 15 N·m, batas bantalan 1.800 rpm) dan Poros L (550 W, 120 rpm, izin 35 N·m, batas bantalan 1.500 rpm). Pernyataan mana yang benar?",
+   "o": [
+    [
+     "Poros K gagal karena dayanya dua kali lebih besar dari Poros L",
+     "Torsi Poros K hanya 10,5 N·m (≤ 15 N·m) dan putarannya 1.000 rpm (≤ 1.800 rpm)."
+    ],
+    [
+     "Poros K aman, sedangkan Poros L melampaui torsi izinnya",
+     ""
+    ],
+    [
+     "Keduanya aman karena putaran keduanya di bawah batas bantalan",
+     "Torsi Poros L mencapai 43,8 N·m, melebihi izin 35 N·m."
+    ],
+    [
+     "Poros L gagal karena putarannya melebihi batas bantalan",
+     "Putaran Poros L hanya 120 rpm, jauh di bawah batas 1.500 rpm."
+    ]
+   ],
+   "a": "B",
+   "e": "Poros K: τ = 1.100 / 104,7 = 10,5 N·m (aman). Poros L: τ = 550 / 12,57 = 43,8 N·m (> 35 N·m, gagal torsi)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Data uji poros",
+   "q": "Sebuah poros berdaya 2.000 W pada 3.100 rpm dengan torsi izin 10 N·m dan batas bantalan 2.800 rpm dinyatakan gagal karena torsinya melampaui izin.",
+   "a": "S",
+   "e": "Torsi poros hanya 2.000 / (2π × 3.100 / 60) = 6,2 N·m (aman di bawah 10 N·m). Penyebab gagalnya adalah putaran 3.100 rpm melebihi batas bantalan 2.800 rpm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Data uji poros",
+   "q": "Data tiga poros: P (750 W, 1.800 rpm, izin 6 N·m, batas 2.000 rpm), Q (750 W, 240 rpm, izin 25 N·m, batas 2.000 rpm), R (400 W, 2.500 rpm, izin 4 N·m, batas 2.200 rpm). Pilih semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Poros Q gagal karena bantalannya terlalu lambat",
+     "Putaran Q hanya 240 rpm (≤ 2.000 rpm); kegagalannya ada pada torsi 29,8 N·m > 25 N·m."
+    ],
+    [
+     "Poros P aman pada torsi maupun batas bantalan",
+     ""
+    ],
+    [
+     "Poros R melebihi torsi izin karena putarannya tinggi",
+     "Torsi R hanya 1,5 N·m (≤ 4 N·m)."
+    ],
+    [
+     "Poros R melampaui batas putaran bantalan meski torsinya kecil",
+     ""
+    ],
+    [
+     "Poros Q melebihi torsi izin karena putarannya pelan",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "τP = 4,0 N·m (aman); τQ = 29,8 N·m (> 25 N·m: gagal torsi); τR = 1,5 N·m, namun 2.500 rpm > 2.200 rpm (gagal bantalan)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai atau memilih poros",
+   "q": "Sebuah motor 1.000 W berputar 500 rpm (torsi 19,1 N·m). Pilih semua pilihan poros dan bantalan yang aman untuk motor ini.",
+   "o": [
+    [
+     "Torsi izin 30 N·m, batas bantalan 400 rpm",
+     "Putaran 500 rpm melebihi batas bantalan 400 rpm."
+    ],
+    [
+     "Torsi izin 15 N·m, batas bantalan 1.500 rpm",
+     "Torsi kerja 19,1 N·m melebihi izin 15 N·m."
+    ],
+    [
+     "Torsi izin 20 N·m, batas bantalan 600 rpm",
+     ""
+    ],
+    [
+     "Torsi izin 25 N·m, batas bantalan 1.000 rpm",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D"
+   ],
+   "e": "Syarat aman: torsi izin ≥ 19,1 N·m dan batas bantalan ≥ 500 rpm. Hanya dua pilihan pertama yang memenuhi keduanya."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai atau memilih poros",
+   "q": "Dua teknisi memilih poros untuk pengaduk 800 W yang berputar 100 rpm. Teknisi A memilih poros berizin 50 N·m (batas 2.000 rpm) karena daya 800 W dianggap kecil. Teknisi B memilih poros berizin 90 N·m (batas 600 rpm). Nilailah pilihan keduanya.",
+   "a": {
+    "model_answer": "Kecepatan sudut ω = 2π × 100 / 60 = 10,47 rad/s. Torsi kerja = 800 / 10,47 = 76,4 N·m. Pilihan Teknisi A tidak aman karena 76,4 N·m melebihi torsi izin 50 N·m, meskipun batas putarannya tinggi. Pilihan Teknisi B aman karena torsi izin 90 N·m ≥ 76,4 N·m dan batas bantalan 600 rpm ≥ 100 rpm. Jadi pilihan Teknisi B yang benar.",
+    "rubric": [
+     "Menghitung kecepatan sudut sekitar 10,5 rad/s.",
+     "Menghitung torsi kerja sekitar 76,4 N·m.",
+     "Menilai bahwa poros A gagal pada batas torsi (76,4 > 50 N·m).",
+     "Memilih poros B karena aman pada torsi maupun batas putaran bantalan."
+    ]
+   },
+   "e": "Memeriksa daya saja tanpa menghitung torsi pada putaran lambat menyesatkan Teknisi A."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau memilih poros",
+   "q": "Rancang pilihan poros dan jenis bantalan untuk mesin pemoles berdaya 1.200 W yang berjalan 2.400 rpm, dari daftar latihan berikut: Poros 1 (izin 4 N·m), Poros 2 (izin 8 N·m), Poros 3 (izin 20 N·m); Bantalan A (bushing, batas 800 rpm), Bantalan B (gelinding, batas 3.000 rpm). Berikan pilihan paling hemat yang aman dan jelaskan alasannya.",
+   "a": {
+    "model_answer": "Kecepatan sudut ω = 2π × 2.400 / 60 = 251,3 rad/s. Torsi kerja = 1.200 / 251,3 = 4,77 N·m (≈ 4,8 N·m). Poros 1 (4 N·m) tidak cukup. Di antara yang cukup (Poros 2 dan Poros 3), pilih Poros 2 (8 N·m) sebagai pilihan paling hemat yang memenuhi izin. Karena putaran 2.400 rpm melebihi batas bushing (800 rpm), wajib dipilih Bantalan B (gelinding, batas 3.000 rpm).",
+    "rubric": [
+     "Menghitung torsi kerja sekitar 4,8 N·m (dengan mengubah 2.400 rpm ke rad/s).",
+     "Menolak Poros 1 karena torsi izinnya di bawah 4,8 N·m.",
+     "Memilih Poros 2 (8 N·m) sebagai ukuran paling hemat yang aman dibandingkan Poros 3.",
+     "Memilih Bantalan B (gelinding) karena 2.400 rpm melebihi batas bushing 800 rpm."
+    ]
+   },
+   "e": "Rancangan yang baik memenuhi kedua syarat (torsi dan putaran) tanpa memboroskan kapasitas berlebihan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Rasio bertingkat",
+   "q": "Rumus yang benar untuk menentukan rasio total dari dua tingkat transmisi berasio i₁ dan i₂ secara berurutan adalah...",
+   "o": [
+    [
+     "i total = i₁ + i₂",
+     "Rasio bertingkat tidak dijumlahkan melainkan dikalikan."
+    ],
+    [
+     "i total = i₁ − i₂",
+     "Pengurangan rasio tidak menggambarkan penurunan putaran berurutan."
+    ],
+    [
+     "i total = i₁ × i₂",
+     ""
+    ],
+    [
+     "i total = i₁ / i₂",
+     "Pembagian rasio hanya dipakai saat membalik arah kenaikan dan penurunan."
+    ]
+   ],
+   "a": "C",
+   "e": "Tingkat kedua menurunkan hasil keluaran tingkat pertama sehingga rasio total merupakan hasil kali keduanya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Rasio bertingkat",
+   "q": "Bila putaran motor 1.500 rpm melewati dua tingkat penurun putaran berturut-turut, apa yang terjadi pada putaran akhir dibandingkan satu tingkat saja?",
+   "o": [
+    [
+     "Putaran akhir sama seperti tingkat pertama saja",
+     "Tingkat kedua kembali menurunkan putaran dari tingkat pertama."
+    ],
+    [
+     "Putaran akhir menjadi lebih cepat dari putaran motor",
+     "Transmisi penurun putaran selalu memperlambat putaran poros akhir."
+    ],
+    [
+     "Putaran akhir hanya berkurang sebesar penjumlahan kedua rasio",
+     "Pengurangan putaran bekerja secara pembagian berurutan, bukan dikurangi jumlah rasio."
+    ],
+    [
+     "Putaran akhir makin lambat karena dibagi dengan hasil kali kedua rasio",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Dengan dua tingkat i₁ dan i₂, putaran akhir adalah n motor / (i₁ × i₂)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Rasio bertingkat",
+   "q": "Motor berputar 1.600 rpm melewati sabuk 2 : 1 lalu roda gigi lurus 4 : 1. Berapa putaran poros akhir? (satuan: rpm)",
+   "a": {
+    "accepted": [
+     "200",
+     "200,0",
+     "200 rpm"
+    ],
+    "numeric": 200.0,
+    "tolerance": 0.0025
+   },
+   "e": "i total = 2 × 4 = 8. Putaran akhir = 1.600 / 8 = 200 rpm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rasio bertingkat",
+   "q": "Sebuah mesin giling membutuhkan putaran akhir 80 rpm dari motor 1.200 rpm. Jika tingkat pertama memakai rasio 3 : 1, berapa rasio tingkat kedua yang diperlukan?",
+   "o": [
+    [
+     "5 : 1",
+     ""
+    ],
+    [
+     "12 : 1",
+     "Rasio total 15 dikurangi 3 (15 − 3), padahal seharusnya dibagi."
+    ],
+    [
+     "15 : 1",
+     "Ini adalah rasio total yang dibutuhkan, belum dibagi rasio tingkat pertama 3 : 1."
+    ],
+    [
+     "45 : 1",
+     "Rasio total 15 dikalikan 3 (15 × 3), bukan dibagi."
+    ]
+   ],
+   "a": "A",
+   "e": "i total = 1.200 / 80 = 15. Karena i₁ = 3, maka i₂ = 15 / 3 = 5 : 1."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Rasio bertingkat",
+   "q": "Sebuah transmisi dua tingkat dengan sabuk 3 : 1 dan roda gigi 2 : 1 menghasilkan putaran akhir yang berbeda bila urutannya dibalik menjadi roda gigi 2 : 1 lalu sabuk 3 : 1.",
+   "a": "S",
+   "e": "Perkalian rasio bersifat komutatif (3 × 2 = 2 × 3 = 6), sehingga putaran akhirnya sama persis; yang berubah adalah sifat perlindungan selip dan beban torsi tiap tingkat."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Efisiensi",
+   "q": "Makin banyak tingkat transmisi yang dirangkai berurutan, efisiensi total sistem makin kecil karena efisiensi tiap tingkat saling dikalikan.",
+   "a": "B",
+   "e": "Setiap efisiensi bernilai kurang dari 1, sehingga hasil perkalian berulang makin mengecil seiring bertambahnya jumlah tingkat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Efisiensi",
+   "q": "Dua tingkat transmisi memakai rantai (efisiensi 0,93) dan roda gigi lurus (efisiensi 0,97). Hitung efisiensi totalnya (tulis 3 angka di belakang koma).",
+   "a": {
+    "accepted": [
+     "0,902",
+     "0,9021",
+     "0.902",
+     "0.9021"
+    ],
+    "numeric": 0.902,
+    "tolerance": 0.005
+   },
+   "e": "η total = 0,93 × 0,97 = 0,9021 (dibulatkan 0,902)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efisiensi",
+   "q": "Sebuah motor berdaya 1.000 W menggerakkan transmisi dua tingkat dengan efisiensi 0,95 dan 0,90. Berapa daya yang keluar di poros akhir?",
+   "o": [
+    [
+     "850 W",
+     "Rugi 5% dan 10% dijumlahkan langsung (1 − 0,15 = 0,85), padahal efisiensi harus dikalikan."
+    ],
+    [
+     "855 W",
+     ""
+    ],
+    [
+     "925 W",
+     "Ini rata-rata efisiensi (0,95 + 0,90) / 2 = 0,925, bukan hasil kali."
+    ],
+    [
+     "950 W",
+     "Hanya menghitung rugi tingkat pertama (0,95) dan mengabaikan tingkat kedua."
+    ]
+   ],
+   "a": "B",
+   "e": "η total = 0,95 × 0,90 = 0,855. Daya keluar = 1.000 × 0,855 = 855 W."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Efisiensi",
+   "q": "Sebuah mesin memiliki daya masuk 500 W dan daya keluar 300 W di poros akhir melalui satu ulir cacing. Berapa bagian daya yang terbuang sebagai rugi gesekan?",
+   "o": [
+    [
+     "300 W (60%)",
+     "Ini adalah nilai efisiensi dan daya yang berhasil diteruskan, bukan yang hilang."
+    ],
+    [
+     "200 W (67%)",
+     "Membagi rugi 200 W dengan daya keluar 300 W, seharusnya dibagi daya masuk 500 W."
+    ],
+    [
+     "200 W (40%)",
+     ""
+    ],
+    [
+     "500 W (100%)",
+     "Seluruh daya masukan dianggap hilang tanpa ada keluaran."
+    ]
+   ],
+   "a": "C",
+   "e": "η = 300 / 500 = 0,60 (60%). Rugi = 500 − 300 = 200 W, yaitu 40% dari daya masuk."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Efisiensi",
+   "q": "Pilih semua pernyataan yang benar mengenai efisiensi dan daya pada transmisi mesin.",
+   "o": [
+    [
+     "Daya keluar meningkat sebanding dengan rasio penurun putaran",
+     "Transmisi tidak menambah daya; putaran turun saat torsi naik."
+    ],
+    [
+     "Torsi keluar yang sebenarnya selalu lebih kecil dari perhitungan ideal τ masuk × i total",
+     ""
+    ],
+    [
+     "Semakin tinggi efisiensi transmisi, semakin dekat torsi keluar ke nilai idealnya",
+     ""
+    ],
+    [
+     "Transmisi penurun putaran menaikkan torsi sekaligus membuang sebagian kecil daya sebagai panas",
+     ""
+    ],
+    [
+     "Efisiensi lebih besar dari 1 dapat dicapai bila memakai tiga tingkat roda gigi",
+     "Rugi gesekan tidak bisa bernilai negatif; efisiensi selalu di bawah 1."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Efisiensi selalu kurang dari 1 karena rugi gesekan. Transmisi tidak pernah menciptakan daya baru."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sifat tiap transmisi",
+   "q": "Berdasarkan angka latihan modul ini, urutan efisiensi transmisi dari yang paling tinggi ke paling rendah adalah...",
+   "o": [
+    [
+     "ulir cacing, sabuk, rantai, roda gigi lurus",
+     "Urutan terbalik; ulir cacing justru memiliki efisiensi paling rendah (0,60)."
+    ],
+    [
+     "sabuk, roda gigi lurus, ulir cacing, rantai",
+     "Efisiensi roda gigi lurus (0,97) di atas sabuk (0,95), dan rantai (0,93) di atas ulir cacing (0,60)."
+    ],
+    [
+     "rantai, roda gigi lurus, sabuk, ulir cacing",
+     "Efisiensi rantai (0,93) lebih rendah daripada roda gigi lurus (0,97) dan sabuk (0,95)."
+    ],
+    [
+     "roda gigi lurus, sabuk, rantai, ulir cacing",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Efisiensi latihan: roda gigi lurus 0,97 > sabuk 0,95 > rantai 0,93 > ulir cacing 0,60."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Sifat tiap transmisi",
+   "q": "Menggunakan batas rasio latihan (sabuk 4, rantai 5, roda gigi lurus 6), berapa rasio total terbesar yang dapat dicapai dari gabungan satu sabuk dan satu roda gigi lurus?",
+   "a": {
+    "accepted": [
+     "24",
+     "24,0",
+     "24 : 1"
+    ],
+    "numeric": 24.0,
+    "tolerance": 0.004166666666666667
+   },
+   "e": "i maks = 4 × 6 = 24 : 1."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Sifat tiap transmisi",
+   "q": "Sebuah mesin giling memakai satu ulir cacing berasio 20 : 1 (efisiensi 0,60) dari motor berdaya torsi 4 N·m. Berapa torsi di poros keluar?",
+   "o": [
+    [
+     "48 N·m",
+     ""
+    ],
+    [
+     "80 N·m",
+     "Efisiensi ulir cacing 0,60 dilupakan sehingga hanya menghitung 4 × 20."
+    ],
+    [
+     "14,4 N·m",
+     "Angka rasio 20 dijumlahkan dengan torsi 4 (24 × 0,60), bukan dikalikan."
+    ],
+    [
+     "12 N·m",
+     "Hanya menghitung 20 × 0,60 dan lupa mengalikan torsi masuk 4 N·m."
+    ]
+   ],
+   "a": "A",
+   "e": "τ keluar = 4 × 20 × 0,60 = 48 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Sifat tiap transmisi",
+   "q": "Suatu mesin cetak membutuhkan rasio 18 : 1 dan tetap memiliki perlindungan selip di tingkat pertama. Dengan batas rasio latihan (sabuk 4, rantai 5, roda gigi lurus 6, ulir cacing 40), kombinasi mana yang memenuhi?",
+   "o": [
+    [
+     "Sabuk 6 : 1 di tingkat 1 lalu rantai 3 : 1 di tingkat 2",
+     "Rasio sabuk 6 : 1 melampaui batas latihan sabuk yaitu 4 : 1."
+    ],
+    [
+     "Sabuk 3 : 1 di tingkat 1 lalu roda gigi lurus 6 : 1 di tingkat 2",
+     ""
+    ],
+    [
+     "Rantai 3 : 1 di tingkat 1 lalu roda gigi lurus 6 : 1 di tingkat 2",
+     "Rantai tidak bisa selip saat macet, sehingga tidak melindungi motor di tingkat 1."
+    ],
+    [
+     "Sabuk 3 : 1 di tingkat 1 lalu rantai 6 : 1 di tingkat 2",
+     "Rasio rantai 6 : 1 melampaui batas latihan rantai yaitu 5 : 1."
+    ]
+   ],
+   "a": "B",
+   "e": "Sabuk 3 : 1 (≤ 4, bisa selip) × roda gigi lurus 6 : 1 (≤ 6) = 18 : 1."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Sifat tiap transmisi",
+   "q": "Sebuah bengkel ingin merakit penggerak mesin serut dengan rasio 10 : 1 memakai dua tingkat. Pekerja mengusulkan memakai sabuk 2 : 1 (0,95) dan rantai 5 : 1 (0,93) daripada satu ulir cacing 10 : 1 (0,60). Nilailah usulan tersebut dari sisi efisiensi, perlindungan selip, dan jumlah komponen.",
+   "a": {
+    "model_answer": "Gabungan sabuk 2 : 1 dan rantai 5 : 1 menghasilkan rasio total 10 : 1 dengan efisiensi 0,95 × 0,93 = 0,8835 (88,4%), jauh lebih hemat dibanding ulir cacing yang hanya 0,60 (60%). Selain itu, sabuk di tingkat 1 dapat selip saat mesin macet sehingga melindungi motor. Kekurangannya, susunan dua tingkat membutuhkan lebih banyak komponen dan ruang dibanding satu kotak ulir cacing yang ringkas. Secara umum usulan pekerja unggul bila efisiensi dan perlindungan selip diutamakan.",
+    "rubric": [
+     "Menghitung efisiensi dua tingkat sekitar 0,884 dan membandingkannya dengan 0,60.",
+     "Menjelaskan keuntungan perlindungan selip dari sabuk di tingkat 1.",
+     "Menyebut kekurangan jumlah komponen atau ruang dibanding ulir cacing.",
+     "Memberi keputusan yang beralasan sesuai prioritas mesin."
+    ]
+   },
+   "e": "Setiap jenis transmisi punya kelebihan dan kekurangan antara efisiensi, selip pelindung, dan keringkasan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Membandingkan dua susunan",
+   "q": "Ketika membandingkan dua susunan transmisi yang memiliki rasio total sama, pilih semua hal yang dapat berbeda di antara keduanya.",
+   "o": [
+    [
+     "Ada tidaknya perlindungan selip bila beban macet",
+     ""
+    ],
+    [
+     "Jumlah komponen dan ruang pemasangan mesin",
+     ""
+    ],
+    [
+     "Efisiensi total sehingga torsi keluarnya berbeda",
+     ""
+    ],
+    [
+     "Putaran akhir poros jika putaran motor masukannya sama",
+     "Dengan rasio total dan putaran masuk yang sama, putaran akhir kedua susunan sama persis."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Rasio sama menentukan putaran keluar yang sama; efisiensi, perlindungan selip, dan bentuk susunan dapat berbeda jauh."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membandingkan dua susunan",
+   "q": "Motor 1.440 rpm dan 6 N·m memakai dua tingkat roda gigi lurus masing-masing 3 : 1 (efisiensi 0,97). Berapa torsi akhir yang dihasilkan? (dua desimal)",
+   "a": {
+    "accepted": [
+     "50,81",
+     "50,8",
+     "50.81",
+     "50.8",
+     "50,81 N·m"
+    ],
+    "numeric": 50.81,
+    "tolerance": 0.00393623302499508
+   },
+   "e": "i = 3 × 3 = 9; η = 0,97 × 0,97 = 0,9409. τ akhir = 6 × 9 × 0,9409 = 50,81 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membandingkan dua susunan",
+   "q": "Susunan P memakai sabuk 2 : 1 (0,95) + roda gigi lurus 3 : 1 (0,97). Susunan Q memakai satu ulir cacing 6 : 1 (0,60). Dari motor 10 N·m, berapa torsi akhir Susunan P dan Susunan Q?",
+   "o": [
+    [
+     "60,0 N·m dan 36,0 N·m",
+     "Susunan P dihitung tanpa rugi efisiensi (10 × 6)."
+    ],
+    [
+     "46,1 N·m dan 36,0 N·m",
+     "Rasio Susunan P dijumlahkan menjadi 2 + 3 = 5 lalu dikali 0,9215."
+    ],
+    [
+     "55,3 N·m dan 36,0 N·m",
+     ""
+    ],
+    [
+     "55,3 N·m dan 60,0 N·m",
+     "Susunan Q dianggap tidak memiliki rugi efisiensi ulir cacing."
+    ]
+   ],
+   "a": "C",
+   "e": "τP = 10 × 6 × 0,95 × 0,97 = 55,29 ≈ 55,3 N·m. τQ = 10 × 6 × 0,60 = 36,0 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membandingkan dua susunan",
+   "q": "Dua susunan sama-sama memakai motor 1.000 rpm dan 5 N·m dengan rasio total 12 : 1. Susunan A (sabuk 3 : 1 + roda gigi 4 : 1) memberi torsi 55,3 N·m, sedangkan Susunan B (sabuk 3 : 1 + rantai 4 : 1) memberi 53,0 N·m. Mengapa Susunan A lebih besar?",
+   "o": [
+    [
+     "Karena putaran akhir Susunan A lebih lambat daripada Susunan B",
+     "Keduanya berasio sama 12 : 1 sehingga putaran akhirnya sama-sama 83,3 rpm."
+    ],
+    [
+     "Karena rasio total Susunan A adalah 14 : 1 sedangkan B hanya 12 : 1",
+     "3 × 4 sama-sama menghasilkan rasio 12 : 1."
+    ],
+    [
+     "Karena sabuk pada Susunan A memiliki efisiensi 100%",
+     "Sabuk pada kedua susunan memiliki efisiensi latihan yang sama yaitu 0,95."
+    ],
+    [
+     "Karena efisiensi roda gigi lurus (0,97) lebih tinggi daripada rantai (0,93)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Perbedaan berasal dari tingkat 2: 0,97 dibanding 0,93 menghasilkan selisih efisiensi sekitar 4%, yaitu 2,3 N·m."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membandingkan dua susunan",
+   "q": "Susunan sabuk 4 : 1 (0,95) diikuti rantai 3 : 1 (0,93) selalu menghasilkan torsi akhir lebih besar dibandingkan rantai 3 : 1 diikuti sabuk 4 : 1.",
+   "a": "S",
+   "e": "Keduanya memiliki rasio total 12 : 1 dan efisiensi total 0,95 × 0,93 = 0,8835 yang sama persis, sehingga torsi akhirnya identik."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Membandingkan dua susunan",
+   "q": "Suatu penggerak butuh putaran 100–120 rpm dari motor 1.200 rpm, 5 N·m, dan torsi minimal 52 N·m (batas rasio latihan berlaku). Pilih semua susunan dua tingkat yang memenuhi target.",
+   "o": [
+    [
+     "Sabuk 2 : 1 + roda gigi lurus 5 : 1 (120 rpm, 46,1 N·m)",
+     "Torsi akhir 46,1 N·m masih di bawah minimal 52 N·m."
+    ],
+    [
+     "Sabuk 2 : 1 + ulir cacing 6 : 1 (100 rpm, 34,2 N·m)",
+     "Efisiensi ulir cacing membuat torsi hanya 34,2 N·m, jauh di bawah 52 N·m."
+    ],
+    [
+     "Sabuk 3 : 1 + rantai 4 : 1 (100 rpm, 53,0 N·m)",
+     ""
+    ],
+    [
+     "Sabuk 3 : 1 + roda gigi lurus 4 : 1 (100 rpm, 55,3 N·m)",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D"
+   ],
+   "e": "Pada rasio 12 : 1 (100 rpm), baik sabuk+roda gigi (55,3 N·m) maupun sabuk+rantai (53,0 N·m) mencapai minimal 52 N·m."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang transmisi dengan batas torsi",
+   "q": "Sebuah pengaduk berputaran 100 rpm butuh rasio 12 : 1 dari motor 1.200 rpm. Pilih semua alasan mengapa sabuk 4 : 1 + sabuk 3 : 1 (η = 0,9025) dapat gagal bila syarat torsi minimal adalah 55 N·m dari motor 5 N·m.",
+   "o": [
+    [
+     "Tingkat 1 tidak memiliki perlindungan selip saat beban berlebih",
+     "Tingkat 1 justru memakai sabuk yang dapat selip."
+    ],
+    [
+     "Torsi keluarnya hanya 54,15 N·m, kurang dari syarat 55 N·m",
+     ""
+    ],
+    [
+     "Efisiensi gabungan sabuk lebih rendah daripada sabuk dan roda gigi lurus",
+     ""
+    ],
+    [
+     "Rasio totalnya tidak mencapai 12 : 1 seperti yang dibutuhkan",
+     "4 × 3 = 12 : 1; putaran 100 rpm sudah tepat."
+    ]
+   ],
+   "a": [
+    "B",
+    "C"
+   ],
+   "e": "5 × 12 × 0,95 × 0,95 = 54,15 N·m (< 55 N·m). Mengganti tingkat 2 dengan roda gigi lurus menaikkan torsi ke 55,3 N·m."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang transmisi dengan batas torsi",
+   "q": "Motor 1.500 rpm dan 4 N·m harus menggerakkan penggiling pada 125 rpm dengan torsi minimal 44 N·m. Seorang siswa mengusulkan satu tingkat ulir cacing 12 : 1 (0,60). Nilailah apakah usulannya berhasil dan usulkan perbaikan bila gagal.",
+   "a": {
+    "model_answer": "Rasio yang dibutuhkan adalah 1.500 / 125 = 12 : 1. Dengan ulir cacing 12 : 1 (η = 0,60), torsi keluarnya hanya 4 × 12 × 0,60 = 28,8 N·m, jauh di bawah minimal 44 N·m sehingga gagal. Perbaikannya adalah memakai dua tingkat berasio 12 : 1 yang lebih efisien, misalnya sabuk 3 : 1 (0,95) dan roda gigi lurus 4 : 1 (0,97) yang memberi torsi 4 × 12 × 0,95 × 0,97 = 44,2 N·m (≥ 44 N·m) sekaligus perlindungan selip.",
+    "rubric": [
+     "Menghitung rasio total 12 : 1 dari putaran 1.500 / 125.",
+     "Menghitung torsi ulir cacing 28,8 N·m dan menyatakan gagal.",
+     "Mengusulkan susunan dua tingkat yang sah (misalnya sabuk 3 : 1 + roda gigi lurus 4 : 1).",
+     "Menghitung torsi susunan perbaikan (44,2 N·m ≥ 44 N·m) untuk membuktikan lulus."
+    ]
+   },
+   "e": "Memakai ulir cacing pada target torsi ketat akan gagal akibat rugi efisiensi 40%."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang transmisi dengan batas torsi",
+   "q": "Rancang transmisi dua tingkat untuk sepeda roda tiga pengangkut barang. Motor listriknya berputar 1.440 rpm dengan torsi 3 N·m. Roda penggerak harus berputar 90–100 rpm dengan torsi minimal 44 N·m, dan tingkat pertama harus bisa selip bila roda tersangkut. Gunakan data latihan: sabuk (η = 0,95, maks 4), rantai (η = 0,93, maks 5), roda gigi lurus (η = 0,97, maks 6), ulir cacing (η = 0,60, maks 40).",
+   "a": {
+    "model_answer": "Rentang rasio total = 1.440 / 100 = 14,4 sampai 1.440 / 90 = 16. Nilai bulat yang tersedia dan bisa dibentuk dua tingkat dengan batas rasio adalah 15 : 1 (96 rpm) atau 16 : 1 (90 rpm). Tingkat 1 wajib sabuk agar bisa selip (maks 4 : 1). Coba sabuk 3 : 1 + rantai 5 : 1 (i = 15): n = 96 rpm, τ = 3 × 15 × 0,95 × 0,93 = 39,8 N·m (gagal). Coba sabuk 4 : 1 + roda gigi lurus 4 : 1 (i = 16): n = 90 rpm, η = 0,95 × 0,97 = 0,9215, τ = 3 × 16 × 0,9215 = 44,2 N·m (≥ 44 N·m, lulus!). Susunan sabuk 4 : 1 lalu roda gigi lurus 4 : 1 memenuhi seluruh syarat.",
+    "rubric": [
+     "Menentukan rentang rasio total 14,4 sampai 16 dari syarat 90–100 rpm.",
+     "Menempatkan sabuk di tingkat 1 sebagai pengaman selip dan mematuhi batas rasio tiap jenis.",
+     "Menghitung putaran akhir 90 rpm dan torsi akhir 44,2 N·m dengan kedua efisiensi.",
+     "Menyimpulkan sabuk 4 : 1 + roda gigi lurus 4 : 1 sebagai rancangan yang memenuhi semua syarat."
+    ]
+   },
+   "e": "Memeriksa kombinasi rasio bulat dan efisiensi sekaligus memastikan semua batas rancangan terpenuhi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C1",
+   "c": "Daya beban angkat",
+   "q": "Rumus daya beban yang diperlukan untuk mengangkat benda bermassa m pada kelajuan tetap v ke atas adalah...",
+   "o": [
+    [
+     "P beban = m × g × v",
+     ""
+    ],
+    [
+     "P beban = m × v",
+     "Rumus ini melupakan percepatan gravitasi g untuk mengubah massa menjadi gaya berat."
+    ],
+    [
+     "P beban = m × g / v",
+     "Gaya berat seharusnya dikalikan kelajuan, bukan dibagi."
+    ],
+    [
+     "P beban = 0,5 × m × v²",
+     "Itu rumus energi kinetik, bukan daya angkat tetap."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya adalah gaya dikalikan kelajuan. Gaya berat saat mengangkat tetap adalah mg, sehingga P = mgv."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Daya beban angkat",
+   "q": "Sebuah lift barang mengangkat peti yang sama beratnya, namun kelajuannya digandakan dari 0,3 m/s menjadi 0,6 m/s. Bagaimana daya bebannya berubah?",
+   "o": [
+    [
+     "Tetap sama karena massa peti tidak berubah",
+     "Daya bergantung pada laju pemindahan energi, yaitu kelajuan v."
+    ],
+    [
+     "Naik menjadi dua kali lipat",
+     ""
+    ],
+    [
+     "Naik menjadi empat kali lipat",
+     "Pada daya angkat P = mgv, hubungan terhadap v adalah lurus, bukan kuadrat."
+    ],
+    [
+     "Turun menjadi setengahnya karena waktu tempuh lebih pendek",
+     "Menempuh jarak sama lebih cepat justru menuntut daya lebih besar."
+    ]
+   ],
+   "a": "B",
+   "e": "Karena m dan g tetap, menggandakan v akan menggandakan daya beban mgv."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Daya beban angkat",
+   "q": "Kerekan barang mengangkat beban 25 kg dengan kelajuan tetap 0,8 m/s (g = 10 m/s²). Berapa daya beban yang diperlukan? (satuan: W)",
+   "a": {
+    "accepted": [
+     "200",
+     "200,0",
+     "200 W"
+    ],
+    "numeric": 200.0,
+    "tolerance": 0.0025
+   },
+   "e": "P beban = 25 × 10 × 0,8 = 200 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Daya beban angkat",
+   "q": "Sebuah katrol bermesin mengangkat karung semen 40 kg ke atas dengan kelajuan 0,5 m/s dan efisiensi 0,8 (g = 10 m/s²). Berapa daya motor minimum yang diperlukan?",
+   "o": [
+    [
+     "200 W",
+     "Karung menerima 200 W. Karena hanya 80% daya motor sampai ke karung, masukan perlu dihitung dengan membagi 200 W dengan 0,8."
+    ],
+    [
+     "160 W",
+     "Daya beban dikalikan efisiensi (200 × 0,8), padahal seharusnya dibagi."
+    ],
+    [
+     "250 W",
+     ""
+    ],
+    [
+     "25 W",
+     "Massa tidak dikalikan percepatan gravitasi 10 m/s² sebelum dibagi efisiensi."
+    ]
+   ],
+   "a": "C",
+   "e": "P beban = 40 × 10 × 0,5 = 200 W. P motor = 200 / 0,8 = 250 W."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Daya beban angkat",
+   "q": "Sebuah motor 300 W pasti sanggup mengangkat beban 60 kg pada kelajuan 0,5 m/s meskipun efisiensi transmisi kerekan hanya 0,5 (g = 10 m/s²).",
+   "a": "S",
+   "e": "Daya beban = 60 × 10 × 0,5 = 300 W. Dengan efisiensi 0,5, daya motor yang dibutuhkan adalah 300 / 0,5 = 600 W, jauh di atas 300 W."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Daya beban tarik dan putar",
+   "q": "Untuk menarik peti mendatar dengan gaya tetap F pada kelajuan v, daya beban dihitung dengan F × v tanpa perlu memasukkan gaya berat mg.",
+   "a": "B",
+   "e": "Gaya tarik F yang melawan gesekan mendatar sudah merupakan gaya pada arah gerak, sehingga daya beban langsung P = Fv."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Daya beban tarik dan putar",
+   "q": "Sebuah sabuk konveyor menarik karung dengan gaya mendatar 180 N pada kelajuan 0,5 m/s dan efisiensi 0,75. Berapa daya motor minimum yang diperlukan? (satuan: W)",
+   "a": {
+    "accepted": [
+     "120",
+     "120,0",
+     "120 W"
+    ],
+    "numeric": 120.0,
+    "tolerance": 0.004166666666666667
+   },
+   "e": "P beban = 180 × 0,5 = 90 W. P motor = 90 / 0,75 = 120 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Daya beban tarik dan putar",
+   "q": "Mesin pencampur membutuhkan torsi 16 N·m pada kecepatan sudut 15 rad/s dengan efisiensi 0,8. Berapa daya motor minimumnya?",
+   "o": [
+    [
+     "240 W",
+     "Hanya menghitung daya beban (16 × 15) tanpa membagi efisiensi 0,8."
+    ],
+    [
+     "192 W",
+     "Daya beban dikalikan efisiensi (240 × 0,8), bukan dibagi."
+    ],
+    [
+     "20 W",
+     "Torsi 16 N·m dibagi efisiensi 0,8 tanpa dikalikan kecepatan sudut 15 rad/s."
+    ],
+    [
+     "300 W",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "P beban = 16 × 15 = 240 W. P motor = 240 / 0,8 = 300 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Daya beban tarik dan putar",
+   "q": "Mesin A mengangkat 20 kg pada 0,6 m/s (efisiensi 0,6). Mesin B menarik 200 N pada 0,9 m/s (efisiensi 0,9). Mesin mana yang membutuhkan daya motor lebih besar (g = 10 m/s²)?",
+   "o": [
+    [
+     "Keduanya sama-sama membutuhkan daya motor 200 W",
+     ""
+    ],
+    [
+     "Mesin A karena mengangkat beban melawan gravitasi",
+     "Daya beban A = 120 W / 0,6 = 200 W; daya beban B = 180 W / 0,9 = 200 W."
+    ],
+    [
+     "Mesin B karena daya bebannya 180 W lebih besar dari 120 W",
+     "Setelah dibagi efisiensi masing-masing (0,6 dan 0,9), kebutuhan motor keduanya sama."
+    ],
+    [
+     "Mesin A karena efisiensinya lebih rendah sehingga otomatis butuh 300 W",
+     "120 / 0,6 = 200 W, bukan 300 W."
+    ]
+   ],
+   "a": "A",
+   "e": "Mesin A: P motor = (20 × 10 × 0,6) / 0,6 = 200 W. Mesin B: P motor = (200 × 0,9) / 0,9 = 200 W."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Daya beban tarik dan putar",
+   "q": "Pilih semua situasi mesin yang membutuhkan daya motor minimum tepat 200 W (g = 10 m/s²).",
+   "o": [
+    [
+     "Angkat 20 kg pada 1,0 m/s dengan efisiensi 0,5",
+     "P beban 200 W dibagi 0,5 membutuhkan 400 W, bukan 200 W."
+    ],
+    [
+     "Tarik 200 N pada 0,5 m/s dengan efisiensi 0,8",
+     "P beban 100 W dibagi 0,8 membutuhkan 125 W, bukan 200 W."
+    ],
+    [
+     "Tarik 120 N pada 1,0 m/s dengan efisiensi 0,6",
+     ""
+    ],
+    [
+     "Angkat 16 kg pada 0,5 m/s dengan efisiensi 0,4",
+     ""
+    ],
+    [
+     "Putar 10 N·m pada 16 rad/s dengan efisiensi 0,8",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Ketiga pilihan pertama: 80/0,4 = 200 W; 120/0,6 = 200 W; 160/0,8 = 200 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Rugi dan ukuran motor",
+   "q": "Mengapa motor 160 W tidak cukup untuk pekerjaan yang membutuhkan daya beban 160 W pada mesin nyata?",
+   "o": [
+    [
+     "Karena motor 160 W hanya bekerja pada tegangan baterai",
+     "Tidak berkaitan dengan jenis sumber tegangan."
+    ],
+    [
+     "Karena sebagian daya motor hilang akibat gesekan di transmisi",
+     ""
+    ],
+    [
+     "Karena daya beban selalu dua kali lebih kecil dari label motor",
+     "Besar pengurangan ditentukan oleh nilai efisiensi η, tidak selalu setengah."
+    ],
+    [
+     "Karena motor listrik tidak mampu berputar stabil pada beban tetap",
+     "Masalah utamanya adalah rugi gesekan mekanis yang menurunkan efisiensi di bawah 1."
+    ]
+   ],
+   "a": "B",
+   "e": "Daya motor harus dibagi efisiensi (P motor = P beban / η) agar daya yang tersisa setelah rugi tetap cukup."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Rugi dan ukuran motor",
+   "q": "Suatu penggerak membutuhkan daya motor 340 W. Pilihan motor di katalog adalah 180 W, 250 W, 370 W, 550 W, dan 750 W. Ukuran motor berapa yang tepat? (satuan: W)",
+   "a": {
+    "accepted": [
+     "370",
+     "370,0",
+     "370 W"
+    ],
+    "numeric": 370.0,
+    "tolerance": 0.0013513513513513514
+   },
+   "e": "Motor 250 W kurang, sedangkan ukuran terkecil yang cukup (≥ 340 W) adalah 370 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rugi dan ukuran motor",
+   "q": "Sebuah pompa air butuh daya beban 360 W dengan efisiensi 0,75. Bila ukuran motor standar adalah 250 W, 400 W, 550 W, dan 750 W, motor mana yang dipilih?",
+   "o": [
+    [
+     "400 W",
+     "Memilih angka di atas daya beban 360 W tanpa membagi efisiensi 0,75."
+    ],
+    [
+     "250 W",
+     "Jauh di bawah daya beban 360 W maupun kebutuhan motor 480 W."
+    ],
+    [
+     "550 W",
+     ""
+    ],
+    [
+     "750 W",
+     "Memilih ukuran yang terlalu besar padahal motor 550 W sudah mencukupi 480 W."
+    ]
+   ],
+   "a": "C",
+   "e": "P motor = 360 / 0,75 = 480 W. Ukuran terkecil di atas 480 W adalah 550 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Rugi dan ukuran motor",
+   "q": "Sebuah konveyor butuh daya beban 180 W dengan efisiensi transmisi 0,6. Jika perbaikan pelumasan menaikkan efisiensi menjadi 0,9, berapa watt penghematan kebutuhan daya motor?",
+   "o": [
+    [
+     "54 W",
+     "Hanya menghitung selisih efisiensi 0,9 − 0,6 = 0,3 dikalikan daya beban 180 W."
+    ],
+    [
+     "180 W",
+     "Menyamakan penghematan dengan besar daya beban sendiri."
+    ],
+    [
+     "120 W",
+     "Mengurangi kebutuhan awal 300 W dengan daya beban 180 W, bukan dengan kebutuhan baru 200 W."
+    ],
+    [
+     "100 W",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Sebelum: 180 / 0,6 = 300 W. Sesudah: 180 / 0,9 = 200 W. Penghematan = 300 − 200 = 100 W."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Rugi dan ukuran motor",
+   "q": "Lift barang mengangkat 60 kg dengan kelajuan 0,4 m/s dan efisiensi 0,6. Pilihannya motor X 250 W dengan rem, motor Y 750 W tanpa rem, dan motor Z 550 W dengan rem. Temanmu memilih Y karena paling kuat. Nilailah.",
+   "a": {
+    "model_answer": "Daya beban angkat = 60 × 10 × 0,4 = 240 W. Daya motor yang dibutuhkan = 240 / 0,6 = 400 W. Motor X (250 W) kurang daya sehingga tidak sanggup mengangkat beban pada kelajuan itu. Motor Y (750 W) memang cukup daya, tetapi tidak memiliki rem otomatis sehingga beban tergantung dapat jatuh bebas saat listrik padam. Motor Z (550 W) cukup daya dan dilengkapi rem otomatis, serta lebih hemat daripada ukuran lebih besar. Jadi pilihan yang tepat adalah motor Z, bukan Y.",
+    "rubric": [
+     "Menghitung daya beban 240 W.",
+     "Membagi dengan efisiensi menjadi 400 W.",
+     "Menjelaskan perlunya rem otomatis pada beban tergantung saat listrik padam.",
+     "Memilih Z dan menolak X serta Y dengan alasan masing-masing."
+    ]
+   },
+   "e": "Uraian patokan brief: periksa daya beban, efisiensi, dan rem otomatis sebelum memutuskan."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Rem dan keselamatan",
+   "q": "Pilih semua mesin di bawah ini yang bebannya tergantung dan wajib dilengkapi rem otomatis.",
+   "o": [
+    [
+     "Lift barang gudang bertingkat",
+     ""
+    ],
+    [
+     "Kerekan pengangkat balok kayu",
+     ""
+    ],
+    [
+     "Pengaduk adonan kue di atas meja",
+     "Beban hanya berputar mendatar, tidak menggantung di udara."
+    ],
+    [
+     "Ban berjalan mendatar untuk mengangkut paket",
+     "Beban mendatar tidak jatuh akibat gravitasi saat listrik padam."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Rem otomatis wajib dipasang pada mesin dengan beban tergantung yang bisa jatuh saat arus listrik terputus."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Rem dan keselamatan",
+   "q": "Sebuah kerekan bermassa beban 35 kg memiliki efisiensi 0,7 dan kelajuan angkat 0,6 m/s (g = 10 m/s²). Berapa daya motor minimum yang wajib dipasang bersama rem otomatis? (satuan: W)",
+   "a": {
+    "accepted": [
+     "300",
+     "300,0",
+     "300 W"
+    ],
+    "numeric": 300.0,
+    "tolerance": 0.0016666666666666668
+   },
+   "e": "P beban = 35 × 10 × 0,6 = 210 W. P motor = 210 / 0,7 = 300 W."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rem dan keselamatan",
+   "q": "Lift barang di gudang memerlukan daya motor 290 W. Tersedia motor P (250 W, rem), Q (370 W, tanpa rem), R (400 W, rem), dan S (750 W, rem). Mana yang seharusnya dipilih?",
+   "o": [
+    [
+     "Motor P (250 W, rem)",
+     "Meski ada rem, dayanya kurang 40 W dari kebutuhan 290 W."
+    ],
+    [
+     "Motor Q (370 W, tanpa rem)",
+     "Dayanya cukup dan paling dekat, tetapi tidak punya rem otomatis untuk beban tergantung."
+    ],
+    [
+     "Motor R (400 W, rem)",
+     ""
+    ],
+    [
+     "Motor S (750 W, rem)",
+     "Dayanya berlebihan; Motor R sudah cukup dan sama-sama memiliki rem otomatis."
+    ]
+   ],
+   "a": "C",
+   "e": "Motor yang cukup daya sekaligus berem adalah R (400 W) dan S (750 W). Pilih yang terkecil, yaitu R."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Rem dan keselamatan",
+   "q": "Mengapa memilih motor terbesar tidak dapat menggantikan fungsi rem otomatis pada kerekan barang?",
+   "o": [
+    [
+     "Karena motor terbesar justru berputar lebih lambat saat listrik mati",
+     "Masalahnya adalah hilangnya gaya penahan elektromagnetik, bukan kelajuan putar."
+    ],
+    [
+     "Karena motor terbesar selalu memiliki efisiensi di bawah 50%",
+     "Efisiensi motor besar umumnya baik, namun tetap tidak menggantikan rem."
+    ],
+    [
+     "Karena rem otomatis hanya dibutuhkan pada motor di bawah 250 W",
+     "Beban berat dengan motor besar justru memiliki risiko jatuh lebih berbahaya tanpa rem."
+    ],
+    [
+     "Karena saat listrik padam, motor sebesar apa pun tidak menahan beban",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Keselamatan beban tergantung saat mati listrik ditentukan oleh rem mekanis otomatis yang mengunci tromol."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Rem dan keselamatan",
+   "q": "Karena rumus daya angkat mgv berlaku sama untuk barang dan manusia, hitungan di modul ini sudah cukup untuk merancang lift orang di sekolah.",
+   "a": "S",
+   "e": "Lift orang menyangkut keselamatan jiwa dan diatur oleh standar keselamatan resmi berlapis yang wajib dirancang oleh insinyur berwenang."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Rem dan keselamatan",
+   "q": "Suatu kerekan butuh daya motor 460 W dengan rem otomatis. Katalog menyediakan: A (400 W, rem), B (550 W, tanpa rem), C (550 W, rem), D (750 W, tanpa rem), E (1.100 W, rem). Pilih semua alasan yang membuat Motor C paling tepat.",
+   "o": [
+    [
+     "Motor B dan D tidak memiliki rem otomatis untuk beban tergantung",
+     ""
+    ],
+    [
+     "Motor C paling kecil di antara yang cukup daya dan berem otomatis",
+     ""
+    ],
+    [
+     "Motor A kurang 60 W dari kebutuhan daya 460 W",
+     ""
+    ],
+    [
+     "Motor E lebih aman daripada C karena rem hanya bekerja di atas 1.000 W",
+     "Rem otomatis bekerja sesuai rancangannya pada daya berapa pun, tidak menunggu 1.000 W."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Motor C (550 W, rem) memenuhi kebutuhan 460 W, aman dengan rem otomatis, dan lebih hemat daripada E (1.100 W)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang penggerak satu mesin",
+   "q": "Pilih semua langkah yang tepat ketika merancang sistem penggerak untuk sebuah mesin pengangkut barang.",
+   "o": [
+    [
+     "Hitung daya beban sesuai jenis gerak (mgv, Fv, atau τω)",
+     ""
+    ],
+    [
+     "Pilih motor terbesar di katalog tanpa menghitung kebutuhan daya beban",
+     "Pemborosan biaya dan bobot; rem tidak digantikan oleh daya berlebih."
+    ],
+    [
+     "Periksa apakah beban tergantung sehingga wajib memakai rem otomatis",
+     ""
+    ],
+    [
+     "Bagi daya beban dengan efisiensi total sistem untuk mencari daya motor minimum",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Urutan perancangan benar: hitung daya beban, bagi efisiensi, cek syarat rem otomatis, lalu pilih motor terkecil yang memenuhi."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang penggerak satu mesin",
+   "q": "Sebuah bengkel hendak mengoperasikan pengaduk mendatar berkebutuhan torsi 10 N·m pada 180 rpm dengan efisiensi 0,75. Pemilik toko menawarkan motor 200 W (tanpa rem), 250 W (rem otomatis), dan 400 W (tanpa rem). Pemilik toko menyarankan 200 W karena paling murah. Nilailah saran tersebut.",
+   "a": {
+    "model_answer": "Kecepatan sudut ω = 2π × 180 / 60 = 18,85 rad/s. Daya beban putar = 10 × 18,85 = 188,5 W. Daya motor minimum = 188,5 / 0,75 = 251,3 W. Motor 200 W jelas kurang. Motor 250 W (rem) pun masih sedikit kurang dari 251,3 W (meski memiliki rem yang tidak diwajibkan untuk mesin mendatar). Maka saran pemilik toko keliru, dan pilihan terkecil yang benar-benar mencukupi adalah motor 400 W tanpa rem.",
+    "rubric": [
+     "Mengubah 180 rpm menjadi 18,85 rad/s dan menghitung daya beban sekitar 188,5 W.",
+     "Membagi daya beban dengan 0,75 menjadi sekitar 251,3 W.",
+     "Menolak motor 200 W dan 250 W karena keduanya masih di bawah 251,3 W.",
+     "Memilih motor 400 W tanpa rem karena cukup dan beban mendatar tidak mewajibkan rem."
+    ]
+   },
+   "e": "Meskipun hanya selisih sedikit (250 W vs 251,3 W), motor yang kurang tetap tidak memenuhi batas minimum."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang penggerak satu mesin",
+   "q": "Rancang penggerak untuk mesin pengangkat gulungan kain di gudang: beban 50 kg diangkat vertikal pada kelajuan 0,5 m/s (g = 10 m/s²). Transmisi terdiri dari sabuk (η = 0,95) dan roda gigi lurus (η = 0,97), ditambah efisiensi tromol 0,87 sehingga efisiensi totalnya sekitar 0,80. Pilih motor paling tepat dari: 250 W (rem), 370 W (tanpa rem), 400 W (rem), 750 W (rem). Sertakan langkah hitung, keputusan rem, dan batas pemakaian model ini.",
+   "a": {
+    "model_answer": "Daya beban angkat = 50 × 10 × 0,5 = 250 W. Dengan efisiensi total η = 0,95 × 0,97 × 0,87 = 0,8017 ≈ 0,80, daya motor minimum = 250 / 0,80 = 312,5 W (dengan 0,8017: 311,8 W). Motor 250 W kurang. Karena gulungan kain tergantung vertikal dan bisa jatuh saat listrik padam, rem otomatis wajib dipasang sehingga motor 370 W tanpa rem ditolak. Antara 400 W (rem) dan 750 W (rem), pilih motor 400 W dengan rem otomatis sebagai ukuran terkecil yang memenuhi syarat. Catatan batas: model ini hanya angka latihan untuk lift barang tanpa faktor layanan, dan tidak berlaku untuk merancang lift orang.",
+    "rubric": [
+     "Menghitung daya beban 250 W dan membagi efisiensi total menjadi sekitar 312 W.",
+     "Menolak motor 250 W (kurang daya) dan 370 W (tanpa rem otomatis).",
+     "Memilih motor 400 W dengan rem otomatis daripada 750 W.",
+     "Menyatakan batas model latihan (khusus barang, bukan lift orang, tanpa faktor layanan)."
+    ]
+   },
+   "e": "Menggabungkan perhitungan efisiensi bertingkat, syarat rem beban gantung, dan kesadaran batas pemakaian."
+  }
+ ]
+}

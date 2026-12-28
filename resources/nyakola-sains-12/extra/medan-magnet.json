@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa medan kawat lurus berbentuk lingkaran?",
+     "p": [
+      "Kawat lurus tampak sama dari segala arah di sekelilingnya. Tidak ada satu sisi yang istimewa, jadi kuat medannya hanya bergantung pada jarak ke kawat.",
+      "Titik-titik yang berjarak sama membentuk lingkaran. Di setiap titik, arah medan menyinggung lingkaran itu mengikuti jari tangan kanan."
+     ]
+    },
+    {
+     "h": "Mengapa medan melemah ketika menjauh dari kawat?",
+     "p": [
+      "Lingkaran yang lebih besar memiliki keliling yang lebih panjang. Pengaruh arus yang sama terbagi pada keliling 2πr yang makin panjang itu.",
+      "Itulah asal 2πr pada penyebut. Bila jaraknya dua kali, kelilingnya dua kali, dan medannya menjadi setengah."
+     ]
+    },
+    {
+     "h": "Mengapa rumus lingkaran tidak memuat π pada penyebutnya?",
+     "p": [
+      "Pada kawat melingkar, semua potongan kawat berjarak sama dari pusat dan semuanya memberi medan searah. Jumlah semua potongan itu sebanding dengan keliling 2πR.",
+      "Faktor π dari keliling saling menghapus dengan π pada penyebut, sehingga tersisa μ₀I/(2R). Karena itu pusat lingkaran π kali lebih kuat daripada kawat lurus pada jarak yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa medan solenoida bergantung pada kerapatan lilitan?",
+     "p": [
+      "Setiap lilitan menyumbang medan yang searah di dalam solenoida. Yang dirasakan di tengah terutama berasal dari lilitan-lilitan terdekat.",
+      "Menambah panjang solenoida dengan kerapatan sama hanya menambah lilitan yang jauh. Karena itu yang dipakai adalah n, lilitan tiap meter."
+     ]
+    },
+    {
+     "h": "Mengapa kompas tidak langsung menunjuk arah medan kawat?",
+     "p": [
+      "Jarum kompas mengikuti jumlah vektor medan kawat dan medan bumi. Bila keduanya sama kuat dan saling tegak lurus, jarumnya berada tepat di tengah, menyimpang 45°.",
+      "Makin besar medan kawat dibandingkan medan bumi, makin dekat jarum ke arah medan kawat, tetapi tidak pernah tepat 90°."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kawat lurus panjang berarus 9 A. Berapa medannya pada jarak 15 cm?",
+     "steps": [
+      "r = 15 cm = 0,15 m.",
+      "B = 2 × 10⁻⁷ × 9 / 0,15.",
+      "B = 1,2 × 10⁻⁵ T = 12 μT."
+     ],
+     "ans": "12 μT"
+    },
+    {
+     "q": "Kumparan tipis 50 lilitan berjari-jari 20 cm dialiri arus 0,2 A. Berapa medan di pusatnya? (π = 3,14)",
+     "steps": [
+      "B = μ₀NI/(2R).",
+      "B = 12,56 × 10⁻⁷ × 50 × 0,2 / 0,40.",
+      "B = 3,14 × 10⁻⁵ T = 31,4 μT."
+     ],
+     "ans": "31,4 μT"
+    },
+    {
+     "q": "Solenoida 300 lilitan sepanjang 15 cm harus bermedan 5,024 mT. Berapa arusnya? (π = 3,14)",
+     "steps": [
+      "n = 300 / 0,15 = 2.000 lilitan/m.",
+      "I = B / (μ₀n) = 5,024 × 10⁻³ / (12,56 × 10⁻⁷ × 2.000).",
+      "I = 2 A."
+     ],
+     "ans": "2 A"
+    }
+   ],
+   "life": "Kunci pintu elektrik di sekolah dan kantor memakai solenoida. Saat tombol ditekan, arus membuat medan di dalam kumparan dan menarik batang besi pengunci. Ketika arus berhenti, pegas mendorong batang itu kembali. Bel listrik model lama bekerja dengan cara yang serupa."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa muatan diam tidak merasakan gaya magnet?",
+     "p": [
+      "Gaya magnet muncul karena gerak. Dalam F = qvB sin θ, kelajuan v menjadi salah satu faktornya, jadi v = 0 membuat gayanya nol.",
+      "Berbeda dengan medan listrik, yang mendorong muatan baik ketika diam maupun bergerak."
+     ]
+    },
+    {
+     "h": "Mengapa hanya bagian yang tegak lurus medan yang dihitung?",
+     "p": [
+      "Kecepatan miring dapat diuraikan menjadi bagian yang sejajar medan dan bagian yang tegak lurus medan. Bagian sejajar tidak menghasilkan gaya.",
+      "Bagian tegak lurus besarnya v sin θ. Itulah alasan faktor sin θ muncul, baik pada muatan maupun pada kawat berarus."
+     ]
+    },
+    {
+     "h": "Mengapa kawat berarus ikut terdorong?",
+     "p": [
+      "Di dalam kawat berarus ada banyak elektron yang bergerak. Tiap elektron mendapat gaya Lorentz, lalu meneruskan dorongan itu ke atom-atom kawat.",
+      "Jumlah gaya semua elektron menghasilkan F = BIL sin θ. Karena itu gaya pada kawat dapat dilihat, sedangkan gaya pada satu elektron sangat kecil."
+     ]
+    },
+    {
+     "h": "Mengapa medan magnet tidak mengubah kelajuan muatan?",
+     "p": [
+      "Gaya magnet selalu tegak lurus kecepatan. Gaya seperti ini tidak melakukan usaha, jadi energi geraknya tetap.",
+      "Yang berubah hanya arah geraknya. Muatan yang masuk tegak lurus medan seragam akan bergerak melingkar dengan kelajuan tetap."
+     ]
+    },
+    {
+     "h": "Mengapa dua kawat sejajar berarus saling memengaruhi?",
+     "p": [
+      "Kawat pertama membuat medan di tempat kawat kedua. Karena kawat kedua berarus, ia mengalami gaya Lorentz di dalam medan itu, dan sebaliknya.",
+      "Bila arusnya searah, kedua kawat saling menarik. Bila berlawanan arah, keduanya saling menolak."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kawat 0,8 m berarus 2,5 A tegak lurus medan 0,2 T. Berapa gaya Lorentznya?",
+     "steps": [
+      "sin 90° = 1.",
+      "F = 0,2 × 2,5 × 0,8.",
+      "F = 0,4 N."
+     ],
+     "ans": "0,4 N"
+    },
+    {
+     "q": "Muatan 5 μC bergerak 4.000 m/s dengan sudut 53° terhadap medan 0,25 T (sin 53° = 0,80). Berapa gayanya?",
+     "steps": [
+      "F = qvB sin θ.",
+      "F = 5 × 10⁻⁶ × 4.000 × 0,25 × 0,80.",
+      "F = 4 × 10⁻³ N = 4 mN."
+     ],
+     "ans": "4 mN"
+    },
+    {
+     "q": "Dua kawat sejajar berjarak 5 cm berarus 10 A dan 8 A. Berapa gaya pada 1 m kawat kedua?",
+     "steps": [
+      "Medan kawat pertama: B = 2 × 10⁻⁷ × 10 / 0,05 = 4 × 10⁻⁵ T.",
+      "F = B × I₂ × L = 4 × 10⁻⁵ × 8 × 1.",
+      "F = 3,2 × 10⁻⁴ N = 0,32 mN."
+     ],
+     "ans": "0,32 mN"
+    }
+   ],
+   "life": "Pengeras suara di masjid dan di ponsel bekerja dengan gaya Lorentz. Arus dari penguat mengalir pada kumparan kecil di celah magnet. Arah dan besar arusnya berubah mengikuti suara, sehingga kumparan mendorong selaput maju mundur dan menghasilkan bunyi."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa dua gaya yang berlawanan bisa memutar kumparan?",
+     "p": [
+      "Kedua gaya itu sama besar dan berlawanan arah, jadi kumparan tidak berpindah tempat. Namun keduanya bekerja pada sisi yang berbeda, dengan jarak di antaranya.",
+      "Pasangan gaya seperti ini menghasilkan torsi. Prinsipnya sama dengan memutar setir memakai dua tangan."
+     ]
+    },
+    {
+     "h": "Mengapa torsinya berubah selama kumparan berputar?",
+     "p": [
+      "Besar kedua gaya tetap, tetapi jarak garis kerjanya berubah. Saat bidang kumparan sejajar medan, jarak itu paling lebar. Saat tegak lurus medan, jaraknya nol.",
+      "Perubahan jarak ini dinyatakan oleh sin φ pada rumus τ = NBIA sin φ."
+     ]
+    },
+    {
+     "h": "Mengapa arus harus dibalik tepat di posisi tegak lurus?",
+     "p": [
+      "Sebelum posisi itu torsi mendorong searah putaran. Sesudahnya, sisi kumparan sudah bertukar tempat, sehingga arus yang sama akan mendorong ke arah sebaliknya.",
+      "Bila arus dibalik terlalu cepat atau terlalu lambat, sebagian putaran mendapat torsi yang melawan. Celah komutator dipasang supaya pembalikannya tepat."
+     ]
+    },
+    {
+     "h": "Mengapa kumparan tidak berhenti ketika torsinya nol?",
+     "p": [
+      "Saat melewati posisi tegak lurus, kumparan sudah berputar dan memiliki kelembaman. Ia terus bergerak sedikit walaupun torsinya nol sesaat.",
+      "Sesudah melewati celah, sikat menyentuh keping berikutnya dan torsi muncul lagi. Bila motor berhenti tepat di celah, ia perlu didorong sedikit untuk mulai."
+     ]
+    },
+    {
+     "h": "Mengapa motor sungguhan memakai banyak kumparan?",
+     "p": [
+      "Torsi satu kumparan naik turun dua kali setiap putaran. Bebannya akan terasa tersendat.",
+      "Beberapa kumparan dengan sudut berbeda saling mengisi. Ketika satu kumparan bertorsi nol, kumparan lain sedang bertorsi besar, sehingga putarannya lebih rata."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kumparan 30 lilitan seluas 0,02 m² dialiri arus 1 A dalam medan 0,35 T. Berapa torsi terbesarnya?",
+     "steps": [
+      "Torsi terbesar terjadi saat φ = 90°.",
+      "τ = 30 × 0,35 × 1 × 0,02.",
+      "τ = 0,21 N·m."
+     ],
+     "ans": "0,21 N·m"
+    },
+    {
+     "q": "Berapa torsi kumparan itu saat garis normalnya bersudut 30° terhadap medan?",
+     "steps": [
+      "sin 30° = 0,50.",
+      "τ = 0,21 × 0,50.",
+      "τ = 0,105 N·m."
+     ],
+     "ans": "0,105 N·m"
+    },
+    {
+     "q": "Torsi terbesar kumparan itu ingin dinaikkan menjadi 0,63 N·m hanya dengan mengubah arus. Berapa arusnya?",
+     "steps": [
+      "Torsi sebanding dengan arus.",
+      "Perbandingan torsi = 0,63 / 0,21 = 3.",
+      "I = 3 × 1 A = 3 A."
+     ],
+     "ans": "3 A"
+    }
+   ],
+   "life": "Motor DC kecil ada di mainan, kipas genggam, dan bor listrik baterai. Pada bor, membalik sakelar arah berarti membalik arus, sehingga sekrup dapat dipasang dan dilepas. Percikan kecil yang kadang terlihat di dalam bor berasal dari sikat yang berpindah dari satu keping komutator ke keping berikutnya."
+  }
+ ]
+}

@@ -71,16 +71,17 @@ class NyakolaFullSystemTest extends TestCase
         $this->assertDatabaseHas('activity_logs', ['action' => 'diagnostic.completed']);
     }
 
-    public function test_admin_can_approve_mentor_module_and_trigger_notification_email(): void
+    public function test_publishing_a_ready_module_sends_a_notification_email(): void
     {
         $this->post('/auth/demo/admin');
-        $microhydro = Module::where('slug', 'mikrohidro-pltmh-desa')->firstOrFail();
-        $this->assertEquals('pending_review', $microhydro->status);
+        // Modul lengkap yang diajukan mentor. Draf Mikrohidro tidak dipakai lagi: ia arsip dan tidak bisa terbit.
+        $module = Module::where('code', 'S10-04')->firstOrFail();
+        $module->update(['is_flagship' => false, 'status' => 'pending_review', 'author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
 
         $emailsBefore = EmailLog::count();
-        $this->post("/admin/modul/{$microhydro->id}/setujui")->assertRedirect();
+        $this->post("/admin/modul/{$module->id}/setujui", ['tinjauan' => '1'])->assertRedirect();
 
-        $this->assertEquals('published', $microhydro->fresh()->status);
+        $this->assertEquals('published', $module->fresh()->status);
         $this->assertGreaterThan($emailsBefore, EmailLog::count());
         $this->assertDatabaseHas('activity_logs', ['action' => 'module.published']);
     }
@@ -145,9 +146,14 @@ class NyakolaFullSystemTest extends TestCase
         $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
         $this->patch("/mentor/soal/{$qNative->id}", ['question_text' => 'Diubah tanpa hak'])->assertForbidden();
 
-        // ...but can edit questions of a module they own.
+        // ...not even when the module carries their name: official modules are managed by the team.
         $native->update(['author_id' => User::where('email', 'mentor.ebt@nyakola.id')->value('id')]);
         $qNative = DiagnosticQuestion::where('module_id', $native->id)->firstOrFail();
+        $this->patch("/mentor/soal/{$qNative->id}", ['question_text' => 'Diubah langsung'])->assertForbidden();
+        $this->get("/mentor/modul/{$native->id}/kelola")->assertRedirect(route('mentor.studio.show', $native));
+
+        // An admin can.
+        $this->actingAs(User::where('role', 'admin')->firstOrFail());
         $this->patch("/mentor/soal/{$qNative->id}", [
             'question_text' => $qNative->question_text,
             'option_a' => 'Opsi A diperbarui',

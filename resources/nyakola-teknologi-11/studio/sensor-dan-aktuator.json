@@ -1,0 +1,40 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "LabTek",
+  "topics": [
+    {
+      "control": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      },
+      "passes": [
+        30
+      ]
+    },
+    {
+      "control": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "passes": [
+        60
+      ]
+    },
+    {
+      "control": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "passes": [
+        35,
+        36,
+        37,
+        38,
+        39
+      ]
+    }
+  ]
+}

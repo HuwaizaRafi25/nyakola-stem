@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa kemiringan nol belum menjamin adanya puncak?",
+     "p": [
+      "Garis singgung mendatar hanya memberi tahu bahwa laju perubahan sesaat bernilai nol. Kondisi itu dapat terjadi di puncak bukit, di dasar lembah, maupun di tengah tanjakan yang sempat mendatar sesaat.",
+      "Karena itu, setelah menemukan titik stasioner, kita tetap wajib memeriksa perilaku kemiringan f′ di sisi kiri dan kanannya."
+     ]
+    },
+    {
+     "h": "Mengapa uji turunan kedua bertanda negatif berarti puncak?",
+     "p": [
+      "Nilai f″(x₀) mengukur bagaimana kemiringan berubah saat x bergerak ke kanan. Bila f″(x₀) negatif, kemiringan terus turun dari positif, melewati nol, lalu menjadi negatif.",
+      "Gerakan naik lalu turun itulah yang membentuk lengkungan bukit sehingga x₀ adalah maksimum lokal."
+     ]
+    },
+    {
+     "h": "Mengapa kita tetap perlu uji tanda f′ saat f″(x₀) bernilai nol?",
+     "p": [
+      "Turunan kedua sama dengan nol dapat terjadi baik pada titik belok mendatar seperti x³ maupun pada ekstrem berderajat genap seperti x⁴ dan −x⁴.",
+      "Menguji tanda f′ sedikit di kiri dan sedikit di kanan x₀ langsung memberi jawaban pasti apakah grafik berganti arah atau terus melaju."
+     ]
+    },
+    {
+     "h": "Mengapa ujung selang wajib ikut diuji pada selang tertutup?",
+     "p": [
+      "Sebuah fungsi bisa terus naik atau terus turun menuju tepi batas pengamatan tanpa membentuk puncak lokal di bagian tengah.",
+      "Dengan membandingkan nilai seluruh titik kritis internal dan kedua ujung selang [a, b], nilai tertinggi dan terendah mutlak pasti tertangkap."
+     ]
+    },
+    {
+     "h": "Mengapa maksimum lokal berbeda dengan maksimum mutlak?",
+     "p": [
+      "Maksimum lokal hanya menang di lingkungan sekitarnya, seperti puncak bukit kecil yang dikelilingi bukit yang lebih tinggi di jauh sana.",
+      "Sebaliknya, maksimum mutlak adalah nilai paling tinggi di seluruh domain pengamatan yang sedang dibahas."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tentukan titik stasioner dan jenisnya untuk f(x) = −2x² + 16x − 7.",
+     "steps": [
+      "Turunkan: f′(x) = −4x + 16 = 0 → x = 4.",
+      "Uji turunan kedua: f″(4) = −4 (negatif), maka maksimum lokal.",
+      "Hitung nilainya: f(4) = −2(16) + 16(4) − 7 = 25."
+     ],
+     "ans": "Maksimum lokal 25 di x = 4"
+    },
+    {
+     "q": "Tentukan nilai ekstrem mutlak dari f(x) = x² − 2x + 3 pada selang tertutup [−1, 4].",
+     "steps": [
+      "f′(x) = 2x − 2 = 0 → x = 1 (di dalam [−1, 4]).",
+      "Uji kandidat: f(−1) = 6, f(1) = 2, f(4) = 11.",
+      "Bandingkan nilai terkecil dan terbesarnya."
+     ],
+     "ans": "Minimum mutlak 2, maksimum mutlak 11"
+    },
+    {
+     "q": "Klasifikasikan titik stasioner x = 0 pada f(x) = x⁵ − 3.",
+     "steps": [
+      "f′(x) = 5x⁴ → f′(0) = 0, dan f″(0) = 0 (tidak konklusif).",
+      "Uji tanda: f′(−1) = +5 (positif) dan f′(1) = +5 (positif).",
+      "Tanda f′ tidak berganti sehingga membentuk titik belok mendatar."
+     ],
+     "ans": "Titik belok mendatar di (0, −3)"
+    }
+   ],
+   "life": "Pada sistem pemantau suhu gudang kopi atau pembangkit surya sekolah, titik lokal membantu teknisi mengenali puncak lonjakan sementara di pagi hari, sementara nilai maksimum mutlak pada rentang 24 jam menjadi patokan kapasitas pendingin atau baterai agar tidak mengalami kelebihan beban."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita perlu mengeliminasi satu variabel lewat kendala?",
+     "p": [
+      "Aturan turunan pertama satu variabel hanya bekerja pada fungsi yang bergantung pada satu peubah bebas seperti x atau l.",
+      "Dengan mengganti peubah kedua memakai persamaan kendala, hubungan antara bahan terbatas dan target volume atau luas langsung menyatu dalam satu rumus."
+     ]
+    },
+    {
+     "h": "Mengapa titik optimum kotak persegi selalu x = S/6?",
+     "p": [
+      "Untuk kotak terbuka dari karton persegi bersisi S, rumus volumenya V(x) = x(S − 2x)². Turunan pertamanya dapat difaktorkan rapi menjadi (S − 2x)(S − 6x).",
+      "Faktor S − 2x = 0 membuat alas habis di ujung domain, sehingga satu-satunya puncak sejati selalu berada di x = S/6."
+     ]
+    },
+    {
+     "h": "Mengapa satu sisi yang menempel tembok menaikkan luas maksimum?",
+     "p": [
+      "Pagar kawat tidak perlu dipakai pada sisi yang sudah tertutup tembok, sehingga seluruh persediaan kawat terkonsentrasi untuk tiga sisi lainnya.",
+      "Akibatnya panjang sisi sejajar tembok bisa menjadi dua kali lipat lebarnya (p = 2l), menghasilkan luas yang jauh lebih besar dibanding kandang persegi empat sisi."
+     ]
+    },
+    {
+     "h": "Mengapa satuan harus disamakan sebelum menyusun persamaan?",
+     "p": [
+      "Mencampur sentimeter dengan meter di dalam satu fungsi sasaran akan membuat koefisien melenceng seratus atau sepuluh ribu kali lipat.",
+      "Pastikan panjang, lebar, dan tinggi memakai satuan yang sama sebelum menurunkan maupun menghitung nilai maksimumnya."
+     ]
+    },
+    {
+     "h": "Mengapa solusi aljabar perlu dicek lagi terhadap keterbatasan lapangan?",
+     "p": [
+      "Rumus kotak karton menganggap bahan sangat tipis tanpa sisa guntingan atau lipatan lem, sementara di bengkel nyata ketebalan kardus ikut memakan ruang dalam.",
+      "Nilai optimum matematis berperan sebagai titik awal terbaik yang kemudian disesuaikan sedikit dengan toleransi alat dan ukuran bahan di pasaran."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung volume maksimum kotak terbuka dari lembaran karton persegi 36 cm × 36 cm.",
+     "steps": [
+      "Domain fisik: 0 sampai 18 cm. Titik optimum V′(x) = 0 berada di x = 36/6 = 6 cm.",
+      "Sisi alas: 36 − 2(6) = 24 cm.",
+      "Volume maksimum: V(6) = 6 × 24² = 6 × 576 = 3.456 cm³."
+     ],
+     "ans": "3.456 cm³"
+    },
+    {
+     "q": "Kawasan hidroponik sekolah dipagari 80 m jaring di 3 sisi (satu sisi menempel dinding). Cari ukuran dan luas maksimumnya.",
+     "steps": [
+      "Kendala: p + 2l = 80 → p = 80 − 2l.",
+      "Luas L(l) = 80l − 2l² → L′(l) = 80 − 4l = 0 → l = 20 m.",
+      "Panjang p = 40 m, maka L = 20 m × 40 m = 800 m²."
+     ],
+     "ans": "800 m² (20 m × 40 m)"
+    },
+    {
+     "q": "Biaya per hari produksi q bungkus keripik pisang adalah B(q) = q² − 16q + 100 (ribu rupiah). Tentukan jumlah bungkus paling hemat dan biayanya.",
+     "steps": [
+      "Turunkan: B′(q) = 2q − 16 = 0 → q = 8 bungkus.",
+      "Uji B″(8) = +2 (minimum).",
+      "Hitung: B(8) = 64 − 128 + 100 = 36 (Rp36.000)."
+     ],
+     "ans": "8 bungkus, Rp36.000"
+    }
+   ],
+   "life": "Para pelaku UMKM makanan ringan di Indonesia sering menyesuaikan ukuran kotak kemasan agar muat lebih banyak produk tanpa menambah lembar karton yang harus dibeli. Perhitungan sederhana titik optimum membantu menekan biaya bahan sekaligus mengurangi limbah potongan kardus."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa titik optimal selalu jatuh pada titik pojok daerah layak?",
+     "p": [
+      "Pada daerah layak tertutup berbentuk poligon, fungsi objektif Z = ax + by membentuk bidang miring rata atau garis selidik lurus sejajar.",
+      "Saat garis lurus sejajar digeser terus hingga tepat hendak meninggalkan poligon, bagian terakhir yang masih disentuh pasti sudut terluar (titik pojok) atau satu sisi penuh."
+     ]
+    },
+    {
+     "h": "Mengapa syarat x ≥ 0 dan y ≥ 0 selalu ikut ditulis?",
+     "p": [
+      "Di dunia nyata, kita tidak mungkin memproduksi barang atau memesan bahan dalam jumlah negatif.",
+      "Kedua syarat itu membatasi grafik ke kuadran pertama sehingga daerah layak tidak melebar ke angka yang tidak masuk akal."
+     ]
+    },
+    {
+     "h": "Mengapa campuran dua produk sering mengalahkan fokus satu produk saja?",
+     "p": [
+      "Fokus pada produk berlabel laba terbesar biasanya langsung menghabiskan satu jenis bahan padahal jam kerja mesin lain masih banyak menganggur.",
+      "Kombinasi di titik potong dua garis kendala memanfaatkan kedua sumber daya hingga mendekati kapasitas penuh sehingga laba total lebih tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa kadang ada lebih dari satu solusi optimal sekaligus?",
+     "p": [
+      "Jika kemiringan garis selidik tepat sama dengan kemiringan salah satu garis batas aktif, garis selidik menempel sejajar di sepanjang ruas garis itu.",
+      "Akibatnya kedua titik pojok sekaligus seluruh titik di antara keduanya sama-sama memberikan nilai fungsi objektif yang identik."
+     ]
+    },
+    {
+     "h": "Mengapa hasil pecahan di program linear perlu dicek ulang untuk barang utuh?",
+     "p": [
+      "Ketika memproduksi kue kotak, kursi, atau paket sembako, angka seperti 12,4 unit tidak dapat dijual langsung.",
+      "Pengusaha harus mengecek titik bilangan bulat terdekat yang masih berada di dalam daerah layak lalu memilih yang paling menguntungkan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung nilai maksimum Z = 15x + 25y pada titik pojok (0, 0), (8, 0), (4, 6), dan (0, 9).",
+     "steps": [
+      "O(0, 0) → 0; A(8, 0) → 120.",
+      "B(4, 6) → 60 + 150 = 210.",
+      "C(0, 9) → 225. Nilai tertinggi adalah 225."
+     ],
+     "ans": "225 di (0, 9)"
+    },
+    {
+     "q": "Cari titik potong garis kendala 2x + 3y = 18 dan x + y = 7.",
+     "steps": [
+      "Dari persamaan kedua: x = 7 − y.",
+      "Substitusi: 2(7 − y) + 3y = 18 → 14 + y = 18 → y = 4.",
+      "Maka x = 7 − 4 = 3."
+     ],
+     "ans": "(3, 4)"
+    },
+    {
+     "q": "Minimumkan biaya C = 2x + 5y pada titik pojok layak (10, 0), (4, 3), dan (0, 7).",
+     "steps": [
+      "(10, 0) → 20; (4, 3) → 8 + 15 = 23.",
+      "(0, 7) → 35.",
+      "Biaya terendah 20 dicapai di titik (10, 0)."
+     ],
+     "ans": "20 di (10, 0)"
+    }
+   ],
+   "life": "Koperasi sekolah dan usaha konveksi daerah menggunakan prinsip program linear ketika membagi jam mesin jahit, stok kain, dan anggaran belanja agar produksi seragam dan tas menghasilkan margin terbaik tanpa melampaui kapasitas tenaga kerja yang tersedia."
+  }
+ ]
+}

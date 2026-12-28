@@ -40,6 +40,10 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Modul unggulan** | Modul resmi tim NYAKOLA: adegan khusus, misi diperiksa server, video pengiring atau Panduan Aru. | Modul premium, Featured |
 | **Disusun mentor** | Penanda modul biasa yang disusun mentor lewat Studio Modul. Mesinnya sama dengan modul unggulan. | Modul komunitas, UGC |
 | **Video pengiring** / **Panduan Aru** | Pemandu di studio: video tim per topik bila ada; selain itu Aru memperagakan langkah Amati. | Tutorial, Walkthrough |
+| **Arsip** | Draf yang disingkirkan dari slotnya. Isinya tersimpan, hanya bisa dibaca, dan bisa dikembalikan admin selama slotnya kosong. Tombolnya *Arsipkan draf* dan *Kembalikan ke <kode>*. | Hapus draf, Sampah |
+| **Revisi** | Perubahan pada modul mentor yang sudah terbit. Siswa tetap memakai versi terbit sampai admin menyetujuinya. Tombolnya *Buat revisi*, *Ajukan revisi*, *Terbitkan revisi*, dan *Batalkan revisi*. | Versi baru, Update |
+| **Tarik kiriman** / **Kembalikan ke penyusun** | Mentor membuka lagi kiriman yang menunggu tinjauan / admin mengembalikannya dengan catatan. | Tolak, Reject |
+| **Dicadangkan** | Slot yang disimpan untuk modul resmi dan tidak bisa diklaim mentor. | Reserved, Dikunci |
 | **Studio Modul** | Tempat mentor menyusun dan mengajukan modul paket. | Studio Mentor, Studio Buat Modul |
 | **Ruang mentor** | Dasbor mentor: modul yang disusun, kelas, dan pertanyaan yang perlu diperiksa. | Studio Mentor |
 | **Pendamping** | Orang tua atau kakak yang melihat kemajuan lewat tautan khusus. | Wali |
@@ -66,7 +70,8 @@ Aturan:
 - **Kemajuan selalu tersimpan otomatis.** Jangan menambah tombol "Simpan" untuk progres belajar.
 - **Tidak ada jalan buntu.** Setiap halaman hasil berakhir dengan tombol ke langkah berikutnya. Setiap error menjelaskan apa yang bisa dilakukan.
 - **Halaman staf dibedakan jelas.** Mentor/admin yang membuka modul melihat bar pratinjau mint yang sama di semua tahap (`learn/partials/preview-strip`), semua tahap terbuka, dan tidak menghasilkan progres atau tetes.
-- **Satu pengalaman modul.** Semua modul dirender platform dengan halaman, kosakata, warna, bar pratinjau, dan Studio NYAKOLA yang sama. Modul topik ditulis sebagai paket HTML; platform mengurai isinya menjadi topik dan hanya mengambil adegan 3D-nya untuk studio. Dua modul bab (E11-05, E12-01) tetap modul bab dengan studio lengkapnya. Modul baru masuk lewat Studio Modul dan baru terbit setelah lolos `ModuleReadiness`; panel admin hanya bisa menarik modul dari katalog atau menghapus draf.
+- **Satu pengalaman modul.** Semua modul dirender platform dengan halaman, kosakata, warna, bar pratinjau, dan Studio NYAKOLA yang sama. Modul topik ditulis sebagai paket HTML; platform mengurai isinya menjadi topik dan hanya mengambil adegan 3D-nya untuk studio. Dua modul bab (E11-05, E12-01) tetap modul bab dengan studio lengkapnya. Modul baru masuk lewat Studio Modul dan baru terbit setelah lolos `ModuleReadiness`; panel admin hanya bisa menarik modul dari katalog, menerbitkan kembali modul resmi yang ditarik, atau mengarsipkan draf mentor.
+- **Yang terbit tidak berubah diam-diam.** Perubahan modul mentor menjadi revisi, ditinjau admin, lalu menggantikan versi terbit tanpa menghapus progres siswa.
 - **Mutu hanya naik.** Bila dua bagian berbeda mutu, yang lemah dinaikkan. Studio, Bara, video pengiring, dan label benda tidak dikurangi demi keseragaman.
 - **Kelas adalah penanda, bukan gerbang.** Semua modul terbuka untuk semua siswa. Katalog dan Peta belajarmu dibuka di kelas siswa; modul kelas lain yang sudah dimulai tetap tampil di peta, dan bila kelasnya baru punya sedikit modul, peta menawarkan fondasi dari kelas sebelumnya di rumpun pilihannya.
 
@@ -127,7 +132,7 @@ Di ponsel, kepala studio dan bar tujuan berada di atas adegan (tidak menimpanya)
 
 Tombol hijau tua menjalankan langkah ("▶ Jalankan Uji A"); tombol kuning membawa ke langkah berikutnya. Misi bernilai dinilai server dari nilai lulus misi (`MissionCheck`).
 
-**Modul unggulan dan modul biasa.** Modul unggulan (20 modul resmi) punya adegan khusus buatan tim, label pada benda penting, nilai lulus misi yang diperiksa server, video pengiring atau Panduan Aru, materi pendalaman tiap topik, dan bank ≥100 soal. Modul biasa *Disusun mentor* memakai kerangka yang sama dan baru terbit bila setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi. Misinya dinilai dari putusan adegan sampai tim membuatkan nilai lulusnya. Misi pilihan (memilih urutan, gerbang, atau kombinasi) juga diperiksa server dari daftar pilihan yang lulus.
+**Modul unggulan dan modul biasa.** Modul unggulan (35 modul resmi saat ini) punya adegan khusus buatan tim, label pada benda penting, nilai lulus misi yang diperiksa server, video pengiring atau Panduan Aru, materi pendalaman tiap topik, dan bank ≥100 soal. Modul biasa *Disusun mentor* memakai kerangka yang sama dan baru terbit bila setiap topik punya Uji A, Uji B, bandingkan, misi, dan refleksi, materi pendalaman dan bank soalnya memenuhi standar yang sama (≥100 soal), dan admin menyatakan sudah meninjau isinya. Misinya dinilai dari putusan adegan sampai tim membuatkan nilai lulusnya. Misi pilihan (memilih urutan, gerbang, atau kombinasi) juga diperiksa server dari daftar pilihan yang lulus.
 
 Kerumitan adegan tidak wajib. Yang wajib adalah tujuan yang jelas, benda yang diberi nama, dan angka yang berubah langsung saat siswa mencoba.
 

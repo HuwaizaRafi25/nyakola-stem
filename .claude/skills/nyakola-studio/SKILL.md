@@ -40,7 +40,7 @@ Perubahan pada bagian bersama ditulis di partial atau komponennya, supaya kedua 
 
 **Panduan Aru.** Perintah `guide` memanggil `aruReopen()` (templat Sains, Rekayasa, Matematika) atau `demo()` (templat Teknologi) di paket, hanya pada langkah Amati.
 
-**Mengubah rumus atau rentang misi paket.** Jalankan `node tools/studio_pass_sets.mjs resources/<folder>` (untuk templat Teknologi alat ini membaca `controls(k,t)` dan `model(k,'mission',v)` dan mencoba setiap pilihan), lalu `php artisan test --filter=TopicMissionTest`. Setiap misi bernilai wajib punya ≥1 nilai lulus. Berkas nilai lulus selalu dibangkitkan ulang oleh alat itu; bila misi terlalu sulit, yang diperbaiki rumus, rentang, atau petunjuk misinya.
+**Mengubah rumus atau rentang misi paket.** Jalankan `node tools/studio_pass_sets.mjs resources/<folder>` (untuk templat Teknologi alat ini membaca `controls(k,t)` dan `model(k,'mission',v)` dan mencoba setiap pilihan), lalu `php artisan test --filter=TopicMissionTest`. Setiap misi bernilai wajib punya ≥1 nilai lulus. Misi keputusan per baris (`mission.rows` + `mission.choices`, tanpa `min`/`max`; contoh T11-05 Topik I) dicoba di semua kombinasinya, dan pengaturnya ditaruh di `#panelCT` di dalam kartu adegan. Berkas nilai lulus selalu dibangkitkan ulang oleh alat itu; bila misi terlalu sulit, yang diperbaiki rumus, rentang, atau petunjuk misinya.
 
 **Bara.** Keadaan studio dikirim dari `window.getNyakolaSimSnapshot()`. Tanpa Gemini, `LearningController::buildContextualFallback` menjawab dari isi topik yang dibuka (`fallbackTopic`). Petunjuk misi sengaja tidak dipakai, supaya Bara menuntun alih-alih memberi jawaban.
 

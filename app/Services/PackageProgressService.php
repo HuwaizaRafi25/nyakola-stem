@@ -252,6 +252,11 @@ class PackageProgressService
         $done = ! empty($bucket['done']);
         $total = $items->count();
 
+        // Dinilai dengan soal versi sebelumnya (lihat freeze). Mengerjakan ulang menulis bucket baru tanpa hasil ini.
+        if ($done && is_array($bucket['hasil'] ?? null)) {
+            return ['done' => true] + $bucket['hasil'];
+        }
+
         if (! $done || $total === 0) {
             return ['done' => false, 'pct' => null, 'cbm' => null, 'critical' => []];
         }
@@ -279,6 +284,50 @@ class PackageProgressService
         ];
     }
 
+    /**
+     * Mengunci hasil siswa sebelum soal paket berganti versi: skor Cek awal dan Evaluasi, serta latihan topik yang sudah tuntas.
+     * Jawaban untuk soal yang isinya berubah ($stale, berkunci external_id) dilepas.
+     */
+    public function freeze(array $state, $items, array $stale): array
+    {
+        foreach (['diag' => 'diagnostik', 'post' => 'evaluasi'] as $key => $phase) {
+            if (is_array($state[$key] ?? null) && ! empty($state[$key]['done'])) {
+                $score = $this->scorePhase($items->where('origin_phase', $phase), $state[$key]);
+                if ($score['done']) {
+                    $state[$key]['hasil'] = array_diff_key($score, ['done' => true]);
+                }
+            }
+            foreach (['answers', 'conf'] as $part) {
+                if (is_array($state[$key][$part] ?? null)) {
+                    $state[$key][$part] = array_diff_key($state[$key][$part], $stale);
+                }
+            }
+        }
+        foreach ((array) ($state['topics'] ?? []) as $k => $t) {
+            if (! is_array($t)) {
+                continue;
+            }
+            if (self::quizComplete($t, $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys())) {
+                $t['quizDone'] = true;
+            }
+            foreach (['quizAns', 'quizConf', 'quizChecked'] as $part) {
+                $t[$part] = array_diff_key((array) ($t[$part] ?? []), $stale);
+            }
+            $state['topics'][$k] = $t;
+        }
+
+        return $state;
+    }
+
+    /** Latihan topik tuntas bila semua soalnya sudah diperiksa, atau sudah tuntas di versi modul sebelumnya. */
+    public static function quizComplete(array $topic, iterable $ids): bool
+    {
+        $ids = collect($ids);
+        $checked = is_array($topic['quizChecked'] ?? null) ? $topic['quizChecked'] : [];
+
+        return ! empty($topic['quizDone']) || ($ids->isNotEmpty() && $ids->every(fn ($id) => ! empty($checked[$id])));
+    }
+
     private function topicComplete($items, int $k, array $t): bool
     {
         foreach (['learnDone', 'trialA', 'trialB', 'cmpChecked', 'missionPassed', 'refChecked'] as $flag) {
@@ -287,10 +336,7 @@ class PackageProgressService
             }
         }
 
-        $checked = is_array($t['quizChecked'] ?? null) ? $t['quizChecked'] : [];
-        $quizIds = $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys();
-
-        return $quizIds->isNotEmpty() && $quizIds->every(fn ($id) => ! empty($checked[$id]));
+        return self::quizComplete($t, $items->where('origin_phase', 'latihan')->where('topic_index', $k)->keys());
     }
 
     private function indexToKey(mixed $index): ?string

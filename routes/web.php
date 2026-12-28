@@ -146,13 +146,19 @@ Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor
     Route::post('/studio/{module}/soal/{item}/tinjau', [ModuleStudioController::class, 'reviewQuestion'])->name('studio.questions.review');
     Route::delete('/studio/{module}/soal/{item}', [ModuleStudioController::class, 'deleteQuestion'])->name('studio.questions.delete');
     Route::post('/studio/{module}/ajukan', [ModuleStudioController::class, 'submit'])->name('studio.submit');
+    Route::post('/studio/{module}/tarik', [ModuleStudioController::class, 'withdraw'])->name('studio.withdraw');
+    Route::post('/studio/{module}/revisi', [ModuleStudioController::class, 'startRevision'])->middleware('throttle:12,1,revisi-buka')->name('studio.revision');
+    Route::delete('/studio/{module}/revisi', [ModuleStudioController::class, 'cancelRevision'])->name('studio.revision.cancel');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [AdminController::class, 'index'])->name('dashboard');
     Route::post('/modul/{module}/setujui', [AdminController::class, 'approveModule'])->name('modules.approve');
     Route::post('/modul/{module}/ubah', [AdminController::class, 'updateModule'])->name('modules.update');
-    Route::delete('/modul/{module}', [AdminController::class, 'deleteModule'])->name('modules.delete');
+    Route::delete('/modul/{module}', [AdminController::class, 'archiveModule'])->name('modules.archive');
+    Route::post('/modul/{module}/kembalikan', [AdminController::class, 'restoreModule'])->name('modules.restore');
+    Route::post('/modul/{module}/tolak', [AdminController::class, 'returnModule'])->name('modules.return');
+    Route::post('/modul/{module}/alihkan', [AdminController::class, 'transferModule'])->name('modules.transfer');
     Route::post('/pengguna', [AdminController::class, 'storeUser'])->name('users.store');
     Route::post('/pengguna/{targetUser}/peran', [AdminController::class, 'updateUserRole'])->name('users.role');
     Route::post('/pengguna/{targetUser}/setujui-mentor', [AdminController::class, 'approveMentorRequest'])->name('users.approve-mentor');

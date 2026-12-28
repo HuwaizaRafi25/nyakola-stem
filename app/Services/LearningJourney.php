@@ -289,8 +289,7 @@ class LearningJourney
                 return $this->step('learn', $label, $what, 'Buka studio', route('learn.simulation', ['slug' => $module->slug, 'topik' => $n]), $module);
             }
             $quiz = $flow->quizItems($module, $k);
-            $checked = (array) ($t['quizChecked'] ?? []);
-            if ($quiz->contains(fn ($q) => empty($checked[$q->external_id]))) {
+            if ($quiz->isNotEmpty() && ! PackageProgressService::quizComplete($t, $quiz->pluck('external_id'))) {
                 return $this->step('learn', $label, 'Kerjakan latihan topik ini untuk memastikan kamu paham.', 'Kerjakan latihan', route('learn.chapter', [$module->slug, $n]).'#latihan', $module);
             }
         }

@@ -29,7 +29,7 @@ class PublicPageController extends Controller
             return [
                 'published_modules' => $featuredModules->count(),
                 'total_chapters' => Chapter::whereIn('module_id', $publishedIds)->count(),
-                'questions' => QuestionItem::whereIn('module_id', $publishedIds)->count(),
+                'questions' => QuestionItem::whereIn('module_id', $publishedIds)->where('review_status', '!=', 'rejected')->count(),
                 'forum_threads' => ForumThread::count(),
             ];
         });
@@ -58,13 +58,15 @@ class PublicPageController extends Controller
             $pendingModules = Module::with(['chapters', 'author'])
                 ->whereIn('status', ['pending_review', 'draft'])
                 ->latest()
-                ->get();
+                ->get()
+                ->reject->isArchived();
         } elseif ($user?->isMentor()) {
             $pendingModules = Module::with(['chapters', 'author'])
                 ->where('author_id', $user->id)
                 ->whereIn('status', ['pending_review', 'draft'])
                 ->latest()
-                ->get();
+                ->get()
+                ->reject->isArchived();
         }
 
         $progressMap = $user && $user->isStudent()

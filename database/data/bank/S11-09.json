@@ -1,0 +1,1634 @@
+{
+ "module": "S11-09",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tingkat organisasi dan pompa jantung",
+   "q": "Sekumpulan sel sejenis yang menjalankan fungsi bersama disebut jaringan, dan gabungan beberapa jaringan membentuk organ.",
+   "a": "B",
+   "e": "Urutan tingkat organisasi kehidupan adalah sel, jaringan, organ, lalu sistem organ."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tingkat organisasi dan pompa jantung",
+   "q": "Dalam pemeriksaan struktur jantung di lab sekolah, jaringan otot jantung paling tepat dikelompokkan sebagai tingkat...",
+   "o": [
+    [
+     "Jaringan",
+     ""
+    ],
+    [
+     "Sel",
+     "Satu sel otot jantung masih unit tunggal, sedangkan jaringan adalah kumpulan sel sejenis."
+    ],
+    [
+     "Organ",
+     "Organ jantung tersusun dari beberapa jaringan, bukan otot jantung saja."
+    ],
+    [
+     "Sistem organ",
+     "Sistem sirkulasi mencakup jantung bersama seluruh pembuluh darah."
+    ]
+   ],
+   "a": "A",
+   "e": "Otot jantung terdiri dari banyak sel otot jantung sejenis yang bekerja serempak membentuk jaringan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Tingkat organisasi dan pompa jantung",
+   "q": "Pilih semua pernyataan yang benar mengenai empat ruang jantung manusia.",
+   "o": [
+    [
+     "Atrium menerima darah yang masuk dari pembuluh vena.",
+     ""
+    ],
+    [
+     "Sekat jantung memisahkan darah kaya oksigen dan miskin oksigen.",
+     ""
+    ],
+    [
+     "Atrium kiri menerima darah langsung dari vena cava.",
+     "Vena cava bermuara di atrium kanan; atrium kiri menerima dari vena pulmonalis."
+    ],
+    [
+     "Ventrikel kanan memiliki dinding otot lebih tebal daripada ventrikel kiri.",
+     "Ventrikel kiri jauh lebih tebal karena memompa darah ke seluruh tubuh."
+    ],
+    [
+     "Ventrikel memompa darah keluar menuju pembuluh arteri.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Atrium berfungsi menerima darah, ventrikel berfungsi memompa, dan sekat mencegah pencampuran darah kanan serta kiri."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tingkat organisasi dan pompa jantung",
+   "q": "Arteri selalu membawa darah yang kaya oksigen di seluruh bagian tubuh manusia.",
+   "a": "S",
+   "e": "Arteri pulmonalis keluar dari ventrikel kanan membawa darah miskin oksigen menuju paru-paru."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Sirkulasi pulmonal, sistemik, dan batas Bernoulli",
+   "q": "Pembuluh darah yang mengalirkan darah kaya oksigen dari paru-paru kembali ke atrium kiri adalah...",
+   "o": [
+    [
+     "Arteri pulmonalis",
+     "Arteri pulmonalis membawa darah miskin oksigen dari ventrikel kanan ke paru-paru."
+    ],
+    [
+     "Vena pulmonalis",
+     ""
+    ],
+    [
+     "Vena cava",
+     "Vena cava membawa darah miskin oksigen dari seluruh tubuh ke atrium kanan."
+    ],
+    [
+     "Aorta",
+     "Aorta membawa darah kaya oksigen keluar dari ventrikel kiri ke seluruh tubuh."
+    ]
+   ],
+   "a": "B",
+   "e": "Pembuluh menuju jantung disebut vena. Vena pulmonalis datang dari paru membawa darah segar kaya O₂."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "Sirkulasi pulmonal, sistemik, dan batas Bernoulli",
+   "q": "Mengukur kecepatan dan tekanan darah di pembuluh kapiler secara langsung memakai persamaan Bernoulli ideal akan menghasilkan nilai yang akurat.",
+   "a": "S",
+   "e": "Darah bersifat kental dan pembuluh darah elastis serta bercabang, sehingga ada rugi gesekan besar yang melanggar syarat Bernoulli ideal."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Sirkulasi pulmonal, sistemik, dan batas Bernoulli",
+   "q": "Seorang siswa mencoba menghitung tekanan darah seorang pasien di puskesmas memakai persamaan Bernoulli ideal dari materi fluida. Penilaian guru yang tepat adalah...",
+   "o": [
+    [
+     "Tepat sekali, karena semua cairan bergerak memenuhi Bernoulli tanpa syarat",
+     "Bernoulli ideal mensyaratkan fluida tanpa gesekan dan dinding kaku."
+    ],
+    [
+     "Tidak tepat, sebab darah mengalir dari tekanan rendah ke tekanan tinggi",
+     "Darah tetap mengalir dari daerah bertekanan tinggi ke tekanan rendah."
+    ],
+    [
+     "Tidak tepat, sebab darah kental dan pembuluhnya elastis",
+     ""
+    ],
+    [
+     "Tepat hanya bila jantung berhenti berdenyut",
+     "Saat jantung berhenti, tidak ada aliran darah untuk dihitung."
+    ]
+   ],
+   "a": "C",
+   "e": "Penerapan fluida S11-04 pada sistem sirkulasi hanya kualitatif: selisih tekanan, aliran, dan hambatan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Sirkulasi pulmonal, sistemik, dan batas Bernoulli",
+   "q": "Pilih semua hal yang membedakan aliran darah manusia dari fluida ideal pada rumus Bernoulli.",
+   "o": [
+    [
+     "Pembuluh bercabang-cabang halus sehingga hambatan gesekan tidak boleh diabaikan.",
+     ""
+    ],
+    [
+     "Darah mengalir tanpa dipengaruhi selisih tekanan jantung.",
+     "Aliran darah tetap digerakkan oleh selisih tekanan dari pompa jantung."
+    ],
+    [
+     "Darah memiliki kekentalan tinggi karena mengandung sel darah dan protein.",
+     ""
+    ],
+    [
+     "Dinding arteri dan vena bersifat elastis serta dapat menyempit atau melebar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kekentalan, kelenturan dinding, dan percabangan pembuluh menyebabkan kehilangan tekanan yang tidak dicakup Bernoulli ideal."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Seorang pelari santai di lapangan desa memiliki HR = 96 denyut/menit dan SV = 75 mL/denyut. Hitung curah jantungnya dalam mL/menit.",
+   "a": {
+    "accepted": [
+     "7200",
+     "7.200",
+     "7200 mL/menit",
+     "7.200 mL/menit"
+    ],
+    "numeric": 7200,
+    "tolerance": 0
+   },
+   "e": "CO = HR × SV = 96 × 75 = 7.200 mL/menit (7,2 L/menit)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Curah jantung seorang atlet remaja tercatat 8.400 mL/menit dengan HR = 120 denyut/menit. Berapa isi sekuncupnya (SV) dalam mL/denyut?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 mL",
+     "70 mL/denyut"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "SV = CO / HR = 8.400 / 120 = 70 mL/denyut."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Saat bermain badminton, CO seseorang mencapai 9,6 L/menit dengan SV = 80 mL/denyut. Berapa frekuensi denyut jantungnya (HR) dalam denyut/menit?",
+   "a": {
+    "accepted": [
+     "120",
+     "120 denyut/menit",
+     "120 bpm"
+    ],
+    "numeric": 120,
+    "tolerance": 0
+   },
+   "e": "Ubah CO = 9,6 × 1.000 = 9.600 mL/menit. HR = 9.600 / 80 = 120 denyut/menit."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Jika HR naik dari 72 menjadi 102 denyut/menit sementara SV tetap 60 mL/denyut, berapa kenaikan curah jantungnya dalam L/menit?",
+   "a": {
+    "accepted": [
+     "1,8",
+     "1.8",
+     "1,8 L/menit",
+     "1.8 L/menit"
+    ],
+    "numeric": 1.8,
+    "tolerance": 0.01
+   },
+   "e": "Tambahan HR = 102 − 72 = 30 denyut/menit. Tambahan CO = 30 × 60 = 1.800 mL/menit = 1,8 L/menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Hasil pemeriksaan posyandu menunjukkan denyut jantung Pak Budi 78 denyut/menit dan isi sekuncup 70 mL/denyut. Berapa curah jantungnya?",
+   "o": [
+    [
+     "148 mL/menit",
+     "HR dan SV dijumlahkan, padahal curah jantung adalah hasil kali."
+    ],
+    [
+     "54,6 L/menit",
+     "Pengubahan 5.460 mL/menit ke liter dibagi 100 alih-alih 1.000."
+    ],
+    [
+     "1,11 L/menit",
+     "Nilai HR dibagi SV, bukan dikalikan."
+    ],
+    [
+     "5,46 L/menit",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "CO = 78 × 70 = 5.460 mL/menit = 5,46 L/menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Seorang guru olahraga ingin memperkirakan SV seorang siswa. Jika CO = 6,0 L/menit dan HR = 75 denyut/menit, maka SV adalah...",
+   "o": [
+    [
+     "80 mL/denyut",
+     ""
+    ],
+    [
+     "45 mL/denyut",
+     "6,0 dikalikan 75 lalu dibagi 10, bukan diubah ke mL dan dibagi HR."
+    ],
+    [
+     "12,5 mL/denyut",
+     "HR dibagi CO dalam liter, urutan pembagian terbalik."
+    ],
+    [
+     "8 mL/denyut",
+     "Satuan liter ke mililiter hanya dikalikan 100, bukan 1.000."
+    ]
+   ],
+   "a": "A",
+   "e": "SV = 6.000 / 75 = 80 mL/denyut."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Curah jantung CO = HR × SV",
+   "q": "Saat istirahat HR = 65 denyut/menit dan SV = 80 mL/denyut. Ketika naik tangga HR menjadi 105 denyut/menit dengan SV tetap. Berapa selisih curah jantungnya?",
+   "o": [
+    [
+     "5,2 L/menit",
+     "Itu nilai CO saat istirahat (65 × 80 mL/menit), bukan selisih kenaikannya."
+    ],
+    [
+     "3,2 L/menit",
+     ""
+    ],
+    [
+     "8,4 L/menit",
+     "Itu nilai CO saat naik tangga (105 × 80 mL/menit), belum dikurangi kondisi istirahat."
+    ],
+    [
+     "0,4 L/menit",
+     "Selisih HR 40 dikalikan 10 saja alih-alih 80 mL."
+    ]
+   ],
+   "a": "B",
+   "e": "Selisih CO = (105 − 65) × 80 = 40 × 80 = 3.200 mL/menit = 3,2 L/menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Dua atlet dibandingkan saat latihan: Atlet A (HR 60, SV 95 mL) dan Atlet B (HR 95, SV 60 mL). Kesimpulan mana yang benar?",
+   "o": [
+    [
+     "Atlet B punya curah jantung lebih besar karena denyutnya lebih cepat",
+     "SV Atlet B lebih kecil sehingga hasil kalinya sama persis."
+    ],
+    [
+     "Atlet A punya curah jantung lebih besar karena isi sekuncupnya besar",
+     "HR Atlet A lebih rendah sehingga hasil kalinya sama."
+    ],
+    [
+     "Curah jantung keduanya sama besar, yaitu 5,7 L/menit",
+     ""
+    ],
+    [
+     "Atlet A memompa 3,5 L/menit lebih banyak daripada Atlet B",
+     "Selisih HR dan SV tidak dikurangkan langsung untuk mencari CO."
+    ]
+   ],
+   "a": "C",
+   "e": "CO Atlet A = 60 × 95 = 5.700 mL/menit; CO Atlet B = 95 × 60 = 5.700 mL/menit. Keduanya 5,7 L/menit."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Bila pembuluh darah kecil (arteriol) menuju suatu otot menyempit sementara tekanan dari jantung tetap, apa akibat langsung pada aliran darah di otot itu?",
+   "o": [
+    [
+     "Aliran darah meningkat pesat karena darah dipercepat seperti air di selang ideal",
+     "Pada darah kental dan pembuluh sangat sempit, hambatan gesekan jauh mendominasi."
+    ],
+    [
+     "Darah berhenti berdenyut di ventrikel kiri",
+     "Jantung tetap memompa, hanya distribusi aliran ke otot itu menurun."
+    ],
+    [
+     "Seluruh darah berbalik arah melewati katup ke atrium",
+     "Katup jantung mencegah aliran balik darah."
+    ],
+    [
+     "Hambatan meningkat sehingga aliran darah berkurang",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Menurut konsep kualitatif aliran-tekanan-hambatan, penyempitan pembuluh memperbesar hambatan sehingga menurunkan aliran kecuali selisih tekanan naik."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Data latihan lari Sinta: Istirahat (HR 68, SV 70 mL); Pemanasan (HR 92, SV 75 mL); Lari sedang (HR 130, SV 80 mL). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "CO pemanasan sebesar 6,9 L/menit.",
+     ""
+    ],
+    [
+     "Kenaikan CO dari istirahat ke lari sedang kurang dari 4 L/menit.",
+     "Selisihnya 10,4 − 4,76 = 5,64 L/menit, lebih dari 4 L/menit."
+    ],
+    [
+     "CO istirahat sebesar 4,76 L/menit.",
+     ""
+    ],
+    [
+     "CO lari sedang sebesar 10,4 L/menit.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "CO = HR × SV: 4.760 mL (4,76 L), 6.900 mL (6,9 L), dan 10.400 mL (10,4 L)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Sebuah sumbatan lemak mempersempit sebagian arteri koroner (pembuluh makan otot jantung). Pilih semua akibat yang masuk akal.",
+   "o": [
+    [
+     "Risiko kelelahan atau nyeri dada meningkat saat beraktivitas berat.",
+     ""
+    ],
+    [
+     "Suplai oksigen ke sebagian sel otot jantung bisa berkurang.",
+     ""
+    ],
+    [
+     "Jantung menjadi tidak perlu lagi menerima darah karena sudah penuh berisi darah.",
+     "Dinding otot jantung tebal mendapat oksigen dari arteri koroner, bukan menyerap langsung dari ruang jantung."
+    ],
+    [
+     "Hambatan aliran darah ke otot jantung meningkat.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Penyempitan arteri koroner menaikkan hambatan aliran dan menurunkan pasokan oksigen ke otot jantung."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Klaim iklan berbunyi: \"Minuman ini membuat darah berubah menjadi fluida ideal tanpa kekentalan sehingga tekanan darah langsung mengikuti rumus Bernoulli.\" Evaluasi yang paling tepat adalah...",
+   "o": [
+    [
+     "Tidak ilmiah, karena sel dan protein membuat darah selalu kental",
+     ""
+    ],
+    [
+     "Benar, karena air mineral bisa melarutkan semua sel darah merah",
+     "Jika sel darah merah larut, darah kehilangan fungsi mengangkut oksigen."
+    ],
+    [
+     "Benar, karena pembuluh darah manusia sebenarnya kaku seperti pipa besi",
+     "Dinding arteri bersifat elastis untuk meredam gelombang denyut jantung."
+    ],
+    [
+     "Salah hanya karena tekanan udara luar di Indonesia tinggi",
+     "Penyebab utamanya sifat kental darah dan elastisitas pembuluh, bukan udara luar."
+    ]
+   ],
+   "a": "A",
+   "e": "Darah yang sehat selalu memiliki sel darah dan protein plasma sehingga tidak pernah menjadi fluida ideal tak kental."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Dua siswa memperdebatkan cara menaikkan pasokan darah saat berolahraga. Andi berkata \"hanya HR yang bisa naik\", sedangkan Rani berkata \"HR dan SV sama-sama dapat meningkat\". Penilaian yang paling tepat adalah...",
+   "o": [
+    [
+     "Pendapat Andi benar sebab ukuran jantung membuat SV selalu beku",
+     "Ventrikel dapat mengisi dan mengosongkan lebih penuh saat olahraga."
+    ],
+    [
+     "Pendapat Rani lebih tepat karena HR dan SV sama-sama bisa naik",
+     ""
+    ],
+    [
+     "Keduanya keliru karena CO selalu konstan saat berlari",
+     "CO meningkat besar saat aktivitas fisik agar otot mendapat cukup oksigen."
+    ],
+    [
+     "Pendapat Rani keliru karena kenaikan SV justru menurunkan CO",
+     "CO = HR × SV, sehingga kenaikan SV ikut menaikkan CO."
+    ]
+   ],
+   "a": "B",
+   "e": "Pada olahraga sedang hingga berat, sistem saraf dan aliran balik vena membantu meningkatkan baik HR maupun SV sehingga CO naik tajam."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Rina sedang mencatat jalur darah dari seluruh tubuh sampai kembali ke seluruh tubuh. Mengapa darah harus melalui ventrikel kanan, paru-paru, dan ventrikel kiri secara terpisah? Hubungkan dengan ketebalan dinding ventrikel.",
+   "a": {
+    "model_answer": "Darah dari seluruh tubuh (lewat vena cava ke atrium kanan) miskin O₂ dan tinggi CO₂ sehingga harus dipompa ventrikel kanan lewat arteri pulmonalis ke kapiler paru untuk pertukaran gas. Setelah segar, darah kembali lewat vena pulmonalis ke atrium kiri dan ventrikel kiri. Jarak paru dekat sehingga hambatan kecil (dinding ventrikel kanan tipis), sedangkan sirkulasi sistemik menjangkau seluruh tubuh dengan hambatan besar (dinding ventrikel kiri tebal).",
+    "rubric": [
+     "Menyebut jalur pulmonal (ventrikel kanan, arteri pulmonalis, paru, vena pulmonalis, atrium kiri).",
+     "Menjelaskan fungsi pemisahan agar darah kaya O₂ tidak bercampur dengan darah miskin O₂.",
+     "Membandingkan jarak/hambatan sirkulasi paru dan sistemik.",
+     "Menghubungkan perbedaan hambatan dengan ketebalan dinding ventrikel kiri vs kanan."
+    ]
+   },
+   "e": "Dua pompa terpisah menjaga efisiensi pengiriman oksigen dan menyesuaikan tekanan tiap jalur."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Evaluasi pernyataan: \"Arteri pulmonalis dan vena pulmonalis sebenarnya salah nama karena warna darahnya kebalikan dari pembuluh tubuh lain.\" Jelaskan berdasarkan definisi biologi.",
+   "a": {
+    "model_answer": "Pernyataan tersebut kurang tepat. Penamaan arteri dan vena tidak didasarkan pada kadar oksigen atau warna darah, melainkan arah alirannya terhadap jantung. Arteri selalu membawa darah keluar dari jantung (arteri pulmonalis keluar dari ventrikel kanan ke paru meski miskin O₂), sedangkan vena selalu membawa darah menuju jantung (vena pulmonalis masuk ke atrium kiri dari paru meski kaya O₂).",
+    "rubric": [
+     "Menilai pernyataan sebagai kurang tepat/keliru.",
+     "Menjelaskan definisi arteri (keluar jantung) dan vena (masuk jantung).",
+     "Menyebut isi darah arteri pulmonalis (miskin O₂) dan arahnya.",
+     "Menyebut isi darah vena pulmonalis (kaya O₂) dan arahnya."
+    ]
+   },
+   "e": "Gunakan arah aliran terhadap jantung agar tidak tertukar pada jalur pulmonal."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis data dan perancangan latihan sirkulasi",
+   "q": "Rancang jadwal pemanasan 10 menit bagi tim lari sekolah yang memperhatikan kenaikan bertahap curah jantung CO. Sertakan target ilustrasi HR dan SV pada menit ke-0, ke-5, dan ke-10 serta hitung CO masing-masing.",
+   "a": {
+    "model_answer": "Menit ke-0 (jalan santai awal): HR 70 denyut/menit, SV 70 mL/denyut → CO = 4.900 mL/menit (4,9 L/menit). Menit ke-5 (joging ringan): HR 100 denyut/menit, SV 75 mL/denyut → CO = 7.500 mL/menit (7,5 L/menit). Menit ke-10 (lari pemanasan + peregangan dinamis): HR 125 denyut/menit, SV 80 mL/denyut → CO = 10.000 mL/menit (10,0 L/menit). Pemanasan bertahap menaikkan CO perlahan sehingga suplai O₂ ke otot siap tanpa mengejutkan jantung.",
+    "rubric": [
+     "Menyusun 3 tahap pemanasan bertahap (menit ke-0, ke-5, ke-10).",
+     "Menetapkan target HR dan SV yang masuk akal dan meningkat bertahap.",
+     "Menghitung ketiga nilai CO secara tepat dari CO = HR × SV.",
+     "Menjelaskan manfaat kenaikan CO bertahap bagi kesiapan otot dan jantung."
+    ]
+   },
+   "e": "Kenaikan bertahap memberi waktu sistem sirkulasi menyesuaikan pasokan oksigen otot."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Struktur saluran napas dan mekanisme diafragma",
+   "q": "Alveolus adalah kantong udara mikroskopis di paru-paru tempat berlangsungnya pertukaran gas O₂ dan CO₂ dengan darah kapiler.",
+   "a": "B",
+   "e": "Dinding tipis alveolus menempel erat pada kapiler darah sehingga sangat mendukung difusi gas."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Struktur saluran napas dan mekanisme diafragma",
+   "q": "Saat seseorang mengembuskan napas biasa (ekspirasi), otot diafragma akan...",
+   "o": [
+    [
+     "Kontraksi dan mendatar ke bawah sehingga volume rongga dada membesar",
+     "Itu adalah mekanisme inspirasi (menarik napas)."
+    ],
+    [
+     "Berhenti bergerak sama sekali sampai napas berikutnya",
+     "Ekspirasi terjadi karena diafragma relaksasi kembali ke bentuk kubah."
+    ],
+    [
+     "Relaksasi dan melengkung ke atas sehingga volume rongga dada mengecil",
+     ""
+    ],
+    [
+     "Menarik tulang rusuk ke luar dan menaikkan tekanan udara luar",
+     "Tekanan udara luar tidak berubah oleh gerakan diafragma."
+    ]
+   ],
+   "a": "C",
+   "e": "Relaksasi diafragma memperkecil ruang dada sehingga tekanan paru naik melebihi udara luar dan udara keluar."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Struktur saluran napas dan mekanisme diafragma",
+   "q": "Pilih semua pernyataan yang benar mengenai aliran udara selama ventilasi paru.",
+   "o": [
+    [
+     "Udara masuk secara mandiri sebelum rongga dada membesar.",
+     "Selisih tekanan baru terbentuk setelah diafragma dan otot dada memperbesar volume rongga dada."
+    ],
+    [
+     "Udara keluar saat tekanan di dalam paru lebih tinggi daripada udara luar.",
+     ""
+    ],
+    [
+     "Udara masuk saat tekanan di dalam paru lebih rendah daripada udara luar.",
+     ""
+    ],
+    [
+     "Gerak otot diafragma aktif menciptakan selisih tekanan tersebut.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Ventilasi mengikuti prinsip fluida: udara mengalir dari daerah bertekanan tinggi ke tekanan rendah."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Struktur saluran napas dan mekanisme diafragma",
+   "q": "Sebagian besar oksigen di dalam darah diangkut dalam bentuk larut bebas di plasma darah.",
+   "a": "S",
+   "e": "Sekitar 97% sampai 98% oksigen terikat pada hemoglobin dalam sel darah merah; hanya 2% sampai 3% larut bebas di plasma."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Ke mana arah perpindahan O₂ di kapiler jaringan tubuh (misalnya otot betis saat bermain sepak bola)?",
+   "o": [
+    [
+     "Dari sel-sel otot menuju darah kapiler",
+     "Sel otot aktif memakai O₂ sehingga pO₂ di sel lebih rendah daripada di darah arteri."
+    ],
+    [
+     "Tetap di dalam darah karena hemoglobin tidak pernah melepas O₂",
+     "Oksihemoglobin melepaskan O₂ di daerah bertekanan parsial rendah."
+    ],
+    [
+     "Dari alveolus langsung ke otot tanpa lewat darah",
+     "O₂ harus diangkut sistem sirkulasi lewat darah."
+    ],
+    [
+     "Dari darah kapiler menuju sel-sel otot jaringan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Di jaringan aktif, pO₂ sel rendah sehingga O₂ dilepas hemoglobin dan berdifusi keluar dari kapiler ke sel."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Nilai kapasitas vital (KV) sudah termasuk volume udara sisa (volume residu) yang tidak bisa diembuskan keluar dari paru.",
+   "a": "S",
+   "e": "KV hanya menjumlahkan VT + VCI + VCE. Volume residu tetap tertinggal di paru dan tidak termasuk kapasitas vital."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Pengukuran spirometer menunjukkan VT = 460 mL, VCI = 2.400 mL, dan VCE = 940 mL. Hitung kapasitas vital (KV) dalam mL.",
+   "a": {
+    "accepted": [
+     "3800",
+     "3.800",
+     "3800 mL",
+     "3.800 mL"
+    ],
+    "numeric": 3800,
+    "tolerance": 0
+   },
+   "e": "KV = 460 + 2.400 + 940 = 3.800 mL (3,8 L)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Jika kapasitas vital seseorang 4.400 mL, VT = 500 mL, dan VCE = 1.100 mL, berapa volume cadangan inspirasinya (VCI) dalam mL?",
+   "a": {
+    "accepted": [
+     "2800",
+     "2.800",
+     "2800 mL",
+     "2.800 mL"
+    ],
+    "numeric": 2800,
+    "tolerance": 0
+   },
+   "e": "VCI = KV − VT − VCE = 4.400 − 500 − 1.100 = 2.800 mL."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Pada udara pegunungan, pO₂ alveolus tercatat 72 mmHg dan pO₂ darah kapiler paru 40 mmHg. Berapa selisih tekanan parsial (ΔpO₂) pendorong difusi dalam mmHg?",
+   "a": {
+    "accepted": [
+     "32",
+     "32 mmHg"
+    ],
+    "numeric": 32,
+    "tolerance": 0.01
+   },
+   "e": "ΔpO₂ = 72 − 40 = 32 mmHg."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Saat duduk tenang di kelas, seorang siswa bernapas 14 kali per menit dengan volume tidal 450 mL. Hitung volume udara keluar-masuk paru per menit dalam L/menit.",
+   "a": {
+    "accepted": [
+     "6,3",
+     "6.3",
+     "6,3 L/menit",
+     "6.3 L/menit"
+    ],
+    "numeric": 6.3,
+    "tolerance": 0.01
+   },
+   "e": "Ventilasi semenit = 450 × 14 = 6.300 mL/menit = 6,3 L/menit."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Hasil tes spirometri seorang perenang muda: VT = 550 mL, VCI = 3.200 mL, VCE = 1.250 mL. Berapa kapasitas vitalnya dalam liter?",
+   "o": [
+    [
+     "5,0 L",
+     ""
+    ],
+    [
+     "3,75 L",
+     "Volume cadangan ekspirasi belum dijumlahkan (550 + 3.200 = 3.750 mL)."
+    ],
+    [
+     "4,45 L",
+     "Volume tidal belum dijumlahkan (3.200 + 1.250 = 4.450 mL)."
+    ],
+    [
+     "50 L",
+     "Hasil 5.000 mL dibagi 100 saat diubah ke liter, padahal 1 L = 1.000 mL."
+    ]
+   ],
+   "a": "A",
+   "e": "KV = 550 + 3.200 + 1.250 = 5.000 mL = 5,0 L."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Jika tekanan parsial CO₂ di kapiler paru 46 mmHg dan di alveolus 40 mmHg, maka besar selisih dan arah difusi CO₂ adalah...",
+   "o": [
+    [
+     "6 mmHg dari alveolus ke kapiler",
+     "Difusi CO₂ seharusnya dari tekanan tinggi (kapiler) ke rendah (alveolus)."
+    ],
+    [
+     "6 mmHg dari kapiler ke alveolus",
+     ""
+    ],
+    [
+     "86 mmHg dari kapiler ke alveolus",
+     "Kedua tekanan dijumlahkan (46 + 40 = 86), bukan dikurangkan."
+    ],
+    [
+     "46 mmHg dari alveolus ke kapiler",
+     "Nilai kapiler dipakai langsung tanpa mencari selisih dan arahnya terbalik."
+    ]
+   ],
+   "a": "B",
+   "e": "ΔpCO₂ = 46 − 40 = 6 mmHg, bergerak spontan dari kapiler menuju alveolus."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Difusi tekanan parsial dan pengangkutan O₂",
+   "q": "Saat mendaki jalur terjal, frekuensi napas Raka naik dari 14 menjadi 24 napas/menit dengan volume tidal tetap 500 mL. Berapa kenaikan volume udara per menitnya?",
+   "o": [
+    [
+     "7,0 L/menit",
+     "Ini adalah volume udara per menit awal (14 × 500 mL), bukan kenaikannya."
+    ],
+    [
+     "12,0 L/menit",
+     "Ini adalah volume udara per menit akhir (24 × 500 mL), belum dikurangi kondisi awal."
+    ],
+    [
+     "5,0 L/menit",
+     ""
+    ],
+    [
+     "0,5 L/menit",
+     "Selisih 10 dikalikan 50 mL saja alih-alih 500 mL."
+    ]
+   ],
+   "a": "C",
+   "e": "Kenaikan = (24 − 14) × 500 = 10 × 500 = 5.000 mL/menit = 5,0 L/menit."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Dua siswa diukur: Siswa X (tekanan inspirasi 758 mmHg, pO₂ alveolus 64 vs kapiler 40 mmHg, KV 4.200 mL) dan Siswa Y (tekanan inspirasi 760 mmHg, pO₂ alveolus 98 vs kapiler 40 mmHg, KV 3.100 mL). Mana diagnosis latihan yang tepat?",
+   "o": [
+    [
+     "Siswa X gangguan ventilasi; Siswa Y gangguan difusi",
+     "Kedua jenis gangguan tertukar."
+    ],
+    [
+     "Keduanya normal karena KV di atas 3.000 mL",
+     "Syarat difusi dan tekanan inspirasi tidak terpenuhi."
+    ],
+    [
+     "Keduanya mengalami gangguan ventilasi saja",
+     "Siswa X memiliki tekanan inspirasi 758 mmHg yang sudah di bawah 760 mmHg."
+    ],
+    [
+     "Siswa X gangguan difusi; Siswa Y gangguan ventilasi",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Siswa X punya ΔpO₂ = 24 mmHg (< 40 mmHg, gangguan difusi). Siswa Y punya tekanan inspirasi 760 mmHg (tidak turun di bawah udara luar, gangguan ventilasi)."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Udara di dalam kabin pesawat yang kehilangan tekanan memiliki pO₂ sangat rendah. Dampak langsung yang dialami penumpang adalah...",
+   "o": [
+    [
+     "Diafragma langsung mengeras menjadi tulang",
+     "Otot diafragma tidak berubah jaringan karena perubahan tekanan udara."
+    ],
+    [
+     "Oksigen berubah seluruhnya menjadi hemoglobin bebas",
+     "Hemoglobin adalah protein di sel darah merah, bukan hasil ubahan oksigen."
+    ],
+    [
+     "Laju difusi O₂ dari alveolus ke kapiler menurun tajam",
+     ""
+    ],
+    [
+     "Volume tidal otomatis menjadi nol liter meski tetap bernapas",
+     "Jika tetap bernapas, masih ada volume udara masuk walau kadar O₂-nya rendah."
+    ]
+   ],
+   "a": "C",
+   "e": "Penurunan pO₂ udara luar memperkecil gradien tekanan parsial antara alveolus dan kapiler darah."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Mengapa seseorang yang keracunan gas karbon monoksida (CO) dari knalpot kendaraan bermotor di ruang tertutup cepat lemas meski udara masih mengandung O₂?",
+   "o": [
+    [
+     "Gas CO membekukan diafragma sehingga udara tidak bisa keluar",
+     "Gangguan utamanya pada pengangkutan O₂ oleh hemoglobin."
+    ],
+    [
+     "Gas CO memperbesar kapasitas vital melebihi batas tulang rusuk",
+     "Kapasitas vital tidak membesar akibat keracunan CO."
+    ],
+    [
+     "Gas CO membuat plasma darah mengental seperti baja",
+     "CO terutama berikatan kuat dengan hemoglobin membentuk karboksihemoglobin."
+    ],
+    [
+     "Gas CO mengikat hemoglobin jauh lebih kuat daripada O₂",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "CO menyaingi O₂ pada hemoglobin sehingga jaringan kekurangan oksigen meski ventilasi paru tampak masih berjalan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Seorang pekerja pabrik terpapar debu halus bertahun-tahun sehingga sebagian dinding alveolusnya menebal. Pilih semua dampak yang paling mungkin terjadi.",
+   "o": [
+    [
+     "Jarak difusi gas antara alveolus dan kapiler memanjang.",
+     ""
+    ],
+    [
+     "Laju perpindahan O₂ ke darah cenderung menurun.",
+     ""
+    ],
+    [
+     "Cepat merasa sesak saat berjalan menanjak atau bekerja berat.",
+     ""
+    ],
+    [
+     "Kapasitas darah mengikat CO selalu meningkat menjadi 100%.",
+     "Penebalan dinding alveolus memperlambat difusi gas, bukan meningkatkan pengikatan CO."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Difusi gas menjadi lebih lambat jika dinding pemisah alveolus dan kapiler menebal."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Pilih semua pernyataan yang benar mengenai perbedaan antara bernapas di dataran rendah dan puncak gunung tinggi.",
+   "o": [
+    [
+     "Tekanan parsial O₂ udara yang dihirup di puncak gunung lebih kecil.",
+     ""
+    ],
+    [
+     "Gradien tekanan parsial O₂ alveolus-kapiler mengecil di puncak gunung.",
+     ""
+    ],
+    [
+     "Gradien difusi O₂ otomatis membesar di puncak gunung karena udara dingin.",
+     "Suhu dingin tidak menaikkan tekanan parsial oksigen."
+    ],
+    [
+     "Tekanan udara luar di puncak gunung lebih rendah daripada di pantai.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Makin tinggi suatu tempat, makin rendah kerapatan udara dan tekanan parsial O₂."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Dalam suatu uji napas sederhana: peserta A (VT 500, VCI 2.500, VCE 1.000 mL) dan peserta B (VT 400, VCI 2.000, VCE 800 mL). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Selisih kapasitas vital keduanya adalah 800 mL.",
+     ""
+    ],
+    [
+     "Kapasitas vital peserta A sebesar 4.000 mL.",
+     ""
+    ],
+    [
+     "Peserta B memiliki kapasitas vital lebih besar karena angkanya lebih hemat.",
+     "Angka 3.200 mL jelas lebih kecil daripada 4.000 mL."
+    ],
+    [
+     "Kapasitas vital peserta B sebesar 3.200 mL.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "KV A = 500 + 2.500 + 1.000 = 4.000 mL; KV B = 400 + 2.000 + 800 = 3.200 mL; selisih = 800 mL."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Temanmu berkata: \"Kalau kita sering menahan napas, paru-paru kita melatih oksigen supaya mau masuk melawan arah tekanan.\" Penilaian yang paling tepat adalah...",
+   "o": [
+    [
+     "Keliru, difusi gas selalu mengikuti arah dari tekanan parsial tinggi ke rendah",
+     ""
+    ],
+    [
+     "Benar, paru-paru dapat memompa molekul O₂ satu per satu melawan tekanan",
+     "Tidak ada pompa aktif molekul O₂ di dinding alveolus."
+    ],
+    [
+     "Benar, asalkan suhu tubuh di bawah 30 °C",
+     "Suhu di bawah 30 °C justru membahayakan tubuh dan tidak membalik hukum difusi."
+    ],
+    [
+     "Keliru, sebab menahan napas membuat hemoglobin menghilang",
+     "Hemoglobin tetap ada di sel darah merah walau napas ditahan."
+    ]
+   ],
+   "a": "A",
+   "e": "Difusi gas bersifat pasif dan hanya bergerak menuruni gradien tekanan parsial."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Dua cara kerja sama paru dan jantung untuk menjaga pasokan O₂ ke otot selama lari jarak jauh adalah...",
+   "o": [
+    [
+     "Paru menghentikan ekspirasi sementara jantung berhenti berdenyut",
+     "Menghentikan ekspirasi dan denyut jantung akan memutus suplai oksigen."
+    ],
+    [
+     "Paru memperbesar ventilasi dan jantung menaikkan curah jantung",
+     ""
+    ],
+    [
+     "Paru membuang semua hemoglobin agar darah lebih ringan",
+     "Oksigen justru diangkut oleh hemoglobin dalam eritrosit."
+    ],
+    [
+     "Jantung memompa udara langsung ke otot melalui aorta",
+     "Aorta memompa darah beroksigen, bukan udara bebas."
+    ]
+   ],
+   "a": "B",
+   "e": "Kenaikan kebutuhan O₂ dipenuhi lewat koordinasi peningkatan ventilasi paru dan peningkatan curah jantung."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Mengapa seseorang yang bernapas cepat tetapi sangat dangkal (volume tidal kecil) bisa tetap merasa kurang oksigen dibanding bernapas tenang dan dalam? Jelaskan hubungannya dengan saluran napas (trakea/bronkus) dan alveolus.",
+   "a": {
+    "model_answer": "Sebagian udara setiap napas hanya mengisi saluran penghantar (trakea dan bronkus) tempat tidak terjadi pertukaran gas. Jika napas terlalu dangkal (volume tidal sangat kecil), porsi udara segar yang benar-benar mencapai alveolus menjadi sedikit sehingga pembaruan pO₂ di alveolus lambat. Napas yang lebih dalam membawa lebih banyak udara segar ke alveolus untuk mempertahankan gradien difusi O₂.",
+    "rubric": [
+     "Membedakan saluran penghantar (tidak terjadi difusi) dan alveolus (tempat difusi).",
+     "Menjelaskan mengapa napas dangkal menyisakan sedikit udara segar sampai ke alveolus.",
+     "Menghubungkan kurangnya udara segar di alveolus dengan rendahnya selisih tekanan parsial O₂.",
+     "Menyimpulkan alasan napas dalam lebih efektif menukar gas."
+    ]
+   },
+   "e": "Efektivitas pertukaran gas ditentukan udara yang sampai ke alveolus, bukan sekadar cepatnya napas."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Evaluasi klaim iklan suplemen: \"Cukup minum kapsul ini agar oksigen tidak lagi perlu hemoglobin dan langsung meluncur bebas lewat plasma dalam jumlah penuh.\" Jelaskan berdasarkan sifat pengangkutan O₂.",
+   "a": {
+    "model_answer": "Klaim tersebut tidak benar secara biologis. Kelarutan gas oksigen di dalam air plasma sangat rendah sehingga hanya sekitar 2% sampai 3% O₂ yang terangkut bebas di plasma. Mayoritas (97% sampai 98%) harus berikatan dengan hemoglobin dalam sel darah merah agar cukup memenuhi kebutuhan metabolisme organ dan otot. Suplemen minum tidak dapat mengubah sifat fisik kelarutan gas oksigen dalam plasma.",
+    "rubric": [
+     "Menolak klaim iklan secara jelas.",
+     "Menyebut proporsi pengangkutan O₂ oleh hemoglobin (~97–98%) vs plasma (~2–3%).",
+     "Menjelaskan rendahnya kelarutan oksigen dalam cairan plasma.",
+     "Menyimpulkan mengapa hemoglobin tetap mutlak diperlukan."
+    ]
+   },
+   "e": "Hemoglobin menjadi kunci daya angkut oksigen dalam darah manusia."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis skenario ventilasi, difusi, dan volume paru",
+   "q": "Rancang percobaan sekolah sederhana yang aman untuk membandingkan frekuensi napas saat duduk tenang vs setelah naik turun tangga 2 menit, lalu susun hipotesis dan cara mencatat datanya.",
+   "a": {
+    "model_answer": "Alat: jam tangan/stopwatch dan lembar pencatat. Prosedur: (1) Peserta duduk tenang 2 menit, hitung jumlah napas masuk selama 1 menit (misal 15 kali). (2) Lakukan naik turun tangga pelan selama 2 menit. (3) Segera hitung lagi jumlah napas masuk selama 1 menit (misal 26 kali) dan amati kedalaman napas. Hipotesis: frekuensi napas naik setelah aktivitas karena otot memerlukan lebih banyak O₂ dan melepas lebih banyak CO₂. Data dicatat dalam tabel (nama, frekuensi awal, frekuensi akhir, selisih) dan diulang pada 3 peserta sehat.",
+    "rubric": [
+     "Menyebut variabel yang dibandingkan (istirahat vs sesudah aktivitas) dengan alat yang aman.",
+     "Menyusun hipotesis logis terkait kebutuhan O₂/pembuangan CO₂.",
+     "Merinci langkah pengukuran waktu yang sama (misal 1 menit) dan pencatatan tabel.",
+     "Menambahkan syarat keamanan atau pengulangan beberapa peserta agar data lebih andal."
+    ]
+   },
+   "e": "Pengukuran sederhana di sekolah selalu mengontrol waktu ukur yang sama dan memperhatikan keselamatan peserta."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Prinsip homeostasis dan umpan balik negatif",
+   "q": "Homeostasis adalah upaya tubuh menjaga kondisi lingkungan dalamnya tetap stabil dinamis di sekitar rentang normal.",
+   "a": "B",
+   "e": "Contohnya pengaturan suhu tubuh, kadar glukosa darah, dan keseimbangan cairan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Prinsip homeostasis dan umpan balik negatif",
+   "q": "Dalam pengaturan suhu tubuh, bagian yang berfungsi mendeteksi kenaikan suhu kulit atau darah adalah...",
+   "o": [
+    [
+     "Reseptor",
+     ""
+    ],
+    [
+     "Efektor",
+     "Efektor adalah organ pelaksana seperti kelenjar keringat atau otot rangka."
+    ],
+    [
+     "Hormon",
+     "Hormon adalah pembawa pesan kimia di darah, bukan sensor suhu."
+    ],
+    [
+     "Vena cava",
+     "Vena cava adalah pembuluh darah balik menuju atrium kanan."
+    ]
+   ],
+   "a": "A",
+   "e": "Reseptor bertugas mendeteksi penyimpangan suhu dan mengirim laporan ke pusat kendali."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Prinsip homeostasis dan umpan balik negatif",
+   "q": "Pilih semua contoh respons umpan balik negatif yang benar di tubuh manusia.",
+   "o": [
+    [
+     "Saat kurang cairan, ginjal menahan air agar volume cairan kembali aman.",
+     ""
+    ],
+    [
+     "Saat glukosa darah tinggi, hormon insulin membantu menurunkannya.",
+     ""
+    ],
+    [
+     "Saat suhu naik, otot menggigil makin keras agar suhu terus melompat naik.",
+     "Menggigil menghasilkan panas dan hanya aktif saat suhu tubuh turun."
+    ],
+    [
+     "Saat suhu naik, keringat dilepas untuk menurunkan suhu kembali ke normal.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Umpan balik negatif selalu melawan arah perubahan agar kondisi kembali menuju kisaran normal."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Prinsip homeostasis dan umpan balik negatif",
+   "q": "Hormon yang diedarkan lewat pembuluh darah selalu bekerja sama cepatnya dengan impuls listrik pada serabut saraf.",
+   "a": "S",
+   "e": "Sinyal saraf bekerja sangat cepat dan singkat, sedangkan hormon lewat darah lebih lambat tetapi bertahan lebih lama."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Saat seseorang belum makan seharian sehingga glukosa darahnya turun di bawah normal, hormon yang dilepaskan pankreas adalah...",
+   "o": [
+    [
+     "Insulin",
+     "Insulin bekerja menurunkan glukosa darah yang terlalu tinggi."
+    ],
+    [
+     "Glukagon",
+     ""
+    ],
+    [
+     "ADH",
+     "ADH berperan mengatur penyerapan kembali air di ginjal."
+    ],
+    [
+     "Hemoglobin",
+     "Hemoglobin adalah protein pengikat oksigen, bukan hormon pankreas."
+    ]
+   ],
+   "a": "B",
+   "e": "Glukagon memicu pemecahan glikogen menjadi glukosa di hati sehingga glukosa darah naik kembali ke normal."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Pada tubuh yang kekurangan air setelah berkeringat lama, peningkatan hormon ADH menyebabkan urine menjadi lebih banyak dan encer.",
+   "a": "S",
+   "e": "ADH meningkatkan penyerapan kembali air di ginjal sehingga urine justru lebih sedikit dan lebih pekat."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Suhu tubuh Dina saat demam ringan mencapai 38,3 °C. Bila patokan batas atas suhu normal latihan adalah 37,5 °C, berapa °C selisihnya di atas batas atas?",
+   "a": {
+    "accepted": [
+     "0,8",
+     "0.8",
+     "0,8 °C",
+     "0.8 °C"
+    ],
+    "numeric": 0.8,
+    "tolerance": 0.01
+   },
+   "e": "Selisih = 38,3 − 37,5 = 0,8 °C."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Glukosa darah seorang siswa sebelum minum teh manis adalah 86 mg/dL, lalu naik menjadi 152 mg/dL. Berapa mg/dL besar kenaikannya?",
+   "a": {
+    "accepted": [
+     "66",
+     "66 mg/dL"
+    ],
+    "numeric": 66,
+    "tolerance": 0.01
+   },
+   "e": "Kenaikan = 152 − 86 = 66 mg/dL."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Dalam simulasi koordinasi, refleks saraf membutuhkan waktu 0,25 detik, sedangkan respons hormon butuh 20 detik. Berapa kali lebih lama respons hormon tersebut?",
+   "a": {
+    "accepted": [
+     "80",
+     "80 kali",
+     "80x",
+     "80×"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Perbandingan = 20 / 0,25 = 80 kali lebih lama."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Rentang glukosa darah rujukan latihan adalah 70 sampai 110 mg/dL. Bila hasil ukur seorang siswa 54 mg/dL, berapa mg/dL kurangnya dari batas bawah rentang?",
+   "a": {
+    "accepted": [
+     "16",
+     "16 mg/dL"
+    ],
+    "numeric": 16,
+    "tolerance": 0.01
+   },
+   "e": "Kekurangan dari batas bawah = 70 − 54 = 16 mg/dL."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Setelah makan siang, glukosa darah naik dari 84 mg/dL ke 148 mg/dL, lalu turun kembali ke 92 mg/dL setelah insulin bekerja. Berapa besar penurunan yang dilakukan?",
+   "o": [
+    [
+     "64 mg/dL",
+     "Angka 64 adalah kenaikan awal dari 84 ke 148 mg/dL, bukan penurunannya."
+    ],
+    [
+     "8 mg/dL",
+     "Angka 8 adalah selisih akhir terhadap awal (92 − 84), bukan penurunan dari puncak."
+    ],
+    [
+     "56 mg/dL",
+     ""
+    ],
+    [
+     "240 mg/dL",
+     "Nilai puncak dan akhir dijumlahkan (148 + 92), bukan dikurangkan."
+    ]
+   ],
+   "a": "C",
+   "e": "Penurunan dari puncak = 148 − 92 = 56 mg/dL."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Pada percobaan ilustrasi, waktu kerja jalur saraf 0,1 detik sedangkan jalur hormon 45 detik. Berapa kali lebih cepat jalur saraf dibanding jalur hormon?",
+   "o": [
+    [
+     "45 kali lebih cepat",
+     "Angka 45 hanya dibagi 1 alih-alih 0,1 detik."
+    ],
+    [
+     "4,5 kali lebih cepat",
+     "Pembagian meleset dua tempat desimal (45 × 0,1 = 4,5)."
+    ],
+    [
+     "44,9 kali lebih cepat",
+     "Waktu hormon dikurangi waktu saraf (45 − 0,1 = 44,9), bukan dibagi."
+    ],
+    [
+     "450 kali lebih cepat",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Perbandingan kecepatan = 45 / 0,1 = 450 kali lebih cepat."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan jalur saraf vs hormon dan angka koordinasi",
+   "q": "Asupan air harian ideal latihan minimal 1,5 L. Seorang siswa baru minum 0,9 L saat kegiatan pramuka siang. Berapa liter tambahan minimal yang perlu diminum untuk mencapai rujukan?",
+   "o": [
+    [
+     "0,6 L",
+     ""
+    ],
+    [
+     "2,4 L",
+     "Kedua volume dijumlahkan (1,5 + 0,9), padahal dicari kekurangannya."
+    ],
+    [
+     "0,9 L",
+     "Ini jumlah air yang sudah diminum, bukan tambahannya."
+    ],
+    [
+     "0,3 L",
+     "Selisih 0,6 dibagi dua tanpa alasan."
+    ]
+   ],
+   "a": "A",
+   "e": "Tambahan minimal = 1,5 − 0,9 = 0,6 L."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Ketika berada di ruang ber-AC yang sangat dingin, kulit terasa pucat dan tubuh mulai menggigil. Penyebab kulit tampak pucat adalah...",
+   "o": [
+    [
+     "Jumlah sel darah merah berkurang selama tubuh kedinginan",
+     "Jumlah sel darah merah tidak turun dalam hitungan menit. Yang berubah adalah aliran darah ke kulit."
+    ],
+    [
+     "Pembuluh kulit melebar supaya darah lebih cepat mendingin",
+     "Pelebaran membuat kulit memerah dan panas makin cepat lepas. Itu terjadi saat kepanasan."
+    ],
+    [
+     "Pembuluh kulit menyempit untuk mengurangi pelepasan panas",
+     ""
+    ],
+    [
+     "Jantung berhenti mengirim darah ke seluruh anggota gerak",
+     "Aliran ke anggota gerak hanya berkurang di permukaan kulit dan tidak berhenti."
+    ]
+   ],
+   "a": "C",
+   "e": "Vasokonstriksi pembuluh kulit mengurangi aliran darah dekat permukaan sehingga panas tubuh tersimpan di organ inti."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Seseorang melakukan olahraga maraton di siang terik lalu lupa minum air selama dua jam. Kombinasi respons homeostasis yang bekerja bersamaan adalah...",
+   "o": [
+    [
+     "Otot menggigil untuk mendinginkan kulit dan ADH dihentikan",
+     "Menggigil memanaskan tubuh; ADH justru naik saat kurang air."
+    ],
+    [
+     "Pelepasan insulin besar-besaran agar urine menjadi lebih encer",
+     "Insulin mengatur glukosa, bukan kepekatan urine."
+    ],
+    [
+     "Penyempitan pembuluh kulit agar panas terperangkap di dalam",
+     "Menyimpan panas saat tubuh kepanasan berlawanan dengan umpan balik negatif."
+    ],
+    [
+     "Pelebaran pembuluh kulit, berkeringat, dan pelepasan ADH",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tubuh mengatasi panas berlebih dengan keringat dan pelebaran pembuluh kulit, sekaligus menghemat air lewat peningkatan ADH."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Seorang siswa yang tidak sarapan tiba-tiba merasa pusing saat upacara. Setelah diberi segelas air gula, ia membaik. Sebelum minum air gula, hormon mana yang paling mungkin mulai meningkat di darahnya?",
+   "o": [
+    [
+     "Insulin, untuk menyimpan seluruh glukosa yang tersisa di otot",
+     "Jika insulin naik saat glukosa rendah, kadar glukosa justru makin anjlok."
+    ],
+    [
+     "Glukagon, untuk memicu pelepasan glukosa dari cadangan glikogen hati",
+     ""
+    ],
+    [
+     "ADH, untuk mengubah air liur menjadi lemak",
+     "ADH tidak membentuk lemak atau gula darah."
+    ],
+    [
+     "Tidak ada hormon karena glukosa darah diatur tanpa pusat kendali",
+     "Pankreas secara aktif memantau glukosa darah setiap saat."
+    ]
+   ],
+   "a": "B",
+   "e": "Glukosa darah rendah memicu pankreas melepas glukagon sehingga cadangan glikogen dipecah menjadi glukosa."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Data suhu tubuh seorang siswa selama lomba lintas alam: awal 36,8 °C, menit ke-20 menjadi 37,9 °C, menit ke-40 menjadi 37,4 °C (setelah istirahat di tempat teduh dan minum air). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Pada menit ke-20 reseptor dan pusat kendali mengaktifkan pendinginan lewat kulit dan keringat.",
+     ""
+    ],
+    [
+     "Data membuktikan homeostasis gagal total karena suhu pernah berubah 1,1 °C.",
+     "Fluktuasi lalu kembali ke rentang normal justru bukti homeostasis bekerja."
+    ],
+    [
+     "Pada menit ke-40 suhu kembali masuk rentang normal 36,5 sampai 37,5 °C.",
+     ""
+    ],
+    [
+     "Suhu sempat melampaui batas atas normal latihan (37,5 °C).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Suhu naik ke 37,9 °C memicu umpan balik negatif sehingga turun kembali ke 37,4 °C."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Pilih semua pernyataan yang tepat untuk membedakan kerja saraf dan hormon saat kamu terkejut mendengar suara petir dekat rumah.",
+   "o": [
+    [
+     "Jantung berdebar agak lebih lama sesudahnya melibatkan hormon adrenalin.",
+     ""
+    ],
+    [
+     "Hormon adrenalin menghilang total sebelum impuls saraf sempat berjalan.",
+     "Respons saraf selesai jauh lebih cepat daripada efek hormon di darah."
+    ],
+    [
+     "Jalur saraf memakai impuls listrik-kimia lewat serabut saraf.",
+     ""
+    ],
+    [
+     "Respon kaget melompat terjadi sangat cepat melalui jalur saraf.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Kedua sistem saling melengkapi: saraf menangani respons instan, hormon memperpanjang kesiagaan tubuh."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Pilih semua pasangan gangguan dan efektor yang tepat dalam lengkung umpan balik negatif.",
+   "o": [
+    [
+     "Glukosa darah naik → hati dan otot menyimpan glikogen (dipicu insulin).",
+     ""
+    ],
+    [
+     "Suhu tubuh turun → kelenjar keringat mengeluarkan keringat dingin deras.",
+     "Saat kedinginan keringat ditekan dan otot rangka menggigil."
+    ],
+    [
+     "Kekurangan cairan tubuh → ginjal menyerap kembali lebih banyak air (dipicu ADH).",
+     ""
+    ],
+    [
+     "Suhu tubuh naik → kelenjar keringat dan pembuluh kulit.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Efektor harus menghasilkan aksi yang membalik arah gangguan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Pernyataan berikut muncul di media sosial: \"Jika seseorang sudah merasa sangat haus saat olahraga, berarti sistem saraf dan hormonnya sudah rusak.\" Evaluasi yang tepat adalah...",
+   "o": [
+    [
+     "Benar, karena manusia sehat tidak pernah boleh merasa haus",
+     "Rasa haus adalah mekanisme pelindung normal untuk memicu perilaku minum."
+    ],
+    [
+     "Benar, karena ADH bekerja dengan cara mematikan saraf rasa haus",
+     "ADH dan rasa haus bekerja sama mengatasi dehidrasi."
+    ],
+    [
+     "Keliru, rasa haus justru sinyal bahwa homeostasis bekerja",
+     ""
+    ],
+    [
+     "Keliru, sebab kekurangan air hanya memengaruhi paru-paru",
+     "Kekurangan cairan memengaruhi kepekatan darah, ginjal, dan sirkulasi."
+    ]
+   ],
+   "a": "C",
+   "e": "Rasa haus dan produksi ADH aktif bersamaan sebagai bagian umpan balik negatif menjaga cairan tubuh."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Seorang siswa berpendapat: \"Saat kita demam, sebaiknya kita matikan seluruh umpan balik negatif tubuh karena suhu berubah terus.\" Penilaian ilmiah yang paling tepat adalah...",
+   "o": [
+    [
+     "Tidak tepat, sebab tubuh kehilangan kendali atas suhu dan cairan",
+     ""
+    ],
+    [
+     "Tepat sekali, karena tubuh hanya sehat bila seluruh hormon berhenti",
+     "Berhentinya hormon justru mengganggu metabolisme vital."
+    ],
+    [
+     "Tepat khusus saat cuaca hujan di daerah pegunungan",
+     "Di cuaca dingin, umpan balik negatif justru mencegah hipotermia."
+    ],
+    [
+     "Tidak tepat hanya karena demam tidak ada hubungannya dengan suhu",
+     "Demam secara langsung melibatkan perubahan setelan suhu tubuh."
+    ]
+   ],
+   "a": "A",
+   "e": "Umpan balik negatif menjaga kestabilan lingkungan dalam tubuh terhadap gangguan luar maupun dalam."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Jelaskan perbedaan kerja sistem saraf dan sistem hormon saat seorang siswa berlari dikejar anjing lalu beberapa menit kemudian baru tenang kembali. Sertakan perbandingan kecepatan dan lama efeknya.",
+   "a": {
+    "model_answer": "Saat tiba-tiba melihat anjing, reseptor mata melapor melalui jalur saraf cepat (milidetik sampai detik) ke otak sehingga otot kaki langsung bereaksi melompat/berlari. Secara bersamaan atau menyusul, hormon adrenalin dilepas ke aliran darah sehingga denyut jantung dan napas meningkat lebih lama untuk mendukung energi otot. Setelah aman, sinyal saraf langsung mereda cepat, tetapi sisa hormon di darah butuh beberapa menit untuk terurai sehingga debar jantung mereda perlahan.",
+    "rubric": [
+     "Menyebut peran cepat sistem saraf pada reaksi refleks awal.",
+     "Menyebut peran sistem hormon lewat aliran darah (misalnya adrenalin).",
+     "Membandingkan kecepatan kerja (saraf cepat vs hormon lebih lambat).",
+     "Membandingkan lama efek (saraf singkat vs hormon lebih tahan lama)."
+    ]
+   },
+   "e": "Saraf dan hormon bekerja sama mengatur respons cepat sekaligus penyesuaian tahan lama."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Evaluasi klaim: \"Homeostasis yang sempurna artinya angka suhu tubuh selalu beku 37,0 °C, glukosa selalu 90 mg/dL, dan denyut jantung selalu 70 denyut/menit sepanjang hari.\" Beri bukti bahwa klaim itu keliru.",
+   "a": {
+    "model_answer": "Klaim tersebut keliru karena homeostasis bersifat dinamis, bukan kaku/beku. Saat makan siang, glukosa naik di atas 90 mg/dL lalu diturunkan insulin kembali ke kisaran normal (70 sampai 110 mg/dL). Saat berolahraga di lapangan, suhu naik mendekati atau sedikit di atas 37,5 °C lalu diturunkan keringat, dan denyut jantung meningkat untuk memenuhi kebutuhan O₂ otot. Nilai-nilai itu terus bergerak kecil dalam rentang aman berkat umpan balik negatif.",
+    "rubric": [
+     "Menilai klaim sebagai keliru dan menyebut istilah keseimbangan dinamis.",
+     "Memberi contoh perubahan normal glukosa darah setelah makan dan koreksinya.",
+     "Memberi contoh perubahan normal suhu tubuh atau denyut jantung saat beraktivitas.",
+     "Menjelaskan peran umpan balik negatif dalam menjaga rentang aman."
+    ]
+   },
+   "e": "Angka tubuh yang sedikit berubah lalu kembali normal justru menandakan sistem homeostasis sehat."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis kasus homeostasis dan evaluasi sistem koordinasi",
+   "q": "Rancang bagan alur umpan balik negatif untuk kasus seorang pelajar di lapangan upacara yang kepanasan dan lupa membawa botol minum sehingga suhu tubuh mencapai 38,2 °C dan mulai dehidrasi ringan. Pastikan memuat reseptor, pusat kendali, dua efektor, dan hasil akhirnya.",
+   "a": {
+    "model_answer": "Gangguan: suhu naik (38,2 °C) dan cairan tubuh menurun. Reseptor: termoreseptor kulit/otak mendeteksi panas; osmoreseptor mendeteksi darah lebih pekat. Pusat kendali: hipotalamus di otak mengolah kedua sinyal. Efektor 1 (suhu): pembuluh kulit melebar dan kelenjar keringat melepas keringat untuk membuang panas. Efektor 2 (cairan): kelenjar pituitari melepas hormon ADH sehingga ginjal menyerap kembali air (urine lebih sedikit/pekat) dan muncul rasa haus agar siswa minum. Umpan balik negatif: suhu turun kembali ke 36,5–37,5 °C dan cairan tubuh pulih.",
+    "rubric": [
+     "Menyebut gangguan awal (suhu 38,2 °C dan kurang cairan) serta reseptor yang mendeteksi.",
+     "Menyebut pusat kendali (otak/hipotalamus).",
+     "Menentukan dua efektor yang tepat (kulit/keringat untuk suhu dan ginjal/ADH untuk cairan).",
+     "Menjelaskan umpan balik negatif sampai kondisi kembali ke rentang normal."
+    ]
+   },
+   "e": "Bagan yang baik menghubungkan dua gangguan berbeda secara terpadu lewat pusat kendali dan efektor."
+  }
+ ]
+}

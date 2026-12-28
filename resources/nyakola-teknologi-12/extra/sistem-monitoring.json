@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa besaran utama harus dipilih langsung dari risiko?",
+     "p": [
+      "Setiap fasilitas memiliki cara gagal yang berbeda. Lemari vaksin rusak bila suhunya keluar dari rentang aman, sedangkan lampu surya padam bila tegangan baterainya anjlok.",
+      "Jika pengelola hanya memantau angka yang tidak terkait langsung dengan risiko, seperti suhu luar ruangan atau jumlah kunjungan situs, peringatan selalu datang terlambat."
+     ]
+    },
+    {
+     "h": "Mengapa nilai rata-rata sering menyembunyikan lonjakan singkat?",
+     "p": [
+      "Nilai rata-rata membagi jumlah seluruh bacaan dengan banyaknya pengamatan. Satu angka ekstrem tinggi akan teredam ketika dicampur dengan banyak angka normal.",
+      "Pada benda sensitif seperti vaksin atau perangkat server, satu lonjakan singkat sudah cukup menimbulkan kerusakan walau angka rata-rata harian tampak tenang."
+     ]
+    },
+    {
+     "h": "Mengapa sebagian fasilitas butuh ambang atas sekaligus ambang bawah?",
+     "p": [
+      "Air irigasi hanya berbahaya bila terlalu tinggi sehingga ambang atas saja sudah memadai. Sebaliknya, obat dan vaksin rusak baik saat kepanasan maupun saat membeku.",
+      "Memasang ambang bawah dan ambang atas sekaligus menjaga agar bacaan tetap berada di lorong aman dari dua arah."
+     ]
+    },
+    {
+     "h": "Mengapa interval pantau tidak selalu harus secepat mungkin?",
+     "p": [
+      "Pengukuran tiap beberapa detik membuat baterai cepat habis, menambah lalu lintas jaringan, dan memenuhi ruang simpan server.",
+      "Pilih interval pantau yang cukup rapat untuk menangkap perubahan sebelum kerusakan terjadi, tetapi tetap hemat daya dan kuota data."
+     ]
+    },
+    {
+     "h": "Mengapa persentil ke-95 berguna saat menilai waktu layanan?",
+     "p": [
+      "Pada aplikasi sekolah saat hari pembagian rapor, sebagian besar halaman terbuka cepat tetapi sebagian kecil siswa mungkin menunggu sangat lama.",
+      "Persentil ke-95 memperlihatkan batas waktu bagi 5% akses paling lambat sehingga keluhan nyata tetap terbaca meski rata-ratanya terlihat cepat."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Lima bacaan suhu ruang obat (batas aman 15 °C sampai 25 °C) adalah 19 °C, 20 °C, 21 °C, 28 °C, dan 17 °C. Bandingkan rata-rata dan nilai puncaknya terhadap ambang atas 25 °C.",
+     "steps": [
+      "Hitung rata-rata: (19 + 20 + 21 + 28 + 17) / 5 = 105 / 5 = 21 °C (terlihat aman di dalam 15 sampai 25 °C).",
+      "Cari nilai puncak: 28 °C.",
+      "Selisih puncak terhadap ambang atas: 28 °C − 25 °C = 3 °C di atas batas."
+     ],
+     "ans": "Rata-rata 21 °C, puncak 28 °C (melewati ambang atas 3 °C)"
+    },
+    {
+     "q": "Sebuah sensor pintu air memakai interval pantau 8 menit dan waktu tahan alarm 2 menit. Hitung keterlambatan deteksi maksimum jika air meluap tepat setelah paket terakhir dikirim.",
+     "steps": [
+      "Gunakan rumus t_deteksi maks = interval pantau + waktu tahan.",
+      "Substitusi angka: 8 menit + 2 menit = 10 menit.",
+      "Artinya peringatan baru pasti muncul paling lambat 10 menit setelah air mulai meluap."
+     ],
+     "ans": "10 menit"
+    },
+    {
+     "q": "Dalam 1 jam penuh (60 menit), sensor kelembapan gudang beras mengirim paket setiap 5 menit. Berapa jumlah paket yang seharusnya diterima server dalam 1 hari (24 jam)?",
+     "steps": [
+      "Paket per jam: 60 menit / 5 menit = 12 paket.",
+      "Paket per hari: 12 paket/jam × 24 jam = 288 paket.",
+      "Jika dalam sehari hanya masuk 200 paket, berarti ada 88 paket yang hilang atau alat sempat mati."
+     ],
+     "ans": "288 paket per hari"
+    }
+   ],
+   "life": "Pada program rantai dingin vaksin di posyandu dan puskesmas di Indonesia, petugas memantau suhu lemari vaksin dua kali sehari serta memakai pencatat suhu digital agar lonjakan akibat mati listrik atau pintu kurang rapat dapat langsung diketahui sebelum vaksin rusak."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa alarm yang terlalu sering berbunyi justru berbahaya?",
+     "p": [
+      "Ketika bunyi lonceng terdengar puluhan kali sehari karena gangguan kecil, petugas mengalami kelelahan alarm dan mulai menganggap semua peringatan tidak mendesak.",
+      "Akibatnya, saat bahaya nyata benar-benar muncul, respons petugas melambat atau lonceng bahkan sudah terlanjur dimatikan."
+     ]
+    },
+    {
+     "h": "Mengapa pita histeresis memakai dua garis batas terpisah?",
+     "p": [
+      "Jika batas nyala dan batas mati sama persis di 30 °C, angin kipas yang mengayun suhu di antara 29,9 °C dan 30,1 °C akan membuat alarm berkedip mati-nyala terus-menerus.",
+      "Dengan batas nyala 30 °C dan batas mati 27 °C, alarm baru berhenti setelah ruangan benar-benar mendingin melewati pita sebesar 3 °C."
+     ]
+    },
+    {
+     "h": "Mengapa waktu tahan membantu menyaring riak sesaat?",
+     "p": [
+      "Gangguan listrik sesaat atau pintu yang dibuka cepat untuk mengambil barang sering menghasilkan lonjakan kurang dari satu menit yang bukan tanda kerusakan.",
+      "Waktu tahan mewajibkan sinyal bertahan melewati ambang selama durasi minimal, sehingga riak sesaat tidak memicu panggilan darurat."
+     ]
+    },
+    {
+     "h": "Mengapa ketepatan alarm harus dibaca bersama alarm terlewat?",
+     "p": [
+      "Sebuah sistem bisa saja memiliki ketepatan alarm 100% hanya karena ambangnya dinaikkan terlalu ekstrem, padahal banyak bahaya nyata justru lolos tanpa bunyi.",
+      "Evaluasi yang jujur selalu memeriksa TP, FP, dan FN sekaligus agar sistem tetap peka namun tidak cerewet."
+     ]
+    },
+    {
+     "h": "Mengapa uptime menjadi ukuran penting bagi layanan desa?",
+     "p": [
+      "Layanan seperti papan pengumuman jadwal kapal, pintu air otomatis, atau server nilai rapor harus siap dipakai kapan saja saat dibutuhkan warga.",
+      "Uptime 99% dalam 1.000 jam berarti layanan hanya terganggu 10 jam, sedangkan uptime 90% berarti terganggu 100 jam."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Selama dua bulan, alarm kebocoran tandon berbunyi 40 kali: 30 kali memang ada kebocoran (TP = 30) dan 10 kali karena riak angin (FP = 10). Berapa ketepatan alarmnya?",
+     "steps": [
+      "Total bunyi alarm: TP + FP = 30 + 10 = 40 kali.",
+      "Hitung ketepatan alarm: 30 / 40 × 100% = 75%.",
+      "Masih ada 25% alarm palsu yang dapat ditekan dengan menambah waktu tahan atau merapikan posisi pelampung."
+     ],
+     "ans": "75%"
+    },
+    {
+     "q": "Sebuah pintu air otomatis dipantau selama 800 jam dan tercatat mengalami gangguan sensor selama 24 jam. Hitung uptime pintu air tersebut.",
+     "steps": [
+      "Waktu operasi normal: 800 jam − 24 jam = 776 jam.",
+      "Hitung uptime: 776 / 800 × 100% = 97%.",
+      "Persentase waktu gangguan adalah 24 / 800 × 100% = 3%."
+     ],
+     "ans": "97%"
+    },
+    {
+     "q": "Pendingin ruang arsip memiliki batas nyala 28 °C dan lebar pita histeresis 3,5 °C. Di suhu berapakah alarm baru boleh mati setelah menyala?",
+     "steps": [
+      "Untuk ambang atas, batas mati = batas nyala − lebar pita.",
+      "Substitusi angka: 28 °C − 3,5 °C = 24,5 °C.",
+      "Selama suhu masih berada di antara 24,5 °C dan 28 °C, alarm yang sudah aktif tetap menyala."
+     ],
+     "ans": "24,5 °C"
+    }
+   ],
+   "life": "Pada sistem peringatan dini pintu air desa dan pos pemantau sungai di Indonesia, riak gelombang akibat perahu lewat atau ranting menyangkut tidak boleh langsung membunyikan sirine banjir. Waktu tahan beberapa menit dan batas mati lebih rendah memastikan sirine hanya berbunyi saat permukaan air benar-benar naik."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa panel pantau tidak boleh menaruh semua kartu dengan ukuran sama?",
+     "p": [
+      "Mata manusia memiliki batas fokus saat melihat puluhan angka sekaligus dalam tekanan darurat.",
+      "Hierarki visual yang menempatkan kondisi kritis di atas dan meringkas kondisi normal membantu petugas menemukan masalah dalam hitungan detik."
+     ]
+    },
+    {
+     "h": "Mengapa data basi harus dibedakan tegas dari status normal?",
+     "p": [
+      "Tampilan angka lama yang masih hijau menciptakan rasa aman semu seolah ruangan baik-baik saja padahal kabel sensor sudah terputus.",
+      "Menandai umur data yang melewati 2 kali interval pantau mengingatkan petugas untuk memeriksa jaringan maupun kondisi lapangan secara langsung."
+     ]
+    },
+    {
+     "h": "Mengapa laju perubahan penting ditampilkan di samping angka saat ini?",
+     "p": [
+      "Dua tangki dengan ketinggian air sama-sama 2,0 m memiliki risiko sangat berbeda bila tangki pertama stabil sedangkan tangki kedua naik cepat.",
+      "Mengetahui laju perubahan memungkinkan petugas memperkirakan sisa waktu sebelum ambang berbahaya terlampaui."
+     ]
+    },
+    {
+     "h": "Mengapa warna tidak boleh menjadi satu-satunya penanda status?",
+     "p": [
+      "Sebagian pengguna kesulitan membedakan warna merah dan hijau, atau layar di ruangan terang membuat kontras warna memudar.",
+      "Selalu pasangkan warna dengan label teks tegas seperti KRITIS, DATA BASI, atau NORMAL agar keputusan tetap tepat."
+     ]
+    },
+    {
+     "h": "Mengapa rancangan monitoring harus menyeimbangkan beban jaringan?",
+     "p": [
+      "Memasang interval sangat rapat pada puluhan sensor di wilayah bersinyal terbatas akan menghabiskan kuota dan membuat paket saling bertumbukan.",
+      "Batas pesan harian, latensi maksimum, pita histeresis, dan batas data basi saling terhubung sebagai satu kesatuan rancangan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tinggi air embung saat ini 3,1 m dengan tanggul 3,9 m. Bila tren waktu menunjukkan kenaikan 0,04 m setiap menit, berapa menit tersisa sebelum air menyentuh puncak tanggul?",
+     "steps": [
+      "Sisa jarak ke puncak tanggul: 3,9 m − 3,1 m = 0,8 m.",
+      "Perkiraan waktu: 0,8 m / 0,04 m/menit = 20 menit.",
+      "Peringatan dini harus sudah memicu kesiapan petugas jauh sebelum menit ke-20."
+     ],
+     "ans": "20 menit"
+    },
+    {
+     "q": "Dua titik sensor dinilai dengan rumus latihan Prioritas = Keparahan × Kesegaran × Kecepatan. Titik M punya skor (3, 1, 2) dan Titik N punya skor (2, 2, 2). Mana yang harus diletakkan lebih atas?",
+     "steps": [
+      "Hitung skor Titik M: 3 × 1 × 2 = 6.",
+      "Hitung skor Titik N: 2 × 2 × 2 = 8.",
+      "Karena 8 lebih besar daripada 6, Titik N ditempatkan lebih atas untuk segera diperiksa."
+     ],
+     "ans": "Titik N (skor 8 berbanding 6)"
+    },
+    {
+     "q": "Sebuah ruang kendali menetapkan batas maksimal 480 pesan per hari per sensor (1 hari sama dengan 1.440 menit). Berapa interval pantau bulat paling rapat yang masih aman?",
+     "steps": [
+      "Hitung interval minimal: 1.440 menit / 480 pesan = 3 menit per pesan.",
+      "Bila memakai interval 2 menit, beban menjadi 1.440 / 2 = 720 pesan per hari (melebihi batas).",
+      "Jadi interval pantau paling rapat yang memenuhi batas adalah 3 menit."
+     ],
+     "ans": "3 menit"
+    }
+   ],
+   "life": "Pada ruang kendali pemantauan cuaca, bendungan, dan jaringan listrik daerah di Indonesia, petugas tidak membaca ratusan tabel mentah satu per satu. Panel utama selalu mengangkat lokasi siaga tinggi, indikator stasiun yang terputus sinyalnya, dan grafik arah tren agar keputusan evakuasi atau perbaikan berjalan cepat."
+  }
+ ]
+}

@@ -1,0 +1,1664 @@
+{
+ "module": "S11-06",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kelvin dan tekanan mutlak",
+   "q": "Selisih suhu 1 °C sama dengan 1 K dan suhu 0 °C sama dengan tepat 273 K tanpa pembulatan.",
+   "a": "S",
+   "e": "Selisih satu derajat Celsius memang sama dengan satu kelvin. Namun, 0 °C tepat sama dengan 273,15 K. Nilai 273 K adalah pembulatan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kelvin dan tekanan mutlak",
+   "q": "Jarum alat ukur tekanan pada sebuah tangki udara menunjuk angka 0 kPa. Apa artinya terhadap tekanan di dalam tangki?",
+   "o": [
+    [
+     "Tekanan di dalam tangki sama dengan tekanan udara luar (sekitar 100 kPa)",
+     ""
+    ],
+    [
+     "Di dalam tangki sudah benar-benar hampa udara tanpa satu pun molekul",
+     "Hampa sempurna berarti tekanan mutlak 0 kPa, bukan bacaan alat ukur 0 kPa."
+    ],
+    [
+     "Tangki pasti bocor besar sehingga tidak ada udara sama sekali",
+     "Tangki terbuka tetap terisi udara pada tekanan udara luar 100 kPa."
+    ],
+    [
+     "Suhu udara di dalam tangki pasti tepat 0 °C",
+     "Alat ukur tekanan tidak menunjukkan suhu udara."
+    ]
+   ],
+   "a": "A",
+   "e": "Alat ukur biasa mengukur kelebihan tekanan terhadap udara luar. Angka 0 berarti p mutlak = 0 + 100 = 100 kPa."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kelvin dan tekanan mutlak",
+   "q": "Suhu gas nitrogen di laboratorium tercatat 47 °C. Nyatakan suhu tersebut dalam skala kelvin (pakai 0 °C = 273 K).",
+   "a": {
+    "accepted": [
+     "320",
+     "320 K"
+    ],
+    "numeric": 320,
+    "tolerance": 0.01
+   },
+   "e": "T(K) = 47 + 273 = 320 K."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kelvin dan tekanan mutlak",
+   "q": "Alat ukur pada tabung uji menunjuk 260 kPa di atas tekanan udara luar 100 kPa. Berapa tekanan mutlak gas di dalamnya?",
+   "o": [
+    [
+     "160 kPa",
+     "Tekanan udara luar 100 kPa dikurangkan dari 260 kPa, bukan ditambahkan."
+    ],
+    [
+     "360 kPa",
+     ""
+    ],
+    [
+     "260 kPa",
+     "Bacaan alat ukur langsung dianggap tekanan mutlak tanpa menambah 100 kPa."
+    ],
+    [
+     "520 kPa",
+     "Bacaan alat ukur digandakan dua kali tanpa dasar."
+    ]
+   ],
+   "a": "B",
+   "e": "p mutlak = p alat + p udara luar = 260 + 100 = 360 kPa."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kelvin dan tekanan mutlak",
+   "q": "Tiga tabung udara dicatat (tekanan udara luar 100 kPa): A (100 kPa alat, 27 °C), B (200 kPa mutlak, 300 K), C (200 kPa alat, 327 K). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Tekanan mutlak tabung C adalah 300 kPa.",
+     ""
+    ],
+    [
+     "Tabung A bertekanan lebih rendah daripada B karena 100 lebih kecil daripada 200.",
+     "Angka 100 adalah bacaan alat ukur; setelah ditambah 100 kPa hasilnya tepat 200 kPa."
+    ],
+    [
+     "Tabung B lebih panas daripada C karena 300 lebih besar daripada 54 °C.",
+     "Skala berbeda tidak boleh dibandingkan langsung; 54 °C setara dengan 327 K yang lebih panas daripada 300 K."
+    ],
+    [
+     "Tekanan mutlak tabung A dan B sama, yaitu 200 kPa.",
+     ""
+    ],
+    [
+     "Suhu tabung A dan B sama, yaitu 300 K.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Konversikan dulu semua ke tekanan mutlak dan kelvin: A (200 kPa, 300 K), B (200 kPa, 300 K), C (300 kPa, 327 K atau 54 °C)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Persamaan gas",
+   "q": "Jika jumlah gas di dalam wadah tertutup tidak berubah, besaran manakah yang tetap konstan pada model gas ideal?",
+   "o": [
+    [
+     "Nilai p + V + T dengan p bacaan alat ukur",
+     "Persamaan gas menghubungkan p, V, dan T lewat perkalian dan pembagian, bukan penjumlahan."
+    ],
+    [
+     "Nilai pT/V dengan suhu dalam skala Celsius",
+     "Posisi T berada di penyebut pada perbandingan pV/T, bukan pembilang."
+    ],
+    [
+     "Nilai pV/T dengan p tekanan mutlak dan T suhu kelvin",
+     ""
+    ],
+    [
+     "Nilai p/V saja tanpa memperhatikan perubahan suhu",
+     "Perbandingan p/V tidak tetap; pada suhu tetap justru hasil kali pV yang tetap."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada jumlah gas tetap, hukum gas ideal gabungan menyatakan p₁V₁/T₁ = p₂V₂/T₂ (p mutlak, T kelvin)."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Persamaan gas",
+   "q": "Gas ideal awalnya bertekanan mutlak 120 kPa, volume 5 L, dan suhu 300 K. Jika volumenya menjadi 3 L pada 360 K tanpa kebocoran, berapa tekanan mutlak akhirnya (kPa)?",
+   "a": {
+    "accepted": [
+     "240",
+     "240 kPa"
+    ],
+    "numeric": 240,
+    "tolerance": 0.01
+   },
+   "e": "p₂ = p₁ × (V₁/V₂) × (T₂/T₁) = 120 × (5/3) × (360/300) = 240 kPa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Persamaan gas",
+   "q": "Gas ideal 6 L pada tekanan mutlak 150 kPa dan suhu 300 K diubah menjadi tekanan mutlak 300 kPa dan suhu 400 K. Berapa volume akhirnya?",
+   "o": [
+    [
+     "12 L",
+     "Perbandingan tekanan dibalik menjadi 6 × (300/150) tanpa memasukkan faktor suhu."
+    ],
+    [
+     "3 L",
+     "Faktor perubahan suhu 400/300 belum ikut dikalikan (hanya 6 × 150/300)."
+    ],
+    [
+     "2,25 L",
+     "Perbandingan suhu terbalik menjadi 3 × (300/400) sehingga volume terlalu kecil."
+    ],
+    [
+     "4 L",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "V₂ = V₁ × (p₁/p₂) × (T₂/T₁) = 6 × (150/300) × (400/300) = 4 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Persamaan gas",
+   "q": "Seorang siswa menaikkan suhu gas dalam tabung kaku dari 20 °C menjadi 40 °C lalu menyimpulkan tekanan mutlaknya pasti menjadi dua kali lipat. Penilaian mana yang tepat?",
+   "o": [
+    [
+     "Benar, karena angka 40 tepat dua kali lipat dari 20",
+     "Perbandingan hanya sah bila dihitung dalam skala kelvin, bukan Celsius."
+    ],
+    [
+     "Keliru, suhu mutlaknya naik dari 293 K ke 313 K, rasionya 1,07",
+     ""
+    ],
+    [
+     "Keliru, karena tekanan mutlaknya justru turun menjadi separuh",
+     "Kenaikan suhu pada volume tetap menaikkan tekanan, bukan menurunkannya."
+    ],
+    [
+     "Benar, asalkan volume tabung ikut digandakan",
+     "Jika volume digandakan, tekanan justru menjadi lebih kecil lagi."
+    ]
+   ],
+   "a": "B",
+   "e": "T₁ = 293 K dan T₂ = 313 K. Jadi p₂/p₁ = 313/293 ≈ 1,07, jauh dari dua kali lipat."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Persamaan gas",
+   "q": "Dua tabung identik bervolume tetap diisi gas ideal pada tekanan awal yang sama. Siswa A memanaskan tabungnya dari 300 K menjadi 450 K. Siswa B memanaskan tabungnya dari 27 °C menjadi 177 °C. Apakah faktor kenaikan tekanan mutlak kedua tabung sama? Buktikan dengan perhitungan.",
+   "a": {
+    "model_answer": "Ya, sama. Suhu siswa B dalam kelvin adalah T₁ = 27 + 273 = 300 K dan T₂ = 177 + 273 = 450 K. Faktor kenaikan suhu keduanya sama persis: 450/300 = 1,5. Karena volume dan jumlah gas tetap, tekanan mutlak kedua tabung sama-sama naik menjadi 1,5 kali semula.",
+    "rubric": [
+     "Mengubah suhu siswa B dari Celsius menjadi kelvin (300 K dan 450 K).",
+     "Menghitung perbandingan suhu mutlak T₂/T₁ = 1,5 untuk kedua tabung.",
+     "Menghubungkan perbandingan suhu dengan perbandingan tekanan mutlak pada volume tetap.",
+     "Menyimpulkan bahwa faktor kenaikan tekanan mutlak keduanya sama besar."
+    ]
+   },
+   "e": "Perubahan suhu 27 °C ke 177 °C identik dengan 300 K ke 450 K, sehingga perbandingan p₂/p₁ sama."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Proses dengan satu besaran tetap",
+   "q": "Bila gas ideal dimampatkan pada suhu tetap tanpa kebocoran, tekanan mutlaknya bertambah berbanding terbalik dengan volume.",
+   "a": "B",
+   "e": "Pada suhu dan jumlah gas tetap, pV = konstan sehingga memperkecil volume memperbesar tekanan mutlak."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Proses dengan satu besaran tetap",
+   "q": "Pada tekanan tetap, 4 L udara bersuhu 300 K dipanaskan hingga volumenya menjadi 6 L. Berapa suhu akhirnya dalam skala kelvin?",
+   "a": {
+    "accepted": [
+     "450",
+     "450 K"
+    ],
+    "numeric": 450,
+    "tolerance": 0.01
+   },
+   "e": "V₁/T₁ = V₂/T₂ → T₂ = 300 × (6/4) = 450 K."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Proses dengan satu besaran tetap",
+   "q": "Gas dalam pompa bertekanan mutlak 180 kPa dan volume 10 L dimampatkan pada suhu tetap hingga volumenya menjadi 6 L. Berapa tekanan mutlak barunya?",
+   "o": [
+    [
+     "108 kPa",
+     "Perbandingan volume terbalik menjadi 180 × (6/10) sehingga tekanan malah turun."
+    ],
+    [
+     "300 kPa",
+     ""
+    ],
+    [
+     "184 kPa",
+     "Selisih volume 4 L ditambahkan begitu saja ke 180 kPa."
+    ],
+    [
+     "270 kPa",
+     "Tekanan hanya dikalikan 1,5, padahal perbandingan volume 10/6 adalah 1,67."
+    ]
+   ],
+   "a": "B",
+   "e": "p₂ = p₁ × (V₁/V₂) = 180 × (10/6) = 300 kPa."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Proses dengan satu besaran tetap",
+   "q": "Sebanyak 8 L gas ideal dipanaskan perlahan pada tekanan tetap dari 280 K menjadi 420 K tanpa kebocoran. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Volume gas tetap 8 L karena tekanannya dijaga tetap.",
+     "Justru pada tekanan tetap, volume wajib membesar sebanding dengan kenaikan suhu mutlak."
+    ],
+    [
+     "Volume gas menyusut menjadi 5,3 L akibat pemanasan.",
+     "Perbandingan 8 × 280/420 terbalik; pemanasan pada tekanan tetap memuaikan gas."
+    ],
+    [
+     "Perbandingan suhu akhir terhadap suhu awal adalah 1,5.",
+     ""
+    ],
+    [
+     "Volume akhir gas menjadi 12 L.",
+     ""
+    ],
+    [
+     "Rasio V/T tetap sama, yaitu 8/280 L/K.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Pada tekanan tetap, V₂ = 8 × (420/280) = 8 × 1,5 = 12 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Proses dengan satu besaran tetap",
+   "q": "Sebuah wadah kaca tertutup rapat dirancang menahan tekanan mutlak paling tinggi 450 kPa. Awalnya gas di dalamnya 300 kPa mutlak pada 27 °C. Jika wadah dipanaskan hingga 177 °C, apa penilaianmu?",
+   "o": [
+    [
+     "Sangat aman, karena tekanannya hanya naik menjadi 350 kPa",
+     "Tekanan dihitung dengan perbandingan yang tidak tepat; rasio 450/300 memberi 450 kPa."
+    ],
+    [
+     "Sangat aman, karena 450 kPa lebih kecil daripada batas 450 kPa",
+     "Nilai yang tepat menyentuh batas maksimal tidak memiliki margin keamanan."
+    ],
+    [
+     "Tidak mungkin naik karena kaca tidak menghantarkan panas",
+     "Pemanasan tetap menaikkan suhu dan tekanan gas di dalam wadah tertutup."
+    ],
+    [
+     "Berisiko, karena tekanannya tepat mencapai batas 450 kPa",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "T₁ = 300 K, T₂ = 450 K. p₂ = 300 × (450/300) = 450 kPa mutlak. Tepat di batas maksimum berarti tidak aman bila suhu sedikit berlebih."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Data tabung dan kebocoran",
+   "q": "Dari catatan tekanan mutlak, volume, dan suhu kelvin suatu tabung gas pada dua waktu berbeda, tanda apakah yang paling pasti menunjukkan adanya kebocoran?",
+   "o": [
+    [
+     "Nilai tekanan mutlak akhir lebih kecil daripada awal meskipun suhunya turun",
+     "Tekanan bisa turun semata-mata karena pendinginan atau volume yang membesar."
+    ],
+    [
+     "Nilai bacaan alat ukur tidak berubah dari waktu awal",
+     "Jika suhu naik sementara alat ukur tetap, justru ada gas yang keluar."
+    ],
+    [
+     "Nilai pV/T akhir lebih kecil daripada nilai pV/T awal",
+     ""
+    ],
+    [
+     "Nilai suhu akhir dalam kelvin lebih besar daripada awal",
+     "Suhu hanya memengaruhi gerak partikel, bukan jumlah gasnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena pV/T sebanding dengan jumlah partikel gas, penurunan pV/T menandakan sebagian gas keluar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Data tabung dan kebocoran",
+   "q": "Tabung kaku bervolume tetap 8 L berisi gas bertekanan mutlak 250 kPa pada 300 K. Kemudian tekanan mutlaknya turun menjadi 200 kPa pada suhu yang sama 300 K. Berapa persen jumlah gas yang tersisa?",
+   "a": {
+    "accepted": [
+     "80",
+     "80%"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "Pada V dan T tetap, n₂/n₁ = p₂/p₁ = 200/250 = 0,8 = 80%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Data tabung dan kebocoran",
+   "q": "Catatan tabung uji udara (udara luar 100 kPa): awal 150 kPa alat, 4 L, 27 °C; akhir 100 kPa alat, 5 L, 27 °C. Berapa rasio jumlah gas akhir terhadap awal (n₂/n₁)?",
+   "o": [
+    [
+     "1,00 (jumlah gas tetap)",
+     ""
+    ],
+    [
+     "0,83 (ada gas keluar)",
+     "Tekanan belum diubah ke mutlak: (100 × 5) / (150 × 4) = 0,83."
+    ],
+    [
+     "0,67 (ada gas keluar)",
+     "Hanya bacaan alat ukur yang dibandingkan: 100 / 150 = 0,67."
+    ],
+    [
+     "1,25 (ada gas ditambahkan)",
+     "Hanya perubahan volume yang dibandingkan: 5 / 4 = 1,25."
+    ]
+   ],
+   "a": "A",
+   "e": "p₁ = 250 kPa, p₂ = 200 kPa, suhu tetap 300 K. n₂/n₁ = (200 × 5) / (250 × 4) = 1.000/1.000 = 1,00."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Data tabung dan kebocoran",
+   "q": "Data tabung uji (udara luar 100 kPa): awal 300 kPa alat, 3 L, 27 °C; akhir 300 kPa alat, 3 L, 127 °C. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Rasio jumlah gas akhir terhadap awal 0,75 sehingga 25% gas telah keluar.",
+     ""
+    ],
+    [
+     "Jumlah gas pasti tetap karena bacaan alat ukur dan volumenya tidak berubah.",
+     "Suhu naik dari 300 K ke 400 K; tanpa kebocoran tekanan mutlak seharusnya naik."
+    ],
+    [
+     "Tekanan mutlak awal maupun akhir sama, yaitu 400 kPa.",
+     ""
+    ],
+    [
+     "Ada gas yang ditambahkan karena suhunya naik 100 °C.",
+     "Kenaikan suhu tanpa kenaikan tekanan justru menandakan gas berkurang."
+    ],
+    [
+     "Nilai pV/T turun dari 4,0 menjadi 3,0 kPa·L/K.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Awal: 400 × 3 / 300 = 4,0. Akhir: 400 × 3 / 400 = 3,0. Rasio = 3/4 = 0,75 (25% keluar)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Data tabung dan kebocoran",
+   "q": "Pada tekanan udara luar tetap 100 kPa, tekanan ukur gas ideal di tabung kaku naik dari 120 kPa menjadi 180 kPa. Jika suhu mutlak tetap, jumlah mol gas bertambah.",
+   "a": "B",
+   "e": "Tekanan mutlak naik dari 120 + 100 = 220 kPa menjadi 180 + 100 = 280 kPa. Pada volume dan suhu tetap, n = pV/(RT) bertambah sebanding dengan tekanan mutlak."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Data tabung dan kebocoran",
+   "q": "Teknisi melihat catatan tabung: awal 200 kPa mutlak, 10 L, 300 K; akhir 240 kPa mutlak, 10 L, 360 K. Ia menyimpulkan \"pasti ada gas masuk karena tekanan naik 40 kPa\". Penilaian yang tepat?",
+   "o": [
+    [
+     "Benar, karena kenaikan 40 kPa berarti tekanan mutlak naik 20%",
+     "Suhu mutlak juga naik 20% (300 K ke 360 K) sehingga tepat mengimbangi kenaikan tekanan."
+    ],
+    [
+     "Keliru, tabung justru mengalami kebocoran sebesar 20%",
+     "Nilai pV/T tidak turun, melainkan tetap 6,67 kPa·L/K."
+    ],
+    [
+     "Keliru, rasio pV/T awal dan akhir sama-sama 6,67 sehingga jumlah gas tetap",
+     ""
+    ],
+    [
+     "Tidak bisa dinilai tanpa mengetahui jenis gas di dalam tabung",
+     "Perbandingan pV/T berlaku umum untuk gas ideal tanpa bergantung pada jenis gasnya."
+    ]
+   ],
+   "a": "C",
+   "e": "Awal: 200 × 10 / 300 = 6,67. Akhir: 240 × 10 / 360 = 6,67. Jumlah gas tetap; kenaikan tekanan hanya akibat suhu naik."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai klaim atau merancang uji bocor",
+   "q": "Mengapa memeriksa kebocoran tabung dengan hanya membaca alat ukur tekanan pada pagi dan siang hari bisa menyesatkan? Pilih semua alasan yang tepat.",
+   "o": [
+    [
+     "Suhu siang yang lebih tinggi dapat menaikkan tekanan meskipun sebagian gas sudah keluar.",
+     ""
+    ],
+    [
+     "Karena bacaan alat ukur selalu otomatis berkurang setiap 12 jam.",
+     "Alat ukur yang baik tidak berkurang otomatis tanpa sebab fisik."
+    ],
+    [
+     "Alat ukur tidak menunjukkan tekanan mutlak karena belum ditambah tekanan udara luar.",
+     ""
+    ],
+    [
+     "Perubahan volume wadah (jika dindingnya lentur) ikut mengubah tekanan tanpa mengubah jumlah gas.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Penilaian kebocoran memerlukan perbandingan ketiga besaran (p mutlak, V, dan T kelvin), bukan bacaan tekanan saja."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai klaim atau merancang uji bocor",
+   "q": "Seorang pengendara mengukur tekanan ban memakai alat ukur pada pagi hari (27 °C) dan terbaca 200 kPa (udara luar 100 kPa). Siang hari setelah berkendara (suhu udara ban 87 °C), alat menunjuk 250 kPa dengan volume ban dianggap tetap. Penjaga bengkel berkata \"ban tidak mungkin bocor karena tekanannya malah naik 50 kPa\". Nilailah pernyataan itu dengan perhitungan.",
+   "a": {
+    "model_answer": "Pernyataan penjaga bengkel keliru. Pagi hari: p₁ = 200 + 100 = 300 kPa mutlak dan T₁ = 300 K. Siang hari: T₂ = 87 + 273 = 360 K. Jika tidak ada kebocoran pada volume tetap, tekanan mutlak seharusnya p₂ = 300 × (360/300) = 360 kPa, sehingga alat ukur seharusnya menunjuk 260 kPa. Karena hanya terbaca 250 kPa (350 kPa mutlak), rasio jumlah gas n₂/n₁ = 350/360 ≈ 0,972. Artinya ada kebocoran kecil sekitar 2,8% gas yang keluar.",
+    "rubric": [
+     "Mengubah kedua tekanan menjadi tekanan mutlak dan kedua suhu menjadi kelvin.",
+     "Menghitung tekanan yang seharusnya terjadi tanpa kebocoran (360 kPa mutlak atau 260 kPa alat).",
+     "Membandingkan tekanan aktual (350 kPa mutlak) atau rasio pV/T dengan kondisi tanpa bocor.",
+     "Menolak alasan penjaga bengkel dan menyimpulkan ada kebocoran kecil sekitar 2,8%."
+    ]
+   },
+   "e": "Tekanan naik di alat ukur tidak menjamin ban bebas bocor bila suhunya ikut naik cukup tinggi."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai klaim atau merancang uji bocor",
+   "q": "Rancang satu prosedur uji kebocoran yang akurat untuk tabung uji udara bervolume tetap tanpa menimbang tabung, menggunakan alat ukur tekanan dan termometer. Cantumkan dua contoh data ukur (awal dan akhir), cara menghitung pembandingnya, serta aturan keputusan kapan tabung dinyatakan bocor.",
+   "a": {
+    "model_answer": "Langkah: (1) Catat tekanan alat ukur p₁ dan suhu T₁ pada kondisi awal. (2) Diamkan tabung lalu catat p₂ dan T₂ pada kondisi akhir serta catat tekanan udara luar (100 kPa). (3) Ubah keduanya ke tekanan mutlak (p + 100 kPa) dan suhu kelvin (T + 273). (4) Karena volume tetap, hitung rasio (p₂/T₂) ÷ (p₁/T₁). Contoh: awal alat 200 kPa pada 27 °C (p₁ = 300 kPa, T₁ = 300 K, rasio 1,00); akhir alat 190 kPa pada 37 °C (p₂ = 290 kPa, T₂ = 310 K, rasio 0,935). Aturan keputusan: jika rasio turun di bawah ambang ketelitian alat (misalnya di bawah 0,98), tabung dinyatakan bocor; jika berada di sekitar 1,00, jumlah gas tetap.",
+    "rubric": [
+     "Menentukan alat, besaran yang diukur (p alat dan suhu), serta pengubahan ke mutlak dan kelvin.",
+     "Menuliskan rumus pembanding (p₂/T₂) ÷ (p₁/T₁) dengan alasan volume tetap.",
+     "Memberikan satu pasang contoh bacaan awal dan akhir yang dihitung benar.",
+     "Menetapkan ambang keputusan jelas untuk menyatakan bocor atau tetap."
+    ]
+   },
+   "e": "Prosedur yang baik mengendalikan pengaruh suhu dan memakai besaran mutlak agar kesimpulannya sah."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tanda kalor dan kerja",
+   "q": "Dalam kesepakatan tanda ΔU = Q − W, gas yang melepas kalor ke lingkungan memiliki nilai Q negatif.",
+   "a": "B",
+   "e": "Q bernilai positif saat gas menerima kalor dan negatif saat gas melepas kalor."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tanda kalor dan kerja",
+   "q": "Ketika piston dari luar mendorong masuk dan memampatkan gas, bagaimana tanda kerja W dalam kesepakatan ΔU = Q − W?",
+   "o": [
+    [
+     "Negatif, karena volume gas mengecil dan gas dikenai kerja",
+     ""
+    ],
+    [
+     "Positif, karena ada gaya luar yang mengenai tabung",
+     "Gaya luar yang mengecilkan volume berarti gas menerima kerja, sehingga W negatif."
+    ],
+    [
+     "Selalu nol, karena piston bergerak ke arah dalam",
+     "Kerja nol hanya terjadi saat piston diam dan volume tetap."
+    ],
+    [
+     "Selalu positif sama besar dengan nilai kalor Q",
+     "W dan Q adalah besaran berbeda yang bisa berlainan tanda maupun nilai."
+    ]
+   ],
+   "a": "A",
+   "e": "Pada ΔU = Q − W, W positif saat gas memuai (melakukan kerja) dan negatif saat gas memampat (dikenai kerja)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Tanda kalor dan kerja",
+   "q": "Gas melepas kalor 180 J sambil melakukan kerja 220 J (pakai ΔU = Q − W). Berapa perubahan energi dalamnya dalam joule?",
+   "a": {
+    "accepted": [
+     "-400",
+     "−400",
+     "-400 J",
+     "−400 J"
+    ],
+    "numeric": -400,
+    "tolerance": 0.01
+   },
+   "e": "Q = −180 J, W = +220 J. ΔU = −180 − 220 = −400 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tanda kalor dan kerja",
+   "q": "Energi dalam gas naik 420 J ketika gas dikenai kerja 140 J dari luar (pakai ΔU = Q − W). Berapa kalor Q yang dipertukarkan gas?",
+   "o": [
+    [
+     "+560 J",
+     "Kerja 140 J ditulis positif sehingga 420 + 140 = 560 J, padahal gas dikenai kerja (W = −140 J)."
+    ],
+    [
+     "+280 J",
+     ""
+    ],
+    [
+     "−280 J",
+     "Tanda hasil terbalik seolah gas melepas kalor, padahal energi dalamnya naik melampaui kerja masuk."
+    ],
+    [
+     "+140 J",
+     "Kalor dianggap sama besar dengan kerja masuk tanpa memperhitungkan kenaikan energi dalam."
+    ]
+   ],
+   "a": "B",
+   "e": "ΔU = +420 J, W = −140 J. Dari ΔU = Q − W didapat Q = ΔU + W = 420 + (−140) = +280 J."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tanda kalor dan kerja",
+   "q": "Sebuah buku menulis hukum pertama ΔU = Q + W (W positif bila kerja pada gas), sedangkan modul ini menulis ΔU = Q − W (W positif bila kerja oleh gas). Pada proses gas menerima 300 J kalor dan melakukan kerja 100 J, pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Nilai Q ikut berubah menjadi negatif pada buku tersebut.",
+     "Di kedua kesepakatan, kalor masuk ke gas tetap bertanda positif (+300 J)."
+    ],
+    [
+     "Menurut buku tersebut, nilai kerja W = −100 J.",
+     ""
+    ],
+    [
+     "Nilai perubahan energi dalam ΔU sama menurut kedua buku, yaitu +200 J.",
+     ""
+    ],
+    [
+     "Menurut buku tersebut, nilai ΔU berubah menjadi +400 J.",
+     "Kesepakatan tanda tidak boleh mengubah hasil fisika ΔU = 300 − 100 = +200 J."
+    ],
+    [
+     "Menurut modul ini, nilai kerja W = +100 J.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "E"
+   ],
+   "e": "Kedua rumus menggambarkan kekekalan energi yang sama; tanda W hanya berubah mengikuti sudut pandangnya."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kerja pada tekanan tetap",
+   "q": "Pada grafik tekanan terhadap volume (p–V), bagaimana cara menentukan kerja gas saat memuai pada tekanan tetap?",
+   "o": [
+    [
+     "Mengalikan tekanan dengan volume akhir saja",
+     "Perubahan volume ΔV = V₂ − V₁ yang menentukan lebar alas, bukan V₂ saja."
+    ],
+    [
+     "Mengambil nilai kemiringan garis pada grafik p–V",
+     "Garis mendatar memiliki kemiringan nol, sedangkan kerjanya tidak nol."
+    ],
+    [
+     "Menjumlahkan nilai tekanan dan perubahan volume",
+     "Kerja adalah perkalian (luas), bukan penjumlahan besaran berbeda satuan."
+    ],
+    [
+     "Menghitung luas di bawah garis mendatar, yaitu pΔV",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Luas persegi panjang di bawah garis mendatar p pada selang V₁ ke V₂ adalah p × (V₂ − V₁)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kerja pada tekanan tetap",
+   "q": "Gas pada tekanan tetap 160 kPa memuai dari volume 2,0 L menjadi 5,5 L. Berapa kerja yang dilakukan gas dalam joule? (1 kPa·L = 1 J)",
+   "a": {
+    "accepted": [
+     "560",
+     "560 J"
+    ],
+    "numeric": 560,
+    "tolerance": 0.01
+   },
+   "e": "W = pΔV = 160 × (5,5 − 2,0) = 160 × 3,5 = 560 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kerja pada tekanan tetap",
+   "q": "Pada tekanan tetap 250 kPa, gas dimampatkan dari volume 6 L menjadi 4 L. Berapa kerja W yang dilakukan gas (ΔU = Q − W)?",
+   "o": [
+    [
+     "+500 J",
+     "Tanda negatif terlupa padahal volume mengecil dari 6 L ke 4 L."
+    ],
+    [
+     "−500 J",
+     ""
+    ],
+    [
+     "−1.000 J",
+     "Volume akhir 4 L yang dikalikan 250 kPa, bukan selisih volume −2 L."
+    ],
+    [
+     "−1.500 J",
+     "Volume awal 6 L yang dikalikan 250 kPa, bukan selisih volume −2 L."
+    ]
+   ],
+   "a": "B",
+   "e": "ΔV = 4 − 6 = −2 L. W = 250 × (−2) = −500 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kerja pada tekanan tetap",
+   "q": "Gas menerima kalor 750 J pada tekanan tetap 150 kPa sehingga volumenya membesar dari 2 L menjadi 5 L. Berapa perubahan energi dalamnya (ΔU = Q − W)?",
+   "o": [
+    [
+     "+300 J",
+     ""
+    ],
+    [
+     "+1.200 J",
+     "Kerja 450 J ditambahkan ke 750 J, padahal kerja keluar mengurangi energi dalam."
+    ],
+    [
+     "+450 J",
+     "Nilai 450 J adalah kerja gas (W), belum dikurangkan dari kalor 750 J."
+    ],
+    [
+     "−300 J",
+     "Urutan pengurangan terbalik menjadi W − Q = 450 − 750."
+    ]
+   ],
+   "a": "A",
+   "e": "W = 150 × (5 − 2) = 450 J. ΔU = Q − W = 750 − 450 = +300 J."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Kerja pada tekanan tetap",
+   "q": "Dua gas memuai pada tekanan tetap dengan kenaikan volume sama (ΔV = 3 L): gas X pada tekanan 120 kPa dan gas Y pada tekanan 240 kPa. Bandingkan kerja dan luas daerah di grafik p–V keduanya, lalu jelaskan mengapa perubahan energi dalamnya belum tentu berbeda dua kali lipat.",
+   "a": {
+    "model_answer": "Kerja gas X adalah Wx = 120 × 3 = 360 J, sedangkan gas Y adalah Wy = 240 × 3 = 720 J (dua kali lebih besar). Pada grafik p–V, daerah luas persegi panjang gas Y memiliki alas sama (3 L) tetapi tinggi dua kali lipat. Perubahan energi dalam memenuhi ΔU = Q − W; karena nilai kalor Q yang diterima masing-masing gas tidak disebutkan, selisih ΔU keduanya belum tentu dua kali lipat.",
+    "rubric": [
+     "Menghitung kerja gas X (360 J) dan gas Y (720 J).",
+     "Menjelaskan luas persegi panjang gas Y dua kali lebih tinggi pada grafik p–V.",
+     "Menghubungkan dengan hukum pertama ΔU = Q − W.",
+     "Menyimpulkan ΔU belum tentu berbeda dua kali karena kalor Q masing-masing tidak diketahui."
+    ]
+   },
+   "e": "Kerja ditentukan pΔV, sedangkan perubahan energi dalam bergantung pada Q sekaligus W."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Empat proses",
+   "q": "Gas dalam wadah terisolasi memuai bebas ke ruang hampa tanpa melakukan kerja. Energi dalamnya berkurang karena volumenya bertambah.",
+   "a": "S",
+   "e": "Isolasi mencegah perpindahan kalor sehingga Q = 0. Pada pemuaian bebas ke ruang hampa, W = 0. Maka ΔU = Q − W = 0 sehingga energi dalam tetap."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Empat proses",
+   "q": "Gas ideal dimampatkan tanpa pertukaran kalor (adiabatik) sehingga dikenai kerja 260 J (W = −260 J). Berapa perubahan energi dalamnya (ΔU = Q − W) dalam joule?",
+   "a": {
+    "accepted": [
+     "260",
+     "+260",
+     "260 J",
+     "+260 J"
+    ],
+    "numeric": 260,
+    "tolerance": 0.01
+   },
+   "e": "Q = 0, W = −260 J. ΔU = 0 − (−260) = +260 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Empat proses",
+   "q": "Gas ideal memuai pada suhu tetap (isotermal) sambil melakukan kerja 310 J. Berapa kalor Q yang diterima gas (ΔU = Q − W)?",
+   "o": [
+    [
+     "0 J",
+     "Suhu tetap tidak berarti Q = 0; justru kalor masuk untuk menggantikan energi kerja."
+    ],
+    [
+     "−310 J",
+     "Tanda kalor terbalik menjadi negatif padahal gas memerlukan energi masuk."
+    ],
+    [
+     "+620 J",
+     "Nilai kerja digandakan dua kali tanpa dasar."
+    ],
+    [
+     "+310 J",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada proses isotermal gas ideal, ΔU = 0 sehingga Q = W = +310 J."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Empat proses",
+   "q": "Gas ideal di dalam wadah kaku bervolume tetap (isokorik) diberi kalor 480 J. Pilih semua pernyataan yang benar (ΔU = Q − W).",
+   "o": [
+    [
+     "Perubahan energi dalam gas adalah +480 J.",
+     ""
+    ],
+    [
+     "Gas melakukan kerja +480 J ke lingkungan.",
+     "Wadah kaku berarti ΔV = 0 sehingga tidak ada kerja mekanis."
+    ],
+    [
+     "Suhu gas di dalam wadah meningkat.",
+     ""
+    ],
+    [
+     "Kerja yang dilakukan gas sama dengan 0 J.",
+     ""
+    ],
+    [
+     "Energi dalam gas tetap (ΔU = 0 J) karena volumenya tetap.",
+     "Volume tetap berarti W = 0, bukan ΔU = 0."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pada volume tetap, W = 0 sehingga ΔU = Q = +480 J dan suhu gas naik."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Empat proses",
+   "q": "Seorang siswa berkata: \"Setiap kali kita memampatkan gas dengan piston, suhunya pasti naik.\" Penilaian mana yang paling tepat?",
+   "o": [
+    [
+     "Benar; hukum pertama melarang suhu tetap saat volume berubah",
+     "Hukum pertama mengizinkan ΔU = 0 selama Q = W (proses isotermal)."
+    ],
+    [
+     "Keliru; memampatkan gas selalu membuat suhunya turun",
+     "Pemampatan tanpa kalor keluar (adiabatik) justru menaikkan suhu gas."
+    ],
+    [
+     "Benar; hanya pemuaian yang dapat berlangsung pada suhu tetap",
+     "Baik pemuaian maupun pemampatan dapat berlangsung pada suhu tetap bila kalornya sempat keluar atau masuk."
+    ],
+    [
+     "Belum tentu; suhu bisa tetap bila kalor keluar sebesar kerja masuk",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada pemampatan, W negatif. Jika Q sama dengan W (kalor dilepas sebesar kerja masuk), maka ΔU = 0 dan suhu tetap."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca grafik p–V",
+   "q": "Pada grafik tekanan terhadap volume (p–V), proses apakah yang diwakili oleh garis lurus tegak ke atas?",
+   "o": [
+    [
+     "Pemuaian pada tekanan tetap (isobarik) dengan kerja positif",
+     "Tekanan tetap digambarkan oleh garis mendatar, bukan garis tegak."
+    ],
+    [
+     "Pemanasan pada volume tetap (isokorik) dengan kerja gas nol",
+     ""
+    ],
+    [
+     "Pemampatan pada suhu tetap (isotermal)",
+     "Proses suhu tetap berbentuk kurva melengkung turun ke kanan."
+    ],
+    [
+     "Proses pemuaian yang menghasilkan kerja terbesar",
+     "Garis tegak tidak memiliki luas di bawahnya sehingga kerjanya nol."
+    ]
+   ],
+   "a": "B",
+   "e": "Volume tidak berubah sepanjang garis tegak (ΔV = 0), dan tekanan naik menandakan suhu meningkat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca grafik p–V",
+   "q": "Pada grafik p–V, suatu proses berupa garis lurus dari (2 L, 100 kPa) ke (6 L, 200 kPa). Berapa kerja gas (luas trapesium di bawah garis) dalam joule?",
+   "a": {
+    "accepted": [
+     "600",
+     "600 J"
+    ],
+    "numeric": 600,
+    "tolerance": 0.01
+   },
+   "e": "Luas trapesium = ½ × (100 + 200) × (6 − 2) = 150 × 4 = 600 J."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca grafik p–V",
+   "q": "Suatu siklus persegi panjang pada grafik p–V berjalan berlawanan arah jarum jam antara tekanan 100 kPa dan 250 kPa serta volume 2 L dan 4 L. Berapa kerja bersih tiap siklus?",
+   "o": [
+    [
+     "−300 J",
+     ""
+    ],
+    [
+     "+300 J",
+     "Tanda positif berlaku untuk arah searah jarum jam, bukan berlawanan arah jarum jam."
+    ],
+    [
+     "−500 J",
+     "Hanya kerja langkah di 250 kPa yang dihitung (−250 × 2), kerja langkah balik belum dihitung."
+    ],
+    [
+     "−200 J",
+     "Hanya kerja langkah di 100 kPa yang dihitung (−100 × 2), bukan luas yang dilingkari."
+    ]
+   ],
+   "a": "A",
+   "e": "Luas = (250 − 100) × (4 − 2) = 300 J. Karena berlawanan arah jarum jam, kerja bersihnya −300 J."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca grafik p–V",
+   "q": "Dari keadaan awal (1 L, 200 kPa) menuju akhir (3 L, 100 kPa): Jalur I mendatar ke (3 L, 200 kPa) lalu turun tegak ke (3 L, 100 kPa). Jalur II turun tegak ke (1 L, 100 kPa) lalu mendatar ke (3 L, 100 kPa). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Jalur II menghasilkan kerja lebih besar daripada Jalur I.",
+     "Jalur II berada pada tekanan 100 kPa, lebih rendah daripada Jalur I (200 kPa)."
+    ],
+    [
+     "Kerja kedua jalur sama besar karena berangkat dan berakhir di titik yang sama.",
+     "Kerja adalah luas di bawah jalur; Jalur I lebih luas daripada Jalur II."
+    ],
+    [
+     "Kerja sepanjang Jalur II adalah 200 J.",
+     ""
+    ],
+    [
+     "Perubahan energi dalam ΔU kedua jalur sama karena keadaan awal dan akhirnya sama.",
+     ""
+    ],
+    [
+     "Kerja sepanjang Jalur I adalah 400 J.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Jalur I: W = 200 × 2 = 400 J. Jalur II: W = 100 × 2 = 200 J. ΔU hanya bergantung pada keadaan awal dan akhir."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca grafik p–V",
+   "q": "Untuk grafik siklus tertutup yang berjalan searah jarum jam, perubahan energi dalam setelah satu siklus adalah nol dan kerja bersihnya bernilai positif.",
+   "a": "B",
+   "e": "Karena kembali ke keadaan awal, ΔU = 0. Arah searah jarum jam berarti langkah memuai terjadi pada tekanan lebih tinggi daripada langkah memampat, sehingga W bersih > 0."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca grafik p–V",
+   "q": "Pada grafik p–V, siklus segitiga mengikuti urutan P(1 L, 150 kPa) → Q(5 L, 150 kPa) → R(5 L, 350 kPa) → P. Seorang siswa menyebut siklus ini menghasilkan kerja bersih +400 J. Benarkah klaim itu?",
+   "o": [
+    [
+     "Benar, karena luas segitiga ½ × 4 × 200 sama dengan +400 J",
+     "Besar luasnya memang 400 J, tetapi arah siklus belum diperiksa."
+    ],
+    [
+     "Keliru, karena kerja bersih segitiga itu adalah +800 J",
+     "Faktor ½ untuk segitiga belum dipakai, dan arahnya juga terbalik."
+    ],
+    [
+     "Keliru, karena siklusnya berlawanan jarum jam, jadi −400 J",
+     ""
+    ],
+    [
+     "Benar, karena langkah Q→R menghasilkan kerja positif besar",
+     "Langkah Q→R berlangsung pada volume tetap sehingga kerjanya nol."
+    ]
+   ],
+   "a": "C",
+   "e": "P→Q memuai di 150 kPa (+600 J), Q→R nol, R→P memampat di garis miring rata-rata 250 kPa (−1.000 J). Total: −400 J."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Merancang atau menilai siklus",
+   "q": "Syarat apa saja yang wajib dipenuhi agar urutan proses gas membentuk siklus yang menghasilkan kerja bersih positif?",
+   "o": [
+    [
+     "Lintasan di grafik p–V melingkari suatu daerah luas tidak nol.",
+     ""
+    ],
+    [
+     "Keadaan akhir kembali tepat ke tekanan, volume, dan suhu awal.",
+     ""
+    ],
+    [
+     "Kembali ke titik awal melalui lintasan yang persis sama dengan saat berangkat.",
+     "Jika jalurnya sama persis, luas yang dilingkari nol sehingga kerja bersihnya nol."
+    ],
+    [
+     "Arah perjalanan siklus di grafik p–V berjalan searah jarum jam.",
+     ""
+    ],
+    [
+     "Cukup kembali ke suhu awal meskipun volumenya berbeda.",
+     "Kembali ke suhu awal saja tidak menutup siklus; tekanan dan volume juga harus sama."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Siklus penghasil kerja harus tertutup (p, V, T kembali awal), memiliki luas dilingkari, dan searah jarum jam."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang atau menilai siklus",
+   "q": "Sebuah siklus persegi panjang pada grafik p–V mengikuti urutan A(2 L, 100 kPa) → B(2 L, 200 kPa) → C(6 L, 200 kPa) → D(6 L, 100 kPa) → A. Seorang teknisi mengklaim mesin itu menghasilkan kerja bersih 800 J setiap siklus. Nilailah klaim tersebut.",
+   "a": {
+    "model_answer": "Klaim teknisi keliru. Langkah A→B dan C→D berlangsung pada volume tetap sehingga kerjanya 0 J. Langkah B→C (memuai pada 200 kPa) memberi kerja +200 × (6 − 2) = +800 J. Namun langkah D→A (memampat pada 100 kPa) memerlukan kerja 100 × (2 − 6) = −400 J. Jadi kerja bersihnya 800 − 400 = +400 J, bukan 800 J. Teknisi lupa mengurangi kerja pada langkah balik.",
+    "rubric": [
+     "Menyatakan kerja langkah volume tetap A→B dan C→D sama dengan nol.",
+     "Menghitung kerja langkah memuai B→C sebesar +800 J.",
+     "Menghitung kerja langkah memampat D→A sebesar −400 J.",
+     "Menyimpulkan kerja bersih yang benar +400 J dan menolak klaim 800 J."
+    ]
+   },
+   "e": "Kerja bersih adalah luas yang dilingkari grafik, bukan seluruh luas sampai sumbu volume."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang atau menilai siklus",
+   "q": "Rancang satu siklus persegi panjang pada grafik p–V yang dimulai dari keadaan awal (100 kPa, 3 L) dan menghasilkan kerja bersih tepat +300 J. Tuliskan koordinat keempat sudutnya, urutan arahnya, kerja tiap langkah, serta bukti bahwa gas kembali ke keadaan awal.",
+   "a": {
+    "model_answer": "Contoh rancangan: gunakan kenaikan tekanan 100 kPa dan pertambahan volume 3 L sehingga luas persegi panjang = 100 × 3 = 300 J. Keempat sudut: A(3 L, 100 kPa), B(3 L, 200 kPa), C(6 L, 200 kPa), D(6 L, 100 kPa) dengan urutan searah jarum jam A→B→C→D→A. Kerja tiap langkah: A→B (volume tetap) = 0 J; B→C (200 kPa, 3 ke 6 L) = +600 J; C→D (volume tetap) = 0 J; D→A (100 kPa, 6 ke 3 L) = −300 J. Total kerja bersih = 0 + 600 + 0 − 300 = +300 J. Pada langkah akhir, titik kembali tepat ke A(3 L, 100 kPa) sehingga tekanan, volume, dan suhu kembali ke keadaan awal.",
+    "rubric": [
+     "Menentukan empat titik sudut yang membentuk persegi panjang dengan awal (3 L, 100 kPa) dan luas 300 J.",
+     "Menuliskan urutan searah jarum jam agar kerja bersih bertanda positif.",
+     "Menghitung kerja masing-masing keempat langkah dan menjumlahkannya menjadi +300 J.",
+     "Membuktikan titik akhir kembali ke keadaan awal (3 L, 100 kPa)."
+    ]
+   },
+   "e": "Setiap siklus persegi panjang searah jarum jam dengan Δp × ΔV = 300 J dari (3 L, 100 kPa) memenuhi syarat."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Efisiensi",
+   "q": "Efisiensi mesin kalor didefinisikan sebagai perbandingan kerja yang dihasilkan terhadap kalor yang masuk dari sumber panas.",
+   "a": "B",
+   "e": "η = W / Q masuk (sering dinyatakan dalam persen dengan mengalikan 100%)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Efisiensi",
+   "q": "Apabila sebuah mesin diperbaiki sehingga kalor yang dibuang berkurang sementara kalor masuk tetap sama, apa akibatnya terhadap kerja dan efisiensinya?",
+   "o": [
+    [
+     "Kerja dan efisiensi mesin sama-sama meningkat",
+     ""
+    ],
+    [
+     "Kerja tetap sama tetapi efisiensi meningkat",
+     "Karena W = Q masuk − Q buang, berkurangnya Q buang otomatis menaikkan W."
+    ],
+    [
+     "Kerja berkurang dan efisiensi ikut turun",
+     "Energi yang tidak dibuang berubah menjadi tambahan kerja, bukan hilang."
+    ],
+    [
+     "Efisiensi tetap sama karena kalor masuknya tidak berubah",
+     "Efisiensi bergantung pada rasio W terhadap Q masuk, bukan Q masuk saja."
+    ]
+   ],
+   "a": "A",
+   "e": "Dari Q masuk = W + Q buang, saat Q buang mengecil dengan Q masuk tetap, nilai W dan W/Q masuk naik."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Efisiensi",
+   "q": "Sebuah mesin kalor menghasilkan kerja 360 J dari 1.200 J kalor yang masuk tiap siklus. Berapa efisiensinya dalam persen?",
+   "a": {
+    "accepted": [
+     "30",
+     "30%"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "η = (360 / 1.200) × 100% = 30%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efisiensi",
+   "q": "Mesin kalor ber-efisiensi 25% menghasilkan kerja 450 J tiap siklus. Berapa kalor masuk yang diperlukan dari sumber panas?",
+   "o": [
+    [
+     "112,5 J",
+     "Kerja 450 J dikalikan 0,25, padahal seharusnya dibagi 0,25."
+    ],
+    [
+     "1.350 J",
+     "Angka ini adalah kalor yang dibuang (1.800 − 450), bukan kalor masuk."
+    ],
+    [
+     "900 J",
+     "Kerja 450 J dibagi 0,50, padahal efisiensinya 25% (0,25)."
+    ],
+    [
+     "1.800 J",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Q masuk = W / η = 450 / 0,25 = 1.800 J."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Efisiensi",
+   "q": "Dalam satu siklus, mesin kalor menerima 1.500 J kalor, menghasilkan kerja 600 J, dan membuang 900 J. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Efisiensi mesin tersebut adalah 40%.",
+     ""
+    ],
+    [
+     "Hukum pertama terpenuhi karena 600 + 900 = 1.500 J.",
+     ""
+    ],
+    [
+     "Sebanyak 60% kalor masuk berakhir sebagai kalor buang.",
+     ""
+    ],
+    [
+     "Energi mesin ini tidak kekal karena ada panas yang terbuang.",
+     "Justru jumlah kerja dan panas terbuang yang tepat sama dengan kalor masuk membuktikan kekekalan energi."
+    ],
+    [
+     "Efisiensi mesin adalah 66,7% karena 600 dibagi 900.",
+     "Pembagi efisiensi adalah kalor masuk 1.500 J, bukan kalor buang 900 J."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "η = 600/1.500 = 40%; bagian terbuang = 900/1.500 = 60%; total = 100%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Batas Carnot",
+   "q": "Syarat satuan apakah yang wajib dipakai pada rumus batas Carnot η maks = 1 − T rendah / T tinggi?",
+   "o": [
+    [
+     "Kedua suhu wajib dinyatakan dalam derajat Celsius",
+     "Suhu Celsius tidak mulai dari nol mutlak sehingga menghasilkan batas yang salah."
+    ],
+    [
+     "Kedua suhu wajib dinyatakan dalam skala kelvin",
+     ""
+    ],
+    [
+     "Suhu sumber dalam kelvin dan pembuangan dalam Celsius",
+     "Kedua suhu harus berada pada skala mutlak yang sama (kelvin)."
+    ],
+    [
+     "Satuan suhu bebas selama keduanya sama",
+     "Skala berbeda titik nol mengubah perbandingan T rendah terhadap T tinggi."
+    ]
+   ],
+   "a": "B",
+   "e": "Rumus Carnot berasal dari termodinamika suhu mutlak sehingga T rendah dan T tinggi wajib dalam kelvin."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Batas Carnot",
+   "q": "Sebuah mesin ideal bekerja antara sumber panas 477 °C (750 K) dan pembuangan 27 °C (300 K). Berapa batas efisiensi Carnotnya dalam persen?",
+   "a": {
+    "accepted": [
+     "60",
+     "60%"
+    ],
+    "numeric": 60,
+    "tolerance": 0.01
+   },
+   "e": "η maks = 1 − 300/750 = 1 − 0,40 = 0,60 = 60%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Batas Carnot",
+   "q": "Mesin kalor membuang panas ke lingkungan 27 °C (300 K). Berapa suhu sumber panas (dalam kelvin) agar batas Carnotnya tepat 25%?",
+   "o": [
+    [
+     "375 K",
+     "Suhu 300 K dikalikan 1,25, bukan dibagi 0,75."
+    ],
+    [
+     "1.200 K",
+     "Suhu 300 K dibagi 0,25, bukan dibagi (1 − 0,25) = 0,75."
+    ],
+    [
+     "400 K",
+     ""
+    ],
+    [
+     "225 K",
+     "Suhu 300 K dikalikan 0,75 sehingga sumber malah lebih dingin daripada pembuangan."
+    ]
+   ],
+   "a": "C",
+   "e": "0,25 = 1 − 300/T tinggi → 300/T tinggi = 0,75 → T tinggi = 300 / 0,75 = 400 K."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Batas Carnot",
+   "q": "Brosur mesin menjanjikan efisiensi 50% dengan suhu pembuangan 300 K. Agar tidak melanggar hukum kedua, berapa suhu sumber panas minimalnya?",
+   "o": [
+    [
+     "600 K (327 °C)",
+     ""
+    ],
+    [
+     "450 K (177 °C)",
+     "Suhu 450 K hanya memberi batas Carnot 33,3%, kurang dari 50%."
+    ],
+    [
+     "500 K (227 °C)",
+     "Suhu 500 K hanya memberi batas Carnot 40%, kurang dari 50%."
+    ],
+    [
+     "350 K (77 °C)",
+     "Suhu 350 K hanya memberi batas Carnot 14,3%, jauh di bawah 50%."
+    ]
+   ],
+   "a": "A",
+   "e": "1 − 300/T tinggi ≥ 0,50 → 300/T tinggi ≤ 0,50 → T tinggi ≥ 600 K."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Batas Carnot",
+   "q": "Sebuah mesin ideal semula bekerja antara sumber 500 K dan pembuangan 300 K (batas Carnot 40%). Insinyur A mengusulkan menaikkan suhu sumber sebesar 100 K (menjadi 600 K). Insinyur B mengusulkan menurunkan suhu pembuangan sebesar 100 K (menjadi 200 K). Hitung batas Carnot baru dari kedua usulan dan simpulkan mana yang lebih efektif.",
+   "a": {
+    "model_answer": "Usulan Insinyur A (600 K dan 300 K): η maks = 1 − 300/600 = 0,50 = 50% (naik 10 poin persen). Usulan Insinyur B (500 K dan 200 K): η maks = 1 − 200/500 = 0,60 = 60% (naik 20 poin persen). Usulan B lebih efektif menaikkan batas Carnot karena menurunkan suhu pembuangan pada penyebut yang lebih kecil (500 K) memperkecil rasio T rendah/T tinggi lebih besar daripada menaikkan suhu sumber 100 K.",
+    "rubric": [
+     "Menghitung batas Carnot baru usulan A sebesar 50%.",
+     "Menghitung batas Carnot baru usulan B sebesar 60%.",
+     "Membandingkan kenaikan keduanya (10 poin persen vs 20 poin persen).",
+     "Menyimpulkan usulan B lebih efektif beserta alasannya."
+    ]
+   },
+   "e": "Pada perubahan suhu mutlak yang sama, menurunkan T rendah menurunkan rasio lebih besar daripada menaikkan T tinggi."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Mesin pendingin",
+   "q": "Lemari es membuang energi panas lebih besar ke udara di belakangnya daripada energi panas yang diambilnya dari dalam ruang dingin.",
+   "a": "B",
+   "e": "Karena membutuhkan kerja listrik W, berlaku Q buang = Q dingin + W sehingga Q buang > Q dingin."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Mesin pendingin",
+   "q": "Pendingin ruangan (AC) mengambil kalor 1.400 J dari kamar dengan bantuan kerja listrik 400 J. Berapa kalor (dalam joule) yang dibuang unit luarnya?",
+   "a": {
+    "accepted": [
+     "1800",
+     "1.800",
+     "1800 J",
+     "1.800 J"
+    ],
+    "numeric": 1800,
+    "tolerance": 0.01
+   },
+   "e": "Q buang = Q dingin + W = 1.400 + 400 = 1.800 J."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Mesin pendingin",
+   "q": "Sebuah mesin pendingin membuang kalor 950 J ke ruangan sambil menggunakan kerja listrik 250 J. Berapa kalor yang diserap dari ruang dingin?",
+   "o": [
+    [
+     "1.200 J",
+     "Kerja 250 J ditambahkan ke kalor buang 950 J, bukan dikurangkan."
+    ],
+    [
+     "950 J",
+     "Kerja listrik 250 J belum dikurangkan dari kalor buang."
+    ],
+    [
+     "700 J",
+     ""
+    ],
+    [
+     "350 J",
+     "Selisih 700 J dibagi dua tanpa dasar."
+    ]
+   ],
+   "a": "C",
+   "e": "Q dingin = Q buang − W = 950 − 250 = 700 J."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Mesin pendingin",
+   "q": "Seseorang membuka pintu kulkas yang sedang menyala dengan harapan mendinginkan dapur tertutup rapat. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Dapur akan menjadi sedingin bagian dalam kulkas dalam beberapa jam.",
+     "Bagian belakang kulkas membuang panas lebih besar daripada panas yang diambil dari depan."
+    ],
+    [
+     "Hukum pertama tetap terpenuhi karena semua energi tersimpan atau terbuang di dapur.",
+     ""
+    ],
+    [
+     "Suhu rata-rata dapur justru cenderung semakin hangat.",
+     ""
+    ],
+    [
+     "Energi listrik yang dipakai kompresor akhirnya ikut menjadi panas di dapur.",
+     ""
+    ],
+    [
+     "Panas yang dibuang bagian belakang kulkas otomatis hilang keluar ruangan.",
+     "Pada dapur tertutup rapat, panas buangan tetap berada di dalam ruangan."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Kulkas mengambil panas Q dingin lalu membuang Q dingin + W ke dapur yang sama, jadi panas bersih +W justru menghangatkan dapur."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Mesin pendingin",
+   "q": "Iklan alat menulis: \"Pendingin ini memindahkan panas dari kamar ke udara luar yang lebih panas tanpa memakai listrik atau kerja luar apa pun.\" Penilaian yang paling tepat?",
+   "o": [
+    [
+     "Mungkin, selama jumlah panas yang dipindahkan tepat sama",
+     "Kekekalan energi saja tidak cukup; arah perpindahan kalor spontan diatur hukum kedua."
+    ],
+    [
+     "Melanggar hukum pertama, karena tidak ada kalor yang hilang",
+     "Jumlah panas yang dipindahkan tetap kekal; yang dilanggar adalah aturan arah aliran kalor."
+    ],
+    [
+     "Mungkin, asalkan perbedaan suhunya kecil",
+     "Sekecil apa pun beda suhu, aliran kalor dari dingin ke panas tetap butuh kerja luar."
+    ],
+    [
+     "Melanggar hukum kedua, karena kalor perlu kerja untuk naik suhu",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Mesin pendingin wajib memperoleh kerja dari luar untuk membalik arah aliran alami kalor."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca data mesin",
+   "q": "Saat memeriksa daftar data sebuah mesin kalor untuk menilai kemungkinannya, pemeriksaan pertama yang paling praktis adalah?",
+   "o": [
+    [
+     "Memastikan kalor masuk sama dengan kerja ditambah kalor buang",
+     ""
+    ],
+    [
+     "Langsung menerima klaim selama efisiensinya di bawah 50%",
+     "Efisiensi di bawah 50% tetap bisa melanggar hukum kedua jika batas Carnotnya lebih rendah."
+    ],
+    [
+     "Mengabaikan suhu pembuangan karena udara luar selalu dingin",
+     "Suhu pembuangan dalam kelvin menentukan nilai batas Carnot."
+    ],
+    [
+     "Melihat apakah angka kerjanya berupa bilangan bulat",
+     "Bilangan bulat atau desimal tidak menentukan keabsahan hukum fisika."
+    ]
+   ],
+   "a": "A",
+   "e": "Urutan pemeriksaan: (1) uji kekekalan energi Q masuk = W + Q buang, lalu (2) bandingkan η dengan batas Carnot."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca data mesin",
+   "q": "Mesin kalor menerima 2.000 J kalor dari sumber 640 K ke pembuangan 320 K dan bekerja dengan efisiensi nyata 32%. Berapa kerja yang dihasilkannya (dalam joule)?",
+   "a": {
+    "accepted": [
+     "640",
+     "640 J"
+    ],
+    "numeric": 640,
+    "tolerance": 0.01
+   },
+   "e": "W = η × Q masuk = 0,32 × 2.000 = 640 J. (Masih di bawah batas Carnot 50% = 1.000 J.)"
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca data mesin",
+   "q": "Data mesin: T tinggi = 527 °C, T rendah = 127 °C, Q masuk = 1.000 J, kerja = 380 J, Q buang = 620 J. Berapa selisih efisiensi mesin itu di bawah batas Carnotnya?",
+   "o": [
+    [
+     "37,9 poin persen",
+     "Batas Carnot dihitung dengan Celsius (1 − 127/527 = 75,9%), lalu dikurangi 38%."
+    ],
+    [
+     "12 poin persen",
+     ""
+    ],
+    [
+     "62 poin persen",
+     "Angka ini hanya menunjukkan persen kalor buang (620/1.000)."
+    ],
+    [
+     "38 poin persen",
+     "Angka ini hanya efisiensi klaim mesin, belum dibandingkan dengan batas Carnot."
+    ]
+   ],
+   "a": "B",
+   "e": "T tinggi = 800 K, T rendah = 400 K → batas Carnot = 50%. Efisiensi klaim = 380/1.000 = 38%. Selisih = 50 − 38 = 12 poin persen."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca data mesin",
+   "q": "Catatan empat mesin (suhu dalam kelvin): M1 (500/250, Q masuk 1.000, W 500, Q buang 500); M2 (600/300, Q masuk 1.000, W 400, Q buang 500); M3 (400/300, Q masuk 1.000, W 300, Q buang 700); M4 (800/400, Q masuk 1.000, W 350, Q buang 650). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "M4 mungkin secara fisika karena kekal dan efisiensinya 35% di bawah 50%.",
+     ""
+    ],
+    [
+     "M3 mungkin secara fisika karena efisiensinya hanya 30%.",
+     "Batas Carnot untuk 400 K dan 300 K hanya 25%, jadi 30% mustahil."
+    ],
+    [
+     "M2 melanggar hukum pertama karena 400 + 500 = 900 J tidak sama dengan 1.000 J.",
+     ""
+    ],
+    [
+     "M3 melanggar hukum kedua karena 30% melewati batas Carnot 25%.",
+     ""
+    ],
+    [
+     "M1 melanggar hukum pertama karena kerjanya setengah kalor masuk.",
+     "500 + 500 = 1.000 J, dan batas Carnotnya tepat 50% (batas ideal)."
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Periksa Q masuk = W + Q buang dan η ≤ 1 − T rendah/T tinggi untuk tiap mesin."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Membaca data mesin",
+   "q": "Sebuah mesin kalor yang memenuhi hukum pertama dengan efisiensi di bawah 50% pasti memenuhi hukum kedua.",
+   "a": "S",
+   "e": "Batas Carnot bergantung pada suhu kerja; misalnya pada 400 K dan 300 K batasnya hanya 25%, sehingga efisiensi 30% tetap melanggar hukum kedua."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Membaca data mesin",
+   "q": "Data mesin pembangkit panas bumi: sumber 177 °C, pembuangan 27 °C, Q masuk 1.500 J, kerja 400 J, Q buang 1.100 J. Penilaian paling tepat?",
+   "o": [
+    [
+     "Melanggar hukum kedua karena efisiensi 26,7% melampaui batas suhu",
+     "Batas Carnot antara 450 K dan 300 K adalah 1 − 300/450 = 33,3%, lebih tinggi daripada 26,7%."
+    ],
+    [
+     "Melanggar hukum pertama karena 400 + 1.100 tidak sama dengan 1.500",
+     "Penjumlahan 400 + 1.100 tepat sama dengan 1.500 J."
+    ],
+    [
+     "Mungkin; hukum pertama terpenuhi dan 26,7% di bawah batas Carnot 33,3%",
+     ""
+    ],
+    [
+     "Mustahil karena kalor buangnya hampir tiga kali lebih besar daripada kerja",
+     "Pada efisiensi sekitar 27%, kalor buang memang hampir tiga kali besar kerja."
+    ]
+   ],
+   "a": "C",
+   "e": "W + Q buang = 1.500 J. T tinggi = 450 K, T rendah = 300 K → η maks = 33,3%. Efisiensi 400/1.500 = 26,7% < 33,3% (mungkin)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Menilai brosur atau merancang perbaikan",
+   "q": "Seorang insinyur ingin memperbesar kerja maksimum yang dapat dihasilkan mesin ideal dari kalor masuk yang tetap. Langkah mana saja yang benar-benar menaikkan batas Carnot?",
+   "o": [
+    [
+     "Mendekatkan suhu sumber dan pembuangan agar selisihnya kecil.",
+     "Selisih suhu yang kecil justru menurunkan batas efisiensi."
+    ],
+    [
+     "Memperbesar perbandingan T tinggi dibagi T rendah.",
+     ""
+    ],
+    [
+     "Menambah gesekan pada poros mesin agar putaran lebih stabil.",
+     "Gesekan justru menurunkan efisiensi nyata jauh di bawah batas Carnot."
+    ],
+    [
+     "Menaikkan suhu sumber panas (T tinggi) dalam kelvin.",
+     ""
+    ],
+    [
+     "Menurunkan suhu pembuangan (T rendah) dalam kelvin.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "Dari η maks = 1 − T rendah/T tinggi, batas naik bila T tinggi naik atau T rendah turun."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai brosur atau merancang perbaikan",
+   "q": "Pengusaha menawarkan mesin dengan sumber 227 °C, pembuangan 27 °C, kalor masuk 2.000 J, kerja 900 J, dan kalor buang 1.100 J. Katanya mesin itu \"sudah terbukti karena energinya kekal\". Nilailah.",
+   "a": {
+    "model_answer": "Energi memang kekal karena 900 J + 1.100 J = 2.000 J, sehingga hukum pertama terpenuhi. Namun kedua suhu wajib diubah ke kelvin: T tinggi = 227 + 273 = 500 K dan T rendah = 27 + 273 = 300 K. Batas Carnot = 1 − 300/500 = 40%, sedangkan efisiensi yang diklaim = 900/2.000 = 45%. Mesin itu melanggar hukum kedua, sehingga alasan pengusaha bahwa energinya kekal belum cukup.",
+    "rubric": [
+     "Memeriksa kekekalan energi dengan angka (900 + 1.100 = 2.000 J).",
+     "Mengubah kedua suhu menjadi kelvin (500 K dan 300 K) dan memperoleh batas Carnot 40%.",
+     "Menghitung efisiensi klaim sebesar 45%.",
+     "Menolak klaim dan menjelaskan mengapa kekekalan energi saja tidak cukup."
+    ]
+   },
+   "e": "Hukum pertama adalah syarat perlu, tetapi belum cukup tanpa memeriksa hukum kedua (batas Carnot)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai brosur atau merancang perbaikan",
+   "q": "Rancang satu proposal mesin kalor laboratorium dengan suhu pembuangan lingkungan 27 °C (300 K) dan kalor masuk 1.000 J per siklus yang menghasilkan kerja minimal 350 J. Tentukan suhu sumber panas minimal secara teori, pilih satu suhu kerja yang realistis dengan margin di atas batas Carnot, lalu tentukan kerja dan kalor buangnya agar memenuhi kedua hukum.",
+   "a": {
+    "model_answer": "Efisiensi yang diinginkan paling kecil η = 350/1.000 = 35%. Dari batas Carnot 1 − 300/T tinggi ≥ 0,35 diperoleh 300/T tinggi ≤ 0,65 sehingga T tinggi ≥ 462 K (sekitar 189 °C). Agar mesin nyata memiliki margin terhadap gesekan dan kehilangan panas, pilih misalnya sumber 327 °C (600 K), sehingga batas Carnot = 1 − 300/600 = 50%. Tetapkan kerja W = 350 J (35%, di bawah 50%) dan kalor buang Q buang = 1.000 − 350 = 650 J. Kedua hukum terpenuhi: 350 + 650 = 1.000 J dan 35% < 50%.",
+    "rubric": [
+     "Menghitung efisiensi sasaran 35% dan suhu sumber minimal secara teori (sekitar 462 K atau 189 °C).",
+     "Memilih suhu sumber lebih tinggi dari batas minimal agar ada margin bagi mesin nyata.",
+     "Menentukan kerja ≥ 350 J dan kalor buang sehingga Q masuk = W + Q buang.",
+     "Membuktikan efisiensi rancangan lebih rendah daripada batas Carnot suhu pilihan."
+    ]
+   },
+   "e": "Rancangan mesin nyata selalu menempatkan efisiensi sasaran cukup jauh di bawah batas Carnotnya."
+  }
+ ]
+}

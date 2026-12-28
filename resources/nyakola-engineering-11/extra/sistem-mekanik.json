@@ -1,0 +1,212 @@
+{
+ "module": "E11-02",
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa daya yang sama bisa menghasilkan torsi yang sangat berbeda?",
+     "p": [
+      "Daya putar adalah hasil kali torsi dan kecepatan sudut (P = τω). Pada mesin yang bekerja dengan daya tetap, menurunkan kecepatan putar membuat daya yang sama tersalur lewat gaya puntir yang lebih besar.",
+      "Karena itu motor kecil yang berputar lambat lewat penurun putaran mampu memutar pengaduk semen atau roda mobil yang berat, sedangkan motor cepat dengan daya sama hanya memberi torsi kecil."
+     ]
+    },
+    {
+     "h": "Mengapa putaran dalam rpm wajib diubah ke radian per sekon?",
+     "p": [
+      "Satuan watt berarti joule per sekon, sedangkan newton meter adalah torsi. Pasangan alami untuk watt dan newton meter adalah radian per sekon, bukan putaran per menit.",
+      "Satu menit berisi 60 sekon dan satu putaran penuh bernilai 2π radian. Bila angka rpm langsung dibagi ke watt, hasil torsinya akan salah sekitar sepuluh kali lipat."
+     ]
+    },
+    {
+     "h": "Mengapa poros dipilih dari torsinya, bukan hanya dari daya motor?",
+     "p": [
+      "Yang berisiko memelintir atau mematahkan poros adalah besar torsi yang melaluinya. Poros motor 1.000 W pada 3.000 rpm hanya menerima torsi sekitar 3,2 N·m, sehingga boleh berukuran ramping.",
+      "Jika daya 1.000 W yang sama dipakai pada poros berkecepatan 100 rpm, torsinya melompat menjadi sekitar 95,5 N·m. Poros ramping akan langsung terpuntir melampaui batas izinnya."
+     ]
+    },
+    {
+     "h": "Mengapa bushing dan bantalan gelinding punya batas putaran berbeda?",
+     "p": [
+      "Bushing adalah selongsong logam atau polimer tempat poros bergesekan luncur secara langsung. Konstruksinya sederhana dan murah, sehingga cocok untuk putaran rendah atau gerak bolak-balik ringan.",
+      "Pada putaran tinggi, gesekan luncur memicu panas dan keausan cepat. Bantalan gelinding memakai bola atau rol yang menggelinding untuk menekan gesekan sehingga aman pada putaran tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa angka torsi izin dan batas putaran di modul disebut angka latihan?",
+     "p": [
+      "Di dunia industri, kemampuan poros bergantung pada jenis baja, diameter, alur pasak, dan beban tekuk yang menyertainya. Batas putaran bantalan juga bergantung pada ukuran dan jenis pelumas.",
+      "Angka pada latihan ini disederhanakan agar kamu terbiasa membandingkan dua syarat berbeda sekaligus sebelum membuka katalog pabrikan yang sesungguhnya."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Motor pengaduk adonan berdaya 550 W berputar 720 rpm. Hitung kecepatan sudut dan torsi porosnya.",
+     "steps": [
+      "Ubah putaran ke radian per sekon: ω = 2π × 720 / 60 = 75,4 rad/s.",
+      "Hitung torsi: τ = P / ω = 550 / 75,4 = 7,29 N·m.",
+      "Dibulatkan satu desimal menjadi 7,3 N·m."
+     ],
+     "ans": "75,4 rad/s dan 7,3 N·m"
+    },
+    {
+     "q": "Sebuah motor 1.800 W hendak dihubungkan ke poros mesin bor yang berputar 1.200 rpm. Bila torsi izin poros 12 N·m dan batas bantalan 2.000 rpm, apakah poros aman?",
+     "steps": [
+      "Hitung kecepatan sudut: ω = 2π × 1.200 / 60 = 125,7 rad/s.",
+      "Hitung torsi kerja: τ = 1.800 / 125,7 = 14,3 N·m.",
+      "Putaran aman (1.200 ≤ 2.000 rpm), tetapi torsi 14,3 N·m melebihi izin 12 N·m."
+     ],
+     "ans": "Tidak aman, torsi melebihi izin"
+    },
+    {
+     "q": "Sebuah poros pembawa rol konveyor menerima torsi 25 N·m pada putaran 360 rpm. Berapa daya mekanik yang diteruskan poros tersebut?",
+     "steps": [
+      "Ubah putaran ke rad/s: ω = 2π × 360 / 60 = 37,7 rad/s.",
+      "Hitung daya: P = τ × ω = 25 × 37,7 = 942,5 W.",
+      "Dibulatkan ke satuan watt terdekat menjadi 942 W."
+     ],
+     "ans": "942 W"
+    }
+   ],
+   "life": "Di bengkel bubut dan pabrik penggilingan padi di Indonesia, mesin perontok atau penggiling gabah memakai poros baja tebal dengan bantalan gelinding berpelumas. Motor penggeraknya sering kali berdaya sedang, namun putaran poros penggiling sengaja diturunkan jauh sehingga torsinya besar dan sanggup menghancurkan sekam tanpa macet."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa rasio transmisi bertingkat dikalikan, bukan dijumlahkan?",
+     "p": [
+      "Bayangkan tingkat pertama menurunkan putaran menjadi seperempatnya, lalu tingkat kedua menurunkannya lagi menjadi sepertiganya. Putaran akhir menjadi sepertiga dari seperempat, yaitu seperdua belasnya.",
+      "Karena itulah rasio total adalah hasil kali 4 × 3 = 12 : 1, bukan penjumlahan 4 + 3 = 7 : 1."
+     ]
+    },
+    {
+     "h": "Mengapa efisiensi juga ikut dikalikan pada tiap tingkat?",
+     "p": [
+      "Jika tingkat pertama meloloskan 95% daya, hanya 95% itu yang masuk ke tingkat kedua. Tingkat kedua lalu memotong lagi 3% dari sisa yang masuk, bukan dari daya awal.",
+      "Hasil akhirnya adalah 0,95 × 0,97 = 0,9215 atau 92,15%. Makin banyak tingkat transmisi yang disusun, makin besar bagian daya yang berubah menjadi panas."
+     ]
+    },
+    {
+     "h": "Mengapa transmisi tidak pernah menambah daya?",
+     "p": [
+      "Prinsip kekekalan energi memastikan daya keluar tidak mungkin melebihi daya masuk. Kenaikan torsi selalu dibayar dengan turunnya putaran pada perbandingan yang sama.",
+      "Bahkan akibat gesekan gigi, lenturan sabuk, atau suara bising, daya keluar selalu lebih kecil daripada daya masuk."
+     ]
+    },
+    {
+     "h": "Mengapa sabuk dipasang di tingkat pertama mesin yang mudah macet?",
+     "p": [
+      "Pada tingkat pertama dekat motor, putarannya masih cepat dan torsinya relatif kecil. Bila beban di poros akhir tiba-tiba tersangkut batu atau benda keras, sabuk dapat selip sesaat.",
+      "Selip tersebut menimbulkan rugi gesekan sesaat, tetapi mencegah hentakan keras yang bisa merusak gigi logam atau membakar lilitan motor listrik."
+     ]
+    },
+    {
+     "h": "Mengapa ulir cacing tetap dipakai meski efisiensinya rendah?",
+     "p": [
+      "Pasangan roda gigi lurus biasa hanya nyaman mencapai rasio sekitar 6 : 1 dalam satu tingkat. Untuk rasio besar seperti 20 : 1 atau 40 : 1 dibutuhkan beberapa tingkat yang memakan tempat.",
+      "Ulir cacing mampu memberi rasio besar sekaligus bentuk yang ringkas dalam satu kotak kecil, sehingga tetap dipilih bila ukuran ringkas lebih diutamakan daripada efisiensi puncak."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Motor 1.800 rpm dan 3 N·m memakai sabuk 3 : 1 (0,95) lalu rantai 4 : 1 (0,93). Hitung putaran dan torsi di poros akhir.",
+     "steps": [
+      "Rasio total: i = 3 × 4 = 12. Putaran keluar: 1.800 / 12 = 150 rpm.",
+      "Efisiensi total: η = 0,95 × 0,93 = 0,8835.",
+      "Torsi akhir: τ = 3 × 12 × 0,8835 = 31,8 N·m."
+     ],
+     "ans": "150 rpm dan 31,8 N·m"
+    },
+    {
+     "q": "Mesin butuh rasio total 15 : 1 dari motor 1.500 rpm dan 2 N·m. Bandingkan torsi keluar jika memakai rantai 3 : 1 (0,93) + roda gigi lurus 5 : 1 (0,97) melawan satu ulir cacing 15 : 1 (0,60).",
+     "steps": [
+      "Putaran akhir keduanya sama: 1.500 / 15 = 100 rpm.",
+      "Dua tingkat: τ = 2 × 15 × 0,93 × 0,97 = 27,1 N·m.",
+      "Ulir cacing: τ = 2 × 15 × 0,60 = 18,0 N·m. Selisihnya 9,1 N·m."
+     ],
+     "ans": "27,1 N·m dibanding 18,0 N·m"
+    },
+    {
+     "q": "Sebuah gearbox tiga tingkat masing-masing memiliki efisiensi 0,92. Jika daya masuk motor 2.000 W, berapa daya yang sampai ke poros akhir?",
+     "steps": [
+      "Efisiensi total: η = 0,92³ = 0,7787.",
+      "Daya keluar: P keluar = 2.000 × 0,7787 = 1.557 W.",
+      "Daya yang hilang sebagai panas sekitar 443 W."
+     ],
+     "ans": "1.557 W"
+    }
+   ],
+   "life": "Sepeda motor bebek dan mesin giling tebu pinggir jalan di Indonesia memakai kombinasi sabuk atau rantai serta roda gigi bertingkat. Saat ban atau rol penggiling mendapat beban berat mendadak, transmisi sabuk pada motor matic atau penggilingan membantu meredam hentakan sehingga mesin tidak langsung mati patah."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pemilihan motor harus dimulai dari beban, bukan dari katalog motor?",
+     "p": [
+      "Setiap mesin memiliki tugas nyata: mengangkat berat dengan laju tertentu, menarik benda mendatar, atau memutar poros dengan torsi tertentu. Tugas itulah yang menentukan daya beban minimum.",
+      "Jika memilih motor tanpa menghitung daya beban dan efisiensi, motor bisa terlalu kecil sehingga panas dan terbakar, atau terlalu besar sehingga boros biaya serta listrik."
+     ]
+    },
+    {
+     "h": "Mengapa motor 160 W tidak cukup untuk mengangkat beban 160 W?",
+     "p": [
+      "Angka 160 W pada beban adalah tenaga berguna yang benar-benar diterima benda. Sebelum mencapai benda, daya dari motor harus melewati kopling, bantalan, sabuk, atau roda gigi yang memakan sebagian daya.",
+      "Jika efisiensinya 0,8, motor harus menyediakan 160 / 0,8 = 200 W agar beban tetap menerima 160 W tanpa melambat."
+     ]
+    },
+    {
+     "h": "Mengapa rumus daya beban berbeda antara angkat, tarik, dan putar?",
+     "p": [
+      "Untuk mengangkat tegak lurus pada kelajuan tetap, gaya yang dilawan adalah berat mg sehingga dayanya mgv. Untuk menarik mendatar dengan gaya F, dayanya Fv.",
+      "Untuk gerak memutar, padanan gaya adalah torsi τ dan padanan kelajuan lurus adalah kecepatan sudut ω, sehingga daya beban putar adalah τω."
+     ]
+    },
+    {
+     "h": "Mengapa motor terbesar tidak selalu paling aman dan terbaik?",
+     "p": [
+      "Motor yang jauh melampaui kebutuhan harganya lebih mahal, bobot rangkanya lebih berat, dan umumnya bekerja di luar daerah efisiensi terbaiknya.",
+      "Pada beban yang tergantung seperti lift barang, faktor keselamatan utama saat listrik mati bukanlah seberapa besar daya motor, melainkan keberadaan rem otomatis yang mengunci tromol."
+     ]
+    },
+    {
+     "h": "Mengapa modul ini membedakan lift barang dari lift orang?",
+     "p": [
+      "Secara hitungan dasar fisika, gaya berat dan daya angkat memang memakai rumus yang sama. Namun risiko kegagalan pada lift orang menyangkut keselamatan jiwa manusia.",
+      "Karena itu lift orang diatur standar keselamatan berlapis, rem ganda, dan wajib dirancang insinyur berwenang. Latihan di modul ini hanya memakai model sederhana untuk lift barang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah katrol pengangkat kayu mengangkat 45 kg pada kelajuan 0,8 m/s dengan efisiensi 0,72 (g = 10 m/s²). Hitung daya beban dan daya motor minimum.",
+     "steps": [
+      "Daya beban: P beban = 45 × 10 × 0,8 = 360 W.",
+      "Daya motor: P motor = 360 / 0,72 = 500 W.",
+      "Karena beban tergantung, motor minimal 500 W wajib dilengkapi rem otomatis."
+     ],
+     "ans": "360 W beban; minimal 500 W dengan rem"
+    },
+    {
+     "q": "Sebuah konveyor pasir menarik beban dengan gaya mendatar 320 N pada kelajuan 0,5 m/s dan efisiensi 0,8. Berapa daya motor yang dibutuhkan?",
+     "steps": [
+      "Daya beban tarik: P beban = 320 × 0,5 = 160 W.",
+      "Daya motor: P motor = 160 / 0,8 = 200 W.",
+      "Beban mendatar tidak jatuh saat listrik padam sehingga rem otomatis beban gantung tidak wajib."
+     ],
+     "ans": "200 W"
+    },
+    {
+     "q": "Sebuah mesin penggiling kopi butuh torsi 15 N·m pada putaran 300 rpm dengan efisiensi 0,75. Bila tersedia motor 550 W dan 750 W (tanpa rem), mana yang dipilih?",
+     "steps": [
+      "Ubah putaran ke rad/s: ω = 2π × 300 / 60 = 31,42 rad/s.",
+      "Daya beban: P beban = 15 × 31,42 = 471,2 W.",
+      "Daya motor: P motor = 471,2 / 0,75 = 628,3 W. Pilih motor 750 W (550 W kurang)."
+     ],
+     "ans": "Motor 750 W"
+    }
+   ],
+   "life": "Lift barang di gudang toko bangunan, kerekan adukan semen pada proyek rumah dua lantai, dan eskalator pusat perbelanjaan di Indonesia selalu memakai rem elektromagnetik otomatis. Saat aliran listrik PLN padam mendadak, pegas rem langsung menjepit poros sehingga muatan berhenti aman di tempatnya."
+  }
+ ]
+}

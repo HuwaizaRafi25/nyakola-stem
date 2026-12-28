@@ -1,0 +1,1624 @@
+{
+ "module": "E12-05",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Rumus volume dan konversi lahan",
+   "q": "Pada perhitungan irigasi dasar, tinggi air 1 mm yang tersebar merata di atas luas lahan 1 m² setara dengan volume 1 L.",
+   "a": "B",
+   "e": "Karena 1 m² × 0,001 m = 0,001 m³, dan 0,001 m³ sama dengan 1 L air."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Rumus volume dan konversi lahan",
+   "q": "Mengapa angka kebutuhan air tanaman harian (ET_c) harus dikurangi hujan efektif sebelum menghitung volume pompa?",
+   "o": [
+    [
+     "Supaya pompa hanya menutup kekurangan air yang tersisa",
+     ""
+    ],
+    [
+     "Supaya debit pompa otomatis bertambah besar saat mendung",
+     "Pengurangan pada rumus tidak mengubah kemampuan fisik maupun debit pompa."
+    ],
+    [
+     "Supaya luas bedeng tercatat lebih kecil dari ukuran aslinya",
+     "Luas bedeng tetap diukur apa adanya; yang berkurang adalah tinggi air tambahan."
+    ],
+    [
+     "Supaya seluruh air hujan langsung dialirkan ke selokan desa",
+     "Hujan efektif justru dimanfaatkan untuk menghemat pemakaian pompa."
+    ]
+   ],
+   "a": "A",
+   "e": "Irigasi bertujuan menutup selisih antara kebutuhan tanaman dan air hujan yang benar-benar masuk ke zona akar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Rumus volume dan konversi lahan",
+   "q": "Bedeng sawi milik kelompok tani siswa seluas 32 m² memiliki ET_c sebesar 5 mm dan hujan efektif 1 mm. Berapa liter volume air irigasi bersih yang diperlukan?",
+   "a": {
+    "accepted": [
+     "128",
+     "128 L",
+     "128 liter"
+    ],
+    "numeric": 128,
+    "tolerance": 0
+   },
+   "e": "Tinggi air bersih = 5 mm − 1 mm = 4 mm. Volume = 32 m² × 4 mm = 128 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rumus volume dan konversi lahan",
+   "q": "Petak bawang merah seluas 45 m² di kebun desa membutuhkan ET_c 6 mm hari ini, sedangkan hujan efektif tercatat 4 mm. Berapa liter volume siram yang tepat?",
+   "o": [
+    [
+     "270 L",
+     "Kebutuhan 6 mm langsung dikalikan 45 m² tanpa mengurangkan hujan efektif."
+    ],
+    [
+     "90 L",
+     ""
+    ],
+    [
+     "180 L",
+     "Hujan efektif 4 mm dipakai sebagai pengali, bukan sisa kebutuhannya."
+    ],
+    [
+     "450 L",
+     "Hujan efektif justru dijumlahkan dengan ET_c menjadi 10 mm."
+    ]
+   ],
+   "a": "B",
+   "e": "Kebutuhan bersih d = 6 mm − 4 mm = 2 mm. Volume V = 45 m² × 2 mm = 90 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rumus volume dan konversi lahan",
+   "q": "Tiga bedeng daun bawang memiliki luas 12 m², 18 m², dan 20 m². Jika ketiganya memerlukan tinggi irigasi bersih seragam 3 mm, berapa liter air total yang harus disiapkan tandon?",
+   "o": [
+    [
+     "90 L",
+     "Hanya bedeng 12 m² dan 18 m² yang dijumlahkan sehingga bedeng terakhir terlewat."
+    ],
+    [
+     "114 L",
+     "Bedeng 12 m² terlewat dari penjumlahan luas lahan total."
+    ],
+    [
+     "150 L",
+     ""
+    ],
+    [
+     "50 L",
+     "Angka 50 merupakan jumlah luas lahan dalam meter persegi, belum dikali tinggi air."
+    ]
+   ],
+   "a": "C",
+   "e": "Luas total = 12 m² + 18 m² + 20 m² = 50 m². Volume total = 50 m² × 3 mm = 150 L."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Hujan efektif dan neraca zona akar",
+   "q": "Seluruh curah hujan yang jatuh di lahan miring tanpa penutup tanah selalu berubah menjadi hujan efektif di zona akar.",
+   "a": "S",
+   "e": "Di lahan miring terbuka, sebagian besar hujan mengalir sebagai limpasan permukaan dan tidak masuk ke zona akar."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hujan efektif dan neraca zona akar",
+   "q": "Penakar hujan di kebun sekolah mencatat 12 mm hujan lebat, tetapi karena limpasan dan penguapan hanya 75% yang masuk ke zona akar. Berapa milimeter hujan efektifnya?",
+   "a": {
+    "accepted": [
+     "9",
+     "9 mm"
+    ],
+    "numeric": 9,
+    "tolerance": 0
+   },
+   "e": "Hujan efektif = 75% × 12 mm = 9 mm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hujan efektif dan neraca zona akar",
+   "q": "Kebun terong seluas 24 m² mempunyai ET_c 5 mm hari ini. Hujan efektif turun sebanyak 7 mm. Berapa volume irigasi tambahan yang diperlukan?",
+   "o": [
+    [
+     "48 L",
+     "Selisih 2 mm diambil mutlak padahal hujan lebih besar daripada kebutuhan tanaman."
+    ],
+    [
+     "120 L",
+     "Perhitungan langsung mengalikan 24 m² dengan ET_c 5 mm tanpa melihat hujan."
+    ],
+    [
+     "168 L",
+     "Angka 7 mm hujan efektif langsung dikalikan dengan luas petak 24 m²."
+    ],
+    [
+     "0 L",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena hujan efektif (7 mm) melebihi ET_c (5 mm), kebutuhan air bersih menjadi 0 mm sehingga volume irigasi 0 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Hujan efektif dan neraca zona akar",
+   "q": "Pada lahan tomat sekolah, sensor kedalaman 10 cm mencatat 14% sementara sensor kedalaman 25 cm mencatat 28% (zona akar utama di 15 sampai 30 cm). Apa langkah evaluasi terbaik sebelum menyalakan pompa?",
+   "o": [
+    [
+     "Utamakan sensor zona akar dan tahan siram bila 25 cm masih lembap",
+     ""
+    ],
+    [
+     "Langsung siram deras hanya karena lapisan permukaan cepat kering",
+     "Penguapan di lapisan tipis permukaan sering membuat bagian atas kering walau akar masih cukup air."
+    ],
+    [
+     "Cabut sensor 25 cm karena nilainya berbeda dari sensor dangkal",
+     "Perbedaan pembacaan antarkedalaman justru memberi informasi penting tentang sebaran air tanah."
+    ],
+    [
+     "Siram dengan jumlah air dua kali ET_c supaya kedua angka langsung kembar",
+     "Menyamakan lapisan atas dan bawah berlebihan berisiko membuat zona akar menjadi terlalu jenuh."
+    ]
+   ],
+   "a": "A",
+   "e": "Keputusan irigasi mengacu pada zona akar aktif. Lapisan permukaan memang lebih cepat mengering oleh angin dan matahari."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hujan efektif dan neraca zona akar",
+   "q": "Pilih semua faktor yang menurunkan persentase hujan efektif di kebun sayur perbukitan desa.",
+   "o": [
+    [
+     "Pemakaian mulsa jerami tipis yang menjaga permukaan tanah tetap sejuk dan menyerap air.",
+     "Mulsa justru memperbesar resapan hujan efektif karena mengurangi limpasan dan penguapan."
+    ],
+    [
+     "Permukaan bedeng miring dan gundul tanpa mulsa atau penutup tanah.",
+     ""
+    ],
+    [
+     "Suhu udara sangat tinggi disertai angin kencang yang mempercepat penguapan.",
+     ""
+    ],
+    [
+     "Hujan turun sangat deras dalam waktu singkat sehingga air langsung mengalir di permukaan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Limpasan cepat, tanah gundul miring, dan penguapan tinggi semuanya memperkecil air hujan yang tersimpan di zona akar."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Tanah pasir memiliki kapasitas lapang yang lebih rendah dibanding tanah lempung sehingga lebih cepat mengering setelah disiram.",
+   "a": "B",
+   "e": "Pori tanah pasir berukuran besar sehingga air mudah lolos ke bawah zona akar akibat gravitasi."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Apa yang terjadi pada tanaman cabai apabila kelembapan tanah dibiarkan terus berada di atas kapasitas lapang?",
+   "o": [
+    [
+     "Daun berubah menjadi jauh lebih tebal dan tumbuh dua kali lipat",
+     "Tanaman cabai bukan tanaman rawa; genangan berkepanjangan mengganggu pernapasan akar."
+    ],
+    [
+     "Pori tanah dipenuhi air sehingga akar kekurangan oksigen dan rawan membusuk",
+     ""
+    ],
+    [
+     "Penyerapan hara meningkat karena seluruh mineral larut sempurna",
+     "Akar yang kehabisan udara tidak mampu menyerap hara secara normal."
+    ],
+    [
+     "Suhu tanah naik tajam sampai membakar ujung batang",
+     "Tanah jenuh air cenderung terasa lebih dingin dan lembap, bukan terbakar."
+    ]
+   ],
+   "a": "B",
+   "e": "Kelebihan air di atas kapasitas lapang mengusir udara dari pori tanah sehingga akar kekurangan oksigen."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Tanah lempung di kebun gizi posyandu memiliki kapasitas lapang 36% dan titik layu 18%. Berapa persen titik tengah rentang kelembapan tersedia pada tanah tersebut?",
+   "a": {
+    "accepted": [
+     "27",
+     "27%",
+     "27 persen"
+    ],
+    "numeric": 27,
+    "tolerance": 0
+   },
+   "e": "Titik tengah = (36% + 18%) / 2 = 54% / 2 = 27%."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Suatu tanah pasir memiliki kapasitas lapang 20% dan titik layu 8%. Pada kelembapan 12%, berada di manakah posisi tanah itu terhadap titik tengah rentangnya?",
+   "o": [
+    [
+     "Di atas kapasitas lapang sehingga harus segera dibuatkan parit drainase",
+     "Batas kapasitas lapang pasir ini 20%, masih jauh di atas kondisi sekarang."
+    ],
+    [
+     "Tepat di tengah rentang tersedia sehingga sudah seimbang",
+     "Nilai 12% lebih kecil daripada rata-rata kedua batas tanah tersebut."
+    ],
+    [
+     "Di bawah titik tengah 14% sehingga mendekati batas perlu siram",
+     ""
+    ],
+    [
+     "Sudah melewati titik layu bawah sehingga tanaman pasti mati",
+     "Titik layu ada di angka 8%, masih berada di bawah pembacaan sensor."
+    ]
+   ],
+   "a": "C",
+   "e": "Titik tengah = (20% + 8%) / 2 = 14%. Bacaan 12% berada di bawah 14%, artinya air tersedia mulai menipis."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Seorang petani kebun hidro-organik membandingkan dua pot tanah bervolume sama: Pot P (tanah pasir, kapasitas lapang 18%, titik layu 6%) terbaca 15%, dan Pot Q (tanah lempung, kapasitas lapang 34%, titik layu 16%) juga terbaca 15%. Keputusan yang benar adalah ...",
+   "o": [
+    [
+     "Keduanya tidak perlu disiram karena sama-sama di atas 10%",
+     "Patokan umum 10% mengabaikan sifat fisik tanah lempung yang titik layunya lebih tinggi."
+    ],
+    [
+     "Pot P wajib segera disiram dan Pot Q ditunda karena tanah lempung kuat",
+     "Perbandingan arah kebutuhan air terbalik dari rentang kapasitas lapang dan titik layu keduanya."
+    ],
+    [
+     "Kedua pot perlu dihentikan drainasenya karena angka 15% sudah jenuh",
+     "Kelembapan 15% belum melampaui kapasitas lapang pada tanah pasir maupun lempung."
+    ],
+    [
+     "Pot P masih cukup lembap, Pot Q di bawah titik layu dan perlu disiram",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Pada pasir titik tengahnya 12% sehingga 15% cukup. Pada lempung titik layunya 16% sehingga 15% sudah sangat kering."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Grafik kelembapan harian bedeng pasir setelah siraman 50 L menunjukkan angka turun dari 18% ke 10% dalam 20 jam, sementara bedeng lempung turun dari 34% ke 28% dalam 20 jam. Strategi siram mana yang paling sesuai untuk bedeng pasir?",
+   "o": [
+    [
+     "Berikan air dalam porsi lebih kecil tetapi dengan jadwal pemicu lebih sering sesuai sensor",
+     ""
+    ],
+    [
+     "Siram sekaligus 150 L sekali seminggu agar tahan lama",
+     "Porsi besar melebihi kapasitas lapang pasir sehingga sebagian besar air terbuang ke lapisan dalam."
+    ],
+    [
+     "Kurangi pemasangan sensor karena air pasir mudah ditebak",
+     "Justru perubahan cepat pada pasir membutuhkan pantauan sensor agar tanaman tidak terlambat disiram."
+    ],
+    [
+     "Gunakan acuan angka kapasitas lapang lempung 34% saat menyetel alarm pasir",
+     "Pasir tidak dapat menyimpan air setinggi lempung sehingga pompa akan terus menyala tanpa henti."
+    ]
+   ],
+   "a": "A",
+   "e": "Daya simpan kecil membuat tanah pasir cocok disiram sedikit tetapi lebih sering berdasarkan pembacaan sensor."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kapasitas lapang, titik layu, dan jenis tanah",
+   "q": "Periksa pernyataan berikut tentang pembacaan sensor tanah dan sifat lahan. Manakah yang benar?",
+   "o": [
+    [
+     "Kapasitas lapang dan titik layu selalu bernilai sama untuk semua jenis tanah di Indonesia.",
+     "Tanah pasir, debu, dan lempung memiliki ukuran pori serta daya tahan air yang berbeda."
+    ],
+    [
+     "Pemasangan sensor perlu disesuaikan dengan kedalaman zona akar utama tanaman.",
+     ""
+    ],
+    [
+     "Angka persen kelembapan yang sama dapat bermakna cukup di pasir tetapi kering di lempung.",
+     ""
+    ],
+    [
+     "Kelembapan di atas kapasitas lapang menandakan tanah jenuh dan aliran air perlu ditahan.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Interpretasi angka sensor harus selalu dikaitkan dengan jenis tanah dan kedalaman akar tanaman."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Sebuah kebun melon memiliki 2 bedeng yang masing-masing luasnya 16 m². Kebutuhan air tanaman 5 mm dan hujan efektif 2 mm. Berapa liter total air siram untuk kedua bedeng tersebut?",
+   "a": {
+    "accepted": [
+     "96",
+     "96 L",
+     "96 liter"
+    ],
+    "numeric": 96,
+    "tolerance": 0
+   },
+   "e": "Luas total = 2 × 16 m² = 32 m². Tinggi bersih = 5 mm − 2 mm = 3 mm. Volume = 32 m² × 3 mm = 96 L."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Petugas kebun membaca data petak kangkung (luas 30 m², kapasitas lapang 34%, titik layu 16%): ET_c = 6 mm, hujan efektif = 6 mm, kelembapan = 23%. Seorang siswa menyarankan menyiram 90 L karena 23% di bawah titik tengah 25%. Evaluasi saran tersebut.",
+   "o": [
+    [
+     "Saran benar karena tanah selalu butuh siraman walau baru saja hujan",
+     "Menambah air saat kebutuhan bersih nol dapat memperbesar risiko jenuh dan memboroskan listrik."
+    ],
+    [
+     "Saran kurang tepat; hujan menutup ET_c sehingga kebutuhannya 0 L",
+     ""
+    ],
+    [
+     "Saran kurang tepat karena volume seharusnya digandakan menjadi 180 L",
+     "Tidak ada kekurangan air harian yang membenarkan penggandaan volume siram."
+    ],
+    [
+     "Saran benar karena luas 30 m² tidak boleh memakai acuan hujan efektif",
+     "Rumus kebutuhan bersih tetap berlaku untuk semua luas bedeng kebun."
+    ]
+   ],
+   "a": "B",
+   "e": "Saat hujan efektif 6 mm sama dengan ET_c 6 mm, kebutuhan bersih adalah 0 mm sehingga irigasi sebaiknya ditunda."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Pilih semua kondisi yang mewajibkan keputusan TUNDA SIRAM pada bedeng cabai.",
+   "o": [
+    [
+     "Kelembapan tanah 28% berada di atas titik tengah 25% saat ET_c 4 mm dan hujan efektif 1 mm.",
+     ""
+    ],
+    [
+     "Kelembapan sensor tercatat 37% sementara kapasitas lapang tanah 34%.",
+     ""
+    ],
+    [
+     "Kelembapan tanah 17% pada lempung dengan titik layu 16%, ET_c 6 mm, dan hujan efektif 0 mm.",
+     "Kondisi ini sangat dekat titik layu dengan kekurangan bersih tinggi sehingga wajib disiram."
+    ],
+    [
+     "ET_c harian 5 mm dan hujan efektif yang terserap tercatat 5 mm.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Penyiraman ditunda bila tanah jenuh, kebutuhan bersih nol, atau kelembapan masih di atas titik tengah rentang tersedia."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Sebuah sekolah memiliki data empat petak tanaman yang semuanya bertanah lempung (kapasitas lapang 32%, titik layu 14%, titik tengah 23%): P1 (kel 20%, d = 3 mm), P2 (kel 35%, d = 2 mm), P3 (kel 25%, d = 4 mm), P4 (kel 19%, d = 0 mm). Evaluasi semua keputusan yang tepat.",
+   "o": [
+    [
+     "P3 ditunda karena kelembapan masih di atas titik tengah 23%.",
+     ""
+    ],
+    [
+     "P2 harus ditunda dan drainasenya diperiksa karena melebihi kapasitas lapang.",
+     ""
+    ],
+    [
+     "Hanya P1 yang membutuhkan penyiraman sesuai volume bersihnya.",
+     ""
+    ],
+    [
+     "P4 wajib segera disiram karena kelembapannya 19% di bawah titik tengah.",
+     "Pada P4 kebutuhan bersih d = 0 mm karena hujan efektif sudah mencukupi ET_c."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Hanya P1 yang memenuhi dua syarat siram (tidak melebihi kapasitas lapang, d > 0, dan kelembapan di bawah titik tengah)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Di kebun praktik SMK, dua petak cabai menggunakan jadwal tetap pukul 07.00 sebanyak 100 L per hari. Dalam seminggu terakhir hujan deras turun tiga hari berturut-turut sehingga beberapa daun cabai menguning dan layu basah. Jelaskan mengapa hal itu terjadi menggunakan konsep kapasitas lapang, hujan efektif, dan kebutuhan air bersih, lalu usulkan aturan keputusan baru.",
+   "a": {
+    "model_answer": "Daun menguning dan layu basah terjadi karena air siraman jadwal tetap ditambah hujan efektif membuat kelembapan zona akar melampaui kapasitas lapang. Pori tanah terisi penuh air sehingga akar kekurangan oksigen dan membusuk. Aturan keputusan baru harus menghitung d = ET_c − hujan efektif dan memeriksa bacaan sensor tanah: tunda dan cek drainase bila kelembapan di atas kapasitas lapang, tunda siram bila d bernilai nol atau kelembapan di atas titik tengah, dan siram V = A × d hanya saat kondisi kering terpenuhi.",
+    "rubric": [
+     "Menghubungkan jadwal kaku ditambah hujan efektif dengan kelembapan yang melewati kapasitas lapang.",
+     "Menjelaskan sebab daun menguning/busuk karena akar kekurangan oksigen di pori tanah jenuh.",
+     "Menuliskan syarat perhitungan kebutuhan air bersih (ET_c dikurangi hujan efektif) dan V = A × d.",
+     "Merumuskan aturan keputusan baru untuk kondisi terlalu jenuh, cukup air, dan butuh siram."
+    ]
+   },
+   "e": "Keputusan berbasis data mencegah akar tercekik air sekaligus menghemat pemakaian pompa."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Kelompok tani desa mengeluh bahwa tanah pasir di tepi sungai boros air dan tanaman bawang sering layu pada sore hari walaupun pagi harinya sudah disiram 200 L sekali jalan pada bedeng 25 m². Analisis masalahnya dan susun strategi penyiraman yang lebih sesuai.",
+   "a": {
+    "model_answer": "Siraman 200 L pada bedeng 25 m² setara tinggi air 8 mm dalam satu waktu, jauh melebihi daya tahan air tanah pasir yang berpori besar. Sebagian besar air meresap lolos ke bawah zona akar sebelum sore hari sehingga tanaman kembali layu. Strategi yang tepat adalah membagi total air menjadi dua atau tiga kali siram bervolume kecil (misalnya berdasarkan sensor di zona akar) serta menambahkan mulsa atau bahan organik untuk membantu menahan kelembapan.",
+    "rubric": [
+     "Menghitung tinggi air siraman setara 8 mm (200 L dibagi 25 m²).",
+     "Menjelaskan bahwa pori besar tanah pasir membuat air berlebih lolos di bawah zona akar.",
+     "Mengusulkan frekuensi siram lebih sering dengan takaran lebih kecil sesuai bacaan sensor.",
+     "Menambahkan upaya pendukung seperti mulsa atau bahan organik untuk mengurangi kehilangan air."
+    ]
+   },
+   "e": "Menyesuaikan ukuran porsi air dengan daya simpan tanah mencegah kehilangan air percuma."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Keputusan irigasi berbasis data lahan",
+   "q": "Rancanglah panduan pencatatan harian sederhana untuk kebun gizi sekolah seluas 20 m² (tanah lempung, kapasitas lapang 34%, titik layu 16%). Panduan wajib memuat data yang dicatat, cara menghitung kebutuhan air bersih dan volume siram (beri satu contoh hitungan hari cerah), serta batas keputusan untuk menyiram, menunda, atau mengecek drainase.",
+   "a": {
+    "model_answer": "Data harian yang dicatat: tanggal, ET_c latihan (mm), curah hujan efektif (mm), dan pembacaan sensor kelembapan zona akar (%). Rumus: d = ET_c − hujan efektif, lalu V = 20 × d (jika d bernilai nol atau negatif maka V = 0 L). Contoh hari cerah: ET_c = 6 mm, hujan efektif = 1 mm, kelembapan = 21%. Karena 21% di bawah titik tengah 25% dan di bawah kapasitas lapang 34%, maka d = 5 mm dan V = 20 × 5 = 100 L. Aturan: lebih dari 34% berarti tunda dan cek drainase; d = 0 mm atau kelembapan 25% sampai 34% berarti tunda siram; di bawah 25% dengan d > 0 berarti siram sesuai volume V.",
+    "rubric": [
+     "Menyebutkan data harian penting (ET_c, hujan efektif, dan kelembapan sensor zona akar).",
+     "Menuliskan rumus kebutuhan bersih dan konversi volume untuk luas 20 m².",
+     "Menyajikan satu contoh perhitungan angka yang benar beserta satuannya.",
+     "Menetapkan batas keputusan jelas untuk ketiga kondisi: siram, tunda, dan periksa drainase."
+    ]
+   },
+   "e": "Panduan pencatatan sederhana memudahkan siswa menjaga kebun secara konsisten dan berbasis data."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Durasi pompa dan katup solenoida",
+   "q": "Katup solenoida pada sistem irigasi tetes berfungsi membuka atau menutup aliran air berdasarkan sinyal listrik dari panel kendali.",
+   "a": "B",
+   "e": "Katup solenoida adalah aktuator elektrik yang menerjemahkan sinyal perintah menjadi aliran air nyata di pipa tetes."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Durasi pompa dan katup solenoida",
+   "q": "Bedeng hidroponik-substrat sekolah memerlukan 144 L air irigasi. Bila debit total pipa tetes 12 L/menit, berapa menit durasi pompa harus aktif?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 menit",
+     "12 mnt"
+    ],
+    "numeric": 12,
+    "tolerance": 0
+   },
+   "e": "Bagi kebutuhan air dengan debitnya: 144 L : 12 L/menit = 12 menit. Lebih lama dari itu, air yang diberikan melebihi kebutuhan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Durasi pompa dan katup solenoida",
+   "q": "Pompa irigasi tetes berdebit 7 L/menit menyala selama 18 menit tanpa terputus hujan. Berapa liter air yang mengalir ke bedeng?",
+   "o": [
+    [
+     "126 L",
+     ""
+    ],
+    [
+     "25 L",
+     "Volume dihitung dari penjumlahan debit dan durasi, padahal keduanya harus dikalikan."
+    ],
+    [
+     "96 L",
+     "Durasi seolah kurang dari 14 menit sehingga hasil kali meleset."
+    ],
+    [
+     "140 L",
+     "Perhitungan membulatkan durasi menjadi 20 menit, bukan 18 menit."
+    ]
+   ],
+   "a": "A",
+   "e": "Volume air V = Q × t = 7 L/menit × 18 menit = 126 L."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Durasi pompa dan katup solenoida",
+   "q": "Dua jalur pipa tetes paralel masing-masing berdebit 4 L/menit dan 6 L/menit menyala bersamaan untuk memenuhi kebutuhan 180 L. Berapa menit durasi yang dibutuhkan?",
+   "o": [
+    [
+     "45 menit",
+     "Hanya debit jalur kecil 4 L/menit yang dipakai sebagai pembagi."
+    ],
+    [
+     "30 menit",
+     "Hanya debit jalur besar 6 L/menit yang dipakai sehingga kedua jalur lupa digabung."
+    ],
+    [
+     "18 menit",
+     ""
+    ],
+    [
+     "180 menit",
+     "Volume air langsung ditulis sebagai waktu tanpa dibagi debit gabungan."
+    ]
+   ],
+   "a": "C",
+   "e": "Debit gabungan Q = 4 + 6 = 10 L/menit. Durasi t = 180 L / 10 L/menit = 18 menit."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Durasi pompa dan katup solenoida",
+   "q": "Sebuah tandon cadangan hanya berisi 105 L air aman. Bila pompa berdebit 7,5 L/menit, berapa menit paling lama pompa boleh menyala sebelum tandon mencapai batas kosong aman?",
+   "a": {
+    "accepted": [
+     "14",
+     "14 menit",
+     "14 mnt"
+    ],
+    "numeric": 14,
+    "tolerance": 0
+   },
+   "e": "Waktu maksimum = 105 L / 7,5 L/menit = 14 menit."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Ambang ganda dan pencegahan osilasi",
+   "q": "Menyetel ambang nyala dan ambang mati pada angka yang sama membuat katup solenoida bekerja lebih awet.",
+   "a": "S",
+   "e": "Satu angka ambang tunggal justru membuat pompa dan katup hidup-mati terus setiap ada riak kecil pembacaan sensor."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Ambang ganda dan pencegahan osilasi",
+   "q": "Mengapa pada panel irigasi otomatis diperlukan jarak antara ambang nyala dan ambang mati?",
+   "o": [
+    [
+     "Menghilangkan kebutuhan sumber listrik untuk katup solenoida",
+     "Katup solenoida tetap memerlukan daya saat membuka atau menahan posisi."
+    ],
+    [
+     "Memberi jeda agar pompa tidak menyala-mati berulang kali",
+     ""
+    ],
+    [
+     "Membuat pipa tetes mampu mengalirkan pupuk padat secara otomatis",
+     "Pengaturan dua ambang hanya mengendalikan buka-tutup air berdasarkan kelembapan."
+    ],
+    [
+     "Mengubah tanah pasir di bedeng menjadi tanah lempung",
+     "Sifat fisik tanah tidak berubah hanya karena setelan panel kendali."
+    ]
+   ],
+   "a": "B",
+   "e": "Ambang ganda menciptakan pita histeresis yang melindungi motor pompa dan kumparan katup dari keausan cepat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Ambang ganda dan pencegahan osilasi",
+   "q": "Pada sistem irigasi otomatis tanah lempung, apa peran utama dari fitur tunda hujan?",
+   "o": [
+    [
+     "Mempercepat laju penguapan air pada daun cabai",
+     "Tunda hujan hanya membaca cuaca untuk mematikan pompa, bukan memanaskan udara."
+    ],
+    [
+     "Menggandakan debit pompa ketika langit mendung",
+     "Saat hujan justru tidak perlu menambah air, apalagi menggandakan debit."
+    ],
+    [
+     "Menghapus data kelembapan tanah hari sebelumnya",
+     "Catatan riwayat tetap disimpan oleh sistem pemantau."
+    ],
+    [
+     "Menahan penyiraman saat hujan sedang turun",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tunda hujan mencegah air irigasi terbuang percuma di atas tanah yang sudah menerima air hujan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Ambang ganda dan pencegahan osilasi",
+   "q": "Kebun melon memiliki titik layu 14%, cadangan aman bawah 5%, dan potensi penurunan kelembapan 3% selama jeda tanggap sensor. Berapa ambang nyala minimal yang harus dipasang?",
+   "o": [
+    [
+     "22%",
+     ""
+    ],
+    [
+     "19%",
+     "Penurunan kelembapan selama jeda tanggap sensor belum ditambahkan."
+    ],
+    [
+     "17%",
+     "Cadangan aman 5% terlewat dari penjumlahan ambang bawah."
+    ],
+    [
+     "25%",
+     "Jumlah 14 + 5 + 3 tidak mencapai angka 25% sehingga terlalu tinggi."
+    ]
+   ],
+   "a": "A",
+   "e": "Ambang nyala minimal = 14% + 5% + 3% = 22%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Ambang ganda dan pencegahan osilasi",
+   "q": "Kapasitas lapang bedeng stroberi adalah 35%. Bila pengelola menetapkan cadangan atas 3% agar tidak jenuh, serta jarak ambang ganda 11%, berapa persen ambang nyala yang sesuai jika ambang mati tepat di batas atas aman?",
+   "a": {
+    "accepted": [
+     "21",
+     "21%",
+     "21 persen"
+    ],
+    "numeric": 21,
+    "tolerance": 0
+   },
+   "e": "Ambang mati = 35% − 3% = 32%. Ambang nyala = 32% − 11% = 21%."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Interlock tandon rendah dan tunda hujan",
+   "q": "Ketika tandon berada di bawah batas aman, pompa tetap boleh menyala selama tanah sangat kering.",
+   "a": "S",
+   "e": "Pompa yang dipaksa menyala tanpa air akan berjalan kering, cepat panas, dan rusak."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Interlock tandon rendah dan tunda hujan",
+   "q": "Persamaan panel: Pompa = Nyala DAN Tandon Cukup DAN (TIDAK Hujan). Bila sensor tanah meminta siram (Nyala = 1), air tandon mencukupi (Tandon Cukup = 1), dan cuaca cerah (Hujan = 0), berapa keluaran Pompa?",
+   "o": [
+    [
+     "0 karena nilai Hujan sama dengan nol",
+     "Dalam gerbang TIDAK Hujan, masukan 0 berubah menjadi izin bernilai 1."
+    ],
+    [
+     "0 karena tandon harus dikuras dulu baru boleh menyala",
+     "Justru tandon harus terisi cukup agar pompa aman memompa air."
+    ],
+    [
+     "1 (pompa menyala)",
+     ""
+    ],
+    [
+     "Tidak tentu karena butuh data suhu udara malam",
+     "Persamaan kendali ini hanya bergantung pada tiga masukan biner tersebut."
+    ]
+   ],
+   "a": "C",
+   "e": "TIDAK Hujan = TIDAK 0 = 1. Hasil 1 DAN 1 DAN 1 = 1 sehingga pompa menyala."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Interlock tandon rendah dan tunda hujan",
+   "q": "Sesi irigasi otomatis dirancang 24 menit dengan debit 5 L/menit. Pada menit ke-9 sensor hujan aktif sehingga interlock memutus pompa. Berapa liter air yang tidak jadi dikeluarkan berkat interlock?",
+   "a": {
+    "accepted": [
+     "75",
+     "75 L",
+     "75 liter"
+    ],
+    "numeric": 75,
+    "tolerance": 0
+   },
+   "e": "Sisa waktu batal = 24 − 9 = 15 menit. Air yang dihemat = 15 menit × 5 L/menit = 75 L."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Interlock tandon rendah dan tunda hujan",
+   "q": "Di sebuah desa, pelampung tandon rendah macet pada posisi selalu menganggap air penuh (selalu 1). Apa risiko paling nyata saat musim kemarau panjang?",
+   "o": [
+    [
+     "Katup solenoida akan selalu menutup saat tandon mulai penuh",
+     "Pelampung macet di posisi penuh justru membuat interlock kehilangan kemampuan mendeteksi air habis."
+    ],
+    [
+     "Pompa berjalan kering saat tandon kosong sehingga rusak",
+     ""
+    ],
+    [
+     "Sensor hujan otomatis mati selamanya",
+     "Sensor hujan berada di jalur masukan terpisah dari pelampung tandon."
+    ],
+    [
+     "Kebutuhan air tanaman turun menjadi nol",
+     "Cuaca kemarau justru meningkatkan kebutuhan air tanaman, bukan menghilangkannya."
+    ]
+   ],
+   "a": "B",
+   "e": "Kerusakan pelampung yang terkunci bernilai 1 menghilangkan proteksi jalan kering pada pompa."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Interlock tandon rendah dan tunda hujan",
+   "q": "Pilih semua situasi ketika pompa irigasi otomatis WAJIB dalam keadaan mati oleh interlock.",
+   "o": [
+    [
+     "Air tandon turun melewati batas aman minimum pompa meskipun tanah kering.",
+     ""
+    ],
+    [
+     "Tombol darurat normalnya tertutup terputus atau ditekan oleh guru.",
+     ""
+    ],
+    [
+     "Sensor hujan mendeteksi hujan aktif saat jadwal siram sedang berlangsung.",
+     ""
+    ],
+    [
+     "Cuaca cerah, tandon penuh, dan kelembapan tanah berada di bawah ambang nyala.",
+     "Seluruh syarat aman terpenuhi sehingga pompa seharusnya menyala."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Gerbang DAN pada interlock menghentikan pompa segera setelah salah satu syarat aman gagal."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Dalam rekaman tiga hari, pompa berbasis jadwal kaku menyala 6 kali (total 300 L) termasuk saat hujan lebat hari kedua, sedangkan sistem sensor menyala 3 kali (total 150 L). Berapa persen penghematan air dan apa sumber utamanya?",
+   "o": [
+    [
+     "25% karena debit pompa dikurangi seperempatnya",
+     "Selisih 150 L terhadap 300 L adalah separuh, bukan seperempat, dan debit kedua alat sama."
+    ],
+    [
+     "100% karena tidak ada air yang dipakai sama sekali",
+     "Sistem sensor tetap mengalirkan 150 L pada saat tanah kering."
+    ],
+    [
+     "50% karena pipa tetes dipasang lebih pendek dari jadwal kaku",
+     "Perubahan terjadi pada aturan pemicu pompa, bukan panjang pipa."
+    ],
+    [
+     "50% karena sensor mencegah siraman yang tidak diperlukan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Penghematan = (300 − 150) / 300 × 100% = 50%, berkat sensor kelembapan dan tunda hujan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Seorang siswa menyetel ambang nyala 27% dan ambang mati 31% pada tanah lempung (titik layu 16%, kapasitas lapang 34%). Apa kekurangan utama setelan tersebut?",
+   "o": [
+    [
+     "Jarak ambang hanya 4% sehingga pompa sering hidup-mati",
+     ""
+    ],
+    [
+     "Ambang mati 31% sudah meluapkan air di atas kapasitas lapang",
+     "Batas kapasitas lapang 34% masih berada di atas angka 31%."
+    ],
+    [
+     "Ambang nyala 27% terlalu dekat dengan titik layu",
+     "Selisihnya masih 11% di atas titik layu sehingga aman dari layu."
+    ],
+    [
+     "Tanah lempung seharusnya tidak memakai sensor sama sekali",
+     "Justru sensor membantu menjaga lempung tetap di rentang ideal tanpa jenuh."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih 31% − 27% = 4% terlalu rapat bagi pompa sehingga siklus hidup-mati menjadi terlalu padat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Data uji menunjukkan durasi siram 20 menit pada debit 10 L/menit selalu membuat air merembes keluar dari bedeng setelah menit ke-14. Perbaikan setelan paling masuk akal adalah ...",
+   "o": [
+    [
+     "Menaikkan durasi menjadi 30 menit agar air makin dalam",
+     "Memperpanjang durasi justru membuang lebih banyak air melewati zona akar."
+    ],
+    [
+     "Melepas pengaman tandon rendah agar pompa lebih kencang",
+     "Interlock tandon tidak berhubungan dengan kelebihan volume siram bedeng."
+    ],
+    [
+     "Menurunkan durasi siram maksimum ke sekitar 14 menit",
+     ""
+    ],
+    [
+     "Mengubah nama ambang mati pada layar tanpa mengubah angka",
+     "Mengubah label tidak mengurangi volume 200 L yang mengalir ke tanah."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada menit ke-14 volume mencapai 140 L; menambah 6 menit lagi membuang 60 L di luar daya simpan zona akar."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Manakah pernyataan yang benar mengenai perbedaan uji jadwal kaku dan uji berbasis sensor pada modul ini?",
+   "o": [
+    [
+     "Variabel yang sengaja dibedakan hanyalah pemicu penyiraman (waktu vs sensor dan tunda hujan).",
+     ""
+    ],
+    [
+     "Luas lahan, debit pompa, dan kondisi cuaca dipertahankan sama agar perbandingan adil.",
+     ""
+    ],
+    [
+     "Pada hari hujan, sistem jadwal kaku berisiko membuat kelembapan melampaui kapasitas lapang.",
+     ""
+    ],
+    [
+     "Uji sensor menggunakan debit pompa dua kali lebih besar daripada jadwal kaku.",
+     "Perbandingan menjadi tidak adil bila debit ikut diubah bersamaan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Percobaan terkontrol hanya mengubah satu variabel bebas yaitu aturan pemicu pompa."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Pilih semua langkah pemeriksaan wajib sebelum menerapkan setelan durasi siram otomatis di kebun sekolah.",
+   "o": [
+    [
+     "Periksa fungsi pelampung batas tandon rendah sebelum pompa dihubungkan ke arus.",
+     ""
+    ],
+    [
+     "Uji respons interlock tunda hujan dengan membasahi sensor hujan secara aman.",
+     ""
+    ],
+    [
+     "Ukur debit nyata pipa tetes (L/menit) agar rumus durasi memakai data sebenarnya.",
+     ""
+    ],
+    [
+     "Biarkan katup solenoida tanpa pembatas waktu maksimum meski sensor kelembapan terlepas.",
+     "Tanpa batas durasi maksimum, gangguan sensor bisa membanjiri bedeng dan menguras tandon."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pengujian debit, interlock tandon, sensor hujan, dan batas durasi maksimum mencegah kegagalan sistem."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Seorang siswa menguji rancangan irigasi otomatis berdebit 8 L/menit untuk bedeng bertitik layu 15% dan kapasitas lapang 33%. Ia memilih ambang nyala 21%, ambang mati 31%, durasi maks 18 menit (kebutuhan 120 L, batas tandon 160 L), serta hanya memasang tunda hujan tanpa pengaman tandon rendah. Evaluasi semua pernyataan yang tepat.",
+   "o": [
+    [
+     "Rancangan masih belum lulus karena tidak memiliki interlock tandon rendah.",
+     ""
+    ],
+    [
+     "Durasi 18 menit hanya mengalirkan 96 L sehingga kurang dari kebutuhan bedeng.",
+     "Pada debit 8 L/menit, 18 menit mengalirkan 144 L, bukan 96 L."
+    ],
+    [
+     "Jarak ambang ganda 10% sudah cukup lebar dan aman dari batas layu maupun jenuh.",
+     ""
+    ],
+    [
+     "Durasi 18 menit menghasilkan 144 L, masih di antara kebutuhan 120 L dan batas tandon 160 L.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Ambang dan volume sudah lulus, tetapi tidak adanya interlock tandon rendah membahayakan pompa."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Kebun cabai SMK memakai sistem irigasi tetes satu ambang 24% tanpa tunda hujan. Setiap pagi pompa sering berbunyi klik hidup-mati belasan kali dalam 10 menit, dan saat hujan deras di siang hari pompa tetap menyiram bila angin mengeringkan probe atas. Analisis dua kelemahan rancangan tersebut dan berikan perbaikannya.",
+   "a": {
+    "model_answer": "Kelemahan pertama adalah penggunaan satu ambang tunggal sehingga fluktuasi kecil di sekitar 24% membuat katup dan pompa hidup-mati berulang kali dan cepat aus. Perbaikannya adalah memakai ambang ganda (misalnya nyala 22% dan mati 32%) dengan jarak aman. Kelemahan kedua adalah tidak adanya interlock tunda hujan sehingga air tetap mengalir di hari hujan. Perbaikannya adalah menambahkan sensor hujan sebagai syarat DAN (TIDAK Hujan) pada jalur pompa.",
+    "rubric": [
+     "Mengidentifikasi bahwa satu ambang menyebabkan pompa hidup-mati terus akibat fluktuasi kecil.",
+     "Mengusulkan penerapan ambang ganda dengan jarak memadai antara ambang nyala dan mati.",
+     "Mengidentifikasi bahaya ketiadaan tunda hujan saat curah hujan tinggi.",
+     "Menyatakan penambahan interlock logika DAN (TIDAK Hujan) pada pengendali pompa."
+    ]
+   },
+   "e": "Ambang ganda melindungi perangkat keras, sedangkan interlock hujan mencegah pemborosan air dan tanah jenuh."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Dalam pengujian kebun tomat, air tandon berkapasitas aman 180 L selalu habis di tengah sesi siram saat pompa berdebit 10 L/menit disetel durasi 20 menit. Jika kebutuhan air bedeng sebenarnya hanya 140 L, jelaskan mengapa masalah itu terjadi, hitung durasi yang tepat, dan sebutkan pengaman wajib agar pompa tidak rusak jika tandon sedang diisi ulang terlambat.",
+   "a": {
+    "model_answer": "Durasi 20 menit pada debit 10 L/menit mengeluarkan 200 L air, melebihi kebutuhan 140 L sekaligus melampaui kapasitas aman tandon 180 L sehingga tandon kering. Durasi tepat untuk kebutuhan 140 L adalah t = 140 / 10 = 14 menit. Pengaman wajibnya adalah interlock pelampung tandon rendah yang memutus arus pompa secara otomatis sebelum air menyentuh batas hisap kering.",
+    "rubric": [
+     "Menghitung volume yang keluar pada 20 menit yaitu 200 L dan membandingkannya dengan tandon 180 L.",
+     "Menjelaskan akibat tandon terkuras melebihi batas aman pompa.",
+     "Menghitung durasi yang tepat yaitu 14 menit (140 L dibagi 10 L/menit).",
+     "Menyebutkan pemasangan interlock tandon rendah untuk mencegah pompa berjalan kering."
+    ]
+   },
+   "e": "Sesuaikan durasi dengan kebutuhan air dan kapasitas tandon, lalu lindungi dengan interlock level air."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis dan perancangan kendali irigasi",
+   "q": "Rancanglah spesifikasi setelan irigasi otomatis untuk bedeng tomat siswa dengan data latihan: tanah lempung (titik layu 16%, kapasitas lapang 34%), cadangan bawah 4%, penurunan selama jeda 2%, cadangan atas 2%, jarak ambang minimal 10%, debit pipa tetes 8 L/menit, kebutuhan air sekali siram 120 L, batas tandon aman 140 L. Tunjukkan seluruh hitungan dan aturan interlock-nya.",
+   "a": {
+    "model_answer": "Ambang nyala minimal = 16% + 4% + 2% = 22%. Ambang mati maksimal = 34% − 2% = 32%. Jarak ambang = 32% − 22% = 10% (memenuhi syarat minimal 10%). Durasi siram dari kebutuhan 120 L: t = 120 L / 8 L/menit = 15 menit (volume tandon 120 L masih di bawah batas aman 140 L; durasi tidak boleh melebihi 17,5 menit). Aturan interlock: Pompa = (perintah ambang ganda) DAN tandon cukup DAN (TIDAK hujan), dilengkapi batas waktu maksimum.",
+    "rubric": [
+     "Menghitung ambang nyala 22% dan ambang mati 32% beserta pemeriksaan jarak minimal 10%.",
+     "Menghitung durasi pompa 15 menit dari rumus t = V / Q.",
+     "Memeriksa volume 120 L terhadap batas aman tandon 140 L.",
+     "Menuliskan aturan interlock lengkap (tandon cukup dan tidak hujan)."
+    ]
+   },
+   "e": "Spesifikasi lengkap menggabungkan batas tanah, jarak ambang, debit pipa, serta interlock pengaman."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Efisiensi air dan penghematan bersih",
+   "q": "Efisiensi air irigasi dihitung dengan membagi hasil panen dalam kilogram dengan total volume air dalam meter kubik.",
+   "a": "B",
+   "e": "Satuan efisiensi air adalah kg/m³, menunjukkan berapa kilogram hasil panen yang diperoleh dari setiap meter kubik air."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Efisiensi air dan penghematan bersih",
+   "q": "Kebun cabai kelompok tani menghasilkan 225 kg cabai dengan total pemakaian air 45 m³ dalam satu musim. Berapa efisiensi airnya (dalam kg/m³)?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 kg/m³",
+     "5,0 kg/m³"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "Efisiensi air = 225 kg / 45 m³ = 5 kg/m³."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efisiensi air dan penghematan bersih",
+   "q": "Penerapan irigasi tetes menghemat 40 m³ air per musim (tarif Rp4.000/m³) dan menaikkan panen sebesar 25 kg (harga Rp16.000/kg). Biaya perawatan Rp80.000/musim. Berapa penghematan bersihnya?",
+   "o": [
+    [
+     "Rp560.000",
+     "Biaya perawatan rutin Rp80.000 per musim belum dikurangkan dari manfaat kotor."
+    ],
+    [
+     "Rp480.000",
+     ""
+    ],
+    [
+     "Rp320.000",
+     "Nilai penghematan air Rp160.000 belum dijumlahkan ke tambahan hasil panen."
+    ],
+    [
+     "Rp400.000",
+     "Tambahan panen saja yang dihitung tanpa memasukkan penghematan air maupun perawatan."
+    ]
+   ],
+   "a": "B",
+   "e": "Hemat air = 40 × Rp4.000 = Rp160.000. Tambah panen = 25 × Rp16.000 = Rp400.000. Bersih = 160.000 + 400.000 − 80.000 = Rp480.000."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Efisiensi air dan penghematan bersih",
+   "q": "Pada suatu musim tanam, petak irigasi curah menghabiskan 75.000 L air dan menghasilkan 150 kg sayur. Berapa efisiensi airnya dalam kg/m³?",
+   "o": [
+    [
+     "0,002 kg/m³",
+     "Volume 75.000 L tidak diubah ke meter kubik terlebih dahulu."
+    ],
+    [
+     "0,5 kg/m³",
+     "Perbandingan terbalik antara volume 75 m³ dan panen 150 kg."
+    ],
+    [
+     "5,0 kg/m³",
+     "Volume seolah dianggap hanya 30 m³ bukan 75 m³."
+    ],
+    [
+     "2,0 kg/m³",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Konversi: 75.000 L = 75 m³. Efisiensi air = 150 kg / 75 m³ = 2,0 kg/m³."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Efisiensi air dan penghematan bersih",
+   "q": "Nilai penghematan air dan listrik di kebun tomat Rp220.000 per musim, tambahan penjualan panen Rp310.000 per musim, dan biaya perawatan Rp70.000 per musim. Berapa ribu rupiah penghematan bersih per musim?",
+   "a": {
+    "accepted": [
+     "460",
+     "460 ribu",
+     "460 ribu rupiah"
+    ],
+    "numeric": 460,
+    "tolerance": 0
+   },
+   "e": "Penghematan bersih = 220.000 + 310.000 − 70.000 = Rp460.000 (460 ribu rupiah) per musim."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Biaya awal dan waktu balik modal",
+   "q": "Perhitungan waktu balik modal yang baik boleh mengabaikan biaya perawatan sensor dan pipa tetes setiap musim.",
+   "a": "S",
+   "e": "Biaya perawatan mengurangi penghematan bersih per musim sehingga memperlama waktu balik modal."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Biaya awal dan waktu balik modal",
+   "q": "Apa arti dari waktu balik modal sebesar 3 musim pada paket irigasi tetes sekolah?",
+   "o": [
+    [
+     "Penghematan bersih tiga musim tepat menutup biaya awal alat",
+     ""
+    ],
+    [
+     "Alat harus langsung dibuang setelah dipakai tepat tiga musim",
+     "Alat tetap bisa dipakai selama masih berfungsi baik dan mulai memberi untung bersih sesudahnya."
+    ],
+    [
+     "Harga sensor akan turun menjadi gratis setelah musim ketiga",
+     "Harga pasar alat tidak otomatis turun menjadi nol karena telah balik modal."
+    ],
+    [
+     "Pemakaian air otomatis menjadi nol pada musim keempat",
+     "Tanaman tetap membutuhkan air walau investasi alat sudah kembali."
+    ]
+   ],
+   "a": "A",
+   "e": "Waktu balik modal menunjukkan kapan akumulasi penghematan bersih menyamai biaya investasi awal."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Biaya awal dan waktu balik modal",
+   "q": "Mengapa paket sensor mahal lebih cepat balik modal di kebun 500 m² daripada di bedeng pekarangan 20 m²?",
+   "o": [
+    [
+     "Karena tanah pekarangan tidak dapat dipasang kabel sensor",
+     "Ukuran pekarangan tidak menghalangi pemasangan, melainkan memperkecil nilai manfaatnya."
+    ],
+    [
+     "Karena kebun 500 m² tidak pernah mengalami musim hujan",
+     "Cuaca hujan tetap terjadi tanpa memandang luas kebun."
+    ],
+    [
+     "Karena manfaatnya membesar mengikuti luas, biaya awalnya tetap",
+     ""
+    ],
+    [
+     "Karena tarif listrik pompa selalu turun drastis di kebun kecil",
+     "Skala lahan luaslah yang menyebarkan biaya tetap ke hasil panen lebih besar."
+    ]
+   ],
+   "a": "C",
+   "e": "Biaya tetap sensor mudah tertutupi bila volume air dan panen yang dihemat jauh lebih besar."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Biaya awal dan waktu balik modal",
+   "q": "Kelompok siswa memasang irigasi tetes dengan biaya awal Rp1.750.000. Jika penghematan bersihnya Rp350.000 per musim, berapa musim waktu balik modalnya?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 musim"
+    ],
+    "numeric": 5,
+    "tolerance": 0
+   },
+   "e": "Waktu balik modal = Rp1.750.000 / Rp350.000 = 5 musim."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Biaya awal dan waktu balik modal",
+   "q": "Biaya awal sensor tanah dan pipa tetes Rp1.350.000. Bila target balik modal paling lama 3 musim, minimal berapa ribu rupiah penghematan bersih yang harus dicapai tiap musim?",
+   "a": {
+    "accepted": [
+     "450",
+     "450 ribu",
+     "450 ribu rupiah"
+    ],
+    "numeric": 450,
+    "tolerance": 0
+   },
+   "e": "Penghematan bersih minimal = Rp1.350.000 / 3 musim = Rp450.000 (450 ribu rupiah) per musim."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Perbandingan metode irigasi dan data biaya",
+   "q": "Menghemat volume air melalui irigasi tetes otomatis berarti hasil panen tanaman harus selalu ikut menurun.",
+   "a": "S",
+   "e": "Karena air langsung menuju zona akar dan tidak membuat tanah becek, irigasi tetes justru sering menaikkan hasil panen."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan metode irigasi dan data biaya",
+   "q": "Metode curah memakai 80 m³ air per musim, sedangkan metode tetes memakai 48 m³ pada luas lahan yang sama. Berapa persen penghematan air yang dicapai?",
+   "o": [
+    [
+     "32%",
+     "Selisih 32 m³ langsung ditulis sebagai persen tanpa dibagi pemakaian awal 80 m³."
+    ],
+    [
+     "40%",
+     ""
+    ],
+    [
+     "60%",
+     "Persentase ini menunjukkan porsi air yang masih dipakai, bukan yang dihemat."
+    ],
+    [
+     "25%",
+     "Perhitungan memakai angka 20 m³ sebagai penghematan, tidak sesuai data."
+    ]
+   ],
+   "a": "B",
+   "e": "Hemat air = (80 − 48) / 80 × 100% = 32 / 80 × 100% = 40%."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan metode irigasi dan data biaya",
+   "q": "Biaya awal dua komponen adalah pipa tetes Rp950.000 dan panel sensor lokal Rp650.000. Jika penghematan bersih Rp400.000/musim dan target balik modal maksimal 3,5 musim, apakah paket ini lulus?",
+   "o": [
+    [
+     "Lulus karena biaya awalnya masih di bawah dua juta rupiah",
+     "Biaya rendah saja belum cukup bila syarat balik modal 3,5 musim belum tercapai."
+    ],
+    [
+     "Lulus karena waktu balik modalnya hanya 2,4 musim",
+     "Perhitungan terbalik: biaya dibagi 650 ribu bukan dijumlahkan dengan pipa."
+    ],
+    [
+     "Tidak lulus karena hanya pipa tetes yang boleh dihitung balik modalnya",
+     "Semua biaya awal sistem termasuk sensor wajib dimasukkan dalam hitungan balik modal."
+    ],
+    [
+     "Tidak lulus karena waktu balik modalnya 4,0 musim",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Biaya awal total = Rp950.000 + Rp650.000 = Rp1.600.000. Balik modal = 1.600.000 / 400.000 = 4,0 musim (> 3,5 musim)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Perbandingan metode irigasi dan data biaya",
+   "q": "Data latihan dua metode pada lahan 60 m²: Metode Curah memakai 70 m³ air (panen 105 kg); Metode Tetes memakai 42 m³ air (panen 126 kg). Bagaimana perbandingan efisiensi air keduanya?",
+   "o": [
+    [
+     "Tetes mencapai 3,0 kg/m³, dua kali efisiensi curah",
+     ""
+    ],
+    [
+     "Curah lebih unggul karena total airnya 28 m³ lebih banyak",
+     "Banyaknya air tanpa peningkatan panen justru memperburuk efisiensi."
+    ],
+    [
+     "Tetes mencapai 2,0 kg/m³ dan curah mencapai 1,5 kg/m³",
+     "Pembagian 126 kg oleh 42 m³ tidak menghasilkan 2,0 kg/m³."
+    ],
+    [
+     "Keduanya sama efisien karena berada di lahan 60 m² yang sama",
+     "Efisiensi dihitung dari hasil dibagi volume air, bukan sekadar luas lahan."
+    ]
+   ],
+   "a": "A",
+   "e": "Curah = 105 / 70 = 1,5 kg/m³. Tetes = 126 / 42 = 3,0 kg/m³ (dua kali lipat)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan metode irigasi dan data biaya",
+   "q": "Sebuah paket sensor canggih menghemat air 5 m³ lebih banyak daripada sensor lokal (tarif Rp5.000/m³) dan menambah panen 5 kg (harga Rp12.000/kg), tetapi harganya Rp1.500.000 lebih mahal. Berapa lama selisih biaya tambahan itu baru tertutup?",
+   "o": [
+    [
+     "5 musim",
+     "Penghematan tambahan hanya Rp85.000 per musim, tidak mampu menutup Rp1.500.000 dalam 5 musim."
+    ],
+    [
+     "10 musim",
+     "Dalam 10 musim manfaat tambahannya baru Rp850.000, masih kurang Rp650.000."
+    ],
+    [
+     "17,6 musim",
+     ""
+    ],
+    [
+     "3 musim",
+     "Hitungan ini lupa memperhitungkan besarnya selisih harga Rp1.500.000."
+    ]
+   ],
+   "a": "C",
+   "e": "Tambahan manfaat = (5 × Rp5.000) + (5 × Rp12.000) = Rp25.000 + Rp60.000 = Rp85.000/musim. Selisih balik modal = 1.500.000 / 85.000 ≈ 17,6 musim."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Anggaran awal kebun UMKM adalah Rp1.600.000. Paket A (Rp1.500.000) menghemat bersih Rp500.000/musim. Paket B (Rp2.000.000) menghemat bersih Rp800.000/musim. Mengapa Paket A lebih layak dipilih saat ini?",
+   "o": [
+    [
+     "Paket B memiliki penghematan bersih lebih kecil per musim",
+     "Justru penghematan Paket B lebih besar, tetapi kendalanya ada pada dana awal yang kurang."
+    ],
+    [
+     "Paket A masuk anggaran, sedangkan Paket B melampauinya",
+     ""
+    ],
+    [
+     "Paket A pasti menghasilkan air hujan lebih banyak",
+     "Paket irigasi tidak dapat mengubah curah hujan dari alam."
+    ],
+    [
+     "Paket B membutuhkan waktu balik modal lebih lama dari 3 musim",
+     "Balik modal Paket B hanya 2,5 musim, tetapi terhalang batas dana Rp1.600.000."
+    ]
+   ],
+   "a": "B",
+   "e": "Paket B gagal syarat anggaran (Rp2.000.000 melebihi Rp1.600.000). Paket A layak karena dalam anggaran dan balik modal 3 musim."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Hasil pencatatan dua musim menunjukkan sistem irigasi tetes tanpa perawatan rutin mengalami penyumbatan emiter sehingga panen turun 20 kg (harga Rp12.000/kg). Sementara paket rawat rutin hanya berbiaya Rp80.000/musim. Kesimpulan terbaik adalah ...",
+   "o": [
+    [
+     "Hentikan perawatan agar pengeluaran tunai tetap nol",
+     "Pengeluaran nol justru menimbulkan kehilangan pendapatan tiga kali lebih besar."
+    ],
+    [
+     "Bongkar seluruh pipa tetes dan kembali ke siram manual",
+     "Masalah penyumbatan mudah dicegah dengan filter dan perawatan rutin."
+    ],
+    [
+     "Ganti sensor tanah menjadi model paling mahal tanpa membersihkan pipa",
+     "Sensor mahal tidak bisa membuka emiter pipa tetes yang tersumbat kotoran."
+    ],
+    [
+     "Merawat rutin lebih untung: biaya Rp80.000 mencegah rugi Rp240.000",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Menghindari kerugian 20 × Rp12.000 = Rp240.000 dengan biaya Rp80.000 memberi selisih manfaat bersih Rp160.000/musim."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Pilih semua komponen yang harus dihitung saat menilai kelayakan paket smart farming untuk kebun sekolah.",
+   "o": [
+    [
+     "Biaya perawatan serta kalibrasi berkala setiap musim tanam.",
+     ""
+    ],
+    [
+     "Nilai penghematan air dan listrik ditambah nilai perubahan hasil panen.",
+     ""
+    ],
+    [
+     "Warna casing kotak sensor yang paling mencolok di etalase toko.",
+     "Warna kotak tidak memengaruhi efisiensi air maupun waktu balik modal."
+    ],
+    [
+     "Total biaya awal pembelian pipa tetes, katup, sensor, dan panel kendali.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Evaluasi kelayakan menggabungkan biaya awal, biaya rutin, hemat air/listrik, dan perubahan hasil panen."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Manakah pernyataan yang benar terkait keterbatasan model hitung balik modal di modul ini?",
+   "o": [
+    [
+     "Angka tarif air, harga sensor, dan harga jual panen merupakan angka latihan pedagogis.",
+     ""
+    ],
+    [
+     "Waktu balik modal 2,5 musim menjamin harga jual cabai pasti tetap sama selamanya.",
+     "Harga komoditas pertanian di pasar nyata selalu dapat naik-turun."
+    ],
+    [
+     "Kelayakan alat sangat bergantung pada luas dan skala lahan tempat alat dipasang.",
+     ""
+    ],
+    [
+     "Model belum memperhitungkan perubahan harga panen antar musim atau bunga pinjaman.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Memahami keterbatasan model membantu siswa menggunakan angka balik modal secara bijak."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Perhatikan data uji dua kebun (tarif Rp5.000/m³, harga panen Rp10.000/kg): Kebun 1 (tanpa perawatan, biaya awal Rp1.200.000, air turun 30 m³, panen turun 10 kg); Kebun 2 (rawat Rp60.000/musim, biaya awal Rp1.200.000, air turun 30 m³, panen naik 25 kg). Pilih semua pernyataan benar.",
+   "o": [
+    [
+     "Kebun 1 hanya menghasilkan penghematan bersih Rp50.000/musim sehingga balik modalnya 24 musim.",
+     ""
+    ],
+    [
+     "Biaya perawatan Rp60.000 di Kebun 2 terbayar penuh oleh lonjakan hasil panen.",
+     ""
+    ],
+    [
+     "Kebun 2 menghasilkan penghematan bersih Rp340.000/musim sehingga balik modalnya sekitar 3,5 musim.",
+     ""
+    ],
+    [
+     "Kebun 1 lebih cepat balik modal karena tidak membayar biaya perawatan.",
+     "Penurunan panen 10 kg merugikan Rp100.000/musim, jauh lebih besar daripada hemat biaya rawat."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Pada Kebun 1: 150.000 − 100.000 = 50.000. Pada Kebun 2: 150.000 + 250.000 − 60.000 = 340.000."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Kelompok tani memeriksa tiga syarat paket irigasi: biaya awal maksimal Rp1.900.000, hemat air minimal 40% dari acuan 100 m³, dan balik modal maksimal 3 musim. Evaluasi tiga calon: X (biaya Rp1.800.000, air 55 m³, hemat bersih Rp600.000/musim), Y (biaya Rp1.500.000, air 65 m³, hemat bersih Rp550.000/musim), Z (biaya Rp2.100.000, air 48 m³, hemat bersih Rp900.000/musim). Pilih semua pernyataan benar.",
+   "o": [
+    [
+     "Calon X lulus seluruh syarat dengan waktu balik modal tepat 3,0 musim.",
+     ""
+    ],
+    [
+     "Calon Y lulus semua syarat karena biaya awalnya paling murah.",
+     "Target hemat air minimal 40% tidak tercapai oleh penghematan 35%."
+    ],
+    [
+     "Calon Y gagal pada target hemat air karena hanya menghemat 35%.",
+     ""
+    ],
+    [
+     "Calon Z gagal pada batas anggaran awal meskipun balik modalnya 2,33 musim.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Hanya calon X yang memenuhi sekaligus anggaran, hemat air 45%, dan waktu balik modal 3,0 musim."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Sebuah sekolah menengah dengan kebun sayur sempit 25 m² ditawari dua pilihan: (1) sistem irigasi tetes manual dengan sensor tanah saku Rp450.000 (hemat bersih Rp225.000/musim), atau (2) sistem IoT layar besar otomatis Rp2.700.000 (hemat bersih Rp360.000/musim). Hitung waktu balik modal keduanya, lalu berikan rekomendasi yang masuk akal bagi sekolah.",
+   "a": {
+    "model_answer": "Waktu balik modal pilihan 1 = Rp450.000 / Rp225.000 = 2,0 musim. Waktu balik modal pilihan 2 = Rp2.700.000 / Rp360.000 = 7,5 musim. Rekomendasi terbaik untuk kebun sempit 25 m² adalah pilihan 1 karena jauh lebih cepat balik modal dan hemat biaya awal. Pilihan 2 hanya masuk akal jika dipakai untuk pembelajaran IoT di laboratorium lintas kelas atau diterapkan pada kebun yang jauh lebih luas.",
+    "rubric": [
+     "Menghitung waktu balik modal pilihan 1 sebesar 2,0 musim.",
+     "Menghitung waktu balik modal pilihan 2 sebesar 7,5 musim.",
+     "Menghubungkan keputusan dengan skala lahan sempit 25 m².",
+     "Memberikan rekomendasi jelas disertai alasan ekonomi atau pendidikan yang masuk akal."
+    ]
+   },
+   "e": "Kecocokan teknologi ditentukan oleh skala lahan dan kecepatan balik modal, bukan kecanggihan alat semata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Sebuah usaha kebun cabai mencatat sebelum smart farming: pemakaian air 120 m³/musim dan panen 240 kg/musim. Sesudah pasang tetes dan sensor lokal (biaya awal Rp2.400.000, perawatan Rp120.000/musim): pemakaian air 72 m³/musim dan panen 264 kg/musim. Bila tarif air dan listrik Rp5.000/m³ dan harga cabai Rp15.000/kg, hitung efisiensi air awal/akhir, penghematan bersih, dan waktu balik modalnya.",
+   "a": {
+    "model_answer": "Efisiensi awal = 240 / 120 = 2,0 kg/m³. Efisiensi akhir = 264 / 72 = 3,67 kg/m³. Hemat air = 120 − 72 = 48 m³ → 48 × Rp5.000 = Rp240.000. Tambahan panen = 264 − 240 = 24 kg → 24 × Rp15.000 = Rp360.000. Penghematan bersih = Rp240.000 + Rp360.000 − Rp120.000 = Rp480.000/musim. Waktu balik modal = Rp2.400.000 / Rp480.000 = 5,0 musim.",
+    "rubric": [
+     "Menghitung efisiensi air awal (2,0 kg/m³) dan akhir (3,67 kg/m³).",
+     "Menghitung nilai hemat air (Rp240.000) dan tambahan panen (Rp360.000).",
+     "Mengurangkan biaya perawatan Rp120.000 sehingga mendapat penghematan bersih Rp480.000/musim.",
+     "Menghitung waktu balik modal tepat 5,0 musim."
+    ]
+   },
+   "e": "Evaluasi menyeluruh memeriksa perubahan efisiensi teknis sekaligus kelayakan finansial."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Pemilihan paket dan evaluasi kelayakan",
+   "q": "Susunlah proposal mini kelayakan smart farming untuk kebun tomat kelompok tani desa (acuan manual: air 90 m³/musim, panen 180 kg/musim; angka latihan tarif air dan listrik Rp5.000/m³, harga tomat Rp10.000/kg). Tentukan anggaran paket pilihanmu (maksimal Rp1.500.000), perkiraan penghematan air (minimal 35%), kenaikan panen, biaya perawatan rutin, lalu buktikan lewat hitungan bahwa efisiensi air minimal 3,5 kg/m³ dan balik modal tidak melebihi 3 musim.",
+   "a": {
+    "model_answer": "Contoh rancangan layak: paket irigasi tetes gravitasi dan sensor tanah lokal dengan biaya awal Rp1.200.000 dan perawatan Rp60.000/musim. Pemakaian air turun menjadi 54 m³ (hemat 36 m³ atau 40%, lulus ≥ 35%). Panen naik menjadi 216 kg (tambah 36 kg). Efisiensi air = 216 / 54 = 4,0 kg/m³ (lulus ≥ 3,5 kg/m³). Manfaat: hemat air 36 × Rp5.000 = Rp180.000 + tambah panen 36 × Rp10.000 = Rp360.000. Penghematan bersih = Rp180.000 + Rp360.000 − Rp60.000 = Rp480.000/musim. Waktu balik modal = Rp1.200.000 / Rp480.000 = 2,5 musim (lulus ≤ 3 musim). Catatan: seluruh angka adalah angka latihan pedagogis.",
+    "rubric": [
+     "Menetapkan paket dengan biaya awal paling banyak Rp1.500.000 dan menyebutkan biaya perawatan.",
+     "Membuktikan penghematan air minimal 35% dan efisiensi air minimal 3,5 kg/m³.",
+     "Menghitung penghematan bersih per musim sesudah dikurangi perawatan.",
+     "Membuktikan waktu balik modal tidak melebihi 3 musim disertai catatan bahwa angka bersifat latihan."
+    ]
+   },
+   "e": "Proposal sederhana yang jujur dan terukur membantu kelompok tani mengambil keputusan investasi tepat."
+  }
+ ]
+}

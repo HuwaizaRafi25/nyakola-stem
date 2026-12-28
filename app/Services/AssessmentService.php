@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\UserModuleProgress;
 use App\Support\Confidence;
 use App\Support\Curriculum;
+use App\Support\SafeText;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -578,7 +579,7 @@ class AssessmentService
             'explanation' => $item->explanation,
             'why_chosen' => $whyChosen ?: null,
             'concept' => $item->concept_tag,
-            'stem' => \Illuminate\Support\Str::limit(strip_tags((string) $item->stem), 220),
+            'stem' => \Illuminate\Support\Str::limit(SafeText::plain($item->stem), 220),
         ];
     }
 

@@ -1,0 +1,162 @@
+{
+  "topics": [
+    {
+      "life": "Panitia menghitung kebutuhan kursi tanpa memeriksa semua baris. Cek beberapa selang berbeda sebelum menggunakan beda yang sama.",
+      "sections": [
+        {
+          "h": "Susunan kursi",
+          "p": [
+            "Untuk barisan aritmetika berlaku Uₙ = a + (n − 1)b. Dari indeks i menuju j ada j − i selang, maka b = (Uⱼ − Uᵢ)/(j − i). Selisih indeks tidak boleh nol."
+          ]
+        },
+        {
+          "h": "Suku tengah adalah rerata",
+          "p": [
+            "Pada barisan aritmetika, dua suku yang sama jauh dari suku tengah berselisih sama dengannya: satu lebih kecil dan satu lebih besar. Rerata keduanya sama dengan suku tengah.",
+            "Contohnya 4, 6, 8, 10, 12. Rerata 4 dan 12 adalah 8, begitu juga rerata 6 dan 10. Cara ini cepat untuk memperbaiki satu catatan yang hilang di antara dua catatan yang benar."
+          ]
+        },
+        {
+          "h": "Mengapa dikalikan n − 1?",
+          "p": [
+            "Baris pertama belum mendapat tambahan. Baris kedua mendapat satu tambahan, dan baris ketiga dua. Banyak tambahan selalu satu kurangnya dari nomor baris.",
+            "Bila kamu menulis 4 + 2n, baris pertamanya menjadi 6, padahal seharusnya 4. Memeriksa n = 1 adalah cara cepat untuk menemukan kesalahan ini."
+          ]
+        },
+        {
+          "h": "Menentukan baris minimum",
+          "p": [
+            "Berapa baris paling awal yang berisi minimal 15 kursi bila Uₙ = 4 + 2(n − 1)? Selesaikan 4 + 2(n − 1) ≥ 15, diperoleh n ≥ 6,5.",
+            "Nomor baris harus bulat, jadi jawabannya baris ketujuh dengan 16 kursi. Periksa juga baris keenam: isinya 14, masih kurang. Dengan begitu terbukti baris ketujuh yang pertama."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Baris ke-3 berisi 14 kursi dan baris ke-8 berisi 29 kursi. Berapa isi baris pertama dan baris ke-12?",
+          "steps": [
+            "Dari baris 3 ke baris 8 ada lima kenaikan, jadi bedanya (29 − 14)/5 = 3.",
+            "Baris pertama: 14 − 2 × 3 = 8.",
+            "Baris ke-12: 8 + 11 × 3."
+          ],
+          "ans": "Baris pertama 8 kursi dan baris ke-12 berisi 41 kursi."
+        },
+        {
+          "q": "Mungkinkah ada baris berisi 50 kursi bila baris pertama 7 dan setiap baris bertambah 4?",
+          "steps": [
+            "Tulis 7 + 4(n − 1) = 50.",
+            "Diperoleh 4(n − 1) = 43.",
+            "43 tidak habis dibagi 4, jadi n bukan bilangan bulat."
+          ],
+          "ans": "Tidak mungkin. Baris yang paling dekat berisi 47 dan 51 kursi."
+        }
+      ]
+    },
+    {
+      "life": "Petugas menyusun pesanan ke beberapa rak. Catatan isi satu rak berbeda dari catatan kumulatif seluruh rak sampai posisi tertentu.",
+      "sections": [
+        {
+          "h": "Menaksir stok",
+          "p": [
+            "Untuk suku terakhir Uₙ, jumlah n suku pertama Sₙ = n(a + Uₙ)/2. Rerata semua suku setara dengan titik tengah suku pertama dan terakhir karena urutan simetris."
+          ]
+        },
+        {
+          "h": "Dari total ke isi satu rak",
+          "p": [
+            "Bila yang tercatat hanya totalnya, isi rak ke-n adalah Sₙ − Sₙ₋₁. Semua rak sebelumnya ada di kedua total, jadi hilang saat dikurangkan.",
+            "Misalnya S₄ = 20 dan S₅ = 30. Isi rak kelima 10 kotak. Angka 30 bukan isi rak kelima, melainkan isi lima rak bersama-sama."
+          ]
+        },
+        {
+          "h": "Mengapa jumlahnya n kali rerata ujung?",
+          "p": [
+            "Tulis 2 + 4 + 6 + 8 + 10, lalu tulis lagi dari belakang: 10 + 8 + 6 + 4 + 2. Setiap pasangan atas dan bawah berjumlah 12.",
+            "Ada lima pasangan, jadi dua kali jumlahnya 60 dan jumlahnya 30. Dari sinilah rumus Sₙ = n(U₁ + Uₙ)/2. Cara ini berhasil karena kenaikan di depan selalu sama dengan penurunan di belakang."
+          ]
+        },
+        {
+          "h": "Menjumlahkan sebagian rak",
+          "p": [
+            "Untuk rak keempat sampai kedelapan, hitung S₈ − S₃. Yang dibuang hanya rak 1 sampai 3.",
+            "Bila yang dikurangkan S₄, rak keempat ikut terbuang. Periksa dengan menghitung banyak raknya: dari 4 sampai 8 ada lima rak, sama dengan 8 − 3."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Rak pertama berisi 5 kotak dan setiap rak bertambah 3 kotak. Berapa total 10 rak?",
+          "steps": [
+            "Rak ke-10 berisi 5 + 9 × 3 = 32 kotak.",
+            "Rerata kedua ujungnya (5 + 32)/2 = 18,5.",
+            "Kalikan dengan 10 rak."
+          ],
+          "ans": "Totalnya 185 kotak."
+        },
+        {
+          "q": "Total sampai rak ke-n adalah Sₙ = n(n + 1). Berapa isi rak ke-6 saja, dan berapa isi rak ke-4 sampai ke-6?",
+          "steps": [
+            "S₆ = 42 dan S₅ = 30, jadi rak ke-6 berisi 12 kotak.",
+            "Untuk rak 4 sampai 6, hitung S₆ − S₃.",
+            "S₃ = 12, jadi 42 − 12 = 30.",
+            "Periksa: 8 + 10 + 12 = 30."
+          ],
+          "ans": "Rak ke-6 berisi 12 kotak, dan rak ke-4 sampai ke-6 berisi 30 kotak."
+        }
+      ]
+    },
+    {
+      "life": "Pada pameran kertas, setiap pelipatan menggandakan banyak lapisan tetapi membagi luas tampak menjadi dua. Keduanya mengikuti rasio berbeda.",
+      "sections": [
+        {
+          "h": "Pola lipatan",
+          "p": [
+            "Untuk suku awal a dan rasio r, Uₙ = ar^(n−1). Mengalikan dua suku yang mengapit suku tengah memberikan kuadrat suku tengah. Jika semua suku positif, ambil akar positif."
+          ]
+        },
+        {
+          "h": "Menurunkan rumus jumlah",
+          "p": [
+            "Tulis S = 1 + 2 + 4 + 8. Kalikan dengan rasionya: 2S = 2 + 4 + 8 + 16. Kurangkan, hampir semua suku hilang dan tersisa S = 16 − 1 = 15.",
+            "Cara yang sama memberi Sₙ = a(rⁿ − 1)/(r − 1). Bila r = 1, penyebutnya nol sehingga rumus ini tidak bisa dipakai. Jumlahnya langsung n × a karena semua sukunya sama."
+          ]
+        },
+        {
+          "h": "Menambah dua atau mengalikan dua?",
+          "p": [
+            "Barisan 2, 4, 6, 8 bertambah dua. Barisan 2, 4, 8, 16 dikali dua. Dua suku awalnya sama, jadi dua data belum cukup untuk membedakannya.",
+            "Periksa suku ketiga. Bila selisihnya tetap, polanya aritmetika. Bila hasil baginya tetap, polanya geometri. Pada suku ke-10, keduanya sudah jauh berbeda: 20 dan 1.024."
+          ]
+        },
+        {
+          "h": "Kapan jumlahnya berhenti membesar?",
+          "p": [
+            "Jumlahkan 1 + 1/2 + 1/4 + 1/8 dan seterusnya. Hasilnya 1; 1,5; 1,75; 1,875. Sisanya menuju 2 selalu menjadi setengahnya, jadi jumlahnya mendekati 2 tanpa melewatinya.",
+            "Bila −1 < r < 1, rⁿ mendekati nol dan jumlahnya mendekati a/(1 − r). Panel yang selalu digandakan mempunyai r = 2, jadi jumlahnya terus membesar dan rumus ini tidak berlaku."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Barisan geometri positif mempunyai U₂ = 6 dan U₄ = 54. Tentukan U₁ dan jumlah lima suku pertama.",
+          "steps": [
+            "Dari U₂ ke U₄ ada dua perkalian: r² = 54/6 = 9, jadi r = 3.",
+            "U₁ = 6/3 = 2.",
+            "S₅ = 2(3⁵ − 1)/(3 − 1) = 242.",
+            "Periksa: 2 + 6 + 18 + 54 + 162 = 242."
+          ],
+          "ans": "U₁ = 2 dan jumlah lima suku pertama 242."
+        },
+        {
+          "q": "Bola memantul setinggi 60% dari ketinggian sebelumnya. Bola dijatuhkan dari 5 m. Berapa tinggi pantulan ketiga?",
+          "steps": [
+            "Setiap pantulan dikalikan 0,6.",
+            "Pantulan pertama 5 × 0,6 = 3 m.",
+            "Pantulan ketiga 5 × 0,6³ = 5 × 0,216."
+          ],
+          "ans": "Tinggi pantulan ketiga 1,08 m."
+        }
+      ]
+    }
+  ]
+}

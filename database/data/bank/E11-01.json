@@ -1,0 +1,1657 @@
+{
+ "module": "E11-01",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kesetimbangan momen",
+   "q": "Momen gaya terhadap suatu titik dihitung dengan mengalikan besar gaya dengan jarak tegak lurus garis kerja gaya ke titik tersebut.",
+   "a": "B",
+   "e": "Definisi momen gaya adalah τ = F × d, dengan d jarak tegak lurus dari titik putar ke garis kerja gaya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kesetimbangan momen",
+   "q": "Seorang teknisi memutar baut dengan kunci pas lebih panjang menggunakan gaya yang sama. Bagaimana momen gaya pada baut itu?",
+   "o": [
+    [
+     "Makin besar karena lengan momen bertambah panjang",
+     ""
+    ],
+    [
+     "Makin kecil karena gaya harus dibagi panjang kunci",
+     "Momen gaya adalah perkalian gaya dan jarak, bukan pembagian."
+    ],
+    [
+     "Tetap sama karena gaya tangannya tidak berubah",
+     "Selain besar gaya, jarak ke poros ikut menentukan besar momen."
+    ],
+    [
+     "Menjadi nol karena kunci lurus sejajar baut",
+     "Gaya dorong tangan bekerja tegak lurus batang kunci pas."
+    ]
+   ],
+   "a": "A",
+   "e": "τ = F × d. Saat jarak d diperbesar dengan F tetap, momen gaya membesar sebanding."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Kesetimbangan momen",
+   "q": "Gaya 15 kN bekerja tegak lurus pada jarak 2,4 m dari tumpuan kiri. Berapa besar momen gaya terhadap tumpuan kiri dalam kN·m?",
+   "a": {
+    "accepted": [
+     "36",
+     "36 kN·m",
+     "36 kNm"
+    ],
+    "numeric": 36,
+    "tolerance": 0.01
+   },
+   "e": "τ = F × d = 15 × 2,4 = 36 kN·m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kesetimbangan momen",
+   "q": "Dua anak duduk di papan jungkat-jungkit seimbang. Anak di kiri bermassa 30 kg berjarak 2 m dari poros. Anak di kanan bermassa 40 kg. Berapa jarak anak di kanan dari poros?",
+   "o": [
+    [
+     "2,67 m",
+     "Perbandingan massa dibalik sehingga anak lebih berat diletakkan lebih jauh."
+    ],
+    [
+     "1,5 m",
+     ""
+    ],
+    [
+     "10 m",
+     "Hasil kali massa dan jarak (60) dikurangi massa kanan, bukan dibagi."
+    ],
+    [
+     "2 m",
+     "Jarak dianggap selalu sama walaupun massanya berbeda."
+    ]
+   ],
+   "a": "B",
+   "e": "Syarat setimbang momen: 30 × 2 = 40 × d → d = 60 / 40 = 1,5 m."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kesetimbangan momen",
+   "q": "Sebuah balok mendatar sepanjang 10 m bertumpu di titik A (0 m) dan B (10 m). Tiga pernyataan tentang kesetimbangan balok ini perlu diperiksa. Pilih semua yang benar.",
+   "o": [
+    [
+     "Gaya tumpuan A memiliki lengan momen nol bila titik putar dipilih di A.",
+     ""
+    ],
+    [
+     "Memilih titik putar di tengah balok selalu membuat R kiri dan R kanan sama besar.",
+     "Titik putar boleh dipilih di mana saja, tetapi letak beban tetap menentukan beda gaya kedua tumpuan."
+    ],
+    [
+     "Syarat jumlah momen nol saja cukup untuk mengetahui jumlah beban vertikal tanpa ΣF = 0.",
+     "Tetap diperlukan ΣF = 0 atau persamaan momen kedua di titik lain."
+    ],
+    [
+     "Jumlah momen terhadap titik A dan terhadap titik B sama-sama nol saat balok diam.",
+     ""
+    ],
+    [
+     "Gaya tumpuan B pasti mengarah ke atas jika seluruh beban berada di antara A dan B.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Pada benda diam, Στ = 0 berlaku terhadap titik mana pun. Memilih A atau B sebagai poros meniadakan salah satu reaksi dari persamaan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Gaya tumpuan",
+   "q": "Sebuah meja panjang bertumpu pada kaki kiri dan kanan. Ketika peti berat diletakkan di tengah-tengah meja, bagaimana pembagian bebannya?",
+   "o": [
+    [
+     "Kaki kiri memikul seluruh berat peti karena urutan dari kiri",
+     "Posisi yang setangkup membuat kedua kaki berbagi beban sama besar."
+    ],
+    [
+     "Kaki kanan memikul lebih besar karena berada di ujung akhir",
+     "Kedua jarak dari tengah sama besar sehingga momennya setara."
+    ],
+    [
+     "Kaki kiri dan kaki kanan masing-masing memikul separuh berat peti",
+     ""
+    ],
+    [
+     "Kedua kaki memikul beban nol selama peti diam",
+     "Petinya menekan meja sehingga kedua kaki mendorong ke atas menahan berat."
+    ]
+   ],
+   "a": "C",
+   "e": "Karena beban setangkup di tengah, lengan momen ke kedua kaki sama sehingga masing-masing memikul setengah berat peti."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Gaya tumpuan",
+   "q": "Balok sepanjang 10 m bertumpu di kedua ujungnya memikul beban 25 kN pada jarak 2 m dari tumpuan kiri. Berat balok diabaikan. Berapa gaya tumpuan kanan dalam kN?",
+   "a": {
+    "accepted": [
+     "5",
+     "5 kN"
+    ],
+    "numeric": 5,
+    "tolerance": 0.01
+   },
+   "e": "Momen terhadap kiri: R kanan × 10 = 25 × 2 = 50 kN·m → R kanan = 5 kN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Gaya tumpuan",
+   "q": "Papan sepanjang 4 m bertumpu di kedua ujung. Sebuah drum 12 kN berada 1 m dari tumpuan kanan. Berapa gaya tumpuan kiri dan kanan?",
+   "o": [
+    [
+     "9 kN di kiri dan 3 kN di kanan",
+     "Nilai kiri dan kanan tertukar; tumpuan yang lebih dekat dengan beban memikul lebih banyak."
+    ],
+    [
+     "6 kN di kiri dan 6 kN di kanan",
+     "Beban dibagi rata padahal letaknya tidak di tengah."
+    ],
+    [
+     "4 kN di kiri dan 8 kN di kanan",
+     "Bentang dibagi tiga (12/3) bukan empat (12/4)."
+    ],
+    [
+     "3 kN di kiri dan 9 kN di kanan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Jarak drum dari kiri adalah 4 − 1 = 3 m. R kanan = 12 × 3 / 4 = 9 kN; R kiri = 12 − 9 = 3 kN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Gaya tumpuan",
+   "q": "Dua penopang menanggung balok sepanjang 6 m yang memikul satu beban bergerak. Grafik menunjukkan R kiri turun lurus dari 12 kN (saat beban di x = 0 m) ke 0 kN (saat beban di x = 6 m). Berapa besar beban itu dan nilai R kanan saat beban di x = 4 m?",
+   "o": [
+    [
+     "Beban 12 kN; R kanan 8 kN",
+     ""
+    ],
+    [
+     "Beban 6 kN; R kanan 4 kN",
+     "Panjang bentang 6 m keliru dibaca sebagai besar beban."
+    ],
+    [
+     "Beban 12 kN; R kanan 4 kN",
+     "Nilai 4 kN adalah R kiri saat beban di x = 4 m, bukan R kanan."
+    ],
+    [
+     "Beban 12 kN; R kanan 6 kN",
+     "Nilai 6 kN terjadi saat beban tepat di tengah x = 3 m."
+    ]
+   ],
+   "a": "A",
+   "e": "Saat beban di x = 0 m, seluruh beban dipikul kiri, jadi F = 12 kN. Pada x = 4 m, R kanan = 12 × 4 / 6 = 8 kN."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Gaya tumpuan",
+   "q": "Balok 8 m bertumpu di x = 0 m dan x = 8 m dengan batas tiap tumpuan 10 kN. Satu beban 12 kN digeser sepanjang bentang. Posisi x mana saja yang aman bagi kedua tumpuan?",
+   "o": [
+    [
+     "x = 6 m",
+     ""
+    ],
+    [
+     "x = 2 m",
+     ""
+    ],
+    [
+     "x = 4 m",
+     ""
+    ],
+    [
+     "x = 7 m",
+     "Pada x = 7 m, tumpuan kanan menerima 12 × 7 / 8 = 10,5 kN yang melebihi batas 10 kN."
+    ],
+    [
+     "x = 1 m",
+     "Pada x = 1 m, tumpuan kiri menerima 12 × 7 / 8 = 10,5 kN yang melebihi batas 10 kN."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Agar R kiri ≤ 10 kN, jarak dari kanan ≤ 10/12 × 8 = 6,67 m (x ≥ 1,33 m). Agar R kanan ≤ 10 kN, x ≤ 6,67 m."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Beban lebih dari satu",
+   "q": "Saat terdapat beberapa beban di atas balok, momen total terhadap tumpuan kiri diperoleh dengan menjumlahkan hasil kali tiap beban dengan jaraknya dari tumpuan kiri.",
+   "a": "B",
+   "e": "Prinsip superposisi momen berlaku: Στ = F₁x₁ + F₂x₂ + ... sehingga R kanan = Σ(Fx) / L."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Beban lebih dari satu",
+   "q": "Balok sepanjang 6 m bertumpu di kedua ujung memikul 3 kN di x = 2 m dan 5 kN di x = 4 m (diukur dari kiri). Berapa gaya tumpuan kanan dalam kN?",
+   "a": {
+    "accepted": [
+     "4,33",
+     "4.33",
+     "4,3",
+     "4.3",
+     "4,33 kN",
+     "4.33 kN"
+    ],
+    "numeric": 4.33,
+    "tolerance": 0.05
+   },
+   "e": "R kanan = (3 × 2 + 5 × 4) / 6 = (6 + 20) / 6 = 26 / 6 ≈ 4,33 kN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Beban lebih dari satu",
+   "q": "Papan 5 m bertumpu di kedua ujung memikul 4 kN di x = 1 m dan 6 kN di x = 3 m. Berapa gaya tumpuan kiri?",
+   "o": [
+    [
+     "4,4 kN",
+     "Ini adalah gaya tumpuan kanan, bukan tumpuan kiri."
+    ],
+    [
+     "5,6 kN",
+     ""
+    ],
+    [
+     "5 kN",
+     "Total beban 10 kN dibagi dua rata tanpa memperhatikan letaknya."
+    ],
+    [
+     "22 kN",
+     "Hasil 4×1 + 6×3 adalah momen total dalam kN·m, belum dibagi bentang 5 m."
+    ]
+   ],
+   "a": "B",
+   "e": "R kanan = (4×1 + 6×3)/5 = 22/5 = 4,4 kN. R kiri = 10 − 4,4 = 5,6 kN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Beban lebih dari satu",
+   "q": "Balok 6 m (batas 5 kN per tumpuan) sudah memikul beban tetap 4 kN di x = 2 m. Jika beban tambahan 4 kN diletakkan di atas balok, di posisi mana kedua tumpuan sama-sama di bawah batas 5 kN?",
+   "o": [
+    [
+     "Di x = 1 m",
+     "Pada x = 1 m, R kiri mencapai 6 kN sehingga melewati batas 5 kN."
+    ],
+    [
+     "Di x = 6 m",
+     "Pada x = 6 m, R kanan mencapai 5,33 kN sehingga melewati batas 5 kN."
+    ],
+    [
+     "Di x = 4 m",
+     ""
+    ],
+    [
+     "Di x = 0 m",
+     "Pada x = 0 m, R kiri mencapai 6,67 kN sehingga melewati batas 5 kN."
+    ]
+   ],
+   "a": "C",
+   "e": "Dengan tambahan 4 kN di x = 4 m: R kanan = (4×2 + 4×4)/6 = 24/6 = 4 kN dan R kiri = 8 − 4 = 4 kN. Keduanya aman di bawah 5 kN."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Beban lebih dari satu",
+   "q": "Jembatan kecil (bentang 6 m, batas tumpuan 7 kN) menerima dua pasang uji: Uji P (5 kN di 1 m dan 5 kN di 2 m) serta Uji Q (3 kN di 2 m dan 6 kN di 5 m). Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Pada Uji P, tumpuan kiri menerima 7,5 kN sehingga kelebihan beban.",
+     ""
+    ],
+    [
+     "Pada Uji Q, tumpuan kanan menerima 6 kN sehingga aman.",
+     ""
+    ],
+    [
+     "Pada Uji P, jumlah beban lebih besar daripada Uji Q.",
+     ""
+    ],
+    [
+     "Keduanya aman karena tidak ada beban yang berada di luar bentang.",
+     "Beban di dalam bentang tetap bisa melampaui batas satu tumpuan bila letaknya menumpuk di satu sisi."
+    ],
+    [
+     "Pada Uji Q, tumpuan kiri menerima 6 kN sehingga kelebihan beban.",
+     "R kiri Uji Q = 9 − 6 = 3 kN, masih jauh di bawah batas 7 kN."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Uji P: R kanan = (5+10)/6 = 2,5 kN, R kiri = 7,5 kN (> 7 kN). Uji Q: R kanan = (6+30)/6 = 6 kN, R kiri = 3 kN (aman)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Beban di luar tumpuan",
+   "q": "Apa arti hasil hitung gaya tumpuan kiri bernilai negatif pada tumpuan jembatan sederhana?",
+   "o": [
+    [
+     "Tumpuan kiri mendorong dua kali lebih kuat ke atas",
+     "Tanda negatif justru menunjukkan arah gaya yang dibutuhkan berlawanan dengan dorongan ke atas."
+    ],
+    [
+     "Berat balok otomatis hilang dari perhitungan",
+     "Tanda negatif berasal dari momen ungkit beban luar, bukan hilangnya berat."
+    ],
+    [
+     "Perhitungan pasti salah karena gaya tumpuan tidak boleh negatif",
+     "Secara matematika negatif mungkin muncul dan menjadi tanda peringatan bahaya terangkat."
+    ],
+    [
+     "Balok cenderung terangkat di tumpuan kiri dan perlu penahan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Tumpuan sederhana hanya mampu memberi gaya dorong ke atas (positif). Nilai negatif menandakan balok akan terjungkit jika tidak diangkur."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Beban di luar tumpuan",
+   "q": "Balok bertumpu di x = 0 m dan x = 5 m, menjulur hingga x = 7 m. Satu beban 4 kN diletakkan di ujung x = 7 m. Berapa gaya tumpuan kanan dalam kN?",
+   "a": {
+    "accepted": [
+     "5,6",
+     "5.6",
+     "5,6 kN",
+     "5.6 kN"
+    ],
+    "numeric": 5.6,
+    "tolerance": 0.01
+   },
+   "e": "R kanan × 5 = 4 × 7 = 28 kN·m → R kanan = 28 / 5 = 5,6 kN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Beban di luar tumpuan",
+   "q": "Balok bertumpu di x = 0 m dan x = 4 m, menjulur ke x = 6 m. Beban 6 kN ditaruh tepat di ujung x = 6 m. Berapa gaya tumpuan kiri?",
+   "o": [
+    [
+     "−3 kN (terangkat)",
+     ""
+    ],
+    [
+     "3 kN ke atas",
+     "Tanda negatif terlewat; karena beban di luar kanan, tumpuan kiri justru tertarik ke bawah."
+    ],
+    [
+     "9 kN ke atas",
+     "Nilai 9 kN adalah besar gaya tumpuan kanan, bukan kiri."
+    ],
+    [
+     "6 kN ke atas",
+     "Seluruh beban dianggap jatuh ke kiri tanpa menghitung momen."
+    ]
+   ],
+   "a": "A",
+   "e": "R kanan = 6 × 6 / 4 = 9 kN. R kiri = 6 − 9 = −3 kN (kecenderungan terangkat)."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Beban di luar tumpuan",
+   "q": "Balok bertumpu di x = 0 m dan x = 4 m, menjulur ke x = 6 m. Ada peti pemberat 5 kN di x = 1 m. Paling besar berapa beban F di ujung x = 6 m agar tumpuan kiri tidak terangkat?",
+   "o": [
+    [
+     "5 kN",
+     "Jarak beban di ujung dihitung 3 m (sama dengan jarak pemberat ke kanan), padahal jaraknya 2 m."
+    ],
+    [
+     "7,5 kN",
+     ""
+    ],
+    [
+     "3,33 kN",
+     "Perbandingan lengan momen terbalik (2/3 bukan 3/2)."
+    ],
+    [
+     "15 kN",
+     "Momen pemberat 5 × 3 = 15 kN·m lupa dibagi lengan beban ujung 2 m."
+    ]
+   ],
+   "a": "B",
+   "e": "Momen terhadap tumpuan kanan: 5 × (4 − 1) = F × (6 − 4) → 15 = 2F → F = 7,5 kN."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Beban di luar tumpuan",
+   "q": "Dua skenario memakai balok bertumpu di x = 0 m dan x = 6 m dengan ujung menjulur ke x = 8 m. Pilih semua skenario yang membuat tumpuan kiri TIDAK terangkat.",
+   "o": [
+    [
+     "Beban 2 kN di x = 3 m dan beban 2 kN di x = 8 m",
+     ""
+    ],
+    [
+     "Beban 4 kN di x = 8 m saja tanpa beban lain",
+     "R kanan = 32/6 = 5,33 kN, R kiri = 4 − 5,33 = −1,33 kN (terangkat)."
+    ],
+    [
+     "Beban 1 kN di x = 2 m dan beban 3 kN di x = 8 m",
+     "R kanan = (2 + 24)/6 = 4,33 kN, R kiri = 4 − 4,33 = −0,33 kN (terangkat)."
+    ],
+    [
+     "Beban 3 kN di x = 2 m dan beban 3 kN di x = 8 m",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D"
+   ],
+   "e": "Skenario 1: R kanan = (6 + 24)/6 = 5 kN, R kiri = 1 kN (aman). Skenario 2: R kanan = (6 + 16)/6 = 3,67 kN, R kiri = 0,33 kN (aman)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C5",
+   "c": "Beban di luar tumpuan",
+   "q": "Dua balok yang sama panjang dan sama-sama memiliki satu beban di luar tumpuan kanan pasti sama-sama terangkat di tumpuan kiri.",
+   "a": "S",
+   "e": "Tergantung perbandingan momen beban di dalam bentang (penahan) dengan momen beban di luar tumpuan (pengungkit). Bila beban penahan cukup besar atau dekat kiri, R kiri tetap positif."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai atau merancang letak beban",
+   "q": "Sebuah papan kerja sepanjang 5 m bertumpu di x = 0 m dan x = 4 m (menjulur 1 m ke kanan). Tukang meletakkan kotak cat 2 kN di x = 1 m dan ember adukan 2 kN di x = 5 m. Hitung kedua gaya tumpuan dan jelaskan apakah papan aman dari risiko terangkat.",
+   "a": {
+    "model_answer": "Momen terhadap tumpuan kiri: R kanan × 4 = (2 × 1) + (2 × 5) = 2 + 10 = 12 kN·m, sehingga R kanan = 12 / 4 = 3 kN. Dari ΣF = 0, R kiri = (2 + 2) − 3 = 1 kN. Karena R kiri bernilai positif (+1 kN), papan masih menekan tumpuan kiri dan belum terangkat.",
+    "rubric": [
+     "Menuliskan persamaan momen terhadap salah satu tumpuan dengan lengan momen yang benar.",
+     "Menghitung R kanan = 3 kN dan R kiri = 1 kN.",
+     "Menggunakan tanda R kiri positif sebagai alasan tidak terangkat.",
+     "Menyimpulkan papan aman dari risiko terangkat (selama berat papan diabaikan dan batas tumpuan cukup)."
+    ]
+   },
+   "e": "Periksa tanda R kiri; positif berarti menekan ke bawah."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai atau merancang letak beban",
+   "q": "Sebuah papan kayu sepanjang 4 m diletakkan di atas dua kuda-kuda yang berjarak 3 m (tumpuan di x = 0 m dan x = 3 m, menjulur 1 m ke kanan). Berat papan diabaikan. Satu kotak perkakas 2 kN ditaruh di x = 1 m. Temanmu berkata papan tidak akan terguling jika seorang pekerja seberat 0,8 kN berdiri tepat di ujung x = 4 m. Nilailah klaim itu dengan perhitungan.",
+   "a": {
+    "model_answer": "Syarat tidak terangkat di kiri: momen penahan kotak terhadap tumpuan kanan harus minimal sama dengan momen pekerja. Momen kotak terhadap x = 3 m: 2 × (3 − 1) = 4 kN·m. Momen pekerja terhadap x = 3 m: 0,8 × (4 − 3) = 0,8 kN·m. Atau hitung reaksi: R kanan × 3 = (2 × 1) + (0,8 × 4) = 5,2 kN·m → R kanan = 1,73 kN, R kiri = 2,8 − 1,73 = 1,07 kN. Karena R kiri masih positif (1,07 kN), klaim temanmu benar dalam model ideal ini.",
+    "rubric": [
+     "Menghitung gaya tumpuan atau momen terhadap tumpuan kanan dengan benar.",
+     "Memperoleh R kiri = 1,07 kN (atau membandingkan 4 kN·m vs 0,8 kN·m).",
+     "Menghubungkan tanda positif (atau momen penahan > momen ungkit) dengan tidak terangkat.",
+     "Menyimpulkan klaim teman benar dalam batas model (mengabaikan berat papan dan gerakan mendadak pekerja)."
+    ]
+   },
+   "e": "Selalu periksa beban di ujung menjulur dengan kesetimbangan momen."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang letak beban",
+   "q": "Rancang penempatan dua peti logistik masing-masing 4 kN pada balok jembatan sepanjang 6 m bertumpu di x = 0 m dan x = 6 m. Batas kuat tiap tumpuan adalah 5 kN. Jelaskan syaratnya, tentukan satu susunan posisi x₁ dan x₂ yang tidak simetris (bukan tepat sama jaraknya dari ujung), lalu buktikan dengan hitungan bahwa kedua tumpuan aman.",
+   "a": {
+    "model_answer": "Syarat: R kiri ≤ 5 kN dan R kanan ≤ 5 kN, dengan total beban 8 kN. Pilih x₁ = 1 m dan x₂ = 4 m (tidak simetris). Momen terhadap kiri: R kanan × 6 = (4 × 1) + (4 × 4) = 20 kN·m → R kanan = 3,33 kN. R kiri = 8 − 3,33 = 4,67 kN. Keduanya ≤ 5 kN sehingga aman.",
+    "rubric": [
+     "Menyebut syarat R kiri ≤ 5 kN dan R kanan ≤ 5 kN.",
+     "Memilih pasangan posisi x₁ dan x₂ yang tidak simetris dan berbeda.",
+     "Menghitung R kanan dan R kiri secara tepat dari Στ = 0 dan ΣF = 0.",
+     "Membuktikan kedua nilai ≤ 5 kN dan menyatakan rancangan aman."
+    ]
+   },
+   "e": "Susunan tidak simetris tetap aman selama jumlah momen menghasilkan kedua reaksi di bawah batas."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Kuat, kaku, dan ulet",
+   "q": "Keuletan bahan menyatakan seberapa jauh bahan mampu meregang sebelum akhirnya putus.",
+   "a": "B",
+   "e": "Keuletan diukur dari regangan putus (ε putus), sedangkan kekakuan dari modulus Young (E) dan kekuatan dari tegangan luluh atau putus."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kuat, kaku, dan ulet",
+   "q": "Seutas kawat baja sulit sekali memanjang ketika ditarik, walaupun diberi gaya besar. Sifat utama apa yang ditunjukkan gejala tersebut?",
+   "o": [
+    [
+     "Keuletan tinggi",
+     "Keuletan menyatakan besarnya regangan sebelum putus, bukan sulitnya berubah bentuk di daerah elastis."
+    ],
+    [
+     "Kegetasan tinggi",
+     "Kegetasan berarti putus mendadak dengan regangan kecil, tidak otomatis menjelaskan kemiringan kurva elastis."
+    ],
+    [
+     "Kekakuan tinggi",
+     ""
+    ],
+    [
+     "Peredaman tinggi",
+     "Peredaman getaran menyatakan kemampuan menyerap energi getar."
+    ]
+   ],
+   "a": "C",
+   "e": "Sulit berubah bentuk saat ditekan atau ditarik menunjukkan modulus Young (E) yang besar, yaitu kaku."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kuat, kaku, dan ulet",
+   "q": "Sebuah batang berpenampang 120 mm² memikul gaya tarik 9,6 kN. Berapa tegangan tarik kerjanya dalam MPa?",
+   "a": {
+    "accepted": [
+     "80",
+     "80 MPa"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "σ = F / A = 9.600 N / 120 mm² = 80 N/mm² = 80 MPa."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kuat, kaku, dan ulet",
+   "q": "Sebuah kabel baja berpenampang 60 mm² terbuat dari bahan bertegangan luluh 300 MPa. Jika faktor keamanan yang diminta adalah 2,5, berapa gaya tarik kerja maksimum yang diizinkan?",
+   "o": [
+    [
+     "45 kN",
+     "Tegangan luluh dikalikan faktor keamanan, bukan dibagi."
+    ],
+    [
+     "12 kN",
+     "Tegangan luluh dibagi faktor keamanan menghasilkan 120 MPa, belum dikalikan luas 60 mm²."
+    ],
+    [
+     "18 kN",
+     "Tegangan luluh langsung dikalikan luas tanpa membagi dengan faktor keamanan 2,5."
+    ],
+    [
+     "7,2 kN",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "σ izin = 300 / 2,5 = 120 MPa. F izin = 120 × 60 = 7.200 N = 7,2 kN."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kuat, kaku, dan ulet",
+   "q": "Perhatikan tiga sifat bahan: K (kuat), L (kaku), U (ulet). Pilih semua pernyataan perbandingan yang benar.",
+   "o": [
+    [
+     "Baja lunak jauh lebih ulet daripada besi cor kelabu.",
+     ""
+    ],
+    [
+     "Bahan dengan tegangan luluh paling tinggi pasti selalu memiliki regangan putus paling besar.",
+     "Baja pegas sangat kuat tetapi regangan putusnya lebih kecil daripada baja lunak."
+    ],
+    [
+     "Baja pegas bisa lebih kuat daripada baja lunak meskipun modulus Young keduanya hampir sama.",
+     ""
+    ],
+    [
+     "Kekakuan dan kekuatan diukur oleh besaran yang sama, yaitu tegangan putus.",
+     "Kekakuan diukur oleh modulus Young E, bukan tegangan putus."
+    ],
+    [
+     "Kaca jendela kaku tetapi tidak ulet sehingga mudah pecah mendadak.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Kuat (σ), kaku (E), dan ulet (ε putus) adalah tiga sifat terpisah dengan nilai berbeda pada setiap bahan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Grafik tegangan–regangan sampai putus",
+   "q": "Pada grafik tegangan terhadap regangan, ciri apa yang membedakan bahan getas dari bahan ulet?",
+   "o": [
+    [
+     "Kurva bahan getas berakhir putus setelah regangan yang sangat kecil",
+     ""
+    ],
+    [
+     "Kurva bahan getas memiliki bagian datar yang sangat panjang sebelum putus",
+     "Bagian datar panjang menandakan deformasi plastis besar, ciri khas bahan ulet."
+    ],
+    [
+     "Kurva bahan getas selalu lebih landai daripada karet",
+     "Bahan getas seperti besi cor atau kaca justru memiliki kemiringan awal curam (kaku)."
+    ],
+    [
+     "Kurva bahan getas tidak pernah memotong titik nol",
+     "Pada saat tegangan nol, regangan juga nol untuk semua bahan elastis."
+    ]
+   ],
+   "a": "A",
+   "e": "Bahan getas tidak mengalami luluh yang terlihat jelas sehingga garis kurvanya terputus mendadak pada regangan kecil."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Grafik tegangan–regangan sampai putus",
+   "q": "Suatu bahan memiliki modulus Young E = 80 GPa. Bila mengalami regangan elastis 0,25%, berapa tegangan yang sedang bekerja dalam MPa?",
+   "a": {
+    "accepted": [
+     "200",
+     "200 MPa"
+    ],
+    "numeric": 200,
+    "tolerance": 0.01
+   },
+   "e": "E = 80.000 MPa, ε = 0,25% = 0,0025. Maka σ = E × ε = 80.000 × 0,0025 = 200 MPa."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Grafik tegangan–regangan sampai putus",
+   "q": "Sebuah batang diuji tarik dengan data titik awal garis lurus: saat regangan 0,001, tegangan terbaca 180 MPa. Berapa modulus Young bahan tersebut?",
+   "o": [
+    [
+     "0,18 GPa",
+     "Tegangan dikalikan regangan (180 × 0,001), padahal rumus E membagi tegangan dengan regangan."
+    ],
+    [
+     "180 GPa",
+     ""
+    ],
+    [
+     "18 GPa",
+     "Satu nol terlewat saat mengubah 180.000 MPa ke GPa."
+    ],
+    [
+     "1.800 GPa",
+     "Pembagian dengan 0,001 menghasilkan angka sepuluh kali terlalu besar."
+    ]
+   ],
+   "a": "B",
+   "e": "E = σ / ε = 180 / 0,001 = 180.000 MPa = 180 GPa."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Grafik tegangan–regangan sampai putus",
+   "q": "Grafik uji dua batang: Batang M berhenti mendadak di (ε = 0,4%; σ = 210 MPa). Batang N melandai di σ = 230 MPa lalu terus memanjang hingga putus di (ε = 18%; σ = 310 MPa). Bila batang akan dipakai untuk sabuk pengaman kait crane yang harus memberi tanda sebelum gagal, mana yang dipilih?",
+   "o": [
+    [
+     "Batang M karena putus lebih cepat tanpa berubah bentuk",
+     "Patah mendadak tanpa peringatan sangat berbahaya pada alat angkat."
+    ],
+    [
+     "Batang M karena tegangan 210 MPa lebih tinggi daripada 230 MPa",
+     "Tegangan luluh N (230 MPa) justru lebih tinggi daripada batas putus M (210 MPa)."
+    ],
+    [
+     "Batang N karena ulet dan meregang hingga 18% sebelum putus",
+     ""
+    ],
+    [
+     "Keduanya sama baik karena sama-sama melampaui 200 MPa",
+     "Perbedaan regangan putus 0,4% dibanding 18% menentukan keamanan terhadap patah mendadak."
+    ]
+   ],
+   "a": "C",
+   "e": "Batang N tidak hanya lebih kuat, tetapi juga ulet (ε putus 18%) sehingga bengkok jelas sebelum putus."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Grafik tegangan–regangan sampai putus",
+   "q": "Data grafik tarik sebuah batang aluminium uji: batas elastis 220 MPa pada regangan 0,31%, lalu melengkung dan putus pada regangan 11%. Pilih semua kesimpulan yang benar.",
+   "o": [
+    [
+     "Pada tegangan 220 MPa batang langsung putus tanpa meregang lebih jauh.",
+     "Batang masih meregang hingga 11% sebelum putus."
+    ],
+    [
+     "Bila ditarik sampai 180 MPa lalu dilepas, batang kembali ke panjang semula.",
+     ""
+    ],
+    [
+     "Modulus Young bahan sekitar 71 GPa.",
+     ""
+    ],
+    [
+     "Bahan tergolong ulet karena regangan putusnya jauh di atas 5%.",
+     ""
+    ],
+    [
+     "Perbandingan antara batas elastis dan putus menunjukkan bahan ini getas.",
+     "Regangan putus 11% menunjukkan keuletan yang baik, bukan sifat getas."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "E ≈ 220 / 0,0031 ≈ 71.000 MPa = 71 GPa. Di bawah 220 MPa batang masih elastis."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Kekakuan terhadap massa",
+   "q": "Untuk komponen terbang seperti lengan drone, nilai perbandingan E/ρ yang lebih kecil menunjukkan bahan yang lebih baik.",
+   "a": "S",
+   "e": "Sebaliknya, nilai E/ρ (kekakuan spesifik) yang lebih besar berarti bahan lebih kaku per satuan massa."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Kekakuan terhadap massa",
+   "q": "Suatu serat komposit memiliki E = 140 GPa dan massa jenis 1,4 g/cm³. Berapa nilai kekakuan spesifik E/ρ (dalam GPa·cm³/g)?",
+   "a": {
+    "accepted": [
+     "100",
+     "100 GPa·cm³/g"
+    ],
+    "numeric": 100,
+    "tolerance": 0.01
+   },
+   "e": "E/ρ = 140 / 1,4 = 100."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kekakuan terhadap massa",
+   "q": "Dua logam dibandingkan: Logam A memiliki E = 110 GPa dan ρ = 4,4 g/cm³; Logam B memiliki E = 72 GPa dan ρ = 2,4 g/cm³. Logam mana yang nilai E/ρ-nya lebih tinggi?",
+   "o": [
+    [
+     "Logam A (25 dibanding 30)",
+     "Logam A memang E lebih besar, tetapi nilai 25 lebih kecil daripada 30."
+    ],
+    [
+     "Logam A (484 dibanding 172,8)",
+     "Nilai E dikalikan ρ, padahal kekakuan spesifik membagi E dengan ρ."
+    ],
+    [
+     "Sama besar karena keduanya logam ringan",
+     "Hasil pembagian 110/4,4 = 25 berbeda dengan 72/2,4 = 30."
+    ],
+    [
+     "Logam B (30 dibanding 25)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E/ρ A = 110 / 4,4 = 25; E/ρ B = 72 / 2,4 = 30. Jadi Logam B unggul."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kekakuan terhadap massa",
+   "q": "Rangka sepeda balap ingin diganti dari baja (E = 200 GPa, ρ = 7,8 g/cm³) ke bahan ringan dengan syarat nilai E/ρ minimal dua kali baja. Mana dari pilihan berikut yang memenuhi?",
+   "o": [
+    [
+     "Bahan dengan E = 120 GPa dan ρ = 2,0 g/cm³",
+     ""
+    ],
+    [
+     "Bahan dengan E = 100 GPa dan ρ = 2,5 g/cm³",
+     "E/ρ = 40, kurang dari dua kali baja (2 × 25,6 = 51,3)."
+    ],
+    [
+     "Bahan dengan E = 180 GPa dan ρ = 7,2 g/cm³",
+     "E/ρ = 25, sedikit di bawah baja."
+    ],
+    [
+     "Bahan dengan E = 70 GPa dan ρ = 2,7 g/cm³",
+     "E/ρ = 25,9, hampir sama dengan baja."
+    ]
+   ],
+   "a": "A",
+   "e": "Baja: E/ρ = 200/7,8 ≈ 25,6; target minimal 51,3. Hanya 120/2,0 = 60 yang memenuhi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Kekakuan terhadap massa",
+   "q": "Pilih semua pernyataan yang tepat mengenai perbandingan kekakuan spesifik E/ρ pada bahan rekayasa.",
+   "o": [
+    [
+     "Dua bahan berbeda dengan E/ρ yang sama akan memberikan kekakuan sama untuk massa batang yang sepadan.",
+     ""
+    ],
+    [
+     "Nilai E/ρ hanya berguna untuk bagian yang tertekan dan tidak bergerak seperti alas mesin bubut.",
+     "Alas mesin justru lebih mementingkan peredaman getaran dan kekakuan mutlak daripada bobot ringan."
+    ],
+    [
+     "Baja selalu memiliki E/ρ tertinggi karena nilai E-nya paling besar.",
+     "Massa jenis baja yang tinggi (7,8 g/cm³) menekan nilai E/ρ."
+    ],
+    [
+     "Mengurangi massa jenis bahan setengahnya dengan E tetap akan melipatgandakan nilai E/ρ.",
+     ""
+    ],
+    [
+     "Serat karbon memiliki E lebih rendah dari baja lunak, tetapi E/ρ-nya jauh lebih besar.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "E/ρ sangat penting untuk komponen ringan dan bergerak karena membandingkan kekakuan terhadap massa jenis."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca kartu bahan",
+   "q": "Pada sebuah kartu bahan tertulis \"Redam getaran: Tinggi\". Di bagian peralatan bengkel mana sifat tersebut paling dibutuhkan?",
+   "o": [
+    [
+     "Kabel tarik jembatan gantung",
+     "Kabel tarik memprioritaskan kekuatan dan keuletan, bukan peredaman."
+    ],
+    [
+     "Alas mesin bubut presisi",
+     ""
+    ],
+    [
+     "Pegas jam dinding",
+     "Pegas membutuhkan tegangan luluh tinggi dan pengembalian elastis, bukan peredaman tinggi."
+    ],
+    [
+     "Lengan drone pemetaan",
+     "Lengan drone memprioritaskan kekakuan terhadap massa yang ringan."
+    ]
+   ],
+   "a": "B",
+   "e": "Alas mesin yang menerima getaran terus-menerus membutuhkan bahan berperedaman tinggi seperti besi cor kelabu."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca kartu bahan",
+   "q": "Suatu bahan memiliki massa jenis 2,8 g/cm³. Berapa massa sebuah balok dari bahan itu yang bervolume 500 cm³? Jawab dalam kg.",
+   "a": {
+    "accepted": [
+     "1,4",
+     "1.4",
+     "1,4 kg",
+     "1.4 kg"
+    ],
+    "numeric": 1.4,
+    "tolerance": 0.01
+   },
+   "e": "Massa = ρ × V = 2,8 × 500 = 1.400 g = 1,4 kg."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca kartu bahan",
+   "q": "Kartu bahan mencatat: E = 160 GPa, σ luluh = 400 MPa, ε putus = 10%, ρ = 4,5 g/cm³. Agar tetap elastis pada regangan 0,2%, berapa tegangan kerjanya?",
+   "o": [
+    [
+     "32 MPa (masih di bawah luluh)",
+     "Regangan 0,2% keliru diubah menjadi 0,0002."
+    ],
+    [
+     "800 MPa (melebihi batas luluh)",
+     "Nilai 400 MPa dikalikan 2, bukan 160.000 × 0,002."
+    ],
+    [
+     "320 MPa (masih di bawah luluh)",
+     ""
+    ],
+    [
+     "400 MPa (tepat di batas luluh)",
+     "Batas luluh disamakan langsung dengan tegangan kerja."
+    ]
+   ],
+   "a": "C",
+   "e": "σ = E × ε = 160.000 × 0,002 = 320 MPa. Karena 320 < 400 MPa, bahan masih elastis."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca kartu bahan",
+   "q": "Sebuah tugas membutuhkan σ ≥ 300 MPa, ε putus ≥ 8%, dan ρ ≤ 5,0 g/cm³. Tersedia empat kartu: W (450 MPa; 4%; 7,8), X (350 MPa; 10%; 4,5), Y (240 MPa; 15%; 2,7), Z (850 MPa; 1%; 1,6). Kartu mana yang lolos semua syarat?",
+   "o": [
+    [
+     "Kartu W",
+     "Kekuatannya cukup, tetapi keuletan (4%) dan massa jenisnya (7,8) melanggar syarat."
+    ],
+    [
+     "Kartu Y",
+     "Keuletan dan massa jenisnya bagus, tetapi kekuatannya hanya 240 MPa (< 300 MPa)."
+    ],
+    [
+     "Kartu Z",
+     "Ringan dan sangat kuat, tetapi getas dengan regangan putus hanya 1% (< 8%)."
+    ],
+    [
+     "Kartu X",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Hanya Kartu X yang memenuhi ketiga syarat sekaligus: 350 ≥ 300 MPa, 10% ≥ 8%, dan 4,5 ≤ 5,0 g/cm³."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca kartu bahan",
+   "q": "Tugas rangka tangga sekolah menuntut ρ < 3,5 g/cm³ dan ε putus ≥ 8%. Kartu bahan: P (2,7 g/cm³; 12%), Q (1,6 g/cm³; 1%), R (7,8 g/cm³; 20%), S (3,1 g/cm³; 9%). Pilih semua kartu yang lolos.",
+   "o": [
+    [
+     "Kartu R",
+     "Keuletannya tinggi, tetapi massa jenis 7,8 g/cm³ melampaui batas 3,5 g/cm³."
+    ],
+    [
+     "Kartu S",
+     ""
+    ],
+    [
+     "Kartu Q",
+     "Massa jenisnya lolos, tetapi regangan putus hanya 1% (< 8%)."
+    ],
+    [
+     "Kartu P",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Hanya Kartu P dan S yang sekaligus ringan (ρ < 3,5) dan cukup ulet (ε putus ≥ 8%)."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C5",
+   "c": "Membaca kartu bahan",
+   "q": "Satu jenis kartu bahan yang paling mahal dan paling tinggi kekuatan luluhnya selalu memenuhi semua kebutuhan rancangan di bengkel.",
+   "a": "S",
+   "e": "Setiap tugas punya syarat berbeda (ringan, ulet, redam getaran, biaya). Tidak ada satu bahan yang unggul di semua kriteria."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Memilih bahan dengan syarat bertentangan",
+   "q": "Sebuah penyangga sensor luar ruangan harus kaku (E ≥ 90 GPa), ringan (ρ ≤ 3 g/cm³), dan tidak boleh putus mendadak saat tersenggol (ε putus ≥ 5%). Kartu kandidat adalah serat karbon (E = 130 GPa, ρ = 1,6 g/cm³, ε putus = 1%) dan aluminium paduan (E = 70 GPa, ρ = 2,7 g/cm³, ε putus = 12%). Jelaskan konflik syarat pada kedua kandidat tersebut.",
+   "a": {
+    "model_answer": "Serat karbon memenuhi syarat kaku (130 ≥ 90 GPa) dan ringan (1,6 ≤ 3 g/cm³), tetapi gagal pada keuletan (1% < 5%). Aluminium paduan memenuhi syarat ringan (2,7 ≤ 3 g/cm³) dan ulet (12% ≥ 5%), tetapi gagal pada syarat kaku (70 < 90 GPa). Keduanya tidak lolos seluruh syarat sekaligus, sehingga perancang perlu mencari bahan ketiga atau melonggarkan salah satu syarat (misalnya mempertebal penampang aluminium agar lebih kaku).",
+    "rubric": [
+     "Memeriksa setiap syarat pada serat karbon secara tepat.",
+     "Memeriksa setiap syarat pada aluminium paduan secara tepat.",
+     "Mengidentifikasi sifat yang berbenturan pada masing-masing kandidat.",
+     "Memberi kesimpulan bahwa tidak ada yang lolos penuh dan mengusulkan kompromi/kandidat baru."
+    ]
+   },
+   "e": "Uji setiap syarat satu per satu terhadap angka kartu."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Memilih bahan dengan syarat bertentangan",
+   "q": "Bandingkan baja lunak (E = 200 GPa, σ = 250 MPa, ε = 20%, ρ = 7,8 g/cm³) dan besi cor kelabu (E = 110 GPa, σ = 200 MPa, ε = 0,6%, ρ = 7,2 g/cm³, redam tinggi) untuk dua tugas berbeda: rangka meja mesin bubut dan palang pengaman panggung. Tentukan pasangan terbaik dan beri alasan.",
+   "a": {
+    "model_answer": "Untuk rangka meja mesin bubut: pilih besi cor kelabu karena hanya tertekan, cukup kaku (110 GPa), dan peredaman getarannya tinggi sehingga menjaga ketelitian kerja. Untuk palang pengaman panggung: pilih baja lunak karena lebih kuat (250 MPa) dan jauh lebih ulet (20%) sehingga tidak patah mendadak saat menanggung beban kejut. Keputusan harus mengikuti fungsi tiap komponen.",
+    "rubric": [
+     "Memasangkan besi cor kelabu dengan meja mesin bubut.",
+     "Memasangkan baja lunak dengan palang pengaman panggung.",
+     "Menjelaskan alasan peredaman dan jenis beban tekan untuk meja mesin.",
+     "Menjelaskan alasan keuletan dan peringatan sebelum patah untuk palang pengaman."
+    ]
+   },
+   "e": "Bahan yang tepat bergantung pada cara beban bekerja dan risiko kegagalan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Memilih bahan dengan syarat bertentangan",
+   "q": "Rancang pilihan bahan untuk rangka kursi roda harian dengan tiga syarat: ringan agar mudah diangkat (ρ ≤ 3,0 g/cm³), tidak patah mendadak saat melewati polisi tidur (ε putus ≥ 8%), dan cukup kuat menahan tegangan kerja dengan cadangan (σ luluh ≥ 200 MPa). Bandingkan baja lunak (ρ = 7,8; ε = 20%; σ = 250), aluminium paduan (ρ = 2,7; ε = 12%; σ = 240), dan serat karbon (ρ = 1,6; ε = 1%; σ = 900). Tentukan pilihanmu dan sebut satu konsekuensi yang tetap perlu diperhatikan.",
+   "a": {
+    "model_answer": "Baja lunak lolos keuletan (20% ≥ 8%) dan kekuatan (250 ≥ 200 MPa), tetapi gagal ringan (7,8 > 3,0 g/cm³). Serat karbon lolos ringan (1,6 ≤ 3,0) dan sangat kuat (900 ≥ 200), tetapi gagal keuletan (1% < 8%, berisiko retak mendadak saat benturan). Aluminium paduan lolos semua syarat: ringan (2,7 ≤ 3,0), ulet (12% ≥ 8%), dan cukup kuat (240 ≥ 200 MPa). Pilihan terbaik: aluminium paduan. Konsekuensi yang perlu diperhatikan: modulus Young aluminium lebih rendah daripada baja (sekitar 70 GPa), sehingga pipa rangka harus dirancang cukup lebar/tebal agar tidak terasa terlalu lentur, dan perlu pemeriksaan sambungan las.",
+    "rubric": [
+     "Memeriksa ketiga syarat pada ketiga bahan dengan angka yang benar.",
+     "Menolak baja lunak (terlalu berat) dan serat karbon (terlalu getas untuk benturan harian).",
+     "Memilih aluminium paduan sebagai pemenang semua syarat.",
+     "Menyebutkan minimal satu konsekuensi teknis nyata (seperti kekakuan lebih rendah atau desain penampang/sambungan)."
+    ]
+   },
+   "e": "Ini adalah uraian patokan Topik II dari brief."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Tarik dan tekan pada rangka",
+   "q": "Pada rangka segitiga sama kaki yang memikul beban di puncak, kedua batang miring menyalurkan beban ke tumpuan sebagai gaya tekan.",
+   "a": "B",
+   "e": "Beban puncak mendorong kedua batang miring ke bawah (tertekan), sedangkan batang bawah menahan kedua kaki agar tidak melebar (tertarik)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tarik dan tekan pada rangka",
+   "q": "Mengapa susunan segitiga digunakan pada jembatan rangka besi dan atap kuda-kuda?",
+   "o": [
+    [
+     "Karena segitiga mengunci bentuk dan bebannya menjadi gaya aksial",
+     ""
+    ],
+    [
+     "Karena segitiga tidak memiliki sambungan sama sekali",
+     "Rangka segitiga tetap memiliki sambungan simpul di ketiga sudutnya."
+    ],
+    [
+     "Karena segitiga membuat berat baja menjadi nol",
+     "Rangka tetap memiliki massa, hanya memakainya lebih efisien."
+    ],
+    [
+     "Karena semua batang pada segitiga selalu mengalami gaya tarik",
+     "Batang miring pada beban puncak mengalami gaya tekan."
+    ]
+   ],
+   "a": "A",
+   "e": "Geometri segitiga kaku secara bentuk sehingga meminimalkan lentur batang dan bekerja efisien lewat tarik serta tekan."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Tarik dan tekan pada rangka",
+   "q": "Rangka segitiga sama kaki selebar 8 m dan setinggi 3 m memikul beban 16 kN di puncak. Berapa gaya tarik pada batang bawah dalam kN?",
+   "a": {
+    "accepted": [
+     "10,67",
+     "10.67",
+     "10,7",
+     "10.7",
+     "10,67 kN",
+     "10.67 kN"
+    ],
+    "numeric": 10.67,
+    "tolerance": 0.06
+   },
+   "e": "R = 16 / 2 = 8 kN; setengah lebar = 4 m. Gaya tarik = 8 × 4 / 3 = 32 / 3 ≈ 10,67 kN."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tarik dan tekan pada rangka",
+   "q": "Rangka segitiga sama kaki selebar 6 m dan setinggi 4 m memikul beban 20 kN di puncak. Berapa gaya tekan di masing-masing batang miring?",
+   "o": [
+    [
+     "10 kN",
+     "Ini adalah gaya reaksi vertikal di tiap tumpuan (20/2)."
+    ],
+    [
+     "12,5 kN",
+     ""
+    ],
+    [
+     "7,5 kN",
+     "Ini adalah gaya tarik pada batang bawah (10 × 3 / 4)."
+    ],
+    [
+     "25 kN",
+     "Gaya reaksi lupa dibagi dua sehingga seluruh beban 20 kN dianggap menekan satu sisi."
+    ]
+   ],
+   "a": "B",
+   "e": "R = 20 / 2 = 10 kN; L = √(3² + 4²) = 5 m. Gaya tekan = 10 × 5 / 4 = 12,5 kN."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Tarik dan tekan pada rangka",
+   "q": "Sebuah rangka segitiga selebar 4 m memikul beban tetap 12 kN di puncak. Jika tinggi rangka diubah dari 1 m menjadi 2 m, pilih semua perubahan yang terjadi.",
+   "o": [
+    [
+     "Gaya tarik pada batang bawah berkurang.",
+     ""
+    ],
+    [
+     "Panjang batang miring bertambah.",
+     ""
+    ],
+    [
+     "Batas tekuk batang miring bertambah besar.",
+     "Batang makin panjang sehingga batas tekuk (C/L²) justru menurun."
+    ],
+    [
+     "Gaya reaksi vertikal di kedua tumpuan berkurang menjadi separuhnya.",
+     "Reaksi vertikal tetap 6 kN di tiap sisi selama beban puncak tetap 12 kN."
+    ],
+    [
+     "Gaya tekan pada batang miring berkurang.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Pada H = 1 m: F tarik 12 kN, L 2,24 m. Pada H = 2 m: F tarik 6 kN, L 2,83 m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Faktor keamanan",
+   "q": "Apa arti nilai faktor keamanan (FK) sama dengan 1 pada sebuah batang struktur?",
+   "o": [
+    [
+     "Batang sangat aman karena bernilai positif",
+     "Untuk aman terhadap ketidakpastian, FK harus jauh lebih besar daripada 1."
+    ],
+    [
+     "Batang mampu menahan beban dua kali lipat",
+     "Beban dua kali lipat membutuhkan FK = 2."
+    ],
+    [
+     "Batang bekerja tepat di batasnya tanpa cadangan",
+     ""
+    ],
+    [
+     "Batang pasti patah seketika meski tanpa beban",
+     "FK = 1 berarti tepat di ambang batas beban izinnya."
+    ]
+   ],
+   "a": "C",
+   "e": "FK = batas kekuatan / beban kerja. Bila nilainya 1, tidak ada cadangan untuk beban lebih, cacat, atau karat."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Faktor keamanan",
+   "q": "Suatu batang memiliki batas beban luluh 42 kN dan sedang memikul beban kerja 14 kN. Berapa faktor keamanannya terhadap luluh?",
+   "a": {
+    "accepted": [
+     "3",
+     "3,0",
+     "3.0"
+    ],
+    "numeric": 3,
+    "tolerance": 0.01
+   },
+   "e": "FK = 42 / 14 = 3."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Faktor keamanan",
+   "q": "Sebuah batang baja berpenampang 150 mm² memikul gaya tarik 15 kN. Tegangan luluh baja adalah 250 MPa. Berapa faktor keamanannya?",
+   "o": [
+    [
+     "0,4",
+     "Tegangan kerja dibagi tegangan luluh; rumus terbalik."
+    ],
+    [
+     "100",
+     "Nilai 100 adalah tegangan kerja dalam MPa, belum dibagi ke 250 MPa."
+    ],
+    [
+     "16,7",
+     "Tegangan luluh 250 MPa langsung dibagi angka gaya 15 kN tanpa menghitung tegangan kerja dulu."
+    ],
+    [
+     "2,5",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "σ kerja = 15.000 / 150 = 100 MPa. FK = 250 / 100 = 2,5."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Faktor keamanan",
+   "q": "Sebuah tiang tekan baja mengalami gaya kerja 9 kN. Hasil pemeriksaan memberi FK luluh = 4,0 dan FK tekuk = 1,5. Berapa faktor keamanan tiang tersebut dan apa keputusan bila syarat minimal adalah 2?",
+   "o": [
+    [
+     "FK = 1,5 dan tidak lolos karena tekuk lebih dahulu terjadi",
+     ""
+    ],
+    [
+     "FK = 4,0 dan lolos karena tegangan luluh jauh di atas batas",
+     "Tiang tidak gagal karena luluh melainkan karena menekuk lebih dulu."
+    ],
+    [
+     "FK = 2,75 dan lolos karena rata-rata kedua FK di atas 2",
+     "Struktur selalu ditentukan oleh nilai FK terkecil, bukan rata-ratanya."
+    ],
+    [
+     "FK = 5,5 dan lolos karena kedua cadangan dijumlahkan",
+     "Kedua mekanisme gagal saling bersaing; tidak boleh dijumlahkan."
+    ]
+   ],
+   "a": "A",
+   "e": "Kegagalan terjadi pada mekanisme dengan cadangan terendah: min(4,0; 1,5) = 1,5 < 2."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Faktor keamanan",
+   "q": "Pilih semua alasan mengapa insinyur menambahkan faktor keamanan lebih dari 1 pada rancangan nyata (menurut standar yang berlaku).",
+   "o": [
+    [
+     "Menampung penurunan luas penampang akibat karat selama pemakaian.",
+     ""
+    ],
+    [
+     "Mengantisipasi beban lebih atau beban kejut yang tidak terduga.",
+     ""
+    ],
+    [
+     "Karena nilai FK minimal 2 dari modul latihan wajib dipakai persis untuk semua gedung bertingkat.",
+     "Besarnya FK nyata ditentukan standar resmi sesuai jenis bangunan, bukan modul latihan."
+    ],
+    [
+     "Menampung kemungkinan cacat kecil di dalam bahan atau sambungan.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Faktor keamanan menampung ketidakpastian nyata di lapangan; nilainya diatur standar konstruksi resmi."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tekuk dan panjang batang",
+   "q": "Jika panjang batang tekan diperbesar dua kali dengan profil yang sama, batas tekuknya ikut naik menjadi dua kali semula.",
+   "a": "S",
+   "e": "Batas tekuk berbanding terbalik dengan kuadrat panjang (1/L²), sehingga panjang dua kali membuat batas tekuk turun menjadi seperempatnya."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Tekuk dan panjang batang",
+   "q": "Sebuah profil batang tekan memiliki konstanta tekuk latihan C = 100 kN·m² dan panjang 2,5 m. Berapa batas tekuknya dalam kN?",
+   "a": {
+    "accepted": [
+     "16",
+     "16 kN"
+    ],
+    "numeric": 16,
+    "tolerance": 0.01
+   },
+   "e": "Batas tekuk = C / L² = 100 / 2,5² = 100 / 6,25 = 16 kN."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tekuk dan panjang batang",
+   "q": "Suatu batang sepanjang 2 m mampu menahan tekuk sampai 48 kN. Bila panjangnya dipotong menjadi 1 m (profil sama), berapa batas tekuk barunya?",
+   "o": [
+    [
+     "96 kN",
+     "Batas tekuk hanya dikalikan dua, padahal mengikuti 1/L²."
+    ],
+    [
+     "192 kN",
+     ""
+    ],
+    [
+     "12 kN",
+     "Arah perubahan terbalik; batang pendek justru jauh lebih tahan tekuk."
+    ],
+    [
+     "48 kN",
+     "Panjang dianggap tidak memengaruhi kekuatan tekuk batang."
+    ]
+   ],
+   "a": "B",
+   "e": "C = 48 × 2² = 192 kN·m². Untuk L = 1 m, batas tekuk = 192 / 1² = 192 kN."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Tekuk dan panjang batang",
+   "q": "Sebuah batang miring sepanjang 3 m berkonstanta C = 108 kN·m² memikul gaya tekan 8 kN. Bila di tengah panjangnya diberi pengaku sehingga panjang bebas tekuk tinggal 1,5 m, bagaimana batas tekuk dan FK tekuknya?",
+   "o": [
+    [
+     "Batas tekuk naik dari 12 kN menjadi 24 kN; FK naik dari 1,5 menjadi 3",
+     "Pengaku memangkas L menjadi setengah, sehingga batas tekuk naik empat kali, bukan dua kali."
+    ],
+    [
+     "Batas tekuk naik dari 36 kN menjadi 72 kN; FK naik dari 4,5 menjadi 9",
+     "Nilai 108 dibagi 3 (bukan 3²) saat menghitung batas awal."
+    ],
+    [
+     "Batas tekuk naik dari 12 kN menjadi 48 kN; FK naik dari 1,5 menjadi 6",
+     ""
+    ],
+    [
+     "Batas tekuk tetap 12 kN karena bahan dan profil tidak berubah",
+     "Panjang bebas tekuk berkurang setengah sehingga batas tekuk melonjak empat kali."
+    ]
+   ],
+   "a": "C",
+   "e": "Awal: 108/9 = 12 kN (FK 1,5). Dengan pengaku tengah: 108/1,5² = 48 kN (FK 6)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Tekuk dan panjang batang",
+   "q": "Dua batang baja identik berluas 200 mm² digunakan sebagai batang tarik (gaya 10 kN) dan batang tekan (gaya 10 kN) dengan panjang 3 m dan C = 59 kN·m². Tegangan luluh 240 MPa. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Batang tarik memiliki FK luluh sebesar 4,8.",
+     ""
+    ],
+    [
+     "Batas tekuk batang tekan sekitar 6,56 kN sehingga batang akan menekuk.",
+     ""
+    ],
+    [
+     "Batang tekan juga aman karena FK luluhnya 4,8.",
+     "Batang tekan gagal menekuk di 6,56 kN sebelum mencapai luluh di 48 kN."
+    ],
+    [
+     "Tegangan kerja di kedua batang sama-sama 50 MPa.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "σ = 10.000/200 = 50 MPa (FK luluh = 240/50 = 4,8). Namun F tekuk = 59/9 ≈ 6,56 kN < 10 kN, sehingga batang tekan gagal!"
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Membaca data uji rangka",
+   "q": "Pada tabel uji rangka penyangga tandon, kolom mana yang langsung menunjukkan apakah batang miring terancam bengkok sebelum luluh?",
+   "o": [
+    [
+     "Massa rangka",
+     "Massa menunjukkan berat baja yang dipakai, bukan batas bengkok batang tekan."
+    ],
+    [
+     "Tinggi rangka",
+     "Tinggi memengaruhi L dan gaya batang, tetapi tidak langsung menunjukkan rasio cadangan tekuk."
+    ],
+    [
+     "Luas batang bawah",
+     "Batang bawah mengalami gaya tarik sehingga tidak mengalami tekuk."
+    ],
+    [
+     "FK tekuk",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "FK tekuk membandingkan batas tekuk (C/L²) terhadap gaya tekan kerja pada batang miring."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Membaca data uji rangka",
+   "q": "Profil baja (ρ = 7,8 g/cm³) berluas 150 mm² digunakan untuk dua batang miring sepanjang masing-masing 2 m dan satu batang bawah sepanjang 3 m. Berapa massa total ketiga batang dalam kg?",
+   "a": {
+    "accepted": [
+     "8,19",
+     "8.19",
+     "8,2",
+     "8.2",
+     "8,19 kg",
+     "8.19 kg"
+    ],
+    "numeric": 8.19,
+    "tolerance": 0.05
+   },
+   "e": "Massa = 0,0078 × (2 × 2 × 150 + 3 × 150) = 0,0078 × (600 + 450) = 0,0078 × 1.050 = 8,19 kg."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Membaca data uji rangka",
+   "q": "Data profil latihan: profil 150 mm² (C = 31 kN·m²), profil 200 mm² (C = 59 kN·m²), profil 250 mm² (C = 108 kN·m²). Untuk batang miring sepanjang 2 m dengan gaya tekan 7 kN dan syarat FK tekuk minimal 2, profil terkecil mana yang memenuhi?",
+   "o": [
+    [
+     "200 mm²",
+     ""
+    ],
+    [
+     "150 mm²",
+     "Batas tekuknya 31 / 4 = 7,75 kN sehingga FK hanya 1,11 (< 2)."
+    ],
+    [
+     "250 mm²",
+     "Profil 250 mm² memang aman (FK = 3,86), tetapi bukan yang terkecil karena 200 mm² sudah lolos."
+    ],
+    [
+     "Tidak ada yang memenuhi",
+     "Profil 200 mm² memiliki batas tekuk 14,75 kN, memberi FK = 2,11 ≥ 2."
+    ]
+   ],
+   "a": "A",
+   "e": "Target batas tekuk minimal 2 × 7 = 14 kN. Dengan L² = 4, butuh C ≥ 56 kN·m². Profil terkecil adalah 200 mm² (C = 59)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Membaca data uji rangka",
+   "q": "Data uji tiga rangka (lebar 4 m, beban 10 kN, batas massa 14 kg, FK min 2): R1 (H = 1 m; F tekan = 11,18 kN; FK tekuk = 2,0; massa = 14,8 kg); R2 (H = 1,5 m; F tekan = 8,33 kN; FK tekuk = 2,07; FK tarik = 3,6; massa = 12,9 kg); R3 (H = 2 m; F tekan = 7,07 kN; FK tekuk = 1,91; FK tarik = 4,8; massa = 13,9 kg). Rangka mana yang lolos semua syarat?",
+   "o": [
+    [
+     "R1",
+     "FK tekuk memang pas 2,0, tetapi massanya 14,8 kg melebihi batas 14 kg."
+    ],
+    [
+     "R2",
+     ""
+    ],
+    [
+     "R3",
+     "Massanya lolos (13,9 kg), tetapi FK tekuk 1,91 masih di bawah syarat minimal 2."
+    ],
+    [
+     "R1 dan R2",
+     "R1 gagal pada batas massa 14 kg."
+    ]
+   ],
+   "a": "B",
+   "e": "Hanya R2 yang sekaligus memiliki FK tarik ≥ 2, FK tekuk ≥ 2, dan massa ≤ 14 kg."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Membaca data uji rangka",
+   "q": "Sebuah rangka diuji dengan hasil: FK tarik = 3,2; FK luluh miring = 5,4; FK tekuk = 1,7; massa = 11,5 kg (syarat: FK min 2 dan massa ≤ 13 kg). Pilih semua perbaikan yang masuk akal untuk dicoba berikutnya.",
+   "o": [
+    [
+     "Memperbesar profil batang bawah.",
+     "Batang bawah sudah aman (FK 3,2) dan tidak mengalami tekuk; memperbesarnya hanya menambah massa."
+    ],
+    [
+     "Menambah pengaku di tengah batang miring agar panjang bebas tekuk berkurang.",
+     ""
+    ],
+    [
+     "Mengurangi tinggi rangka menjadi sangat rendah.",
+     "Menurunkan tinggi justru menaikkan gaya tekan batang miring secara tajam."
+    ],
+    [
+     "Memperbesar profil batang miring agar nilai C naik.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D"
+   ],
+   "e": "Satu-satunya syarat yang gagal adalah FK tekuk batang miring (1,7 < 2). Sisa massa masih 1,5 kg untuk memperbesar profil miring atau menambah pengaku."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C5",
+   "c": "Membaca data uji rangka",
+   "q": "Dari tabel profil baja, memperbesar luas penampang selalu menaikkan massa rangka sekaligus menaikkan batas tekuk batang.",
+   "a": "B",
+   "e": "Pada bahan yang sama, luas lebih besar menaikkan massa (berbanding lurus dengan A) dan menaikkan kekakuan tekuk (nilai C naik) sehingga batas tekuk ikut naik."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Merancang rangka dengan batas massa",
+   "q": "Mengapa pada rangka penyangga tandon yang memenuhi syarat, batang bawah boleh jauh lebih kecil penampangnya dibandingkan batang miring? Jelaskan menggunakan jenis gaya dan mekanisme kegagalannya.",
+   "a": {
+    "model_answer": "Batang bawah memikul gaya tarik sehingga tidak terancam tekuk dan hanya perlu dicek terhadap tegangan luluh (σ = F/A). Selain itu, pada segitiga lebar 4 m dan tinggi 1,5 m, gaya tarik batang bawah (6,67 kN) lebih kecil daripada gaya tekan batang miring (8,33 kN). Batang miring memikul gaya tekan yang lebih besar sekaligus menghadapi risiko tekuk (batas C/L²), sehingga membutuhkan penampang jauh lebih besar agar aman.",
+    "rubric": [
+     "Membedakan jenis gaya (batang bawah tarik, batang miring tekan).",
+     "Menyebut bahwa batang tarik tidak mengalami tekuk, hanya luluh.",
+     "Menyebut bahwa batang miring wajib diperiksa terhadap tekuk (C/L²).",
+     "Menyimpulkan penampang bawah bisa lebih kecil sehingga menghemat massa."
+    ]
+   },
+   "e": "Hemat massa tercapai dengan menempatkan penampang besar hanya di batang yang paling rentan."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Merancang rangka dengan batas massa",
+   "q": "Rangka A setinggi 0,5 m dan rangka B setinggi 2 m memikul 8 kN dengan lebar 4 m. Keduanya memakai batang miring yang sama, dengan batas tekuk 59/L² kN (L dalam meter). Temanmu memilih A karena batangnya lebih pendek dan tidak mudah menekuk. Nilailah pilihan itu.",
+   "a": {
+    "model_answer": "A: L = √(2² + 0,5²) = 2,06 m, gaya tekan = 4 × 2,06 / 0,5 = 16,5 kN, batas tekuk = 59 / 2,06² = 13,9 kN, FK = 13,9 / 16,5 = 0,84. B: L = √(2² + 2²) = 2,83 m, gaya tekan = 4 × 2,83 / 2 = 5,7 kN, batas tekuk = 59 / 2,83² = 7,4 kN, FK = 7,4 / 5,7 = 1,30. Batas tekuk A memang lebih besar, tetapi gaya tekannya jauh lebih besar. A menekuk (FK < 1), sedangkan B bertahan walau cadangannya masih kecil. Pilihan temanmu keliru; rangka B lebih baik.",
+    "rubric": [
+     "Menghitung gaya tekan kedua rangka (A ≈ 16,5 kN, B ≈ 5,7 kN).",
+     "Menghitung batas tekuk kedua rangka (A ≈ 13,9 kN, B ≈ 7,4 kN).",
+     "Membandingkan perbandingan batas terhadap gaya (FK 0,84 vs 1,30), bukan batas tekuknya saja.",
+     "Menolak alasan temannya dan memilih rangka B."
+    ]
+   },
+   "e": "Ini adalah uraian patokan Topik III dari brief."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Merancang rangka dengan batas massa",
+   "q": "Rancang satu rangka segitiga latihan selebar 4 m memikul beban 6 kN di puncak dengan syarat: tinggi ≤ 2 m, massa ≤ 12 kg (ρ baja = 7,8 g/cm³), dan FK tarik, luluh, serta tekuk minimal 2 (σ luluh = 240 MPa; C = 59 kN·m² untuk 200 mm², C = 108 kN·m² untuk 250 mm²). Pilih H = 1,5 m dengan batang bawah 100 mm² dan batang miring 200 mm². Uji apakah lolos, atau perbaiki bila ada syarat yang gagal.",
+   "a": {
+    "model_answer": "Pada H = 1,5 m, L = √(2² + 1,5²) = 2,5 m, R = 6/2 = 3 kN. Gaya tarik = 3 × 2 / 1,5 = 4 kN → σ tarik = 4.000/100 = 40 MPa → FK tarik = 240/40 = 6,0 (lolos). Gaya tekan = 3 × 2,5 / 1,5 = 5 kN → σ tekan = 5.000/200 = 25 MPa → FK luluh = 240/25 = 9,6 (lolos). Batas tekuk = 59 / 2,5² = 59 / 6,25 = 9,44 kN → FK tekuk = 9,44 / 5 = 1,89 (< 2, gagal). Massa = 0,0078 × (2 × 2,5 × 200 + 4 × 100) = 0,0078 × 1.400 = 10,92 kg (lolos). Perbaikan: bila batang miring diganti 250 mm² (C = 108), batas tekuk naik ke 108/6,25 = 17,28 kN (FK tekuk = 3,46, lolos), tetapi massa menjadi 0,0078 × (1.250 + 400) = 12,87 kg (> 12 kg). Jadi rancangan perlu dinaikkan batas massanya menjadi minimal 12,9 kg atau bebannya dikurangi agar profil 200 mm² lolos FK ≥ 2.",
+    "rubric": [
+     "Menghitung panjang miring L = 2,5 m, gaya tarik 4 kN, dan gaya tekan 5 kN.",
+     "Memeriksa FK tarik (6,0), FK luluh miring (9,6), dan FK tekuk (1,89).",
+     "Menghitung massa rangka 10,92 kg dan mengidentifikasi kegagalan tipis di FK tekuk.",
+     "Mengusulkan perbaikan (profil 250 mm² atau perubahan syarat) lengkap dengan hitungannya."
+    ]
+   },
+   "e": "Dalam perancangan, mengecek semua syarat sekaligus sering memunculkan pertukaran antara kekuatan dan massa."
+  }
+ ]
+}

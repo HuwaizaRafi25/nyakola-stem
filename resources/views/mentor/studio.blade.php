@@ -9,11 +9,17 @@
     $byKey = collect($check['checks'])->keyBy('key');
     $hasPackage = $byKey['package']['ok'] ?? false;
     $statusLabel = ['draft' => 'Draf', 'pending_review' => 'Menunggu kurasi', 'published' => 'Terbit', 'coming_soon' => 'Rencana'][$module->status] ?? $module->status;
+    $statusLabel = $module->isArchived() ? 'Arsip' : $statusLabel;
+    $statusLabel = $module->isRevision() ? 'Revisi · '.mb_strtolower($statusLabel) : $statusLabel;
     $isAdmin = auth()->user()->isAdmin();
+    $canEdit = $editBlock === null;
+    // Catatan admin terakhir tampil selama kiriman yang dikembalikan belum diajukan lagi.
+    $lastEvent = collect($module->internal('riwayat'))->last();
+    $adminNote = $module->status === 'draft' && in_array($lastEvent['jenis'] ?? '', ['dikembalikan', 'revisi_ditolak'], true) ? ($lastEvent['catatan'] ?? null) : null;
     $stepDone = [
         1 => $byKey['identity']['ok'] ?? false,
         2 => $hasPackage && ($byKey['topics']['ok'] ?? false),
-        3 => ($byKey['bank_min']['ok'] ?? false) && ($byKey['topic_cover']['ok'] ?? false),
+        3 => collect($check['checks'])->whereIn('key', ['bank_min', 'topic_cover', 'bank_target', 'hots', 'essay', 'variety'])->every(fn ($c) => $c['ok'] || ! $c['required']),
     ];
 @endphp
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-12 space-y-8">
@@ -21,10 +27,10 @@
 
     <header class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="space-y-2">
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $module->code }} · {{ $module->placementLabel() }}
+            <p class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $module->curriculumCode() }} · {{ $module->placementLabel() }}
                 <span class="ml-2 normal-case tracking-normal px-2.5 py-0.5 rounded-full {{ $module->status === 'published' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-yellow/40 text-nyakola-forest' }}">{{ $statusLabel }}</span></p>
             <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">{{ $module->title }}</h1>
-            <p class="text-sm text-nyakola-forest/60">Disusun oleh {{ $module->author->name ?? 'Tim Kurikulum' }}</p>
+            <p class="text-sm text-nyakola-forest/60">Disusun oleh {{ $module->authorName() ?? 'Tim Kurikulum' }}</p>
         </div>
         @if($hasPackage)
             <div class="flex flex-wrap gap-2">
@@ -34,18 +40,36 @@
         @endif
     </header>
 
+    @if($adminNote)
+        <div class="rounded-2xl bg-[#FCE6E2] border border-nyakola-coral/40 p-5 space-y-1 text-sm text-nyakola-forest hc-panel" role="status">
+            <p class="font-bold hc-ink">Admin meminta perbaikan</p>
+            <p class="whitespace-pre-line hc-ink">{{ $adminNote }}</p>
+        </div>
+    @endif
+    @if($changes !== null)
+        <section class="rounded-[2rem] bg-nyakola-mint/50 border border-nyakola-fresh/20 p-6 space-y-3 hc-panel" aria-labelledby="revisi-title">
+            <h2 id="revisi-title" class="font-display font-bold text-lg text-nyakola-forest hc-ink">Beda dengan versi terbit</h2>
+            <p class="text-sm text-nyakola-forest/75 hc-muted">Siswa tetap memakai versi terbit sampai admin menyetujui revisi ini. Progres mereka tidak berubah.</p>
+            @include('mentor.partials.revision-changes')
+        </section>
+    @endif
+    @if(! $canEdit)
+        <p class="rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 p-4 text-sm font-semibold text-nyakola-forest hc-panel hc-ink">{{ $editBlock }}</p>
+    @endif
+
     <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 space-y-8">
 
             {{-- Langkah 1 --}}
-            <section id="langkah-1" class="scroll-mt-24 rounded-[2rem] bg-white border border-nyakola-forest/10 p-6 sm:p-8 space-y-5 hc-panel" x-data="{ open: {{ $stepDone[1] ? 'false' : 'true' }} }">
-                <button type="button" @click="open = !open" class="w-full flex items-center justify-between gap-3 text-left">
+            <section id="langkah-1" class="scroll-mt-24 rounded-[2rem] bg-white border border-nyakola-forest/10 p-6 sm:p-8 space-y-5 hc-panel" x-data="{ open: {{ $stepDone[1] || ! $canEdit ? 'false' : 'true' }} }">
+                <button type="button" @click="open = !open" @disabled(! $canEdit) class="w-full flex items-center justify-between gap-3 text-left">
                     <span class="flex items-center gap-3">
                         <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold {{ $stepDone[1] ? 'bg-nyakola-fresh text-white' : 'bg-nyakola-forest text-nyakola-yellow' }}">{{ $stepDone[1] ? '✓' : '1' }}</span>
                         <span class="font-display font-bold text-xl text-nyakola-forest hc-ink">Identitas modul</span>
                     </span>
-                    <span class="text-xs font-bold text-nyakola-fresh" x-text="open ? 'Tutup' : 'Ubah'"></span>
+                    @if($canEdit)<span class="text-xs font-bold text-nyakola-fresh" x-text="open ? 'Tutup' : 'Ubah'"></span>@endif
                 </button>
+                @if($canEdit)
                 <form x-show="open" x-cloak method="POST" action="{{ route('mentor.studio.identity', $module) }}" class="space-y-4">
                     @csrf
                     <label class="block space-y-1.5"><span class="text-sm font-bold">Judul</span>
@@ -99,6 +123,7 @@
                         <input type="number" name="estimated_minutes" min="20" max="600" value="{{ old('estimated_minutes', $module->estimated_minutes ?: 90) }}" class="w-full px-4 py-3 rounded-2xl border border-nyakola-forest/15"></label>
                     <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Simpan identitas</button>
                 </form>
+                @endif
             </section>
 
             {{-- Langkah 2 --}}
@@ -130,13 +155,15 @@
                         <ul class="mt-2 space-y-1">@foreach($check['report']['warnings'] as $w)<li>• {{ $w }}</li>@endforeach</ul></details>
                 @endif
 
+                @if($canEdit)
                 <form method="POST" action="{{ route('mentor.studio.package', $module) }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
                     @csrf
                     <x-file-input name="package" accept=".html,.htm" required />
                     <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm shrink-0">{{ $hasPackage ? 'Unggah versi baru' : 'Unggah dan periksa' }}</button>
                 </form>
+                @endif
                 @error('package')<p class="text-sm text-nyakola-forest font-semibold">{{ $message }}</p>@enderror
-                <p class="text-xs text-nyakola-forest/55">Mengunggah ulang memperbarui soal dari paket. Soal yang kamu tambahkan di langkah 3 tetap tersimpan.</p>
+                @if($canEdit)<p class="text-xs text-nyakola-forest/55">Mengunggah ulang memperbarui soal dari paket. Soal yang kamu tambahkan di langkah 3 tetap tersimpan.</p>@endif
 
                 @if($hasPackage)
                     <div id="materi-pendalaman" class="scroll-mt-24 border-t border-nyakola-forest/10 pt-5 space-y-3">
@@ -159,7 +186,7 @@
                                 @foreach($extraReport['warnings'] as $w)<p class="text-nyakola-forest/80">• {{ $w }}</p>@endforeach
                             </div>
                         @endif
-                        @if($extraWritable)
+                        @if($extraWritable && $canEdit)
                             <form method="POST" action="{{ route('mentor.studio.extra', $module) }}" enctype="multipart/form-data" class="flex flex-col sm:flex-row sm:items-center gap-3">
                                 @csrf
                                 <x-file-input name="extra" accept=".json,application/json" required />
@@ -167,7 +194,7 @@
                             </form>
                             @error('extra')<p class="text-sm text-nyakola-forest font-semibold">{{ $message }}</p>@enderror
                             <p class="text-xs text-nyakola-forest/55">Format: lihat <a class="inline-flex items-center min-h-11 font-bold underline underline-offset-4" href="{{ route('mentor.studio.kit', 'contoh-materi-pendalaman') }}">contoh materi pendalaman Hukum Newton</a>. Teks boleh memakai &lt;b&gt;, &lt;i&gt;, &lt;sub&gt;, dan &lt;sup&gt;; tag lain dibuang.</p>
-                        @else
+                        @elseif(! $extraWritable)
                             <p class="text-xs text-nyakola-forest/60">Modul resmi ini memakai paket dari repo NYAKOLA, jadi materi pendalamannya dikelola di repo bersama paketnya.</p>
                         @endif
                     </div>
@@ -182,7 +209,7 @@
                         <span class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold {{ $stepDone[3] ? 'bg-nyakola-fresh text-white' : 'bg-nyakola-forest text-nyakola-yellow' }}">{{ $stepDone[3] ? '✓' : '3' }}</span>
                         <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Bank soal</h2>
                     </div>
-                    <button type="button" @click="adding = !adding" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold" x-text="adding ? 'Tutup formulir' : '+ Tambah soal'"></button>
+                    @if($canEdit)<button type="button" @click="adding = !adding" class="px-4 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold" x-text="adding ? 'Tutup formulir' : '+ Tambah soal'"></button>@endif
                 </div>
                 <p class="text-sm text-nyakola-forest/70 leading-relaxed">Ujian Ketuntasan mengambil {{ \App\Services\AssessmentService::MASTERY_SIZE }} soal acak dari bank ini, dan ujian ulang memilih soal yang belum pernah dilihat siswa. Bank yang besar dan beragam membuat siswa harus paham, bukan hafal.</p>
 
@@ -205,6 +232,7 @@
                         @foreach($importReport['errors'] as $e)<p>✕ {{ $e }}</p>@endforeach
                     </div>
                 @endif
+                @if($canEdit)
                 <details class="rounded-2xl bg-nyakola-cream/50 p-4 text-sm" @if($errors->has('bank')) open @endif>
                     <summary class="cursor-pointer min-h-11 flex items-center font-bold text-nyakola-forest">Impor banyak soal dari berkas JSON</summary>
                     <div class="mt-3 space-y-3">
@@ -225,8 +253,10 @@
                         @endif
                     </div>
                 </details>
+                @endif
 
                 {{-- Formulir soal --}}
+                @if($canEdit)
                 <form x-show="adding" x-cloak method="POST" action="{{ route('mentor.studio.questions.store', $module) }}" class="rounded-2xl border-2 border-nyakola-forest/10 p-5 space-y-4">
                     @csrf
                     @error('stem')<p class="p-3 rounded-xl bg-[#FCE6E2] border border-nyakola-coral/40 text-nyakola-forest text-sm font-semibold">{{ $message }}</p>@enderror
@@ -287,6 +317,7 @@
                     </div>
                     <button class="min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">Simpan ke bank soal</button>
                 </form>
+                @endif
 
                 {{-- Daftar soal --}}
                 <nav class="flex gap-2 text-xs font-bold" aria-label="Saring soal">
@@ -310,11 +341,11 @@
                                 <p class="text-sm text-nyakola-forest leading-relaxed">{{ \Illuminate\Support\Str::limit($item->stem, 240) }}</p>
                             </div>
                             <div class="flex gap-2 shrink-0">
-                                @if($item->review_status === 'unreviewed')
+                                @if($canEdit && $item->review_status === 'unreviewed')
                                     <form method="POST" action="{{ route('mentor.studio.questions.review', [$module, $item]) }}">@csrf<input type="hidden" name="decision" value="verified"><button class="px-3 py-1.5 rounded-full bg-nyakola-fresh text-white text-xs font-bold">Setujui</button></form>
                                     <form method="POST" action="{{ route('mentor.studio.questions.review', [$module, $item]) }}">@csrf<input type="hidden" name="decision" value="rejected"><button class="px-3 py-1.5 rounded-full bg-nyakola-forest/5 text-xs font-bold">Tolak</button></form>
                                 @endif
-                                @if($item->source !== 'package')
+                                @if($canEdit && $item->source !== 'package')
                                     <form method="POST" action="{{ route('mentor.studio.questions.delete', [$module, $item]) }}" onsubmit="return confirm('Hapus soal ini dari bank?')">@csrf @method('DELETE')<button class="px-3 py-1.5 rounded-full text-xs font-bold text-nyakola-forest hover:bg-[#FCE6E2]">Hapus</button></form>
                                 @endif
                             </div>
@@ -355,6 +386,8 @@
                     <p class="text-sm font-semibold text-nyakola-forest/60">Pratinjau tersedia setelah paket diunggah.</p>
                 @endif
             </section>
+
+            @include('mentor.partials.module-history')
         </div>
 
         {{-- Daftar periksa & langkah 5 --}}
@@ -377,21 +410,44 @@
                 @endforeach
 
                 <div class="pt-3 border-t border-white/10 space-y-2">
-                    @if($module->status === 'draft')
+                    @if($module->isArchived())
+                        <p class="text-sm font-semibold text-white">Modul ini arsip. Isinya tersimpan dan hanya bisa dibaca.{{ $module->isRestorable() ? ' Admin bisa mengembalikannya ke slot asalnya dari Panel admin.' : '' }}</p>
+                    @elseif($revision)
+                        <a href="{{ route('mentor.studio.show', $revision) }}" class="w-full inline-flex justify-center px-6 py-3.5 rounded-full nyakola-btn-primary text-sm">Buka revisi yang berjalan →</a>
+                        <p class="text-xs text-nyakola-mint/75">{{ $revision->status === 'pending_review' ? 'Revisinya menunggu kurasi admin.' : 'Revisinya masih disusun.' }}{{ $module->status === 'published' ? ' Siswa memakai versi terbit ini.' : '' }}</p>
+                    @elseif($module->status === 'draft')
+                        @php $canSubmit = $check['ready'] && ($changes === null || $changes['any']); @endphp
                         <form method="POST" action="{{ route('mentor.studio.submit', $module) }}">@csrf
-                            <button @disabled(! $check['ready']) class="w-full px-6 py-3.5 rounded-full nyakola-btn-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed">5 · Ajukan kurasi</button>
+                            <button @disabled(! $canSubmit) class="w-full px-6 py-3.5 rounded-full nyakola-btn-primary text-sm disabled:opacity-40 disabled:cursor-not-allowed">5 · {{ $module->isRevision() ? 'Ajukan revisi' : 'Ajukan kurasi' }}</button>
                         </form>
-                        <p class="text-xs text-nyakola-mint/75">{{ $check['ready'] ? 'Semua syarat wajib terpenuhi. Standar mutu boleh dilengkapi sambil menunggu kurasi.' : 'Tombol aktif setelah semua syarat wajib terpenuhi.' }}</p>
+                        <p class="text-xs text-nyakola-mint/75">{{ ! $check['ready'] ? 'Tombol aktif setelah semua syarat wajib terpenuhi.' : ($canSubmit ? 'Semua syarat wajib terpenuhi. Admin akan membaca isinya sebelum menerbitkan.' : 'Tombol aktif setelah ada yang berbeda dari versi terbit.') }}</p>
                     @elseif($module->status === 'pending_review')
                         @if($isAdmin)
-                            <form method="POST" action="{{ route('admin.modules.approve', $module) }}">@csrf
-                                <button @disabled(! $check['ready']) class="w-full px-6 py-3.5 rounded-full nyakola-btn-primary text-sm disabled:opacity-40">Terbitkan modul</button>
+                            <form method="POST" action="{{ route('admin.modules.approve', $module) }}" class="space-y-3">@csrf
+                                <input type="hidden" name="pengajuan" value="{{ $module->internal('pengajuan')['nomor'] ?? '' }}">
+                                <label class="flex items-start gap-3 min-h-11 text-sm text-white"><input type="checkbox" name="tinjauan" value="1" required class="mt-0.5 w-5 h-5 shrink-0 accent-nyakola-fresh"><span>Materi, kunci jawaban, dan studionya sudah kutinjau.</span></label>
+                                <button @disabled(! $check['ready']) class="w-full px-6 py-3.5 rounded-full nyakola-btn-primary text-sm disabled:opacity-40">{{ $module->isRevision() ? 'Terbitkan revisi' : 'Terbitkan modul' }}</button>
                             </form>
+                            @include('admin.partials.return-form', ['target' => $module])
                         @else
-                            <p class="text-sm font-semibold text-white">Menunggu kurasi admin.</p>
+                            <p class="text-sm font-semibold text-white">Menunggu kurasi admin. Isinya dikunci supaya yang ditinjau sama dengan yang terbit.</p>
+                            <form method="POST" action="{{ route('mentor.studio.withdraw', $module) }}">@csrf
+                                <button class="w-full min-h-11 px-6 py-3 rounded-full bg-white/10 text-white text-sm font-bold hover:bg-white/20">Tarik kiriman untuk diubah</button>
+                            </form>
                         @endif
                     @elseif($module->status === 'published')
-                        <p class="text-sm font-semibold text-white">Modul sudah terbit. Perubahan paket dan soal langsung berlaku untuk siswa.</p>
+                        <p class="text-sm font-semibold text-white">{{ $module->isFlagship() ? 'Modul resmi ini sudah terbit.' : 'Modul ini sudah terbit.' }}</p>
+                        @if(! $module->isFlagship())
+                            <form method="POST" action="{{ route('mentor.studio.revision', $module) }}">@csrf
+                                <button class="w-full px-6 py-3.5 rounded-full nyakola-btn-primary text-sm">Buat revisi</button>
+                            </form>
+                            <p class="text-xs text-nyakola-mint/75">Revisi adalah salinan kerja. Siswa tetap memakai versi terbit sampai admin menyetujuinya.</p>
+                        @endif
+                    @endif
+                    @if($module->isRevision() && ($isAdmin || $module->status === 'draft'))
+                        <form method="POST" action="{{ route('mentor.studio.revision.cancel', $module) }}" @submit.prevent="openConfirm($event, 'Batalkan revisi ini?', 'Perubahanmu tidak dipakai. Versi terbit dan progres siswa tidak berubah.')">@csrf @method('DELETE')
+                            <button class="w-full min-h-11 px-6 py-3 rounded-full text-sm font-bold text-white underline underline-offset-4">Batalkan revisi</button>
+                        </form>
                     @endif
                 </div>
             </section>

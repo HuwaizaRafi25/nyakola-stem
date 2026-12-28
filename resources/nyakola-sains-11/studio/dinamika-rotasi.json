@@ -1,0 +1,57 @@
+{
+  "generated_by": "tools/studio_pass_sets.mjs",
+  "model": "Rotasi",
+  "topics": [
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          0,
+          1,
+          2,
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          0,
+          1,
+          0,
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "control": {
+        "type": "custom",
+        "kind": "tuple",
+        "distinct": false
+      },
+      "passes": [
+        [
+          2,
+          3,
+          0,
+          1,
+          0,
+          3
+        ]
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@
 //
 // Pemakaian:  node tools/studio_pass_sets.mjs [folder ...]
 //             tanpa argumen: semua folder resources/nyakola-* (kecuali nyakola-native)
+//             --periksa: hanya membandingkan dengan berkas yang ada, tanpa menulis; gagal bila berbeda
 // Chrome:     variabel CHROME_PATH, atau lokasi bawaan Windows/macOS/Linux.
 //
 // Jalankan ulang setiap kali rumus atau rentang misi di paket berubah, lalu jalankan
@@ -36,8 +37,10 @@ if (!chromePath) {
     process.exit(1);
 }
 
-const folders = process.argv.slice(2).length
-    ? process.argv.slice(2).map((f) => resolve(ROOT, f))
+const checkOnly = process.argv.includes('--periksa');
+const named = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+const folders = named.length
+    ? named.map((f) => resolve(ROOT, f))
     : readdirSync(join(ROOT, 'resources'))
         .filter((d) => d.startsWith('nyakola-') && d !== 'nyakola-native')
         .map((d) => join(ROOT, 'resources', d));
@@ -62,6 +65,15 @@ const probe = (model) => `(() => {
     const M = ${model};
     return LESSONS.map((lesson, k) => {
         const m = lesson.mission || {};
+        // Misi keputusan per baris (mission.rows + mission.choices): semua kombinasi keputusan dicoba.
+        if (Array.isArray(m.rows) && Array.isArray(m.choices)) {
+            const passes = [];
+            for (let n = 0; n < m.choices.length ** m.rows.length; n++) {
+                const v = m.rows.map((_, j) => Math.floor(n / m.choices.length ** j) % m.choices.length);
+                if ((M.evaluateMission(k, v) || {}).ok) passes.push(v);
+            }
+            return { control: { type: 'custom', kind: 'tuple', distinct: false }, passes };
+        }
         if (![m.min, m.max, m.step].every(Number.isFinite) || m.step <= 0 || m.max <= m.min) return null;
         const decimals = Math.max(...[m.min, m.step].map((x) => (String(x).split('.')[1] || '').length));
         const count = Math.round((m.max - m.min) / m.step);
@@ -193,8 +205,18 @@ async function main() {
                 console.error(`! ${label}: topik ${empty.join(', ')} tidak punya nilai lulus di grid penggesernya.`);
             }
             const out = join(folder, 'studio', `${basename(file, '.html')}.json`);
-            mkdirSync(dirname(out), { recursive: true });
-            writeFileSync(out, JSON.stringify({ generated_by: 'tools/studio_pass_sets.mjs', model, topics }, null, 2) + '\n');
+            const json = JSON.stringify({ generated_by: 'tools/studio_pass_sets.mjs', model, topics }, null, 2) + '\n';
+            if (checkOnly) {
+                const same = existsSync(out) && readFileSync(out, 'utf8').replace(/\r\n/g, '\n') === json;
+                if (!same) {
+                    problems++;
+                    console.error(`! ${label}: nilai lulus di berkas berbeda dari rumus paketnya. Jalankan ulang tanpa --periksa.`);
+                    continue;
+                }
+            } else {
+                mkdirSync(dirname(out), { recursive: true });
+                writeFileSync(out, json);
+            }
             console.log(`✓ ${label}: ${topics.map((t) => (t ? t.passes.length : '–')).join(' / ')} nilai lulus`);
         }
     }

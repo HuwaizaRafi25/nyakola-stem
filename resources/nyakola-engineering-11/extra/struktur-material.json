@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa dua tumpuan tidak selalu membagi beban sama rata?",
+     "p": [
+      "Ketika beban berada tepat di tengah balok yang bertumpu di kedua ujung, jaraknya ke kedua tumpuan sama besar. Karena lengan momennya sama, kedua tumpuan menerima bagian yang sama.",
+      "Begitu beban digeser mendekati salah satu tumpuan, tumpuan yang lebih dekat menahan lebih besar supaya balok tetap seimbang dan tidak berputar."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah momen diambil terhadap salah satu tumpuan?",
+     "p": [
+      "Momen gaya adalah gaya dikali jarak tegak lurusnya ke titik putar. Bila titik putar dipilih tepat di tumpuan kiri, jarak gaya tumpuan kiri ke titik itu nol sehingga tidak muncul dalam persamaan.",
+      "Dengan begitu tersisa satu besaran saja, yaitu gaya tumpuan kanan. Sesudah gaya kanan diketahui, gaya kiri langsung didapat dari jumlah gaya vertikal nol."
+     ]
+    },
+    {
+     "h": "Mengapa beban di ujung menjulur bisa mengangkat tumpuan seberang?",
+     "p": [
+      "Beban di luar bentang memutar balok melampaui tumpuan terdekat seperti jungkat-jungkit. Untuk mencegah balok terangkat, tumpuan di seberang seharusnya menarik ke bawah.",
+      "Tumpuan sederhana seperti bantalan jembatan kecil hanya bisa mendorong ke atas, tidak bisa menarik. Ketika hitungan menghasilkan tanda negatif, artinya balok akan terangkat jika tidak diangkur atau diberi pemberat."
+     ]
+    },
+    {
+     "h": "Mengapa balok yang melentur merasakan tarik dan tekan sekaligus?",
+     "p": [
+      "Bayangkan penggaris plastik diletakkan di atas dua buku lalu ditekan di tengah. Bagian bawah penggaris meregang karena melengkung ke luar, sedangkan bagian atas memendek karena terjepit ke dalam.",
+      "Di bagian tengah ketebalannya terdapat garis netral yang panjangnya hampir tidak berubah. Itu sebabnya balok tebal dari bahan kuat di sisi tarik dan tekan jauh lebih tahan lentur."
+     ]
+    },
+    {
+     "h": "Mengapa mengabaikan berat balok harus disebutkan?",
+     "p": [
+      "Model jembatan kecil di modul ini mengabaikan berat sendiri balok agar fokus pada pengaruh letak beban. Pada balok panjang di lapangan, berat sendiri balok justru bisa cukup besar untuk mendominasi beban tumpuan.",
+      "Dalam rancangan nyata, beban mati seperti berat balok selalu dihitung oleh perancang sesuai standar konstruksi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Balok sepanjang 8 m bertumpu di kedua ujungnya. Beban 12 kN diletakkan 2 m dari tumpuan kiri. Berat balok diabaikan. Hitung gaya kedua tumpuan.",
+     "steps": [
+      "Momen terhadap kiri: R kanan × 8 = 12 × 2 = 24 kN·m.",
+      "R kanan = 24 / 8 = 3 kN.",
+      "Jumlah gaya nol: R kiri = 12 − 3 = 9 kN."
+     ],
+     "ans": "9 kN di kiri dan 3 kN di kanan"
+    },
+    {
+     "q": "Papan sepanjang 5 m bertumpu di x = 0 m dan x = 4 m, sehingga 1 m menjulur ke kanan. Ada beban 4 kN di x = 2 m dan 2 kN di x = 5 m. Berapa gaya tumpuan kiri dan kanan?",
+     "steps": [
+      "Momen terhadap kiri: R kanan × 4 = (4 × 2) + (2 × 5) = 8 + 10 = 18 kN·m.",
+      "R kanan = 18 / 4 = 4,5 kN.",
+      "R kiri = (4 + 2) − 4,5 = 1,5 kN."
+     ],
+     "ans": "1,5 kN di kiri dan 4,5 kN di kanan"
+    },
+    {
+     "q": "Sebuah balok bertumpu di x = 0 m dan x = 4 m, lalu menjulur ke x = 6 m. Sebuah kotak 2 kN diletakkan di x = 1 m. Paling besar berapa beban F di ujung x = 6 m agar tumpuan kiri belum terangkat?",
+     "steps": [
+      "Syarat tepat di batas terangkat: R kiri = 0, sehingga semua beban dipikul tumpuan kanan (R kanan = 2 + F).",
+      "Momen terhadap tumpuan kanan: gaya kiri × 4 = 0, dan momen beban kiri sama dengan momen beban ujung: 2 × (4 − 1) = F × (6 − 4).",
+      "6 = 2F, sehingga F = 3 kN."
+     ],
+     "ans": "3 kN"
+    }
+   ],
+   "life": "Jembatan titian kayu di atas saluran irigasi desa, perancah kerja tukang bangunan, dan bangku panjang di warung makan sama-sama merupakan balok bertumpu. Saat dua orang duduk terlalu dekat ke ujung bangku panjang yang menjulur di luar kaki bangku, ujung sebaliknya bisa langsung terangkat dan membuat bangku terguling."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kuat, kaku, dan ulet tidak boleh disamakan?",
+     "p": [
+      "Kekuatan menyatakan seberapa besar tegangan yang sanggup ditahan bahan sebelum luluh atau putus. Kekakuan (modulus Young) menyatakan seberapa kecil bahan berubah bentuk saat diberi tegangan. Keuletan menyatakan seberapa jauh bahan bisa memanjang sebelum putus.",
+      "Benda bisa sangat kaku namun getas, seperti kaca atau besi cor kelabu. Sebaliknya, karet sangat elastis dan lentur, tetapi tidak kuat maupun kaku."
+     ]
+    },
+    {
+     "h": "Mengapa bahan ulet lebih aman untuk bagian yang butuh peringatan?",
+     "p": [
+      "Saat beban melebihi batas luluh, bahan ulet seperti baja lunak meregang cukup banyak dan bengkok secara jelas sebelum akhirnya putus. Operator atau warga sempat melihat tanda bahaya dan menyingkir.",
+      "Bahan getas dengan regangan putus kecil bisa retak dan patah mendadak tanpa perubahan bentuk yang terlihat. Karena itu bahan getas dihindari untuk kait derek atau pengangkat beban."
+     ]
+    },
+    {
+     "h": "Mengapa kekakuan dibagi massa jenis penting untuk struktur ringan?",
+     "p": [
+      "Pada drone, sepeda balap, atau rangka pesawat, berat sendiri struktur memakan banyak energi untuk bergerak. Bahan dengan modulus Young besar tetapi sangat berat tetap kurang menguntungkan.",
+      "Perbandingan E/ρ (kekakuan spesifik) membantu membandingkan seberapa kaku sebuah bahan untuk setiap kilogram massanya. Serat karbon unggul jauh pada perbandingan ini dibanding baja atau aluminium."
+     ]
+    },
+    {
+     "h": "Mengapa baja pegas tidak cocok untuk semua tugas?",
+     "p": [
+      "Baja pegas memiliki tegangan luluh sangat tinggi sehingga bisa menyimpan banyak energi elastis dan kembali ke bentuk semula pada regangan cukup besar. Sifat itu ideal untuk pegas pintu atau per kendaraan.",
+      "Namun keuletannya lebih rendah daripada baja lunak dan harganya biasanya lebih mahal. Untuk bagian yang menuntut peregangan besar sebelum putus atau kemudahan dibentuk, baja lunak lebih tepat."
+     ]
+    },
+    {
+     "h": "Mengapa nilai bahan di modul ini disebut angka latihan?",
+     "p": [
+      "Sifat baja, aluminium, besi cor kelabu, dan serat karbon sangat bergantung pada komposisi paduan, proses pengerjaan, arah serat, dan perlakuan panas. Tidak ada satu angka tunggal untuk semua produk di pasaran.",
+      "Dalam proyek teknik sungguhan, insinyur wajib membaca lembar data pabrikan dan standar material yang berlaku. Tabel di modul ini menyederhanakan nilai contoh agar kamu terlatih menimbang beberapa sifat sekaligus."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Sebuah kawat tembaga berpenampang 50 mm² menahan gaya tarik 6 kN. Tegangan luluhnya 180 MPa. Berapa tegangan kerja dan faktor keamanannya?",
+     "steps": [
+      "Ubah gaya ke newton: 6 kN = 6.000 N.",
+      "σ kerja = 6.000 / 50 = 120 MPa (ingat 1 N/mm² = 1 MPa).",
+      "FK = σ luluh / σ kerja = 180 / 120 = 1,5."
+     ],
+     "ans": "120 MPa; FK = 1,5"
+    },
+    {
+     "q": "Bahan X memiliki modulus Young 160 GPa dan massa jenis 2,0 g/cm³. Bahan Y memiliki modulus Young 210 GPa dan massa jenis 7,5 g/cm³. Bahan mana yang kekakuan spesifiknya (E/ρ) lebih besar?",
+     "steps": [
+      "E/ρ bahan X = 160 / 2,0 = 80.",
+      "E/ρ bahan Y = 210 / 7,5 = 28.",
+      "Perbandingan X jauh lebih besar daripada Y, sehingga X lebih kaku per satuan massa."
+     ],
+     "ans": "Bahan X (80 dibanding 28)"
+    },
+    {
+     "q": "Sebuah batang aluminium memiliki E = 70 GPa dan harus kembali ke bentuk semula saat mengalami regangan 0,2%. Berapa tegangan luluh minimum yang dibutuhkan?",
+     "steps": [
+      "Ubah E ke MPa: 70 GPa = 70.000 MPa.",
+      "Ubah regangan ke desimal: 0,2% = 0,002.",
+      "σ minimum = E × ε = 70.000 × 0,002 = 140 MPa."
+     ],
+     "ans": "140 MPa"
+    }
+   ],
+   "life": "Industri karoseri dan bengkel las di Indonesia memilih bahan sesuai fungsinya: baja lunak untuk rangka pagar dan badan bak truk karena ulet dan mudah dilas, besi cor untuk alas mesin bubut atau wajan berat karena kaku dan meredam getaran, serta aluminium paduan untuk tangga lipat dan rangka etalase agar ringan diangkat."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa rangka segitiga jauh lebih efisien daripada persegi panjang?",
+     "p": [
+      "Pada persegi panjang tanpa palang miring, sambungan sudut mudah bergeser menjadi jajar genjang bila didorong dari samping. Pada rangka segitiga, panjang ketiga sisinya mengunci bentuk sehingga tidak mudah berubah.",
+      "Karena itu beban di puncak segitiga disalurkan langsung sepanjang batang sebagai gaya tarik atau tekan murni, bukan lentur besar pada batang."
+     ]
+    },
+    {
+     "h": "Mengapa batang yang sama kuat ditarik tetapi mudah bengkok saat ditekan?",
+     "p": [
+      "Saat ditarik, batang cenderung melurus dan seluruh penampangnya bekerja merata hingga mencapai batas luluh. Saat ditekan, sedikit lengkungan awal atau ketidaksejajaran memicu batang membengkok ke samping secara tiba-tiba.",
+      "Peristiwa membengkok tiba-tiba itu disebut tekuk. Pada batang ramping yang panjang, tekuk bisa terjadi jauh sebelum tegangan tekannya mencapai tegangan luluh bahan."
+     ]
+    },
+    {
+     "h": "Mengapa batas tekuk berbanding terbalik dengan kuadrat panjangnya?",
+     "p": [
+      "Ketika panjang batang tekan digandakan, batang jauh lebih lentur dan lengan bengkoknya membesar. Akibatnya batas gaya tekuk turun menjadi seperempatnya, mengikuti pola C/L².",
+      "Di modul ini konstanta C diberikan sebagai angka latihan untuk tiap profil penampang. Pada rekayasa bangunan nyata, rumus tekuk Euler juga bergantung pada modulus Young, momen inersia penampang, dan jenis sambungan ujung."
+     ]
+    },
+    {
+     "h": "Mengapa rangka yang lebih tinggi tidak selalu menang?",
+     "p": [
+      "Menaikkan tinggi rangka memang memperbesar sudut batang miring, sehingga gaya tekan dan tarik pada batang menurun. Itu terlihat menguntungkan di awal.",
+      "Namun di sisi lain, batang miring menjadi lebih panjang sehingga batas tekuknya turun mengikuti 1/L² dan massa total bajanya bertambah. Rancangan terbaik mencari keseimbangan antara penurunan gaya, ketahanan tekuk, batas tinggi, dan massa."
+     ]
+    },
+    {
+     "h": "Mengapa faktor keamanan minimal 2 tidak sama dengan angka konstruksi nyata?",
+     "p": [
+      "Faktor keamanan menampung ketidakpastian: beban kejut yang tak terduga, cacat kecil di dalam bahan, ketidaksempurnaan sambungan las, hingga penurunan penampang akibat karat.",
+      "Nilai FK = 1 berarti tepat di batas kegagalan tanpa cadangan sama sekali. Modul ini memakai FK minimal 2 sebagai angka latihan; pada bangunan, jembatan, atau tandon sungguhan, nilai faktor keamanan wajib mengikuti standar resmi dan hitungan insinyur."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Rangka segitiga sama kaki selebar 6 m dan setinggi 4 m memikul 10 kN tepat di puncak. Hitung gaya tekan batang miring dan gaya tarik batang bawah.",
+     "steps": [
+      "Tiap tumpuan memikul separuh beban: R = 10 / 2 = 5 kN.",
+      "Panjang batang miring L = √(3² + 4²) = √25 = 5 m.",
+      "Tekan = 5 × (5 / 4) = 6,25 kN; tarik = 5 × (3 / 4) = 3,75 kN."
+     ],
+     "ans": "6,25 kN tekan dan 3,75 kN tarik"
+    },
+    {
+     "q": "Sebuah batang tekan dengan konstanta tekuk latihan C = 48 kN·m² memiliki panjang 2 m. Jika panjangnya diperpanjang menjadi 4 m, berapa batas tekuk sebelum dan sesudahnya?",
+     "steps": [
+      "Pada L = 2 m: batas tekuk = 48 / 2² = 48 / 4 = 12 kN.",
+      "Pada L = 4 m: batas tekuk = 48 / 4² = 48 / 16 = 3 kN.",
+      "Saat panjang berlipat dua, batas tekuk turun menjadi seperempatnya."
+     ],
+     "ans": "12 kN lalu 3 kN"
+    },
+    {
+     "q": "Sebuah profil baja (massa jenis 7,8 g/cm³) berluas penampang 200 mm² dipakai sepanjang total 9 m. Hitung massa total batang itu.",
+     "steps": [
+      "Massa jenis 7,8 g/cm³ = 7.800 kg/m³; luas 200 mm² = 2 × 10⁻⁴ m².",
+      "Volume V = 2 × 10⁻⁴ × 9 = 1,8 × 10⁻³ m³.",
+      "Massa m = 7.800 × 1,8 × 10⁻³ = 14,04 kg."
+     ],
+     "ans": "14,04 kg"
+    }
+   ],
+   "life": "Menara tandon air di pemukiman, atap kuda-kuda baja ringan pada rumah, dan rangka jembatan besi di jalur kereta maupun jalan raya Indonesia memakai susunan segitiga agar ringan sekaligus kokoh. Batang tekan utama selalu dibuat lebih tebal atau diberi pengaku tengah supaya panjang bebasnya berkurang dan tidak mudah menekuk."
+  }
+ ]
+}

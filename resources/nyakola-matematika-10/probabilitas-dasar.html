@@ -356,10 +356,10 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Peluang empiris dihitung dari…",
     "opts": [
-      "Jumlah kemungkinan teoretis saja",
+      "Banyak kejadian yang mungkin secara teori saja",
       "Jumlah percobaan dibagi kemunculan",
       "Hasil percobaan pertama saja",
-      "Frekuensi kemunculan kejadian dibagi jumlah percobaan"
+      "Kemunculan kejadian dibagi jumlah percobaan"
     ],
     "ans": 3,
     "exp": "Peluang empiris adalah frekuensi relatif hasil aktual atau simulasi.",
@@ -376,7 +376,7 @@ const DIAGNOSTIC_Q = [
     "level": "C2",
     "q": "Koin adil memiliki peluang gambar 1/2. Dalam 10 lemparan, jumlah gambar…",
     "opts": [
-      "Tidak harus tepat 5",
+      "Tidak harus 5",
       "Selalu 5",
       "Selalu 10",
       "Selalu 0"
@@ -568,7 +568,7 @@ const LESSONS = [
           "Ya, karena ada enam sisi",
           "Ya, jika dilempar sekali",
           "Tidak, karena peluang selalu nol",
-          "Tidak; rumus jumlah hasil/6 memerlukan hasil sama mungkin"
+          "Tidak, hasilnya tidak sama mungkin"
         ],
         "ans": 3,
         "exp": "Dadu tidak adil dapat memiliki distribusi tidak seragam.",
@@ -736,7 +736,7 @@ const LESSONS = [
         "opts": [
           "52 gambar berarti peluang teoretis 0,52",
           "100 lemparan menjamin 50 gambar",
-          "0,52 lebih dekat ke 0,5 daripada 0,7 pada contoh ini",
+          "0,52 lebih dekat ke 0,5 daripada 0,7",
           "0,7 lebih dekat ke 0,5"
         ],
         "ans": 2,
@@ -774,9 +774,9 @@ const LESSONS = [
         "level": "C5",
         "q": "Bagaimana membandingkan model koin adil dengan hasil eksperimen?",
         "opts": [
-          "Lakukan banyak lemparan, catat kedua hasil, bandingkan rasio dengan 1/2 dan ulangi",
+          "Ulangi banyak lemparan, bandingkan rasio",
           "Hanya catat gambar",
-          "Hentikan saat rasio tepat 1/2",
+          "Hentikan lemparan saat rasio tepat 1/2",
           "Simpulkan dari satu lemparan"
         ],
         "ans": 0,
@@ -940,7 +940,7 @@ const LESSONS = [
       {
         "id": "T2-Q4",
         "concept": "T3-pengembalian",
-        "level": "C4",
+        "level": "C3",
         "q": "Diketahui di dalam sebuah kotak terdapat 3 bola merah dan 3 bola biru. Tentukan peluang terambilnya dua bola merah pada pengambilan dua kali berturut-turut tanpa pengembalian!",
         "opts": [
           "1/4",
@@ -963,7 +963,7 @@ const LESSONS = [
         "level": "C4",
         "q": "Dalam satu lemparan dadu, kejadian angka 1 dan angka 6…",
         "opts": [
-          "Saling lepas tetapi tidak saling bebas",
+          "Saling lepas, tidak bebas",
           "Saling bebas",
           "Dapat terjadi bersama",
           "Keduanya mustahil"
@@ -1068,7 +1068,7 @@ const POST_Q = [
     "q": "Dalam 100 kali pelemparan sekeping koin, sisi gambar muncul 47 kali. Berdasarkan data percobaan tersebut, apakah klaim bahwa 'koin pasti tidak adil' dapat dibenarkan? Jelaskan alasannya!",
     "opts": [
       "Benar, gambar harus 50 kali",
-      "Belum cukup; 47 dapat terjadi pada koin adil",
+      "Belum cukup bukti; 47 masih wajar",
       "Salah, koin pasti adil",
       "Benar, peluang teoretis 0,47"
     ],
@@ -1087,7 +1087,7 @@ const POST_Q = [
     "level": "C4",
     "q": "Suatu kejadian A memiliki peluang teoretis sebesar A=1/4. Dalam 200 kali percobaan, frekuensi harapan kejadian A tersebut adalah…",
     "opts": [
-      "50 dan wajib tepat",
+      "50 dan wajib tepat sebanyak itu",
       "25",
       "50, bukan jaminan hasil persis",
       "200"
@@ -1169,7 +1169,7 @@ const POST_Q = [
     "opts": [
       "Benar; semua tarikan selalu bebas",
       "Keliru; faktor kedua 3/5",
-      "Keliru, faktor kedua harus 2/5 jika pertama merah",
+      "Keliru; faktor kedua seharusnya 2/5",
       "Benar karena jumlah warna tetap dua"
     ],
     "ans": 2,

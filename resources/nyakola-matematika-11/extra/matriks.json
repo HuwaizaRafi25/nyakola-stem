@@ -1,0 +1,216 @@
+{
+  "topics": [
+    {
+      "life": "Catatan stok harian memerlukan label cabang dan jenis barang.",
+      "sections": [
+        {
+          "h": "Ukuran",
+          "p": [
+            "Dua baris tiga kolom dan tiga baris dua kolom sama-sama memuat enam entri. Mengubah bentuk tanpa mendefinisikan ulang label mengubah interpretasi."
+          ]
+        },
+        {
+          "h": "Kesamaan",
+          "p": [
+            "Matriks sama jika ukuran dan semua nilai seletak sama. Membandingkan total saja bisa menyembunyikan barang yang salah rak."
+          ]
+        },
+        {
+          "h": "Transpos",
+          "p": [
+            "Pada Aᵀ, baris lama menjadi kolom. Entri i,j berpindah ke j,i. Transpos dua kali memulihkan susunan semula."
+          ]
+        },
+        {
+          "h": "Operasi seletak",
+          "p": [
+            "Untuk menggabungkan dua laporan dengan urutan sama, jumlahkan posisi bersesuaian. Samakan satuan seperti lusin dan buah terlebih dahulu."
+          ]
+        },
+        {
+          "h": "Mengapa posisi membawa arti?",
+          "p": [
+            "Pada tabel stok, baris menunjukkan cabang dan kolom menunjukkan jenis barang. Angka 9 di baris 2 kolom 1 berarti cabang kedua punya 9 barang jenis pertama.",
+            "Bila angka itu pindah ke baris 1 kolom 2, totalnya tetap sama tetapi artinya berubah. Karena itu dua matriks baru disebut sama bila semua posisinya cocok."
+          ]
+        },
+        {
+          "h": "Selisih menunjukkan yang total sembunyikan",
+          "p": [
+            "Catatan buku [[5, 7], [9, 3]] dan hasil hitung fisik [[5, 6], [9, 4]] sama-sama berjumlah 24.",
+            "Hitung fisik dikurangi catatan: [[0, −1], [0, 1]]. Cabang pertama kurang satu pena dan cabang kedua kelebihan satu. Mungkin ada barang yang salah kirim, dan itu tidak terlihat dari totalnya."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Apa a₂₁ setelah stok [[1,2],[3,4]] ditambah [[2,1],[5,0]]?",
+          "steps": [
+            "Cari baris kedua kolom satu.",
+            "Jumlahkan 3 dan 5."
+          ],
+          "ans": "Delapan unit."
+        },
+        {
+          "q": "Tentukan b₁₂ untuk B=Aᵀ dan A=[[6,2],[8,1]].",
+          "steps": [
+            "Tukar indeks menjadi 2,1.",
+            "Baca nilai kiri bawah A."
+          ],
+          "ans": "Nilainya 8."
+        },
+        {
+          "q": "Stok awal A = [[10, 4], [6, 8]]. Terjual B = [[3, 1], [2, 5]], lalu datang kiriman yang besarnya dua kali barang terjual. Berapa stok akhirnya?",
+          "steps": [
+            "Setelah terjual: A − B = [[7, 3], [4, 3]].",
+            "Kiriman: 2B = [[6, 2], [4, 10]].",
+            "Jumlahkan seletak.",
+            "Periksa: hasilnya harus sama dengan A + B."
+          ],
+          "ans": "Stok akhirnya [[13, 5], [8, 13]]."
+        }
+      ]
+    },
+    {
+      "life": "Kasir bisa menghitung banyak nota dengan satu tabel kuantitas dikali kolom harga.",
+      "sections": [
+        {
+          "h": "Ukuran dalam",
+          "p": [
+            "Baris dengan n entri memerlukan n pasangan dalam kolom. Tanpa itu ada kontribusi yang tidak punya pasangan."
+          ]
+        },
+        {
+          "h": "Ukuran luar",
+          "p": [
+            "Setiap baris A bertemu setiap kolom B. Dari m baris dan p kolom terbentuk m kali p hasil."
+          ]
+        },
+        {
+          "h": "Urutan",
+          "p": [
+            "Jika A 2×3 dan B 3×4, AB sah tetapi BA tidak. Bahkan saat keduanya sah, hasil dapat berbeda karena pasangan yang dikalikan berubah."
+          ]
+        },
+        {
+          "h": "Identitas",
+          "p": [
+            "I mempertahankan kolom karena setiap baris memilih tepat satu entri. Ukuran I di kiri dan kanan matriks persegi panjang dapat berbeda."
+          ]
+        },
+        {
+          "h": "Mengapa baris dikalikan kolom?",
+          "p": [
+            "Pembeli mengambil 3 buku dan 2 pena. Harga buku 5 ribu dan pena 2 ribu. Tagihannya 3 × 5 + 2 × 2 = 19 ribu. Setiap banyak barang bertemu harga barang yang sama.",
+            "Perkalian matriks melakukan hal ini untuk banyak pembeli sekaligus. Bila dikalikan seletak saja, tidak ada penjumlahan, dan tagihan setiap pembeli tidak pernah diperoleh."
+          ]
+        },
+        {
+          "h": "Satuan membantu memeriksa urutan",
+          "p": [
+            "Tabel pembeli × barang dikali tabel barang × harga menghasilkan pembeli × harga. Label di tengah, yaitu barang, harus sama dan kemudian hilang.",
+            "Bila urutannya ditukar, label tengahnya menjadi harga dan pembeli. Ukurannya mungkin kebetulan cocok, tetapi hasilnya tidak punya arti."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kalikan [2,3] dengan kolom [4,5].",
+          "steps": [
+            "Hitung 2×4 dan 3×5.",
+            "Jumlahkan 8+15."
+          ],
+          "ans": "Hasil 23."
+        },
+        {
+          "q": "Berapakah c₁₂ bila baris pertama A=[1,−2] dan kolom kedua B=[3,4]?",
+          "steps": [
+            "Pasangkan 1 dengan 3.",
+            "Tambahkan −2×4."
+          ],
+          "ans": "Hasil −5."
+        },
+        {
+          "q": "Dua kelas memesan [[4, 2], [1, 5]] (baris kelas, kolom roti dan susu). Toko P menjual roti 3 dan susu 4 ribu, sedangkan toko Q roti 5 dan susu 2 ribu. Toko mana lebih murah untuk tiap kelas?",
+          "steps": [
+            "Matriks harganya [[3, 5], [4, 2]]: baris barang, kolom toko.",
+            "Kelas 1: di P 4 × 3 + 2 × 4 = 20, di Q 4 × 5 + 2 × 2 = 24.",
+            "Kelas 2: di P 1 × 3 + 5 × 4 = 23, di Q 1 × 5 + 5 × 2 = 15."
+          ],
+          "ans": "Kelas 1 lebih murah di toko P, sedangkan kelas 2 di toko Q."
+        }
+      ]
+    },
+    {
+      "life": "Harga dua barang bisa ditelusuri dari dua nota independen.",
+      "sections": [
+        {
+          "h": "Makna luas",
+          "p": [
+            "Pemetaan linear membawa persegi satuan ke jajar genjang dengan sisi berupa kolom matriks. Luas nol berarti bidang runtuh ke garis atau titik."
+          ]
+        },
+        {
+          "h": "Memeriksa invers",
+          "p": [
+            "Kalikan A dengan calon invers untuk memperoleh identitas. Hasil diagonal harus satu dan kedua entri lain nol. Periksa pula urutan balik."
+          ]
+        },
+        {
+          "h": "Sistem persamaan",
+          "p": [
+            "Dalam AX=B, kalikan dari kiri dengan invers A. Diperoleh X=A⁻¹B karena A⁻¹A=I. Urutan menentukan apakah ukuran dan operasi cocok."
+          ]
+        },
+        {
+          "h": "Saat singular",
+          "p": [
+            "Nota dengan resep sama dan harga total sama tidak memberi persamaan kedua yang independen. Jika total berbeda untuk resep identik, data justru bertentangan."
+          ]
+        },
+        {
+          "h": "Mengapa determinan nol berarti tidak ada invers?",
+          "p": [
+            "Matriks [[1, 2], [2, 4]] mengubah (2, 0) menjadi (2, 4), dan mengubah (0, 1) juga menjadi (2, 4). Dua masukan berbeda memberi hasil yang sama.",
+            "Dari hasil (2, 4) tidak bisa diketahui mana asalnya, jadi tidak ada invers. Determinannya 1 × 4 − 2 × 2 = 0. Baris kedua hanya dua kali baris pertama, sehingga tidak menambah informasi baru."
+          ]
+        },
+        {
+          "h": "Mencari harga dari dua nota",
+          "p": [
+            "Nota pertama 2 buku dan 1 pena seharga 12 ribu. Nota kedua 1 buku dan 1 pena seharga 7 ribu. Matriksnya [[2, 1], [1, 1]] dengan determinan 1.",
+            "Inversnya [[1, −1], [−1, 2]]. Kalikan dengan kolom total: buku 12 − 7 = 5 ribu dan pena −12 + 14 = 2 ribu. Periksa: 2 × 5 + 2 = 12 dan 5 + 2 = 7."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Tentukan invers diagonal 2 dan 5.",
+          "steps": [
+            "Determinan 10.",
+            "Tukar diagonal dan bagi sepuluh."
+          ],
+          "ans": "Diagonal invers 1/2 dan 1/5."
+        },
+        {
+          "q": "Mengapa [[2,4],[1,2]] singular?",
+          "steps": [
+            "Hitung 2×2−4×1.",
+            "Hasil nol karena baris pertama dua kali baris kedua."
+          ],
+          "ans": "Tidak ada invers."
+        },
+        {
+          "q": "Tentukan invers A = [[4, 3], [2, 2]] dan periksa hasilnya.",
+          "steps": [
+            "Determinannya 4 × 2 − 3 × 2 = 2.",
+            "Tukar 4 dengan 2, lalu balik tanda 3 dan 2: [[2, −3], [−2, 4]].",
+            "Bagi dengan 2: [[1, −1,5], [−1, 2]].",
+            "Baris 1 hasil kali: 4 × 1 + 3 × (−1) = 1 dan 4 × (−1,5) + 3 × 2 = 0. Baris 2: 2 − 2 = 0 dan −3 + 4 = 1."
+          ],
+          "ans": "A⁻¹ = [[1, −1,5], [−1, 2]]."
+        }
+      ]
+    }
+  ]
+}

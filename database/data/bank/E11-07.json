@@ -1,0 +1,1625 @@
+{
+ "module": "E11-07",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Konversi debit dan perubahan energi",
+   "q": "Untuk masuk ke rumus daya air P = ρ g Q H ef dalam satuan SI, debit dalam liter per detik (L/s) harus dibagi 1.000 menjadi m³/s.",
+   "a": "B",
+   "e": "1 m³ sama dengan 1.000 liter, sehingga Q (m³/s) = Q (L/s) / 1.000."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Konversi debit dan perubahan energi",
+   "q": "Air di dalam bak penenang atas bukit mengalir turun melalui pipa pesat tertutup menuju turbin. Pernyataan perubahan energi mana yang tepat?",
+   "o": [
+    [
+     "Energi listrik langsung muncul di bak penenang tanpa turbin",
+     "Bak penenang tidak menghasilkan listrik; turbin dan generator yang mengubahnya."
+    ],
+    [
+     "Energi potensial gravitasi berubah menjadi energi tekanan dan energi kinetik",
+     ""
+    ],
+    [
+     "Air menghasilkan tekanan kinetik tinggi karena massa jenisnya naik",
+     "Massa jenis air tawar tetap dan istilah tekanan kinetik keliru secara fisika."
+    ],
+    [
+     "Energi potensial air habis sebelum sampai di ujung pipa pesat",
+     "Bila energi habis, air tidak mampu memutar turbin; yang hilang hanya rugi gesekan."
+    ]
+   ],
+   "a": "B",
+   "e": "Energi potensial gravitasi air berubah menjadi tekanan di dalam pipa tertutup dan energi kinetik pancaran ke turbin."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Konversi debit dan perubahan energi",
+   "q": "Saluran irigasi di belakang sekolah mengalirkan 320 L/s air. Berapa debitnya dalam m³/s?",
+   "a": {
+    "accepted": [
+     "0,32",
+     "0.32",
+     "0,32 m³/s",
+     "0.32 m³/s"
+    ],
+    "numeric": 0.32,
+    "tolerance": 0.01
+   },
+   "e": "Q = 320 / 1.000 = 0,32 m³/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Konversi debit dan perubahan energi",
+   "q": "Sebuah mata air berdebit 90 L/s memiliki tinggi jatuh efektif 10 m (ρ = 1.000 kg/m³, g = 10 m/s²). Berapa daya airnya?",
+   "o": [
+    [
+     "90 kW",
+     "Debit diubah dengan pembagi 100, padahal seharusnya 1.000."
+    ],
+    [
+     "0,9 kW",
+     "Percepatan gravitasi 10 m/s² belum dikalikan ke rumus."
+    ],
+    [
+     "9 kW",
+     ""
+    ],
+    [
+     "9.000 kW",
+     "Debit 90 L/s dimasukkan langsung tanpa dibagi 1.000."
+    ]
+   ],
+   "a": "C",
+   "e": "Q = 0,09 m³/s. P air = 1.000 × 10 × 0,09 × 10 = 9.000 W = 9 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Konversi debit dan perubahan energi",
+   "q": "Pilih semua pernyataan yang benar tentang bagian hulu PLTMH.",
+   "o": [
+    [
+     "Pipa pesat membawa air bertekanan dari bak penenang menuju katup dan turbin.",
+     ""
+    ],
+    [
+     "Bak penenang membantu menenangkan aliran dan mengendapkan pasir sebelum masuk pipa pesat.",
+     ""
+    ],
+    [
+     "Katup di ujung pipa pesat berfungsi mengatur atau menghentikan aliran ke turbin.",
+     ""
+    ],
+    [
+     "Tinggi jatuh kotor diukur mendatar mengikuti panjang jalan setapak.",
+     "Tinggi jatuh adalah beda tinggi tegak, bukan jarak mendatar."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Bak penenang, pipa pesat, beda tinggi tegak, dan katup adalah komponen dasar hulu PLTMH."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Tinggi jatuh efektif selalu lebih kecil daripada tinggi jatuh kotor apabila ada rugi gesekan di sepanjang pipa pesat.",
+   "a": "B",
+   "e": "H ef = H kotor − h f, dengan h f > 0 pada pipa nyata."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Beda tinggi muka air bak penenang dan poros turbin 34 m. Rugi gesekan pipa 6 m. Berapa tinggi jatuh efektifnya dalam m?",
+   "a": {
+    "accepted": [
+     "28",
+     "28 m"
+    ],
+    "numeric": 28,
+    "tolerance": 0.01
+   },
+   "e": "H ef = 34 − 6 = 28 m."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Pipa pesat kebun kopi menyalurkan 45 L/s dengan H kotor 28 m dan rugi gesekan 8 m (g = 10 m/s²). Berapa daya air yang sampai di ujung pipa?",
+   "o": [
+    [
+     "12,6 kW",
+     "Rugi gesekan 8 m belum dikurangkan dari H kotor 28 m."
+    ],
+    [
+     "16,2 kW",
+     "Rugi gesekan 8 m ditambahkan, bukan dikurangkan."
+    ],
+    [
+     "3,6 kW",
+     "Itu besar daya yang hilang akibat gesekan, bukan daya efektif."
+    ],
+    [
+     "9 kW",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "H ef = 28 − 8 = 20 m, Q = 0,045 m³/s. P air = 1.000 × 10 × 0,045 × 20 = 9.000 W = 9 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Manakah yang paling tepat menjelaskan mengapa pipa pesat berdiameter sempit cenderung menaikkan rugi gesekan?",
+   "o": [
+    [
+     "Air mengalir lebih cepat sehingga gesekannya membesar",
+     ""
+    ],
+    [
+     "Air menjadi lebih kental saat melewati pipa yang sempit",
+     "Kekentalan air tidak berubah hanya karena pipa menyempit."
+    ],
+    [
+     "Debit air otomatis bertambah dua kali lipat di pipa sempit",
+     "Debit tetap sama bila pipa tidak bocor."
+    ],
+    [
+     "Gaya gravitasi berkurang di dalam pipa yang sempit",
+     "Percepatan gravitasi tetap 10 m/s²."
+    ]
+   ],
+   "a": "A",
+   "e": "Kontinuitas memaksa kelajuan naik di penampang sempit, sehingga rugi gesekan terhadap dinding pipa meningkat."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Pipa pesat koperasi desa menghasilkan daya air 21 kW dengan tinggi jatuh efektif 30 m (g = 10 m/s²). Berapa debitnya dalam L/s?",
+   "a": {
+    "accepted": [
+     "70",
+     "70 L/s"
+    ],
+    "numeric": 70,
+    "tolerance": 0.01
+   },
+   "e": "Q = 21.000 / (1.000 × 10 × 30) = 0,07 m³/s = 70 L/s."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Sebuah kolam pesantren berdaya air 16 kW dengan debit 50 L/s (g = 10 m/s²). Berapa tinggi jatuh efektifnya?",
+   "o": [
+    [
+     "3,2 m",
+     "Hasil dibagi sepuluh terlalu besar saat mengubah kW ke W."
+    ],
+    [
+     "32 m",
+     ""
+    ],
+    [
+     "80 m",
+     "Debit dan daya dikalikan, bukan dibagi."
+    ],
+    [
+     "0,32 m",
+     "Debit 50 L/s tidak dibagi 1.000 menjadi m³/s."
+    ]
+   ],
+   "a": "B",
+   "e": "H ef = 16.000 / (1.000 × 10 × 0,05) = 32 m."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Rugi gesekan pipa 5 m pada aliran berdebit 140 L/s (g = 10 m/s²). Berapa daya air yang hilang di dalam pipa, dalam kW?",
+   "a": {
+    "accepted": [
+     "7",
+     "7 kW"
+    ],
+    "numeric": 7,
+    "tolerance": 0.01
+   },
+   "e": "P rugi = 1.000 × 10 × 0,14 × 5 = 7.000 W = 7 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Tinggi jatuh efektif dan rugi gesekan",
+   "q": "Saluran menuju penggilingan padi desa mengalirkan 110 L/s dengan H kotor 19 m dan rugi pipa 4 m (g = 10 m/s²). Berapa daya air efektifnya?",
+   "o": [
+    [
+     "20,9 kW",
+     "Rugi gesekan 4 m belum dikurangkan dari H kotor."
+    ],
+    [
+     "4,4 kW",
+     "Itu besar daya yang hilang di pipa akibat gesekan."
+    ],
+    [
+     "16,5 kW",
+     ""
+    ],
+    [
+     "25,3 kW",
+     "Rugi 4 m ditambahkan ke H kotor 19 m."
+    ]
+   ],
+   "a": "C",
+   "e": "H ef = 19 − 4 = 15 m, Q = 0,11 m³/s. P air = 1.000 × 10 × 0,11 × 15 = 16.500 W = 16,5 kW."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Sebuah desa mengukur pipa pesat: Q = 80 L/s, H kotor = 25 m, rugi pipa = 5 m (g = 10 m/s²). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Jika debit dinaikkan ke 160 L/s dengan H ef tetap, daya air menjadi 32 kW.",
+     ""
+    ],
+    [
+     "Tinggi jatuh efektifnya 20 m.",
+     ""
+    ],
+    [
+     "Daya air yang hilang karena gesekan 4 kW.",
+     ""
+    ],
+    [
+     "Daya air yang sampai ke turbin 16 kW.",
+     ""
+    ],
+    [
+     "Daya air tanpa rugi gesekan sama dengan 25 kW.",
+     "Tanpa rugi, P = 1.000 × 10 × 0,08 × 25 = 20 kW, bukan 25 kW."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "H ef = 20 m, P air = 16 kW, P rugi = 4 kW, dan bila Q menjadi dua kali dengan H ef tetap maka daya menjadi 32 kW."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Tiga jalur pipa pesat diuji untuk sungai yang sama (Q = 100 L/s, H kotor = 24 m): Jalur K rugi 2 m, Jalur L rugi 6 m, Jalur M rugi 10 m. Berapa persen daya air yang hilang di Jalur M dibandingkan daya teoritis tanpa rugi?",
+   "o": [
+    [
+     "41,7%",
+     ""
+    ],
+    [
+     "25%",
+     "Itu persentase rugi untuk Jalur L (6 dari 24 m), bukan Jalur M."
+    ],
+    [
+     "8,3%",
+     "Itu persentase rugi untuk Jalur K (2 dari 24 m), bukan Jalur M."
+    ],
+    [
+     "58,3%",
+     "Itu bagian daya yang tersisa, bukan bagian yang hilang."
+    ]
+   ],
+   "a": "A",
+   "e": "Persentase hilang = h f / H kotor = 10 / 24 = 0,4167 ≈ 41,7%."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Jika dua pipa pesat memiliki debit dan H kotor sama, pipa yang ruginya 9 m masih memberi daya lebih besar daripada pipa yang ruginya 3 m asalkan lebih panjang.",
+   "a": "S",
+   "e": "Rugi lebih besar memangkas H ef lebih jauh sehingga daya air selalu lebih kecil."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Pipa pesat bengkel kayu berdebit 60 L/s dan H kotor 30 m hanya memberi daya air 12 kW (g = 10 m/s²). Berapa rugi gesekan h f pada pipa itu?",
+   "o": [
+    [
+     "20 m",
+     "Angka 20 m adalah tinggi jatuh efektifnya, bukan rugi gesekannya."
+    ],
+    [
+     "18 m",
+     "Daya air 12 kW langsung dikurangkan dari H kotor 30 m."
+    ],
+    [
+     "6 m",
+     "Daya 12 kW dibandingkan seolah Q = 0,20 m³/s."
+    ],
+    [
+     "10 m",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "H ef = 12.000 / (1.000 × 10 × 0,06) = 20 m. Jadi h f = 30 − 20 = 10 m."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Survei mencatat pipa lama UMKM keripik memiliki rugi gesekan 8 m dari H kotor 20 m. Pilih semua langkah yang dapat memperkecil rugi gesekan pada debit tetap.",
+   "o": [
+    [
+     "Memperbesar diameter pipa pesat.",
+     ""
+    ],
+    [
+     "Memperpendek jalur pipa dari bak penenang ke turbin.",
+     ""
+    ],
+    [
+     "Meluruskan belokan pipa yang tajam.",
+     ""
+    ],
+    [
+     "Mengecilkan diameter pipa supaya air makin deras.",
+     "Pipa lebih sempit justru mempercepat aliran dan menambah rugi gesekan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Diameter lebih besar, belokan lebih halus, dan jalur lebih pendek menurunkan rugi gesekan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Data uji pipa pada satu lokasi (H kotor 26 m, rugi tetap 6 m): saat Q = 50 L/s daya air 10 kW; saat Q = 75 L/s daya air 15 kW. Jika Q dinaikkan ke 90 L/s (dengan rugi tetap 6 m), berapa daya airnya?",
+   "o": [
+    [
+     "23,4 kW",
+     "Rugi gesekan 6 m belum dikurangkan dari H kotor 26 m."
+    ],
+    [
+     "18 kW",
+     ""
+    ],
+    [
+     "12 kW",
+     "Daya hanya dinaikkan 2 kW tanpa dihitung ulang dari Q baru."
+    ],
+    [
+     "5,4 kW",
+     "Itu besar daya yang hilang akibat rugi gesekan pipa."
+    ]
+   ],
+   "a": "B",
+   "e": "H ef = 20 m. P air = 1.000 × 10 × 0,09 × 20 = 18.000 W = 18 kW."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Seorang siswa mencatat debit sungai 80 L/s, H kotor 24 m, dan rugi pipa 4 m. Ia menghitung P air = 1.000 × 10 × 80 × 24 = 19.200 kW. Temukan dua kesalahannya dan tuliskan perhitungan yang benar.",
+   "a": {
+    "model_answer": "Kesalahan pertama: debit 80 L/s dimasukkan langsung tanpa dibagi 1.000 menjadi 0,08 m³/s. Kesalahan kedua: rugi gesekan 4 m tidak dikurangkan sehingga H ef seharusnya 20 m, bukan 24 m. Hitungan benar: P air = 1.000 × 10 × 0,08 × 20 = 16.000 W = 16 kW.",
+    "rubric": [
+     "Menunjukkan kesalahan tidak mengonversi 80 L/s ke 0,08 m³/s.",
+     "Menunjukkan kesalahan mengabaikan rugi gesekan 4 m.",
+     "Menghitung H ef = 20 m dengan benar.",
+     "Menghasilkan daya air akhir 16 kW."
+    ]
+   },
+   "e": "Dua kekeliruan umum sekaligus: lupa bagi 1.000 dan lupa mengurangi rugi pipa."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Panitia desa ingin memasang pipa PVC kecil yang sangat panjang supaya murah. Mereka mengklaim daya air tetap penuh sesuai H kotor. Penilaian mana yang paling tepat?",
+   "o": [
+    [
+     "Benar, selama bak penenangnya tertutup rapat",
+     "Bak tertutup tidak menghilangkan gesekan di sepanjang dinding pipa."
+    ],
+    [
+     "Benar, karena daya air hanya bergantung pada selisih tinggi bak dan sungai",
+     "Pada pipa nyata, gesekan mengurangi tinggi jatuh efektif."
+    ],
+    [
+     "Keliru, pipa kecil dan panjang membuat rugi gesekan tinggi sehingga daya air turun jauh",
+     ""
+    ],
+    [
+     "Keliru, karena pipa kecil tidak mungkin mengalirkan air sama sekali",
+     "Air tetap mengalir, hanya rugi gesekannya jauh lebih besar."
+    ]
+   ],
+   "a": "C",
+   "e": "Pipa sempit dan panjang meningkatkan rugi gesekan sehingga H ef turun dan daya air jauh di bawah perkiraan H kotor."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Sebuah turbin uji hanya aman pada daya air 15 sampai 25 kW (g = 10 m/s²). Pilih semua rancangan pipa pesat yang memenuhi batas itu.",
+   "o": [
+    [
+     "Q = 100 L/s, H kotor = 25 m, rugi = 5 m.",
+     ""
+    ],
+    [
+     "Q = 80 L/s, H kotor = 30 m, rugi = 5 m.",
+     ""
+    ],
+    [
+     "Q = 150 L/s, H kotor = 22 m, rugi = 4 m.",
+     "H ef 18 m memberi 27 kW, melewati batas atas 25 kW."
+    ],
+    [
+     "Q = 60 L/s, H kotor = 26 m, rugi = 6 m.",
+     "H ef 20 m memberi 12 kW, di bawah batas minimum 15 kW."
+    ]
+   ],
+   "a": [
+    "A",
+    "B"
+   ],
+   "e": "Rancangan 1: 20 kW (lolos). Rancangan 2: 20 kW (lolos). Rancangan 3: 27 kW (kelebihan). Rancangan 4: 12 kW (kurang)."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Dokumen lama klub sains sekolah menulis: \"Di dalam pipa pesat yang curam, air mempunyai tekanan kinetik tinggi.\" Nilailah pernyataan itu dan jelaskan kembali proses perubahan energi air dengan istilah yang tepat.",
+   "a": {
+    "model_answer": "Pernyataan tersebut keliru secara istilah karena mencampur dua besaran berbeda: tekanan dan energi kinetik. Saat air diam di bak penenang, energinya berupa energi potensial gravitasi. Ketika mengalir turun di pipa pesat tertutup, energi potensial berubah menjadi energi tekanan (tekanan zat cair) dan energi kinetik aliran. Saat keluar dari nosel ke sudu turbin, energi tekanan itu juga berubah menjadi energi kinetik pancaran untuk memutar poros.",
+    "rubric": [
+     "Menyatakan bahwa istilah tekanan kinetik keliru secara fisika.",
+     "Menjelaskan energi awal air berupa energi potensial gravitasi.",
+     "Menjelaskan perubahan menjadi energi tekanan dan energi kinetik aliran.",
+     "Menjelaskan peran pancaran atau dorongan air memutar turbin."
+    ]
+   },
+   "e": "Perbaikan miskonsepsi arsip EBT-03: pisahkan energi potensial, energi tekanan, dan energi kinetik."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Analisis data dan perbaikan pipa pesat",
+   "q": "Rancang satu pilihan pipa pesat sederhana untuk kebun sekolah dengan target daya air tepat 18 kW (g = 10 m/s²). Diketahui H kotor = 25 m dan tersedia debit antara 60 sampai 120 L/s serta rugi pipa minimal 3 m. Tentukan Q, h f, H ef, dan buktikan hitunganmu.",
+   "a": {
+    "model_answer": "Contoh rancangan valid: pilih rugi pipa h f = 5 m sehingga H ef = 25 − 5 = 20 m. Agar P air = 18 kW: Q = 18.000 / (1.000 × 10 × 20) = 0,09 m³/s = 90 L/s (berada di rentang 60 sampai 120 L/s). Bukti: P air = 1.000 × 10 × 0,09 × 20 = 18.000 W = 18 kW. Siswa juga boleh memilih h f = 7 m, H ef = 18 m, Q = 100 L/s atau h f = 10 m, H ef = 15 m, Q = 120 L/s asalkan konsisten.",
+    "rubric": [
+     "Memilih nilai h f ≥ 3 m dan menghitung H ef = 25 − h f secara tepat.",
+     "Memilih Q dalam rentang 60 sampai 120 L/s.",
+     "Mengonversi Q dari L/s ke m³/s sebelum menghitung daya.",
+     "Membuktikan hasil P air tepat 18 kW."
+    ]
+   },
+   "e": "Banyak pasangan (Q, h f) valid asalkan H ef = 25 − h f, Q di 60 sampai 120 L/s, dan hasil kali ρ g Q H ef = 18 kW."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Rantai efisiensi dan daya listrik",
+   "q": "Dalam sistem PLTMH, efisiensi total diperoleh dengan mengalikan efisiensi turbin, generator, dan jaringan kabel.",
+   "a": "B",
+   "e": "Efisiensi bekerja berantai sehingga dikalikan: η tot = η t × η g × η j."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Rantai efisiensi dan daya listrik",
+   "q": "Mengapa daya listrik di rumah warga selalu lebih kecil daripada daya air yang masuk ke turbin?",
+   "o": [
+    [
+     "Listrik selalu menguap di dalam kabel tembaga",
+     "Listrik tidak menguap; sebagian energinya berubah menjadi panas karena hambatan kabel."
+    ],
+    [
+     "Turbin memutar mundur saat malam hari",
+     "Turbin tetap berputar searah selama ada aliran air."
+    ],
+    [
+     "Setiap tahap kehilangan sebagian energi menjadi panas dan bunyi",
+     ""
+    ],
+    [
+     "Generator hanya meneruskan energi bila tegangan melebihi 1.000 V",
+     "PLTMH desa umum bekerja pada tegangan rendah 220 V."
+    ]
+   ],
+   "a": "C",
+   "e": "Rugi gesekan turbin, rugi lilitan generator, dan rugi kabel membuat efisiensi total selalu di bawah 100%."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Rantai efisiensi dan daya listrik",
+   "q": "Hitung efisiensi total (dalam persen) bila η t = 0,80, η g = 0,85, dan η j = 0,90.",
+   "a": {
+    "accepted": [
+     "61,2",
+     "61.2",
+     "61,2%",
+     "61.2%"
+    ],
+    "numeric": 61.2,
+    "tolerance": 0.01
+   },
+   "e": "η tot = 0,80 × 0,85 × 0,90 = 0,612 = 61,2%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Rantai efisiensi dan daya listrik",
+   "q": "Daya air di rumah pembangkit pesantren sebesar 50 kW. Jika η t = 0,70, η g = 0,80, dan η j = 0,90, berapa daya listrik yang tiba di gedung?",
+   "o": [
+    [
+     "35 kW",
+     "Hanya efisiensi turbin 0,70 yang dikalikan; generator dan jaringan diabaikan."
+    ],
+    [
+     "25,2 kW",
+     ""
+    ],
+    [
+     "28 kW",
+     "Efisiensi jaringan 0,90 belum ikut dikalikan."
+    ],
+    [
+     "120 kW",
+     "Ketiga efisiensi dijumlahkan menjadi 2,40 lalu dikalikan daya air."
+    ]
+   ],
+   "a": "B",
+   "e": "η tot = 0,70 × 0,80 × 0,90 = 0,504. P listrik = 50 × 0,504 = 25,2 kW."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Rantai efisiensi dan daya listrik",
+   "q": "Pilih semua pernyataan yang benar mengenai fungsi alat di rumah turbin PLTMH.",
+   "o": [
+    [
+     "Pengatur beban (ELC) membantu menjaga tegangan stabil saat beban warga berubah.",
+     ""
+    ],
+    [
+     "Poros meneruskan energi putar mekanik dari turbin ke generator.",
+     ""
+    ],
+    [
+     "Generator mengubah energi putar mekanik menjadi energi listrik.",
+     ""
+    ],
+    [
+     "Pengatur beban menaikkan efisiensi turbin hingga lebih dari 100%.",
+     "Tidak ada alat yang membuat efisiensi melampaui 100%."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Poros, generator, dan ELC bekerja berurutan menjaga kestabilan listrik desa."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Turbin Kaplan lebih cocok untuk sungai dataran rendah berdebit besar dan tinggi jatuh rendah daripada turbin Pelton.",
+   "a": "B",
+   "e": "Kaplan dirancang untuk head rendah dan debit besar, sedangkan Pelton untuk head sangat tinggi dan debit kecil."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Sebuah turbin menerima daya air 40 kW dan menghasilkan daya listrik 26 kW di beban desa. Berapa efisiensi totalnya dalam persen?",
+   "a": {
+    "accepted": [
+     "65",
+     "65%"
+    ],
+    "numeric": 65,
+    "tolerance": 0.01
+   },
+   "e": "η tot = (26 / 40) × 100% = 65%."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Lokasi curug di pegunungan memiliki H kotor 120 m, rugi pipa 10 m, dan debit 25 L/s. Jenis turbin apa yang paling cocok menurut panduan latihan (Pelton ≥ 80 m, Turgo 50 sampai < 80 m, Crossflow 15 sampai < 50 m, Kaplan < 15 m)?",
+   "o": [
+    [
+     "Turgo",
+     "H ef 110 m masih berada di atas batas atas rentang Turgo."
+    ],
+    [
+     "Crossflow",
+     "Crossflow cocok untuk tinggi jatuh menengah-rendah 15 sampai kurang dari 50 m."
+    ],
+    [
+     "Kaplan",
+     "Kaplan dirancang untuk tinggi jatuh rendah di bawah 15 m."
+    ],
+    [
+     "Pelton",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "H ef = 120 − 10 = 110 m (≥ 80 m), jadi paling cocok turbin Pelton."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Manakah pasangan alat dan rugi energi utamanya yang paling tepat?",
+   "o": [
+    [
+     "Kabel jaringan mengalami rugi panas akibat hambatan listrik",
+     ""
+    ],
+    [
+     "Poros mengalami rugi kimia karena arus air",
+     "Poros tidak dialiri listrik kimia; ruginya berupa gesekan bantalan atau sabuk."
+    ],
+    [
+     "Bak penenang mengalami rugi magnetik",
+     "Bak penenang hanya menampung air, tidak memiliki medan magnet kerja."
+    ],
+    [
+     "Generator menghasilkan rugi karena gaya apung air",
+     "Generator tidak terendam air saat beroperasi."
+    ]
+   ],
+   "a": "A",
+   "e": "Arus listrik yang mengalir di kabel jaringan mengubah sebagian daya menjadi panas (I²R)."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Aliran sungai desa memiliki Q = 80 L/s, H ef = 25 m, dan efisiensi total 0,55 (g = 10 m/s²). Berapa daya listriknya dalam kW?",
+   "a": {
+    "accepted": [
+     "11",
+     "11 kW"
+    ],
+    "numeric": 11,
+    "tolerance": 0.01
+   },
+   "e": "P air = 1.000 × 10 × 0,08 × 25 = 20 kW. P listrik = 20 × 0,55 = 11 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Untuk menghidupkan pompa air dan lampu posyandu sebesar 12 kW dengan η tot = 0,60 dan H ef = 20 m (g = 10 m/s²), berapa debit turbin minimumnya?",
+   "o": [
+    [
+     "60 L/s",
+     "Efisiensi total belum dibagi sehingga dihitung seolah tanpa rugi."
+    ],
+    [
+     "36 L/s",
+     "Daya listrik dikalikan 0,60, bukan dibagi 0,60."
+    ],
+    [
+     "100 L/s",
+     ""
+    ],
+    [
+     "0,1 L/s",
+     "Hasil dalam m³/s belum dikalikan 1.000 ke L/s."
+    ]
+   ],
+   "a": "C",
+   "e": "P air = 12 / 0,60 = 20 kW. Q = 20.000 / (1.000 × 10 × 20) = 0,10 m³/s = 100 L/s."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Daya listrik PLTMH desa 18 kW. Bila efisiensi jaringan 0,90 dan efisiensi generator 0,80, berapa daya mekanik (kW) yang harus keluar dari poros turbin?",
+   "a": {
+    "accepted": [
+     "25",
+     "25 kW"
+    ],
+    "numeric": 25,
+    "tolerance": 0.01
+   },
+   "e": "P poros = 18 / (0,80 × 0,90) = 18 / 0,72 = 25 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pemilihan jenis turbin dan perhitungan daya",
+   "q": "Sebuah generator berefisiensi 88% dan jaringan 90%. Jika daya mekanik dari turbin 30 kW, berapa daya listrik yang sampai ke rumah warga?",
+   "o": [
+    [
+     "23,76 kW",
+     ""
+    ],
+    [
+     "26,4 kW",
+     "Efisiensi jaringan 90% belum ikut dikalikan."
+    ],
+    [
+     "27 kW",
+     "Efisiensi generator 88% belum ikut dikalikan."
+    ],
+    [
+     "53,4 kW",
+     "Kedua efisiensi dijumlahkan menjadi 178% lalu dikalikan daya poros."
+    ]
+   ],
+   "a": "A",
+   "e": "P listrik = 30 × 0,88 × 0,90 = 23,76 kW."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Data dua lokasi: R (H kotor 76 m, rugi 10 m, Q = 60 L/s) dan S (H kotor 30 m, rugi 6 m, Q = 150 L/s). Dengan panduan latihan (Pelton ≥ 80 m, Turgo 50 sampai < 80 m, Crossflow 15 sampai < 50 m, Kaplan < 15 m), pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Daya air di S sebesar 45 kW.",
+     "Rugi pipa 6 m harus dikurangkan: H ef = 24 m, jadi P air S = 36 kW."
+    ],
+    [
+     "Lokasi R tepat dipasangkan dengan turbin Turgo.",
+     ""
+    ],
+    [
+     "Lokasi S tepat dipasangkan dengan turbin Crossflow.",
+     ""
+    ],
+    [
+     "Daya air di R sebesar 39,6 kW.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "R: H ef = 66 m (Turgo), P air = 39,6 kW. S: H ef = 24 m (Crossflow), P air = 36 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Desa mendapat tawaran kabel jaringan baru. Kabel lama η j = 0,80, kabel baru η j = 0,95. Jika daya air 40 kW, η t = 0,75, dan η g = 0,80, berapa tambahan daya listrik yang diperoleh dari ganti kabel?",
+   "o": [
+    [
+     "6 kW",
+     "Efisiensi turbin dan generator belum ikut dikalikan pada selisih jaringan."
+    ],
+    [
+     "22,8 kW",
+     "Itu daya listrik total dengan kabel baru, bukan tambahannya."
+    ],
+    [
+     "19,2 kW",
+     "Itu daya listrik total dengan kabel lama, bukan tambahannya."
+    ],
+    [
+     "3,6 kW",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "P poros × gen = 40 × 0,75 × 0,80 = 24 kW. Tambahan = 24 × (0,95 − 0,80) = 3,6 kW."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Jika seorang teknisi mengatakan lokasi dengan H kotor 55 m dan rugi pipa 10 m tetap masuk kategori Turgo (50 sampai kurang dari 80 m), pernyataan itu benar.",
+   "a": "S",
+   "e": "H ef = 55 − 10 = 45 m, sehingga masuk rentang Crossflow (15 sampai kurang dari 50 m), bukan Turgo."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Sebuah turbin Crossflow menghasilkan 12 kW daya poros dari debit 80 L/s dan H ef 20 m (g = 10 m/s²). Berapa efisiensi turbin itu?",
+   "o": [
+    [
+     "60%",
+     "Daya air dihitung seolah Q = 100 L/s."
+    ],
+    [
+     "75%",
+     ""
+    ],
+    [
+     "80%",
+     "Rugi gesekan turbin diabaikan separuh."
+    ],
+    [
+     "133%",
+     "Daya air dibagi daya poros sehingga hasilnya terbalik dan di atas 100%."
+    ]
+   ],
+   "a": "B",
+   "e": "P air = 1.000 × 10 × 0,08 × 20 = 16 kW. η t = 12 / 16 = 0,75 = 75%."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Manakah pernyataan yang benar bila efisiensi total PLTMH ingin dinaikkan dari 50% menjadi 60% pada daya air tetap 20 kW?",
+   "o": [
+    [
+     "Daya yang hilang sebagai rugi turun dari 10 kW menjadi 8 kW.",
+     ""
+    ],
+    [
+     "Efisiensi turbin sendiri pasti harus mencapai 100%.",
+     "Efisiensi total 60% bisa dicapai misalnya dengan η t 0,75, η g 0,89, dan η j 0,90."
+    ],
+    [
+     "Tambahan listrik sebesar 2 kW dapat membantu 20 lampu LED 100 W setara beban.",
+     ""
+    ],
+    [
+     "Daya listrik naik dari 10 kW menjadi 12 kW.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Pada P air 20 kW, naik dari 50% ke 60% menambah listrik 2 kW dan menurunkan rugi dari 10 kW ke 8 kW."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Dua paket generator diuji pada poros 25 kW dan jaringan η j = 0,92. Paket 1 (η g = 0,80) dan Paket 2 (η g = 0,90). Berapa selisih daya listrik keduanya di desa?",
+   "o": [
+    [
+     "2,3 kW",
+     ""
+    ],
+    [
+     "2,5 kW",
+     "Efisiensi jaringan 0,92 belum dikalikan ke selisih daya generator."
+    ],
+    [
+     "20,7 kW",
+     "Itu daya listrik Paket 2, bukan selisihnya."
+    ],
+    [
+     "18,4 kW",
+     "Itu daya listrik Paket 1, bukan selisihnya."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih = 25 × (0,90 − 0,80) × 0,92 = 2,3 kW."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Sebuah survei menunjukkan dua sungai: Sungai P (H kotor 19 m, rugi 7 m, Q = 350 L/s) dan Sungai Q (H kotor 85 m, rugi 10 m, Q = 50 L/s). Tentukan H ef dan jenis turbin yang sesuai untuk keduanya menurut panduan latihan (Pelton ≥ 80 m, Turgo 50 sampai < 80 m, Crossflow 15 sampai < 50 m, Kaplan < 15 m).",
+   "a": {
+    "model_answer": "Sungai P: H ef = 19 − 7 = 12 m (< 15 m) dan debit besar 350 L/s, sehingga cocok memakai turbin Kaplan. Sungai Q: H ef = 85 − 10 = 75 m (berada di rentang 50 sampai kurang dari 80 m), sehingga cocok memakai turbin Turgo, bukan Pelton meskipun H kotornya 85 m.",
+    "rubric": [
+     "Menghitung H ef Sungai P = 12 m dan Sungai Q = 75 m.",
+     "Memilih Kaplan untuk Sungai P.",
+     "Memilih Turgo untuk Sungai Q.",
+     "Menjelaskan mengapa H kotor tidak boleh langsung dipakai memilih turbin."
+    ]
+   },
+   "e": "Rugi pipa menurunkan kategori turbin pada kedua sungai: P dari Crossflow ke Kaplan, Q dari Pelton ke Turgo."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Brochure penjual generator menulis: \"Efisiensi turbin 75% ditambah generator 85% sama dengan efisiensi sistem 160%.\" Penilaian paling tepat adalah ...",
+   "o": [
+    [
+     "Benar untuk pembangkit berkapasitas di atas 10 kW",
+     "Ukuran pembangkit tidak pernah membuat efisiensi di atas 100%."
+    ],
+    [
+     "Benar bila memakai arus searah bukan arus bolak-balik",
+     "Jenis arus tidak mengubah hukum kekekalan energi."
+    ],
+    [
+     "Keliru karena seharusnya efisiensi generator dikurangi efisiensi turbin",
+     "Efisiensi tidak dikurangkan, melainkan dikalikan."
+    ],
+    [
+     "Mustahil; efisiensi berantai dikalikan sehingga maksimal 63,75%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Perkalian 0,75 × 0,85 = 0,6375 (63,75%), dan masih turun lagi bila ada rugi kabel jaringan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "UMKM penggilingan kopi ingin mengganti komponen untuk memperbesar listrik dari daya air tetap. Pilih semua evaluasi yang benar berdasarkan data: saat ini η t = 0,60, η g = 0,90, η j = 0,95.",
+   "o": [
+    [
+     "Jika η t naik ke 0,70, efisiensi total naik menjadi 59,85%.",
+     ""
+    ],
+    [
+     "Menaikkan η j dari 0,95 ke 1,00 sudah menggandakan daya listrik.",
+     "Menaikkan η j dari 0,95 ke 1,00 hanya menaikkan total dari 51,3% menjadi 54%."
+    ],
+    [
+     "Efisiensi total saat ini 51,3%.",
+     ""
+    ],
+    [
+     "Menaikkan η t sebesar 0,10 memberi dampak paling besar dibanding menaikkan η g sebesar 0,10.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Komponen berefisiensi paling rendah (turbin 0,60) memberikan kenaikan relatif paling besar saat ditingkatkan."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Bengkel desa menawarkan perbaikan: opsi 1 menaikkan efisiensi turbin dari 0,60 ke 0,75 (biaya sama) atau opsi 2 menaikkan efisiensi kabel jaringan dari 0,90 ke 0,96. Jika efisiensi generator tetap 0,85 dan daya air 20 kW, hitung keluaran listrik keduanya dan pilih opsi terbaik.",
+   "a": {
+    "model_answer": "Efisiensi awal = 0,60 × 0,85 × 0,90 = 0,459 (9,18 kW). Opsi 1: 0,75 × 0,85 × 0,90 = 0,57375, P listrik = 11,48 kW (+2,30 kW). Opsi 2: 0,60 × 0,85 × 0,96 = 0,4896, P listrik = 9,79 kW (+0,61 kW). Jadi opsi 1 jauh lebih menguntungkan karena memperbaiki titik paling lemah dalam rantai efisiensi.",
+    "rubric": [
+     "Menghitung daya listrik opsi 1 sekitar 11,48 kW.",
+     "Menghitung daya listrik opsi 2 sekitar 9,79 kW.",
+     "Memilih opsi 1 sebagai keputusan terbaik.",
+     "Menjelaskan alasan bahwa memperbaiki komponen berefisiensi terendah memberi dampak terbesar."
+    ]
+   },
+   "e": "Memperbaiki turbin dari 0,60 ke 0,75 naik relatif 25%, jauh melampaui perbaikan kabel 6,7%."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Perbandingan turbin dan evaluasi efisiensi",
+   "q": "Rancang spesifikasi efisiensi tiga tahap (η t, η g, η j) untuk PLTMH sekolah dengan daya air 30 kW agar daya listrik minimal 18 kW, dengan batas η t ≤ 0,80, η g ≤ 0,90, dan η j ≤ 0,95. Jelaskan mengapa angka tiap tahap masuk akal.",
+   "a": {
+    "model_answer": "Target η tot = 18 / 30 = 0,60 (60%). Salah satu rancangan valid: η t = 0,75 (umum untuk Crossflow yang dirawat baik), η g = 0,88 (generator sinkron kecil), η j = 0,92 (kabel desa berjarak sedang). Cek: η tot = 0,75 × 0,88 × 0,92 = 0,6072 (60,72%), daya listrik = 30 × 0,6072 = 18,22 kW (≥ 18 kW). Seluruh nilai realistis dan berada di bawah batas maksimum.",
+    "rubric": [
+     "Menghitung syarat η tot minimal 0,60 (60%).",
+     "Memilih η t, η g, η j dalam batas yang ditentukan.",
+     "Mengalikan ketiganya dengan benar untuk memperoleh η tot ≥ 0,60.",
+     "Menjelaskan secara singkat kewajaran teknis nilai yang dipilih."
+    ]
+   },
+   "e": "Beragam kombinasi valid selama ketiganya ≤ batas dan hasil kali ≥ 0,60."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Debit andalan, debit lingkungan, dan bendung",
+   "q": "Debit turbin yang dirancang pada PLTMH berkelanjutan harus memenuhi syarat Q turbin ≤ Q andalan − Q lingkungan.",
+   "a": "B",
+   "e": "Sisa aliran di sungai asli tidak boleh turun di bawah debit lingkungan minimum."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Debit andalan, debit lingkungan, dan bendung",
+   "q": "Apa tujuan utama menggunakan debit andalan musim kemarau saat menghitung daya listrik stabil PLTMH desa?",
+   "o": [
+    [
+     "Membuat pipa pesat bisa menampung banjir tahunan",
+     "Saluran pelimpah yang mengatur banjir, bukan kapasitas debit andalan."
+    ],
+    [
+     "Mengurangi harga kabel listrik menjadi separuhnya",
+     "Ukuran kabel bergantung pada daya dan jarak, bukan definisi debit andalan."
+    ],
+    [
+     "Menghilangkan kebutuhan pengatur beban (ELC) di rumah turbin",
+     "ELC tetap dibutuhkan saat beban warga turun."
+    ],
+    [
+     "Memastikan pembangkit tetap beroperasi di musim kering",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Debit andalan adalah debit minimum yang stabil hampir sepanjang tahun sehingga menghindari pemadaman di musim kemarau."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Debit andalan, debit lingkungan, dan bendung",
+   "q": "Sungai memiliki debit andalan 220 L/s dan wajib menyisakan 55 L/s untuk irigasi serta ekosistem. Berapa debit turbin maksimumnya dalam L/s?",
+   "a": {
+    "accepted": [
+     "165",
+     "165 L/s"
+    ],
+    "numeric": 165,
+    "tolerance": 0
+   },
+   "e": "Q turbin maks = 220 − 55 = 165 L/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Debit andalan, debit lingkungan, dan bendung",
+   "q": "Bendung membagi sungai berdebit andalan 170 L/s. Jika turbin mengambil 125 L/s dan batas debit lingkungan 40 L/s, bagaimana sisa debit sungai hilir?",
+   "o": [
+    [
+     "45 L/s, aman karena di atas batas 40 L/s",
+     ""
+    ],
+    [
+     "40 L/s, tepat sama dengan batas lingkungan",
+     "170 − 125 = 45 L/s, bukan 40 L/s."
+    ],
+    [
+     "5 L/s, melanggar batas lingkungan",
+     "Angka 5 L/s adalah cadangan di atas batas lingkungan, bukan sisa sungai."
+    ],
+    [
+     "125 L/s, karena seluruh air turbin kembali di hulu bendung",
+     "Air turbin baru kembali ke sungai di hilir rumah pembangkit."
+    ]
+   ],
+   "a": "A",
+   "e": "Sisa sungai di antara bendung dan pembuangan turbin = 170 − 125 = 45 L/s ≥ 40 L/s."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Debit andalan, debit lingkungan, dan bendung",
+   "q": "Pilih semua pihak atau fungsi yang terdampak langsung bila debit lingkungan sungai tidak dijaga.",
+   "o": [
+    [
+     "Kecepatan putar Bumi mengelilingi Matahari.",
+     "Debit sungai lokal tidak memengaruhi rotasi maupun revolusi Bumi."
+    ],
+    [
+     "Ikan dan biota air di ruas sungai hilir bendung.",
+     ""
+    ],
+    [
+     "Petani yang mengambil air irigasi di hilir bendung.",
+     ""
+    ],
+    [
+     "Kualitas air dan kebutuhan warga yang masih memakai sungai.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Debit lingkungan melindungi ekosistem air serta hak guna air masyarakat di hilir bendung."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Pada PLTMH aliran langsung (tanpa waduk besar), beban puncak desa dipakai sebagai acuan daya listrik minimum yang harus dicapai.",
+   "a": "B",
+   "e": "Bila dirancang hanya memakai beban rata-rata, tegangan turun dan listrik padam saat jam beban puncak."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Q andalan = 130 L/s, Q lingkungan = 30 L/s, H ef = 18 m, dan η tot = 0,60 (g = 10 m/s²). Berapa daya listrik maksimum yang aman, dalam kW?",
+   "a": {
+    "accepted": [
+     "10,8",
+     "10.8",
+     "10,8 kW",
+     "10.8 kW"
+    ],
+    "numeric": 10.8,
+    "tolerance": 0.01
+   },
+   "e": "Q turbin = 100 L/s = 0,10 m³/s. P listrik = 1.000 × 10 × 0,10 × 18 × 0,60 = 10,8 kW."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Desa kecil memiliki H ef = 22 m, Q andalan = 150 L/s, Q lingkungan = 50 L/s, dan η tot = 0,50 (g = 10 m/s²). Berapa daya listrik maksimum yang aman?",
+   "o": [
+    [
+     "16,5 kW",
+     "Debit lingkungan 50 L/s ikut dipakai ke turbin."
+    ],
+    [
+     "22 kW",
+     "Efisiensi total 0,50 belum dikalikan pada daya air."
+    ],
+    [
+     "11 kW",
+     ""
+    ],
+    [
+     "5,5 kW",
+     "Debit lingkungan 50 L/s yang dimasukkan sebagai debit turbin."
+    ]
+   ],
+   "a": "C",
+   "e": "Q turbin = 150 − 50 = 100 L/s = 0,10 m³/s. P listrik = 1.000 × 10 × 0,10 × 22 × 0,50 = 11 kW."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Pada jam 01.00 dini hari, pemakaian rumah warga tinggal 3 kW padahal PLTMH membangkitkan 12 kW. Ke mana kelebihan daya 9 kW sebaiknya dialihkan oleh ELC?",
+   "o": [
+    [
+     "Langsung dilepas ke tanah tanpa pengaman",
+     "Arus hubung singkat membahayakan peralatan dan manusia."
+    ],
+    [
+     "Ke beban pengalih seperti elemen pemanas air",
+     ""
+    ],
+    [
+     "Dipaksa masuk ke lampu rumah hingga lebih terang",
+     "Tegangan berlebih akan merusak lampu dan alat listrik warga."
+    ],
+    [
+     "Disimpan di dalam air sungai tanpa alat pengubah",
+     "Listrik tidak bisa tersimpan langsung ke air sungai."
+    ]
+   ],
+   "a": "B",
+   "e": "ELC mengalihkan kelebihan daya ke ballast load (beban pengalih) sehingga frekuensi dan tegangan tetap stabil."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Kebutuhan puncak listrik dusun adalah 13,5 kW. Bila rata-rata siang hari 5,5 kW, berapa kW daya yang dialihkan pengatur beban saat siang jika pembangkit stabil 13,5 kW?",
+   "a": {
+    "accepted": [
+     "8",
+     "8 kW"
+    ],
+    "numeric": 8,
+    "tolerance": 0.01
+   },
+   "e": "Daya pengalih = 13,5 − 5,5 = 8 kW."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Untuk melayani pasar desa 9 kW dengan H ef = 15 m dan η tot = 0,50, berapa debit turbin yang dibutuhkan (g = 10 m/s²)? Jika Q lingkungan 40 L/s, berapa Q andalan minimalnya?",
+   "o": [
+    [
+     "Turbin 60 L/s dan Q andalan minimal 100 L/s",
+     "Efisiensi total 0,50 belum dibagi sehingga debit turbin setengah terlalu kecil."
+    ],
+    [
+     "Turbin 120 L/s dan Q andalan minimal 120 L/s",
+     "Debit lingkungan 40 L/s belum ditambahkan ke debit andalan."
+    ],
+    [
+     "Turbin 120 L/s dan Q andalan minimal 80 L/s",
+     "Debit lingkungan dikurangkan dari debit turbin, padahal harus ditambahkan."
+    ],
+    [
+     "Turbin 120 L/s dan Q andalan minimal 160 L/s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "P air = 9 / 0,50 = 18 kW. Q turbin = 18.000 / (1.000 × 10 × 15) = 0,12 m³/s = 120 L/s. Q andalan min = 120 + 40 = 160 L/s."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Rancangan PLTMH desa punya P air = 32 kW, η tot = 0,55, dan beban puncak warga 14 kW. Berapa kW cadangan daya listriknya?",
+   "a": {
+    "accepted": [
+     "3,6",
+     "3.6",
+     "3,6 kW",
+     "3.6 kW"
+    ],
+    "numeric": 3.6,
+    "tolerance": 0.01
+   },
+   "e": "P listrik = 32 × 0,55 = 17,6 kW. Cadangan = 17,6 − 14 = 3,6 kW."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Perhitungan daya aman dan beban desa",
+   "q": "Diketahui Q andalan = 210 L/s, Q lingkungan = 60 L/s, H kotor = 24 m, rugi pipa = 4 m, η t = 0,70, η g = 0,80, dan η j = 0,90 (g = 10 m/s²). Berapa daya listrik maksimum yang aman?",
+   "o": [
+    [
+     "21,17 kW",
+     "Debit lingkungan 60 L/s belum dikurangkan dari debit andalan."
+    ],
+    [
+     "18,14 kW",
+     "Rugi gesekan pipa 4 m belum dikurangkan dari tinggi jatuh kotor."
+    ],
+    [
+     "15,12 kW",
+     ""
+    ],
+    [
+     "30 kW",
+     "Efisiensi total 0,504 belum dikalikan ke daya air."
+    ]
+   ],
+   "a": "C",
+   "e": "Q turbin = 150 L/s = 0,15 m³/s, H ef = 20 m, η tot = 0,70 × 0,80 × 0,90 = 0,504. P = 1.000 × 10 × 0,15 × 20 × 0,504 = 15,12 kW."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Data survei desa: Q andalan 180 L/s, Q lingkungan 45 L/s, beban puncak 12 kW. Pilih semua opsi yang melanggar syarat lingkungan atau beban.",
+   "o": [
+    [
+     "Q turbin = 150 L/s dengan daya listrik 16 kW.",
+     ""
+    ],
+    [
+     "Q turbin = 130 L/s dengan daya listrik 13 kW.",
+     "Sisa sungai 50 L/s (≥ 45) dan daya 13 kW (≥ 12), jadi memenuhi keduanya."
+    ],
+    [
+     "Q turbin = 110 L/s dengan daya listrik 10,5 kW.",
+     ""
+    ],
+    [
+     "Q turbin = 135 L/s dengan daya listrik 12,2 kW.",
+     "Sisa sungai 45 L/s (≥ 45) dan daya 12,2 kW (≥ 12), jadi memenuhi keduanya."
+    ]
+   ],
+   "a": [
+    "A",
+    "C"
+   ],
+   "e": "Opsi 1 menyisakan hanya 30 L/s (< 45). Opsi 2 hanya menghasilkan 10,5 kW (< 12)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Catatan beban harian sekolah & desa: pukul 06.00 hingga 12.00 sebesar 5 kW, 12.00 hingga 18.00 sebesar 8 kW, 18.00 hingga 22.00 sebesar 15 kW, dan 22.00 hingga 06.00 sebesar 4 kW. Jika PLTMH hanya mampu menghasilkan 12 kW konstan, apa yang paling mungkin terjadi?",
+   "o": [
+    [
+     "Desa kekurangan daya 3 kW pada pukul 18.00 sampai 22.00",
+     ""
+    ],
+    [
+     "Listrik cukup sepanjang hari karena rata-ratanya hanya 8 kW",
+     "Beban puncak 15 kW terjadi bersamaan di malam hari dan melebihi 12 kW."
+    ],
+    [
+     "Desa kekurangan daya pada pukul 22.00 sampai 06.00",
+     "Pada jam malam akhir beban hanya 4 kW sehingga justru berlebih."
+    ],
+    [
+     "Pembangkit rusak karena beban terlalu kecil di jam 18.00",
+     "Justru beban terlalu besar di jam 18.00."
+    ]
+   ],
+   "a": "A",
+   "e": "Selisih beban puncak terhadap daya tersedia adalah 15 − 12 = 3 kW kekurangan pada jam 18.00 sampai 22.00."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Dalam perancangan PLTMH desa, memilih semua komponen paling mahal dan paling besar selalu merupakan keputusan rekayasa terbaik.",
+   "a": "S",
+   "e": "Keputusan terbaik menyeimbangkan daya yang dibutuhkan, debit lingkungan, anggaran tersedia, dan kemudahan perawatan lokal."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Sebuah koperasi punya batas anggaran 70 poin. Rancangan X memakai biaya 64 poin (12,5 kW, sisa sungai 42 L/s). Rancangan Y memakai biaya 78 poin (15 kW, sisa sungai 42 L/s). Beban puncak desa 12 kW dan Q lingkungan 40 L/s. Mana yang sebaiknya dipilih?",
+   "o": [
+    [
+     "Rancangan Y, karena dayanya lebih besar meskipun melewati anggaran",
+     "Anggaran dibatasi 70 poin sehingga Rancangan Y tidak layak."
+    ],
+    [
+     "Rancangan X, karena memenuhi beban 12 kW, menjaga sungai, dan masuk anggaran",
+     ""
+    ],
+    [
+     "Keduanya ditolak karena sisa sungai harus 100 L/s",
+     "Batas yang diminta hanya 40 L/s."
+    ],
+    [
+     "Tidak ada yang memenuhi karena Rancangan X kurang dari 15 kW",
+     "Beban puncak desa hanya 12 kW, bukan 15 kW."
+    ]
+   ],
+   "a": "B",
+   "e": "Rancangan X lolos semua batas: 12,5 ≥ 12 kW, 42 ≥ 40 L/s, dan biaya 64 ≤ 70 poin."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Pilih semua strategi rekayasa yang benar bila hasil hitung PLTMH desa sedikit di bawah beban puncak, sementara debit turbin sudah menyentuh batas lingkungan.",
+   "o": [
+    [
+     "Mengambil seluruh debit lingkungan ke turbin.",
+     "Ini melanggar syarat keberlanjutan sungai di hilir."
+    ],
+    [
+     "Mengurangi rugi kabel jaringan dengan penampang kabel yang sesuai.",
+     ""
+    ],
+    [
+     "Memilih turbin dengan efisiensi lebih tinggi sesuai head-debit lokasi.",
+     ""
+    ],
+    [
+     "Memperkecil rugi gesekan pipa pesat agar H ef naik.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Ketika Q turbin sudah maksimum, optimasi dilakukan pada H ef dan rantai efisiensi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Pada musim kemarau ekstrem, debit sungai turun dari 160 L/s menjadi 120 L/s. Jika Q lingkungan tetap wajib 40 L/s, berapa persen penurunan debit turbin maksimum yang boleh dipakai?",
+   "o": [
+    [
+     "25%",
+     "Angka 25% adalah penurunan debit sungai total (40 dari 160), bukan debit turbin."
+    ],
+    [
+     "50%",
+     "Debit turbin turun dari 120 ke 80 L/s, yaitu sepertiga (33,3%), bukan setengah."
+    ],
+    [
+     "66,7%",
+     "Itu bagian debit turbin yang tersisa, bukan persentase penurunannya."
+    ],
+    [
+     "33,3%",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Awal: 160 − 40 = 120 L/s. Baru: 120 − 40 = 80 L/s. Penurunan = (120 − 80) / 120 = 33,3%."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Koperasi desa mengusulkan menaikkan debit turbin dari 100 L/s ke 145 L/s agar daya naik dari 11 kW ke 15,95 kW. Diketahui Q andalan = 160 L/s dan Q lingkungan = 40 L/s. Evaluasi usulan itu dan hitung daya listrik maksimum yang masih aman (H ef dan η tot dianggap tetap).",
+   "a": {
+    "model_answer": "Usulan koperasi melanggar batas lingkungan karena sisa sungai menjadi 160 − 145 = 15 L/s, jauh di bawah 40 L/s. Debit turbin maksimum yang aman adalah 160 − 40 = 120 L/s. Karena P listrik sebanding dengan Q (saat H ef dan η tot tetap), daya listrik maksimum yang aman = (120 / 100) × 11 = 13,2 kW. Jika desa tetap butuh 15,95 kW, solusinya bukan mengambil debit lingkungan, melainkan menaikkan H ef atau efisiensi peralatan.",
+    "rubric": [
+     "Menunjukkan sisa sungai usulan hanya 15 L/s (< 40 L/s).",
+     "Menentukan debit turbin maksimum yang aman 120 L/s.",
+     "Menghitung daya listrik aman sebesar 13,2 kW.",
+     "Menyarankan perbaikan H ef atau efisiensi alih-alih mengeringkan sungai."
+    ]
+   },
+   "e": "Pelajaran penting: patuhi batas lingkungan lebih dulu sebelum mencari tambahan daya."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Seorang pejabat desa berkata, \"Karena listrik sangat penting, kita boleh mengeringkan 1 km sungai di bawah bendung toh airnya keluar lagi setelah rumah turbin.\" Tanggapan paling tepat?",
+   "o": [
+    [
+     "Keliru, ruas kering itu memutus habitat ikan dan akses air warga",
+     ""
+    ],
+    [
+     "Benar, selama sungai kembali berair di titik pembuangan turbin",
+     "Ruas 1 km yang kering sudah cukup merusak ekosistem dan irigasi lokal."
+    ],
+    [
+     "Benar, asalkan hanya dilakukan saat musim kemarau",
+     "Justru di musim kemarau organisme air paling rentan terhadap kekeringan."
+    ],
+    [
+     "Keliru, karena air yang keluar dari turbin menjadi air laut asin",
+     "Air turbin tetap air tawar yang sama, masalahnya adalah ruas sungai yang dikeringkan."
+    ]
+   ],
+   "a": "A",
+   "e": "Ruas sungai yang dilewati (bypassed reach) tetap memerlukan debit lingkungan minimum setiap waktu."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Meninjau ulang seluruh paket belajar E11-07, pilih semua alasan mengapa hasil hitungan modul ini tidak boleh langsung dipakai sebagai dokumen konstruksi PLTMH nyata.",
+   "o": [
+    [
+     "Perancangan nyata butuh survei hidrologi bertahun-tahun dan kajian banjir.",
+     ""
+    ],
+    [
+     "Data rugi pipa diberikan sebagai nilai latihan tanpa hitungan belokan dan material rinci.",
+     ""
+    ],
+    [
+     "Rumus fisika P = ρ g Q H tidak berlaku di negara beriklim tropis.",
+     "Rumus fisika berlaku universal di mana pun."
+    ],
+    [
+     "Keselamatan bendung, tanah longsor, dan proteksi listrik harus diuji tenaga ahli.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Rumus dasar tetap berlaku, tetapi angka latihan tidak menggantikan kajian teknik dan keselamatan nyata."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Desa Lereng Hijau di Sulawesi harus memilih antara dua rencana PLTMH (Q andalan 180 L/s, Q lingkungan 50 L/s, H kotor 24 m, rugi pipa 4 m, η tot 0,55, beban puncak 13 kW): Rencana A memakai Q turbin 130 L/s, Rencana B memakai Q turbin 155 L/s. Nilailah keduanya secara teknis dan lingkungan.",
+   "a": {
+    "model_answer": "Rencana A: sisa sungai = 180 − 130 = 50 L/s (memenuhi syarat ≥ 50 L/s). H ef = 24 − 4 = 20 m. P listrik = 1.000 × 10 × 0,13 × 20 × 0,55 = 14,3 kW (memenuhi beban 13 kW dengan cadangan 1,3 kW). Rencana B: sisa sungai = 180 − 155 = 25 L/s (melanggar batas lingkungan 50 L/s), meski dayanya 17,05 kW. Jadi Rencana A harus dipilih karena aman bagi sungai dan sudah melampaui beban puncak.",
+    "rubric": [
+     "Menghitung sisa sungai Rencana A (50 L/s) dan Rencana B (25 L/s).",
+     "Menghitung daya listrik Rencana A (14,3 kW) dengan H ef = 20 m.",
+     "Menolak Rencana B karena melanggar debit lingkungan.",
+     "Memilih Rencana A karena memenuhi beban dan ramah lingkungan."
+    ]
+   },
+   "e": "Keputusan rekayasa menyatukan kecukupan daya dan keberlanjutan sungai."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Kompromi desain, anggaran, dan keberlanjutan",
+   "q": "Rancang satu skema PLTMH sederhana untuk dusun pegunungan dengan data: Q andalan = 150 L/s, Q lingkungan = 30 L/s, H kotor = 25 m, beban puncak dusun = 12 kW, dan g = 10 m/s². Tentukan pilihan Q turbin, rugi pipa h f (minimal 3 m), serta efisiensi total η tot (maksimal 0,65) agar semua syarat terpenuhi. Buktikan perhitunganmu.",
+   "a": {
+    "model_answer": "Salah satu rancangan valid: pilih Q turbin = 120 L/s (sisa sungai = 150 − 120 = 30 L/s, tepat aman). Pilih pipa cukup lebar dengan h f = 5 m sehingga H ef = 25 − 5 = 20 m. Pilih peralatan dengan η tot = 0,60 (misalnya η t = 0,75, η g = 0,88, η j = 0,91 → 0,6006). Cek daya listrik: P listrik = 1.000 × 10 × 0,12 × 20 × 0,60 = 14,4 kW (≥ 12 kW, ada cadangan 2,4 kW). Semua batas terpenuhi dan masih punya ruang bagi pemeliharaan.",
+    "rubric": [
+     "Memilih Q turbin ≤ 120 L/s dan memeriksa sisa debit sungai ≥ 30 L/s.",
+     "Memilih h f ≥ 3 m dan menghitung H ef = 25 − h f secara tepat.",
+     "Memilih η tot ≤ 0,65 dengan masuk akal.",
+     "Membuktikan P listrik ≥ 12 kW dengan konversi L/s ke m³/s yang benar."
+    ]
+   },
+   "e": "Tugas desain terbuka: berbagai kombinasi valid asalkan seluruh batas lingkungan, pipa, efisiensi, dan beban terpenuhi."
+  }
+ ]
+}

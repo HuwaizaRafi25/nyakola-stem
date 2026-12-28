@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa integral tak tentu selalu memakai konstanta +C?",
+     "p": [
+      "Ketika sebuah fungsi diturunkan, setiap bilangan tetap di ujungnya berubah menjadi nol. Proses itu menghapus jejak posisi awal fungsi tersebut.",
+      "Saat kita membalik proses turunan menjadi antiturunan, semua kemungkinan bilangan tetap itu harus diwakili kembali dengan +C."
+     ]
+    },
+    {
+     "h": "Mengapa koefisien harus dibagi pangkat baru?",
+     "p": [
+      "Aturan pangkat turunan mengalikan pangkat ke depan lalu menguranginya satu. Agar prosesnya kembali tepat ke bentuk semula, pangkat harus dinaikkan satu lebih dulu lalu koefisien dibagi pangkat baru.",
+      "Cara tercepat memeriksa hasil adalah menurunkannya kembali: angka pembagi akan saling menghapus dengan pangkat yang turun."
+     ]
+    },
+    {
+     "h": "Mengapa aturan pangkat gagal pada n = −1?",
+     "p": [
+      "Jika n = −1 dimasukkan ke rumus xⁿ⁺¹/(n + 1), pangkat barunya menjadi 0 sehingga kita diminta membagi dengan nol.",
+      "Pembagian dengan nol tidak terdefinisi. Oleh karena itu antiturunan 1/x dipelajari tersendiri sebagai fungsi logaritma natural ln|x| + C."
+     ]
+    },
+    {
+     "h": "Mengapa tanda sinus dan kosinus mudah tertukar?",
+     "p": [
+      "Pada turunan, sin x berubah menjadi +cos x sedangkan cos x berubah menjadi −sin x. Ketika dibalik, tanda minus ikut berpindah ke sisi antiturunan sinus.",
+      "Selalu uji balik sebentar: jika kamu menulis ∫ sin x dx = −cos x + C, turunan −cos x adalah −(−sin x) = +sin x. Cocok."
+     ]
+    },
+    {
+     "h": "Mengapa satu titik awal membuat jawaban tunggal?",
+     "p": [
+      "Semua kurva F(x) + C berbentuk sama dan sejajar secara vertikal. Meminta kurva melewati satu titik (x₀, y₀) memaksa kita memilih tepat satu kurva dari keluarga itu.",
+      "Dalam kehidupan nyata, titik awal itu bisa berupa posisi awal sepeda, saldo awal koperasi, atau tinggi air awal di tandon."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Tentukan F(x) bila F′(x) = 12x² − 2x dan F(1) = 8.",
+     "steps": [
+      "Integralkan tiap suku: F(x) = 4x³ − x² + C.",
+      "Masukkan F(1) = 8: 4(1) − 1 + C = 8 → 3 + C = 8.",
+      "Diperoleh C = 5, jadi F(x) = 4x³ − x² + 5."
+     ],
+     "ans": "4x³ − x² + 5"
+    },
+    {
+     "q": "Tentukan nilai F(0) jika F(x) = ∫ 6 sin x dx (dalam radian) dan F(π/2) = 10.",
+     "steps": [
+      "F(x) = −6 cos x + C.",
+      "Masukkan x = π/2: −6(0) + C = 10 → C = 10.",
+      "Maka F(0) = −6 cos(0) + 10 = −6 + 10 = 4."
+     ],
+     "ans": "4"
+    },
+    {
+     "q": "Tentukan posisi s(t) pada t = 2 s bila kecepatan gerobak v(t) = 3t² + 4 (m/s) dan s(0) = 6 m.",
+     "steps": [
+      "s(t) = t³ + 4t + C.",
+      "Dari s(0) = 6 diperoleh C = 6.",
+      "Pada t = 2: s(2) = 8 + 8 + 6 = 22 m."
+     ],
+     "ans": "22 m"
+    }
+   ],
+   "life": "Pada kendaraan bermotor, sensor kecepatan di roda mencatat laju tiap saat. Untuk memperkirakan jarak tempuh dan posisi, komputer kendaraan mengakumulasi laju itu dari titik awal perjalanan. Di laboratorium sekolah, posisi kereta mini juga dapat dicari kembali dari catatan kecepatannya asalkan titik lepas awalnya dicatat."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa kita memakai persegi panjang tipis untuk menghampiri luas?",
+     "p": [
+      "Kita mudah menghitung luas persegi panjang karena hanya butuh lebar dikali tinggi. Dengan memotong daerah lengkung menjadi banyak pias tipis, tepi atasnya hampir rata.",
+      "Makin tipis tiap pias, makin kecil daerah kosong atau kelebihan di antara puncak pias dan kurva."
+     ]
+    },
+    {
+     "h": "Mengapa jumlah Riemann kiri dan kanan bisa berbeda?",
+     "p": [
+      "Pada fungsi yang terus naik, ujung kiri tiap subselang adalah titik terendah sehingga jumlah kiri terlalu kecil, sedangkan jumlah kanan terlalu besar.",
+      "Kedua nilai itu mengapit luas eksak di antaranya. Saat n makin besar, keduanya bergerak makin dekat ke satu bilangan yang sama."
+     ]
+    },
+    {
+     "h": "Mengapa konstanta +C menghilang pada integral tentu?",
+     "p": [
+      "Teorema Dasar Kalkulus meminta selisih F(b) − F(a). Jika C tetap ditulis, kita menghitung (F(b) + C) − (F(a) + C).",
+      "Kedua suku C saling menghapus. Itu sebabnya integral tentu selalu menghasilkan bilangan tunggal tanpa +C."
+     ]
+    },
+    {
+     "h": "Mengapa urutan pengurangan harus F(b) − F(a)?",
+     "p": [
+      "Nilai F(b) − F(a) mengukur perubahan antiturunan dari ujung kiri a menuju ujung kanan b. Menukarnya menjadi F(a) − F(b) membalik arah perjalanan sehingga tandanya berubah negatif.",
+      "Pastikan selalu memasukkan batas atas ke dalam F terlebih dahulu, baru dikurangi hasil batas bawah."
+     ]
+    },
+    {
+     "h": "Mengapa luas trapesium cocok untuk fungsi linear?",
+     "p": [
+      "Jika grafiknya berupa garis lurus f(x) = mx + k, daerah di bawahnya adalah trapesium dengan lebar b − a dan sisi sejajar f(a) serta f(b).",
+      "Hasil rumus trapesium ½(f(a) + f(b))(b − a) selalu tepat sama dengan hasil Teorema Dasar Kalkulus untuk fungsi linear."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung jumlah Riemann kanan untuk f(x) = 2x pada selang [0, 3] dengan n = 3 pias (Δx = 1).",
+     "steps": [
+      "Titik ujung kanan tiap pias: x = 1, 2, 3.",
+      "Nilai fungsi: f(1) = 2, f(2) = 4, f(3) = 6.",
+      "Jumlah = 1 × (2 + 4 + 6) = 12."
+     ],
+     "ans": "12"
+    },
+    {
+     "q": "Hitung nilai eksak ∫₁⁴ (3x² − 2) dx.",
+     "steps": [
+      "Antiturunan: F(x) = x³ − 2x.",
+      "F(4) = 64 − 8 = 56 dan F(1) = 1 − 2 = −1.",
+      "Hasil = 56 − (−1) = 57."
+     ],
+     "ans": "57"
+    },
+    {
+     "q": "Hitung nilai ∫₀^(π/3) 2 cos x dx (dalam radian).",
+     "steps": [
+      "F(x) = 2 sin x.",
+      "F(π/3) − F(0) = 2(½√3) − 0.",
+      "Hasil = √3 ≈ 1,732."
+     ],
+     "ans": "1,732"
+    }
+   ],
+   "life": "Petugas pengairan desa mengukur kedalaman dan lebar sungai di beberapa titik berjarak sama untuk memperkirakan luas penampang aliran. Metode penjumlahan potongan tegak ini pada dasarnya adalah jumlah Riemann yang dipakai setiap hari di teknik sipil dan pertanian."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa daerah di bawah sumbu x bertanda negatif pada integral tentu?",
+     "p": [
+      "Setiap pias Riemann memiliki tinggi f(x) dan lebar positif Δx. Ketika kurva berada di bawah sumbu x, tinggi f(x) bernilai negatif sehingga hasil kalinya juga negatif.",
+      "Tanda negatif ini justru berguna untuk menyatakan aliran keluar, gerak mundur, atau kerugian yang mengurangi jumlah total."
+     ]
+    },
+    {
+     "h": "Mengapa luas geometris harus memecah batas di titik potong?",
+     "p": [
+      "Jika kurva memotong sumbu x di titik c, menaruh tanda mutlak di luar integral akan membiarkan bagian positif dan negatif saling memakan lebih dulu.",
+      "Dengan memecah menjadi [a, c] dan [c, b], setiap bagian dapat dimutlakkan sendiri sebelum dijumlahkan."
+     ]
+    },
+    {
+     "h": "Mengapa perpindahan berbeda dari jarak tempuh?",
+     "p": [
+      "Perpindahan hanya peduli selisih posisi akhir terhadap posisi awal sehingga gerak maju dan mundur saling mengurangi (integral tentu bertanda).",
+      "Jarak tempuh menjumlahkan seluruh langkah yang diambil kendaraan atau pelari tanpa memedulikan arah (luas geometris)."
+     ]
+    },
+    {
+     "h": "Mengapa nilai awal Q₀ penting pada masalah akumulasi?",
+     "p": [
+      "Integral tentu ∫₀ᵗ r(u) du hanya menjawab berapa besar perubahan selama selang 0 sampai t, bukan nilai akhirnya.",
+      "Jika tangki sudah berisi 40 L sebelumnya lalu berkurang 4 L, isi akhirnya adalah 40 − 4 = 36 L, bukan −4 L."
+     ]
+    },
+    {
+     "h": "Mengapa puncak akumulasi terjadi saat laju memotong sumbu dari + ke −?",
+     "p": [
+      "Selama laju r(t) positif, nilai akumulasi Q(t) terus naik. Begitu r(t) berganti menjadi negatif, akumulasi mulai turun.",
+      "Titik pergantian tanda dari positif ke negatif itulah momen ketika isi tangki, tabungan, atau ketinggian mencapai nilai terbesar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung luas geometris antara garis y = x − 4 dan sumbu x pada selang [0, 6].",
+     "steps": [
+      "Akar di x = 4. Pada [0, 4]: ∫ (x − 4) dx = −8 → luas 8.",
+      "Pada [4, 6]: ∫ (x − 4) dx = 2 → luas 2.",
+      "Total luas geometris = 8 + 2 = 10."
+     ],
+     "ans": "10"
+    },
+    {
+     "q": "Tangki awal berisi 25 L. Laju aliran bersih r(t) = 6 − 2t (L/menit). Berapa isi tangki saat t = 5 menit?",
+     "steps": [
+      "Perubahan bersih: ∫₀⁵ (6 − 2t) dt = [6t − t²]₀⁵ = 30 − 25 = +5 L.",
+      "Tambahkan isi awal: Q(5) = 25 + 5 = 30 L.",
+      "Isi tangki akhir adalah 30 L."
+     ],
+     "ans": "30 L"
+    },
+    {
+     "q": "Hitung luas daerah yang dibatasi kurva y = x² dan sumbu x pada selang [−2, 1].",
+     "steps": [
+      "Karena x² ≥ 0 di semua titik, luas langsung sama dengan integral tentu.",
+      "F(x) = x³/3. F(1) − F(−2) = 1/3 − (−8/3) = 9/3.",
+      "Luas = 3 satuan luas."
+     ],
+     "ans": "3"
+    }
+   ],
+   "life": "Pada pengelolaan air bersih di sekolah atau posyandu, petugas mencatat air masuk dari pompa dan air terpakai untuk mencuci tangan. Selisih akhir tangki mengikuti integral bertanda, sedangkan total air yang dibeli dari PDAM atau melewati meteran mengikuti luas geometris."
+  }
+ ]
+}

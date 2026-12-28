@@ -1,0 +1,1634 @@
+{
+ "module": "S12-01",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Muatan dan perpindahan elektron",
+   "q": "Benda bermuatan negatif terjadi karena benda tersebut menerima tambahan elektron dari benda lain, bukan karena elektron baru diciptakan.",
+   "a": "B",
+   "e": "Muatan listrik bersifat kekal; menggosok hanya memindahkan elektron dari satu benda ke benda lain."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Muatan dan perpindahan elektron",
+   "q": "Kaca yang netral digosok dengan kain sutra hingga kaca bermuatan positif. Perubahan apa yang dialami kain sutra?",
+   "o": [
+    [
+     "Kain sutra bermuatan negatif dengan besar muatan sama seperti kaca",
+     ""
+    ],
+    [
+     "Kain sutra tetap netral karena hanya kaca yang digosok",
+     "Elektron berpindah dari kaca ke kain sutra sehingga sutra ikut bermuatan."
+    ],
+    [
+     "Kain sutra bermuatan positif lebih kecil daripada kaca",
+     "Dua benda yang saling digosok mendapat muatan berlawanan tanda."
+    ],
+    [
+     "Kain sutra kehilangan proton sehingga bermuatan negatif",
+     "Proton berada di inti atom dan tidak berpindah akibat gosokan biasa."
+    ]
+   ],
+   "a": "A",
+   "e": "Saat kaca melepas elektron, kain sutra menerima jumlah elektron yang sama sehingga bermuatan negatif dengan besar setara."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Muatan dan perpindahan elektron",
+   "q": "Sebuah kapasitor kecil menyimpan muatan 4,5 µC. Nyatakan besar muatan tersebut dalam nanocoulomb (nC).",
+   "a": {
+    "accepted": [
+     "4500",
+     "4.500",
+     "4500 nC",
+     "4.500 nC"
+    ],
+    "numeric": 4500,
+    "tolerance": 0.01
+   },
+   "e": "1 µC = 1.000 nC, sehingga 4,5 µC = 4,5 × 1.000 = 4.500 nC."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Muatan dan perpindahan elektron",
+   "q": "Sebuah butir debu kehilangan 5 × 10⁹ elektron (muatan satu elektron = 1,6 × 10⁻¹⁹ C). Berapa muatan bersih butir itu?",
+   "o": [
+    [
+     "−0,8 nC",
+     "Benda yang kehilangan elektron bermuatan positif, bukan negatif."
+    ],
+    [
+     "+0,8 nC",
+     ""
+    ],
+    [
+     "+8 nC",
+     "Perkalian 5 × 1,6 menghasilkan 8, tetapi orde 10⁹ × 10⁻¹⁹ adalah 10⁻¹⁰, yaitu 0,8 × 10⁻⁹ C."
+    ],
+    [
+     "+0,08 nC",
+     "Hasil meleset sepuluh kali terlalu kecil dari 8 × 10⁻¹⁰ C."
+    ]
+   ],
+   "a": "B",
+   "e": "q = 5 × 10⁹ × 1,6 × 10⁻¹⁹ = 8,0 × 10⁻¹⁰ C = +0,8 nC (positif karena kehilangan elektron)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Muatan dan perpindahan elektron",
+   "q": "Tiga bola konduktor ringan P, Q, dan R mula-mula tidak diketahui tandanya. Bola P menolak Q, dan bola Q menarik R. Pilih semua kemungkinan tanda muatan yang konsisten.",
+   "o": [
+    [
+     "P positif, Q negatif, dan R negatif",
+     "Muatan P dan Q berlawanan tanda akan saling menarik, bukan menolak."
+    ],
+    [
+     "P positif, Q positif, dan R netral (karena induksi)",
+     ""
+    ],
+    [
+     "P negatif, Q negatif, dan R positif",
+     ""
+    ],
+    [
+     "P positif, Q positif, dan R negatif",
+     ""
+    ],
+    [
+     "P netral, Q netral, dan R positif",
+     "Dua benda netral tidak saling menolak."
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Tolak-menolak memastikan P dan Q sejenis. Tarik-menarik antara Q dan R berarti R berlawanan tanda dengan Q atau netral."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Hukum Coulomb",
+   "q": "Manakah pernyataan yang benar mengenai dua muatan titik yang tidak sama besar ketika saling berdekatan?",
+   "o": [
+    [
+     "Muatan yang lebih besar memberi gaya lebih kuat kepada yang kecil",
+     "Rumus Coulomb memakai hasil kali |q₁q₂| sehingga kedua gaya sama besar."
+    ],
+    [
+     "Muatan yang lebih kecil mendorong lebih kuat karena lebih ringan",
+     "Massa benda tidak muncul dalam persamaan gaya Coulomb."
+    ],
+    [
+     "Keduanya saling memberi gaya yang sama besar namun berlawanan arah",
+     ""
+    ],
+    [
+     "Gaya hanya bekerja pada salah satu muatan yang lebih dekat ke tanah",
+     "Gaya listrik merupakan pasangan interaksi aksi dan reaksi antara kedua muatan."
+    ]
+   ],
+   "a": "C",
+   "e": "Sesuai hukum Coulomb dan hukum ketiga Newton, besar gaya pada kedua muatan selalu sama dan arahnya berlawanan."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Hukum Coulomb",
+   "q": "Dua muatan titik masing-masing +20 nC dan −15 nC terpisah sejauh 30 cm di udara (k = 9,0 × 10⁹ N·m²/C²). Berapa besar gaya tariknya dalam mikronewton (µN)?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 µN"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "F = 9,0 × 10⁹ × (20 × 10⁻⁹) × (15 × 10⁻⁹) / (0,30)² = 2,7 × 10⁻⁶ / 0,09 = 30 × 10⁻⁶ N = 30 µN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Hukum Coulomb",
+   "q": "Dua muatan +10 nC dan +10 nC saling menolak dengan gaya 90 µN. Berapa jarak di antara kedua muatan tersebut?",
+   "o": [
+    [
+     "1 cm",
+     "Akar kuadrat dari 0,01 m² meleset menjadi 0,01 m."
+    ],
+    [
+     "3,16 cm",
+     "Pembagi lupa diubah dari 10⁻² ke akar atau salah akar 0,001."
+    ],
+    [
+     "100 cm",
+     "Satuan 0,1 m dibaca sebagai 1 m (100 cm)."
+    ],
+    [
+     "10 cm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "r² = k|q₁q₂|/F = 9,0 × 10⁹ × 100 × 10⁻¹⁸ / (90 × 10⁻⁶) = 0,01 m², sehingga r = 0,10 m = 10 cm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Hukum Coulomb",
+   "q": "Seorang siswa mengukur gaya antara dua bola logam bermuatan berdiameter 8 cm ketika jarak antarpusatnya 10 cm. Mengapa hukum Coulomb sederhana kurang akurat untuk data tersebut?",
+   "o": [
+    [
+     "Jarak antarpermukaan bola hanya 2 cm sehingga muatan permukaan bergeser",
+     ""
+    ],
+    [
+     "Bola tidak lagi memenuhi syarat sebagai muatan titik",
+     ""
+    ],
+    [
+     "Konstanta k berubah nilainya saat kedua bola berdiameter lebih dari 5 cm",
+     "Konstanta Coulomb k di udara tidak bergantung pada ukuran bola."
+    ],
+    [
+     "Jarak efektif antarpusat muatan berubah dari jarak geometris pusat bola",
+     ""
+    ],
+    [
+     "Rumus Coulomb hanya berlaku bila kedua muatan sama besar",
+     "Hukum Coulomb berlaku untuk sembarang besar muatan titik."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Pada diameter 8 cm dan jarak pusat 10 cm, celah antarpermukaan sangat sempit sehingga induksi menggeser sebaran muatan di bola."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Hukum Coulomb",
+   "q": "Tabel hasil uji dua muatan sama besar pada jarak 15 cm: percobaan 1 (q = 10 nC → F = 40 µN), percobaan 2 (q = 20 nC → F = 160 µN). Mengapa gaya menjadi empat kali saat tiap muatan digandakan?",
+   "o": [
+    [
+     "Karena jarak otomatis berkurang setengah saat muatan dinaikkan",
+     "Jarak percobaan 1 dan 2 sama-sama dijaga tetap 15 cm."
+    ],
+    [
+     "Karena kedua muatan ikut dikalikan sehingga 2 × 2 = 4",
+     ""
+    ],
+    [
+     "Karena konstanta k ikut digandakan ketika muatan membesar",
+     "Konstanta k bernilai tetap 9,0 × 10⁹ N·m²/C²."
+    ],
+    [
+     "Karena salah satu muatan berubah kuadrat sedangkan yang lain tetap",
+     "Kedua muatan masing-masing dikalikan dua, bukan satu muatan dikuadratkan."
+    ]
+   ],
+   "a": "B",
+   "e": "F = k(q₁q₂)/r². Menggandakan q₁ dan q₂ sekaligus membuat pembilang menjadi 2 × 2 = 4 kali semula (40 × 4 = 160 µN)."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Pengaruh jarak dan besar muatan",
+   "q": "Jika jarak antara dua muatan titik diperdekat menjadi separuh semula, besar gaya listriknya menjadi empat kali lebih besar.",
+   "a": "B",
+   "e": "Karena F berbanding terbalik dengan r², mengganti r menjadi ½r membagi penyebut dengan ¼ sehingga gaya menjadi 4 kali."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Pengaruh jarak dan besar muatan",
+   "q": "Gaya tarik antara dua benda bermuatan pada jarak 12 cm adalah 48 µN. Berapa besar gayanya (dalam µN) jika jaraknya diubah menjadi 24 cm?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 µN"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "Jarak menjadi 2 kali (24/12 = 2), sehingga gaya menjadi 48 / 2² = 12 µN."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Pengaruh jarak dan besar muatan",
+   "q": "Dua muatan q₁ dan q₂ menghasilkan gaya 64 µN pada jarak 5 cm. Bila q₁ digandakan dan jarak menjadi 10 cm, berapa gaya barunya?",
+   "o": [
+    [
+     "32 µN",
+     ""
+    ],
+    [
+     "128 µN",
+     "Hanya penggandaan q₁ yang dihitung; jarak menjadi 2 kali lupa dibagi 4."
+    ],
+    [
+     "16 µN",
+     "Hanya jarak 2 kali yang dihitung; penggandaan q₁ terlewat."
+    ],
+    [
+     "64 µN",
+     "Penggandaan q₁ dianggap saling menghapus dengan jarak 2 kali karena lupa kuadrat."
+    ]
+   ],
+   "a": "A",
+   "e": "F baru = 64 × 2 / 2² = 128 / 4 = 32 µN."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Pengaruh jarak dan besar muatan",
+   "q": "Pada sepasang muatan titik yang jaraknya tetap, menaikkan q₁ tiga kali dan menurunkan q₂ menjadi sepertiga membuat gaya tetap sama besar.",
+   "a": "B",
+   "e": "Hasil kali |q₁q₂| berubah dengan faktor 3 × (1/3) = 1, sehingga gaya listrik tidak berubah."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Pengaruh jarak dan besar muatan",
+   "q": "Laporan percobaan seorang siswa memuat data: jarak 10 cm → gaya 36 µN; jarak 20 cm → gaya 9 µN; jarak 30 cm → gaya 4 µN. Di kesimpulan ia menulis, \"Gaya listrik berbanding terbalik dengan jarak.\" Nilailah laporan tersebut.",
+   "a": {
+    "model_answer": "Kesimpulan siswa keliru. Dari data, saat jarak menjadi 2 kali (10 ke 20 cm), gaya menjadi 9/36 = 1/4 kali, bukan 1/2 kali. Saat jarak menjadi 3 kali (10 ke 30 cm), gaya menjadi 4/36 = 1/9 kali, bukan 1/3 kali. Jika diuji dengan hasil kali F × r²: 36×100 = 3.600, 9×400 = 3.600, dan 4×900 = 3.600 (konstan). Jadi data sebenarnya membuktikan hukum kuadrat terbalik: gaya berbanding terbalik dengan kuadrat jarak (F ∝ 1/r²).",
+    "rubric": [
+     "Menyatakan dengan tegas bahwa kesimpulan siswa keliru.",
+     "Memeriksa rasio data (2× jarak → ¼ gaya dan 3× jarak → 1/9 gaya) atau konstanta F × r² = 3.600.",
+     "Menjelaskan bahwa hubungan yang benar adalah berbanding terbalik dengan kuadrat jarak (1/r²).",
+     "Menyimpulkan bahwa laporan harus direvisi mengikuti bukti data percobaan."
+    ]
+   },
+   "e": "Memeriksa kesimpulan terhadap rasio data 2 kali dan 3 kali menunjukkan pola 1/r², bukan 1/r."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Resultan dua gaya",
+   "q": "Susunan lurus memuat muatan +q di ujung kiri, −q tepat di tengah, dan +q di ujung kanan dengan jarak sama persis. Ke arah mana gaya resultan pada muatan tengah?",
+   "o": [
+    [
+     "Ke kiri karena muatan paling kiri ditulis pertama",
+     "Besar dan jarak di kedua sisi sama persis sehingga gaya saling meniadakan."
+    ],
+    [
+     "Ke kanan karena arah positif sumbu x selalu menang",
+     "Kedua gaya sama besar dengan arah berlawanan sehingga resultannya nol."
+    ],
+    [
+     "Tetap nol karena kedua tarikan sama besar dan berlawanan arah",
+     ""
+    ],
+    [
+     "Bergerak ke atas menjauhi garis penghubung",
+     "Gaya Coulomb bekerja sepanjang garis hubung antarmuatan."
+    ]
+   ],
+   "a": "C",
+   "e": "Muatan tengah ditarik ke kiri dan ke kanan dengan gaya sama besar sehingga resultannya nol."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Resultan dua gaya",
+   "q": "Muatan B mengalami gaya 45 µN ke kanan dari muatan A dan gaya 20 µN ke kiri dari muatan C. Berapa besar gaya resultan pada B (dalam µN)?",
+   "a": {
+    "accepted": [
+     "25",
+     "25 µN"
+    ],
+    "numeric": 25,
+    "tolerance": 0.01
+   },
+   "e": "Karena berlawanan arah: R = 45 − 20 = 25 µN ke kanan."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Resultan dua gaya",
+   "q": "Dua gaya Coulomb saling tegak lurus bekerja pada satu muatan: 60 µN ke timur dan 80 µN ke utara. Berapa besar resultan gayanya?",
+   "o": [
+    [
+     "140 µN",
+     "Kedua gaya dijumlahkan langsung tanpa memperhatikan sudut siku-siku."
+    ],
+    [
+     "20 µN",
+     "Kedua gaya dikurangkan seperti saling berlawanan arah."
+    ],
+    [
+     "70 µN",
+     "Rata-rata kedua angka dipakai menggantikan teorema Pythagoras."
+    ],
+    [
+     "100 µN",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "R = √(60² + 80²) = √(3.600 + 6.400) = √10.000 = 100 µN."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Resultan dua gaya",
+   "q": "Tiga muatan segaris A, B, C dengan A di kiri dan C di kanan. A = +20 nC, B = −10 nC, C = −20 nC, dengan jarak A–B = 10 cm dan B–C = 10 cm. Pilih semua pernyataan yang benar mengenai gaya pada B.",
+   "o": [
+    [
+     "Resultan gaya pada B nol karena jarak A–B dan B–C sama.",
+     "Arah tarikan A (ke kiri) dan tolakan C (ke kiri) justru searah sehingga dijumlahkan."
+    ],
+    [
+     "Gaya A pada B menarik B ke kiri sebesar 180 µN.",
+     ""
+    ],
+    [
+     "Gaya C pada B menolak B ke kiri sebesar 180 µN.",
+     ""
+    ],
+    [
+     "Resultan gaya pada B adalah 360 µN ke kiri.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Kedua gaya bekerja ke kiri masing-masing 180 µN (9,0×10⁹×20×10×10⁻¹⁸/0,10²), sehingga resultannya 360 µN ke kiri."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Resultan dua gaya",
+   "q": "Pada garis mendatar, A = +40 nC (x = 0) dan C = +10 nC (x = 30 cm). Di posisi x manakah muatan uji B = +5 nC dapat berada dalam keadaan setimbang?",
+   "o": [
+    [
+     "x = 20 cm",
+     ""
+    ],
+    [
+     "x = 15 cm",
+     "Di tengah kedua muatan, dorongan A empat kali lebih kuat daripada dorongan C."
+    ],
+    [
+     "x = 10 cm",
+     "Di x = 10 cm, A lebih besar dan lebih dekat sehingga dorongan A enam belas kali lebih kuat."
+    ],
+    [
+     "x = 25 cm",
+     "Di x = 25 cm, gaya C jauh lebih besar daripada gaya A karena hanya berjarak 5 cm."
+    ]
+   ],
+   "a": "A",
+   "e": "Agar seimbang: 40/x² = 10/(30−x)². Tarik akar: 2/x = 1/(30−x) → 60 − 2x = x → x = 20 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Resultan dua gaya",
+   "q": "Dua siswa memperdebatkan gerak awal bola tengah B (qB = +2 nC) yang berada 10 cm di kanan A (+8 nC) dan 20 cm di kiri C (+32 nC). Siswa pertama berkata B ke kiri karena C bermuatan besar. Siswa kedua berkata B diam. Penilaian mana yang paling tepat?",
+   "o": [
+    [
+     "Siswa pertama benar karena muatan +32 nC selalu mengalahkan +8 nC",
+     "Jarak B–C dua kali B–A sehingga faktor kuadrat 4 tepat mengimbangi muatan 4 kali."
+    ],
+    [
+     "Siswa kedua benar karena F_A = 14,4 µN ke kanan dan F_C = 14,4 µN ke kiri sehingga seimbang",
+     ""
+    ],
+    [
+     "Keduanya salah karena B seharusnya ke kanan dengan resultan 7,2 µN",
+     "Gaya C dihitung pakai kuadrat, sedangkan gaya A sama besar dengan C."
+    ],
+    [
+     "Keduanya salah karena tanda semua muatan positif membuat gaya nol tanpa peduli posisi",
+     "Gaya baru nol jika besar gaya dari kedua arah tepat sama."
+    ]
+   ],
+   "a": "B",
+   "e": "F_A = 9×10⁹×8×2×10⁻¹⁸/0,1² = 14,4 µN ke kanan. F_C = 9×10⁹×32×2×10⁻¹⁸/0,2² = 14,4 µN ke kiri. Resultannya nol."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai atau merancang percobaan muatan",
+   "q": "Di kelas, sekelompok siswa menggantung dua bola gabus berlapis aluminium yang sangat dekat lalu mengukur gaya. Saat jarak tinggal setengah, gayanya ternyata tidak tepat empat kali. Beri dua kemungkinan alasan fisis dan perbaikannya.",
+   "a": {
+    "model_answer": "Pertama, saat terlalu dekat kedua bola tidak lagi menyerupai muatan titik; induksi menggeser sebaran muatan sehingga jarak efektif berubah dari jarak antarpusat. Kedua, sebagian muatan dapat bocor ke udara lembap atau ke tangan saat menata jarak. Perbaikannya: jaga jarak jauh lebih besar daripada diameter bola, gunakan bahan isolator untuk memegang, dan lakukan percobaan di ruang kering.",
+    "rubric": [
+     "Menyebut pergeseran sebaran muatan permukaan (induksi) saat bola terlalu dekat.",
+     "Menyebut kebocoran muatan atau pengaruh kelembapan/sentuhan sebagai penyebab kedua.",
+     "Memberi perbaikan berupa memperbesar jarak dibanding diameter bola.",
+     "Menyarankan pengendalian kebocoran muatan (udara kering atau gagang isolator)."
+    ]
+   },
+   "e": "Ketepatan hukum Coulomb menuntut kondisi muatan titik dan pencegahan kebocoran muatan."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai atau merancang percobaan muatan",
+   "q": "Tim sekolah merancang uji ketergantungan gaya Coulomb terhadap jarak. Pilih semua langkah yang wajib dilakukan agar kesimpulan sahih.",
+   "o": [
+    [
+     "Menjaga besar muatan kedua bola tetap konstan sepanjang pengukuran",
+     ""
+    ],
+    [
+     "Mengganti ukuran dan bahan kedua bola di setiap jarak supaya datanya beragam",
+     "Mengubah lebih dari satu variabel merusak uji pengaruh jarak."
+    ],
+    [
+     "Mengulangi pengukuran beberapa kali pada tiap jarak lalu merata-ratakannya",
+     ""
+    ],
+    [
+     "Menjaga jarak antarpusat jauh lebih besar daripada diameter bola",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Percobaan yang adil hanya mengubah jarak (variabel bebas) dan menjaga muatan serta syarat muatan titik."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang percobaan muatan",
+   "q": "Rancang percobaan sederhana menggunakan dua bola bermuatan sama jenis dan benang penggantung untuk menunjukkan secara kuantitatif bahwa gaya tolak berubah mengikuti kuadrat jarak (1/r²). Tuliskan alat, variabel, dan cara mengolah data.",
+   "a": {
+    "model_answer": "Alat: dua bola ringan bermuatan sejenis yang digantung pada tiang sejajar, penggaris sentimeter, busur derajat (atau kamera ponsel dengan latar berpetak). Variabel bebas: jarak horizontal titik gantung sehingga jarak bola r berubah. Variabel kontrol: muatan kedua bola (tidak disentuh selama uji) dan massa bola. Variabel terikat: sudut simpangan benang θ. Pada sudut kecil gaya tolak sebanding dengan tan θ (F = mg tan θ). Ukur minimal empat nilai r berbeda, lalu buat tabel/grafik F terhadap 1/r²: garis lurus lewat titik asal atau nilai F × r² yang hampir tetap membuktikan F ∝ 1/r².",
+    "rubric": [
+     "Menyebut alat dan langkah menjaga muatan tetap sama selama percobaan.",
+     "Menentukan variabel bebas (jarak r), variabel terikat (simpangan/gaya), dan variabel kontrol.",
+     "Menjelaskan cara memperoleh ukuran gaya tolak (dari sudut benang atau timbangan).",
+     "Menjelaskan cara mengolah data dengan grafik F terhadap 1/r² atau memeriksa nilai konstan F × r²."
+    ]
+   },
+   "e": "Rancangan yang baik menguji hubungan kuadrat terbalik lewat pengolahan data F terhadap 1/r²."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Arti medan dan muatan uji",
+   "q": "Arah medan listrik di suatu titik ditetapkan sama dengan arah gaya yang akan dialami muatan uji positif di titik tersebut.",
+   "a": "B",
+   "e": "Konvensi fisika menetapkan arah medan E mengikuti arah gaya pada muatan uji positif, yaitu menjauhi sumber positif dan menuju sumber negatif."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Arti medan dan muatan uji",
+   "q": "Mengapa muatan uji harus sangat kecil saat dipakai mengukur medan listrik?",
+   "o": [
+    [
+     "Agar tidak mengganggu sebaran muatan sumber yang sedang diukur",
+     ""
+    ],
+    [
+     "Agar selalu bergerak lebih cepat daripada kecepatan cahaya",
+     "Kecepatan tidak relevan; muatan uji yang diukur berada dalam keadaan diam."
+    ],
+    [
+     "Agar arah medan listrik berubah mengikuti tanda muatan uji",
+     "Arah medan tidak boleh berubah karena kehadiran muatan uji."
+    ],
+    [
+     "Agar satuan kuat medan berubah menjadi coulomb",
+     "Satuan medan tetap N/C atau V/m berapa pun besar muatan uji."
+    ]
+   ],
+   "a": "A",
+   "e": "Muatan uji kecil meminimalkan gaya balik/induksi terhadap sumber sehingga medan asli yang terukur akurat."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Arti medan dan muatan uji",
+   "q": "Sebuah muatan uji +4,0 nC mengalami gaya listrik 2,0 µN ke timur di titik R. Berapa besar kuat medan listrik di titik R (dalam N/C)?",
+   "a": {
+    "accepted": [
+     "500",
+     "500 N/C"
+    ],
+    "numeric": 500,
+    "tolerance": 0.01
+   },
+   "e": "E = F / q = (2,0 × 10⁻⁶) / (4,0 × 10⁻⁹) = 500 N/C ke timur."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Arti medan dan muatan uji",
+   "q": "Di titik S terdapat medan listrik 1.500 N/C ke utara. Bila elektron (q = −1,6 × 10⁻¹⁹ C) dilepas di sana, berapa besar gaya listrik pada elektron?",
+   "o": [
+    [
+     "2,4 × 10⁻¹⁶ N ke utara",
+     "Elektron bermuatan negatif sehingga gaya harus berlawanan arah medan."
+    ],
+    [
+     "2,4 × 10⁻¹⁷ N ke selatan",
+     "Perkalian 1,6 × 1.500 meleset satu orde pangkat sepuluh."
+    ],
+    [
+     "2,4 × 10⁻¹⁶ N ke selatan",
+     ""
+    ],
+    [
+     "9,375 × 10²¹ N ke selatan",
+     "Medan dibagi muatan (E/q), padahal rumusnya F = |q|E."
+    ]
+   ],
+   "a": "C",
+   "e": "F = |q|E = 1,6 × 10⁻¹⁹ × 1.500 = 2,4 × 10⁻¹⁶ N. Karena bermuatan negatif, arahnya ke selatan."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Arti medan dan muatan uji",
+   "q": "Di suatu titik terdapat medan listrik 600 N/C ke kanan. Seorang siswa bergantian menempatkan muatan +2 nC, −2 nC, lalu mengambil muatan uji seluruhnya. Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Saat muatan +2 nC diletakkan, gayanya 1,2 µN ke kanan.",
+     ""
+    ],
+    [
+     "Saat tidak ada muatan uji, medan tetap 600 N/C ke kanan.",
+     ""
+    ],
+    [
+     "Saat muatan diganti menjadi +4 nC, medan listrik di titik itu ikut menjadi 1.200 N/C.",
+     "Medan berasal dari sumbernya dan tidak berubah karena ukuran muatan uji."
+    ],
+    [
+     "Saat muatan −2 nC diletakkan, gayanya 1,2 µN ke kiri.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Gaya sebanding dengan q uji dan bergantung pada tandanya, sedangkan medan E tetap bernilai tetap."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Medan satu muatan",
+   "q": "Ke mana arah medan listrik di titik yang terletak tepat di atas sebuah muatan titik negatif?",
+   "o": [
+    [
+     "Ke atas menjauhi muatan negatif",
+     "Hanya muatan sumber positif yang memancarkan medan menjauh."
+    ],
+    [
+     "Mendatar ke kanan mengikuti sumbu x",
+     "Medan satu muatan titik selalu mengarah radial sepanjang garis hubung ke muatan."
+    ],
+    [
+     "Nol karena titiknya berada di atas sumber",
+     "Posisi di atas sumber tetap memiliki jarak berhingga sehingga medannya tidak nol."
+    ],
+    [
+     "Ke bawah menuju muatan negatif tersebut",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Arah medan listrik selalu mengarah masuk menuju muatan sumber negatif."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Medan satu muatan",
+   "q": "Berapa besar medan listrik (dalam N/C) pada jarak 20 cm dari muatan sumber +8,0 nC (k = 9,0 × 10⁹ N·m²/C²)?",
+   "a": {
+    "accepted": [
+     "1800",
+     "1.800",
+     "1800 N/C",
+     "1.800 N/C"
+    ],
+    "numeric": 1800,
+    "tolerance": 0.01
+   },
+   "e": "E = 9,0 × 10⁹ × 8,0 × 10⁻⁹ / (0,20)² = 72 / 0,04 = 1.800 N/C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Medan satu muatan",
+   "q": "Kuat medan listrik di jarak 15 cm dari sumber titik adalah 800 N/C. Berapa kuat medannya di jarak 30 cm dari sumber yang sama?",
+   "o": [
+    [
+     "400 N/C",
+     "Medan hanya dibagi dua, padahal jarak dua kali membuat medan dibagi empat."
+    ],
+    [
+     "200 N/C",
+     ""
+    ],
+    [
+     "1.600 N/C",
+     "Medan malah dikalikan dua saat jarak menjauh."
+    ],
+    [
+     "3.200 N/C",
+     "Medan dikalikan empat, arah pengaruh jarak terbalik."
+    ]
+   ],
+   "a": "B",
+   "e": "Jarak menjadi 2 kali (30/15 = 2). Karena E ∝ 1/r², medan menjadi 800 / 2² = 200 N/C."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Medan satu muatan",
+   "q": "Pada jarak 10 cm dari bola logam kecil bermuatan, medan listriknya 3.600 N/C mengarah masuk ke bola. Tentukan besar dan jenis muatan bola itu.",
+   "o": [
+    [
+     "−4,0 nC",
+     ""
+    ],
+    [
+     "+4,0 nC",
+     "Arah medan masuk ke bola menandakan muatan sumber negatif, bukan positif."
+    ],
+    [
+     "−0,4 nC",
+     "Pangkat sepuluh meleset satu tingkat sehingga muatan sepuluh kali terlalu kecil."
+    ],
+    [
+     "−36 nC",
+     "Jarak 0,10 m lupa dikuadratkan saat menghitung q = Er²/k."
+    ]
+   ],
+   "a": "A",
+   "e": "q = E × r² / k = 3.600 × (0,10)² / (9,0 × 10⁹) = 4,0 × 10⁻⁹ C. Arah masuk menandakan negatif (−4,0 nC)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Medan satu muatan",
+   "q": "Data kuat medan di sekitar suatu muatan sumber X: jarak 10 cm → 9.000 N/C; jarak 20 cm → 2.250 N/C; jarak 30 cm → 1.000 N/C. Pilih semua kesimpulan yang sesuai data.",
+   "o": [
+    [
+     "Pada jarak 60 cm, kuat medannya diperkirakan 250 N/C.",
+     ""
+    ],
+    [
+     "Data mematuhi hukum kuadrat terbalik karena E × r² bernilai tetap 90 N·m²/C.",
+     ""
+    ],
+    [
+     "Besar muatan sumber X sekitar 10 nC.",
+     ""
+    ],
+    [
+     "Tanda muatan sumber X pasti positif hanya dari angka tabel ini.",
+     "Tanpa informasi arah panah medan, tanda positif atau negatif belum dapat dipastikan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "Dari E = k|q|/r², E×r² = 90 menghasilkan |q| = 10 nC, dan E(60 cm) = 1.000/4 = 250 N/C. Tanda muatan butuh info arah."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Garis medan",
+   "q": "Dua garis medan listrik boleh saling berpotongan ketika dua muatan sumber diletakkan berdekatan.",
+   "a": "S",
+   "e": "Satu titik ruang hanya memiliki satu arah medan resultan, sehingga garis medan tidak pernah berpotongan."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Garis medan",
+   "q": "Pada diagram garis medan dua sumber, daerah dekat sumber A memiliki kerapatan 12 garis per cm² dan daerah jauh hanya 3 garis per cm². Berapa kali lebih kuat medan di daerah dekat sumber A?",
+   "a": {
+    "accepted": [
+     "4",
+     "4 kali"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "Kerapatan garis medan sebanding dengan kuat medan: 12 / 3 = 4 kali lebih kuat."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Garis medan",
+   "q": "Gambar garis medan menunjukkan 8 garis keluar dari muatan A (+4 nC). Jika di gambar yang sama ada muatan B sebesar −12 nC, berapa garis yang harus digambarkan masuk ke B?",
+   "o": [
+    [
+     "24 garis keluar",
+     "Muatan negatif menerima garis medan yang mengarah masuk, bukan keluar."
+    ],
+    [
+     "8 garis masuk",
+     "Jumlah garis medan digambar sebanding dengan besar muatan, bukan dibuat sama."
+    ],
+    [
+     "24 garis masuk",
+     ""
+    ],
+    [
+     "16 garis masuk",
+     "Rasio |B|/|A| = 12/4 = 3, bukan 2."
+    ]
+   ],
+   "a": "C",
+   "e": "Jumlah garis sebanding dengan besar muatan: 8 × (12 / 4) = 24 garis mengarah masuk ke muatan negatif B."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Garis medan",
+   "q": "Di bagian ruang yang garis medannya sejajar dan berjarak rata, kuat medan listriknya hampir sama di setiap titik.",
+   "a": "B",
+   "e": "Kerapatan garis yang seragam menandakan besar medan seragam, dan arah garis yang sejajar menandakan arah medannya sama."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Garis medan",
+   "q": "Seorang siswa menggambar diagram dua muatan +q dan −q dengan dua garis melengkung yang saling silang di tengah, lalu menyatakan medan di titik silang itu dua kali lebih kuat. Evaluasi yang paling tepat adalah ...",
+   "o": [
+    [
+     "Diagram benar karena dua sumber selalu membuat garis bersilangan",
+     "Dua vektor medan digabung menjadi satu vektor resultan, bukan dua garis yang bersilangan."
+    ],
+    [
+     "Diagram salah karena garis medan listrik tidak boleh berpotongan",
+     ""
+    ],
+    [
+     "Diagram benar bila titik silangnya tepat berada di tengah kedua muatan",
+     "Di tengah muatan +q dan −q arah medannya tunggal menuju −q."
+    ],
+    [
+     "Diagram salah karena seharusnya tidak ada garis sama sekali di antara +q dan −q",
+     "Justru di antara muatan berlawanan tanda, garis medan rapat mengarah dari +q ke −q."
+    ]
+   ],
+   "a": "B",
+   "e": "Prinsip dasar garis medan: pada setiap titik hanya ada satu arah resultan sehingga garis tidak pernah berpotongan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Medan dua sumber",
+   "q": "Dua muatan sumber +q dan −q sama besar berjarak 2d. Bagaimana medan listrik tepat di tengah keduanya?",
+   "o": [
+    [
+     "Tidak nol, mengarah dari sumber positif ke sumber negatif",
+     ""
+    ],
+    [
+     "Nol karena muatan positif dan negatif saling menghapus",
+     "Keduanya justru menimbulkan panah medan yang searah menuju muatan negatif."
+    ],
+    [
+     "Mengarah dari sumber negatif ke sumber positif",
+     "Medan listrik keluar dari positif dan masuk ke negatif."
+    ],
+    [
+     "Sama besar seperti jika hanya ada satu muatan sumber",
+     "Karena searah, kedua medan dijumlahkan menjadi dua kali medan satu sumber."
+    ]
+   ],
+   "a": "A",
+   "e": "Panah medan dari +q menjauh menuju −q, dan panah dari −q masuk menuju −q; keduanya searah sehingga saling menguatkan."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Medan dua sumber",
+   "q": "Di titik P, medan dari sumber A sebesar 1.200 N/C ke kanan dan medan dari sumber B sebesar 500 N/C ke kanan. Berapa besar medan resultan di P (dalam N/C)?",
+   "a": {
+    "accepted": [
+     "1700",
+     "1.700",
+     "1700 N/C",
+     "1.700 N/C"
+    ],
+    "numeric": 1700,
+    "tolerance": 0.01
+   },
+   "e": "Karena searah: E = 1.200 + 500 = 1.700 N/C ke kanan."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Medan dua sumber",
+   "q": "Di titik T bekerja dua komponen medan tegak lurus: 300 N/C ke timur dan 400 N/C ke selatan. Berapa besar medan resultan di T?",
+   "o": [
+    [
+     "700 N/C",
+     "Kedua komponen dijumlahkan lurus tanpa aturan Pythagoras."
+    ],
+    [
+     "100 N/C",
+     "Kedua komponen dikurangkan seperti berlawanan arah."
+    ],
+    [
+     "350 N/C",
+     "Rata-rata kedua angka dipakai menggantikan akar jumlah kuadrat."
+    ],
+    [
+     "500 N/C",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E = √(300² + 400²) = √250.000 = 500 N/C."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Medan dua sumber",
+   "q": "Dua sumber segaris: A = +10 nC di x = 0 dan B = +10 nC di x = 40 cm. Titik P ada di x = 20 cm. Pilih semua pernyataan yang benar mengenai titik P.",
+   "o": [
+    [
+     "Medan listrik total di P adalah 0 N/C.",
+     ""
+    ],
+    [
+     "Butir debu bermuatan −1 nC yang diletakkan tepat di P tidak mengalami gaya listrik.",
+     ""
+    ],
+    [
+     "Potensial listrik di P bernilai 0 V karena medannya nol.",
+     "Potensial bersifat skalar; kedua muatan positif sama-sama menyumbang potensial positif."
+    ],
+    [
+     "Medan dari A dan B sama besar (2.250 N/C) dan berlawanan arah.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "E_A = 9×10⁹×10×10⁻⁹/0,2² = 2.250 N/C ke kanan, E_B sama besar ke kiri. Resultan E = 0, tetapi potensial tidak nol."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Medan dua sumber",
+   "q": "Sumber A = +9 nC berada 30 cm di kiri titik P, sedangkan sumber B = −16 nC berada 40 cm di bawah titik P. Berapa besar medan resultan di titik P?",
+   "o": [
+    [
+     "1.800 N/C",
+     "Kedua komponen 900 N/C dijumlahkan lurus seperti searah, padahal tegak lurus."
+    ],
+    [
+     "1.273 N/C",
+     ""
+    ],
+    [
+     "0 N/C",
+     "Kedua komponen dikurangkan tanpa menyadari bahwa arahnya mendatar dan tegak."
+    ],
+    [
+     "1.000 N/C",
+     "Nilai E_A dan E_B dikira 600 dan 800 N/C dengan jarak yang keliru."
+    ]
+   ],
+   "a": "B",
+   "e": "E_A = 9×10⁹×9×10⁻⁹/0,30² = 900 N/C ke kanan. E_B = 9×10⁹×16×10⁻⁹/0,40² = 900 N/C ke bawah. E = √(900² + 900²) = 900√2 ≈ 1.273 N/C."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Medan dua sumber",
+   "q": "Temanmu melihat hasil medan listrik nol di titik tengah antara dua muatan +30 nC dan +30 nC. Ia lalu menulis, \"Di tengah tidak ada pengaruh listrik sama sekali, jadi potensial listrik di situ juga nol.\" Nilailah pernyataan itu.",
+   "a": {
+    "model_answer": "Pernyataan tersebut keliru. Medan listrik memang nol karena dua vektor medan masing-masing menjauhi muatan positif sehingga sama besar dan berlawanan arah. Namun potensial listrik adalah besaran skalar yang tidak punya arah berlawanan; kedua muatan positif sama-sama menyumbang potensial positif di titik tengah sehingga potensial totalnya tidak nol. Fakta bahwa medan nol hanya berarti gaya pada muatan uji diam di titik itu nol, bukan berarti potensialnya nol.",
+    "rubric": [
+     "Menyatakan bahwa pernyataan teman keliru.",
+     "Menjelaskan mengapa medan listrik bernilai nol (penjumlahan vektor yang berlawanan).",
+     "Membedakan potensial listrik sebagai besaran skalar sehingga sumbangan dua muatan positif tidak saling menghapus.",
+     "Menyebut bahwa di titik tengah gaya pada muatan uji diam nol namun potensial tetap tidak nol."
+    ]
+   },
+   "e": "Medan nol (vektor) dan potensial nol (skalar) adalah dua pernyataan yang berbeda."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai atau merancang penyaring asap",
+   "q": "Di dalam model penyaring asap, butir abu diberi muatan negatif lalu melintas di antara dua keping. Jika keping kanan bermuatan positif dan keping kiri bermuatan negatif, ke mana abu bergerak dan mengapa? Sebutkan juga arah medan listriknya.",
+   "a": {
+    "model_answer": "Medan listrik di antara keping mengarah dari keping positif (kanan) ke keping negatif (kiri), yaitu ke kiri. Karena butir abu bermuatan negatif, gaya listrik yang dialaminya selalu berlawanan arah dengan medan listrik, sehingga abu terdorong ke kanan dan menempel pada keping pengumpul positif.",
+    "rubric": [
+     "Menentukan arah medan listrik dengan benar (dari positif/kanan ke negatif/kiri).",
+     "Mengaitkan muatan negatif abu dengan gaya berlawanan arah medan.",
+     "Menyimpulkan abu bergerak menuju keping kanan (positif).",
+     "Menghubungkan prinsip itu dengan cara kerja penangkapan abu pada penyaring asap."
+    ]
+   },
+   "e": "Arah gaya pada partikel bermuatan negatif selalu berlawanan dengan arah medan listrik."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C5",
+   "c": "Menilai atau merancang penyaring asap",
+   "q": "Tim sekolah mengevaluasi kotak model penyaring asap yang masih sering gagal menangkap debu halus. Pilih semua usulan perbaikan yang tepat secara fisika.",
+   "o": [
+    [
+     "Memperkecil jarak antar keping agar medan V/d lebih kuat tanpa menaikkan tegangan",
+     ""
+    ],
+    [
+     "Menaikkan tegangan jauh melampaui kuat tembus udara agar terjadi percikan terus-menerus",
+     "Percikan listrik di atas kuat tembus merusak alat dan tidak aman."
+    ],
+    [
+     "Memeriksa agar keping pengumpul berlawanan tanda dengan muatan butir debu",
+     ""
+    ],
+    [
+     "Memastikan kuat medan cukup besar namun tetap di bawah kuat tembus udara",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Penyaring yang efektif memaksimalkan gaya listrik F = qE dengan aman di bawah kuat tembus udara."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai atau merancang penyaring asap",
+   "q": "Rancang letak dan besar dua muatan sumber segaris A dan B supaya medan listrik di suatu titik P bernilai tepat nol. Pilih dua nilai muatan yang berbeda besar dan tentukan posisinya serta buktikan perhitungannya.",
+   "a": {
+    "model_answer": "Contoh rancangan: letakkan sumber A = +10 nC di x = 0 dan sumber B = +40 nC di x = 30 cm. Karena kedua muatan sejenis, titik dengan medan nol berada di antara keduanya. Misalkan titik P berjarak x dari A dan (30 − x) dari B. Syarat E_A = E_B: k(10 nC)/x² = k(40 nC)/(30 − x)² → 1/x² = 4/(30 − x)² → 2x = 30 − x → x = 10 cm. Bukti: E_A = 9,0×10⁹×10×10⁻⁹/0,10² = 9.000 N/C ke kanan; E_B = 9,0×10⁹×40×10⁻⁹/0,20² = 9.000 N/C ke kiri. Resultan di P = 9.000 − 9.000 = 0 N/C. (Setiap pasangan sejenis yang memenuhi perbandingan r_B/r_A = √(|q_B|/|q_A|) dan bukti berlawanan arah diterima.)",
+    "rubric": [
+     "Memilih dua sumber dengan tanda dan besar berbeda beserta posisinya.",
+     "Menempatkan titik P pada wilayah tempat kedua vektor medan saling berlawanan arah.",
+     "Menghitung perbandingan jarak memakai hukum kuadrat terbalik (r² sebanding |q|).",
+     "Membuktikan secara numerik bahwa E_A = E_B sehingga resultan di P nol."
+    ]
+   },
+   "e": "Kunci rancangan titik nol adalah kedua arah medan berlawanan dan besar kedua medan tepat sama."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Beda potensial dan medan keping",
+   "q": "Arah medan listrik selalu menunjuk dari daerah berpotensial tinggi ke daerah berpotensial lebih rendah.",
+   "a": "B",
+   "e": "Muatan uji positif terdorong turun dari potensial tinggi ke potensial rendah, sesuai arah medan listrik."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Beda potensial dan medan keping",
+   "q": "Rumus medan seragam E = V/d paling tepat dipakai pada bagian mana dari dua keping sejajar bermuatan?",
+   "o": [
+    [
+     "Tepat di luar sisi belakang keping positif",
+     "Di luar keping sejajar ideal, medan hampir saling meniadakan."
+    ],
+    [
+     "Di dekat sudut tepi keping yang jaraknya sangat lebar",
+     "Di tepi keping garis medan melengkung sehingga E = V/d kurang tepat."
+    ],
+    [
+     "Bagian tengah celah yang jauh dari tepi keping",
+     ""
+    ],
+    [
+     "Pada dua bola kecil yang saling terpisah sangat jauh",
+     "Dua bola kecil tidak membentuk medan seragam seperti keping sejajar."
+    ]
+   ],
+   "a": "C",
+   "e": "Pada keping lebar berjarak rapat, garis medan di tengah celah lurus dan sejajar sehingga E = V/d berlaku baik."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Beda potensial dan medan keping",
+   "q": "Dua keping sejajar terpisah 2,5 mm diberi beda potensial 10 V (model latihan). Berapa kuat medan listrik di tengah celahnya (dalam V/m)?",
+   "a": {
+    "accepted": [
+     "4000",
+     "4.000",
+     "4000 V/m",
+     "4.000 V/m"
+    ],
+    "numeric": 4000,
+    "tolerance": 0.01
+   },
+   "e": "d = 2,5 mm = 0,0025 m. E = 10 / 0,0025 = 4.000 V/m."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Beda potensial dan medan keping",
+   "q": "Kuat medan listrik seragam di antara dua keping berjarak 4,0 mm adalah 5.000 V/m (model latihan). Berapa beda potensial di antara kedua keping?",
+   "o": [
+    [
+     "20 V",
+     ""
+    ],
+    [
+     "20.000 V",
+     "Jarak 4,0 mm tidak diubah ke 0,004 m sehingga dikali 4."
+    ],
+    [
+     "2 V",
+     "Pengubahan milimeter ke meter meleset sepuluh kali (0,0004 m)."
+    ],
+    [
+     "1.250 V",
+     "Medan dibagi jarak (5.000/4), padahal V = E × d."
+    ]
+   ],
+   "a": "A",
+   "e": "V = E × d = 5.000 × 0,0040 = 20 V."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Beda potensial dan medan keping",
+   "q": "Dua keping sejajar berjarak 2,0 mm terhubung ke baterai 6,0 V (model latihan). Kemudian jaraknya dirapatkan menjadi 1,0 mm sementara baterai tetap terpasang. Pilih semua akibat yang benar.",
+   "o": [
+    [
+     "Kapasitansi kapasitor menjadi dua kali semula.",
+     ""
+    ],
+    [
+     "Kuat medan listrik turun menjadi separuh karena jarak diperkecil.",
+     "Pada V tetap, E = V/d membesar ketika d diperkecil."
+    ],
+    [
+     "Beda potensial kedua keping tetap 6,0 V.",
+     ""
+    ],
+    [
+     "Kuat medan listrik di celah naik dari 3.000 V/m menjadi 6.000 V/m.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "D"
+   ],
+   "e": "Baterai menjaga V tetap 6,0 V; memperkecil d separuh menggandakan medan E dan kapasitansi C."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Kapasitansi keping sejajar",
+   "q": "Agar kapasitansi suatu kapasitor keping sejajar bertambah besar tanpa mengganti penyekat, perubahan mana yang tepat?",
+   "o": [
+    [
+     "Perkecil luas keping dan perbesar jarak antar keping",
+     "Keduanya justru memperkecil nilai C = κε₀A/d."
+    ],
+    [
+     "Perbesar luas keping dan perbesar jarak dengan perbandingan sama",
+     "Bila A dan d dikalikan faktor sama, nilai A/d dan C tetap."
+    ],
+    [
+     "Naikkan tegangan baterai yang dihubungkan ke kapasitor",
+     "Kapasitansi C ditentukan geometri dan penyekat, bukan besar tegangan."
+    ],
+    [
+     "Perbesar luas keping dan perkecil jarak antar keping",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Karena C = κε₀A/d, memperbesar luas A dan memperkecil jarak d menaikkan kapasitansi."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Kapasitansi keping sejajar",
+   "q": "Kapasitor udara (κ = 1) memiliki luas keping 400 cm² dan jarak keping 1,0 mm. Hitung kapasitansinya dalam pikofarad (pF) memakai ε₀ = 8,85 × 10⁻¹² F/m.",
+   "a": {
+    "accepted": [
+     "354",
+     "354 pF"
+    ],
+    "numeric": 354,
+    "tolerance": 0.01
+   },
+   "e": "A = 0,04 m², d = 0,001 m. C = 8,85 × 10⁻¹² × 0,04 / 0,001 = 3,54 × 10⁻¹⁰ F = 354 pF."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Kapasitansi keping sejajar",
+   "q": "Kapasitor udara mula-mula 120 pF. Bila celahnya diisi penyekat dengan konstanta dielektrik 3,5 dan jaraknya diperkecil menjadi separuh, berapa kapasitansi barunya?",
+   "o": [
+    [
+     "420 pF",
+     "Hanya pengaruh dielektrik 3,5 yang dihitung; jarak separuh terlewat."
+    ],
+    [
+     "840 pF",
+     ""
+    ],
+    [
+     "210 pF",
+     "Jarak separuh dikira membagi dua kapasitansi (420/2)."
+    ],
+    [
+     "240 pF",
+     "Hanya jarak separuh yang dihitung; pengali dielektrik 3,5 terlewat."
+    ]
+   ],
+   "a": "B",
+   "e": "C baru = 120 × 3,5 × 2 = 840 pF."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Kapasitansi keping sejajar",
+   "q": "Tiga kapasitor identik masing-masing 100 µF tersedia di meja (model latihan). Dua di antaranya disusun paralel, dengan batas tegangan masing-masing 50 V. Apa spesifikasi susunan tersebut?",
+   "o": [
+    [
+     "200 µF dengan batas tegangan 50 V",
+     ""
+    ],
+    [
+     "50 µF dengan batas tegangan 100 V",
+     "Itu adalah spesifikasi susunan seri, bukan paralel."
+    ],
+    [
+     "200 µF dengan batas tegangan 100 V",
+     "Pada susunan paralel, kedua keping menerima tegangan sama sehingga batas tegangannya tetap 50 V."
+    ],
+    [
+     "50 µF dengan batas tegangan 50 V",
+     "Susunan paralel menjumlahkan kapasitansi menjadi 200 µF, bukan membagi dua."
+    ]
+   ],
+   "a": "A",
+   "e": "Paralel dua kapasitor identik: C total = 2 × 100 = 200 µF, tegangan tembus tetap 50 V."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Kapasitansi keping sejajar",
+   "q": "Sebuah kapasitor keping sejajar bermuatan dihubungkan ke baterai. Manakah pernyataan yang benar tentang faktor yang memengaruhi kapasitansi C?",
+   "o": [
+    [
+     "C berbanding terbalik dengan jarak pisah kedua keping.",
+     ""
+    ],
+    [
+     "C naik ketika bahan penyekat berkonstanta dielektrik lebih besar disisipkan.",
+     ""
+    ],
+    [
+     "C berubah otomatis ketika tegangan baterai digandakan.",
+     "Tegangan menggandakan muatan Q = CV, tetapi perbandingan Q/V yaitu C tetap."
+    ],
+    [
+     "C berbanding lurus dengan luas tumpang tindih kedua keping.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Kapasitansi hanya ditentukan ukuran keping, jarak celah, dan konstanta dielektrik bahan penyekat."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Penyekat dan kuat tembus",
+   "q": "Bahan penyekat dengan konstanta dielektrik terbesar selalu memiliki kuat tembus listrik yang paling besar pula.",
+   "a": "S",
+   "e": "Konstanta dielektrik dan kuat tembus adalah dua sifat berbeda; contohnya Kaca Pyrex (κ = 5,6) punya kuat tembus lebih rendah daripada Teflon (κ = 2,1)."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Penyekat dan kuat tembus",
+   "q": "Bahan penyekat kertas (model latihan) memiliki kuat tembus 16 kV/mm. Jika tebal lapisannya 0,25 mm, berapa tegangan tembusnya (dalam kV)?",
+   "a": {
+    "accepted": [
+     "4",
+     "4,0",
+     "4 kV",
+     "4,0 kV"
+    ],
+    "numeric": 4,
+    "tolerance": 0.01
+   },
+   "e": "V tembus = kuat tembus × tebal = 16 × 0,25 = 4,0 kV."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penyekat dan kuat tembus",
+   "q": "Keping sejajar diisi udara (kuat tembus 3 kV/mm). Agar mampu menahan tegangan tembus 6 kV (model latihan), berapa jarak minimum antar kepingnya?",
+   "o": [
+    [
+     "0,5 mm",
+     "Kuat tembus dibagi tegangan (3/6), rumusnya terbalik."
+    ],
+    [
+     "18 mm",
+     "Kuat tembus dikalikan tegangan (3 × 6), bukan dibagi."
+    ],
+    [
+     "2,0 mm",
+     ""
+    ],
+    [
+     "1,0 mm",
+     "Pada 1,0 mm tegangan tembus udara hanya 3 kV, belum mencapai 6 kV."
+    ]
+   ],
+   "a": "C",
+   "e": "d = V / E_s = 6 kV / (3 kV/mm) = 2,0 mm."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Penyekat dan kuat tembus",
+   "q": "Dua kapasitor identik yang disusun seri menghasilkan kapasitansi separuh, namun tegangan tembus totalnya menjadi dua kali lipat.",
+   "a": "B",
+   "e": "Pada susunan seri dua kapasitor identik, tegangan terbagi rata sehingga total tegangan tembusnya 2×, sementara 1/C_tot = 1/C + 1/C memberi C_tot = C/2."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C5",
+   "c": "Penyekat dan kuat tembus",
+   "q": "Perancang meninjau tabel latihan: bahan M (κ = 3,7; kuat tembus 16 kV/mm) dan bahan N (κ = 2,1; kuat tembus 60 kV/mm). Pilih semua keputusan desain yang benar untuk ketebalan celah 0,1 mm.",
+   "o": [
+    [
+     "Karena κ bahan M lebih besar, bahan M pasti aman dipakai pada tegangan 5 kV.",
+     "Pada 0,1 mm bahan M sudah tembus di 1,6 kV, jauh di bawah 5 kV."
+    ],
+    [
+     "Untuk tegangan kerja 2,0 kV, bahan N aman sedangkan bahan M akan tembus.",
+     ""
+    ],
+    [
+     "Pada ukuran keping dan jarak sama, kapasitor bahan M memiliki kapasitansi lebih besar daripada N.",
+     ""
+    ],
+    [
+     "Pada celah 0,1 mm, tegangan tembus bahan M adalah 1,6 kV dan bahan N adalah 6,0 kV.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "C",
+    "D"
+   ],
+   "e": "Kapasitansi ditentukan κ, sedangkan batas aman ditentukan kuat tembus × tebal celah."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Data kapasitor dan energi",
+   "q": "Jika tegangan pada sebuah kapasitor tetap digandakan menjadi dua kali semula, bagaimana energi listrik yang tersimpan di dalamnya?",
+   "o": [
+    [
+     "Menjadi dua kali semula",
+     "Energi sebanding dengan kuadrat tegangan (½CV²), bukan linear terhadap V."
+    ],
+    [
+     "Menjadi empat kali semula",
+     ""
+    ],
+    [
+     "Tetap sama karena kapasitansinya tidak berubah",
+     "Muatan dan energi ikut naik saat tegangan dinaikkan."
+    ],
+    [
+     "Menjadi setengah dari semula",
+     "Menaikkan tegangan justru memperbesar energi tersimpan."
+    ]
+   ],
+   "a": "B",
+   "e": "Karena energi = ½CV², menggandakan V membuat V² menjadi 4 kali sehingga energi naik empat kali."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Data kapasitor dan energi",
+   "q": "Kapasitor 200 µF (model latihan) terisi hingga tegangan 10 V. Berapa muatan yang tersimpan dalam milicoulomb (mC)?",
+   "a": {
+    "accepted": [
+     "2",
+     "2,0",
+     "2 mC",
+     "2,0 mC"
+    ],
+    "numeric": 2,
+    "tolerance": 0.01
+   },
+   "e": "Q = C × V = 200 × 10⁻⁶ × 10 = 2,0 × 10⁻³ C = 2,0 mC."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Data kapasitor dan energi",
+   "q": "Kapasitor 40 µF (model latihan) menyimpan energi sebesar 8,0 mJ. Berapa beda potensial di antara kedua kepingnya?",
+   "o": [
+    [
+     "400 V",
+     "Lupa mengambil akar kuadrat dari V² = 400."
+    ],
+    [
+     "10 V",
+     "Faktor setengah pada rumus energi terlewat sehingga V² = 200 (mendekati 14 V) atau dibagi dua lagi."
+    ],
+    [
+     "200 V",
+     "Faktor ½ dan akar kuadrat keliru sehingga hasil V²/2."
+    ],
+    [
+     "20 V",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "E = ½CV² → V² = 2E / C = 2 × 0,0080 / (40 × 10⁻⁶) = 400 → V = 20 V."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Data kapasitor dan energi",
+   "q": "Tabel uji kapasitor (model latihan): (V = 4 V → Q = 160 µC), (V = 8 V → Q = 320 µC), (V = 12 V → Q = 480 µC). Pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Saat tegangan naik dari 4 V ke 12 V (3×), energi tersimpan naik menjadi 9 kali.",
+     ""
+    ],
+    [
+     "Kapasitansi kapasitor bernilai tetap 40 µF.",
+     ""
+    ],
+    [
+     "Energi tersimpan pada tegangan 8 V adalah 1,28 mJ.",
+     ""
+    ],
+    [
+     "Energi pada tegangan 12 V sama dengan Q × V = 5,76 mJ.",
+     "Rumus energi memakai faktor setengah: ½ × Q × V = 2,88 mJ."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "C"
+   ],
+   "e": "C = 160/4 = 40 µF. Pada 8 V: ½ × 40×10⁻⁶ × 64 = 1,28 mJ. Karena E ∝ V², naik 3× berarti 9× energi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Data kapasitor dan energi",
+   "q": "Dua kapasitor sama besar 30 µF (model latihan) sama-sama dihubungkan ke sumber 20 V: susunan pertama paralel, susunan kedua seri. Berapa perbandingan energi paralel terhadap seri?",
+   "o": [
+    [
+     "4 banding 1",
+     ""
+    ],
+    [
+     "2 banding 1",
+     "Kapasitansi paralel 60 µF berbanding seri 15 µF, rasionya 4 bukan 2."
+    ],
+    [
+     "1 banding 4",
+     "Perbandingan energi terbalik antara seri dan paralel."
+    ],
+    [
+     "1 banding 1",
+     "Energi bergantung pada kapasitansi total susunan saat tegangan sama."
+    ]
+   ],
+   "a": "A",
+   "e": "C paralel = 60 µF, C seri = 15 µF. Pada V sama, rasio energi = C paralel / C seri = 60 / 15 = 4 : 1."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Data kapasitor dan energi",
+   "q": "Seorang siswa membutuhkan energi minimal 1,8 mJ dari tegangan kerja 12 V (model latihan). Pilihan stok kapasitor: 10 µF, 20 µF, 30 µF, atau 15 µF. Pilihan terkecil mana yang memenuhi?",
+   "o": [
+    [
+     "20 µF",
+     "Energi hanya ½ × 20 µF × 12² = 1,44 mJ, masih kurang dari 1,8 mJ."
+    ],
+    [
+     "15 µF",
+     "Energi hanya ½ × 15 µF × 12² = 1,08 mJ, masih di bawah target."
+    ],
+    [
+     "30 µF",
+     ""
+    ],
+    [
+     "10 µF",
+     "Energi hanya ½ × 10 µF × 12² = 0,72 mJ, jauh di bawah target."
+    ]
+   ],
+   "a": "C",
+   "e": "C min = 2E / V² = 2 × 0,0018 / 144 = 25 µF. Jadi pilihan terkecil di atas 25 µF adalah 30 µF (memberi 2,16 mJ)."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Menilai klaim atau merancang kapasitor",
+   "q": "Seorang siswa ingin menyusun dua kapasitor 100 µF berbatas tegangan 100 V agar bisa dipakai pada tegangan kerja 180 V (model latihan). Haruskah ia memilih seri atau paralel? Jelaskan alasannya.",
+   "a": {
+    "model_answer": "Ia harus memilih susunan seri. Pada susunan seri dua kapasitor identik, tegangan 180 V terbagi rata menjadi 90 V pada tiap kapasitor sehingga masih di bawah batas 100 V (batas total 200 V), walau kapasitansi total turun menjadi 50 µF. Jika disusun paralel, kedua kapasitor langsung menerima 180 V masing-masing, melampaui batas 100 V sehingga penyekatnya dapat rusak atau tembus.",
+    "rubric": [
+     "Memilih susunan seri.",
+     "Menyebut bahwa tegangan terbagi rata (90 V tiap kapasitor, batas total 200 V).",
+     "Menyebut konsekuensi kapasitansi total seri turun menjadi 50 µF.",
+     "Menolak susunan paralel karena kedua kapasitor akan melampaui batas tegangan 100 V."
+    ]
+   },
+   "e": "Untuk menaikkan batas tegangan kerja kapasitor identik, susunan seri adalah pilihan yang aman."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Menilai klaim atau merancang kapasitor",
+   "q": "Lampu kilat kamera memakai kapasitor 120 µF pada 300 V. Temanmu ingin menggantinya dengan kapasitor 480 µF yang bertuliskan 150 V. Katanya energinya menjadi empat kali karena kapasitansinya empat kali. Nilailah.",
+   "a": {
+    "model_answer": "Energi semula ½ × 120 × 10⁻⁶ × 300² = 5,4 J. Pada batasnya, kapasitor baru menyimpan ½ × 480 × 10⁻⁶ × 150² = 5,4 J, jadi sama saja, karena tegangan masuk lewat kuadratnya. Bila tetap dipasang pada 300 V, tegangannya dua kali batas dan penyekatnya bisa rusak. Klaim itu keliru dan penggantinya tidak boleh dipasang.",
+    "rubric": [
+     "Menghitung energi semula 5,4 J.",
+     "Menghitung energi kapasitor baru pada 150 V dan menyimpulkan nilainya sama.",
+     "Menjelaskan bahwa energi bergantung pada kuadrat tegangan.",
+     "Menolak pemasangan pada 300 V dengan alasan batas tegangan."
+    ]
+   },
+   "e": "Menilai klaim penggantian kapasitor wajib menghitung energi pada tegangan batas dan memeriksa keamanan tegangannya."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Menilai klaim atau merancang kapasitor",
+   "q": "Rancang di atas kertas (model latihan, bukan untuk dirakit) sebuah kapasitor pelat dari bahan Teflon (κ = 2,1; kuat tembus 60 kV/mm) untuk tegangan kerja 1,0 kV dengan batas tegangan tembus minimal 3,0 kV dan kapasitansi minimal 1,5 nF. Tentukan jarak keping d dan luas keping A yang memenuhi.",
+   "a": {
+    "model_answer": "Syarat tegangan tembus: d min = 3,0 kV / (60 kV/mm) = 0,05 mm. Pilih jarak d = 0,1 mm agar memiliki cadangan besar (V tembus = 60 × 0,1 = 6,0 kV ≥ 3,0 kV). Syarat kapasitansi: A min = C × d / (κ × ε₀) = 1,5×10⁻⁹ × 0,0001 / (2,1 × 8,85×10⁻¹²) ≈ 0,00807 m² ≈ 80,7 cm². Jadi pilih luas A = 100 cm² (0,01 m²). Bukti: C = 2,1 × 8,85×10⁻¹² × 0,01 / 0,0001 = 1,8585 nF ≈ 1,86 nF ≥ 1,5 nF, dan V tembus 6,0 kV ≥ 3,0 kV. (Alternatif lain seperti d = 0,05 mm dan A ≥ 40,4 cm² yang terbukti benar juga diterima.)",
+    "rubric": [
+     "Menentukan jarak keping minimum dari batas tegangan tembus 3,0 kV / 60 kV/mm = 0,05 mm.",
+     "Memilih nilai jarak keping d ≥ 0,05 mm dan membuktikan V tembus ≥ 3,0 kV.",
+     "Menghitung luas keping A dari rumus C = κε₀A/d untuk C ≥ 1,5 nF.",
+     "Membuktikan hasil akhir memenuhi syarat kapasitansi sekaligus batas tegangan tembus."
+    ]
+   },
+   "e": "Rancangan kapasitor harus memenuhi dua batas secara bersamaan: kapasitansi dan tegangan tembus."
+  }
+ ]
+}

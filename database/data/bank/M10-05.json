@@ -159,7 +159,7 @@
           "Tidak cocok untuk kategori buku."
         ],
         [
-          "Diagram batang berlabel kategori dan frekuensi",
+          "Diagram batang per kategori",
           ""
         ],
         [
@@ -232,7 +232,7 @@
       "e": "Jumlah baris 28, ada selisih 2.",
       "o": [
         [
-          "Periksa dua data yang belum tercatat atau total laporan",
+          "Periksa data dan total laporan",
           ""
         ],
         [
@@ -376,11 +376,11 @@
       "e": "Gunakan jenis grafik sesuai struktur data.",
       "o": [
         [
-          "Garis waktu untuk hobi acak",
+          "Diagram garis untuk data hobi siswa",
           "Hobi tidak punya waktu berurutan."
         ],
         [
-          "Histogram untuk label warna",
+          "Histogram untuk data warna favorit",
           "Warna bukan interval numerik."
         ],
         [
@@ -1148,7 +1148,7 @@
           "IQR tidak menentukan mean."
         ],
         [
-          "Separuh tengah A lebih rapat menurut IQR",
+          "Separuh tengah A lebih rapat",
           ""
         ]
       ]

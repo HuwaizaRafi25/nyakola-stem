@@ -1,0 +1,1610 @@
+{
+  "module": "S11-02",
+  "items": [
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-hitung",
+      "q": "Gaya 18 N bekerja tegak lurus pada tuas 0,60 m dari sumbu. Besaran mana yang dihasilkan?",
+      "o": [
+        [
+          "Momen gaya 10,8 N·m",
+          ""
+        ],
+        [
+          "Momen gaya 30 N·m",
+          "Ini membagi gaya dengan jarak, padahal momen gaya adalah hasil kali keduanya."
+        ],
+        [
+          "Momen gaya 1,08 N·m",
+          "Letak koma bergeser satu angka saat mengalikan 18 dengan 0,60."
+        ],
+        [
+          "Momen gaya 18 N·m",
+          "Jarak 0,60 m dari sumbu belum ikut dikalikan."
+        ]
+      ],
+      "a": "A",
+      "e": "Tegak lurus berarti sin θ = 1, sehingga τ = 0,60 × 18 = 10,8 N·m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-hitung",
+      "q": "Sebuah gaya 45 N bekerja 0,40 m dari sumbu dengan sudut 30° terhadap batang. Berapa momen gayanya dalam N·m?",
+      "a": {
+        "accepted": [
+          "9",
+          "9 N·m",
+          "9,0"
+        ],
+        "numeric": 9,
+        "tolerance": 0.02
+      },
+      "e": "Komponen tegak lurus 45 × 0,5 = 22,5 N, lalu τ = 22,5 × 0,40 = 9 N·m."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-hitung",
+      "q": "Sebuah gaya menghasilkan momen 36 N·m bila tegak lurus di ujung gagang 0,45 m. Berapa besar gayanya?",
+      "o": [
+        [
+          "16,2 N",
+          "Momen dikalikan jarak, padahal jarak seharusnya membagi momen."
+        ],
+        [
+          "36 N",
+          "Momen gaya dan gaya berbeda satuan, sehingga angkanya tidak bisa disamakan."
+        ],
+        [
+          "80 N",
+          ""
+        ],
+        [
+          "8 N",
+          "Pembagian 36 dengan 0,45 menghasilkan puluhan, bukan satuan."
+        ]
+      ],
+      "a": "C",
+      "e": "F = τ/(r sin θ) = 36/0,45 = 80 N."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C3",
+      "c": "T1-hitung",
+      "q": "Pilih semua gaya tegak lurus yang menghasilkan momen 12 N·m terhadap sumbu.",
+      "o": [
+        [
+          "40 N pada jarak 0,30 m",
+          ""
+        ],
+        [
+          "24 N pada jarak 0,50 m",
+          ""
+        ],
+        [
+          "12 N pada jarak 1,20 m",
+          "Hasil kalinya 14,4 N·m, melebihi momen yang diminta."
+        ],
+        [
+          "60 N pada jarak 0,25 m",
+          "Hasil kalinya 60 × 0,25 = 15 N·m, melebihi momen yang diminta; yang dihitung hasil kalinya, bukan besar gayanya saja."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tiap pasangan dikalikan: 40 × 0,30 = 12 dan 24 × 0,50 = 12, sedangkan dua pasangan lain memberi angka berbeda."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-hitung",
+      "q": "Dua siswa memutar baut yang sama. Ani menarik 30 N tegak lurus di 0,20 m, Budi menarik 40 N di 0,25 m dengan sudut 30°. Siapa memberi momen lebih besar?",
+      "o": [
+        [
+          "Budi, karena gayanya lebih besar dan jaraknya lebih jauh",
+          "Sudut 30° memotong separuh momen Budi, sehingga kedua keunggulannya tidak cukup."
+        ],
+        [
+          "Ani, karena 6 N·m lebih besar daripada 5 N·m",
+          ""
+        ],
+        [
+          "Sama besar, karena Budi mengimbangi sudut dengan jarak",
+          "Momen Budi 0,25 × 40 × 0,5 = 5 N·m, tidak sama dengan momen Ani."
+        ],
+        [
+          "Ani, karena ia lebih dekat ke sumbu",
+          "Jarak yang lebih dekat justru memperkecil momen; keunggulan Ani datang dari arah tarikan."
+        ]
+      ],
+      "a": "B",
+      "e": "Momen Ani 0,20 × 30 = 6 N·m, sedangkan momen Budi 0,25 × 40 × 0,5 = 5 N·m."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-lengan",
+      "q": "Lengan gaya adalah jarak tegak lurus dari sumbu putar ke garis kerja gaya.",
+      "a": "B",
+      "e": "Definisi ini benar karena hanya jarak tegak lurus itu yang membuat momen sama dengan gaya dikali lengan."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T1-lengan",
+      "q": "Gaya besar yang garis kerjanya melewati sumbu tetap memberi momen gaya besar.",
+      "a": "S",
+      "e": "Lengan gayanya nol, sehingga momennya nol berapa pun besar gayanya."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-lengan",
+      "q": "Gaya 25 N bekerja di ujung batang 0,80 m dari sumbu dan membentuk sudut 37° terhadap batang (sin 37° = 0,6). Berapa panjang lengan gayanya dalam meter?",
+      "a": {
+        "accepted": [
+          "0,48",
+          "0,48 m",
+          "0.48"
+        ],
+        "numeric": 0.48,
+        "tolerance": 0.02
+      },
+      "e": "Lengan gaya = r sin θ = 0,80 × 0,6 = 0,48 m, karena yang dihitung jarak tegak lurus ke garis kerja."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-lengan",
+      "q": "Ujung sebuah tiang berengsel ditarik dengan tali. Besar gayanya tetap, tetapi sudut tali terhadap tiang terus diperkecil sampai tali hampir sejajar tiang dan mengarah ke sumbu. Bagaimana momen gayanya?",
+      "o": [
+        [
+          "Membesar karena gaya lebih searah tiang",
+          "Komponen sejajar tiang menuju sumbu tidak memutar sama sekali."
+        ],
+        [
+          "Tetap karena gaya dan titik tariknya tidak berubah",
+          "Titik dan besar gaya tetap, tetapi sudutnya ikut menentukan lengan gaya."
+        ],
+        [
+          "Mengecil mendekati nol karena lengan gayanya memendek",
+          ""
+        ],
+        [
+          "Mengecil karena gaya pada tali ikut berkurang",
+          "Soal menyatakan gaya tarik tidak diubah, sehingga penyebabnya ada pada sudut."
+        ]
+      ],
+      "a": "C",
+      "e": "Lengan gaya r sin θ menuju nol saat θ mendekati nol, sehingga momennya mengecil walau gaya tetap."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-resultan",
+      "q": "Sebuah piringan mendapat momen +14 N·m, −9 N·m, dan −2 N·m. Berapa momen resultannya?",
+      "o": [
+        [
+          "+3 N·m, berlawanan arah jarum jam",
+          ""
+        ],
+        [
+          "+25 N·m, berlawanan arah jarum jam",
+          "Ketiga besarnya dijumlahkan tanpa memperhatikan tanda searah jarum jam."
+        ],
+        [
+          "−3 N·m, searah jarum jam",
+          "Tanda hasil tertukar; bagian positif lebih besar daripada gabungan bagian negatif."
+        ],
+        [
+          "+7 N·m, berlawanan arah jarum jam",
+          "Momen −2 N·m dianggap positif sehingga 14 − 9 + 2 yang dihitung."
+        ]
+      ],
+      "a": "A",
+      "e": "Jumlahnya 14 − 9 − 2 = 3 N·m dan tandanya positif, yaitu berlawanan arah jarum jam."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-resultan",
+      "q": "Pada roda bersumbu, 50 N bekerja 0,10 m berlawanan arah jarum jam dan 20 N bekerja 0,40 m searah jarum jam, keduanya tegak lurus jari-jari. Berapa momen resultan dalam N·m? (positif untuk berlawanan jarum jam)",
+      "a": {
+        "accepted": [
+          "-3",
+          "−3",
+          "-3 N·m",
+          "−3 N·m"
+        ],
+        "numeric": -3,
+        "tolerance": 0.02
+      },
+      "e": "Momen +0,10 × 50 = 5 N·m dan −0,40 × 20 = 8 N·m, sehingga resultannya −3 N·m."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-resultan",
+      "q": "Sebuah batang bersumbu diam. Gaya apa saja yang tidak menambah momen gaya terhadap sumbu?",
+      "o": [
+        [
+          "Gaya yang dikerjakan tepat di titik sumbu",
+          ""
+        ],
+        [
+          "Gaya yang garis kerjanya mengarah ke sumbu",
+          ""
+        ],
+        [
+          "Gaya yang tegak lurus di ujung batang",
+          "Inilah pengaturan dengan momen terbesar karena jarak dan sudutnya paling besar."
+        ],
+        [
+          "Gaya yang miring di tengah batang",
+          "Gaya miring masih punya komponen tegak lurus batang, sehingga tetap memutar."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Momen nol bila lengan gaya nol, yaitu gaya di sumbu atau garis kerjanya melewati sumbu."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-resultan",
+      "q": "Sebuah roda diam diberi dua gaya tegak lurus jari-jari yang momennya sama besar tetapi berlawanan arah. Apa yang pasti benar?",
+      "o": [
+        [
+          "Kedua gaya pasti sama besar",
+          "Momen sama bisa berasal dari gaya berbeda pada jarak berbeda."
+        ],
+        [
+          "Roda berputar ke arah gaya yang lebih besar",
+          "Arah putar ditentukan momen, bukan besar gaya, dan momennya sama."
+        ],
+        [
+          "Sumbu tidak memberi gaya apa pun pada roda",
+          "Sumbu bisa tetap menahan gaya walau gaya itu tidak memberi momen."
+        ],
+        [
+          "Momen resultan nol sehingga roda tetap diam",
+          ""
+        ]
+      ],
+      "a": "D",
+      "e": "Στ = 0 membuat percepatan sudut nol, sehingga roda yang semula diam tetap diam."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T1-seimbang",
+      "q": "Papan seragam bertumpu tepat di tengah dan tidak ada beban lain. Berapa momen beratnya terhadap tumpuan?",
+      "o": [
+        [
+          "Sebesar berat papan dikali setengah panjangnya",
+          "Lengan gaya diukur dari tumpuan ke titik berat, bukan ke ujung papan."
+        ],
+        [
+          "Nol, karena titik berat tepat di tumpuan",
+          ""
+        ],
+        [
+          "Sebesar berat papan dikali seluruh panjangnya",
+          "Berat bekerja di satu titik, yaitu tengah papan, bukan tersebar sepanjang lengan."
+        ],
+        [
+          "Tidak bisa dihitung tanpa massa papan",
+          "Berapa pun massanya, lengan gayanya nol sehingga momennya nol."
+        ]
+      ],
+      "a": "B",
+      "e": "Berat bekerja di tengah, tepat di tumpuan, sehingga lengan gayanya nol."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T1-seimbang",
+      "q": "Jungkat-jungkit seimbang: beban 60 N diletakkan 0,70 m dari tumpuan di kiri. Beban 35 N diletakkan di kanan. Di mana letaknya?",
+      "o": [
+        [
+          "0,41 m dari tumpuan",
+          "Ini membalik perbandingan, seolah beban ringan harus lebih dekat."
+        ],
+        [
+          "0,70 m dari tumpuan",
+          "Jarak sama hanya cukup bila kedua berat sama."
+        ],
+        [
+          "1,2 m dari tumpuan",
+          ""
+        ],
+        [
+          "25 m dari tumpuan",
+          "Selisih berat bukan jarak; yang disamakan adalah momennya."
+        ]
+      ],
+      "a": "C",
+      "e": "Syarat seimbang 35 × x = 60 × 0,70, sehingga x = 42/35 = 1,2 m."
+    },
+    {
+      "t": 0,
+      "y": "short",
+      "l": "C3",
+      "c": "T1-seimbang",
+      "q": "Balok seragam 12 kg sepanjang 3,0 m ditopang tumpuan 1,0 m dari ujung kiri. Berapa momen berat balok terhadap tumpuan dalam N·m? (g = 10 m/s²)",
+      "a": {
+        "accepted": [
+          "60",
+          "60 N·m"
+        ],
+        "numeric": 60,
+        "tolerance": 0.02
+      },
+      "e": "Titik berat ada 1,5 m dari ujung kiri, yaitu 0,50 m dari tumpuan, sehingga 120 × 0,50 = 60 N·m."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C4",
+      "c": "T1-seimbang",
+      "q": "Palang berengsel dipasangi beban di ujung dan diam. Pilih semua pernyataan yang pasti benar.",
+      "o": [
+        [
+          "Momen resultan terhadap engsel nol",
+          ""
+        ],
+        [
+          "Resultan gaya pada palang nol",
+          ""
+        ],
+        [
+          "Engsel tidak memberi gaya karena momennya nol",
+          "Momen engsel nol karena lengannya nol, tetapi gayanya tetap menahan berat."
+        ],
+        [
+          "Tidak ada gaya apa pun yang bekerja pada palang",
+          "Diam berarti gaya saling meniadakan, bukan tidak ada gaya."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Benda diam sepenuhnya memerlukan Στ = 0 dan ΣF = 0 sekaligus."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T1-seimbang",
+      "q": "Pada papan seimbang, seorang anak pindah makin dekat ke tumpuan, sedangkan anak di seberang diam. Apa yang terjadi?",
+      "o": [
+        [
+          "Sisi anak yang diam turun karena momennya sekarang lebih besar",
+          ""
+        ],
+        [
+          "Papan tetap seimbang karena berat kedua anak tidak berubah",
+          "Keseimbangan bergantung pada momen, sehingga jarak yang berubah ikut berpengaruh."
+        ],
+        [
+          "Sisi anak yang pindah turun karena ia dekat tumpuan",
+          "Lengan gaya pendek mengurangi momennya, sehingga sisinya naik."
+        ],
+        [
+          "Papan berputar lalu kembali seimbang sendiri",
+          "Tidak ada gaya baru yang memulihkan momen yang sudah tidak sama."
+        ]
+      ],
+      "a": "A",
+      "e": "Memendekkan jarak mengecilkan momen di sisi itu, sehingga sisi lawan lebih kuat memutar papan."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-seimbang",
+      "q": "Di posyandu, petugas menimbang bayi dengan timbangan batang: bayi di keranjang 0,20 m dari tumpuan, anak timbangan 2 kg digeser di sisi lain. Ia berkata bayi 8 kg seimbang bila anak timbangan berjarak 0,80 m, asalkan batang dan keranjang tanpa berat. Nilailah klaimnya dan jelaskan apa yang berubah bila batang punya berat dengan titik berat di tumpuan.",
+      "a": {
+        "model_answer": "Momen bayi 80 × 0,20 = 16 N·m. Anak timbangan 20 N harus memberi 16 N·m, sehingga jaraknya 16/20 = 0,80 m, jadi klaimnya benar. Bila batang punya berat tetapi titik beratnya di tumpuan, momen beratnya nol sehingga hasilnya tetap 0,80 m.",
+        "rubric": [
+          "Menghitung momen bayi 16 N·m terhadap tumpuan",
+          "Menyamakannya dengan momen anak timbangan 20 N dan memperoleh 0,80 m",
+          "Menjelaskan bahwa berat batang di tumpuan punya lengan gaya nol",
+          "Menyatakan klaim petugas benar dan hasil tidak berubah"
+        ]
+      },
+      "e": "Seimbang berarti momen kedua sisi sama. Berat yang bekerja tepat di tumpuan tidak punya lengan gaya, sehingga tidak mengubah jarak."
+    },
+    {
+      "t": 0,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T1-beda",
+      "q": "Satuan momen gaya adalah ...",
+      "o": [
+        [
+          "N",
+          "Newton adalah satuan gaya, sedangkan momen gaya memasukkan jarak."
+        ],
+        [
+          "N·m",
+          ""
+        ],
+        [
+          "N/m",
+          "Satuan ini menyatakan gaya per panjang, bukan gaya dikali jarak."
+        ],
+        [
+          "kg·m/s",
+          "Ini satuan momentum linear, besaran yang menyangkut gerak benda."
+        ]
+      ],
+      "a": "B",
+      "e": "Momen gaya adalah gaya dikali jarak tegak lurus, sehingga satuannya newton meter."
+    },
+    {
+      "t": 0,
+      "y": "truefalse",
+      "l": "C4",
+      "c": "T1-beda",
+      "q": "Jika gaya pada pintu diperbesar dua kali dan jaraknya dari engsel diperkecil menjadi setengahnya, momen gayanya tidak berubah.",
+      "a": "B",
+      "e": "Momen sebanding dengan hasil kali gaya dan jarak, sehingga faktor 2 dan ½ saling meniadakan."
+    },
+    {
+      "t": 0,
+      "y": "multi",
+      "l": "C5",
+      "c": "T1-beda",
+      "q": "Seorang siswa menyimpulkan bahwa dua kunci yang ditarik dengan gaya sama pasti memberi momen sama. Pilih semua data yang membantah kesimpulan itu secara adil.",
+      "o": [
+        [
+          "Dua kunci ditarik 40 N tegak lurus pada 0,15 m dan 0,30 m memberi 6 N·m dan 12 N·m",
+          ""
+        ],
+        [
+          "Gaya 40 N pada 0,20 m memberi 8 N·m saat tegak lurus dan 4 N·m saat bersudut 30°",
+          ""
+        ],
+        [
+          "Satu kunci ditarik 40 N lalu 80 N pada 0,20 m memberi 8 N·m dan 16 N·m",
+          "Data ini mengubah besar gaya, padahal klaim menyangkut gaya yang sama."
+        ],
+        [
+          "Dua kunci berbeda warna pada 0,20 m memberi 8 N·m keduanya",
+          "Jarak, gaya, dan sudutnya sama, sehingga data ini tidak membantah apa pun."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Bantahan yang adil menjaga gaya tetap dan mengubah jarak atau sudut, karena kedua hal itulah yang mengubah momen."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C5",
+      "c": "T1-rancang",
+      "q": "Pengurus OSIS memasang papan nama 3 kg pada ujung batang mendatar 0,80 m yang berengsel di dinding. Massa batang diabaikan. Tali penahan terpasang di ujung batang. Usulan A: tali bersudut 30° terhadap batang. Usulan B: 53° (sin 53° ≈ 0,80). Tali aman sampai 50 N. Nilailah kedua usulan. (g = 10 m/s²)",
+      "a": {
+        "model_answer": "Momen papan nama 30 × 0,80 = 24 N·m. Tali harus memenuhi 0,80 × T × sin θ = 24, sehingga T = 30/sin θ. Usulan A butuh 60 N dan melebihi batas, sedangkan B butuh sekitar 37,5 N dan aman. Pilih B, karena sudut kecil membuat lengan gaya tali pendek.",
+        "rubric": [
+          "Menyamakan momen tali dengan momen papan nama terhadap engsel",
+          "Memperoleh 60 N untuk A dan sekitar 37,5 N untuk B",
+          "Menjelaskan bahwa sudut lebih kecil membuat lengan gaya tali lebih pendek",
+          "Memilih B dengan membandingkan kedua tegangan terhadap batas 50 N"
+        ]
+      },
+      "e": "Momen yang harus ditahan sama untuk kedua usulan, sehingga tegangan hanya bergantung pada lengan gaya r sin θ."
+    },
+    {
+      "t": 0,
+      "y": "essay",
+      "l": "C6",
+      "c": "T1-rancang",
+      "q": "Rancang cara membuka tutup toples besar yang macet untuk orang dengan tenaga terbatas (gaya maksimum 30 N) bila tutupnya perlu 4,5 N·m. Jelaskan alat yang kamu usulkan, ukuran minimalnya, dan satu batasan rancanganmu.",
+      "a": {
+        "model_answer": "Gunakan pegangan panjang yang menjepit tutup, sehingga gaya diberikan jauh dari sumbu. Dengan gaya 30 N tegak lurus, jarak minimal r = 4,5/30 = 0,15 m. Batasan: pegangan terlalu panjang sulit dipakai di meja sempit dan bisa merusak tutup bila momennya berlebih.",
+        "rubric": [
+          "Mengusulkan pegangan yang memperbesar jarak gaya dari sumbu tutup",
+          "Menghitung jarak minimal 0,15 m dari momen dibagi gaya",
+          "Menyebut arah dorong tegak lurus terhadap pegangan",
+          "Menyebut satu batasan nyata dan akibatnya bagi pengguna"
+        ]
+      },
+      "e": "Untuk momen tertentu, gaya kecil hanya cukup bila lengan gaya panjang, karena τ = r F sin θ."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T2-radian",
+      "q": "Satu putaran penuh sama dengan berapa radian?",
+      "o": [
+        [
+          "π rad",
+          "Ini sudut setengah lingkaran, yaitu setengah putaran."
+        ],
+        [
+          "360 rad",
+          "Angka 360 adalah derajat satu putaran, bukan radian."
+        ],
+        [
+          "1 rad",
+          "Satu radian hanya sudut dengan busur sepanjang jari-jari."
+        ],
+        [
+          "2π rad",
+          ""
+        ]
+      ],
+      "a": "D",
+      "e": "Keliling 2πr dibagi jari-jari r memberi 2π radian untuk satu putaran penuh."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-radian",
+      "q": "Dua titik pada cakram yang berputar, satu di tepi dan satu dekat sumbu, memiliki kecepatan sudut yang sama.",
+      "a": "B",
+      "e": "Benda tegar berputar bersama, sehingga semua titiknya menempuh sudut yang sama tiap sekon meski lajunya berbeda."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-radian",
+      "q": "Kipas angin berputar dari diam dengan percepatan sudut tetap 3 rad/s². Berapa sudut yang ditempuh setelah 4 s dalam rad?",
+      "a": {
+        "accepted": [
+          "24",
+          "24 rad"
+        ],
+        "numeric": 24,
+        "tolerance": 0.02
+      },
+      "e": "Untuk awal diam, θ = ½αt² = 0,5 × 3 × 16 = 24 rad."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T2-titik",
+      "q": "Satu beban 0,8 kg berada 0,50 m dari sumbu pada batang ringan. Berapa momen inersianya?",
+      "o": [
+        [
+          "0,20 kg·m²",
+          ""
+        ],
+        [
+          "0,40 kg·m²",
+          "Jarak belum dikuadratkan saat dikalikan massa."
+        ],
+        [
+          "1,60 kg·m²",
+          "Massa dibagi jarak, padahal massa harus dikalikan dengan kuadrat jarak."
+        ],
+        [
+          "0,32 kg·m²",
+          "Massa dikuadratkan sedangkan jarak tidak, padahal jaraklah yang dikuadratkan."
+        ]
+      ],
+      "a": "A",
+      "e": "I = mr² = 0,8 × 0,25 = 0,20 kg·m²."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-titik",
+      "q": "Beban 1,5 kg pada 0,40 m dan beban 3 kg pada 0,20 m dipasang di batang ringan yang berputar. Berapa momen inersia total dalam kg·m²?",
+      "a": {
+        "accepted": [
+          "0,36",
+          "0,36 kg·m²",
+          "0.36"
+        ],
+        "numeric": 0.36,
+        "tolerance": 0.02
+      },
+      "e": "Beban pertama 1,5 × 0,16 = 0,24 dan beban kedua 3 × 0,04 = 0,12, sehingga totalnya 0,36 kg·m²."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C3",
+      "c": "T2-titik",
+      "q": "Dua beban masing-masing 0,6 kg berada di ujung batang ringan, 0,50 m dari sumbu di tengah. Pilih semua yang benar.",
+      "o": [
+        [
+          "Tiap beban menyumbang 0,15 kg·m²",
+          ""
+        ],
+        [
+          "Momen inersia sistem 0,30 kg·m²",
+          ""
+        ],
+        [
+          "Momen inersia sistem nol karena kedua beban berseberangan",
+          "Jarak dikuadratkan sehingga letak di sisi berlawanan tidak saling menghapus."
+        ],
+        [
+          "Momen inersia sistem 0,60 kg·m²",
+          "Massa total dikalikan jarak tanpa menguadratkannya."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "I = Σmr²: tiap beban 0,6 × 0,25 = 0,15 kg·m², sehingga keduanya 0,30 kg·m²."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-titik",
+      "q": "Sistem P: dua beban 1 kg pada 0,30 m. Sistem Q: dua beban 2 kg pada 0,20 m. Mana yang lebih mudah dipercepat dengan momen gaya sama?",
+      "o": [
+        [
+          "P, karena massanya lebih ringan",
+          "Massa ringan tidak cukup bila jaraknya lebih jauh, sebab r dikuadratkan."
+        ],
+        [
+          "Sama mudahnya, karena massa dikali jarak keduanya mendekati sama",
+          "Yang menentukan massa dikali kuadrat jarak, bukan massa dikali jarak."
+        ],
+        [
+          "Q, karena I-nya 0,16 kg·m² lebih kecil daripada P",
+          ""
+        ],
+        [
+          "P, karena jaraknya lebih jauh",
+          "Jarak jauh memperbesar momen inersia, sehingga P justru lebih sulit dipercepat."
+        ]
+      ],
+      "a": "C",
+      "e": "I_P = 2 × 1 × 0,09 = 0,18 kg·m² dan I_Q = 2 × 2 × 0,04 = 0,16 kg·m², sehingga Q lebih mudah dipercepat."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-titik",
+      "q": "Perubahan mana yang menaikkan momen inersia beban titik menjadi empat kali semula?",
+      "o": [
+        [
+          "Jarak digandakan dengan massa tetap",
+          ""
+        ],
+        [
+          "Massa dikali empat dengan jarak tetap",
+          ""
+        ],
+        [
+          "Massa digandakan dengan jarak tetap",
+          "Massa dua kali hanya memberi momen inersia dua kali."
+        ],
+        [
+          "Jarak dikali empat dengan massa tetap",
+          "Kuadrat dari empat adalah enam belas, sehingga momennya naik jauh lebih besar."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "I = mr² sebanding dengan massa dan dengan kuadrat jarak, sehingga 4× massa atau 2× jarak memberi empat kali."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-bentuk",
+      "q": "Batang seragam memiliki momen inersia lebih besar bila diputar di salah satu ujung daripada di tengahnya.",
+      "a": "B",
+      "e": "Di ujung, sebagian massa berada lebih jauh dari sumbu, sehingga ⅓mL² lebih besar daripada (1/12)mL²."
+    },
+    {
+      "t": 1,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T2-bentuk",
+      "q": "Momen inersia sebuah benda hanya ditentukan oleh massanya, tidak oleh letak sumbu.",
+      "a": "S",
+      "e": "Momen inersia memakai jarak massa ke sumbu, sehingga sumbu yang berbeda memberi nilai berbeda."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-bentuk",
+      "q": "Cakram pejal 4 kg berjari-jari 0,30 m diputar pada pusatnya. Berapa momen inersianya dalam kg·m²?",
+      "a": {
+        "accepted": [
+          "0,18",
+          "0,18 kg·m²",
+          "0.18"
+        ],
+        "numeric": 0.18,
+        "tolerance": 0.02
+      },
+      "e": "I = ½mR² = 0,5 × 4 × 0,09 = 0,18 kg·m²."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-bentuk",
+      "q": "Cincin tipis 1 kg berjari-jari 0,20 m dan cakram pejal 2 kg berjari-jari 0,20 m diputar pada pusat dengan momen gaya sama. Bandingkan percepatan sudutnya.",
+      "o": [
+        [
+          "Sama, karena momen inersia keduanya 0,04 kg·m²",
+          ""
+        ],
+        [
+          "Cincin lebih besar karena massanya setengah",
+          "Massa cincin memang setengah, tetapi seluruhnya di tepi sehingga I-nya menyamai cakram."
+        ],
+        [
+          "Cakram lebih besar karena padat",
+          "Kepadatan bentuk tidak menentukan; yang dibandingkan adalah momen inersianya."
+        ],
+        [
+          "Cincin lebih kecil karena massanya di tepi",
+          "Massa di tepi memang berpengaruh, tetapi massa cincin lebih ringan sehingga hasilnya seimbang."
+        ]
+      ],
+      "a": "A",
+      "e": "I cincin = 1 × 0,04 dan I cakram = ½ × 2 × 0,04, keduanya 0,04 kg·m², sehingga α sama."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-hukum",
+      "q": "Momen gaya resultan 2,4 N·m bekerja pada benda dengan I = 0,80 kg·m². Berapa percepatan sudutnya?",
+      "o": [
+        [
+          "3 rad/s²",
+          ""
+        ],
+        [
+          "1,92 rad/s²",
+          "Momen gaya dikalikan I, padahal α = τ/I."
+        ],
+        [
+          "0,33 rad/s²",
+          "Pembagiannya terbalik: I dibagi momen gaya."
+        ],
+        [
+          "1,6 rad/s²",
+          "Selisih kedua angka dihitung, padahal hubungannya perbandingan."
+        ]
+      ],
+      "a": "A",
+      "e": "α = τ/I = 2,4/0,80 = 3 rad/s²."
+    },
+    {
+      "t": 1,
+      "y": "short",
+      "l": "C3",
+      "c": "T2-hukum",
+      "q": "Katrol dengan I = 0,05 kg·m² memiliki percepatan sudut 12 rad/s². Berapa momen gaya resultannya dalam N·m?",
+      "a": {
+        "accepted": [
+          "0,6",
+          "0,6 N·m",
+          "0,60",
+          "0.6"
+        ],
+        "numeric": 0.6,
+        "tolerance": 0.02
+      },
+      "e": "τ = Iα = 0,05 × 12 = 0,6 N·m."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-hukum",
+      "q": "Roda dengan I = 0,50 kg·m² mula-mula diam diberi momen gaya 1,5 N·m selama 4 s. Berapa kecepatan sudut akhirnya?",
+      "o": [
+        [
+          "3 rad/s",
+          "Ini percepatan sudutnya, belum dikalikan waktu."
+        ],
+        [
+          "6 rad/s",
+          "Waktu dipakai setengahnya, padahal ω = αt untuk awal diam."
+        ],
+        [
+          "24 rad/s",
+          "Ini sudut tempuh dalam radian, bukan kecepatan sudut."
+        ],
+        [
+          "12 rad/s",
+          ""
+        ]
+      ],
+      "a": "D",
+      "e": "α = 1,5/0,50 = 3 rad/s², sehingga ω = 3 × 4 = 12 rad/s."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-hukum",
+      "q": "Sebuah roda gerinda mendapat momen gaya resultan tetap tidak nol. Pilih semua yang benar.",
+      "o": [
+        [
+          "Percepatan sudutnya tetap",
+          ""
+        ],
+        [
+          "Kecepatan sudutnya bertambah terus",
+          ""
+        ],
+        [
+          "Kecepatan sudutnya tetap",
+          "Momen gaya resultan tidak nol membuat ω berubah setiap sekon."
+        ],
+        [
+          "Momen inersianya bertambah",
+          "Momen inersia ditentukan sebaran massa, bukan momen gaya yang bekerja."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Στ = Iα dengan I tetap membuat α tetap dan ω = αt terus naik."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-hukum",
+      "q": "Momen gaya pada sebuah roda digandakan sementara momen inersianya tiga kali diperbesar. Bagaimana percepatan sudutnya?",
+      "o": [
+        [
+          "Menjadi enam kali",
+          "Perubahan momen inersia dikalikan, padahal ia membagi momen gaya."
+        ],
+        [
+          "Menjadi dua pertiga semula",
+          ""
+        ],
+        [
+          "Menjadi satu setengah kali",
+          "Perbandingan dibalik; tiga berada di penyebut, dua di pembilang."
+        ],
+        [
+          "Tidak berubah",
+          "Kedua faktor tidak sama besar sehingga tidak saling meniadakan."
+        ]
+      ],
+      "a": "B",
+      "e": "α = τ/I, sehingga faktor barunya 2/3 dari nilai semula."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C5",
+      "c": "T2-hukum",
+      "q": "Kamu harus memilih roda untuk mesin yang harus cepat berhenti saat motor dimatikan, dengan momen gesek yang sama pada semua roda. Mana pilihan yang tepat?",
+      "o": [
+        [
+          "Roda dengan massa di tepi agar putarannya stabil",
+          "Momen inersia besar membuat perlambatan kecil, sehingga roda lama berhenti."
+        ],
+        [
+          "Roda yang lebih berat di mana pun massanya",
+          "Massa lebih besar pada jarak sama menaikkan I, yang memperlambat proses berhenti."
+        ],
+        [
+          "Roda dengan massa terpusat dekat sumbu",
+          ""
+        ],
+        [
+          "Roda berjari-jari besar dengan massa tersebar",
+          "Jari-jari besar menjauhkan massa dari sumbu sehingga I membesar."
+        ]
+      ],
+      "a": "C",
+      "e": "Perlambatan α = τ_gesek/I makin besar bila I kecil, sehingga roda cepat berhenti."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T2-data",
+      "q": "Data roda: τ = 0,9 N·m memberi α = 6 rad/s². Berapa momen inersianya?",
+      "o": [
+        [
+          "0,15 kg·m²",
+          ""
+        ],
+        [
+          "5,4 kg·m²",
+          "Momen gaya dikalikan percepatan, padahal I = τ/α."
+        ],
+        [
+          "6,9 kg·m²",
+          "Kedua angka dijumlahkan walaupun satuannya berbeda."
+        ],
+        [
+          "6,7 kg·m²",
+          "Pembagiannya terbalik, yaitu percepatan sudut dibagi momen gaya."
+        ]
+      ],
+      "a": "A",
+      "e": "I = τ/α = 0,9/6 = 0,15 kg·m²."
+    },
+    {
+      "t": 1,
+      "y": "multi",
+      "l": "C4",
+      "c": "T2-data",
+      "q": "Percobaan pada satu benda memberi pasangan (τ N·m, α rad/s²). Pasangan mana yang menunjukkan I = 0,25 kg·m²?",
+      "o": [
+        [
+          "(0,5; 2)",
+          ""
+        ],
+        [
+          "(1,5; 6)",
+          ""
+        ],
+        [
+          "(1,0; 2)",
+          "Perbandingannya 0,5 kg·m², dua kali nilai yang ditanyakan."
+        ],
+        [
+          "(2,0; 4)",
+          "Momen gaya dibagi percepatan memberi 0,5, bukan 0,25 kg·m²."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "I = τ/α: 0,5/2 dan 1,5/6 sama-sama 0,25, sedangkan dua pasangan lain memberi 0,5."
+    },
+    {
+      "t": 1,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T2-data",
+      "q": "Tiga percobaan pada satu roda memberi (τ, α): (0,4; 2), (0,8; 4), (1,2; 3). Data mana yang perlu diulang?",
+      "o": [
+        [
+          "(0,4; 2), karena momen gayanya paling kecil",
+          "Momen kecil tidak membuat data salah; perbandingannya sama dengan data kedua."
+        ],
+        [
+          "(1,2; 3), karena I-nya 0,4, bukan 0,2 kg·m²",
+          ""
+        ],
+        [
+          "(0,8; 4), karena percepatannya paling besar",
+          "Perbandingannya 0,2 kg·m² sehingga sejalan dengan data pertama."
+        ],
+        [
+          "Tidak ada, karena percobaan boleh berbeda-beda",
+          "Momen inersia satu benda pada sumbu yang sama tidak berubah antar percobaan."
+        ]
+      ],
+      "a": "B",
+      "e": "I benda tetap, sehingga τ/α harus sama. Data ketiga memberi 0,4, menyimpang dari 0,2 pada dua data lain."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-data",
+      "q": "Sebuah roda 3 kg berjari-jari 0,20 m diputar pada pusatnya dengan momen gaya resultan 0,6 N·m. Seorang siswa mencatat α = 4 rad/s², lalu menyimpulkan rodanya cincin tipis karena angkanya besar. Nilailah catatan dan kesimpulannya.",
+      "a": {
+        "model_answer": "I = 0,6/4 = 0,15 kg·m². Nilai terbesar yang mungkin adalah mR² = 3 × 0,04 = 0,12 kg·m² bila semua massa di tepi. Karena 0,15 lebih besar, data tidak konsisten, sehingga bentuk roda belum bisa disimpulkan dan pengukurannya perlu diulang.",
+        "rubric": [
+          "Menghitung I = 0,15 kg·m² dari momen gaya dibagi percepatan sudut",
+          "Menghitung batas mR² = 0,12 kg·m²",
+          "Menjelaskan mengapa I roda tidak bisa melebihi mR²",
+          "Menolak kesimpulan cincin tipis dan mengusulkan pengukuran ulang"
+        ]
+      },
+      "e": "Batas mR² berasal dari geometri, karena tidak ada massa roda yang lebih jauh daripada R dari sumbu."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C5",
+      "c": "T2-rancang",
+      "q": "Sekolah membuat komidi putar kecil untuk anak. Usulan A: tempat duduk di tepi, jari-jari 2 m. Usulan B: tempat duduk di dekat pusat, jari-jari 1 m. Massa anak sama dan momen gaya dorong sama. Nilai mana yang lebih mudah mulai berputar dan satu hal lain yang perlu dipertimbangkan.",
+      "a": {
+        "model_answer": "Jarak anak dari sumbu menentukan momen inersia, I = mr². Anak di 1 m menyumbang seperempat momen inersia dibanding di 2 m, sehingga B lebih cepat berputar pada momen gaya sama. Pertimbangan lain: di dekat pusat laju anak lebih kecil sehingga lebih aman, tetapi ruang duduknya sempit.",
+        "rubric": [
+          "Menyatakan momen inersia bertambah dengan kuadrat jarak anak dari sumbu",
+          "Membandingkan 1 m dan 2 m dan menyimpulkan perbandingan seperempat",
+          "Menyimpulkan usulan B lebih mudah mulai berputar pada momen gaya sama",
+          "Menyebut satu pertimbangan lain seperti keamanan atau ruang dan alasannya"
+        ]
+      },
+      "e": "Percepatan sudut α = τ/I, sehingga susunan dengan I lebih kecil lebih mudah dipercepat."
+    },
+    {
+      "t": 1,
+      "y": "essay",
+      "l": "C6",
+      "c": "T2-rancang",
+      "q": "Rancang percobaan sederhana di kelas untuk membuktikan bahwa menjauhkan massa dari sumbu memperbesar momen inersia, hanya dengan batang, dua beban, tali, dan penghitung waktu. Sebutkan variabel yang dijaga tetap, yang diubah, cara menghitung, dan satu sumber kesalahan.",
+      "a": {
+        "model_answer": "Jaga massa beban dan momen gaya tetap, ubah hanya jarak beban, misalnya 0,10 m dan 0,30 m. Lilit tali pada poros dengan beban gantung yang sama, hitung waktu satu putaran dari diam, lalu α = 4π/t² dan I = τ/α. Sumber kesalahan: gesekan poros dan waktu reaksi saat menekan penghitung.",
+        "rubric": [
+          "Menyebut jarak beban sebagai variabel yang diubah dan massa serta momen gaya sebagai variabel tetap",
+          "Menjelaskan cara memperoleh percepatan sudut dari waktu satu putaran",
+          "Menyebut bahwa momen inersia dihitung dari momen gaya dibagi percepatan sudut",
+          "Menyebut satu sumber kesalahan dan arah pengaruhnya"
+        ]
+      },
+      "e": "Membandingkan dua jarak dengan variabel lain tetap membuat perbedaan α hanya bisa berasal dari I."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C1",
+      "c": "T3-rumus",
+      "q": "Momentum sudut benda tegar yang berputar pada sumbu tetap dinyatakan oleh ...",
+      "o": [
+        [
+          "L = Iα",
+          "Iα adalah momen gaya resultan, yaitu perubahan L tiap sekon."
+        ],
+        [
+          "L = ½Iω²",
+          "Ini energi kinetik rotasi, besaran skalar yang berbeda."
+        ],
+        [
+          "L = Iω",
+          ""
+        ],
+        [
+          "L = mv",
+          "Ini momentum linear, padanan gerak lurus yang tidak memuat momen inersia."
+        ]
+      ],
+      "a": "C",
+      "e": "Padanan momentum linear p = mv pada gerak putar adalah L = Iω."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-rumus",
+      "q": "Momentum sudut dan energi kinetik rotasi memiliki satuan yang sama.",
+      "a": "S",
+      "e": "Momentum sudut bersatuan kg·m²/s sedangkan energi bersatuan joule, sehingga berbeda."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-rumus",
+      "q": "Benda dengan I = 0,16 kg·m² berputar 25 rad/s. Berapa momentum sudutnya dalam kg·m²/s?",
+      "a": {
+        "accepted": [
+          "4",
+          "4 kg·m²/s"
+        ],
+        "numeric": 4,
+        "tolerance": 0.02
+      },
+      "e": "L = Iω = 0,16 × 25 = 4 kg·m²/s."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-rumus",
+      "q": "Roda bermomentum sudut 6 kg·m²/s memiliki I = 0,30 kg·m². Berapa kecepatan sudutnya?",
+      "o": [
+        [
+          "20 rad/s",
+          ""
+        ],
+        [
+          "1,8 rad/s",
+          "L dikalikan I, padahal ω = L/I."
+        ],
+        [
+          "0,05 rad/s",
+          "Pembagiannya terbalik, I dibagi L."
+        ],
+        [
+          "5,7 rad/s",
+          "Selisih angka dihitung, padahal hubungannya perkalian."
+        ]
+      ],
+      "a": "A",
+      "e": "ω = L/I = 6/0,30 = 20 rad/s."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C2",
+      "c": "T3-kekal",
+      "q": "Penari berputar tanpa momen gaya luar lalu merentangkan tangan. Apa yang terjadi pada kecepatan sudutnya?",
+      "o": [
+        [
+          "Bertambah karena tangan menambah luas tubuh",
+          "Luas bukan penentu; massa yang menjauh menaikkan momen inersia."
+        ],
+        [
+          "Berkurang karena momen inersia bertambah",
+          ""
+        ],
+        [
+          "Tetap karena tidak ada dorongan dari luar",
+          "Yang tetap tanpa dorongan adalah momentum sudut, bukan kecepatan sudut."
+        ],
+        [
+          "Berkurang karena momentum sudutnya berkurang",
+          "L tetap tanpa momen gaya luar, jadi penyebabnya I yang membesar."
+        ]
+      ],
+      "a": "B",
+      "e": "L = Iω tetap, sehingga I yang membesar membuat ω mengecil."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-kekal",
+      "q": "Meja putar ber-I = 2,4 kg·m² berputar 5 rad/s. Beban bergeser sehingga I menjadi 3,0 kg·m² tanpa momen gaya luar. Berapa ω akhirnya?",
+      "o": [
+        [
+          "4 rad/s",
+          ""
+        ],
+        [
+          "6,25 rad/s",
+          "Perbandingan I dibalik, seolah ω naik bila I naik."
+        ],
+        [
+          "5 rad/s",
+          "Kecepatan sudut hanya tetap bila momen inersia tidak berubah."
+        ],
+        [
+          "4,4 rad/s",
+          "Ini selisih I dikurangkan dari ω, padahal hubungannya perbandingan."
+        ]
+      ],
+      "a": "A",
+      "e": "L = 2,4 × 5 = 12 kg·m²/s dan ω = 12/3,0 = 4 rad/s."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-kekal",
+      "q": "Seorang peseluncur ber-I = 5 kg·m² berputar 3 rad/s. Ia merapatkan tangan sehingga ω menjadi 7,5 rad/s tanpa momen gaya luar. Berapa I barunya dalam kg·m²?",
+      "a": {
+        "accepted": [
+          "2",
+          "2 kg·m²",
+          "2,0"
+        ],
+        "numeric": 2,
+        "tolerance": 0.02
+      },
+      "e": "L = 5 × 3 = 15 kg·m²/s, sehingga I = 15/7,5 = 2 kg·m²."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-kekal",
+      "q": "Cakram berputar tanpa gesekan. Lilin lunak dijatuhkan tegak lurus dan menempel di tepinya. Pilih semua yang benar.",
+      "o": [
+        [
+          "Momentum sudut sistem cakram dan lilin tetap",
+          ""
+        ],
+        [
+          "Energi kinetik sistem berkurang",
+          ""
+        ],
+        [
+          "Kecepatan sudut tetap",
+          "Momen inersia bertambah oleh lilin, sehingga ω harus turun."
+        ],
+        [
+          "Momentum sudut berkurang karena massa bertambah",
+          "Penambahan massa tidak memberi momen gaya luar pada sumbu."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tidak ada momen gaya luar sehingga L tetap, sedangkan menempelnya lilin mengubah sebagian energi menjadi termal."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-kekal",
+      "q": "Anak berdiri di pusat komidi putar yang berputar bebas, lalu berjalan ke tepi. Mana urutan perubahan yang tepat?",
+      "o": [
+        [
+          "I naik, ω naik, L naik",
+          "Tanpa momen gaya luar L tidak bertambah, sehingga ω tidak bisa naik bersamaan dengan I."
+        ],
+        [
+          "I turun, ω naik, L tetap",
+          "Massa yang menjauh memperbesar momen inersia, bukan mengecilkannya."
+        ],
+        [
+          "I tetap, ω turun, L turun",
+          "Posisi anak berubah sehingga sebaran massa dan I ikut berubah."
+        ],
+        [
+          "I naik, ω turun, L tetap",
+          ""
+        ]
+      ],
+      "a": "D",
+      "e": "Anak menjauhi sumbu membuat I naik, dan karena L kekal ω = L/I turun."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-kekal",
+      "q": "Di kelas, seorang siswa duduk di kursi putar sambil memegang dua botol air. Ia berputar pelan, lalu menarik botol ke dada dan putarannya cepat. Temannya menyimpulkan, \"Ia mendorong kursi sehingga momentum sudutnya naik.\" Nilailah kesimpulan itu dan usulkan cara mengujinya.",
+      "a": {
+        "model_answer": "Menarik botol adalah gaya dalam sistem siswa dan botol, sehingga tidak memberi momen gaya luar dan L tetap. Putaran cepat karena I mengecil. Uji: ukur waktu satu putaran sebelum dan sesudah, hitung perbandingan ω dan bandingkan dengan perbandingan I; bila L tetap, ω berbanding terbalik dengan I.",
+        "rubric": [
+          "Menyatakan gaya menarik botol adalah gaya dalam sehingga L tidak naik",
+          "Menjelaskan putaran cepat karena momen inersia mengecil",
+          "Mengusulkan pengukuran waktu putaran sebelum dan sesudah",
+          "Menyebut hubungan yang diharapkan bila L kekal, yaitu ω berbanding terbalik dengan I"
+        ]
+      },
+      "e": "L = Iω tetap tanpa momen gaya luar, sehingga kenaikan ω harus diimbangi penurunan I, bukan tambahan momentum sudut."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-syarat",
+      "q": "Momentum sudut sebuah benda tetap bila momen gaya luar resultan yang bekerja padanya nol.",
+      "a": "B",
+      "e": "Perubahan L tiap sekon sama dengan momen gaya luar, sehingga bila nol L tidak berubah."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-syarat",
+      "q": "Sebuah gasing di lantai kasar makin lambat. Apa penjelasan paling tepat?",
+      "o": [
+        [
+          "Momen gaya gesek dari luar mengurangi momentum sudutnya",
+          ""
+        ],
+        [
+          "Momentum sudutnya habis dipakai untuk terus berputar",
+          "Berputar tidak menghabiskan L; yang menguranginya momen gaya luar."
+        ],
+        [
+          "Massa gasing berkurang saat berputar",
+          "Gasing tidak kehilangan massa, sehingga sebabnya ada pada gaya dari luar."
+        ],
+        [
+          "Momen inersianya otomatis membesar",
+          "Bentuk gasing tidak berubah, jadi I tetap selama berputar."
+        ]
+      ],
+      "a": "A",
+      "e": "Gesekan lantai dan udara memberi momen gaya luar yang melawan putaran, sehingga L berkurang."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-syarat",
+      "q": "Sistem mana yang momentum sudutnya praktis tetap selama beberapa detik?",
+      "o": [
+        [
+          "Penari di ujung sepatu yang gesekannya sangat kecil",
+          ""
+        ],
+        [
+          "Kursi putar berpelumas baik dengan siswa memegang beban",
+          ""
+        ],
+        [
+          "Roda sepeda yang direm kuat",
+          "Rem memberi momen gaya luar besar sehingga L turun cepat."
+        ],
+        [
+          "Kipas listrik yang motornya sedang menyala",
+          "Motor memberi momen gaya yang terus mengubah L kipas."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "L praktis tetap bila momen gaya luar sangat kecil dibanding L, yaitu pada dua sistem berpelumas rendah gesek."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-energi",
+      "q": "Cakram dengan I = 0,50 kg·m² berputar 12 rad/s. Berapa energi kinetik rotasinya dalam joule?",
+      "a": {
+        "accepted": [
+          "36",
+          "36 J"
+        ],
+        "numeric": 36,
+        "tolerance": 0.02
+      },
+      "e": "Eₖ = ½Iω² = 0,25 × 144 = 36 J."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C3",
+      "c": "T3-energi",
+      "q": "Roda dengan I = 0,40 kg·m² memiliki energi kinetik rotasi 20 J. Berapa kecepatan sudutnya?",
+      "o": [
+        [
+          "100 rad/s",
+          "Akar kuadrat terlupa setelah menyelesaikan ω²."
+        ],
+        [
+          "7,1 rad/s",
+          "Faktor ½ pada rumus diabaikan sebelum menarik akar."
+        ],
+        [
+          "10 rad/s",
+          ""
+        ],
+        [
+          "50 rad/s",
+          "Energi dibagi I tanpa mengalikan dua dan tanpa akar."
+        ]
+      ],
+      "a": "C",
+      "e": "20 = ½ × 0,40 × ω² memberi ω² = 100, sehingga ω = 10 rad/s."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-energi",
+      "q": "Momen inersia penari turun menjadi setengah tanpa momen gaya luar. Bagaimana energi kinetik rotasinya?",
+      "o": [
+        [
+          "Tetap, karena momentum sudut tetap",
+          "L tetap, tetapi Eₖ = L²/(2I) bergantung pada I."
+        ],
+        [
+          "Menjadi dua kali, karena L tetap dan I turun",
+          ""
+        ],
+        [
+          "Menjadi setengah, karena I setengah",
+          "I ada di penyebut pada L²/(2I), sehingga pengaruhnya terbalik."
+        ],
+        [
+          "Menjadi empat kali, karena ω dua kali",
+          "Perubahan ω kuadrat memberi empat, tetapi I sekaligus setengah sehingga hasilnya dua."
+        ]
+      ],
+      "a": "B",
+      "e": "Eₖ = L²/(2I) dengan L tetap, sehingga I setengah membuat energi dua kali."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C4",
+      "c": "T3-energi",
+      "q": "Dua piringan berputar berlawanan arah dengan besar momentum sudut sama, lalu disatukan. Pilih semua yang benar.",
+      "o": [
+        [
+          "Momentum sudut total nol sehingga gabungan berhenti",
+          ""
+        ],
+        [
+          "Energi kinetik awal berubah menjadi energi termal",
+          ""
+        ],
+        [
+          "Momentum sudut total dua kali salah satu piringan",
+          "Arah berlawanan berarti momentum sudut saling meniadakan."
+        ],
+        [
+          "Energi kinetik akhir sama dengan awal",
+          "Gabungan yang diam tidak memiliki energi kinetik rotasi."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "L bertanda saling meniadakan, sehingga gabungan diam dan seluruh energi rotasi berpindah ke bentuk lain."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C5",
+      "c": "T3-energi",
+      "q": "Pada kursi putar tanpa gesekan, I seorang siswa turun dari 3,0 menjadi 1,5 kg·m² saat ia merapatkan tangan. Kecepatan sudut awalnya 2 rad/s. Ia berkata, \"L dan energi kinetikku sama-sama tetap.\" Nilailah pernyataan itu.",
+      "a": {
+        "model_answer": "Tidak ada momen gaya luar, sehingga L tetap 6 kg·m²/s dan ω menjadi 4 rad/s. Eₖ naik dari 6 J menjadi 12 J. Tambahan 6 J berasal dari kerja otot. Bagian tentang L benar, sedangkan bagian tentang energi keliru.",
+        "rubric": [
+          "Menyebut syarat L tetap, yaitu momen gaya luar nol",
+          "Memperoleh kecepatan sudut akhir 4 rad/s",
+          "Menghitung energi 6 J dan 12 J",
+          "Memisahkan bagian yang benar dan keliru serta menyebut kerja otot sebagai sumber energi"
+        ]
+      },
+      "e": "L kekal karena tidak ada momen luar, tetapi energi bisa bertambah oleh kerja dalam, karena Eₖ = L²/(2I)."
+    },
+    {
+      "t": 2,
+      "y": "truefalse",
+      "l": "C2",
+      "c": "T3-gelinding",
+      "q": "Pada roda yang menggelinding tanpa selip, titik yang menyentuh lantai diam sesaat terhadap lantai.",
+      "a": "B",
+      "e": "Laju maju pusat tepat diimbangi laju putar di titik bawah, sehingga kecepatan sesaatnya nol."
+    },
+    {
+      "t": 2,
+      "y": "multi",
+      "l": "C3",
+      "c": "T3-gelinding",
+      "q": "Roda berjari-jari 0,25 m menggelinding tanpa selip dengan pusat bergerak 2 m/s. Pilih semua yang benar.",
+      "o": [
+        [
+          "Kecepatan sudutnya 8 rad/s",
+          ""
+        ],
+        [
+          "Titik di puncak roda melaju 4 m/s terhadap lantai",
+          ""
+        ],
+        [
+          "Kecepatan sudutnya 0,5 rad/s",
+          "Laju dikalikan jari-jari, padahal ω = v/R."
+        ],
+        [
+          "Titik sentuh dengan lantai melaju 2 m/s",
+          "Titik sentuh diam sesaat karena laju putarnya membatalkan laju maju."
+        ]
+      ],
+      "a": [
+        "A",
+        "B"
+      ],
+      "e": "Tanpa selip ω = v/R = 2/0,25 = 8 rad/s, dan laju puncak dua kali laju pusat."
+    },
+    {
+      "t": 2,
+      "y": "short",
+      "l": "C3",
+      "c": "T3-gelinding",
+      "q": "Roda menggelinding tanpa selip dengan pusat bergerak 3 m/s. Berapa kelajuan titik puncak roda terhadap lantai dalam m/s?",
+      "a": {
+        "accepted": [
+          "6",
+          "6 m/s"
+        ],
+        "numeric": 6,
+        "tolerance": 0.02
+      },
+      "e": "Di puncak, laju putar searah gerak maju sehingga menjumlah menjadi 2v = 6 m/s."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C4",
+      "c": "T3-gelinding",
+      "q": "Dua silinder sama massa dan jari-jari, satu pejal dan satu kosong berdinding tipis, dilepas bersamaan di bidang miring dan menggelinding tanpa selip. Mana yang sampai dulu dan mengapa?",
+      "o": [
+        [
+          "Yang pejal, karena porsi energi putarnya lebih kecil",
+          ""
+        ],
+        [
+          "Yang kosong, karena lebih ringan untuk diputar",
+          "Keduanya bermassa sama dan dinding tipis justru menaruh massa di tepi."
+        ],
+        [
+          "Bersamaan, karena massa dan jari-jarinya sama",
+          "Bentuk menentukan momen inersia, sehingga pembagian energinya berbeda."
+        ],
+        [
+          "Yang kosong, karena dindingnya mengurangi gesekan",
+          "Gesekan statis pada gelinding tanpa selip tidak menyerap energi, jadi bukan penentu."
+        ]
+      ],
+      "a": "A",
+      "e": "Silinder pejal punya I lebih kecil, sehingga lebih banyak energi potensial menjadi gerak maju."
+    },
+    {
+      "t": 2,
+      "y": "mcq",
+      "l": "C5",
+      "c": "T3-rancang",
+      "q": "Seorang pelompat indah ingin berputar lebih banyak di udara lalu masuk air dengan putaran pelan. Urutan gerakan mana yang tepat?",
+      "o": [
+        [
+          "Meluruskan tubuh di awal lalu meringkuk menjelang air",
+          "Urutan ini membuat putaran cepat tepat saat masuk air, berlawanan dengan tujuannya."
+        ],
+        [
+          "Meringkuk di awal putaran lalu meluruskan tubuh menjelang air",
+          ""
+        ],
+        [
+          "Tetap meringkuk sampai masuk air",
+          "Tubuh ringkas menjaga ω tinggi, sehingga entri ke air tidak pelan."
+        ],
+        [
+          "Mengayun tangan untuk menambah momentum sudut di udara",
+          "Gerak bagian tubuh sendiri adalah gaya dalam, sehingga L total tidak bertambah."
+        ]
+      ],
+      "a": "B",
+      "e": "L tetap di udara, sehingga I kecil memberi ω besar dan I besar menjelang air memberi ω kecil."
+    },
+    {
+      "t": 2,
+      "y": "essay",
+      "l": "C6",
+      "c": "T3-rancang",
+      "q": "Rancang aturan keselamatan dan cara kerja wahana putar mainan sekolah yang memanfaatkan momentum sudut: anak bergeser menjauh dari pusat untuk memperlambat putaran. Sebutkan hitungan yang mendasari, satu syarat agar momentum sudut hampir tetap, dan satu batasan rancanganmu.",
+      "a": {
+        "model_answer": "Anak yang bergerak ke tepi menaikkan I, sehingga ω = L/I turun tanpa rem. Contoh: I wahana 40 kg·m², anak 30 kg dari 0,5 m ke 1,5 m menaikkan I total dari 47,5 menjadi 107,5 kg·m², sehingga ω turun menjadi sekitar 44% dari semula. Syarat: gesekan poros kecil. Batasan: anak butuh pegangan karena gaya yang dibutuhkan untuk tetap berputar naik saat jauh.",
+        "rubric": [
+          "Menjelaskan bahwa menjauh dari pusat menaikkan momen inersia dan menurunkan kecepatan sudut",
+          "Memberi contoh perhitungan I sebelum dan sesudah dengan hasil ω yang konsisten",
+          "Menyebut syarat momen gaya luar atau gesekan poros harus kecil",
+          "Menyebut satu batasan keselamatan dan cara mengatasinya"
+        ]
+      },
+      "e": "Dengan L tetap, ω berbanding terbalik dengan I, sehingga memindahkan massa anak mengubah putaran tanpa rem."
+    }
+  ]
+}

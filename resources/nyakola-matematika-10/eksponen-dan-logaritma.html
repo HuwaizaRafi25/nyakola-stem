@@ -562,7 +562,7 @@ const LESSONS = [
         "level": "C4",
         "q": "Rina menulis 2³ × 3³ = 6⁶. Apa koreksinya?",
         "opts": [
-          "6⁶ benar",
+          "6⁶ benar, karena pangkat 3 dan 3 dijumlahkan",
           "5³",
           "2⁶",
           "6³, karena pangkat sama dan basis dikalikan"
@@ -754,7 +754,7 @@ const LESSONS = [
           "A karena faktor lebih kecil",
           "Sama karena awal sama",
           "Tidak dapat diketahui",
-          "B karena faktor per tahap lebih besar"
+          "B karena faktor lebih besar"
         ],
         "ans": 3,
         "exp": "8×2⁴=128 > 8×1,5⁴=40,5.",
@@ -768,7 +768,7 @@ const LESSONS = [
       {
         "id": "T1-Q5",
         "concept": "T2-target",
-        "level": "C4",
+        "level": "C3",
         "q": " Diketahui nilai awal sebuah indeks adalah 8. Agar nilai akhirnya berada di rentang 36–45 setelah 4 tahap, tentukan pilihan faktor pengali yang sesuai!",
         "opts": [
           "1,5",
@@ -920,7 +920,7 @@ const LESSONS = [
         "level": "C2",
         "q": "Syarat logaritma real log_a b?",
         "opts": [
-          "a boleh 1",
+          "a = 1 boleh, b > 0",
           "b boleh 0",
           "a > 0, a ≠ 1, b > 0",
           "a harus 10"
@@ -957,7 +957,7 @@ const LESSONS = [
       {
         "id": "T2-Q5",
         "concept": "T3-tahap",
-        "level": "C4",
+        "level": "C3",
         "q": "8. Diketahui jumlah awal suatu unit adalah 1 dan mengalami penggandaan menjadi dua kali lipat setiap tahap. Tentukan jumlah tahap yang diperlukan untuk mencapai 32 unit!",
         "opts": [
           "5",
@@ -1144,8 +1144,8 @@ const POST_Q = [
     "level": "C4",
     "q": "Perhatikan persamaan log₁ 8=3 yang ditulis oleh seorang siswa. Jelaskan alasan matematis mengapa bentuk logaritma tersebut tidak terdefinisi (salah)!",
     "opts": [
-      "Numerus 8 negatif",
-      "Basis 1 tidak valid dan 1³=1, bukan 8",
+      "Numerus 8 tidak boleh bilangan bulat",
+      "Basis 1 tidak valid karena 1³=1",
       "Pangkat 3 dilarang",
       "Semua log hanya basis 10"
     ],
@@ -1164,7 +1164,7 @@ const POST_Q = [
     "level": "C5",
     "q": "Diketahui pertumbuhan unit dimulai dari angka 1 dan berlipat ganda tiap tahap untuk mencapai target minimal 20 unit. Untuk menentukan jumlah tahap yang dibutuhkan, seorang siswa menghitung log₂20≈4,32 dan membulatkannya menjadi 4 tahap. Mengapa pembulatan tersebut keliru?",
     "opts": [
-      "4 cukup karena paling dekat",
+      "4 tahap cukup, karena 4,32 dekat ke 4",
       "3 cukup",
       "Butuh 5 tahap penuh, karena 2⁴=16<20",
       "20 tahap wajib"

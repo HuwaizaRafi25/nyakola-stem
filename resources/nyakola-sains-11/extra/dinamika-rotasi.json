@@ -1,0 +1,214 @@
+{
+  "topics": [
+    {
+      "sections": [
+        {
+          "h": "Mengapa letak gaya ikut menentukan?",
+          "p": [
+            "Coba dorong pintu tepat di dekat engsel, lalu dorong di gagangnya dengan gaya yang sama. Di engsel pintu hampir tidak bergerak, sedangkan di gagang pintu langsung terbuka. Perbedaannya hanya jarak ke sumbu.",
+            "Momen gaya memasukkan jarak itu ke dalam hitungan: τ = rF sin θ. Saat r = 0, momen gaya nol walaupun gayanya besar. Karena itu gagang pintu dipasang jauh dari engsel."
+          ]
+        },
+        {
+          "h": "Mengapa ada sin θ?",
+          "p": [
+            "Sebuah gaya bisa diuraikan menjadi komponen sejajar batang dan tegak lurus batang. Komponen sejajar hanya menarik atau menekan sumbu, sehingga tidak memutar. Yang memutar hanya komponen tegak lurus, sebesar F sin θ.",
+            "Cara kedua memakai lengan gaya, yaitu jarak tegak lurus dari sumbu ke garis kerja gaya: r sin θ. Kedua cara memberi hasil yang sama, karena hanya urutan perkaliannya yang berbeda."
+          ]
+        },
+        {
+          "h": "Bila banyak gaya bekerja",
+          "p": [
+            "Tiap momen diberi tanda: positif bila cenderung memutar berlawanan arah jarum jam, negatif bila searah. Resultannya adalah jumlah semua momen bertanda itu.",
+            "Gaya yang garis kerjanya melewati sumbu menyumbang nol, sehingga boleh dicoret dari hitungan. Justru karena itu memilih sumbu yang tepat sering menghilangkan gaya yang tidak diketahui."
+          ]
+        },
+        {
+          "h": "Berat bekerja di mana?",
+          "p": [
+            "Sebenarnya setiap bagian palang ditarik gravitasi. Untuk palang seragam di dekat permukaan bumi, jumlah semua momen kecil itu sama dengan momen satu gaya berat yang bekerja di tengah palang.",
+            "Titik itu disebut titik berat. Karena itu momen berat palang parkir dihitung sebagai berat dikali jarak dari sumbu ke tengah palang, bukan ke ujungnya."
+          ]
+        },
+        {
+          "h": "Diam tidak berarti tanpa momen gaya",
+          "p": [
+            "Jungkat-jungkit yang diam bukan berarti tidak ada momen gaya. Momennya ada, tetapi saling meniadakan sehingga Στ = 0.",
+            "Agar benda benar-benar diam, resultan gayanya juga harus nol, karena momen gaya hanya mengurus putaran, bukan pergeseran. Batas analogi Raka dengan pintu: engsel pintu sungguhan punya gesekan, sehingga sedikit momen gaya hilang di sana."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Gaya 50 N bekerja 0,20 m dari sumbu dengan sudut 37° terhadap batang (sin 37° ≈ 0,60). Berapa momen gayanya dengan dua cara?",
+          "steps": [
+            "Lewat komponen gaya: F⊥ = 50 × 0,60 = 30 N, lalu τ = 0,20 × 30 = 6 N·m.",
+            "Lewat lengan gaya: r⊥ = 0,20 × 0,60 = 0,12 m, lalu τ = 0,12 × 50 = 6 N·m."
+          ],
+          "ans": "6 N·m dengan kedua cara."
+        },
+        {
+          "q": "Anak seberat 300 N duduk 1,5 m di kiri tumpuan jungkat-jungkit. Di mana anak seberat 250 N harus duduk supaya papan mendatar? Papan seragam bertumpu di tengah.",
+          "steps": [
+            "Momen di kiri = 300 × 1,5 = 450 N·m.",
+            "Seimbang bila 250 × x = 450, sehingga x = 1,8 m di kanan tumpuan.",
+            "Periksa kewajarannya: anak yang lebih ringan duduk lebih jauh."
+          ],
+          "ans": "1,8 m di kanan tumpuan."
+        },
+        {
+          "q": "Pada sebuah roda, 20 N bekerja 0,30 m dari sumbu berlawanan arah jarum jam, 15 N bekerja 0,50 m searah jarum jam, dan 30 N mengarah tepat ke sumbu. Dua gaya pertama tegak lurus jari-jari. Ke mana roda mulai berputar dari diam?",
+          "steps": [
+            "Momen pertama = +0,30 × 20 = 6 N·m.",
+            "Momen kedua = −0,50 × 15, yaitu 7,5 N·m searah jarum jam.",
+            "Gaya 30 N punya lengan gaya nol, sehingga sumbangannya nol.",
+            "Resultannya 6 dikurangi 7,5 = 1,5 N·m searah jarum jam."
+          ],
+          "ans": "Searah jarum jam. Gaya terbesar justru tidak ikut memutar."
+        }
+      ],
+      "life": "Saat mengencangkan mur roda sepeda, pegang ujung gagang kunci dan tarik tegak lurus. Jarak terjauh dan arah tegak lurus membuat momen gaya terbesar untuk tenaga tanganmu."
+    },
+    {
+      "sections": [
+        {
+          "h": "Bahasa gerak putar",
+          "p": [
+            "Sudut diukur dalam radian, yaitu panjang busur dibagi jari-jari, sehingga satu putaran sama dengan 2π rad. Kecepatan sudut ω menyatakan berapa radian ditempuh tiap sekon, dan percepatan sudut α menyatakan berapa cepat ω berubah.",
+            "Semua titik benda tegar berputar dengan ω yang sama, tetapi kelajuannya berbeda: v = ωr. Titik yang jauh dari sumbu menempuh lingkaran lebih panjang dalam waktu yang sama, sehingga lajunya lebih besar. Benda yang mulai diam dengan α tetap menempuh sudut θ = ½αt²."
+          ]
+        },
+        {
+          "h": "Mengapa r dikuadratkan?",
+          "p": [
+            "Ambil satu beban bermassa m pada jarak r. Untuk mempercepat beban itu, F = ma, dan percepatan tepinya a = αr. Momen gayanya τ = rF, sehingga τ = r × m × αr = mr²α.",
+            "Satu r datang dari lengan gaya dan satu lagi dari percepatan beban. Karena itu jarak dua kali membuat momen inersia empat kali, bukan dua kali."
+          ]
+        },
+        {
+          "h": "Massa sama, momen inersia berbeda",
+          "p": [
+            "Cincin tipis punya I = mR², cakram pejal ½mR², batang diputar di tengah (1/12)mL², dan di ujung ⅓mL². Rumus bentuk ini diberikan sebagai hasil baku dan tidak diturunkan di modul ini.",
+            "Cincin lebih besar daripada cakram karena seluruh massanya berada di jari-jari R, sedangkan sebagian massa cakram dekat sumbu sehingga menyumbang sedikit."
+          ]
+        },
+        {
+          "h": "Momen inersia selalu terhadap sumbu",
+          "p": [
+            "Momen inersia bukan sifat benda saja. Batang yang sama punya I empat kali lebih besar saat diputar di ujung daripada di tengah, karena sebagian massanya lebih jauh dari sumbu.",
+            "Karena itu selalu sebutkan sumbunya sebelum menyebut angka I. Memutar payung terbuka terasa lebih berat daripada payung tertutup, seperti yang ditunjukkan Raka; batas analoginya, payung terbuka juga kena hambatan udara."
+          ]
+        },
+        {
+          "h": "Membaca momen inersia dari percobaan",
+          "p": [
+            "Bila momen gaya resultan dan percepatan sudut diukur, momen inersianya I = Στ/α. Hasil itu bisa diperiksa dengan batas geometri.",
+            "Untuk roda berjari-jari R yang diputar pada pusatnya, tidak ada massa yang lebih jauh daripada R, sehingga I tidak mungkin melebihi mR². Bila data memberi nilai lebih besar, pengukurannya salah atau sumbunya bukan di pusat."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Beban 0,2 kg, 0,3 kg, dan 0,5 kg berjarak 0,10 m, 0,20 m, dan 0,30 m dari sumbu. Berapa momen inersianya?",
+          "steps": [
+            "Beban pertama: 0,2 × 0,01 = 0,002 kg·m².",
+            "Beban kedua: 0,3 × 0,04 = 0,012 kg·m².",
+            "Beban ketiga: 0,5 × 0,09 = 0,045 kg·m².",
+            "Jumlahnya 0,059 kg·m²."
+          ],
+          "ans": "0,059 kg·m². Beban terjauh menyumbang sekitar 76% walau massanya hanya 50%."
+        },
+        {
+          "q": "Meja putar gerabah berupa cakram pejal 8 kg berjari-jari 0,25 m mendapat momen gaya resultan 0,5 N·m dari keadaan diam. Berapa lama sampai 6 rad/s?",
+          "steps": [
+            "I = ½ × 8 × 0,0625 = 0,25 kg·m².",
+            "α = τ/I = 0,5 / 0,25 = 2 rad/s².",
+            "Waktunya 6 dibagi 2, yaitu 3 s."
+          ],
+          "ans": "3 s. Selama momen gayanya tetap, meja terus bertambah cepat."
+        },
+        {
+          "q": "Beban 2 kg tergantung pada tali yang melilit katrol cakram pejal 4 kg berjari-jari 0,10 m tanpa selip. Berapa percepatan beban? Periksa juga anggapan bahwa tegangan tali sama dengan berat beban.",
+          "steps": [
+            "Beban: 20 − T = 2a.",
+            "Katrol: T × 0,10 = ½ × 4 × 0,01 × (a / 0,10), sehingga T = 2a.",
+            "Maka 20 = 4a, sehingga a = 5 m/s² dan T = 10 N.",
+            "Bila T dianggap 20 N, resultan gaya pada beban nol sehingga beban tidak dipercepat, bertentangan dengan geraknya."
+          ],
+          "ans": "5 m/s² dengan tegangan tali 10 N."
+        }
+      ],
+      "life": "Roda sepeda dengan pelek berat terasa lebih lambat diajak melaju karena massa di pelek berada jauh dari sumbu, sehingga momen inersianya besar."
+    },
+    {
+      "sections": [
+        {
+          "h": "Dari momentum ke momentum sudut",
+          "p": [
+            "Di gerak lurus, momentum p = mv. Di gerak putar, padanannya momentum sudut L = Iω untuk benda tegar yang berputar pada sumbu tetap. Hukum geraknya juga sejajar: resultan momen gaya luar sama dengan perubahan L tiap sekon.",
+            "Rangkuman padanannya: F dengan τ, m dengan I, a dengan α, mv dengan Iω, dan ½mv² dengan ½Iω². Batasnya: massa benda tetap, sedangkan I berubah bila sumbu atau sebaran massanya berubah."
+          ]
+        },
+        {
+          "h": "Kapan momentum sudut kekal?",
+          "p": [
+            "L tetap bila momen gaya luar resultan nol. Tarikan otot penari adalah gaya dalam sistem penari dan beban, sehingga tidak mengubah L total.",
+            "Bila kursi punya gesekan, gesekan itu momen gaya luar yang melawan putaran, sehingga L berkurang dan penari melambat walau tangannya tidak digerakkan."
+          ]
+        },
+        {
+          "h": "L tetap, energi bertambah",
+          "p": [
+            "Saat L tetap, energi kinetik bisa ditulis Eₖ = L²/(2I). Karena I ada di penyebut, I yang mengecil membuat Eₖ membesar.",
+            "Tambahan energi tidak muncul sendiri. Otot penari harus menarik beban ke dalam melawan kecenderungannya menjauh, sehingga energi berpindah dari tubuh penari ke gerak putar."
+          ]
+        },
+        {
+          "h": "Dua piringan yang disatukan",
+          "p": [
+            "Piringan diam diletakkan di atas piringan yang berputar. Momen gaya gesek di antara keduanya adalah gaya dalam, sehingga L total tetap.",
+            "Namun gesekan mengubah sebagian energi mekanik menjadi energi termal, sehingga Eₖ berkurang. Ini sepadan dengan tumbukan tak lenting pada modul Momentum dan Impuls: besaran vektornya kekal, energinya tidak."
+          ]
+        },
+        {
+          "h": "Menggelinding tanpa selip",
+          "p": [
+            "Pada roda yang menggelinding tanpa selip berlaku v = ωR. Energi potensial yang lepas terbagi menjadi gerak maju dan gerak putar, sehingga bentuk benda menentukan siapa yang sampai lebih dulu.",
+            "Titik yang menyentuh lantai diam sesaat terhadap lantai, sedangkan puncak roda melaju dua kali laju pusatnya. Karena titik sentuh tidak bergeser, gesekan statis di sini tidak melakukan kerja. Batas analogi komidi putar Raka: komidi putar sungguhan melambat karena gesekan poros."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Piringan dengan I = 0,30 kg·m² berputar 8 rad/s. Piringan diam dengan I = 0,10 kg·m² diletakkan di atasnya sampai berputar bersama. Berapa kecepatan sudut akhirnya?",
+          "steps": [
+            "L = 0,30 × 8 = 2,4 kg·m²/s.",
+            "I total = 0,40 kg·m², sehingga ω = 2,4 / 0,40 = 6 rad/s.",
+            "Energi kinetik turun dari 9,6 J menjadi 7,2 J karena gesekan antarpiringan."
+          ],
+          "ans": "6 rad/s. L tetap, dan 2,4 J berubah menjadi energi termal dan bunyi."
+        },
+        {
+          "q": "Bola pejal (I = ⅖mR²), cakram pejal, dan cincin tipis dilepas dari ketinggian 0,35 m dan menggelinding tanpa selip. Berapa laju di dasar?",
+          "steps": [
+            "Dengan I = cmR², mgh = ½mv²(1 + c), sehingga v = √(2gh/(1 + c)).",
+            "Bola: c = 0,4 memberi v = √5 ≈ 2,24 m/s.",
+            "Cakram: c = 0,5 memberi v ≈ 2,16 m/s. Cincin: c = 1 memberi v ≈ 1,87 m/s.",
+            "Massa dan jari-jari tidak muncul di hasil akhir."
+          ],
+          "ans": "Bola, cakram, lalu cincin. Yang menentukan adalah sebaran massa."
+        },
+        {
+          "q": "Penari dengan I = 4,0 kg·m² berputar 2 rad/s, lalu merapatkan tangan sampai I = 1,6 kg·m². Temanmu berkata energinya naik sehingga hukum kekekalan energi dilanggar. Benarkah?",
+          "steps": [
+            "L = 4,0 × 2 = 8 kg·m²/s, sehingga ω = 8 / 1,6 = 5 rad/s.",
+            "Eₖ berubah dari 8 J menjadi 20 J.",
+            "Selisih 12 J sama dengan kerja otot saat menarik beban ke dalam."
+          ],
+          "ans": "Klaim itu keliru. Energinya berpindah dari tubuh penari ke gerak putar."
+        }
+      ],
+      "life": "Di sanggar tari, penari yang merapatkan tangan saat berputar mempercepat putarannya. Hal serupa bisa kamu rasakan di kursi putar kelas bila memegang dua botol air lalu menariknya ke dada."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "topics": [
+    {
+      "life": "Saat mencatat kehadiran, seorang siswa dapat hadir pada dua tanggal. Gunakan pasangan identitas dan tanggal untuk rekap harian.",
+      "sections": [
+        {
+          "h": "Satuan pengamatan",
+          "p": [
+            "Awali dengan pertanyaan yang dapat dijawab. Jika pertanyaannya banyak transaksi, satu transaksi perlu dikenali walau berisi beberapa buku.",
+            "Tuliskan kamus data yang memuat nama kolom, arti, tipe, satuan dan aturan sah. Simpan kode dengan nol di depan sebagai teks."
+          ]
+        },
+        {
+          "h": "Format konsisten",
+          "p": [
+            "Penulisan kelas dengan spasi tambahan dapat memecah satu kelas menjadi beberapa kelompok. Bandingkan dengan daftar resmi sebelum menyeragamkan.",
+            "Jangan mengubah huruf pada kode yang membedakan huruf besar dan kecil. Simpan versi mentah untuk penelusuran."
+          ]
+        },
+        {
+          "h": "Kosong dan nol",
+          "p": [
+            "Nol buku adalah hasil pengamatan. Kolom kosong mungkin menandai alat belum merekam. Mengganti semua nilai kosong dengan nol bisa menurunkan rata-rata secara keliru.",
+            "Hitung banyak nilai yang hilang dan laporkan penyebut. Minta data sumber bila kehilangan memengaruhi kesimpulan."
+          ]
+        },
+        {
+          "h": "Jejak pembersihan",
+          "p": [
+            "Simpan versi mentah dan catatan keputusan. Bandingkan jumlah baris dan total sebelum serta sesudah pembersihan. Jelaskan setiap selisih.",
+            "Untuk publikasi, sajikan agregat seperlunya. Hindari memublikasikan nama peminjam atau kelompok kecil yang memungkinkan identifikasi."
+          ]
+        },
+        {
+          "h": "Mengapa kunci ditentukan sebelum menghapus salinan?",
+          "p": [
+            "Tabel berisi Sari, 2 buku, 3 Mei sebanyak dua baris. Bisa jadi itu struk yang tercatat dua kali. Bisa juga Sari memang meminjam dua kali hari itu.",
+            "Bila ada nomor transaksi, jawabannya jelas. Nomor yang sama berarti salinan, sedangkan nomor yang berbeda berarti dua kejadian. Tanpa kunci, menghapus baris kembar bisa membuang transaksi yang sah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Catatan tanggal yang sama memuat ID P:2, Q:2 dan P:2. Berapa buku jika P kedua adalah salinan?",
+          "steps": [
+            "Dua baris P adalah kejadian identik.",
+            "Tambahkan P dan Q masing-masing dua buku."
+          ],
+          "ans": "Empat buku."
+        },
+        {
+          "q": "Tiga hari mencatat 0, kosong, dan 8 kunjungan. Berapa rata-rata hari yang tercatat?",
+          "steps": [
+            "Gunakan dua pengamatan bernilai 0 dan 8.",
+            "Jumlah 8 dibagi 2."
+          ],
+          "ans": "Empat kunjungan per hari tercatat. Data belum cukup untuk rerata tiga hari."
+        },
+        {
+          "q": "Struk berisi A1:5, A2:3, A1:5, A3:kosong, A4:4 buku. Setelah dibersihkan, berapa total buku yang bisa dilaporkan, dan catatan apa yang harus ikut ditulis?",
+          "steps": [
+            "A1 muncul dua kali dengan ID yang sama, jadi disimpan satu.",
+            "Yang terisi: 5 + 3 + 4 = 12 buku dari tiga transaksi.",
+            "A3 kosong, jadi tidak boleh dianggap nol."
+          ],
+          "ans": "Laporkan 12 buku dari 3 transaksi, dengan catatan satu salinan dihapus dan satu transaksi belum terisi."
+        }
+      ]
+    },
+    {
+      "life": "Ketika membahas waktu perjalanan sekolah, pisahkan gambaran hari biasa dari risiko terlambat saat hujan.",
+      "sections": [
+        {
+          "h": "Penyebut yang tepat",
+          "p": [
+            "Jumlah waktu tunggu dinyatakan dalam menit. Membaginya dengan banyak pengunjung menghasilkan waktu rata-rata per pengunjung.",
+            "Menggabungkan dua kelompok berbeda ukuran memerlukan jumlah waktu dan jumlah orang. Merata-ratakan dua rerata begitu saja memberi bobot yang sama pada dua kelompok berbeda ukuran."
+          ]
+        },
+        {
+          "h": "Median dan urutan",
+          "p": [
+            "Urutkan dari kecil ke besar. Pada data 1, 3, 4, 10, tidak ada satu posisi tengah. Rata-rata dari 3 dan 4 adalah 3,5.",
+            "Median tidak harus berupa nilai yang benar-benar teramati."
+          ]
+        },
+        {
+          "h": "Dampak satu perubahan",
+          "p": [
+            "Jika satu pengamatan bertambah d dan n tetap, rerata bertambah d/n. Untuk median, pengaruhnya bergantung pada pergeseran posisi tengah.",
+            "Contoh 2, 4, 5 menjadi 2, 4, 50 tidak menggeser median. Mengubah 2 menjadi 20 justru dapat mengubahnya."
+          ]
+        },
+        {
+          "h": "Sebaran dan keterwakilan",
+          "p": [
+            "Dua antrean dapat punya rerata sama meski satu sangat tidak merata. Rentang memperlihatkan jarak kedua ujung tetapi mengabaikan pola di antaranya.",
+            "Ambil data beberapa hari dan jam berbeda. Dokumentasikan kapan data dikumpulkan agar perbandingan adil."
+          ]
+        },
+        {
+          "h": "Mengapa rerata tertarik oleh satu nilai?",
+          "p": [
+            "Waktu tunggu 2, 4, 5, 6, dan 13 menit mempunyai rerata 6. Bila orang terakhir menunggu 33 menit, reratanya menjadi 10. Mediannya tetap 5.",
+            "Rerata membagi rata seluruh waktu tunggu, jadi kelebihan satu orang dibebankan ke semua orang. Median hanya melihat siapa yang berada di tengah urutan. Itu sebabnya keduanya menjawab pertanyaan yang berbeda."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kelompok pagi dua orang rata-rata 4 menit, sore tiga orang rata-rata 9 menit. Berapa rerata gabungan?",
+          "steps": [
+            "Pagi menyumbang 8 menit dan sore 27 menit.",
+            "Bagi 35 dengan 5 orang."
+          ],
+          "ans": "Tujuh menit per orang."
+        },
+        {
+          "q": "Bandingkan [5,5,5] dengan [1,5,9].",
+          "steps": [
+            "Keduanya berjumlah 15 dan memiliki median 5.",
+            "Rentang pertama nol dan kedua 8."
+          ],
+          "ans": "Pusat sama tetapi kelompok kedua lebih beragam."
+        },
+        {
+          "q": "Data waktu tunggu 2, 4, 5, 6, t menit. Berapa t agar reratanya 7, dan berapa median serta rentangnya?",
+          "steps": [
+            "Total yang diperlukan 5 × 7 = 35.",
+            "t = 35 − 17 = 18.",
+            "Data terurutnya 2, 4, 5, 6, 18. Nilai tengahnya 5 dan rentangnya 18 − 2."
+          ],
+          "ans": "t = 18 menit, median 5 menit, dan rentang 16 menit."
+        }
+      ]
+    },
+    {
+      "life": "Saat menyusun laporan klub baca, sertakan periode dan sumber agar orang lain dapat membedakan koleksi buku dengan jumlah peminjaman.",
+      "sections": [
+        {
+          "h": "Menyesuaikan grafik",
+          "p": [
+            "Batang menonjolkan selisih antarkategori. Garis menunjukkan urutan, misalnya tren peminjaman per bulan. Menghubungkan kategori acak dapat menyiratkan urutan yang sebenarnya tidak ada.",
+            "Untuk memeriksa hubungan dua besaran numerik berpasangan, gunakan diagram pencar dan amati pola serta pencilan."
+          ]
+        },
+        {
+          "h": "Dasar dan interval",
+          "p": [
+            "Panjang batang menyandikan nilai sehingga dasar nol penting. Jika dua nilai 98 dan 100 digambar mulai dari 96, panjang tampak satu banding dua meskipun nilainya hampir sama.",
+            "Pada grafik garis, rentang sumbu yang dipersempit dapat membantu membaca variasi kecil bila diberi label jelas dan dibahas jujur."
+          ]
+        },
+        {
+          "h": "Penyebut perbandingan",
+          "p": [
+            "Kelas besar punya lebih banyak calon peminjam. Bandingkan persentase siswa peminjam terhadap jumlah siswa tiap kelas jika pertanyaannya tentang partisipasi.",
+            "Bedakan perubahan poin persentase dari persentase perubahan relatif. Dari 40% ke 50% berarti naik 10 poin persentase atau 25% relatif terhadap 40%."
+          ]
+        },
+        {
+          "h": "Menjelaskan tanpa berlebihan",
+          "p": [
+            "Gunakan judul yang menyebut ukuran dan periode, tampilkan sumber serta nilai pada diagram. Sertakan ringkasan teks agar makna tidak bergantung warna.",
+            "Jika peminjaman naik selama promosi, periksa pula kalender tugas. Dua peristiwa yang beriringan belum membuktikan dampak promosi."
+          ]
+        },
+        {
+          "h": "Mengapa dasar batang harus nol?",
+          "p": [
+            "Mata membandingkan panjang batang, bukan angka di sumbunya. Penjualan 90 dan 100 buku hanya berbeda sekitar 11%. Bila sumbunya mulai dari 80, panjang batangnya 10 dan 20, sehingga tampak dua kali lipat.",
+            "Titik pada grafik garis dibaca dari letaknya, jadi sumbu boleh tidak mulai dari nol asalkan ditulis jelas. Pada batang, bagian bawah yang dipotong membuat perbandingannya salah."
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "q": "Kelas A memiliki 12 peminjam dari 20 siswa, B memiliki 15 dari 30. Mana lebih tinggi partisipasinya?",
+          "steps": [
+            "A mencapai 12/20 = 60%.",
+            "B mencapai 15/30 = 50%."
+          ],
+          "ans": "Partisipasi A lebih tinggi 10 poin persentase meski jumlah peminjam B lebih banyak."
+        },
+        {
+          "q": "Satu batang setinggi 3,5 petak pada skala 4 buku per petak. Berapa nilainya dan berapa tinggi pada skala 2?",
+          "steps": [
+            "Jumlah 3,5 × 4 = 14 buku.",
+            "Bagi 14 dengan 2."
+          ],
+          "ans": "Nilai tetap 14 buku, tinggi baru 7 petak."
+        },
+        {
+          "q": "Peminjaman tiga jenis buku: novel 24, komik 18, sains 6. Sumbu tersedia 8 petak dari nol. Pilih skala bulat terkecil yang muat, lalu tentukan tinggi setiap batang.",
+          "steps": [
+            "Nilai terbesarnya 24. Skala terkecilnya 24/8 = 3 buku per petak.",
+            "Novel 24/3 = 8 petak.",
+            "Komik 18/3 = 6 petak dan sains 6/3 = 2 petak."
+          ],
+          "ans": "Skala 3 buku per petak, dengan tinggi 8, 6, dan 2 petak. Batang novel empat kali batang sains, sesuai datanya."
+        }
+      ]
+    }
+  ]
+}

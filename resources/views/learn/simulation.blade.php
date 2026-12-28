@@ -3,7 +3,7 @@
 
 @section('content')
 @php
-    $simConfig = is_array($module->simulation_config_json) ? $module->simulation_config_json : [];
+    $simConfig = array_diff_key((array) $module->simulation_config_json, array_flip(\App\Models\Module::INTERNAL_CONFIG));
     $isBattery = $module->engine_type === 'battery_ess_3d';
     $isDiagram = $module->engine_type === 'interactive_diagram';
     $isSolar = !$isBattery && !$isDiagram;
@@ -742,6 +742,9 @@
 
                 {{-- BARA SOCRATIC AI ANCHORED DIRECTLY INSIDE THE 3D STAGE (Fixes Driver.js Step 4!) --}}
                 <div x-show="!guidedOpen || guidedViewMode !== 'cover'"
+                     x-ref="baraWrap"
+                     @nk-bara-open="baraOpen = !!$event.detail.open; keepBaraInView(true)"
+                     @nk-bara-scroll="keepBaraInView()"
                      class="absolute bottom-3 right-3 z-20">
                     <x-bara-ai-drawer :module="$module" :chatLogs="$chatLogs" :anchoredInStage="true" />
                 </div>
@@ -1219,6 +1222,7 @@ function nyakolaSimulationPage() {
         guidedPlaying: false,
         guidedViewMode: 'floating', // 'cover' | 'floating'
         stageEnded: false,
+        baraOpen: false,
         studentOverridden: false,
         showCaption: false,
         videoMuted: false,
@@ -1400,6 +1404,7 @@ function nyakolaSimulationPage() {
             });
 
             window.addEventListener('resize', () => {
+                this.keepBaraInView();
                 this.clampPopupRect();
                 if (this.rightTab === 'kendali') {
                     this.redrawCurve();
@@ -1738,6 +1743,22 @@ function nyakolaSimulationPage() {
             } else {
                 this.startGuidedVideo(0);
             }
+        },
+
+        /** Di ponsel, gulir halaman secukupnya supaya kepala, kolom tulis, dan tombol panel Bara tampak penuh. */
+        keepBaraInView(force = false) {
+            const run = () => {
+                const wrap = this.$refs.baraWrap;
+                if (!this.baraOpen || !wrap || window.innerWidth >= 1024) return;
+                const box = wrap.getBoundingClientRect();
+                if (force || box.top < 0 || box.bottom > window.innerHeight) {
+                    window.scrollBy({ top: Math.round(box.bottom + 12 - window.innerHeight), behavior: 'instant' });
+                }
+            };
+            this.$nextTick(() => requestAnimationFrame(() => {
+                run();
+                setTimeout(run, 120); // sesudah tinggi panel menetap, misalnya saat papan ketik terbuka
+            }));
         },
 
         startGuidedVideo(stageIndex = 0) {

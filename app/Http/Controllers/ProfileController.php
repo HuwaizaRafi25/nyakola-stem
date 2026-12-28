@@ -10,6 +10,7 @@ use App\Models\UserModuleProgress;
 use App\Services\Gamification;
 use App\Services\LearningJourney;
 use App\Services\NyakolaSystemService;
+use App\Support\SafeText;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -141,7 +142,12 @@ class ProfileController extends Controller
         Auth::logout();
         DB::transaction(function () use ($user) {
             // Log menyimpan nama dan email sebagai teks, jadi dihapus terpisah. Sisanya terhapus lewat kunci asing.
-            DB::table('activity_logs')->where('user_id', $user->id)->delete();
+            // Pengecualian: jejak perubahan modul yang disusun mentor adalah riwayat modulnya, jadi tetap disimpan tanpa alamat IP.
+            $authored = $user->authoredModules()->pluck('id');
+            DB::table('activity_logs')->where('user_id', $user->id)->where('target_type', 'Module')->whereIn('target_id', $authored)->update(['ip_address' => null]);
+            DB::table('activity_logs')->where('user_id', $user->id)
+                ->where(fn ($q) => $q->whereNull('target_type')->orWhere('target_type', '!=', 'Module')->orWhereNull('target_id')->orWhereNotIn('target_id', $authored))
+                ->delete();
             DB::table('email_logs')->where('user_id', $user->id)->delete();
             $user->delete();
         });
@@ -190,7 +196,7 @@ class ProfileController extends Controller
             ->unique('module_id')
             ->flatMap(fn ($a) => collect($a->result_json['items'] ?? [])
                 ->where('quadrant', 'critical_misconception')
-                ->map(fn ($i) => ['module' => $a->module, 'concept' => $i['concept'] ?? null, 'stem' => Str::limit(strip_tags($i['stem'] ?? ''), 140)]))
+                ->map(fn ($i) => ['module' => $a->module, 'concept' => $i['concept'] ?? null, 'stem' => Str::limit(SafeText::plain($i['stem'] ?? ''), 140)]))
             ->take(5)
             ->values();
 

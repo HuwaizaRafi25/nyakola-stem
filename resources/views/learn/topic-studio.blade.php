@@ -26,7 +26,7 @@
     } else {
         $after = ['url' => $evaluationUrl, 'label' => 'Kerjakan evaluasi →'];
     }
-    $rawStory = trim(strip_tags((string) ($content['story'] ?? '')));
+    $rawStory = \App\Support\SafeText::plain($content['story'] ?? '');
     $observe = trim((string) ($studio['observe'] ?? '')) !== '' ? $studio['observe'] : ($content['story'] ?? '');
     $stepNames = ['amati' => 'Amati', 'A' => 'Uji A', 'B' => 'Uji B', 'bandingkan' => 'Bandingkan', 'misi' => 'Misi', 'refleksi' => 'Refleksi'];
     $baraChips = [

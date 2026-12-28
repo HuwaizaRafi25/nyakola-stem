@@ -1,0 +1,1671 @@
+{
+ "module": "E11-03",
+ "format": "Lihat database/data/bank/README.md",
+ "items": [
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Jumlah derajat kebebasan (DOF) lengan robot planar sama dengan jumlah gerak bebas independen yang menentukan posisi ujung penjepitnya.",
+   "a": "B",
+   "e": "Pada bidang datar, tiap sendi putar bebas menambah satu derajat kebebasan sehingga dua sendi memberi 2 DOF."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan penyortir buah di koperasi desa memakai dua sendi putar sejajar di atas meja datar. Apa arti dua sendi ini bagi ruang geraknya?",
+   "o": [
+    [
+     "Ujung penjepit bebas diatur pada dua sudut untuk mencapai titik koordinat bidang datar",
+     ""
+    ],
+    [
+     "Ujung penjepit bebas naik turun secara tegak menembus meja",
+     "Sendi sejajar pada bidang datar tidak menghasilkan gerak tegak lurus meja."
+    ],
+    [
+     "Ujung penjepit hanya dapat bergerak maju mundur pada satu garis lurus",
+     "Dua sendi putar bebas membentuk area dua dimensi, bukan satu garis."
+    ],
+    [
+     "Ujung penjepit dapat memutar kemiringan tiga sumbu seperti tangan manusia",
+     "Kemiringan tiga sumbu penuh memerlukan lebih banyak sendi (minimal 6 DOF)."
+    ]
+   ],
+   "a": "A",
+   "e": "Dua sendi putar pada satu bidang menghasilkan 2 DOF planar yang menjangkau pasangan koordinat (x, y) di dalam ruang kerjanya."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Kapan sebuah lengan robot dua sendi tidak memiliki lubang mati di dekat sendi bahunya?",
+   "o": [
+    [
+     "Saat panjang batang pertama dua kali batang kedua",
+     "Selisih |L₁ − L₂| = L₂ masih menyisakan lubang mati di dekat bahu."
+    ],
+    [
+     "Saat kedua batang dibuat sangat ringan dari aluminium",
+     "Berat bahan tidak mengubah batas geometri jangkauan minimum."
+    ],
+    [
+     "Saat panjang batang pertama sama dengan batang kedua",
+     ""
+    ],
+    [
+     "Saat penjepit diberi motor berkecepatan lebih tinggi",
+     "Kecepatan motor tidak mengubah selisih panjang kedua batang."
+    ]
+   ],
+   "a": "C",
+   "e": "Lubang mati berjari-jari r min = |L₁ − L₂|. Nilai ini menjadi nol hanya ketika L₁ = L₂."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C2",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Pilih semua pernyataan yang benar mengenai bagian dasar lengan robot pemilah dua sendi.",
+   "o": [
+    [
+     "Penjepit berada di ujung kerja untuk memegang benda.",
+     ""
+    ],
+    [
+     "Alas meja ikut berputar bebas sehingga menambah menjadi 3 DOF.",
+     "Alas meja terpasang diam sebagai tumpuan sendi bahu."
+    ],
+    [
+     "Sendi bahu menjadi titik asal acuan koordinat kerja lengan.",
+     ""
+    ],
+    [
+     "Bentuk ruang kerja idealnya selalu berupa persegi panjang penuh.",
+     "Putaran sendi melingkar membentuk ruang kerja gelang, bukan persegi panjang."
+    ],
+    [
+     "Sendi siku menghubungkan batang pertama dengan batang kedua.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Komponen gerak utama lengan 2-DOF adalah sendi bahu sebagai acuan (0, 0), sendi siku, dan penjepit yang menyapu gelang ruang kerja."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Pada lengan dua sendi yang berbeda panjang (L₁ ≠ L₂), jarak jangkauan minimumnya tetap selalu nol.",
+   "a": "S",
+   "e": "Jangkauan minimum adalah |L₁ − L₂|. Selama L₁ ≠ L₂, muncul lubang mati di dekat bahu yang tidak dapat disentuh."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan robot UMKM keripik memiliki L₁ = 26 cm dan L₂ = 14 cm. Berapa jangkauan minimumnya (cm)?",
+   "a": {
+    "accepted": [
+     "12",
+     "12 cm"
+    ],
+    "numeric": 12,
+    "tolerance": 0.01
+   },
+   "e": "r min = |26 − 14| = 12 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan perakit mainan memiliki L₁ = 19 cm dan L₂ = 15 cm. Berapa jangkauan maksimumnya (cm)?",
+   "a": {
+    "accepted": [
+     "34",
+     "34 cm"
+    ],
+    "numeric": 34,
+    "tolerance": 0.01
+   },
+   "e": "r maks = 19 + 15 = 34 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Sebuah baut terletak di koordinat (21 cm, 28 cm) dari sendi bahu lengan robot. Berapa jarak lurus baut itu dari bahu (cm)?",
+   "a": {
+    "accepted": [
+     "35",
+     "35 cm"
+    ],
+    "numeric": 35,
+    "tolerance": 0.01
+   },
+   "e": "r = √(21² + 28²) = √(441 + 784) = √1.225 = 35 cm."
+  },
+  {
+   "t": 0,
+   "y": "short",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan 2-DOF memiliki L₁ = 22 cm dan L₂ = 18 cm dengan sudut θ₁ = 0° dan θ₂ = 90°. Berapa koordinat x ujung penjepit (cm)?",
+   "a": {
+    "accepted": [
+     "22",
+     "22 cm"
+    ],
+    "numeric": 22,
+    "tolerance": 0.01
+   },
+   "e": "x = 22 cos 0° + 18 cos 90° = 22(1) + 18(0) = 22 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan pelipat kotak di kantin sekolah memiliki L₁ = 24 cm dan L₂ = 12 cm. Saat θ₁ = 60° dan θ₂ = 30° (cos 60° = 0,5; sin 60° = 0,866; sin 90° = 1), berapa koordinat y ujung penjepit?",
+   "o": [
+    [
+     "26,8 cm",
+     "Sudut θ₂ = 30° dipakai langsung tanpa dijumlahkan dengan θ₁ menjadi 90° (20,78 + 6)."
+    ],
+    [
+     "32,8 cm",
+     ""
+    ],
+    [
+     "24,0 cm",
+     "Memakai cos 60° bukan sin 60° untuk komponen tegak y (12 + 12)."
+    ],
+    [
+     "36,0 cm",
+     "Langsung menjumlahkan panjang batang L₁ + L₂ seolah menunjuk tegak lurus."
+    ]
+   ],
+   "a": "B",
+   "e": "y = 24 sin 60° + 12 sin(60° + 30°) = 24(0,866) + 12(1) = 20,78 + 12 = 32,78 ≈ 32,8 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan pemindah botol memiliki L₁ = 31 cm dan L₂ = 11 cm. Di antara koordinat berikut, manakah yang tepat berada di batas dalam ruang kerja?",
+   "o": [
+    [
+     "(10 cm, 10 cm)",
+     "Jarak lurusnya √200 ≈ 14,1 cm, masih di dalam lubang mati (< 20 cm)."
+    ],
+    [
+     "(20 cm, 20 cm)",
+     "Jarak lurusnya √800 ≈ 28,3 cm, berada di tengah ruang kerja bukan batas dalam."
+    ],
+    [
+     "(30 cm, 32 cm)",
+     "Jarak lurusnya √1.924 ≈ 43,9 cm, justru di luar batas maksimum 42 cm."
+    ],
+    [
+     "(12 cm, 16 cm)",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Batas dalam r min = |31 − 11| = 20 cm. Titik (12, 16) memiliki r = √(144 + 256) = 20 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan 2-DOF memiliki L₁ = 18 cm dan L₂ = 12 cm. Saat θ₁ = 0° dan θ₂ = 60° (cos 60° = 0,5), berapa koordinat x ujung penjepit?",
+   "o": [
+    [
+     "24 cm",
+     ""
+    ],
+    [
+     "30 cm",
+     "Lupa mengalikan L₂ dengan cos 60° sehingga menjumlahkan 18 + 12."
+    ],
+    [
+     "28,4 cm",
+     "Memakai sin 60° (0,866) bukan cos 60° pada komponen x (18 + 10,39)."
+    ],
+    [
+     "6 cm",
+     "Mengurangkan komponen mendatar 18 − 12 seolah sudutnya 180°."
+    ]
+   ],
+   "a": "A",
+   "e": "x = 18 cos 0° + 12 cos 60° = 18 + 12(0,5) = 24 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Sebuah penjepit harus menjangkau titik di koordinat (16 cm, 12 cm) dan titik lain di (24 cm, 32 cm). Berapa panjang minimum jumlah L₁ + L₂ yang dibutuhkan?",
+   "o": [
+    [
+     "28 cm",
+     "Hanya menghitung jumlah 16 + 12 dari titik pertama yang lebih dekat."
+    ],
+    [
+     "56 cm",
+     "Menjumlahkan koordinat x + y titik kedua (24 + 32), bukan jarak lurus."
+    ],
+    [
+     "40 cm",
+     ""
+    ],
+    [
+     "20 cm",
+     "Hanya memakai jarak titik pertama √(16² + 12²), mengabaikan titik kedua."
+    ]
+   ],
+   "a": "C",
+   "e": "Jarak titik pertama 20 cm, titik kedua √(24² + 32²) = 40 cm. Jadi L₁ + L₂ minimal 40 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Data posisi lubang sekrup di bengkel sekolah: X (8 cm, 6 cm), Y (18 cm, 24 cm), Z (33 cm, 44 cm). Lengan yang terpasang memiliki L₁ = 30 cm dan L₂ = 14 cm. Lubang mana saja yang gagal dijangkau?",
+   "o": [
+    [
+     "Hanya lubang Z karena X dan Y masih di bawah 44 cm",
+     "Lubang X berjarak 10 cm, kurang dari batas dalam |30 − 14| = 16 cm."
+    ],
+    [
+     "Hanya lubang X karena Y dan Z masih berada di meja yang sama",
+     "Lubang Z berjarak 55 cm, melebihi batas luar 30 + 14 = 44 cm."
+    ],
+    [
+     "Ketiga lubang terjangkau karena nilai x tiap titik di bawah 44 cm",
+     "Keterjangkauan dihitung dari jarak lurus r = √(x² + y²), bukan x saja."
+    ],
+    [
+     "Lubang X karena terlalu dekat dan lubang Z karena terlalu jauh",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "r min = 16 cm, r maks = 44 cm. X: r = 10 cm (< 16), Y: r = 30 cm (aman), Z: r = 55 cm (> 44)."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan sortir benih memiliki L₁ = 28 cm dan L₂ = 16 cm. Pilih semua titik yang berada DI DALAM ruang kerja (termasuk batas).",
+   "o": [
+    [
+     "(−24 cm, 18 cm).",
+     ""
+    ],
+    [
+     "(16 cm, 12 cm).",
+     ""
+    ],
+    [
+     "(6 cm, 8 cm).",
+     "Jaraknya 10 cm, lebih kecil dari lubang mati 12 cm."
+    ],
+    [
+     "(36 cm, 36 cm).",
+     "Jaraknya 50,9 cm, melewati batas maksimum 44 cm."
+    ],
+    [
+     "(0 cm, 44 cm).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "r min = 12 cm dan r maks = 44 cm. Jarak (16,12) = 20 cm, (0,44) = 44 cm, (−24,18) = 30 cm; ketiganya memenuhi 12 ≤ r ≤ 44."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan robot 2-DOF memiliki batang L₁ = 25 cm dan L₂ = 25 cm. Saat θ₁ = 90° dan θ₂ = −90° relatif terhadap L₁, pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Ujung penjepit berada tepat 25 cm di sebelah kanan sendi bahu.",
+     ""
+    ],
+    [
+     "Koordinat y ujung penjepit sama dengan 25 cm.",
+     ""
+    ],
+    [
+     "Ujung penjepit menyentuh tepat titik asal (0, 0).",
+     "Lengan hanya menyentuh titik asal bila θ₂ = 180°, bukan −90°."
+    ],
+    [
+     "Jarak lurus ujung penjepit dari sendi bahu sekitar 35,4 cm.",
+     ""
+    ],
+    [
+     "Batang kedua mengarah lurus ke atas sejajar batang pertama.",
+     "Karena θ₁ + θ₂ = 0°, batang kedua justru mengarah mendatar ke kanan."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "x = 25 cos 90° + 25 cos 0° = 25 cm, y = 25 sin 90° + 25 sin 0° = 25 cm, r = √(25² + 25²) = 35,4 cm."
+  },
+  {
+   "t": 0,
+   "y": "multi",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Sebuah proyek siswa ingin menempatkan wadah pakan ikan di samping lengan L₁ = 20 cm, L₂ = 10 cm. Jika dudukan bahu digeser 10 cm ke kiri, akibat apa saja yang benar?",
+   "o": [
+    [
+     "Batas lubang mati tetap 10 cm karena panjang batang tidak diubah.",
+     ""
+    ],
+    [
+     "Jarak lurus ke wadah bertambah untuk titik di sebelah kanan.",
+     ""
+    ],
+    [
+     "Lubang mati menghilang otomatis karena posisi alas berubah.",
+     "Lubang mati bergantung pada |L₁ − L₂|, bukan posisi alas di meja."
+    ],
+    [
+     "Jangkauan maksimum langsung bertambah menjadi 40 cm.",
+     "Menggeser alas tidak memperpanjang batang L₁ maupun L₂."
+    ],
+    [
+     "Jangkauan maksimum lengan tetap 30 cm relatif terhadap bahu barunya.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Pergeseran alas hanya memindahkan pusat lingkaran ruang kerja tanpa mengubah jari-jari dalam 10 cm maupun jari-jari luar 30 cm."
+  },
+  {
+   "t": 0,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Jika dua pasangan titik sama-sama memiliki koordinat x + y = 40 cm, maka jarak lurus keduanya dari sendi bahu pasti sama.",
+   "a": "S",
+   "e": "Jarak lurus adalah √(x² + y²). Contoh: (20, 20) berjarak 28,3 cm, sedangkan (40, 0) berjarak 40 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Pada meja pengemasan sabun UMKM, robot hanya perlu memindahkan kotak dari ban kanan ke ban kiri pada bidang datar. Apa keuntungan utama memakai lengan 2-DOF dibanding 5-DOF?",
+   "o": [
+    [
+     "Biaya rangka lebih hemat, bobot lebih ringan, dan perhitungan sudut jauh lebih sederhana",
+     ""
+    ],
+    [
+     "Ruang kerja 2-DOF otomatis mencakup ketinggian tiga dimensi tanpa sendi tegak",
+     "Gerak dua sendi sejajar terbatas pada satu bidang datar."
+    ],
+    [
+     "Lengan 2-DOF tidak pernah memiliki lubang mati meski panjang batangnya berbeda",
+     "Lubang mati tetap muncul jika L₁ ≠ L₂."
+    ],
+    [
+     "Lengan 5-DOF tidak mampu bekerja di ruangan berpenerangan lampu biasa",
+     "Jumlah sendi tidak terkait dengan pencahayaan ruang kerja."
+    ]
+   ],
+   "a": "A",
+   "e": "Jumlah DOF harus disesuaikan kebutuhan tugas agar tidak memboroskan biaya, massa penggerak, dan kerumitan pengendali."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C4",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Lengan 2-DOF memiliki L₁ = 30 cm dan L₂ = 18 cm. Seorang teknisi berkata, \"Komponen di titik (6 cm, 8 cm) dekat sekali dengan bahu, pasti mudah diambil, sedangkan komponen di (−24 cm, 32 cm) gagal diambil karena bertanda negatif.\" Evaluasi kedua klaim itu dengan hitungan.",
+   "a": {
+    "model_answer": "r min = |30 − 18| = 12 cm dan r maks = 30 + 18 = 48 cm. Klaim pertama keliru karena jarak (6, 8) adalah √(36 + 64) = 10 cm, berada di dalam lubang mati (< 12 cm) sehingga tidak terjangkau. Klaim kedua juga keliru karena jarak (−24, 32) adalah √(576 + 1.024) = 40 cm, aman di antara 12 cm dan 48 cm; tanda negatif hanya menunjukkan arah kuadran kiri.",
+    "rubric": [
+     "Menghitung r min = 12 cm dan r maks = 48 cm.",
+     "Menghitung jarak (6, 8) = 10 cm dan menyimpulkan berada di lubang mati.",
+     "Menghitung jarak (−24, 32) = 40 cm dan menjelaskan tanda negatif hanya menunjukkan arah.",
+     "Menjelaskan mengapa dekat belum tentu terjangkau saat L₁ ≠ L₂."
+    ]
+   },
+   "e": "Gunakan jarak lurus √(x² + y²) dan bandingkan terhadap kedua batas |L₁ − L₂| dan L₁ + L₂."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Panitia lomba robot memberi aturan area ambil barang berada antara jarak 5 cm sampai 45 cm dari pangkal robot. Dua desain diusulkan: Desain P (L₁ = 25 cm, L₂ = 25 cm) dan Desain Q (L₁ = 35 cm, L₂ = 15 cm). Desain mana yang lebih tepat?",
+   "o": [
+    [
+     "Desain Q, karena batang pertamanya lebih panjang sehingga kuat mengangkat beban",
+     "Desain Q memiliki lubang mati 20 cm sehingga gagal mengambil barang antara 5 cm sampai 20 cm."
+    ],
+    [
+     "Keduanya sama baiknya karena jumlah L₁ + L₂ keduanya sama-sama 50 cm",
+     "Batas dalamnya berbeda jauh: 0 cm untuk P dan 20 cm untuk Q."
+    ],
+    [
+     "Desain P, karena jangkauannya 0–50 cm menutup penuh rentang 5–45 cm",
+     ""
+    ],
+    [
+     "Tidak ada yang memenuhi karena jarak 45 cm lebih besar dari salah satu batang",
+     "Yang menentukan jangkauan maksimum adalah jumlah kedua batang (50 cm), bukan satu batang."
+    ]
+   ],
+   "a": "C",
+   "e": "Desain P mencakup 0–50 cm (seluruh rentang 5–45 cm terpenuhi). Desain Q hanya mencakup 20–50 cm sehingga gagal di rentang 5–20 cm."
+  },
+  {
+   "t": 0,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Siswa mengusulkan menambah satu sendi putar ekstra pada lengan planar sehingga menjadi 3-DOF tanpa mengubah bidang gerak, agar titik lubang mati hilang. Nilailah alasan tersebut.",
+   "o": [
+    [
+     "Keliru total karena sendi ketiga tidak pernah mampu menggeser posisi ujung",
+     "Sendi ketiga memang menambah fleksibilitas orientasi dan jangkauan dalam."
+    ],
+    [
+     "Masuk akal, tetapi lebih mahal dan rumit daripada menyamakan L₁ dan L₂",
+     ""
+    ],
+    [
+     "Wajib dilakukan karena lengan 2-DOF mustahil menyamakan L₁ dan L₂",
+     "Menyamakan L₁ = L₂ jauh lebih sederhana untuk menghapus lubang mati."
+    ],
+    [
+     "Otomatis menurunkan torsi beban pada sendi bahu menjadi nol",
+     "Sendi tambahan justru menambah berat di ujung sehingga memperbesar beban torsi bahu."
+    ]
+   ],
+   "a": "B",
+   "e": "Jika tujuannya hanya menghilangkan lubang mati di bidang datar, menyamakan panjang L₁ = L₂ jauh lebih hemat daripada menambah sendi ketiga."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C5",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Bengkel koperasi memerlukan lengan pemilah pada meja dengan area target berjarak 15 cm hingga 55 cm dari bahu. Ada usulan membeli lengan 4-DOF seharga dua kali lengan 2-DOF. Berikan rekomendasi disertai alasan teknis dan ekonomis.",
+   "a": {
+    "model_answer": "Lengan 2-DOF sudah cukup karena semua target berada pada satu bidang datar. Pilih misalnya L₁ = 35 cm dan L₂ = 25 cm (r min = 10 cm, r maks = 60 cm) yang menutup penuh rentang 15–55 cm. Lengan 4-DOF tidak diperlukan sehingga pemborosan biaya, bobot tambahan, dan kerumitan pemrograman dapat dihindari.",
+    "rubric": [
+     "Menentukan bahwa tugas bidang datar cukup memakai 2-DOF.",
+     "Mengusulkan pasangan L₁ dan L₂ yang menutup 15–55 cm.",
+     "Memverifikasi |L₁ − L₂| ≤ 15 dan L₁ + L₂ ≥ 55.",
+     "Membandingkan biaya dan kerumitan dengan lengan 4-DOF."
+    ]
+   },
+   "e": "Pilih jumlah DOF minimum yang memenuhi ruang kerja target."
+  },
+  {
+   "t": 0,
+   "y": "essay",
+   "l": "C6",
+   "c": "Derajat kebebasan dan ruang kerja",
+   "q": "Rancang ukuran batang L₁ dan L₂ untuk lengan pemilah bibit hidroponik 2-DOF yang harus menjangkau baki dari jarak 10 cm sampai 46 cm dari bahu. Batang kedua tidak boleh melebihi 24 cm agar tidak menyenggol rak. Hitung dan periksa salah satu posisi ujungnya pada sudut pilihanmu.",
+   "a": {
+    "model_answer": "Syarat: |L₁ − L₂| ≤ 10 cm, L₁ + L₂ ≥ 46 cm, dan L₂ ≤ 24 cm. Contoh rancangan: L₁ = 28 cm dan L₂ = 22 cm. Cek batas: r min = |28 − 22| = 6 cm (≤ 10 cm) dan r maks = 28 + 22 = 50 cm (≥ 46 cm), L₂ = 22 cm (≤ 24 cm). Uji sudut θ₁ = 0°, θ₂ = 90°: x = 28 cos 0° + 22 cos 90° = 28 cm, y = 28 sin 0° + 22 sin 90° = 22 cm, r = √(28² + 22²) = 35,6 cm (berada aman di dalam rentang).",
+    "rubric": [
+     "Memenuhi |L₁ − L₂| ≤ 10 cm dengan hitungan jelas.",
+     "Memenuhi L₁ + L₂ ≥ 46 cm dengan hitungan jelas.",
+     "Mematuhi batas L₂ ≤ 24 cm.",
+     "Menghitung koordinat (x, y) dan jarak r pada satu pasangan sudut yang valid."
+    ]
+   },
+   "e": "Periksa semua batas geometri sebelum menghitung satu posisi kerja."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Penggerak dan sensor robot",
+   "q": "Encoder pada roda robot menghitung jumlah pulsa per putaran (PPR) untuk memperkirakan jarak tempuh roda.",
+   "a": "B",
+   "e": "Jarak tempuh diperoleh dari perbandingan pulsa terbaca terhadap PPR dikalikan keliling roda 2πR."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sebuah motor servo menghasilkan torsi terukur pas sama dengan berat dikalikan jarak beban tanpa faktor keamanan. Risiko apa yang paling mungkin terjadi saat robot bekerja?",
+   "o": [
+    [
+     "Lengan akan berputar terlalu cepat hingga melewati batas ruangan",
+     "Kekurangan cadangan torsi membuat motor terbebani, bukan melaju terlalu kencang."
+    ],
+    [
+     "Pembacaan encoder otomatis berhenti selamanya meski roda berputar",
+     "Encoder membaca gerak mekanik roda terpisah dari cadangan torsi motor."
+    ],
+    [
+     "Berat benda di ujung lengan otomatis berkurang separuhnya",
+     "Beban gravitasi tidak berkurang saat motor kekurangan torsi."
+    ],
+    [
+     "Motor berisiko macet atau panas saat ada percepatan atau gesekan",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Faktor keamanan (> 1) menanggung torsi tambahan akibat percepatan, gesekan sendi, dan ketidakteraturan beban."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Penggerak dan sensor robot",
+   "q": "Mengapa sensor ultrasonik lebih tahan dipakai di halaman sekolah yang terik dibandingkan sensor inframerah (IR) pantul murah?",
+   "o": [
+    [
+     "Ultrasonik menyerap cahaya matahari sebagai sumber tenaga tambahan",
+     "Sensor ultrasonik tetap memakai daya listrik dari baterai/pengendali."
+    ],
+    [
+     "Ultrasonik memakai pantulan bunyi sehingga tidak terganggu cahaya matahari",
+     ""
+    ],
+    [
+     "Ultrasonik tidak pernah terpengaruh oleh sudut kemiringan permukaan apa pun",
+     "Bidang miring tetap membelokkan gema bunyi sehingga pantulan dapat hilang."
+    ],
+    [
+     "Sensor IR tidak bisa bekerja pada jarak kurang dari dua meter",
+     "Sensor IR murah justru bekerja di jarak sangat dekat (sekitar 4–80 cm)."
+    ]
+   ],
+   "a": "B",
+   "e": "Sensor IR murah rentan gangguan sinar matahari dan penyerapan permukaan gelap, sedangkan ultrasonik bekerja dengan gema bunyi."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C2",
+   "c": "Penggerak dan sensor robot",
+   "q": "Pilih semua pernyataan yang benar mengenai cara kerja roda encoder dan penggerak robot.",
+   "o": [
+    [
+     "Faktor keamanan FS boleh diisi kurang dari 1 supaya motor lebih murah.",
+     "FS harus lebih besar dari 1 untuk memberi cadangan keamanan gerak."
+    ],
+    [
+     "Jarak tempuh satu putaran penuh roda sama dengan jari-jari R saja.",
+     "Satu putaran penuh menempuh keliling 2πR, bukan R."
+    ],
+    [
+     "Makin besar PPR encoder, makin halus ketelitian jarak per satu pulsa.",
+     ""
+    ],
+    [
+     "Rugi gesekan roda gigi diperhitungkan melalui nilai efisiensi η kurang dari 1.",
+     ""
+    ],
+    [
+     "Roda gigi penurun putaran menaikkan torsi keluar sambil menurunkan kecepatan putar.",
+     ""
+    ]
+   ],
+   "a": [
+    "C",
+    "D",
+    "E"
+   ],
+   "e": "Encoder ber-PPR tinggi memperkecil langkah jarak per pulsa; gearbox menukar putaran dengan torsi dengan rugi efisiensi η."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sensor jarak ultrasonik tetap menghasilkan pembacaan akurat terhadap semua benda rata berapa pun sudut kemiringannya.",
+   "a": "S",
+   "e": "Pada permukaan rata yang terlalu miring, gema bunyi memantul menjauhi penerima sehingga pembacaan meleset atau hilang."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Lengan robot perpustakaan mengangkat buku 0,6 kg pada jarak mendatar 0,3 m (g = 10 m/s²) dengan FS = 1,5. Berapa torsi minimum yang dibutuhkan (N·m)?",
+   "a": {
+    "accepted": [
+     "2,7",
+     "2.7",
+     "2,7 N·m",
+     "2,7 Nm"
+    ],
+    "numeric": 2.7,
+    "tolerance": 0.01
+   },
+   "e": "τ = 0,6 × 10 × 0,3 × 1,5 = 2,7 N·m."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Motor bertorsi 1,2 N·m dihubungkan ke roda gigi rasio 5 : 1 dengan efisiensi 0,85. Berapa torsi keluarnya (N·m)?",
+   "a": {
+    "accepted": [
+     "5,1",
+     "5.1",
+     "5,1 N·m",
+     "5,1 Nm"
+    ],
+    "numeric": 5.1,
+    "tolerance": 0.01
+   },
+   "e": "τ keluar = 1,2 × 5 × 0,85 = 5,1 N·m."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Roda robot berjari-jari 10 cm memakai encoder 200 PPR. Bila terbaca 100 pulsa, berapa jarak tempuh robot (cm, π ≈ 3,1416)?",
+   "a": {
+    "accepted": [
+     "31,4",
+     "31.4",
+     "31,4 cm",
+     "31,42 cm"
+    ],
+    "numeric": 31.4,
+    "tolerance": 0.01
+   },
+   "e": "s = (100 / 200) × 2 × 3,1416 × 10 = 0,5 × 62,83 = 31,42 ≈ 31,4 cm."
+  },
+  {
+   "t": 1,
+   "y": "short",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Keliling roda gerobak robot adalah 40 cm. Jika ketelitian yang diinginkan paling kasar 0,5 cm per pulsa, berapa PPR minimum encoder yang diperlukan?",
+   "a": {
+    "accepted": [
+     "80",
+     "80 PPR"
+    ],
+    "numeric": 80,
+    "tolerance": 0.01
+   },
+   "e": "PPR = 40 / 0,5 = 80 PPR."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Lengan pengaduk bumbu UMKM menahan beban 1,0 kg pada jarak 0,35 m (g = 10 m/s²) dengan FS = 1,6. Berapa torsi minimum yang harus tersedia pada sendi?",
+   "o": [
+    [
+     "5,6 N·m",
+     ""
+    ],
+    [
+     "3,5 N·m",
+     "Lupa mengalikan faktor keamanan FS = 1,6."
+    ],
+    [
+     "0,56 N·m",
+     "Lupa mengalikan percepatan gravitasi g = 10 m/s²."
+    ],
+    [
+     "2,2 N·m",
+     "Torsi statis 3,5 N·m dibagi FS = 1,6, bukan dikalikan."
+    ]
+   ],
+   "a": "A",
+   "e": "τ = 1,0 × 10 × 0,35 × 1,6 = 5,6 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sebuah motor berputar 200 rpm dan terhubung ke roda gigi rasio 4 : 1 berefisiensi 0,75. Jika torsi motor 2,0 N·m, berapa putaran keluar dan torsi keluarnya?",
+   "o": [
+    [
+     "50 rpm dan 8,0 N·m",
+     "Efisiensi 0,75 dilupakan sehingga torsi keluar dihitung 2 × 4 saja."
+    ],
+    [
+     "800 rpm dan 6,0 N·m",
+     "Putaran justru dikalikan rasio 4, padahal penurun putaran membagi kecepatan."
+    ],
+    [
+     "50 rpm dan 6,0 N·m",
+     ""
+    ],
+    [
+     "150 rpm dan 6,0 N·m",
+     "Putaran dikalikan efisiensi 0,75, padahal efisiensi mengurangi torsi bukan putaran."
+    ]
+   ],
+   "a": "C",
+   "e": "n keluar = 200 / 4 = 50 rpm; τ keluar = 2,0 × 4 × 0,75 = 6,0 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Roda robot berjari-jari 7 cm (gunakan π = 22/7) memakai encoder 88 PPR. Berapa jarak tempuh saat terbaca 220 pulsa?",
+   "o": [
+    [
+     "55 cm",
+     "Keliling hanya dihitung πR = 22 cm, lupa faktor 2 pada 2πR."
+    ],
+    [
+     "44 cm",
+     "Ini baru keliling satu putaran roda, belum dikalikan 2,5 putaran."
+    ],
+    [
+     "17,6 cm",
+     "Perbandingan pulsa dan PPR terbalik menjadi 88 / 220."
+    ],
+    [
+     "110 cm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "s = (220 / 88) × 2 × (22/7) × 7 = 2,5 × 44 = 110 cm."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Penggerak dan sensor robot",
+   "q": "Robot penyiram kebun membutuhkan torsi sendi 6,0 N·m melalui roda gigi rasio 3 : 1 berefisiensi 0,80. Berapa torsi minimum motor sebelum masuk roda gigi?",
+   "o": [
+    [
+     "2,0 N·m",
+     "Efisiensi 0,80 diabaikan sehingga dihitung 6,0 / 3 saja."
+    ],
+    [
+     "2,5 N·m",
+     ""
+    ],
+    [
+     "1,6 N·m",
+     "Efisiensi justru dikalikan (2,0 × 0,80), bukan membagi."
+    ],
+    [
+     "14,4 N·m",
+     "Rasio dikalikan pada torsi keluar bukan dibagi."
+    ]
+   ],
+   "a": "B",
+   "e": "τ motor = τ butuh / (i × η) = 6,0 / (3 × 0,80) = 6,0 / 2,4 = 2,5 N·m."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Tiga motor diuji untuk mengangkat beban butuh torsi 4,0 N·m (putaran keluar ≥ 30 rpm) melalui roda gigi 4 : 1 berefisiensi 0,80. Motor P: 1,0 N·m, 160 rpm; Motor Q: 1,4 N·m, 160 rpm; Motor R: 1,8 N·m, 100 rpm. Mana yang memenuhi semua syarat?",
+   "o": [
+    [
+     "Motor P dan Q karena keduanya memiliki putaran keluar 40 rpm",
+     "Motor P hanya memberi 1,0 × 4 × 0,80 = 3,2 N·m (< 4,0 N·m)."
+    ],
+    [
+     "Motor Q dan R karena keduanya menghasilkan torsi di atas 4,0 N·m",
+     "Motor R hanya berputar 100 / 4 = 25 rpm (< 30 rpm)."
+    ],
+    [
+     "Ketiga motor gagal karena efisiensi 0,80 memotong semua torsi",
+     "Motor Q menghasilkan 1,4 × 4 × 0,80 = 4,48 N·m dan 40 rpm, keduanya lolos."
+    ],
+    [
+     "Hanya Motor Q yang memenuhi syarat torsi maupun putaran keluar",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Torsi keluar: P = 3,2 (gagal), Q = 4,48 N·m & 40 rpm (lolos), R = 5,76 N·m & 25 rpm (gagal putaran)."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Robot gudang memakai roda berjari-jari 6 cm (keliling ≈ 37,7 cm). Pilih semua pernyataan yang benar mengenai pilihan encoder.",
+   "o": [
+    [
+     "Encoder 40 PPR menghasilkan langkah di bawah 1,0 cm tiap pulsa.",
+     ""
+    ],
+    [
+     "Jika roda selip di lantai basah, encoder tetap menghitung pulsa meski robot tidak maju.",
+     ""
+    ],
+    [
+     "Encoder 10 PPR lebih teliti dibandingkan encoder 100 PPR.",
+     "PPR lebih kecil membuat jarak per pulsa jauh lebih kasar."
+    ],
+    [
+     "Encoder 20 PPR menghasilkan langkah sekitar 1,88 cm tiap pulsa.",
+     ""
+    ],
+    [
+     "Mengganti roda menjadi lebih besar membuat langkah jarak per pulsa menjadi lebih kecil.",
+     "Keliling roda bertambah sehingga tiap pulsa mewakili jarak lebih panjang."
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "D"
+   ],
+   "e": "Langkah = 37,7 / PPR. Jadi 20 PPR → 1,88 cm dan 40 PPR → 0,94 cm. Selip membuat pembacaan encoder berbeda dari posisi nyata."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Robot pembersih lantai sekolah sering melewati tirai kain tebal dan pintu kaca bening. Pilih semua keterbatasan sensor jarak yang perlu diwaspadai.",
+   "o": [
+    [
+     "Kain lunak cenderung menyerap sebagian gelombang ultrasonik.",
+     ""
+    ],
+    [
+     "Semua sensor ultrasonik selalu kebal terhadap penyerapan permukaan lunak.",
+     "Busa dan kain lunak justru melemahkan gema ultrasonik."
+    ],
+    [
+     "Permukaan miring tajam dapat membelokkan pantulan ultrasonik menjauhi penerima.",
+     ""
+    ],
+    [
+     "Sensor inframerah selalu membaca lebih akurat di bawah sinar matahari langsung.",
+     "Sinar matahari mengandung komponen inframerah yang mengganggu sensor."
+    ],
+    [
+     "Kaca bening dapat ditembus cahaya sensor inframerah tanpa memantul.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "Sifat permukaan (lunak, bening, gelap, miring) dan cahaya sekitar sangat memengaruhi akurasi sensor jarak."
+  },
+  {
+   "t": 1,
+   "y": "multi",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sebuah motor 1,2 N·m dengan rasio 5 : 1 (η = 0,80) dipakai pada lengan beban 0,8 kg. Pilih semua pernyataan evaluasi yang benar (g = 10 m/s², FS = 1,5).",
+   "o": [
+    [
+     "Torsi keluar penggerak adalah 4,8 N·m.",
+     ""
+    ],
+    [
+     "Untuk lengan sepanjang 0,5 m, penggerak tetap aman karena mengabaikan FS memberi 4,0 N·m.",
+     "Faktor keamanan 1,5 wajib dipakai sehingga butuh 6,0 N·m."
+    ],
+    [
+     "Jika efisiensi turun ke 0,60, torsi keluar justru naik menjadi 6,0 N·m.",
+     "Efisiensi turun memangkas torsi keluar menjadi 1,2 × 5 × 0,60 = 3,6 N·m."
+    ],
+    [
+     "Untuk lengan sepanjang 0,5 m, torsi yang dibutuhkan adalah 6,0 N·m (tidak aman).",
+     ""
+    ],
+    [
+     "Untuk lengan sepanjang 0,3 m, torsi yang dibutuhkan adalah 3,6 N·m (aman).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "τ keluar = 1,2 × 5 × 0,80 = 4,8 N·m. Untuk L = 0,3 m butuh 3,6 N·m (aman); untuk L = 0,5 m butuh 6,0 N·m (melebihi 4,8 N·m)."
+  },
+  {
+   "t": 1,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Saat roda robot tergelincir di atas lantai licin, hitungan jarak dari encoder selalu lebih besar daripada jarak perpindahan sebenarnya.",
+   "a": "B",
+   "e": "Saat selip, roda tetap berputar dan menambah pulsa encoder walaupun badan robot tidak bergerak maju sejauh itu."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Mengapa perbandingan antara dua sensor jarak tidak cukup hanya melihat rentang jarak maksimumnya?",
+   "o": [
+    [
+     "Karena cahaya, warna objek, bahan, dan sudut pantul ikut menentukan",
+     ""
+    ],
+    [
+     "Karena rentang maksimum hanya berlaku saat robot sedang diam",
+     "Rentang berlaku saat robot diam maupun bergerak. Yang mengubah bacaan adalah kondisi pantulnya."
+    ],
+    [
+     "Karena sensor berentang panjang tidak bisa membaca benda dekat",
+     "Batas dekat memang ada, tetapi itu bagian dari spesifikasi rentang dan belum menerangkan pengaruh permukaan benda."
+    ],
+    [
+     "Karena rentang maksimum selalu lebih kecil di lapangan daripada di brosur",
+     "Ini hanya menilai angka rentang lagi. Sudut dan bahan benda tetap belum diperiksa."
+    ]
+   ],
+   "a": "A",
+   "e": "Spesifikasi lingkungan (cahaya, warna, kekerasan bahan, dan sudut pantul) wajib diperiksa bersamaan dengan rentang jarak."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C4",
+   "c": "Penggerak dan sensor robot",
+   "q": "Robot pengantar barang di kantin memiliki roda berjari-jari 5 cm dengan encoder 100 PPR. Di lantai keramik kering, 400 pulsa membawa robot sejauh 125,7 cm. Di lantai basah, 400 pulsa hanya memindahkan robot sejauh 98 cm. Jelaskan penyebab perbedaan tersebut dengan hitungan.",
+   "a": {
+    "model_answer": "Jarak teoretis 400 pulsa = (400 / 100) × 2π × 5 = 4 × 31,42 = 125,66 ≈ 125,7 cm, tepat cocok di lantai kering. Di lantai basah terjadi selip roda sehingga sebagian putaran tidak menggerakkan badan robot. Selisih jarak 125,7 − 98 = 27,7 cm menunjukkan sekitar 22% putaran hilang karena selip.",
+    "rubric": [
+     "Menghitung jarak teoretis 4 putaran ≈ 125,7 cm.",
+     "Menyimpulkan pembacaan di lantai kering sesuai teori tanpa selip.",
+     "Mengidentifikasi selip roda di lantai basah sebagai penyebab selisih 27,7 cm.",
+     "Menyebut bahwa encoder hanya mengukur putaran poros, bukan gerak nyata terhadap lantai."
+    ]
+   },
+   "e": "Encoder harus dipadukan dengan pengecekan selip atau sensor tambahan bila lantai licin."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Penggerak dan sensor robot",
+   "q": "Untuk lengan robot yang mengangkat beban 1,0 kg pada jarak 0,3 m (g = 10 m/s², FS = 1,5), seorang siswa memilih motor 1,5 N·m dengan rasio 3 : 1 (η = 0,80). Evaluasilah pilihannya.",
+   "o": [
+    [
+     "Sudah cukup tepat karena 1,5 × 3 = 4,5 N·m pas dengan kebutuhan",
+     "Siswa mengabaikan efisiensi 0,80 yang menurunkan torsi keluar menjadi 3,6 N·m."
+    ],
+    [
+     "Sudah sangat berlebih karena torsi statisnya hanya 3,0 N·m",
+     "Mengabaikan FS = 1,5 membuat motor rawan macet saat mulai bergerak."
+    ],
+    [
+     "Tidak cukup, karena torsi keluarnya hanya 3,6 N·m dari kebutuhan 4,5 N·m",
+     ""
+    ],
+    [
+     "Gagal karena putaran keluar pasti turun menjadi nol",
+     "Rasio 3 : 1 menurunkan kecepatan sepertiga, bukan menghentikannya."
+    ]
+   ],
+   "a": "C",
+   "e": "τ butuh = 1,0 × 10 × 0,3 × 1,5 = 4,5 N·m. τ keluar = 1,5 × 3 × 0,80 = 3,6 N·m (< 4,5 N·m), jadi tidak memenuhi."
+  },
+  {
+   "t": 1,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sebuah tim memilih sensor IR 10–80 cm untuk robot pemantau di halaman belakang yang terbuka dan banyak pot hitam. Mengapa pilihan ini kurang tepat?",
+   "o": [
+    [
+     "Sensor IR hanya mampu bekerja di dalam air kolam",
+     "Sensor IR bekerja di udara, hanya terganggu cahaya terang luar ruang."
+    ],
+    [
+     "Cahaya matahari dan warna hitam mengganggu pantulan inframerah",
+     ""
+    ],
+    [
+     "Rentang 80 cm terlalu jauh untuk halaman rumah mana pun",
+     "Masalah utamanya adalah gangguan optik luar ruang dan penyerapan warna gelap."
+    ],
+    [
+     "Sensor IR mengeluarkan bunyi keras yang mengganggu warga sekitar",
+     "Sensor IR memakai cahaya tak tampak, bukan gelombang suara."
+    ]
+   ],
+   "a": "B",
+   "e": "Untuk ruang terbuka bercahaya matahari dan benda gelap, sensor ultrasonik jauh lebih andal dibanding IR pantul murah."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C5",
+   "c": "Penggerak dan sensor robot",
+   "q": "Sebuah robot memiliki dua pilihan paket penggerak untuk kebutuhan torsi 4,0 N·m: Paket A memakai servo kecil 1,0 N·m dengan rasio 5 : 1 (η = 0,80), sedangkan Paket B memakai servo 2,0 N·m dengan rasio 2 : 1 (η = 0,80). Bandingkan torsi keluar dan kecepatan keluar kedua paket jika kedua motor sama-sama berputar 200 rpm, lalu beri saran.",
+   "a": {
+    "model_answer": "Paket A: τ keluar = 1,0 × 5 × 0,80 = 4,0 N·m (pas memenuhi) dan n keluar = 200 / 5 = 40 rpm. Paket B: τ keluar = 2,0 × 2 × 0,80 = 3,2 N·m (gagal, kurang 0,8 N·m) dan n keluar = 200 / 2 = 100 rpm. Walaupun Paket B lebih cepat, hanya Paket A yang mampu memikul torsi 4,0 N·m. Saran: pilih Paket A.",
+    "rubric": [
+     "Menghitung torsi keluar Paket A = 4,0 N·m dan kecepatan 40 rpm.",
+     "Menghitung torsi keluar Paket B = 3,2 N·m dan kecepatan 100 rpm.",
+     "Menyimpulkan Paket B gagal memenuhi syarat torsi meski lebih cepat.",
+     "Merekomendasikan Paket A disertai pertimbangan cadangan bila beban berubah."
+    ]
+   },
+   "e": "Pastikan torsi keluar minimum terpenuhi terlebih dahulu sebelum memilih kecepatan yang lebih tinggi."
+  },
+  {
+   "t": 1,
+   "y": "essay",
+   "l": "C6",
+   "c": "Penggerak dan sensor robot",
+   "q": "Rancang spesifikasi penggerak, sensor jarak, dan encoder untuk robot pengangkut bibit 0,9 kg pada lengan 0,2 m (g = 10 m/s², FS = 1,5, η = 0,75) yang berjalan di lorong kebun beratap plastik tembus cahaya menuju pot berjarak 90 cm. Roda berjari-jari 6 cm harus punya ketelitian ≤ 1,5 cm per pulsa. Tulis hitungan tiap syarat.",
+   "a": {
+    "model_answer": "Torsi butuh = 0,9 × 10 × 0,2 × 1,5 = 2,7 N·m. Dengan rasio 3 : 1 dan η = 0,75, motor minimal: 2,7 / (3 × 0,75) = 1,2 N·m (mis. pilih motor 1,5 N·m sehingga τ keluar 3,375 N·m). Sensor jarak: lorong terang menuntut ultrasonik (tahan cahaya) berentang ≥ 90 cm (mis. 2–150 cm). Encoder: keliling roda = 2π × 6 = 37,7 cm; PPR ≥ 37,7 / 1,5 = 25,1, jadi pilih minimal 30 atau 40 PPR (0,94 cm/pulsa).",
+    "rubric": [
+     "Menghitung τ butuh = 2,7 N·m termasuk FS = 1,5.",
+     "Menghitung torsi motor dengan rasio dan efisiensi η = 0,75.",
+     "Memilih sensor ultrasonik tahan cahaya berentang ≥ 90 cm.",
+     "Menghitung keliling roda dan PPR minimum (≥ 26 PPR) dengan benar."
+    ]
+   },
+   "e": "Setiap pilihan komponen harus ditautkan langsung dengan angka batas rancangan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C1",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Dalam siklus kendali robot, langkah \"indra\" (sense) terjadi sebelum langkah \"putus\" (plan) dan \"gerak\" (act).",
+   "a": "B",
+   "e": "Robot harus membaca data lingkungan lebih dahulu sebelum mengambil putusan dan menggerakkan aktuator."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Apa fungsi utama langkah \"pengulangan\" (loop) di akhir siklus indra, putusan, dan gerak?",
+   "o": [
+    [
+     "Memastikan robot terus membaca perubahan lingkungan terbaru agar tetap dapat bereaksi",
+     ""
+    ],
+    [
+     "Mematikan baterai otomatis begitu satu rintangan dilewati",
+     "Siklus berulang justru menjaga robot tetap bekerja sampai tugas selesai."
+    ],
+    [
+     "Menghapus waktu respons sensor menjadi tepat nol sekon",
+     "Pengulangan tidak menghilangkan jeda elektronik dan mekanik sistem."
+    ],
+    [
+     "Mengubah kecepatan roda menjadi sepuluh kali lebih cepat tiap putaran",
+     "Loop tidak menaikkan kecepatan motor secara acak."
+    ]
+   ],
+   "a": "A",
+   "e": "Tanpa pengulangan pembacaan sensor, robot tidak akan menyadari kemunculan rintangan baru setelah gerak pertama."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C2",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Komponen mana saja yang menyumbang total waktu respons (latensi) pada sebuah robot penghindar rintangan?",
+   "o": [
+    [
+     "Jarak rintangan, lebar lintasan, dan berat robot",
+     "Besaran ini memengaruhi jarak aman dan pengereman, bukan lama robot merespons."
+    ],
+    [
+     "Kapasitas baterai, panjang kabel, dan jumlah roda",
+     "Ketiganya menentukan daya dan konstruksi robot, bukan urutan baca, olah, dan gerak."
+    ],
+    [
+     "Waktu baca sensor, olah logika, dan tanggap aktuator",
+     ""
+    ],
+    [
+     "Waktu baca sensor saja karena langkah lain seketika",
+     "Pengolahan program dan gerak aktuator juga membutuhkan waktu."
+    ]
+   ],
+   "a": "C",
+   "e": "t respons merupakan jumlah ketiga jeda utama: pembacaan sensor, pemrosesan putusan di pengendali, dan tanggapan awal aktuator."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C2",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Pilih semua pernyataan yang benar mengenai hubungan antara kelajuan robot, waktu respons, dan jarak meluncur.",
+   "o": [
+    [
+     "Waktu respons lebih besar membuat robot selalu berhenti lebih dekat.",
+     "Jeda lebih lama membuat robot meluncur lebih jauh sebelum mulai mengerem."
+    ],
+    [
+     "Ambang deteksi aman harus lebih besar daripada jarak respons ditambah jarak pengereman.",
+     ""
+    ],
+    [
+     "Sensor yang akurat membuat waktu respons otomatis hilang.",
+     "Akurasi bacaan berbeda dari kecepatan respons sistem."
+    ],
+    [
+     "Jarak respons sama dengan kelajuan dikalikan waktu respons.",
+     ""
+    ],
+    [
+     "Pada waktu respons tetap, kelajuan lebih tinggi membuat jarak respons lebih panjang.",
+     ""
+    ]
+   ],
+   "a": [
+    "B",
+    "D",
+    "E"
+   ],
+   "e": "d respons = v × t respons; makin cepat robot atau makin lama latensinya, makin besar ruang aman yang dibutuhkan."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C2",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Jika robot berjalan dua kali lebih cepat pada waktu respons yang sama, jarak meluncurnya sebelum bereaksi tetap sama.",
+   "a": "S",
+   "e": "Karena d = v × t respons, menggandakan v pada t tetap akan menggandakan jarak meluncur."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Sebuah robot pengantar melaju 0,7 m/s dengan waktu respons total 0,3 s. Berapa jarak meluncurnya selama waktu respons (cm)?",
+   "a": {
+    "accepted": [
+     "21",
+     "21 cm"
+    ],
+    "numeric": 21,
+    "tolerance": 0.01
+   },
+   "e": "d = 0,7 × 0,3 = 0,21 m = 21 cm."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Waktu baca sensor 0,06 s, olah logika 0,04 s, dan tanggap motor 0,15 s. Berapa total waktu respons sistem (s)?",
+   "a": {
+    "accepted": [
+     "0,25",
+     "0.25",
+     "0,25 s",
+     "0,25 sekon"
+    ],
+    "numeric": 0.25,
+    "tolerance": 0.01
+   },
+   "e": "t respons = 0,06 + 0,04 + 0,15 = 0,25 s."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot melaju 0,9 m/s dengan waktu respons 0,2 s. Bila jarak pengereman tambahan 12 cm, berapa jarak deteksi minimum sensor (cm)?",
+   "a": {
+    "accepted": [
+     "30",
+     "30 cm"
+    ],
+    "numeric": 30,
+    "tolerance": 0.01
+   },
+   "e": "d respons = 0,9 × 0,2 = 0,18 m = 18 cm. Minimum = 18 + 12 = 30 cm."
+  },
+  {
+   "t": 2,
+   "y": "short",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Jarak meluncur aman sebelum rem dibatasi 24 cm. Jika waktu respons robot 0,3 s, berapa kelajuan maksimumnya (m/s)?",
+   "a": {
+    "accepted": [
+     "0,8",
+     "0.8",
+     "0,8 m/s"
+    ],
+    "numeric": 0.8,
+    "tolerance": 0.01
+   },
+   "e": "v = d / t = 0,24 / 0,3 = 0,8 m/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot pembersih halaman melaju 1,0 m/s dengan waktu respons 0,35 s dan jarak pengereman 20 cm. Berapa jarak deteksi minimum sensor agar berhenti aman?",
+   "o": [
+    [
+     "35 cm",
+     "Hanya menghitung jarak respons 35 cm, lupa menambahkan jarak pengereman 20 cm."
+    ],
+    [
+     "55 cm",
+     ""
+    ],
+    [
+     "20 cm",
+     "Mengabaikan jarak meluncur selama waktu respons 0,35 s."
+    ],
+    [
+     "15 cm",
+     "Mengurangkan jarak pengereman dari jarak respons (35 − 20)."
+    ]
+   ],
+   "a": "B",
+   "e": "d respons = 1,0 × 0,35 = 0,35 m = 35 cm. Jarak total = 35 + 20 = 55 cm."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot penjejak garis harus bereaksi sebelum menabrak kotak 28 cm di depan dengan waktu respons 0,4 s (pengereman diabaikan). Berapa kelajuan maksimum yang diizinkan?",
+   "o": [
+    [
+     "1,43 m/s",
+     "Waktu dibagi jarak (0,4 / 0,28 = 1,43), rumus terbalik."
+    ],
+    [
+     "0,11 m/s",
+     "Jarak dikalikan waktu (0,28 × 0,4), bukan dibagi."
+    ],
+    [
+     "7,0 m/s",
+     "Kesalahan desimal sepuluh kali saat mengubah 28 cm menjadi meter."
+    ],
+    [
+     "0,7 m/s",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "v maks = d / t = 0,28 / 0,4 = 0,7 m/s."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot penyortir di posyandu memeriksa tinggi botol tiap 0,1 s baca sensor, 0,05 s hitung logika, dan 0,15 s gerak pendorong. Jika sabuk melaju 0,4 m/s, berapa jauh botol bergerak selama satu siklus respons?",
+   "o": [
+    [
+     "12 cm",
+     ""
+    ],
+    [
+     "6 cm",
+     "Hanya menghitung waktu gerak pendorong 0,15 s × 0,4 m/s."
+    ],
+    [
+     "4 cm",
+     "Hanya menghitung waktu baca sensor 0,1 s × 0,4 m/s."
+    ],
+    [
+     "75 cm",
+     "Waktu respons dibagi kelajuan (0,3 / 0,4 = 0,75 m); urutan pembagian terbalik."
+    ]
+   ],
+   "a": "A",
+   "e": "t respons = 0,1 + 0,05 + 0,15 = 0,30 s. d = 0,4 × 0,30 = 0,12 m = 12 cm."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C3",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Dua robot sama-sama punya ambang sensor 40 cm. Robot P punya waktu respons 0,2 s dan kelajuan 1,2 m/s. Robot Q punya waktu respons 0,5 s dan kelajuan 0,6 m/s. Berapa jarak respons keduanya?",
+   "o": [
+    [
+     "Robot P: 30 cm; Robot Q: 24 cm",
+     "Pasangan hasil jarak kedua robot tertukar."
+    ],
+    [
+     "Robot P: 24 cm; Robot Q: 30 cm",
+     ""
+    ],
+    [
+     "Robot P: 60 cm; Robot Q: 12 cm",
+     "Kelajuan P dibagi waktu dan kelajuan Q dikali 0,2 s secara keliru."
+    ],
+    [
+     "Robot P: 24 cm; Robot Q: 60 cm",
+     "Untuk Q justru dihitung 0,6 / 0,5 atau salah desimal."
+    ]
+   ],
+   "a": "B",
+   "e": "P: 1,2 × 0,2 = 0,24 m = 24 cm. Q: 0,6 × 0,5 = 0,30 m = 30 cm."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Data uji tiga mode robot pada ambang sensor tetap 40 cm (jarak rem tetap 10 cm): Mode 1 (v = 0,5 m/s, t = 0,4 s), Mode 2 (v = 1,0 m/s, t = 0,3 s), Mode 3 (v = 1,5 m/s, t = 0,25 s). Mode mana yang paling berisiko menabrak?",
+   "o": [
+    [
+     "Mode 3 karena jarak totalnya 47,5 cm, melewati ambang 40 cm",
+     ""
+    ],
+    [
+     "Mode 1 karena waktu responsnya paling lama yaitu 0,4 s",
+     "Jarak total Mode 1 hanya 20 + 10 = 30 cm, masih paling aman."
+    ],
+    [
+     "Mode 2 karena jarak totalnya tepat 40 cm sudah pasti lebih parah dari Mode 3",
+     "Mode 2 membutuhkan 30 + 10 = 40 cm (pas batas), sedangkan Mode 3 butuh 47,5 cm (> 40 cm)."
+    ],
+    [
+     "Ketiganya aman karena semua waktu respons di bawah 0,5 s",
+     "Kelajuan tinggi pada Mode 3 mendorong jarak henti melewati 40 cm."
+    ]
+   ],
+   "a": "A",
+   "e": "Mode 1: 0,5×0,4+0,1 = 0,30 m atau 30 cm. Mode 2: 1,0×0,3+0,1 = 0,40 m atau 40 cm. Mode 3: 1,5×0,25+0,1 = 0,475 m atau 47,5 cm (> 40 cm, tabrak)."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Sebuah robot pemilah barang di UMKM kerajinan sering salah mendorong kotak ke keranjang biru ketika ban berjalan dipercepat dari 0,3 m/s ke 0,9 m/s. Pilih semua langkah perbaikan yang masuk akal.",
+   "o": [
+    [
+     "Tambahkan pengaturan jeda atau jarak berbasis pembacaan kelajuan ban.",
+     ""
+    ],
+    [
+     "Biarkan semua posisi dan waktu sama karena sensornya tidak rusak.",
+     "Latensi tetap pada kelajuan 3× membuat barang lewat terlalu jauh."
+    ],
+    [
+     "Naikkan lagi kecepatan ban agar waktu respons makin pendek.",
+     "Kecepatan ban tidak memperpendek latensi, justru memperbesar jarak tempuh."
+    ],
+    [
+     "Geser letak sensor masuk lebih jauh ke hulu agar memberi waktu lebih panjang.",
+     ""
+    ],
+    [
+     "Persingkat waktu olah logika dan waktu tanggap aktuator.",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "D",
+    "E"
+   ],
+   "e": "Pada v lebih tinggi, d respons naik sebanding; perbaikan dilakukan dengan menggeser sensor, mempercepat respons, atau menyesuaikan logika waktu."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Pilih semua urutan perintah yang SALAH karena melanggar logika dasar siklus kendali penghindar rintangan.",
+   "o": [
+    [
+     "Kirim sinyal motor → baca sensor → putuskan belok.",
+     ""
+    ],
+    [
+     "Putuskan belok → kirim sinyal motor → baca sensor.",
+     ""
+    ],
+    [
+     "Baca sensor → bandingkan ambang → putuskan → kirim ke motor → ulangi baca.",
+     "Ini justru urutan yang benar untuk siklus kendali."
+    ],
+    [
+     "Baca jarak rintangan → evaluasi batas aman → pilih perintah → gerakkan roda → ulangi.",
+     "Ini adalah variasi kalimat yang benar dari sense → plan → act → loop."
+    ],
+    [
+     "Baca sensor → bandingkan ambang → putuskan → kirim ke motor (berhenti tanpa loop).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "B",
+    "E"
+   ],
+   "e": "Setiap kesalahan berupa aksi sebelum indra, keputusan sebelum indra, atau tidak adanya pengulangan (loop) akan merusak keselamatan robot."
+  },
+  {
+   "t": 2,
+   "y": "multi",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot beroda melaju 0,8 m/s menuju rintangan dengan ambang sensor 32 cm. Jika t respons = 0,25 s dan jarak rem di lantai kering 8 cm, pilih semua pernyataan yang benar.",
+   "o": [
+    [
+     "Jarak meluncur selama latensi adalah 20 cm.",
+     ""
+    ],
+    [
+     "Waktu respons 0,25 s berarti robot hanya bergerak 2 cm selama jeda.",
+     "0,8 × 0,25 = 0,20 m = 20 cm, bukan 2 cm."
+    ],
+    [
+     "Jika lantai basah menaikkan jarak rem menjadi 16 cm, robot akan menabrak.",
+     ""
+    ],
+    [
+     "Mengubah ambang menjadi 15 cm tetap aman selama sensor ultrasonik akurat.",
+     "Pada ambang 15 cm, jarak respons 20 cm saja sudah melewati rintangan."
+    ],
+    [
+     "Total jarak berhenti di lantai kering adalah 28 cm (aman di dalam 32 cm).",
+     ""
+    ]
+   ],
+   "a": [
+    "A",
+    "C",
+    "E"
+   ],
+   "e": "d respons = 20 cm. Kering: 20 + 8 = 28 cm (≤ 32 cm, aman). Basah: 20 + 16 = 36 cm (> 32 cm, menabrak)."
+  },
+  {
+   "t": 2,
+   "y": "truefalse",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Memperbesar jarak ambang deteksi sensor dapat mengompensasi keterlambatan waktu respons selama sensor masih mampu membaca jarak tersebut.",
+   "a": "B",
+   "e": "Ambang lebih jauh membuat perintah berhenti/belok dimulai lebih awal sehingga d respons + d rem masih cukup sebelum menyentuh rintangan."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Di jalur sempit dengan banyak kotak berjarak 25 cm satu sama lain, mengapa sekadar menaikkan ambang sensor menjadi 150 cm bukan solusi yang baik untuk robot yang lamban?",
+   "o": [
+    [
+     "Sensor jarak akan langsung rusak permanen jika ambangnya di atas 100 cm",
+     "Ambang adalah angka di program, bukan tegangan berlebih yang merusak sensor."
+    ],
+    [
+     "Waktu respons pengendali otomatis menjadi dua kali lebih lama",
+     "Nilai ambang tidak memperlambat perhitungan perbandingan sederhana."
+    ],
+    [
+     "Robot akan terus berhenti atau belok karena kotak lain yang masih jauh",
+     ""
+    ],
+    [
+     "Jarak tempuh robot saat berhenti menjadi nol sentimeter",
+     "Ambang yang terlalu jauh hanya membuat robot berhenti terlalu dini atau terus berbelok."
+    ]
+   ],
+   "a": "C",
+   "e": "Ambang terlalu jauh menyebabkan deteksi palsu di ruang sempit. Solusi lebih seimbang adalah menurunkan kelajuan v atau memperkecil waktu respons."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C4",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Seorang siswa menguji robot penghindar rintangan pada kecepatan 0,5 m/s dan berhasil mulus dengan ambang sensor 25 cm (t respons = 0,3 s, jarak rem = 8 cm). Saat lomba, ia menaikkan kecepatan menjadi 1,0 m/s tanpa mengubah apa pun dan robot menabrak. Jelaskan penyebabnya dengan hitungan lengkap.",
+   "a": {
+    "model_answer": "Pada v = 0,5 m/s: d respons = 0,5 × 0,3 = 15 cm; total = 15 + 8 = 23 cm (≤ 25 cm, aman). Pada v = 1,0 m/s: d respons = 1,0 × 0,3 = 30 cm; total = 30 + 8 = 38 cm (> 25 cm). Jarak respons saja sudah melewati ambang 25 cm sehingga robot menabrak meski sensor tetap bekerja akurat.",
+    "rubric": [
+     "Menghitung jarak total saat 0,5 m/s = 23 cm (aman).",
+     "Menghitung jarak total saat 1,0 m/s = 38 cm (melebihi 25 cm).",
+     "Menjelaskan bahwa d respons = v × t berlipat dua saat v digandakan.",
+     "Mengusulkan setidaknya satu perbaikan (naikkan ambang, turunkan v, atau perkecil t respons)."
+    ]
+   },
+   "e": "Perubahan kecepatan wajib diikuti evaluasi ulang ambang deteksi dan latensi."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Sebuah tim lomba dihadapkan pada robot yang melaju 1,2 m/s, t respons = 0,25 s, jarak rem = 15 cm, dan batas lorong maksimum hanya 35 cm untuk deteksi. Usulan mana yang paling masuk akal?",
+   "o": [
+    [
+     "Naikkan ambang sensor di program menjadi 120 cm meski dinding lorong berjarak 35 cm",
+     "Di lorong sempit ambang 120 cm justru membuat robot langsung berhenti sepanjang waktu."
+    ],
+    [
+     "Hapus langkah perbandingan ambang agar program terasa lebih cepat",
+     "Tanpa perbandingan ambang, robot tidak tahu kapan harus menghindar."
+    ],
+    [
+     "Naikkan kelajuan menjadi 2,0 m/s agar cepat melewati zona bahaya",
+     "Kecepatan 2,0 m/s menaikkan jarak respons menjadi 50 cm dan memperparah benturan."
+    ],
+    [
+     "Turunkan kelajuan menjadi sekitar 0,6 m/s agar total jarak berhenti turun di bawah 35 cm",
+     ""
+    ]
+   ],
+   "a": "D",
+   "e": "Saat ini d = 1,2 × 0,25 + 0,15 = 45 cm (> 35 cm). Pada v = 0,6 m/s: d = 0,6 × 0,25 + 0,15 = 30 cm (≤ 35 cm, aman)."
+  },
+  {
+   "t": 2,
+   "y": "mcq",
+   "l": "C5",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Program robot temanmu menjalankan urutan: baca sensor → kirim sinyal maju → bandingkan ambang → putuskan belok → ulangi. Apa kritik paling tepat terhadap program tersebut?",
+   "o": [
+    [
+     "Urutan itu sudah benar karena semua langkah tercantum di dalam loop",
+     "Urutan eksekusi sangat menentukan; aksi tidak boleh mendahului putusan."
+    ],
+    [
+     "Sinyal maju dikirim sebelum data sensor dibandingkan dan diputuskan",
+     ""
+    ],
+    [
+     "Langkah ulangi sebaiknya dihapus agar motor tidak terlalu sering bekerja",
+     "Menghapus loop membuat robot buta terhadap rintangan berikutnya."
+    ],
+    [
+     "Langkah baca sensor seharusnya dipindah ke urutan paling akhir saja",
+     "Data lingkungan harus dibaca paling awal sebagai dasar putusan."
+    ]
+   ],
+   "a": "B",
+   "e": "Dalam siklus sense → plan → act, pengiriman perintah gerak wajib dilakukan sesudah perbandingan ambang dan putusan selesai."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C5",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Robot penyiram taman melaju 0,8 m/s menuju batas pagar dengan ambang sensor 30 cm. Ada dua tawaran perbaikan dari tim: (A) mengganti program supaya waktu respons turun dari 0,35 s ke 0,15 s, atau (B) memasang motor bertorsi besar agar laju naik ke 1,2 m/s sambil mempertahankan waktu respons 0,35 s. Evaluasi kedua tawaran jika jarak rem tetap 10 cm.",
+   "a": {
+    "model_answer": "Tawaran A: d respons = 0,8 × 0,15 = 12 cm; total = 12 + 10 = 22 cm (≤ 30 cm, aman). Tawaran B: d respons = 1,2 × 0,35 = 42 cm; total = 42 + 10 = 52 cm (> 30 cm, justru menabrak lebih keras). Kondisi awal (0,8 × 0,35 + 10 = 38 cm) memang tidak aman, dan hanya Tawaran A yang memperbaiki masalah.",
+    "rubric": [
+     "Menghitung jarak total awal = 38 cm (tidak aman).",
+     "Menghitung Tawaran A = 22 cm (aman ≤ 30 cm).",
+     "Menghitung Tawaran B = 52 cm (lebih berbahaya).",
+     "Menyimpulkan Tawaran A yang harus dipilih beserta alasannya."
+    ]
+   },
+   "e": "Mempercepat respons selalu meningkatkan keselamatan lintasan dibandingkan menaikkan kecepatan robot."
+  },
+  {
+   "t": 2,
+   "y": "essay",
+   "l": "C6",
+   "c": "Siklus indra, putusan, dan gerak",
+   "q": "Rancang alur kendali 5 langkah dan batas aman untuk robot pembawa paket di lorong sekolah yang melaju 0,6 m/s dengan waktu baca sensor 0,08 s, olah logika 0,07 s, tanggap aktuator 0,10 s, dan jarak rem 10 cm. Sertakan ambang sensor minimum yang disarankan.",
+   "a": {
+    "model_answer": "Total waktu respons t = 0,08 + 0,07 + 0,10 = 0,25 s. Jarak respons d = 0,6 × 0,25 = 0,15 m = 15 cm. Ditambah jarak rem 10 cm, minimum = 25 cm (disarankan memberi cadangan, mis. ambang 30 cm). Urutan 5 langkah: (1) Baca jarak dari sensor masuk, (2) Bandingkan dengan ambang 30 cm, (3) Putuskan lanjut atau berhenti/belok, (4) Kirim sinyal ke motor aktuator, (5) Ulangi pembacaan sensor terus-menerus.",
+    "rubric": [
+     "Menjumlahkan ketiga jeda menjadi t respons = 0,25 s.",
+     "Menghitung jarak respons 15 cm dan total minimum 25 cm.",
+     "Menetapkan ambang aman ≥ 25 cm dengan cadangan wajar.",
+     "Menyusun lima langkah berurutan sesuai siklus sense → plan → act → loop."
+    ]
+   },
+   "e": "Rancangan kendali menggabungkan urutan logika yang tepat dengan perhitungan jarak aman dari latensi."
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa pertanyaan penelitian harus spesifik sebelum mengambil data?",
+     "p": [
+      "Pertanyaan yang kabur seperti \"apakah sekolah kita bagus\" membuat setiap responden menafsirkan hal yang berbeda. Ada yang memikirkan kantin, ada yang memikirkan lapangan, ada yang memikirkan guru.",
+      "Pertanyaan yang baik menyebut populasi sasaran, ukuran yang dihitung, dan rentang waktu secara tegas serta bebas kata-kata yang mengarahkan jawaban."
+     ]
+    },
+    {
+     "h": "Mengapa sampel kenyamanan bisa menipu walau jumlahnya besar?",
+     "p": [
+      "Sampel kenyamanan memilih siapa saja yang paling mudah ditemui, misalnya teman sekelas atau pengisi tautan di satu grup pesan. Cara ini sering menyingkirkan kelompok tertentu secara sistematis.",
+      "Jika kamu menanyai 1.000 orang tetapi semuanya berasal dari satu komunitas saja, angka yang dihasilkan tetap bias seleksi."
+     ]
+    },
+    {
+     "h": "Mengapa stratifikasi penting saat ada kelompok minoritas?",
+     "p": [
+      "Jika 90% populasi berasal dari satu kelompok dan 10% dari kelompok lain, pengambilan acak tanpa pengawasan bisa kebetulan hanya sedikit menjaring kelompok kecil.",
+      "Stratifikasi membagi populasi ke dalam subkelompok relevan lalu mengambil sampel acak secara proporsional dari tiap strata agar suara minoritas tetap tercatat."
+     ]
+    },
+    {
+     "h": "Mengapa proporsi sampel ditulis p̂ dan bukan p?",
+     "p": [
+      "Huruf p tanpa tanda topi melambangkan proporsi sebenarnya di seluruh populasi yang biasanya tidak diketahui pasti. Sementara p̂ (dibaca \"p topi\") adalah estimasi dari sampel x/n.",
+      "Membedakan kedua lambang ini mengingatkan kita bahwa angka survei adalah perkiraan dari sebagian populasi, bukan kebenaran mutlak."
+     ]
+    },
+    {
+     "h": "Mengapa batas modul ini tidak mengulang pembersihan data dasar?",
+     "p": [
+      "Langkah teknis seperti menghapus baris duplikat, menangani sel kosong dasar, dan membuat grafik ringkas sudah dibahas di modul T11-05. Di T12-05 kita naik satu tingkat ke kualitas rancangan pengumpulan data dan tafsir bukti."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Dari sampel acak 400 siswa sekolah, sebanyak 260 siswa mengaku rutin membaca buku cetak tiap pekan. Hitung proporsi sampel p̂.",
+     "steps": [
+      "Gunakan rumus p̂ = x / n.",
+      "p̂ = 260 / 400 = 0,65.",
+      "Dalam bentuk persentase: 0,65 × 100% = 65%."
+     ],
+     "ans": "65%"
+    },
+    {
+     "q": "Sekolah memiliki 500 siswa yang terdiri dari 350 jurusan IPA (70%) dan 150 jurusan IPS (30%). Jika dipilih sampel acak berstrata proporsional sebesar n = 80 siswa, berapa jatah tiap jurusan?",
+     "steps": [
+      "Jatah IPA = 70% × 80 = 56 siswa.",
+      "Jatah IPS = 30% × 80 = 24 siswa.",
+      "Cek jumlah: 56 + 24 = 80 siswa."
+     ],
+     "ans": "56 IPA dan 24 IPS"
+    },
+    {
+     "q": "Sebuah desa memiliki 1.000 KK: 600 petani (60%) dan 400 nelayan (40%). Survei mengambil 50 petani (70% setuju) dan 50 nelayan (90% setuju). Hitung estimasi proporsi terbobot seluruh desa.",
+     "steps": [
+      "Sumbangan strata petani = 0,60 × 70% = 42%.",
+      "Sumbangan strata nelayan = 0,40 × 90% = 36%.",
+      "Total terbobot = 42% + 36% = 78%."
+     ],
+     "ans": "78%"
+    }
+   ],
+   "life": "Di Indonesia, lembaga hitung cepat pemilu (quick count) tidak hanya menanyai pengunjung di satu kota besar. Mereka memilih ribuan TPS secara acak berstrata menurut provinsi, desa-kota, dan jumlah pemilih agar hasilnya mencerminkan suara nasional secara adil."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa korelasi r hanya membaca pola garis lurus?",
+     "p": [
+      "Koefisien korelasi Pearson (r) berkisar dari -1 hingga +1. Tanda positif berarti keduanya cenderung naik bersama, tanda negatif berarti satu naik dan satunya turun, sedangkan |r| dekat 1 berarti titik-titik rapat mengikuti garis lurus.",
+      "Namun jika hubungan berbentuk huruf U (melengkung), nilai r bisa tampak dekat nol padahal keterkaitannya sangat jelas."
+     ]
+    },
+    {
+     "h": "Mengapa korelasi kuat sering kali berupa korelasi semu?",
+     "p": [
+      "Dua besaran dapat bergerak bersama bukan karena saling menyebabkan, melainkan karena keduanya dipengaruhi variabel ketiga yang disebut variabel pengganggu (C).",
+      "Tanpa mencari dan memeriksa variabel pengganggu, kita mudah membuat kesimpulan keliru yang terdengar masuk akal di permukaan."
+     ]
+    },
+    {
+     "h": "Mengapa mengontrol variabel pengganggu dapat mengubah nilai r?",
+     "p": [
+      "Ketika kita membandingkan data hanya pada kelompok yang memiliki nilai C serupa (misalnya cuaca sama atau usia sama), dorongan faktor C menjadi konstan.",
+      "Jika korelasi awal antara A dan B menghilang setelah C dikontrol, berarti hubungan awal tersebut didorong oleh C."
+     ]
+    },
+    {
+     "h": "Mengapa uji acak terkendali (RCT) memberi bukti sebab-akibat terkuat?",
+     "p": [
+      "Pada eksperimen acak, peserta dibagi secara undian ke kelompok perlakuan dan kelompok pembanding. Pengacakan membantu menyamakan baik faktor pengganggu yang dikenal maupun yang tidak kita sadari.",
+      "Bandingkan dengan survei observasional yang selalu berisiko menyembunyikan perbedaan awal antar kelompok."
+     ]
+    },
+    {
+     "h": "Mengapa arah sebab-akibat juga perlu dicurigai terbalik?",
+     "p": [
+      "Korelasi tidak memberi tanda panah dari kiri ke kanan. Bisa jadi A tidak menyebabkan B, melainkan B yang menyebabkan A (kausalitas terbalik).",
+      "Misalnya jumlah mobil pemadam kebakaran dan luas kerusakan gedung berkorelasi positif, tentu bukan karena pemadam memperbesar kebakaran."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Analisis 90 toko kelontong menunjukkan korelasi r = -0,76 antara jarak ke pasar induk dan variasi stok sayur. Tafsirkan arah, kekuatan, dan apakah ini membuktikan sebab-akibat.",
+     "steps": [
+      "Tanda negatif berarti arah hubungan berlawanan (makin jauh jarak, makin sedikit variasi).",
+      "Nilai |r| = 0,76 tergolong hubungan linear kuat.",
+      "Apakah membuktikan sebab-akibat? Tidak, karena masih perlu memeriksa pengganggu lain seperti ukuran modal toko."
+     ],
+     "ans": "Negatif kuat, belum bukti sebab-akibat"
+    },
+    {
+     "q": "Catatan sekolah menunjukkan korelasi r = +0,83 antara penjualan es kelapa dan kasus siswa pusing saat upacara. Ketika dihitung hanya pada hari teduh, r = +0,04. Identifikasi variabel pengganggunya.",
+     "steps": [
+      "Korelasi gabungan sangat kuat (+0,83).",
+      "Setelah kondisi cuaca dibuat seragam (teduh), korelasi nyaris hilang (+0,04).",
+      "Faktor yang mendorong es kelapa sekaligus pusing adalah suhu udara dan terik matahari."
+     ],
+     "ans": "Suhu udara / terik cuaca"
+    },
+    {
+     "q": "Sebuah klub lari membandingkan catatan waktu 20 pelari lama yang memakai sepatu baru dengan 20 pelari pemula bersepatu lama. Mengapa klaim \"sepatu baru pasti mempercepat lari\" lemah?",
+     "steps": [
+      "Kedua kelompok tidak setara karena berbeda pengalaman latihan sejak awal.",
+      "Pengalaman latihan menjadi variabel pengganggu.",
+      "Perbaikan: bagi peserta secara acak ke kedua jenis sepatu (RCT) agar kelompok awal seimbang."
+     ],
+     "ans": "Bias pengganggu pengalaman; butuh RCT"
+    }
+   ],
+   "life": "Di puskesmas dan penelitian kesehatan Indonesia, uji efektivitas makanan tambahan atau tablet penambah darah bagi remaja tidak cukup hanya melihat siapa yang rajin makan lalu membandingkan nilai rapornya. Peneliti memakai pengacakan dan kelompok pembanding supaya efek gizi terpisah dari kondisi ekonomi keluarga."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa setiap survei sampel wajib disertai margin of error?",
+     "p": [
+      "Karena kita hanya bertanya kepada sebagian populasi, susunan responden yang terpilih secara acak selalu menyisakan sedikit selisih dari nilai sebenarnya.",
+      "Margin of error (MOE) memberi tahu pembaca seberapa jauh perkiraan sampel wajar bergeser akibat kebetulan pengambilan acak."
+     ]
+    },
+    {
+     "h": "Mengapa ada dua rumus MOE yang sering dipakai?",
+     "p": [
+      "Rumus pendekatan 95% MOE ≈ 1/√n sangat praktis untuk perkiraan cepat dan bersifat konservatif (aman) karena memakai kasus paling lebar saat p̂ = 0,5.",
+      "Jika kamu ingin perhitungan lebih teliti untuk proporsi tertentu p̂, gunakan MOE = 1,96√(p̂(1-p̂)/n). Selalu tulis rumus mana yang dipakai agar pembaca tidak bingung."
+     ]
+    },
+    {
+     "h": "Mengapa memperkecil MOE setengahnya butuh sampel empat kali lipat?",
+     "p": [
+      "Karena ukuran sampel n berada di bawah tanda akar kuadrat pada penyebut (1/√n). Untuk membagi MOE dengan 2, nilai √n harus dikali 2, yang berarti n harus dikali 2² = 4.",
+      "Itulah sebabnya survei dengan presisi sangat sempit membutuhkan biaya lapangan jauh lebih besar."
+     ]
+    },
+    {
+     "h": "Mengapa dua selang yang bertindihan tipis tidak boleh langsung diklaim pasti berbeda?",
+     "p": [
+      "Jika hasil Kelompok A berada pada [48%, 56%] dan Kelompok B pada [52%, 60%], titik sebenarnya keduanya sama-sama mungkin berada di kisaran 52% sampai 56%.",
+      "Menyimpulkan B pasti menang hanya karena titik tengahnya lebih tinggi mengabaikan ketidakpastian yang sudah diukur."
+     ]
+    },
+    {
+     "h": "Mengapa presisi desimal tinggi pada sampel kecil menyesatkan?",
+     "p": [
+      "Menulis \"67,42% warga setuju\" dari 50 responden memberi kesan ketepatan sampai seperseratus persen, padahal MOE-nya sekitar ±14%.",
+      "Pembulatan wajar disertai selang kepercayaan justru menunjukkan kejujuran dan kematangan analisis data."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Survei acak terhadap n = 900 warga menunjukkan p̂ = 42% memilih perbaikan jalan desa. Gunakan rumus pendekatan 95% (MOE ≈ 1/√n) untuk menyusun selang kepercayaan 95%.",
+     "steps": [
+      "MOE ≈ 1 / √900 = 1 / 30 ≈ 0,033 (3,3%).",
+      "Batas bawah = 42% - 3,3% = 38,7%.",
+      "Batas atas = 42% + 3,3% = 45,3%."
+     ],
+     "ans": "[38,7%, 45,3%]"
+    },
+    {
+     "q": "Pemeriksaan acak n = 900 kemasan menemukan p̂ = 0,10 (10%) label miring. Hitung MOE menggunakan rumus rinci 95%: MOE = 1,96√(p̂(1-p̂)/n).",
+     "steps": [
+      "p̂(1 - p̂) / n = (0,10 × 0,90) / 900 = 0,09 / 900 = 0,0001.",
+      "√0,0001 = 0,01.",
+      "MOE = 1,96 × 0,01 = 0,0196 atau 1,96%."
+     ],
+     "ans": "1,96%"
+    },
+    {
+     "q": "Sebuah lembaga ingin target MOE pendekatan 95% (1/√n) paling besar 1% (0,01). Berapa ukuran sampel minimum n yang dibutuhkan?",
+     "steps": [
+      "Atur 1 / √n = 0,01.",
+      "Diperoleh √n = 1 / 0,01 = 100.",
+      "Kuadratkan kedua ruas: n = 100² = 10.000 responden."
+     ],
+     "ans": "10.000 responden"
+    }
+   ],
+   "life": "Laporan survei publik dan berita sains yang baik di Indonesia selalu mencantumkan jumlah responden, metode sampling acak, tingkat kepercayaan, serta margin of error (misalnya \"± 3%\"). Saat membaca infografik di media sosial, selalu cari angka n dan MOE sebelum memercayai persentase di judulnya."
+  }
+ ]
+}

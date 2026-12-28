@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa gelombang cahaya klasik gagal menjelaskan efek fotolistrik?",
+     "p": [
+      "Menurut fisika gelombang klasik, menaikkan terangnya cahaya berarti menambah energinya terus-menerus. Jadi lampu merah yang amat terang seharusnya lama-kelamaan tetap mampu mendorong elektron lepas dari logam.",
+      "Namun percobaan justru menunjukkan tidak ada elektron lepas sama sekali bila frekuensi cahaya di bawah ambang logam, berapa pun lama dan terangnya lampu. Hal ini terpecahkan ketika energi cahaya dipandang sebagai paket-paket kecil bernama foton."
+     ]
+    },
+    {
+     "h": "Mengapa satu elektron umumnya hanya menyerap satu foton?",
+     "p": [
+      "Tumbukan antara cahaya dan elektron di permukaan logam berlangsung secara kuantum pada skala sangat kecil dan sangat cepat (dalam hitungan femtosecond).",
+      "Satu elektron mengambil seluruh jatah energi satu foton hf secara utuh. Jika jatah itu belum cukup menebus fungsi kerja W₀, elektron segera melepaskannya kembali tanpa bisa menabung dari foton kedua."
+     ]
+    },
+    {
+     "h": "Mengapa tiap jenis logam memiliki fungsi kerja berbeda?",
+     "p": [
+      "Elektron di dalam logam terikat oleh tarikan inti atom dan susunan kisi kristal logam tersebut. Pada logam alkali seperti Cesium atau Natrium, elektron terluar terikat relatif lemah sehingga mudah lepas oleh cahaya tampak.",
+      "Sebaliknya, logam seperti Seng atau Platina mengikat elektronnya jauh lebih kuat sehingga memerlukan foton ultraviolet yang berenergi tinggi untuk memicu efek fotolistrik."
+     ]
+    },
+    {
+     "h": "Mengapa satuan elektron-volt (eV) lebih sering dipakai daripada joule?",
+     "p": [
+      "Energi satu foton cahaya tampak hanya sekitar 3 × 10⁻¹⁹ J, angka yang terlalu kecil dan rawan salah tulis jika harus membawa pangkat −19 setiap saat.",
+      "Dengan mendefinisikan 1 eV = 1,6 × 10⁻¹⁹ J, energi foton tampak cukup ditulis 1,8 eV sampai 3,1 eV sehingga perhitungan menjadi jauh lebih ringkas dan mudah diperiksa."
+     ]
+    },
+    {
+     "h": "Mengapa menaikkan intensitas tetap penting saat frekuensi sudah di atas ambang?",
+     "p": [
+      "Begitu frekuensi cahaya melampaui frekuensi ambang f₀, setiap foton tunggal sudah cukup kuat melepas satu elektron. Di kondisi ini, intensitas menentukan banyaknya foton yang tiba tiap detik.",
+      "Makin banyak foton datang per detik, makin banyak pula elektron yang terlepas sehingga arus fotolistrik meningkat, walau energi kinetik maksimum tiap elektronnya tetap ditentukan oleh frekuensi."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Ubah energi foton 3,0 eV ke dalam satuan joule (1 eV = 1,6 × 10⁻¹⁹ J).",
+     "steps": [
+      "Gunakan faktor konversi 1 eV = 1,6 × 10⁻¹⁹ J.",
+      "E = 3,0 eV × (1,6 × 10⁻¹⁹ J/eV).",
+      "E = 4,8 × 10⁻¹⁹ J."
+     ],
+     "ans": "4,8 × 10⁻¹⁹ J"
+    },
+    {
+     "q": "Foton cahaya ungu berfrekuensi 7,5 × 10¹⁴ Hz mengenai pelat Cesium (W₀ = 2,14 eV). Hitung energi kinetik maksimum elektron dengan h = 4,14 × 10⁻¹⁵ eV·s.",
+     "steps": [
+      "E = h × f = (4,14 × 10⁻¹⁵ eV·s) × (7,5 × 10¹⁴ s⁻¹) = 3,105 eV.",
+      "Ek_maks = E − W₀ = 3,105 eV − 2,14 eV.",
+      "Ek_maks = 0,965 eV."
+     ],
+     "ans": "0,965 eV"
+    },
+    {
+     "q": "Suatu logam mempunyai fungsi kerja W₀ = 3,312 eV. Berapa frekuensi ambang logam tersebut? (h = 4,14 × 10⁻¹⁵ eV·s.)",
+     "steps": [
+      "Saat tepat ambang, W₀ = h × f₀.",
+      "f₀ = W₀ / h = 3,312 eV / (4,14 × 10⁻¹⁵ eV·s).",
+      "f₀ = 8,0 × 10¹⁴ Hz."
+     ],
+     "ans": "8,0 × 10¹⁴ Hz"
+    }
+   ],
+   "life": "Sel surya (panel fotovoltaik) di atap rumah, sekolah, hingga pembangkit listrik tenaga surya (PLTS) di berbagai daerah Indonesia memanfaatkan prinsip kuantum serupa: foton sinar Matahari yang energinya melampaui celah pita semikonduktor silikon mampu membebaskan elektron sehingga menghasilkan arus listrik searah untuk kebutuhan harian."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa elektron dalam atom Bohr tidak jatuh menabrak inti?",
+     "p": [
+      "Menurut teori elektromagnetik klasik, muatan yang bergerak melingkar mengalami percepatan sehingga seharusnya terus memancarkan energi dan jatuh berputar ke inti dalam sepersekian nanodetik.",
+      "Niels Bohr memecahkan kebuntuan itu dengan mengajukan postulat bahwa ada lintasan-lintasan stasioner tertentu yang diizinkan di mana elektron tidak memancarkan radiasi selama bertahan di sana."
+     ]
+    },
+    {
+     "h": "Mengapa nilai energi kulit atom hidrogen bertanda negatif?",
+     "p": [
+      "Tingkat energi nol (E = 0 eV) ditetapkan ketika elektron berada sangat jauh di luar atom (n mendekati tak hingga) sehingga bebas lepas dari tarikan inti.",
+      "Karena untuk melepas elektron terikat diperlukan tambahan energi dari luar, energi elektron yang masih terikat di kulit n = 1, 2, 3 selalu berada di bawah nol (negatif). Makin besar n, energinya makin mendekati nol alias makin tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa selisih kulit bagian dalam jauh lebih lebar daripada kulit luar?",
+     "p": [
+      "Energi kulit mengikuti pola terbalik kuadrat −13,6 / n² eV. Lompatan dari n = 1 ke n = 2 langsung menempuh 10,20 eV, jauh lebih besar daripada lompatan n = 3 ke n = 4 yang hanya 0,66 eV.",
+      "Karena itulah transisi ke keadaan dasar n = 1 memancarkan foton ultraviolet berenergi tinggi, sedangkan transisi menuju n = 2 sebagian besar jatuh di wilayah cahaya tampak."
+     ]
+    },
+    {
+     "h": "Mengapa spektrum emisi tiap unsur bisa dipakai seperti sidik jari?",
+     "p": [
+      "Setiap unsur kimia memiliki muatan inti dan susunan tingkat energi elektron yang unik sehingga daftar selisih ΔE yang mungkin juga khas.",
+      "Saat para astronom mengurai cahaya bintang atau kabut gas jauh melalui spektrometer, pola garis warna yang muncul langsung menyingkap unsur penyusun benda langit tersebut."
+     ]
+    },
+    {
+     "h": "Mengapa energi foton harus tepat pas saat diserap untuk eksitasi?",
+     "p": [
+      "Tidak ada lintasan setengah-kulit yang stabil di dalam model Bohr. Jika foton datang membawa energi kurang atau sedikit berlebih dibanding selisih dua kulit tujuan, elektron tidak dapat memotong sisa energi itu untuk eksitasi biasa.",
+      "Foton yang tidak cocok akan melintas terus menembus gas, menghasilkan garis gelap pada spektrum serapan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Hitung tingkat energi elektron atom hidrogen pada kulit ketiga (n = 3).",
+     "steps": [
+      "Gunakan E_n = −13,6 / n² eV.",
+      "E₃ = −13,6 / 3² eV = −13,6 / 9 eV.",
+      "E₃ ≈ −1,51 eV."
+     ],
+     "ans": "−1,51 eV"
+    },
+    {
+     "q": "Elektron atom hidrogen turun dari kulit n = 4 (−0,85 eV) ke kulit n = 3 (−1,51 eV). Tentukan besar energi foton dan jenis prosesnya.",
+     "steps": [
+      "ΔE = E₄ − E₃ = (−0,85 eV) − (−1,51 eV) = +0,66 eV.",
+      "Karena berpindah ke kulit lebih rendah, energi elektron berkurang.",
+      "Atom memancarkan foton 0,66 eV (pita inframerah)."
+     ],
+     "ans": "Memancar 0,66 eV"
+    },
+    {
+     "q": "Konversikan energi foton transisi n = 2 ke n = 1 sebesar 10,20 eV ke dalam satuan joule.",
+     "steps": [
+      "Gunakan 1 eV = 1,6 × 10⁻¹⁹ J.",
+      "ΔE = 10,20 eV × (1,6 × 10⁻¹⁹ J/eV).",
+      "ΔE = 1,632 × 10⁻¹⁸ J."
+     ],
+     "ans": "1,632 × 10⁻¹⁸ J"
+    }
+   ],
+   "life": "Lampu LED hemat energi di rumah dan penerangan jalan umum Indonesia bekerja berdasarkan lompatan elektron antar pita energi pada bahan semikonduktor. Besar celah energi (serupa prinsip ΔE) menentukan warna cahaya yang dipancarkan LED, mulai dari merah, kuning, biru, hingga dipadukan menjadi lampu putih yang efisien."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa inti atom tidak pecah walau proton-protonnya saling tolak?",
+     "p": [
+      "Sesama muatan positif di dalam inti seharusnya saling menolak kuat dengan gaya Coulomb karena jaraknya luar biasa rapat.",
+      "Keberadaan gaya nuklir kuat yang bekerja di jarak sangat pendek antara proton dan neutron berhasil mengatasi tolakan listrik tersebut sehingga inti stabil tetap utuh."
+     ]
+    },
+    {
+     "h": "Mengapa selisih defek massa bisa menghasilkan energi ikat amat besar?",
+     "p": [
+      "Menurut kesetaraan massa dan energi, bahkan penyusutan massa yang sangat kecil ketika nukleon bergabung berubah menjadi energi ikat inti yang jauh lebih besar dibanding energi ikatan kimia biasa.",
+      "Karena itulah reaksi pada tingkat inti melibatkan energi jutaan kali lipat per atom dibanding pembakaran bahan bakar kimia seperti kayu atau gas."
+     ]
+    },
+    {
+     "h": "Mengapa setiap isotop punya waktu paruh yang tetap dan tidak dipengaruhi suhu?",
+     "p": [
+      "Peluruhan radioaktif berasal dari ketidakstabilan gaya di dalam inti atom yang berukuran jauh lebih kecil daripada atom keseluruhan.",
+      "Perubahan suhu dapur, tekanan udara, maupun reaksi kimia di luar hanya menyentuh awan elektron, sehingga tidak mempercepat ataupun memperlambat jam waktu paruh inti."
+     ]
+    },
+    {
+     "h": "Mengapa sampel radioaktif dianggap meluruh eksponensial, bukan linier?",
+     "p": [
+      "Tiap satu inti tidak stabil memiliki peluang meluruh yang sama pada selang waktu tertentu. Semakin sedikit jumlah inti induk yang tersisa, semakin sedikit pula peristiwa peluruhan yang terjadi tiap detiknya.",
+      "Itulah mengapa penurunan dari 160 g ke 80 g membutuhkan satu waktu paruh, dan penurunan berikutnya dari 80 g ke 40 g tetap membutuhkan waktu paruh yang sama panjang."
+     ]
+    },
+    {
+     "h": "Mengapa isotop medis dipilih yang berwaktu paruh pendek, bukan ribuan tahun?",
+     "p": [
+      "Untuk pencitraan atau terapi medis oleh tenaga ahli, zat perunut harus cukup aktif selama pemeriksaan singkat, namun tidak boleh bertahan terlalu lama di dalam tubuh pasien.",
+      "Pemilihan isotop berwaktu paruh dalam hitungan jam hingga beberapa hari memungkinkan pemeriksaan akurat sekaligus meminimalkan paparan jangka panjang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Inti atom kobalt-60 memiliki nomor atom Z = 27 dan nomor massa A = 60. Hitung jumlah proton dan neutronnya.",
+     "steps": [
+      "Jumlah proton = Z = 27.",
+      "Jumlah neutron = A − Z = 60 − 27.",
+      "Jumlah neutron = 33."
+     ],
+     "ans": "27 proton dan 33 neutron"
+    },
+    {
+     "q": "Sampel iodin-131 model bermassa awal 200 g memiliki waktu paruh 8 hari. Berapa sisa massanya setelah 32 hari?",
+     "steps": [
+      "Jumlah waktu paruh: n = 32 hari / 8 hari = 4.",
+      "N(32) = 200 g × (1/2)⁴ = 200 g / 16.",
+      "N(32) = 12,5 g."
+     ],
+     "ans": "12,5 g"
+    },
+    {
+     "q": "Sebuah fosil kayu menyimpan sisa karbon-14 sebesar 25% dari kadar awalnya (T_1/2 ≈ 5.730 tahun). Tentukan perkiraan umurnya.",
+     "steps": [
+      "25% = 1/4 = (1/2)², berarti telah lewat 2 waktu paruh.",
+      "Umur ≈ 2 × 5.730 tahun.",
+      "Umur ≈ 11.460 tahun."
+     ],
+     "ans": "11.460 tahun"
+    }
+   ],
+   "life": "Di Indonesia, peneliti arkeologi memanfaatkan metode penanggalan karbon-14 untuk memperkirakan umur temuan kayu kuno dan situs bersejarah Nusantara. Di bidang layanan kesehatan, radioisotop medis dimanfaatkan secara terkontrol di instalasi kedokteran nuklir rumah sakit rujukan di bawah pengawasan resmi BAPETEN dan tenaga medis terlatih."
+  }
+ ]
+}

@@ -97,6 +97,60 @@ class TopicMissionTest extends TestCase
         $this->assertFalse($check->passes($susun, 0, $custom, ['x', 1, 2, 3], true));
     }
 
+    /** T11-05 Topik I: enam struk [A5, B3, D7, A5, C3, D2] diputuskan 0 hitung, 1 salinan, 2 tahan. */
+    public function test_audit_mission_passes_only_for_decisions_backed_by_the_data(): void
+    {
+        $module = Module::where('code', 'T11-05')->firstOrFail();
+        $right = [0, 0, 2, 1, 0, 2];
+        $check = app(MissionCheck::class);
+        $control = app(TopicFlow::class)->studio($module, 0)['mission']['control'];
+        $this->assertSame('custom', $control['type']);
+
+        // Dari 3^6 = 729 kombinasi keputusan hanya satu yang lulus, jadi menebak tidak cukup.
+        $passed = [];
+        for ($n = 0; $n < 729; $n++) {
+            $value = array_map(fn ($j) => intdiv($n, 3 ** $j) % 3, range(0, 5));
+            if ($check->passes($module, 0, $control, $value, true)) {
+                $passed[] = $value;
+            }
+        }
+        $this->assertSame([$right], $passed);
+
+        // Himpunan lulus sama dengan aturan materi yang dihitung ulang dari data di paket.
+        $rows = [['A', 5], ['B', 3], ['D', 7], ['A', 5], ['C', 3], ['D', 2]];
+        $html = (string) file_get_contents(app(PackageImporter::class)->absolutePath($module->package_path));
+        $this->assertMatchesRegularExpression('/"rows": '.str_replace(' ', '\s*', preg_quote('[ ["A", 5], ["B", 3], ["D", 7], ["A", 5], ["C", 3], ["D", 2] ]', '/')).'/', $html);
+        $rule = array_map(function (int $j) use ($rows) {
+            $twins = array_filter($rows, fn ($r) => $r[0] === $rows[$j][0]);
+            if (count(array_unique(array_column($twins, 1))) > 1) {
+                return 2;
+            }
+
+            return array_key_first($twins) < $j ? 1 : 0;
+        }, array_keys($rows));
+        $this->assertSame($right, $rule);
+
+        $url = $this->missionUrl($module, 1);
+        $send = fn (mixed $value, bool $ok = true) => $this->actingAs($this->admin())->postJson($url, ['value' => $value, 'device_ok' => $ok])->assertOk()->json('passed');
+
+        $this->assertTrue($send($right));
+        foreach ([
+            'semua dihitung' => [0, 0, 0, 0, 0, 0],
+            'hanya salinan A ditandai' => [0, 0, 0, 1, 0, 0],
+            'D kedua dianggap salinan' => [0, 0, 0, 1, 0, 1],
+            'C disangka salinan B' => [0, 0, 2, 1, 1, 2],
+            // Batas: totalnya tetap 11 buku, tetapi asli dan salinannya tertukar.
+            'total benar, keputusan tertukar' => [1, 0, 2, 0, 0, 2],
+            'kurang satu keputusan' => [0, 0, 2, 1, 0],
+            'pilihan di luar daftar' => [0, 0, 2, 1, 0, 3],
+            'nilai misi lama' => 1,
+            'tanpa nilai' => null,
+        ] as $case => $value) {
+            $this->assertFalse($send($value), $case);
+        }
+        $this->assertFalse($send($right, false), 'adegan belum menyatakan lulus');
+    }
+
     public function test_every_official_choice_mission_has_a_pass_set(): void
     {
         $check = app(MissionCheck::class);

@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa putaran utama bisa melewatkan sinyal singkat?",
+     "p": [
+      "Mikrokontroler menjalankan baris perintah satu per satu secara berurutan. Selama ia sedang mengolah data atau menunggu sensor lain, pin tombol tidak sedang dilihat.",
+      "Bila tombol ditekan dan dilepas di antara dua pemeriksaan, perubahan itu selesai sebelum putaran utama sempat tiba di baris pembacaan."
+     ]
+    },
+    {
+     "h": "Mengapa tanggapan terlama dihitung dua putaran?",
+     "p": [
+      "Dalam kasus terburuk, sinyal datang tepat sesudah baris pemeriksaan baru saja lewat. Program harus menuntaskan sisa putaran pertama untuk melihatnya, lalu menyelesaikan sampai satu putaran lagi untuk menanggapi.",
+      "Karena itu, pada kesepakatan modul ini, tanggapan terlama putaran utama adalah dua kali lama satu putaran."
+     ]
+    },
+    {
+     "h": "Mengapa penangan interupsi harus sangat pendek?",
+     "p": [
+      "Saat interupsi berjalan, putaran utama dan interupsi lain bisa tertahan. Bila penangan interupsi melakukan perhitungan berat atau menunggu jeda panjang, seluruh alat kehilangan ketepatan waktunya.",
+      "Praktik yang aman: catat tanda atau naikkan penghitung di dalam interupsi, lalu kerjakan pengolahan beratnya di putaran utama."
+     ]
+    },
+    {
+     "h": "Mengapa delay() tidak bekerja dan perlu volatile di Arduino?",
+     "p": [
+      "Pada Arduino, fungsi delay() bergantung pada interupsi pewaktu yang justru terhenti sementara saat penangan interupsi sedang aktif.",
+      "Sementara kata kunci volatile memberi tahu penyusun kode agar selalu membaca nilai variabel langsung dari memori, bukan menyimpan salinan lama di register."
+     ]
+    },
+    {
+     "h": "Mengapa tidak semua sinyal cocok memakai interupsi?",
+     "p": [
+      "Sinyal yang datang terlalu sering akan menyela putaran utama terus-menerus sehingga tugas pokok tidak selesai. Sebaliknya, sinyal super singkat (misalnya 0,02 ms) bisa lewat lebih cepat daripada kemampuan masuk dan keluar interupsi.",
+      "Untuk sinyal yang melampaui kemampuan prosesor, tugas menghitung pulsa diserahkan ke rangkaian khusus seperti pencacah perangkat keras."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Putaran utama alat 30 ms. Sebuah sinyal bertahan 45 ms dan boleh ditanggapi dalam 70 ms. Apakah cukup diperiksa di putaran utama?",
+     "steps": [
+      "Cek lama sinyal: 45 ms ≥ 30 ms (tertangkap pasti).",
+      "Cek tanggapan terlama: 2 × 30 = 60 ms ≤ 70 ms (sempat).",
+      "Kedua syarat putaran utama terpenuhi."
+     ],
+     "ans": "Ya, cukup di putaran utama (60 ms)"
+    },
+    {
+     "q": "Alat pengering memakai putaran utama paling lama 80 ms. Berapa tanggapan terlama yang bisa dijamin putaran utama?",
+     "steps": [
+      "Gunakan aturan dua putaran.",
+      "2 × 80 ms = 160 ms.",
+      "Jika sinyal menuntut tanggapan lebih cepat dari 160 ms, perlu interupsi."
+     ],
+     "ans": "160 ms"
+    },
+    {
+     "q": "Sebuah papan menyisakan penyangga 1.024 bita. Tiap catatan berukuran 16 bita. Berapa jumlah catatan maksimal yang muat?",
+     "steps": [
+      "Bagi ruang tersedia dengan ukuran tiap catatan.",
+      "1.024 / 16 = 64.",
+      "Catatan ke-65 tidak muat sehingga data harus dikirim sebelum mencapai 64."
+     ],
+     "ans": "64 catatan"
+    }
+   ],
+   "life": "Pada pengatur lampu lalu lintas atau tombol darurat di mesin bengkel sekolah, perubahan harus segera dicatat walaupun papan sedang menampilkan angka di layar. Sebaliknya, tombol pengatur kecerahan layar jam dinding cukup diperiksa di putaran utama karena ditekan manusia selama ratusan milidetik."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa daya rata-rata dihitung dari semua keadaan?",
+     "p": [
+      "Arus sesaat saat pemancar menyala memang besar, tetapi biasanya hanya berlangsung beberapa detik. Sebaliknya, arus tidur sangat kecil tetapi berlangsung hampir sepanjang waktu.",
+      "Rata-rata berbobot menggabungkan muatan (arus × waktu) dari seluruh kegiatan dalam satu selang lalu membaginya dengan lama selang itu."
+     ]
+    },
+    {
+     "h": "Mengapa kapasitas terpakai memakai 80%?",
+     "p": [
+      "Kapasitas di label baterai diukur pada kondisi laboratorium ideal. Di lapangan, suhu, usia baterai, dan batas tegangan kerja minimum membuat sebagian muatan tidak dapat dimanfaatkan.",
+      "Modul ini memakai kesepakatan latihan 80% agar perhitungan tidak terlalu optimistis. Untuk rancangan nyata, selalu periksa lembar data baterai."
+     ]
+    },
+    {
+     "h": "Mengapa pengiriman sering lebih boros daripada pengukuran?",
+     "p": [
+      "Sensor sederhana biasanya hanya memakai belasan miliampere selama satu atau dua detik. Pemancar radio bisa menarik di atas seratus miliampere selama beberapa detik untuk mencari sinyal dan mengirim paket.",
+      "Karena itu, menumpuk beberapa catatan sebelum mengirim sering memangkas konsumsi daya jauh lebih besar daripada memperjarang pengukuran."
+     ]
+    },
+    {
+     "h": "Mengapa tidak mengirim setahun sekali saja supaya sangat hemat?",
+     "p": [
+      "Ada dua batas yang memaksa alat tetap mengirim berkala: waktu kabar (keterlambatan informasi bagi pengguna) dan ukuran penyangga (memori RAM terbatas).",
+      "Mengirim terlalu jarang membuat kabar banjir terlambat dan berisiko membuat penyangga meluap sehingga data lama tertimpa."
+     ]
+    },
+    {
+     "h": "Mengapa skala detik dan menit harus dipisah saat menggambar grafik?",
+     "p": [
+      "Lama kirim 5 s dibandingkan selang 10 menit (600 s) hanya kurang dari 1% lebar grafik. Bila digambar pada satu garis skala saja, lonjakan pemancar hampir tidak terlihat.",
+      "Memisahkan skala detik (detail satu siklus kerja) dan skala menit (frekuensi tidur dan kirim) membuat siswa melihat kedua pengaruh dengan jelas."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Alat tidur 0,06 mA. Tiap 4 menit (240 s) bekerja 4 s pada 45 mA (angka latihan). Berapa arus rata-ratanya?",
+     "steps": [
+      "Muatan aktif: 4 × 45 = 180 mA·s.",
+      "Rata-rata aktif: 180 / 240 = 0,75 mA.",
+      "Arus rata-rata total: 0,06 + 0,75 = 0,81 mA."
+     ],
+     "ans": "0,81 mA"
+    },
+    {
+     "q": "Baterai berlabel 2.000 mAh (terpakai 80%) memberi arus rata-rata 0,4 mA (angka latihan). Berapa perkiraan umurnya dalam hari?",
+     "steps": [
+      "Kapasitas terpakai: 0,8 × 2.000 = 1.600 mAh.",
+      "Umur dalam jam: 1.600 / 0,4 = 4.000 jam.",
+      "Umur dalam hari: 4.000 / 24 ≈ 167 hari."
+     ],
+     "ans": "sekitar 167 hari"
+    },
+    {
+     "q": "Alat mengukur tiap 15 menit (24 bita per catatan) dan mengirim tiap 3 ukuran. Berapa waktu kabar terlama dan isi penyangganya?",
+     "steps": [
+      "Waktu kabar terlama = 15 × 3 = 45 menit.",
+      "Isi penyangga = 3 × 24 = 72 bita.",
+      "Pastikan penyangga bebas melebihi 72 bita agar aman."
+     ],
+     "ans": "45 menit dan 72 bita"
+    }
+   ],
+   "life": "Di daerah pertanian dan pegunungan Indonesia, stasiun cuaca kecil atau pencatat curah hujan ditenagai baterai dan panel surya mini. Pengelola memilih menyiarkan data per setengah jam atau per jam sambil menyimpan bacaan berkala, supaya alat tetap aktif sepanjang musim hujan saat sinar matahari berkurang."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa pos lapangan butuh pengawas (watchdog)?",
+     "p": [
+      "Gangguan listrik sesaat, suhu ekstrem, atau kesalahan kecil program bisa membuat mikrokontroler terjebak dalam putaran tanpa akhir. Di hutan atau hulu sungai, tidak ada teknisi yang siap menekan tombol reset.",
+      "Pengawas bekerja sebagai penghitung mandiri yang terus menghitung mundur; bila program tidak memberi tanda hidup sebelum habis waktu, pengawas menyalakan ulang alat."
+     ]
+    },
+    {
+     "h": "Mengapa pengawas tidak menyelesaikan akar masalah?",
+     "p": [
+      "Menyalakan ulang hanya mengembalikan program ke baris awal dengan keadaan memori bersih. Bila ada bug di logika program atau sensor rusak yang memicu macet, alat akan macet lagi di kondisi yang sama.",
+      "Karena itu setiap kejadian mulai ulang harus dicatat agar tim perawat tahu seberapa sering terjadi dan bisa menyelidiki penyebabnya."
+     ]
+    },
+    {
+     "h": "Mengapa sisa pembagian 256 dipakai sebagai angka pemeriksa?",
+     "p": [
+      "Satu bita hanya mampu menyimpan bilangan bulat 0 sampai 255 (256 nilai). Dengan menjumlahkan semua bita data lalu mengambil sisanya setelah dibagi 256, pemeriksa cukup disimpan dalam satu bita.",
+      "Cara ini sangat hemat memori dan cepat dihitung pada mikrokontroler kecil."
+     ]
+    },
+    {
+     "h": "Mengapa angka pemeriksa cocok belum menjamin data benar?",
+     "p": [
+      "Bila satu bita bertambah 10 dan bita lain berkurang 10, jumlahnya tidak berubah sehingga sisa mod 256 tetap cocok. Urutan bita yang tertukar juga menghasilkan jumlah yang sama.",
+      "Selain itu, siapa pun yang berniat memalsukan data dapat menghitung ulang angka pemeriksanya dengan mudah."
+     ]
+    },
+    {
+     "h": "Mengapa penghitung waktu 32 bit perlu pengurangan tanpa tanda?",
+     "p": [
+      "Penghitung milidetik 32 bit hanya menampung 2³² nilai (0 sampai 4.294.967.295 ms, sekitar 49,7 hari) lalu melompat kembali ke nol.",
+      "Jika program membandingkan `sekarang >= batas`, lonjakan kembali ke nol bisa membuat jadwal macet. Dengan pengurangan tanpa tanda `sekarang - lalu >= selang`, selisih waktu tetap benar meski melewati nol."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Paket memuat tiga bita data: 230, 140, dan 80. Berapa angka pemeriksanya (sisa jumlah dibagi 256)?",
+     "steps": [
+      "Jumlahkan: 230 + 140 + 80 = 450.",
+      "Ambil sisa setelah dibagi 256: 450 − 256 = 194.",
+      "Angka pemeriksa yang dikirim adalah 194."
+     ],
+     "ans": "194"
+    },
+    {
+     "q": "Penghitung waktu 32 bit membaca 4.294.967.280 ms, lalu melewati nol hingga membaca 34 ms. Berapa selisih waktu dengan pengurangan tanpa tanda?",
+     "steps": [
+      "Batas putaran 2³² = 4.294.967.296.",
+      "Sisa sebelum nol: 4.294.967.296 − 4.294.967.280 = 16 ms.",
+      "Total selisih: 16 + 34 = 50 ms."
+     ],
+     "ans": "50 ms"
+    },
+    {
+     "q": "Data asli (120, 80, 40) berpemeriksa 240 berubah di jalan menjadi (130, 70, 40) dengan pemeriksa 240. Apakah kerusakan terdeteksi?",
+     "steps": [
+      "Hitung jumlah data yang diterima: 130 + 70 + 40 = 240.",
+      "Sisa dibagi 256 tetap 240, cocok dengan pemeriksa.",
+      "Kenaikan +10 dan penurunan −10 saling menghapus."
+     ],
+     "ans": "Tidak terdeteksi"
+    }
+   ],
+   "life": "Pada sistem pemantauan sungai dan gunung api di Indonesia, data peringatan resmi hanya diterbitkan lembaga berwenang seperti BMKG, BNPB, dan PVMBG setelah melalui pemeriksaan berlapis. Pos lapangan sungguhan selalu menyimpan catatan mulai ulang dan memeriksa kesehatan tegangan agar petugas tahu saat alat mulai melemah."
+  }
+ ]
+}

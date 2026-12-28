@@ -17,7 +17,7 @@
 @section('content')
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
     <header class="max-w-3xl space-y-4" data-aos="fade-up">
-        <p class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Berlaku sejak 24 Desember 2026</p>
+        <p class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Berlaku sejak 25 Desember 2026</p>
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl text-nyakola-forest leading-tight hc-ink">Kebijakan privasi</h1>
         <p class="text-base sm:text-lg text-nyakola-forest/80 leading-relaxed hc-muted">Halaman ini menjelaskan data apa yang disimpan NYAKOLA, untuk apa, dan bagaimana kamu bisa melihat, mengunduh, atau menghapusnya.</p>
     </header>
@@ -120,6 +120,7 @@
                     <li><strong class="text-nyakola-forest">Melihat dan memperbaiki.</strong> Nama, sekolah, bio, kelas, dan target harian bisa diubah di profil.</li>
                     <li><strong class="text-nyakola-forest">Mengunduh.</strong> Tombol <em>Unduh dataku</em> di profil memberi satu berkas berisi akun dan seluruh jejak belajarmu.</li>
                     <li><strong class="text-nyakola-forest">Menghapus.</strong> Tombol <em>Hapus akun</em> di profil menghapus akunmu beserta kemajuan, jawaban, tetes, lencana, percakapan dengan Bara, serta pertanyaan dan jawabanmu di Balai Karsa. Penghapusan ini tidak bisa dibatalkan.</li>
+                    <li><strong class="text-nyakola-forest">Khusus mentor.</strong> Modul yang kamu susun tetap tersedia untuk siswa. Namamu tetap tercatat sebagai penyusun di riwayat modul itu, tanpa email atau data akun lain.</li>
                     <li><strong class="text-nyakola-forest">Menarik izin tampil.</strong> Papan Pekan dan tautan pendamping bisa dimatikan kapan saja.</li>
                 </ul>
                 @auth
@@ -130,8 +131,8 @@
             <section id="simpan">
                 <h2>Penyimpanan dan keamanan</h2>
                 <ul>
-                    <li>Data disimpan selama akunmu ada, dan dihapus saat akun dihapus.</li>
-                    <li>Catatan sistem tentang penghapusan hanya menulis bahwa sebuah akun dihapus, tanpa nama atau email.</li>
+                    <li>Data disimpan selama akunmu ada, dan dihapus saat akun dihapus. Satu-satunya pengecualian adalah nama mentor dan admin di riwayat modul.</li>
+                    <li>Bila kamu menghapus akunmu sendiri, catatan sistem hanya menulis bahwa sebuah akun dihapus, tanpa nama atau email.</li>
                     <li>Kata sandi disimpan sebagai hash, dan halaman masuk serta daftar dibatasi percobaannya untuk mencegah tebakan kata sandi.</li>
                 </ul>
             </section>

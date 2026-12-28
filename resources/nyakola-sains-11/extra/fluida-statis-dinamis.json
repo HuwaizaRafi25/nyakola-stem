@@ -1,0 +1,211 @@
+{
+ "topics": [
+  {
+   "sections": [
+    {
+     "h": "Mengapa tekanan bertambah ke bawah?",
+     "p": [
+      "Bayangkan kolom air tegak di atas sebuah bidang kecil. Bidang itu menanggung berat seluruh kolom di atasnya. Makin dalam letaknya, makin tinggi kolomnya, dan makin besar berat yang ditanggung tiap satuan luas.",
+      "Berat kolom ρ × A × h × g dibagi luas A menyisakan ρgh. Luas saling menghapus, dan itulah sebabnya lebar wadah tidak muncul."
+     ]
+    },
+    {
+     "h": "Mengapa isi tandon tidak menentukan tekanan?",
+     "p": [
+      "Tandon lebar memang berisi air lebih berat. Tetapi berat tambahan itu ditanggung oleh alas yang juga lebih luas, jadi berat per satuan luas tidak berubah.",
+      "Air yang berada di samping suatu titik tidak menambah kolom di atasnya. Yang menambah tekanan hanya air yang membuat permukaannya lebih tinggi."
+     ]
+    },
+    {
+     "h": "Mengapa zat cair menekan ke segala arah?",
+     "p": [
+      "Bagian kecil zat cair yang diam harus seimbang. Bila tekanan dari satu arah lebih besar, bagian itu akan bergerak. Karena diam, dorongan dari semua arah pada titik yang sama sama besar.",
+      "Itu sebabnya air memancar dari lubang di dinding samping, bukan hanya dari alas."
+     ]
+    },
+    {
+     "h": "Mengapa ada dua cara menyatakan tekanan?",
+     "p": [
+      "Udara di sekitar kita menekan sekitar 100 kPa. Alat ukur biasa membaca selisih terhadap udara itu, sehingga nol berarti sama dengan udara luar.",
+      "Tekanan mutlak dihitung dari ruang hampa. Saat menghitung sambungan pipa, yang penting biasanya selisih terhadap udara luar, karena udara juga menekan dinding dari sisi luar."
+     ]
+    },
+    {
+     "h": "Mengapa dongkrak tidak memberi energi gratis?",
+     "p": [
+      "Tekanan yang diteruskan ke pengisap luas menghasilkan gaya besar. Tetapi volume yang dipindahkan pengisap kecil harus sama dengan yang diterima pengisap besar.",
+      "Pengisap besar naik sedikit sementara pengisap kecil turun jauh. Gaya dikali jarak, yaitu usaha, sama di kedua sisi bila gesekan diabaikan."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kolam ikan berkedalaman 1,4 m penuh air. Berapa tekanan air di dasarnya terhadap udara luar (g = 10 m/s²)?",
+     "steps": [
+      "p = ρgh.",
+      "p = 1.000 × 10 × 1,4 = 14.000 Pa.",
+      "p = 14 kPa."
+     ],
+     "ans": "14 kPa"
+    },
+    {
+     "q": "Di dasar bejana berisi minyak (800 kg/m³) alat ukur membaca 6,4 kPa. Berapa tinggi minyaknya (g = 10 m/s²)?",
+     "steps": [
+      "h = p/(ρg).",
+      "h = 6.400/(800 × 10).",
+      "h = 0,8 m."
+     ],
+     "ans": "0,8 m"
+    },
+    {
+     "q": "Pengangkat hidrolik punya pengisap 6 cm² dan 150 cm². Gaya 80 N mendorong pengisap kecil. Berapa beban yang bisa ditahan?",
+     "steps": [
+      "Tekanan sama: 80/6 = F/150.",
+      "F = 80 × 150/6.",
+      "F = 2.000 N."
+     ],
+     "ans": "2.000 N"
+    }
+   ],
+   "life": "Di banyak rumah, tandon air ditaruh di menara atau di atap. Pancuran yang lebih rendah dari tandon memperoleh tekanan lebih besar, sehingga airnya deras. Menambah ukuran tandon menambah persediaan, sedangkan menaikkan tandon menambah derasnya. Rem kendaraan memakai hukum Pascal: tekanan di pedal diteruskan cairan rem ke roda."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa ada gaya apung?",
+     "p": [
+      "Tekanan di bagian bawah benda lebih besar daripada di bagian atas, karena letaknya lebih dalam. Selisih dorongan itu mengarah ke atas.",
+      "Untuk benda apa pun, selisihnya tepat sama dengan berat cairan yang tempatnya diambil benda itu."
+     ]
+    },
+    {
+     "h": "Mengapa gaya apung tidak bergantung pada berat benda?",
+     "p": [
+      "Coba ganti benda dengan cairan berbentuk sama. Cairan itu diam, jadi dorongan sekitarnya pas menahan beratnya. Dorongan sekitar tidak tahu apa isi benda di dalamnya.",
+      "Karena itu besi dan kayu seukuran yang tercelup penuh mendapat dorongan sama besar."
+     ]
+    },
+    {
+     "h": "Mengapa benda bisa terapung?",
+     "p": [
+      "Bila berat benda lebih kecil daripada dorongan saat tercelup penuh, benda naik sampai volume tercelupnya pas untuk mengimbangi beratnya.",
+      "Itulah mengapa bagian tercelup sama dengan perbandingan massa jenis benda terhadap cairan."
+     ]
+    },
+    {
+     "h": "Mengapa penimbangan bisa menemukan rongga?",
+     "p": [
+      "Selisih dua bacaan memberi volume luar benda. Berat di udara memberi massa. Massa dibagi volume luar adalah massa jenis rata-rata, termasuk rongga udaranya.",
+      "Bila rata-ratanya jauh di bawah massa jenis bahan yang diaku, ada ruang kosong di dalam atau bahannya lebih ringan."
+     ]
+    },
+    {
+     "h": "Mengapa jenis cairan perlu dicatat?",
+     "p": [
+      "Dorongan cairan sebanding dengan massa jenisnya. Cairan yang ringan mendorong lebih lemah untuk volume yang sama, sehingga neraca membaca lebih besar.",
+      "Kalau cairannya minyak tetapi dihitung sebagai air, volume benda tampak lebih kecil dan massa jenisnya tampak terlalu besar."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Kubus bersisi 5 cm tercelup penuh di air. Berapa gaya apungnya (g = 10 m/s²)?",
+     "steps": [
+      "V = 5 × 5 × 5 = 125 cm³ = 1,25 × 10⁻⁴ m³.",
+      "F = 1.000 × 10 × 1,25 × 10⁻⁴.",
+      "F = 1,25 N."
+     ],
+     "ans": "1,25 N"
+    },
+    {
+     "q": "Sebuah benda 4,5 N di udara terbaca 2,7 N di air saat tercelup penuh (g = 10 m/s²). Tentukan massa jenisnya.",
+     "steps": [
+      "Gaya apung: 4,5 − 2,7 = 1,8 N.",
+      "Perbandingan berat terhadap gaya apung: 4,5/1,8 = 2,5.",
+      "ρ = 2,5 × 1.000 = 2.500 kg/m³."
+     ],
+     "ans": "2.500 kg/m³"
+    },
+    {
+     "q": "Balok es bermassa jenis 920 kg/m³ terapung di air laut bermassa jenis 1.025 kg/m³. Berapa persen yang tercelup?",
+     "steps": [
+      "Bagian tercelup = ρ benda/ρ cairan.",
+      "920/1.025 = 0,898.",
+      "Sekitar 90%."
+     ],
+     "ans": "sekitar 90%"
+    }
+   ],
+   "life": "Di pelabuhan rakyat, perahu kayu diberi batas muat di lambung. Makin banyak muatan, makin banyak air yang harus terdesak, sehingga perahu makin dalam. Pedagang telur juga bisa memakai air: telur yang sudah lama lebih mudah terapung karena rongga udaranya membesar."
+  },
+  {
+   "sections": [
+    {
+     "h": "Mengapa debit sama di semua penampang?",
+     "p": [
+      "Air hampir tidak bisa dimampatkan dan pipanya tidak bocor. Banyaknya air yang masuk tiap detik harus keluar di ujung lain.",
+      "Bagian sempit tidak bisa menyimpan air. Satu-satunya cara mengalirkan volume yang sama lewat lubang kecil adalah bergerak lebih cepat."
+     ]
+    },
+    {
+     "h": "Mengapa air cepat berarti tekanan turun?",
+     "p": [
+      "Air yang masuk ke leher dipercepat. Menurut hukum Newton, percepatan butuh gaya, yaitu tekanan di belakang yang lebih besar daripada di depan.",
+      "Jadi leher bertekanan lebih rendah. Bernoulli menyatakan hal yang sama dalam bentuk energi per volume."
+     ]
+    },
+    {
+     "h": "Mengapa tekanan boleh negatif?",
+     "p": [
+      "Tekanan yang ditulis di modul ini diukur terhadap udara luar. Nilai negatif berarti lebih rendah daripada udara luar, bukan lebih rendah daripada ruang hampa.",
+      "Saat leher berada di bawah udara luar, udara di atas permukaan pupuk mendorongnya naik ke leher. Itu yang disebut terisap."
+     ]
+    },
+    {
+     "h": "Mengapa ada syarat pada Bernoulli?",
+     "p": [
+      "Persamaan itu menyatakan jumlah tekanan, energi gerak, dan energi ketinggian tetap. Itu hanya benar bila tidak ada energi yang hilang atau ditambahkan di sepanjang lintasan.",
+      "Karena itu alirannya harus tunak, tanpa gesekan, tak termampatkan, dan dibandingkan sepanjang satu garis alir."
+     ]
+    },
+    {
+     "h": "Mengapa pipa sungguhan berbeda?",
+     "p": [
+      "Gesekan antara air dan dinding mengubah sebagian energi menjadi panas. Tekanan di hilir menjadi lebih rendah daripada hasil hitungan ideal.",
+      "Perancang menambahkan cadangan tekanan, memakai pipa yang cukup lebar, dan tidak mengandalkan hitungan ideal untuk pipa panjang."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "q": "Air mengalir 0,6 m/s dalam pipa 15 cm² lalu masuk bagian 5 cm². Berapa kelajuannya di sana?",
+     "steps": [
+      "A₁v₁ = A₂v₂.",
+      "v₂ = 15 × 0,6/5.",
+      "v₂ = 1,8 m/s."
+     ],
+     "ans": "1,8 m/s"
+    },
+    {
+     "q": "Aliran ideal mendatar: 26 kPa pada 2 m/s. Berapa tekanannya saat kelajuan 5 m/s (ρ = 1.000 kg/m³)?",
+     "steps": [
+      "p₂ = p₁ − ½ρ(v₂² − v₁²).",
+      "p₂ = 26.000 − 500 × (25 − 4).",
+      "p₂ = 15.500 Pa = 15,5 kPa."
+     ],
+     "ans": "15,5 kPa"
+    },
+    {
+     "q": "Air keluar lewat lubang 1,8 m di bawah permukaan tandon terbuka. Berapa kelajuannya (g = 10 m/s²)?",
+     "steps": [
+      "Tekanan di permukaan dan di lubang sama dengan udara luar.",
+      "ρgh = ½ρv², sehingga v = √(2 × 10 × 1,8).",
+      "v = 6 m/s."
+     ],
+     "ans": "6 m/s"
+    }
+   ],
+   "life": "Penyiram kebun yang dicampur pupuk cair dan semprotan cat memakai leher sempit. Petani juga menekan ujung selang supaya air menyembur jauh: luas ujung mengecil sehingga kelajuannya naik. Alat nyata punya rugi gesekan, sehingga hasilnya tidak persis seperti hitungan ideal."
+  }
+ ]
+}

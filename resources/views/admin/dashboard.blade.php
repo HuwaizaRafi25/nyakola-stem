@@ -66,7 +66,7 @@
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
                         <span class="text-[11px] font-bold uppercase text-nyakola-fresh">Modul terbit</span>
-                        <p class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">{{ $health['modules_published'] }} / {{ $modules->count() }}</p>
+                        <p class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">{{ $health['modules_published'] }} / {{ $modules->whereNotNull('grade')->count() }}</p>
                         <span class="text-[11px] text-nyakola-forest/65 hc-muted">{{ $health['pending_count'] }} menunggu kurasi</span>
                     </div>
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
@@ -92,27 +92,32 @@
                     </div>
 
                     @forelse($pendingModules as $pm)
-                        <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hc-panel">
+                        <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 flex flex-col gap-4 hc-panel">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2 text-xs">
-                                    <span class="font-bold text-nyakola-fresh">{{ $pm->code }}</span>
-                                    <span class="text-nyakola-forest/60 hc-muted">Diajukan oleh {{ $pm->author->name ?? 'mentor' }} · {{ $pm->placementLabel() }}</span>
+                                    <span class="font-bold text-nyakola-fresh">{{ $pm->curriculumCode() }}</span>
+                                    @if($pm->isRevision())<span class="px-2.5 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest font-bold hc-panel">Revisi modul terbit</span>@endif
+                                    <span class="text-nyakola-forest/60 hc-muted">Diajukan oleh {{ $pm->authorName() ?? 'mentor' }} · {{ $pm->placementLabel() }}</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $pm->title }}</h3>
                                 <p class="text-xs text-nyakola-forest/75 hc-muted">{{ $pm->summary }}</p>
+                                @if($pm->isRevision())<p class="text-xs font-semibold text-nyakola-forest hc-ink">Siswa masih memakai versi terbit. Daftar perubahannya ada di Studio.</p>@endif
                                 @if(! empty($pendingGaps[$pm->id]))
                                     <p class="text-xs text-nyakola-forest hc-ink"><span class="font-bold text-nyakola-coral">Belum bisa terbit.</span> Kurang: {{ implode('; ', $pendingGaps[$pm->id]) }}.</p>
                                 @endif
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <a href="{{ route('learn.overview', $pm->slug) }}" class="inline-flex items-center min-h-11 px-4 rounded-full bg-nyakola-mint text-nyakola-forest text-sm font-bold">Pratinjau</a>
                                 <a href="{{ $pm->manageUrl() }}" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-sm font-semibold hover:bg-nyakola-mint transition hc-ink">Periksa di Studio</a>
                                 @if(empty($pendingGaps[$pm->id]))
-                                    <form action="{{ route('admin.modules.approve', $pm->id) }}" method="POST">
+                                    <form action="{{ route('admin.modules.approve', $pm->id) }}" method="POST" class="basis-full space-y-2">
                                         @csrf
-                                        <button type="submit" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">Terbitkan</button>
+                                        <input type="hidden" name="pengajuan" value="{{ $pm->internal('pengajuan')['nomor'] ?? '' }}">
+                                        <label class="flex items-start gap-3 min-h-11 text-sm text-nyakola-forest hc-ink"><input type="checkbox" name="tinjauan" value="1" required class="mt-0.5 w-5 h-5 shrink-0 accent-nyakola-fresh"><span>Materi, kunci jawaban, dan studionya sudah kutinjau.</span></label>
+                                        <button type="submit" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">{{ $pm->isRevision() ? 'Terbitkan revisi' : 'Terbitkan' }}</button>
                                     </form>
                                 @endif
+                                @include('admin.partials.return-form', ['target' => $pm])
                             </div>
                         </div>
                     @empty
@@ -156,15 +161,17 @@
                         'published' => ['Terbit', 'Tampil di katalog untuk siswa.'],
                         'pending_review' => ['Menunggu kurasi', 'Diajukan mentor. Periksa lalu terbitkan di tab Ringkasan & kurasi.'],
                         'draft' => ['Draf', 'Sedang disusun mentor di Studio Modul.'],
+                        'arsip' => ['Arsip', 'Draf yang disingkirkan dari slotnya. Isinya tetap tersimpan dan hanya bisa dibaca.'],
                         'coming_soon' => ['Slot kosong', 'Slot kurikulum yang belum diambil mentor. Tidak tampil sebagai modul di katalog.'],
                     ];
-                    $byStatus = $modules->groupBy('status');
+                    $revisedIds = $modules->filter->isRevision()->map(fn ($m) => $m->internal('revisi')['untuk']);
+                    $byStatus = $modules->groupBy(fn ($m) => $m->isArchived() ? 'arsip' : $m->status);
                 @endphp
                 <div class="nyakola-surface rounded-[2rem] p-6 sm:p-8 space-y-8 hc-panel">
                     <div class="flex flex-wrap items-end justify-between gap-3">
                         <div class="space-y-1">
                             <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Semua modul</h2>
-                            <p class="text-sm text-nyakola-forest/70 hc-muted">Isi modul diubah di Studio Modul. Di sini kamu bisa meninjau, menarik modul dari katalog, atau menghapus draf.</p>
+                            <p class="text-sm text-nyakola-forest/70 hc-muted">Isi modul diubah di Studio Modul. Di sini kamu bisa meninjau, menarik modul dari katalog, atau mengarsipkan draf.</p>
                         </div>
                         <a href="{{ route('mentor.studio.create') }}" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">Buat modul baru</a>
                     </div>
@@ -184,7 +191,7 @@
                                 @foreach($list as $mod)
                                     <li class="py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                                         <div class="min-w-0 flex-1">
-                                            <p class="text-xs font-bold text-nyakola-fresh hc-muted">{{ $mod->code }} · {{ $mod->placementLabel() }}@if($mod->author && $statusKey !== 'coming_soon') · {{ $mod->author->name }}@endif</p>
+                                            <p class="text-xs font-bold text-nyakola-fresh hc-muted">{{ $mod->curriculumCode() }} · {{ $mod->placementLabel() }}@if($mod->isRevision()) · Revisi modul terbit @endif @if($mod->authorName() && $statusKey !== 'coming_soon') · {{ $mod->authorName() }}{{ $mod->author ? '' : ' (akun dihapus)' }} @endif @if($statusKey === 'coming_soon' && isset(\Database\Seeders\CurriculumSeeder::RESERVED[$mod->code])) · Dicadangkan untuk modul resmi @endif</p>
                                             <p class="font-semibold text-nyakola-forest truncate hc-ink">{{ $mod->title }}</p>
                                             @if($statusKey !== 'coming_soon')
                                                 <p class="text-xs text-nyakola-forest/65 hc-muted">{{ $mod->isPackage() ? 'Paket' : 'Modul bab' }} · {{ $mod->question_items_count }} soal di bank · {{ $mod->forum_threads_count }} pertanyaan di Balai Karsa</p>
@@ -193,18 +200,33 @@
                                         @if($statusKey !== 'coming_soon')
                                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                                 <a href="{{ route('learn.overview', $mod->slug) }}" class="inline-flex items-center min-h-11 px-4 rounded-full text-sm font-semibold text-nyakola-fresh hover:bg-nyakola-mint transition hc-ink">Pratinjau</a>
+                                                @if($statusKey !== 'arsip')
                                                 <a href="{{ $mod->manageUrl() }}" class="inline-flex items-center min-h-11 px-4 rounded-full nyakola-btn-secondary text-sm">{{ $mod->isPackage() ? 'Buka di Studio Modul' : 'Kelola bab & soal' }}</a>
+                                                @endif
                                                 @if($statusKey === 'published')
                                                     <form action="{{ route('admin.modules.update', $mod->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Tarik {{ $mod->code }} dari katalog?', 'Modul kembali menjadi draf dan tidak tampil ke siswa. Progres siswa yang sudah ada tetap tersimpan.')">
                                                         @csrf
                                                         <input type="hidden" name="action" value="unpublish">
                                                         <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-sm font-semibold hover:bg-nyakola-mint transition hc-ink">Tarik dari katalog</button>
                                                     </form>
-                                                @else
-                                                    <form action="{{ route('admin.modules.delete', $mod->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus draf {{ $mod->code }}?', 'Isi draf ini dihapus dan slotnya kembali kosong untuk mentor lain.')">
+                                                @elseif($statusKey === 'arsip')
+                                                    @if($mod->isRestorable())
+                                                        <form action="{{ route('admin.modules.restore', $mod->id) }}" method="POST">
+                                                            @csrf
+                                                            <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-sm font-semibold hover:bg-nyakola-mint transition hc-ink">Kembalikan ke {{ $mod->simulation_config_json['arsip']['code'] }}</button>
+                                                        </form>
+                                                    @endif
+                                                @elseif($mod->isFlagship())
+                                                    <form action="{{ route('admin.modules.approve', $mod->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Terbitkan kembali {{ $mod->code }}?', 'Lanjutkan hanya bila materi, kunci jawaban, dan studionya sudah kamu tinjau. Modul langsung tampil ke siswa.')">
+                                                        @csrf
+                                                        <input type="hidden" name="tinjauan" value="1">
+                                                        <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-sm font-semibold hover:bg-nyakola-mint transition hc-ink">Terbitkan kembali</button>
+                                                    </form>
+                                                @elseif(! $mod->isRevision() && ! $revisedIds->contains($mod->id))
+                                                    <form action="{{ route('admin.modules.archive', $mod->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Arsipkan draf {{ $mod->code }}?', 'Isi draf tetap tersimpan dan bisa dikembalikan. Slotnya kosong lagi untuk mentor lain.')">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-sm font-semibold transition">Hapus draf</button>
+                                                        <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-sm font-semibold transition">Arsipkan draf</button>
                                                     </form>
                                                 @endif
                                             </div>

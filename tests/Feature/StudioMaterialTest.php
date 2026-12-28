@@ -77,7 +77,7 @@ class StudioMaterialTest extends TestCase
 
         $extra = collect(app(ModuleReadiness::class)->check($module)['checks'])->firstWhere('key', 'extra');
         $this->assertFalse($extra['ok']);
-        $this->assertFalse($extra['required']);
+        $this->assertTrue($extra['required'], 'Materi pendalaman wajib untuk modul mentor (kit modul, berkas pendamping wajib).');
 
         $this->actingAs($mentor)->post(route('mentor.studio.extra', $module), ['extra' => $this->upload(['topics' => [$this->topic(), $this->topic(), $this->topic()]], 'm.json')]);
         $this->assertTrue(collect(app(ModuleReadiness::class)->check($module)['checks'])->firstWhere('key', 'extra')['ok']);

@@ -272,11 +272,10 @@ class TopicFlow
         foreach (array_slice($topics, 0, $count) as $k => $t) {
             $studioDone = ! empty($t['missionPassed']) && ! empty($t['refChecked']);
             $quiz = $studioDone ? $this->quizItems($module, $k) : collect();
-            $checked = (array) ($t['quizChecked'] ?? []);
             $out[] = [
                 'read' => ! empty($t['learnDone']),
                 'studio' => $studioDone,
-                'done' => $studioDone && ! $quiz->contains(fn ($q) => empty($checked[$q->external_id])),
+                'done' => $studioDone && ($quiz->isEmpty() || PackageProgressService::quizComplete($t, $quiz->pluck('external_id'))),
             ];
         }
 

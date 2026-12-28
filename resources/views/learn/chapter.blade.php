@@ -17,8 +17,7 @@
     $evaluationUrl = route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']);
     if ($isTopic) {
         $studioUrl = route('learn.simulation', ['slug' => $module->slug, 'topik' => $topicNumber]);
-        $checkedQuiz = (array) ($topicState['quizChecked'] ?? []);
-        $quizDone = $quizItems->isNotEmpty() && $quizItems->every(fn ($q) => !empty($checkedQuiz[$q->external_id]));
+        $quizDone = $quizItems->isNotEmpty() && \App\Services\PackageProgressService::quizComplete((array) $topicState, $quizItems->pluck('external_id'));
         // Sebelum latihan terbuka, studio adalah langkah berikutnya. Setelah latihan selesai, topik berikutnya.
         $studioIsNext = $isPreview || !isset($user) || $user === null || !\App\Services\TopicFlow::quizOpen($topicState);
         $nextIsPrimary = !$studioIsNext && $quizDone;
