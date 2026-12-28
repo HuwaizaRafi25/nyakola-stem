@@ -504,6 +504,23 @@ class CurriculumSeeder extends Seeder
         ['Bab 05 • C-Rate, Days of Autonomy & LCOE', 'Menentukan Kapasitas Bank Baterai untuk Hari Mendung & Umur Pakai Desa', 'Bab 05 • C-rate, hari otonomi, dan LCOE', 'Menentukan kapasitas baterai untuk hari mendung dan umur pakai'],
     ];
 
+    /**
+     * Judul bab modul native dalam sentence case. Hanya mengganti bab yang judulnya masih persis judul lama,
+     * jadi suntingan mentor tidak tertimpa. [label lama, judul lama, label baru, judul baru]
+     */
+    private const CHAPTER_COPY = [
+        ['Bab 01 • Fondasi Fenomena Alam', 'Mengapa Cahaya Matahari Bisa Menggerakkan Listrik Tanpa Mesin?', 'Bab 01 • Fondasi fenomena alam', 'Mengapa cahaya matahari bisa menggerakkan listrik tanpa mesin?'],
+        ['Bab 02 • Mekanisme Fisis Internal', 'Di Dalam Lapisan Silikon: Cara Kerja Sambungan P-N (P-N Junction)', 'Bab 02 • Mekanisme di dalam sel', 'Di dalam lapisan silikon: cara kerja sambungan P-N'],
+        ['Bab 03 • Kurva Karakteristik & Miskonsepsi', 'Membaca Kurva I-V, Titik MPP, dan Paradoks Panas Tropis', 'Bab 03 • Kurva karakteristik', 'Membaca kurva I-V, titik MPP, dan paradoks panas tropis'],
+        ['Bab 04 • Contoh Perhitungan Rekayasa', 'Menghitung Daya Aktual Pompa Irigasi Sawah Desa (Worked Example)', 'Bab 04 • Contoh perhitungan', 'Menghitung daya aktual pompa irigasi sawah desa'],
+        ['Bab 05 • Proteksi & Aplikasi Lapangan', 'Bayangan Parsial (Partial Shading), Bypass Diode, dan Desain Atap Tropis', 'Bab 05 • Proteksi dan aplikasi lapangan', 'Bayangan parsial, dioda bypass, dan desain atap tropis'],
+        ['Bab 01 • Filosofi Lumbung Energi', 'Mengatasi Sifat Intermiten Matahari dengan Sistem Penyimpanan', 'Bab 01 • Lumbung energi', 'Mengatasi sifat matahari yang putus-sambung dengan penyimpanan'],
+        ['Bab 02 • Teknologi Pengendali Pengisian', 'Membandingkan Direct Connection, PWM, dan MPPT Charge Controller', 'Bab 02 • Pengendali pengisian', 'Membandingkan sambungan langsung, PWM, dan MPPT'],
+        ['Bab 03 • Algoritma CC-CV, SoC & DoD', 'Mengapa Pengisian Baterai Wajib Melalui Tahap CC-CV?', 'Bab 03 • CC-CV, SoC, dan DoD', 'Mengapa pengisian baterai wajib melalui tahap CC-CV?'],
+        ['Bab 04 • Contoh Perhitungan Rekayasa', 'Menghitung Arus MPPT dan Ketahanan Baterai Posyandu (Worked Example)', 'Bab 04 • Contoh perhitungan', 'Menghitung arus MPPT dan ketahanan baterai posyandu'],
+        ['Bab 05 • C-Rate, Days of Autonomy & LCOE', 'Menentukan Kapasitas Bank Baterai untuk Hari Mendung & Umur Pakai Desa', 'Bab 05 • C-rate, hari otonomi, dan LCOE', 'Menentukan kapasitas baterai untuk hari mendung dan umur pakai'],
+    ];
+
     public function run(): void
     {
         DB::transaction(fn () => $this->syncCurriculum());
@@ -652,6 +669,25 @@ class CurriculumSeeder extends Seeder
         $result = $bank->import($module, $path);
         if ($result['errors'] || $result['skipped'] || ! $result['imported']) {
             throw new \RuntimeException("Impor bank {$module->code} gagal: ".implode('; ', $result['errors']));
+        }
+    }
+
+    /** Judul babak video pengiring di modul bab yang sudah terpasang di server mengikuti VIDEO_TITLE_COPY. */
+    private function syncVideoTitles(): void
+    {
+        foreach (Module::whereIn('code', self::FLAGSHIP_LEGACY)->get() as $module) {
+            $stages = (array) ($module->video_choreography_json ?? []);
+            $changed = false;
+            foreach ($stages as $i => $stage) {
+                $title = is_array($stage) ? ($stage['title'] ?? null) : null;
+                if (is_string($title) && isset(self::VIDEO_TITLE_COPY[$title])) {
+                    $stages[$i]['title'] = self::VIDEO_TITLE_COPY[$title];
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $module->update(['video_choreography_json' => $stages]);
+            }
         }
     }
 
