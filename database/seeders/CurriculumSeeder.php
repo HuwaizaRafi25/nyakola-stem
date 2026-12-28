@@ -895,6 +895,12 @@ class CurriculumSeeder extends Seeder
         'smart-microgrid-scada' => 'E12-02',
     ];
 
+    /** Judul bawaan stub lama dari DatabaseSeeder (termasuk versi awal yang masih dimiliki mentor.ebt@nyakola.id). */
+    private const LEGACY_STUB_TITLES = [
+        'coastal-wind-turbine' => 'Aerodinamika Turbin Angin Pesisir Nusantara',
+        'smart-microgrid-scada' => 'Smart Microgrid & Pemantauan SCADA Industri',
+    ];
+
     /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
     private const STRICT_PACKAGES = [
         'S11-01', 'S11-02', 'S11-03', 'S11-04',
@@ -963,8 +969,8 @@ class CurriculumSeeder extends Seeder
         // Kunci identitas sebelum menulis konten atau soal, termasuk saat mengisi slot baru.
         foreach (self::PACKAGES as $code => $meta) {
             $slots = Module::where('code', $code)->orWhere('slug', $meta['slug'])->lockForUpdate()->get();
-            if (self::slotConflict($code, $slots)) {
-                throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda. Periksa modul sebelum melanjutkan.");
+            if ($reason = self::slotConflict($code, $slots)) {
+                throw new \RuntimeException("Slot {$code} sudah digunakan atau berbeda ({$reason}). Periksa modul sebelum melanjutkan.");
             }
         }
 
@@ -1097,10 +1103,16 @@ class CurriculumSeeder extends Seeder
                 continue;
             }
             $stub = Module::with('author')->where('slug', $oldSlug)->first();
-            if ($stub && $stub->status === 'coming_soon' && $stub->engine_type === 'coming_soon'
-                && empty($stub->package_path) && in_array($stub->code, [$code, 'EBT-04', 'EBT-05'], true)
-                && ($stub->author === null || $stub->author->email === 'tim@nyakola.id')
-                && ! $stub->chapters()->exists()) {
+            if (! $stub || $stub->status !== 'coming_soon' || ! in_array($stub->engine_type, ['coming_soon', null, ''], true)
+                || ! empty($stub->package_path) || ! in_array($stub->code, [$code, 'EBT-04', 'EBT-05'], true)
+                || $stub->chapters()->exists()) {
+                continue;
+            }
+            $ownerEmail = $stub->author?->email;
+            $systemOwned = $ownerEmail === 'tim@nyakola.id' || ($stub->author === null && $stub->neverOwned());
+            $legacySeeded = ($ownerEmail === 'mentor.ebt@nyakola.id' || $stub->author === null)
+                && $stub->title === (self::LEGACY_STUB_TITLES[$oldSlug] ?? null);
+            if ($systemOwned || $legacySeeded) {
                 $out[$code] = $stub;
             }
         }
@@ -1121,10 +1133,13 @@ class CurriculumSeeder extends Seeder
 
                 continue;
             }
+            $config = (array) $stub->simulation_config_json;
+            unset($config['penyusun_asal']);
             $stub->forceFill([
                 'code' => $code,
                 'slug' => $targetSlug,
                 'author_id' => null,
+                'simulation_config_json' => $config ?: null,
             ])->save();
         }
     }

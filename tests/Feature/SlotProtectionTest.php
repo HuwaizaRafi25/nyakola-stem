@@ -103,6 +103,51 @@ class SlotProtectionTest extends TestCase
         $this->assertFullMap();
     }
 
+    public function test_legacy_coming_soon_stubs_from_old_seeder_upgrade_cleanly(): void
+    {
+        $mentor = $this->mentor();
+        $e1106 = Module::where('code', 'E11-06')->firstOrFail();
+        $e1106->chapters()->delete();
+        $e1106->questionItems()->delete();
+        $e1106->update([
+            'slug' => 'coastal-wind-turbine',
+            'title' => 'Aerodinamika Turbin Angin Pesisir Nusantara',
+            'status' => 'coming_soon',
+            'engine_type' => 'coming_soon',
+            'delivery' => 'native',
+            'package_path' => null,
+            'is_flagship' => false,
+            'author_id' => $mentor->id,
+        ]);
+
+        $e1202 = Module::where('code', 'E12-02')->firstOrFail();
+        $e1202->chapters()->delete();
+        $e1202->questionItems()->delete();
+        $e1202->update([
+            'slug' => 'smart-microgrid-scada',
+            'title' => 'Smart Microgrid & Pemantauan SCADA Industri',
+            'status' => 'coming_soon',
+            'engine_type' => 'coming_soon',
+            'delivery' => 'native',
+            'package_path' => null,
+            'is_flagship' => false,
+            'author_id' => null,
+            'simulation_config_json' => ['penyusun_asal' => ['nama' => 'Ir. Hendra Wijaya, M.T.']],
+        ]);
+
+        $this->assertSame(0, Artisan::call('nyakola:slot-check'));
+        $this->seed(CurriculumSeeder::class);
+
+        $this->assertSame(['e11-06-energi-angin', 'published', null], [
+            $e1106->fresh()->slug, $e1106->fresh()->status, $e1106->fresh()->author_id,
+        ]);
+        $this->assertSame(['e12-02-sistem-manajemen-energi', 'published', null], [
+            $e1202->fresh()->slug, $e1202->fresh()->status, $e1202->fresh()->author_id,
+        ]);
+        $this->assertTrue($e1202->fresh()->neverOwned());
+        $this->assertFullMap();
+    }
+
     public function test_the_mikrohidro_draft_becomes_an_archive_and_keeps_everything(): void
     {
         $draft = $this->oldState();
