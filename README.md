@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Live demo** | <https://nyakola-stem-production.up.railway.app> |
+| **Live demo** | <https://dawnproject.my.id> |
 | **Repositori** | <https://github.com/HuwaizaRafi25/nyakola-stem> |
 | **Kompetisi** | IT Competition 2026 — Cabang Web Development |
 | **Tema / subtema** | *Empowering Innovation Through Technology* / Pendidikan dan Literasi |
