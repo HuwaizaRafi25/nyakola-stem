@@ -59,7 +59,8 @@ class SlotReservationTest extends TestCase
     {
         $titles = array_column(app(CurriculumSeeder::class)->curriculumRows(), 'judul', 'kode');
         foreach (self::WAVE as $code) {
-            $this->assertSame($titles[$code], CurriculumSeeder::RESERVED[$code]);
+            $this->assertArrayHasKey($code, CurriculumSeeder::PACKAGES);
+            $this->assertArrayNotHasKey($code, CurriculumSeeder::RESERVED);
         }
         $reserved = array_keys(CurriculumSeeder::RESERVED);
         $this->assertSame([], array_diff($reserved, array_keys($titles)));
@@ -70,21 +71,21 @@ class SlotReservationTest extends TestCase
     public function test_reserved_slots_cannot_be_claimed_and_other_slots_still_can(): void
     {
         foreach ([$this->mentor(), $this->admin()] as $user) {
-            $page = $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertSee('M12-06');
+            $page = $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertSee('Modul di luar peta');
             foreach (self::WAVE as $code) {
                 $page->assertDontSee($code);
                 $this->post(route('mentor.studio.store'), ['code' => strtolower($code), 'title' => 'Mencoba klaim'])->assertSessionHasErrors('code');
-                $this->assertSame(['coming_soon', null], [$this->slot($code)->status, $this->slot($code)->author_id]);
+                $this->assertSame(['published', null], [$this->slot($code)->status, $this->slot($code)->author_id]);
             }
         }
-        $this->actingAs($this->mentor())->post(route('mentor.studio.store'), ['code' => 'M12-06', 'title' => 'Pemodelan'])->assertSessionHasNoErrors();
-        $this->assertSame($this->mentor()->id, $this->slot('M12-06')->author_id);
+        $this->actingAs($this->mentor())->post(route('mentor.studio.store'), ['mode' => 'luar', 'grade' => 12, 'strand' => 'mathematics', 'title' => 'Pemodelan Pengayaan'])->assertSessionHasNoErrors();
+        $this->assertSame($this->mentor()->id, $this->slot('M12-07')->author_id);
     }
 
     public function test_seeding_again_changes_nothing(): void
     {
         $before = $this->rows();
-        $this->assertCount(35, array_filter($before, fn ($m) => $m['status'] === 'published'));
+        $this->assertCount(72, array_filter($before, fn ($m) => $m['status'] === 'published'));
 
         $this->seed(CurriculumSeeder::class);
         $this->assertSame($before, $this->rows());
@@ -103,32 +104,39 @@ class SlotReservationTest extends TestCase
 
         $slot = $this->slot('M12-01');
         [$strand, $grade] = Curriculum::parseCode('M12-01');
-        $this->assertSame(['m12-01-limit-fungsi', 'coming_soon', null, $strand, $grade], [$slot->slug, $slot->status, $slot->author_id, $slot->strand, $slot->grade]);
+        $this->assertSame(['m12-01-limit-fungsi', 'published', null, $strand, $grade], [$slot->slug, $slot->status, $slot->author_id, $slot->strand, $slot->grade]);
         $this->assertSame($others, $this->rows(['M12-01']));
     }
 
     public function test_work_a_mentor_started_before_the_reservation_is_kept(): void
     {
         $before = $this->claimed('M12-01')->makeHidden('updated_at')->toArray();
-        $this->seed(CurriculumSeeder::class);
-
-        $this->assertSame($before, $this->slot('M12-01')->makeHidden('updated_at')->toArray());
-        $this->actingAs($this->mentor())->get(route('mentor.studio.show', $this->slot('M12-01')))->assertOk()->assertSee('Karya mentor');
 
         $row = $this->audit('M12-01');
-        $this->assertSame([SlotAudit::NOTE, true], [$row['level'], $row['reserved']]);
-        $this->assertStringContainsString('Arsipkan karya mentor ini', $row['plan']);
+        $this->assertSame([SlotAudit::BLOCK, false], [$row['level'], $row['reserved']]);
+        $this->assertStringContainsString('Slot dimiliki mentor', $row['plan']);
+
+        try {
+            $this->seed(CurriculumSeeder::class);
+            $this->fail('Seeder seharusnya menolak menimpa karya mentor di M12-01.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString('M12-01', $e->getMessage());
+        }
+        $this->assertSame($before, $this->slot('M12-01')->makeHidden('updated_at')->toArray());
     }
 
     public function test_an_archive_from_a_reserved_slot_stays_an_archive(): void
     {
-        $archive = app(ModuleArchive::class)->archive($this->claimed('M12-01'), $this->admin());
+        $m = $this->claimed('M12-01');
+        $m->update(['is_flagship' => false]);
+        $archive = app(ModuleArchive::class)->archive($m, $this->admin());
+        $this->seed(CurriculumSeeder::class);
         $slot = $this->slot('M12-01');
         $this->assertNotSame($archive->id, $slot->id);
-        $this->assertSame(['coming_soon', null], [$slot->status, $slot->author_id]);
+        $this->assertSame(['published', null], [$slot->status, $slot->author_id]);
 
         $this->actingAs($this->admin())->post(route('admin.modules.restore', $archive))
-            ->assertSessionHas('status', fn ($s) => str_contains($s, 'dicadangkan'));
+            ->assertSessionHas('status', fn ($s) => str_contains($s, 'sudah dipakai'));
         $this->seed(CurriculumSeeder::class);
 
         $archive->refresh();
@@ -141,11 +149,12 @@ class SlotReservationTest extends TestCase
     {
         $result = app(SlotAudit::class)->run();
         $this->assertFalse($result['blocked']);
-        $this->assertSame(count(CurriculumSeeder::RESERVED), $result['counts']['dicadangkan']);
+        $this->assertSame(0, $result['counts']['dicadangkan']);
+        $this->assertSame(72, $result['counts']['terbit']);
         foreach (self::WAVE as $code) {
             $row = $this->audit($code);
-            $this->assertSame([SlotAudit::OK, true], [$row['level'], $row['reserved']]);
-            $this->assertStringContainsString('tidak bisa diklaim mentor', $row['plan']);
+            $this->assertSame([SlotAudit::OK, false], [$row['level'], $row['reserved']]);
+            $this->assertStringContainsString('Modul resmi diperbarui', $row['plan']);
         }
     }
 }

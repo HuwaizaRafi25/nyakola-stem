@@ -48,7 +48,7 @@ Urutan lengkapnya ada di skill [`nyakola-modul`](.claude/skills/nyakola-modul/SK
 4. Gerbang mutu lolos dengan `--strict`, lalu guru atau peninjau membaca isinya.
 5. Coba sebagai siswa di 390 px dan 1440 px sampai Ujian Ketuntasan.
 
-Slot di `CurriculumSeeder::RESERVED` disimpan untuk modul resmi dan tidak bisa diklaim mentor. Isinya slot gelombang produksi berikutnya menurut [roadmap](docs/master-production-roadmap.md), ditambah E11-07 (Energi Air/Mikrohidro). Setelah paket resminya terdaftar di `PACKAGES`, hapus slotnya dari `RESERVED`. Draf Mikrohidro lama tersimpan sebagai arsip `EBT-03` dan tidak boleh ditimpa.
+Slot di `CurriculumSeeder::RESERVED` disiapkan bila ada slot peta kurikulum yang dicadangkan untuk modul resmi agar tidak diklaim mentor. Setelah ke-72 paket resmi terdaftar di `PACKAGES`, `RESERVED` dikosongkan. Draf Mikrohidro lama tersimpan sebagai arsip `EBT-03` dan tidak boleh ditimpa.
 
 ## Pengujian sebelum pull request
 

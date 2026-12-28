@@ -227,6 +227,11 @@ class MentorWorkspaceTest extends TestCase
 
     public function test_every_open_slot_can_be_picked_and_turned_into_a_draft(): void
     {
+        // Siapkan dua slot kosong (kelas 11 & 12) karena ke-72 slot kurikulum inti kini sudah terbit semua.
+        foreach ([['S11-97', 11, 'Slot uji kelas 11'], ['S12-97', 12, 'Slot uji kelas 12']] as [$code, $grade, $title]) {
+            Module::create(['code' => $code, 'slug' => strtolower($code).'-uji', 'title' => $title, 'subtitle' => '', 'summary' => '',
+                'grade' => $grade, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon']);
+        }
         $open = Module::where('status', 'coming_soon')->whereNull('author_id')
             ->whereNotIn('code', array_keys(\Database\Seeders\CurriculumSeeder::RESERVED))
             ->whereNotNull('grade')->orderBy('code')->get();
@@ -246,6 +251,8 @@ class MentorWorkspaceTest extends TestCase
 
     public function test_rejected_slot_keeps_the_list_and_outside_module_needs_its_fields(): void
     {
+        Module::create(['code' => 'S11-97', 'slug' => 's11-97-uji', 'title' => 'Slot uji', 'subtitle' => '', 'summary' => '',
+            'grade' => 11, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon']);
         $create = route('mentor.studio.create');
         $page = $this->from($create)->followingRedirects()->post(route('mentor.studio.store'), ['mode' => 'peta', 'code' => 'S10-04'])->assertSee('sudah dipakai modul');
         $this->assertStringContainsString('name="mode" value="peta"', $page->getContent());
@@ -522,17 +529,20 @@ class MentorWorkspaceTest extends TestCase
 
     public function test_create_page_focuses_on_the_slot_and_handles_a_full_map(): void
     {
-        $response = $this->get(route('mentor.studio.create'))->assertOk()->assertDontSee('Kit produksi paket')->assertDontSee('Unduh prompt kosong')
-            ->assertSee('Modul di luar peta')->assertDontSee('Kode di luar peta')->assertSee('tidak perlu bisa coding')->assertDontSee('Semua slot kurikulum inti sudah terisi');
-        $this->assertStringContainsString('name="mode" value="peta"', $response->getContent());
-
-        Module::where('status', 'coming_soon')->update(['author_id' => $this->mentor->id, 'status' => 'draft']);
-        $html = $this->get(route('mentor.studio.create'))->assertOk()
+        // Saat ke-72 slot kurikulum inti sudah terbit semua, halaman langsung mengarahkan ke Modul di luar peta.
+        $html = $this->get(route('mentor.studio.create'))->assertOk()->assertDontSee('Kit produksi paket')->assertDontSee('Unduh prompt kosong')
+            ->assertSee('Modul di luar peta')->assertDontSee('Kode di luar peta')->assertSee('tidak perlu bisa coding')
             ->assertSee('Semua slot kurikulum inti sudah terisi. Kamu tetap bisa menyusun modul pengayaan lewat Modul di luar peta.')->getContent();
         $this->assertStringContainsString('name="mode" value="luar"', $html);
         $this->assertDoesNotMatchRegularExpression('/<(?:input|select) name="(?:grade|strand|title)"[^>]*\sdisabled\b/', $html);
         $this->post(route('mentor.studio.store'), ['mode' => 'luar', 'grade' => 11, 'strand' => 'science', 'title' => 'Modul pengayaan'])->assertSessionHasNoErrors();
         $this->assertDatabaseHas('modules', ['code' => 'S11-10', 'author_id' => $this->mentor->id]);
+
+        // Bila masih ada slot kosong, tab bawaan adalah Pilih dari peta.
+        Module::create(['code' => 'S11-97', 'slug' => 's11-97-uji', 'title' => 'Slot uji', 'subtitle' => '', 'summary' => '',
+            'grade' => 11, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon']);
+        $response = $this->get(route('mentor.studio.create'))->assertOk()->assertDontSee('Semua slot kurikulum inti sudah terisi');
+        $this->assertStringContainsString('name="mode" value="peta"', $response->getContent());
     }
 
     // ---------- Studio Modul: tiga topik, prompt, dan bank soal ----------

@@ -68,7 +68,7 @@ class QualityGateTest extends TestCase
         $r = app(QualityGate::class)->run();
         $new = array_map(fn ($f) => $f->rule.' '.$f->module.' '.$f->where.': '.$f->reason, array_filter($r['findings'], fn ($f) => $f->level === Finding::ERROR && ! $f->known));
 
-        $this->assertCount(35, $r['modules']);
+        $this->assertCount(72, $r['modules']);
         $this->assertSame([], array_values($new));
         $this->assertSame(0, $r['new_errors']);
     }

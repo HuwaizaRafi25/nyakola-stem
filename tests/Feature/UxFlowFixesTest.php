@@ -266,7 +266,7 @@ class UxFlowFixesTest extends TestCase
 
     public function test_overview_lists_the_same_strand_first_with_neighbours(): void
     {
-        foreach (['S10-02' => ['S10-01', 'S10-03'], 'M10-02' => ['M10-01', 'M10-03'], 'E12-01' => ['E11-05', null]] as $code => [$prev, $next]) {
+        foreach (['S10-02' => ['S10-01', 'S10-03'], 'M10-02' => ['M10-01', 'M10-03'], 'E12-01' => ['E11-07', 'E12-02']] as $code => [$prev, $next]) {
             $module = $this->module($code);
             $page = $this->get(route('learn.overview', $module->slug))->assertOk();
             $this->assertSame($prev, $page->viewData('prevInStrand')?->code);

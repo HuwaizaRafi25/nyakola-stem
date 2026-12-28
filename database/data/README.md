@@ -33,15 +33,15 @@ Kode keluar: `0` aman, `1` ada `TAHAN`, `2` database tidak bisa dibaca.
 | Kode | Keadaan |
 | --- | --- |
 | E11-05, E12-01 | Modul bab resmi. Dibuat `DatabaseSeeder`, tidak pernah dibuat ulang oleh `CurriculumSeeder`. |
-| E11-06, E12-02 | Slot kosong yang masih memakai slug dan judul lama. Dialihkan bersama rilis paket resminya. Mendaftarkannya di `PACKAGES` sebelum itu menghentikan seeder. |
-| E11-07 | Slot resmi kosong `e11-07-energi-air`. Selalu dibuat, dengan atau tanpa akun contoh. **Dicadangkan** (`CurriculumSeeder::RESERVED`): tidak tampil di pilihan slot mentor, dan arsip tidak bisa dikembalikan ke sini. |
+| E11-06, E12-02 | Paket resmi di `PACKAGES`. Stub kosong lama (`coastal-wind-turbine`, `smart-microgrid-scada`) milik akun tim dialihkan otomatis ke slug paket resminya oleh `CurriculumSeeder::upgradeLegacyStubs()`. |
+| E11-07 | Paket resmi `e11-07-energi-air` di `PACKAGES`. Terpisah dari arsip rujukan `EBT-03`. |
 | EBT-03 | Draf contoh Mikrohidro, di luar peta. Arsip rujukan untuk E11-07: ID, pemilik, slug, bab, dan isinya tetap. |
 
 Draf Mikrohidro diarsipkan otomatis hanya bila slug, judul, dan pemiliknya masih bawaan contoh. Draf milik mentor sungguhan di slot itu tidak disentuh.
 
 ## Slot yang dicadangkan
 
-`CurriculumSeeder::RESERVED` berisi slot kosong yang disimpan untuk modul resmi. `slot-check` selalu menampilkannya beserta jumlahnya. Saat ini ada sebelas: sepuluh slot Batch 10 (`docs/brief/batch-10-modul.md`) dan E11-07. Setelah paketnya terdaftar di `PACKAGES`, hapus slotnya dari `RESERVED`.
+`CurriculumSeeder::RESERVED` dipakai untuk mencadangkan slot kosong bagi modul resmi sebelum paketnya dirilis. Setelah seluruh 72 slot peta kurikulum terisi paket resmi (`PACKAGES` + `FLAGSHIP_LEGACY`), `RESERVED` kosong.
 
 Pencadangan hanya mencegah klaim baru. Bila mentor sudah lebih dulu memakai slot itu, karyanya tidak disentuh dan `slot-check` memberi `CATATAN`; bicarakan dulu dengan mentornya sebelum paket resminya dirilis.
 

@@ -52,19 +52,9 @@ class LearningCoreTest extends TestCase
     {
         $packages = Module::where('delivery', 'package')->where('status', 'published')->orderBy('code')->get();
 
-        $expected = [];
-        foreach (['E' => 4, 'M' => 6, 'S' => 4, 'T' => 4] as $letter => $count) {
-            foreach (range(1, $count) as $n) {
-                $expected[] = sprintf('%s10-%02d', $letter, $n);
-            }
-        }
-        array_push(
-            $expected,
-            'S11-01', 'S11-02', 'S11-03', 'S11-04',
-            'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
-            'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
-        );
+        $expected = array_keys(\Database\Seeders\CurriculumSeeder::PACKAGES);
         sort($expected);
+        $this->assertCount(70, $expected);
         $this->assertSame($expected, $packages->pluck('code')->all());
         foreach ($packages as $m) {
             $this->assertSame((int) substr($m->code, 1, 2), $m->grade);
@@ -92,10 +82,10 @@ class LearningCoreTest extends TestCase
         $slots = Module::whereNotNull('grade')->pluck('code');
         $this->assertCount(72, $slots);
         $this->assertCount(72, $slots->unique());
-        // 33 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit; E11-06 dan E12-02 memakai baris lama; draf Mikrohidro di luar peta.
+        // 70 paket resmi + 2 modul bab resmi (E11-05, E12-01) terbit penuh mengisi 72 slot peta kurikulum; draf Mikrohidro di luar peta.
         $published = Module::whereNotNull('grade')->where('status', 'published')->count();
         $nonComingSoon = Module::whereNotNull('grade')->where('status', '!=', 'coming_soon')->count();
-        $this->assertSame(35, $published);
+        $this->assertSame(72, $published);
         $this->assertSame(72 - $nonComingSoon, Module::where('status', 'coming_soon')->whereNotNull('grade')->count());
     }
 
@@ -288,11 +278,16 @@ class LearningCoreTest extends TestCase
         $this->assertNotEmpty($map->where('grade', 12));
         $this->assertTrue($map->every(fn ($m) => (int) $m->grade === 12 || in_array($m->id, $progressIds)));
 
-        // Kelas 12 baru punya sedikit modul, jadi peta menawarkan fondasi dari kelas sebelumnya yang belum dimulai.
-        $foundation = $page->viewData('foundationModules');
+        // Kelas 12 sudah punya 27 modul terbit sehingga bagian fondasi tidak tampil.
+        $this->assertEmpty($page->viewData('foundationModules'));
+
+        // Bila modul di kelas siswa masih sedikit (<4), peta menawarkan fondasi dari kelas sebelumnya yang belum dimulai.
+        Module::where('grade', 12)->where('code', '!=', 'E12-01')->update(['status' => 'draft']);
+        $sparse = $this->actingAs($student)->get('/dashboard')->assertOk();
+        $foundation = $sparse->viewData('foundationModules');
         $this->assertNotEmpty($foundation);
         $this->assertTrue($foundation->every(fn ($m) => (int) $m->grade < 12 && ! in_array($m->id, $progressIds)));
-        $page->assertSee('Fondasi dari kelas sebelumnya');
+        $sparse->assertSee('Fondasi dari kelas sebelumnya');
     }
 
     public function test_dashboard_hides_cards_until_they_have_data(): void
@@ -493,9 +488,9 @@ class LearningCoreTest extends TestCase
         $admin = User::where('role', 'admin')->firstOrFail();
         $this->actingAs($mentor);
 
-        $this->get(route('mentor.studio.create', ['kode' => 'T12-01']))->assertOk()->assertSee('Artificial Intelligence (AI)');
-        $this->post(route('mentor.studio.store'), ['code' => 'T12-01', 'title' => 'Artificial Intelligence (AI)'])->assertRedirect();
-        $module = Module::where('code', 'T12-01')->firstOrFail();
+        $this->get(route('mentor.studio.create'))->assertOk()->assertSee('Modul di luar peta');
+        $this->post(route('mentor.studio.store'), ['mode' => 'luar', 'grade' => 12, 'strand' => 'technology', 'title' => 'AI Terapan'])->assertRedirect();
+        $module = Module::where('code', 'T12-07')->firstOrFail();
         $this->assertSame('draft', $module->status);
         $this->assertSame($mentor->id, $module->author_id);
 
@@ -547,8 +542,8 @@ class LearningCoreTest extends TestCase
     {
         $this->isolateStorage();
         $mentor = User::where('role', 'mentor')->firstOrFail();
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => 'M12-06', 'title' => 'Pemodelan Matematika'])->assertRedirect();
-        $module = Module::where('code', 'M12-06')->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['mode' => 'luar', 'grade' => 12, 'strand' => 'mathematics', 'title' => 'Pemodelan Lanjutan'])->assertRedirect();
+        $module = Module::where('code', 'M12-07')->firstOrFail();
 
         $bad = UploadedFile::fake()->createWithContent('modul.html', '<html><body>bukan paket</body></html>');
         $this->post(route('mentor.studio.package', $module), ['package' => $bad])->assertRedirect()->assertSessionHas('upload_report.ok', false);

@@ -29,7 +29,10 @@ class AdminCurationTest extends TestCase
 
     public function test_admin_cannot_publish_a_slot_from_the_module_list(): void
     {
-        $slot = Module::where('status', 'coming_soon')->firstOrFail();
+        $slot = Module::create([
+            'code' => 'S12-90', 'slug' => 's12-90-slot-uji', 'title' => 'Slot uji', 'subtitle' => '', 'summary' => '',
+            'grade' => 12, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon',
+        ]);
 
         $this->actingAs($this->admin())
             ->post(route('admin.modules.update', $slot), ['title' => $slot->title, 'status' => 'published'])
@@ -53,20 +56,18 @@ class AdminCurationTest extends TestCase
     public function test_archiving_a_mentor_draft_returns_the_curriculum_slot(): void
     {
         $mentor = User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail();
-        $slot = Module::where('status', 'coming_soon')->whereNull('author_id')
-            ->whereNotIn('code', array_keys(CurriculumSeeder::RESERVED))->orderBy('code')->firstOrFail();
-        $code = $slot->code;
-
-        $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => $code, 'title' => 'Draf uji coba'])->assertRedirect();
-        $draft = Module::where('code', $code)->firstOrFail();
+        $this->actingAs($mentor)->post(route('mentor.studio.store'), [
+            'mode' => 'luar', 'grade' => 12, 'strand' => 'science', 'title' => 'Draf uji coba',
+        ])->assertRedirect();
+        $draft = Module::where('title', 'Draf uji coba')->firstOrFail();
+        $code = $draft->code;
         $this->assertSame('draft', $draft->status);
 
         $this->actingAs($this->admin())->delete(route('admin.modules.archive', $draft))->assertRedirect();
 
-        $restored = Module::where('code', $code)->get();
-        $this->assertCount(1, $restored);
-        $this->assertSame('coming_soon', $restored->first()->status);
-        $this->assertNull($restored->first()->author_id);
+        $archived = $draft->fresh();
+        $this->assertTrue($archived->isArchived());
+        $this->assertFalse(Module::where('code', $code)->exists());
     }
 
     public function test_retired_legacy_paths_stay_closed(): void

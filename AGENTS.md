@@ -28,7 +28,7 @@ Skill tim ada di `.claude/skills/<nama>/SKILL.md` dan bisa dibaca agen mana pun.
 
 ## Stack dan perintah
 
-Laravel 12 · PHP 8.3+ · Blade + Alpine.js (CDN) · Tailwind v4 via Vite · SQLite (tes) atau MySQL · Three.js · Gemini (opsional) untuk Bara, soal latihan AI, dan penilaian uraian.
+Laravel 13 (`^13.17`) · PHP 8.3+ · Blade + Alpine.js (CDN) · Tailwind v4 via Vite · SQLite (tes) atau MySQL · Three.js · Gemini (opsional) untuk Bara, soal latihan AI, dan penilaian uraian.
 
 ```bash
 composer setup                        # pemasangan pertama
@@ -51,11 +51,9 @@ Akun contoh (hanya bila `NYAKOLA_SEED_SAMPLES=true`, sandi `nyakola2026`): `sisw
 
 Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul → Cek awal → topik atau bab (materi, *Baca lebih dalam*, Studio, 5 soal latihan) → Evaluasi → Ujian Ketuntasan → uji ingatan.
 
-- **Modul topik** (`delivery = package`): 33 modul resmi (18 kelas 10 dan 15 kelas 11) dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
+- **Modul topik** (`delivery = package`): 70 modul resmi (18 kelas 10, 26 kelas 11, dan 26 kelas 12) dan semua modul buatan mentor. Ditulis sebagai paket HTML v9.3. `PackageImporter` mengurainya lewat `PackageContent::parse` menjadi satu `Chapter` per topik (`content_json`) beserta soal paket. Materi, soal, dan langkah studio dirender platform dan dinilai server lewat `TopicFlow`. Paket hanya menyumbang adegannya, yang tampil di iframe mode adegan (`PackageScene::url`, CSP sandbox) di dalam Studio NYAKOLA dan dikendalikan lewat `resources/js/package-scene.js`.
 - **Modul bab** (`delivery = native`): E11-05 Solar Cell dan E12-01 Battery Energy Storage. Bab dan studio lengkapnya ada di `learn/simulation.blade.php` dan `public/js/nyakola-studio-3d.js`. Keduanya tetap modul bab.
-- **Modul resmi** (`is_flagship`) dan **modul mentor**: 35 modul resmi tim (33 modul topik dan 2 modul bab) punya adegan khusus, nilai lulus misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul mentor disusun lewat Studio Modul. Keduanya memakai mesin dan tampilan yang sama. `is_flagship` murni penanda teknis internal untuk modul resmi: diisi `CurriculumSeeder`, dan dibaca `PackageImporter` untuk memindahkan jawaban siswa saat urutan pilihan berubah. Halaman siswa tidak menampilkan tingkatan modul. Nama penyusun tampil di panel admin.
-
-Targetnya 72 modul sesuai peta kurikulum; 37 paket draf kelas 11–12 tersedia di repo dan belum didaftarkan ke `CurriculumSeeder`.
+- **Modul resmi** (`is_flagship`) dan **modul mentor**: 72 modul resmi tim (70 modul topik dan 2 modul bab) mengisi penuh peta kurikulum kelas 10–12; semuanya punya adegan khusus, nilai lulus misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul mentor disusun lewat Studio Modul (otomatis diarahkan ke *Modul di luar peta* saat 72 slot peta penuh). Keduanya memakai mesin dan tampilan yang sama. `is_flagship` murni penanda teknis internal untuk modul resmi: diisi `CurriculumSeeder`, dan dibaca `PackageImporter` untuk memindahkan jawaban siswa saat urutan pilihan berubah. Halaman siswa tidak menampilkan tingkatan modul. Nama penyusun tampil di panel admin.
 
 ## Peta kode
 
@@ -125,7 +123,7 @@ Targetnya 72 modul sesuai peta kurikulum; 37 paket draf kelas 11–12 tersedia d
 - `User::where(...)->delete()` dan SQL langsung melewati pencatatan penyusun modul. Hapus akun lewat `$user->delete()`.
 - `docker compose down -v` menghapus database dan unggahan mentor.
 - Galat di `CurriculumSeeder` membuat server gagal menyala saat deploy. Jalankan `nyakola:slot-check` terhadap database tujuan lebih dulu.
-- Draf Mikrohidro (EBT-03) adalah arsip rujukan. Modul resmi E11-07 memakai baris sendiri, dan slotnya ada di `RESERVED` sampai paketnya terdaftar di `PACKAGES`.
+- Draf Mikrohidro (EBT-03) adalah arsip rujukan di luar peta. Modul resmi E11-07 memakai baris sendiri di `PACKAGES`.
 - Layout membaca `$title` untuk judul tab. Judul halaman dikirim controller sebagai data `title`; `@section('title')` tidak dibaca. Variabel loop di view bernama lain (`$topicName`), karena `@foreach(... as $title)` menimpa judul tab.
 - Blade: pakai blok `@php ... @endphp`. Direktif yang menempel pada kata (`misi@if`) tidak dikenali; beri spasi sebelum `@`.
 - Tailwind: `hidden` bersama `inline-flex` saling menimpa. Untuk elemen yang ditampilkan lewat JS, pakai `style="display:none"`. Kelas baru tidak muncul sebelum `npm run build`.

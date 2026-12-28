@@ -1,5 +1,5 @@
 MASTER PROMPT NYAKOLA • Produksi satu modul STEM SMA
-Gunakan bersama NYAKOLA_Bab04_Hukum_Newton_3D_v9.3.html. Salin seluruh prompt ini. Isi bagian PENUGASAN atau tambahkan satu brief dari file BRIEF_TECHNOLOGY_10.txt di akhir.
+Gunakan bersama NYAKOLA_Bab04_Hukum_Newton_3D_v9.3.html. Salin seluruh prompt ini lalu isi bagian PENUGASAN di bawah.
 
 PENUGASAN
 Kelas = 10

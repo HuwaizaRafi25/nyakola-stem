@@ -198,15 +198,29 @@ class NyakolaWorldTest extends TestCase
     public function test_curriculum_seeder_never_overwrites_a_slot_a_mentor_has_claimed(): void
     {
         $mentor = User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail();
-        $slot = Module::where('status', 'coming_soon')->whereNull('author_id')->orderBy('code')->firstOrFail();
-        $slot->update(['author_id' => $mentor->id, 'status' => 'draft', 'title' => 'Judul versi mentor', 'subtitle' => 'Subjudul mentor']);
+        $outside = Module::create([
+            'code' => 'S12-09', 'slug' => 's12-09-mentor', 'author_id' => $mentor->id, 'status' => 'draft',
+            'grade' => 12, 'strand' => 'science', 'category' => 'Sains',
+            'title' => 'Judul versi mentor', 'subtitle' => 'Subjudul mentor', 'summary' => '',
+        ]);
 
         $this->seed(CurriculumSeeder::class);
 
-        $slot->refresh();
-        $this->assertSame('draft', $slot->status);
-        $this->assertSame('Judul versi mentor', $slot->title);
-        $this->assertSame('Subjudul mentor', $slot->subtitle);
+        $outside->refresh();
+        $this->assertSame('draft', $outside->status);
+        $this->assertSame('Judul versi mentor', $outside->title);
+        $this->assertSame('Subjudul mentor', $outside->subtitle);
+
+        // Bila mentor memegang slot resmi, seeder menolak menimpa dan melempar galat.
+        $slot = Module::where('code', 'S11-05')->firstOrFail();
+        $slot->update(['author_id' => $mentor->id, 'status' => 'draft', 'title' => 'Karya mentor resmi']);
+        try {
+            $this->seed(CurriculumSeeder::class);
+            $this->fail('Seeder seharusnya menolak menimpa karya mentor.');
+        } catch (\RuntimeException $e) {
+            $this->assertStringContainsString('S11-05', $e->getMessage());
+        }
+        $this->assertSame('Karya mentor resmi', $slot->fresh()->title);
     }
 
     // ---------- Pemutar paket dan modul native ----------

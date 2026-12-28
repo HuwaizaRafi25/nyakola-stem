@@ -63,7 +63,7 @@ class ModuleRevisionTest extends TestCase
         return UploadedFile::fake()->createWithContent($name, $content);
     }
 
-    private function draft(User $mentor, string $code = 'S12-06'): Module
+    private function draft(User $mentor, string $code = 'S12-09'): Module
     {
         $this->actingAs($mentor)->post(route('mentor.studio.store'), ['code' => $code, 'title' => 'Gaya di sekitar kita'])->assertRedirect();
         $m = Module::where('code', $code)->firstOrFail();
@@ -90,7 +90,7 @@ class ModuleRevisionTest extends TestCase
     }
 
     /** @return array{0:User, 1:Module} */
-    private function published(string $code = 'S12-06'): array
+    private function published(string $code = 'S12-09'): array
     {
         $mentor = $this->newMentor();
         $m = $this->draft($mentor, $code);
@@ -125,7 +125,7 @@ class ModuleRevisionTest extends TestCase
     private function changedHtml(): string
     {
         // Satu teks soal evaluasi diganti dan komentar ditambahkan supaya berkasnya berbeda.
-        $stem = QuestionItem::where('origin_phase', 'evaluasi')->whereRelation('module', 'code', 'S12-06')->orderBy('id')->firstOrFail()->stem;
+        $stem = QuestionItem::where('origin_phase', 'evaluasi')->whereRelation('module', 'code', 'S12-09')->orderBy('id')->firstOrFail()->stem;
         $start = mb_substr($stem, 0, 25);
         $html = $this->html();
         $this->assertStringContainsString($start, $html);
@@ -232,7 +232,7 @@ class ModuleRevisionTest extends TestCase
         $this->approve($rev)->assertRedirect(route('mentor.studio.show', $m));
 
         $live = $m->fresh();
-        $this->assertSame(['S12-06', 'published', 'Gaya edisi dua', $m->slug], array_values($live->only(['code', 'status', 'title', 'slug'])));
+        $this->assertSame(['S12-09', 'published', 'Gaya edisi dua', $m->slug], array_values($live->only(['code', 'status', 'title', 'slug'])));
         $this->assertSame($chapterIds, $live->chapters()->pluck('id')->all());
         $this->assertNull(Module::find($rev->id));
         $this->assertDirectoryDoesNotExist($this->storage.'/app/modules/'.$rev->slug);
@@ -261,11 +261,11 @@ class ModuleRevisionTest extends TestCase
         $this->assertCount(count($before[2]), json_decode(File::get($old.'/modul.json'), true)['soal']);
         $this->assertSame(['terbit', 'revisi_terbit'], array_column($live->internal('riwayat'), 'jenis'));
 
-        // Seeder tidak menyentuhnya.
+        // Seeder tidak menyentuhnya (72 slot peta kurikulum + 1 modul di luar peta S12-09).
         $now = $this->seen($live);
         $this->seed(CurriculumSeeder::class);
         $this->assertSame($now, $this->seen($live));
-        $this->assertSame(72, Module::whereNotNull('grade')->count());
+        $this->assertSame(73, Module::whereNotNull('grade')->count());
     }
 
     public function test_changed_practice_question_keeps_the_topic_finished(): void
@@ -380,7 +380,7 @@ class ModuleRevisionTest extends TestCase
     public function test_deleting_the_mentor_account_keeps_the_owner_and_the_module(): void
     {
         foreach (['profil', 'admin'] as $way) {
-            [$mentor, $m] = $this->published($way === 'profil' ? 'S12-06' : 'S12-02');
+            [$mentor, $m] = $this->published($way === 'profil' ? 'S12-09' : 'S12-10');
             $mentor->update(['name' => 'Bu Sari '.$way]);
             $rev = $this->revise($m, $mentor);
             $before = $this->seen($m);
@@ -412,21 +412,25 @@ class ModuleRevisionTest extends TestCase
 
     public function test_empty_slot_of_a_deleted_mentor_is_not_given_away(): void
     {
-        $slot = Module::where('code', 'E11-06')->firstOrFail();
-        User::findOrFail($slot->author_id)->delete();
+        $owner = $this->newMentor();
+        $slot = Module::create([
+            'code' => 'S12-90', 'slug' => 's12-90-slot-mentor', 'title' => 'Karya mentor', 'subtitle' => '', 'summary' => '',
+            'grade' => 12, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon',
+            'author_id' => $owner->id,
+        ]);
+        $owner->delete();
         $this->assertFalse($slot->fresh()->neverOwned());
 
         $this->seed(CurriculumSeeder::class);
-        $this->assertSame([$slot->id], Module::where('code', 'E11-06')->pluck('id')->all());
-        $this->assertSame(72, Module::whereNotNull('grade')->count());
+        $this->assertSame([$slot->id], Module::where('code', 'S12-90')->pluck('id')->all());
         $this->assertSame(0, Artisan::call('nyakola:slot-check'));
-        $this->actingAs($this->newMentor())->post(route('mentor.studio.store'), ['code' => 'E11-06', 'title' => 'Ambil alih'])->assertSessionHasErrors('code');
+        $this->actingAs($this->newMentor())->post(route('mentor.studio.store'), ['code' => 'S12-90', 'title' => 'Ambil alih'])->assertSessionHasErrors('code');
 
         // Paket resmi juga tidak menimpa karya mentor yang akunnya sudah dihapus.
         $official = Module::where('code', 'M11-01')->firstOrFail();
-        $owner = $this->newMentor();
-        $official->update(['author_id' => $owner->id]);
-        $owner->delete();
+        $officialOwner = $this->newMentor();
+        $official->update(['author_id' => $officialOwner->id]);
+        $officialOwner->delete();
         $this->assertStringContainsString('akunnya sudah dihapus', (string) CurriculumSeeder::slotConflict('M11-01', collect([$official->fresh()])));
     }
 
@@ -465,34 +469,26 @@ class ModuleRevisionTest extends TestCase
     {
         $mentor = $this->newMentor();
         foreach ([$mentor, $this->admin()] as $user) {
-            $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertDontSee('E11-07')->assertSee('E11-03');
+            $this->actingAs($user)->get(route('mentor.studio.create'))->assertOk()->assertDontSee('E11-07');
             $this->post(route('mentor.studio.store'), ['code' => 'e11-07', 'title' => 'Energi air'])->assertSessionHasErrors('code');
         }
         $slot = Module::where('code', 'E11-07')->firstOrFail();
-        $this->assertSame(['coming_soon', null], [$slot->status, $slot->author_id]);
+        $this->assertSame(['e11-07-energi-air', 'published', null], [$slot->slug, $slot->status, $slot->author_id]);
 
-        // Juga saat baris slotnya belum ada.
-        $slot->delete();
-        $this->post(route('mentor.studio.store'), ['code' => 'E11-07', 'title' => 'Energi air'])->assertSessionHasErrors('code');
-        $this->assertFalse(Module::where('code', 'E11-07')->exists());
-        $this->seed(CurriculumSeeder::class);
-
-        // Arsip yang berasal dari slot itu tidak bisa mengisinya kembali.
+        // Arsip yang menunjuk ke E11-07 tidak bisa menimpa paket resmi yang sudah terbit.
         $m = $this->draft($mentor);
         $archive = app(ModuleArchive::class)->archive($m, $this->admin());
         $config = $archive->simulation_config_json;
         $config['arsip']['code'] = 'E11-07';
         $archive->update(['simulation_config_json' => $config]);
-        $this->actingAs($this->admin())->post(route('admin.modules.restore', $archive))->assertSessionHas('status', fn ($s) => str_contains($s, 'dicadangkan'));
+        $this->actingAs($this->admin())->post(route('admin.modules.restore', $archive))->assertSessionHas('status', fn ($s) => str_contains($s, 'sudah dipakai'));
         $this->assertTrue($archive->fresh()->isArchived());
 
         $this->assertSame(0, Artisan::call('nyakola:slot-check'));
-        $this->assertStringContainsString('Dicadangkan untuk modul resmi Energi Air', Artisan::output());
         Artisan::call('nyakola:slot-check', ['--json' => true]);
         $r = json_decode(Artisan::output(), true);
         $this->assertSame(count(CurriculumSeeder::RESERVED), $r['counts']['dicadangkan']);
-        $this->assertContains('E11-07', array_column(array_filter($r['slots'], fn ($s) => $s['reserved']), 'code'));
-        $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Dicadangkan untuk modul resmi');
+        $this->assertSame(72, $r['counts']['terbit']);
         $this->assertEmpty(array_intersect_key(CurriculumSeeder::RESERVED, CurriculumSeeder::PACKAGES));
     }
 

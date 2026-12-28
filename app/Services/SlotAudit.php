@@ -34,8 +34,9 @@ class SlotAudit
         $rows = $this->curriculum->curriculumRows();
         $codes = array_column($rows, 'kode');
         $draft = CurriculumSeeder::sampleDraft();
+        $stubs = CurriculumSeeder::legacyStubs();
 
-        $slots = array_map(fn (array $row) => $this->slot($row, $modules, $draft), $rows);
+        $slots = array_map(fn (array $row) => $this->slot($row, $modules, $draft, $stubs), $rows);
         $others = $modules->reject(fn (Module $m) => in_array($m->code, $codes, true))
             ->map(fn (Module $m) => $this->other($m, $draft))->values()->all();
 
@@ -58,14 +59,15 @@ class SlotAudit
         ];
     }
 
-    private function slot(array $row, Collection $modules, ?Module $draft): array
+    private function slot(array $row, Collection $modules, ?Module $draft, array $stubs = []): array
     {
         $code = $row['kode'];
         $package = CurriculumSeeder::PACKAGES[$code] ?? null;
         $slug = $package['slug'] ?? CurriculumSeeder::slotSlug($row);
-        // Draf contoh sudah pindah sebelum seeder memeriksa slotnya.
+        // Draf contoh sudah pindah sebelum seeder memeriksa slotnya; stub kosong bawaan (E11-06, E12-02) dialihkan ke slug resminya.
         $archiving = $draft && $draft->code === $code;
-        $left = $modules->reject(fn (Module $m) => $archiving && $m->id === $draft->id);
+        $upgradingStub = $stubs[$code] ?? null;
+        $left = $modules->reject(fn (Module $m) => ($archiving && $m->id === $draft->id) || ($upgradingStub && $m->id === $upgradingStub->id));
         $held = $left->where('code', $code)->values();
         $now = $modules->firstWhere('code', $code);
 
@@ -74,6 +76,9 @@ class SlotAudit
             $held->count() > 1 => [self::BLOCK, 'Kode dipakai '.$held->count().' modul (ID '.$held->pluck('id')->join(', ').').'],
             default => $this->unwritten($code, $slug, $held->first(), $left),
         };
+        if ($upgradingStub && $level !== self::BLOCK) {
+            [$level, $plan] = [self::NOTE, 'Stub kosong lama (ID '.$upgradingStub->id.') dialihkan ke slug resmi '.$slug.'. '.$plan];
+        }
         if ($archiving) {
             [$level, $plan] = [$level === self::BLOCK ? $level : self::NOTE,
                 'Draf contoh (ID '.$draft->id.') menjadi arsip '.CurriculumSeeder::SAMPLE_DRAFT['code'].' tanpa mengubah ID, pemilik, atau isinya. '.$plan];

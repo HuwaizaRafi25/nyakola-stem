@@ -136,8 +136,9 @@ class ModuleStudioTest extends TestCase
                 ->assertDontSee('Disusun mentor');
         }
 
-        // is_flagship tetap ada sebagai penanda internal modul resmi; draf contoh mentor lama bukan modul resmi.
-        $this->assertFalse(Module::where('code', 'E11-06')->firstOrFail()->isFlagship());
+        // is_flagship tetap ada sebagai penanda internal modul resmi; draf arsip contoh bukan modul resmi.
+        $this->assertFalse(Module::where('code', 'EBT-03')->firstOrFail()->isFlagship());
+        $this->assertTrue(Module::where('code', 'E11-06')->firstOrFail()->isFlagship());
         $this->assertTrue(Module::where('code', 'E12-01')->firstOrFail()->isFlagship());
     }
 }

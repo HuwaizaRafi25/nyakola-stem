@@ -92,7 +92,7 @@ class SlotProtectionTest extends TestCase
         $this->seed(CurriculumSeeder::class);
 
         $slot = Module::where('code', 'E11-07')->firstOrFail();
-        $this->assertSame(['e11-07-energi-air', 'coming_soon', null], [$slot->slug, $slot->status, $slot->author_id]);
+        $this->assertSame(['e11-07-energi-air', 'published', null], [$slot->slug, $slot->status, $slot->author_id]);
         $this->assertFullMap();
     }
 
@@ -143,7 +143,12 @@ class SlotProtectionTest extends TestCase
         $draft->update(['author_id' => User::create(['name' => 'Mentor Asli', 'email' => 'asli@contoh.id', 'password' => 'rahasia123', 'role' => 'mentor'])->id]);
         $before = $draft->fresh()->toArray();
 
-        $this->seed(CurriculumSeeder::class);
+        try {
+            $this->seed(CurriculumSeeder::class);
+            $this->fail('Seeder seharusnya menahan karena E11-07 dimiliki mentor asli.');
+        } catch (RuntimeException $e) {
+            $this->assertStringContainsString('E11-07', $e->getMessage());
+        }
 
         $this->assertSame($before, $draft->fresh()->toArray());
         $this->assertFullMap();
@@ -152,6 +157,10 @@ class SlotProtectionTest extends TestCase
     public function test_native_mentor_module_cannot_be_published(): void
     {
         $draft = $this->oldState();
+        $emptySlot = Module::create([
+            'code' => 'S12-90', 'slug' => 's12-90-slot-kosong', 'title' => 'Slot kosong', 'subtitle' => '', 'summary' => '',
+            'grade' => 12, 'strand' => 'science', 'category' => 'Sains', 'status' => 'coming_soon', 'engine_type' => 'coming_soon',
+        ]);
         $this->actingAs($this->admin());
 
         $this->post(route('admin.modules.approve', $draft), ['tinjauan' => '1'])->assertRedirect();
@@ -159,7 +168,7 @@ class SlotProtectionTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk()->assertSee('Belum bisa terbit.');
 
         // Slot kosong dan draf yang belum diajukan juga tidak bisa dilewati.
-        foreach (['E11-07' => 'pending_review', 'S12-06' => 'coming_soon'] as $code => $status) {
+        foreach ([$draft->code => 'pending_review', $emptySlot->code => 'coming_soon'] as $code => $status) {
             $m = Module::where('code', $code)->firstOrFail();
             $this->post(route('admin.modules.approve', $m), ['tinjauan' => '1']);
             $this->assertSame($status, $m->fresh()->status);
@@ -202,7 +211,7 @@ class SlotProtectionTest extends TestCase
 
     public function test_archiving_keeps_the_draft_and_its_files_and_restoring_brings_them_back(): void
     {
-        $m = $this->claim('S12-06');
+        $m = $this->claim('S12-09');
         $before = $this->content($m);
         $slug = $m->slug;
         $this->actingAs($this->admin())->delete(route('admin.modules.archive', $m))->assertRedirect();
@@ -214,29 +223,28 @@ class SlotProtectionTest extends TestCase
         $this->assertFileExists($file);
         $this->assertFileDoesNotExist($this->storage.'/app/modules/'.$slug.'/index.html');
         $this->assertFullMap();
-        $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Kembalikan ke S12-06');
+        $this->get(route('admin.dashboard', ['tab' => 'modul']))->assertOk()->assertSee('Kembalikan ke S12-09');
 
-        // Slotnya bisa diisi orang lain tanpa menimpa berkas arsip, dan arsip menolak kembali ke slot yang terisi.
+        // Kode bisa dipakai orang lain tanpa menimpa berkas arsip, dan arsip menolak kembali saat kode terisi.
         File::append($file, '<!-- penanda arsip -->');
-        $other = $this->claim('S12-06');
+        $other = $this->claim('S12-09');
         $this->assertNotSame($archive->id, $other->id);
         $this->assertStringContainsString('penanda arsip', File::get($file));
         $this->actingAs($this->admin())->post(route('admin.modules.restore', $archive))->assertSessionHas('status', fn ($s) => str_contains($s, 'sudah dipakai'));
         $this->assertTrue($archive->fresh()->isArchived());
         $this->assertFileExists($file);
 
-        // Setelah slotnya kosong lagi, draf kembali utuh.
+        // Setelah kodenya kosong lagi, draf kembali utuh.
         $this->delete(route('admin.modules.archive', $other))->assertRedirect();
         $this->post(route('admin.modules.restore', $archive))->assertRedirect();
         $this->assertSame($before, $this->content($m));
-        $this->assertSame(['S12-06', 12, 'draft'], array_values($m->fresh()->only(['code', 'grade', 'status'])));
+        $this->assertSame(['S12-09', 12, 'draft'], array_values($m->fresh()->only(['code', 'grade', 'status'])));
         $this->assertFileExists($this->storage.'/app/modules/'.$slug.'/index.html');
-        $this->assertFullMap();
     }
 
     public function test_a_failed_archive_changes_nothing(): void
     {
-        $m = $this->claim('S12-06');
+        $m = $this->claim('S12-09');
         $before = $m->toArray();
         $this->partialMock(CurriculumSeeder::class)->shouldReceive('restoreSlot')->andThrow(new RuntimeException('uji gagal'));
 
@@ -324,7 +332,7 @@ class SlotProtectionTest extends TestCase
 
         Module::where('code', 'E11-07')->delete();
         $this->assertSame(0, Artisan::call('nyakola:slot-check'));
-        $this->assertStringContainsString('akan dibuat kosong', Artisan::output());
+        $this->assertStringContainsString('Modul resmi baru akan dibuat dan diterbitkan', Artisan::output());
     }
 
     public static function messages(): array

@@ -4,7 +4,7 @@
 
 | | |
 | --- | --- |
-| **Live demo** | `[ISI TAUTAN DEPLOY DI SINI]` |
+| **Live demo** | <https://nyakola-stem-production.up.railway.app> |
 | **Repositori** | <https://github.com/HuwaizaRafi25/nyakola-stem> |
 | **Kompetisi** | IT Competition 2026 — Cabang Web Development |
 | **Tema / subtema** | *Empowering Innovation Through Technology* / Pendidikan dan Literasi |
@@ -21,14 +21,14 @@ Tiga pendekatan utamanya:
 2. **Skor keyakinan (*Certainty-Based Marking*).** Di setiap soal, siswa memilih tingkat keyakinan (*Masih ragu*, *Cukup yakin*, atau *Sangat yakin*). Jawaban yang **yakin tapi keliru** langsung menandai miskonsepsi dan menahan kelulusan hingga konsepnya diluruskan.
 3. **Kurasi modul terstandar.** Mentor menyusun modul mengikuti peta kurikulum yang runtut, divalidasi otomatis oleh sistem, lalu ditinjau admin sebelum terbit ke siswa.
 
-**Cakupan konten saat ini:** 20 modul terbit dan 2.031 soal terverifikasi di bank soal, dari total 72 slot pada peta kurikulum kelas 10–12.
+**Cakupan konten saat ini:** 72 modul terbit (70 modul topik + 2 modul bab) dan 7.281 soal terverifikasi di bank soal, mengisi penuh seluruh 72 slot peta kurikulum SMA/SMK kelas 10–12.
 
-| Rumpun | Modul terbit |
-| --- | --- |
-| Sains (kelas 10) | Besaran dan Pengukuran, Vektor, Kinematika Gerak, Hukum Newton |
-| Teknologi (kelas 10) | Computational Thinking, Algoritma Dasar, Pemrograman Dasar, Sistem Bilangan dan Logika Digital |
-| Rekayasa (kelas 10–12) | Engineering Design Process, Pesawat Sederhana, Mekanisme dan Mesin Dasar, Pengenalan Energi Terbarukan, Solar Cell (kelas 11), Battery Energy Storage System (kelas 12) |
-| Matematika (kelas 10) | Eksponen dan Logaritma, Persamaan dan Pertidaksamaan, Fungsi dan Grafik, Trigonometri Dasar, Statistika Dasar, Probabilitas Dasar |
+| Rumpun | Jumlah modul terbit | Cakupan kelas 10–12 |
+| --- | ---: | --- |
+| Sains | 21 modul | Fisika, Kimia, dan Biologi dari Besaran & Pengukuran, Hukum Newton, Termodinamika, Gelombang, Listrik-Magnet, hingga Fisika Modern, Elektrokimia, & Bioteknologi |
+| Teknologi | 15 modul | Computational Thinking, Algoritma, Pemrograman, Sensor & Aktuator, Mikrokontroler, IoT, Artificial Intelligence, Machine Learning, Analisis Data, & Sistem Tertanam |
+| Rekayasa | 18 modul | Engineering Design Process, Pesawat Sederhana, Mekanisme, Solar Cell, Energi Angin & Air, Battery ESS, Robotika, Otomasi, Smart Farming, Smart Home, & Sustainable Engineering |
+| Matematika | 18 modul | Eksponen & Logaritma, Fungsi, Trigonometri, Statistika, Probabilitas, Matriks, Barisan & Deret, Limit, Turunan, Integral, Optimasi, & Pemodelan Matematika |
 
 ## Fitur utama per peran
 
@@ -127,8 +127,8 @@ nyakola-stem/
 ├── docker/                  # Konfigurasi Caddy dan entrypoint kontainer
 ├── public/                  # Aset publik, skrip studio, ilustrasi
 ├── resources/
-│   ├── nyakola-*-10/        # Paket modul kelas 10 per rumpun
-│   ├── module-kit/          # Panduan dan kerangka penyusunan modul untuk mentor
+│   ├── nyakola-*-{10,11,12}/ # 70 paket modul interaktif kelas 10–12 per rumpun
+│   ├── module-kit/          # Panduan dan prompt penyusunan modul untuk mentor
 │   ├── css/, js/            # Sumber Tailwind CSS dan jembatan komunikasi Studio 3D
 │   └── views/               # Template Blade terkelompok per peran dan fitur
 ├── routes/web.php           # Definisi seluruh rute aplikasi
@@ -152,7 +152,7 @@ Dokumentasi pendukung: [DESIGN.md](DESIGN.md) (panduan desain antarmuka) dan [Fo
 **1. Clone repositori**
 
 ```bash
-git clone [https://github.com/HuwaizaRafi25/nyakola-stem.git](https://github.com/HuwaizaRafi25/nyakola-stem.git)
+git clone https://github.com/HuwaizaRafi25/nyakola-stem.git
 cd nyakola-stem
 ```
 
@@ -257,7 +257,7 @@ Akun berikut dapat digunakan baik pada **Live Demo** maupun pada **instalasi lok
 php artisan test
 ```
 
-Hasil verifikasi terakhir (28 Desember 2026): **272 tes lulus, 7.023 asersi, 0 gagal.** Pengujian berjalan menggunakan database SQLite sementara sehingga tidak mengubah data lokal, dan tidak memerlukan kunci Gemini API.
+Hasil verifikasi terakhir (28 Desember 2026): **527 tes lulus, 101.747 asersi, 0 gagal.** Pengujian berjalan menggunakan database SQLite sementara sehingga tidak mengubah data lokal, dan tidak memerlukan kunci Gemini API.
 
 | Area pengujian | Cakupan utama |
 | --- | --- |
@@ -278,11 +278,11 @@ php artisan nyakola:bank-check
 
 | | |
 | --- | --- |
-| **Nama tim** | `[Nyakola]` |
+| **Nama tim** | Nyakola |
 | **Perguruan tinggi** | Politeknik Manufaktur Bandung |
 
 | Nama | NIM | Peran |
 | --- | --- | --- |
-| `[Muhammad Huwaiza Rafi]` | `[225443044]` | `[Ketua Tim, Arsitek Sistem & Full-Stack Developer]` |
-| `[Anida Putri Jaya]` | `[225443029]` | `[Konsep Produk, Visual Design & Kurikulum Modul]` |
-| `[Viseila Azrivania Sumarna]` | `[225443052]` | `[UI/UX Flow, Frontend Developer & QA]` |
+| Muhammad Huwaiza Rafi | 225443044 | Ketua Tim, Arsitek Sistem & Full-Stack Developer |
+| Anida Putri Jaya | 225443029 | Konsep Produk, Visual Design & Kurikulum Modul |
+| Viseila Azrivania Sumarna | 225443052 | UI/UX Flow, Frontend Developer & QA |

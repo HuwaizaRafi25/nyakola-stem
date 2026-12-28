@@ -424,6 +424,450 @@ class CurriculumSeeder extends Seeder
                 'Menunjukkan pasangan aksi–reaksi dan mengapa keduanya tidak saling meniadakan.',
             ],
         ],
+        'S11-05' => [
+            'slug' => 's11-05-suhu-dan-kalor',
+            'file' => 'resources/nyakola-sains-11/suhu-kalor.html',
+            'subtitle' => 'Suhu dan pemuaian, Kalor dan perubahan wujud, dan Perpindahan kalor.',
+            'hook' => 'Mengapa jembatan sengaja diberi celah?',
+            'summary' => 'Pelajari mengapa jembatan diberi celah, dan rancang sambungan yang aman pada suhu tertinggi dan terendah. Amati es yang melebur di air hangat, lalu ramal apakah es habis atau tersisa pada delapan campuran. Hitung laju konduksi melalui dinding penahan, lalu rancang kotak ikan yang memenuhi batas waktu dan ruang.',
+            'goals' => [
+                'Pelajari mengapa jembatan diberi celah, dan rancang sambungan yang aman pada suhu tertinggi dan terendah.',
+                'Amati es yang melebur di air hangat, lalu ramal apakah es habis atau tersisa pada delapan campuran.',
+                'Hitung laju konduksi melalui dinding penahan, lalu rancang kotak ikan yang memenuhi batas waktu dan ruang.',
+            ],
+        ],
+        'S11-06' => [
+            'slug' => 's11-06-termodinamika',
+            'file' => 'resources/nyakola-sains-11/termodinamika.html',
+            'subtitle' => 'Gas ideal, Hukum pertama dan proses gas, dan Mesin kalor dan hukum kedua.',
+            'hook' => 'Tekanan ban naik di siang hari. Apakah anginnya bertambah?',
+            'summary' => 'Hubungkan tekanan mutlak, volume, suhu kelvin, dan jumlah gas untuk mendeteksi kebocoran enam tabung uji. Terapkan hukum pertama pada empat proses gas, baca kerja dari grafik p–V, lalu susun siklus kerja bersih. Nilai klaim efisiensi enam brosur mesin kalor dengan hukum pertama dan batas Carnot.',
+            'goals' => [
+                'Hubungkan tekanan mutlak, volume, suhu kelvin, dan jumlah gas untuk mendeteksi kebocoran enam tabung uji.',
+                'Terapkan hukum pertama pada empat proses gas, baca kerja dari grafik p–V, lalu susun siklus kerja bersih.',
+                'Nilai klaim efisiensi enam brosur mesin kalor dengan hukum pertama dan batas Carnot.',
+            ],
+        ],
+        'S11-07' => [
+            'slug' => 's11-07-gelombang-dan-bunyi',
+            'file' => 'resources/nyakola-sains-11/gelombang-dan-bunyi.html',
+            'subtitle' => 'Besaran gelombang, Superposisi dan gelombang diam, dan Bunyi, taraf intensitas, dan efek Doppler.',
+            'hook' => 'Ketika ombak berjalan ke pantai, apakah airnya ikut berpindah jauh?',
+            'summary' => 'Amati pelampung di atas gelombang, lalu bedakan perpindahan getaran dari cepat rambat dan panjang gelombang. Bandingkan pola simpul dan perut pada senar serta pipa terbuka dan tertutup untuk merancang resonansi. Ukur taraf intensitas bunyi yang tidak dijumlahkan secara linear, dan hitung pergeseran frekuensi Doppler.',
+            'goals' => [
+                'Amati pelampung di atas gelombang, lalu bedakan perpindahan getaran dari cepat rambat dan panjang gelombang.',
+                'Bandingkan pola simpul dan perut pada senar serta pipa terbuka dan tertutup untuk merancang resonansi.',
+                'Ukur taraf intensitas bunyi yang tidak dijumlahkan secara linear, dan hitung pergeseran frekuensi Doppler.',
+            ],
+        ],
+        'S11-08' => [
+            'slug' => 's11-08-kesetimbangan-kimia',
+            'file' => 'resources/nyakola-sains-11/kesetimbangan-kimia.html',
+            'subtitle' => 'Kesetimbangan dinamis, Tetapan kesetimbangan, dan Pergeseran dan asas Le Chatelier.',
+            'hook' => 'Botol air tertutup tampak tenang. Apakah penguapan berhenti?',
+            'summary' => 'Bekali diri dengan mol, molaritas, dan laju, lalu bedakan reaksi yang berhenti dari kesetimbangan dinamis. Hitung hasil bagi Qc dan bandingkan dengan Kc tanpa terjebak memasukkan padatan atau cairan murni. Gunakan asas Le Chatelier untuk mengatur tekanan, suhu, katalis, dan umpan gas pada reaktor amonia.',
+            'goals' => [
+                'Bekali diri dengan mol, molaritas, dan laju, lalu bedakan reaksi yang berhenti dari kesetimbangan dinamis.',
+                'Hitung hasil bagi Qc dan bandingkan dengan Kc tanpa terjebak memasukkan padatan atau cairan murni.',
+                'Gunakan asas Le Chatelier untuk mengatur tekanan, suhu, katalis, dan umpan gas pada reaktor amonia.',
+            ],
+        ],
+        'S11-09' => [
+            'slug' => 's11-09-sistem-organ-manusia',
+            'file' => 'resources/nyakola-sains-11/sistem-organ-manusia.html',
+            'subtitle' => 'Sistem sirkulasi, Pernapasan dan pertukaran gas, dan Koordinasi dan keseimbangan tubuh.',
+            'hook' => 'Mengapa bilik kiri jantung berdinding jauh lebih tebal daripada bilik kanan?',
+            'summary' => 'Bangun bekal sel sampai sistem organ, lalu susun urutan aliran darah dari vena cava ke aorta dan hitung curah jantung. Amati kerja diafragma dan difusi gas, lalu periksa enam skenario ventilasi, difusi, dan kapasitas vital paru. Bandingkan kecepatan jalur saraf dan hormon, lalu pasangkan lima gangguan tubuh dengan respons homeostasisnya.',
+            'goals' => [
+                'Bangun bekal sel sampai sistem organ, lalu susun urutan aliran darah dari vena cava ke aorta dan hitung curah jantung.',
+                'Amati kerja diafragma dan difusi gas, lalu periksa enam skenario ventilasi, difusi, dan kapasitas vital paru.',
+                'Bandingkan kecepatan jalur saraf dan hormon, lalu pasangkan lima gangguan tubuh dengan respons homeostasisnya.',
+            ],
+        ],
+        'S12-01' => [
+            'slug' => 's12-01-listrik-statis',
+            'file' => 'resources/nyakola-sains-12/listrik-statis.html',
+            'subtitle' => 'Muatan dan hukum Coulomb, Medan listrik, dan Potensial dan kapasitor.',
+            'hook' => 'Mengapa dua balon bisa saling menjauh tanpa bersentuhan?',
+            'summary' => 'Pelajari perpindahan elektron dan hukum Coulomb, lalu ramal gerak enam bola tengah. Bedakan medan listrik dari gaya pada muatan uji, lalu atur dua sumber untuk mengarahkan butir uji. Hubungkan potensial, medan, dan kapasitansi keping sejajar, lalu rancang kapasitor dengan batas aman.',
+            'goals' => [
+                'Pelajari perpindahan elektron dan hukum Coulomb, lalu ramal gerak enam bola tengah.',
+                'Bedakan medan listrik dari gaya pada muatan uji, lalu atur dua sumber untuk mengarahkan butir uji.',
+                'Hubungkan potensial, medan, dan kapasitansi keping sejajar, lalu rancang kapasitor dengan batas aman.',
+            ],
+        ],
+        'S12-02' => [
+            'slug' => 's12-02-listrik-dinamis',
+            'file' => 'resources/nyakola-sains-12/listrik-dinamis.html',
+            'subtitle' => 'Arus, hambatan, dan hukum Ohm, Rangkaian dan hukum Kirchhoff, dan Daya dan energi listrik.',
+            'hook' => 'Mengapa kawat panjang dan tipis lebih panas daripada kawat pendek dan tebal?',
+            'summary' => 'Hubungkan aliran muatan, hambatan kawat, dan hukum Ohm, lalu periksa enam kawat uji. Susun hambatan seri dan paralel memakai hukum Kirchhoff I dan II untuk memenuhi batas cabang. Hitung daya dan energi dalam joule maupun kWh, lalu rancang jadwal alat di bawah batas MCB.',
+            'goals' => [
+                'Hubungkan aliran muatan, hambatan kawat, dan hukum Ohm, lalu periksa enam kawat uji.',
+                'Susun hambatan seri dan paralel memakai hukum Kirchhoff I dan II untuk memenuhi batas cabang.',
+                'Hitung daya dan energi dalam joule maupun kWh, lalu rancang jadwal alat di bawah batas MCB.',
+            ],
+        ],
+        'S12-03' => [
+            'slug' => 's12-03-medan-magnet',
+            'file' => 'resources/nyakola-sains-12/medan-magnet.html',
+            'subtitle' => 'Medan magnet di sekitar arus, Gaya Lorentz, dan Prinsip motor listrik.',
+            'hook' => 'Mengapa jarum kompas menyimpang di dekat kabel berarus?',
+            'summary' => 'Tentukan arah dan besar medan pada kawat lurus, kawat melingkar, dan solenoida. Hitung gaya pada kawat berarus dan muatan bergerak, termasuk peran sudutnya. Lihat bagaimana komutator membalik arus supaya kumparan terus berputar.',
+            'goals' => [
+                'Tentukan arah dan besar medan pada kawat lurus, kawat melingkar, dan solenoida.',
+                'Hitung gaya pada kawat berarus dan muatan bergerak, termasuk peran sudutnya.',
+                'Lihat bagaimana komutator membalik arus supaya kumparan terus berputar.',
+            ],
+        ],
+        'S12-04' => [
+            'slug' => 's12-04-induksi-elektromagnetik',
+            'file' => 'resources/nyakola-sains-12/induksi-elektromagnetik.html',
+            'subtitle' => 'Fluks dan hukum Faraday, Hukum Lenz, dan Generator dan transformator.',
+            'hook' => 'Mengapa magnet yang diam di dalam kumparan tidak menyalakan lampu sama sekali?',
+            'summary' => 'Hitung fluks terhadap garis normal dan lihat pengaruh laju perubahan fluks pada GGL induksi. Tentukan kutub dan arah arus induksi yang menentang perubahan fluks penyebabnya. Hubungkan putaran generator AC dengan kerja transformator penaik, penurun, dan efisiensinya.',
+            'goals' => [
+                'Hitung fluks terhadap garis normal dan lihat pengaruh laju perubahan fluks pada GGL induksi.',
+                'Tentukan kutub dan arah arus induksi yang menentang perubahan fluks penyebabnya.',
+                'Hubungkan putaran generator AC dengan kerja transformator penaik, penurun, dan efisiensinya.',
+            ],
+        ],
+        'S12-05' => [
+            'slug' => 's12-05-gelombang-elektromagnetik',
+            'file' => 'resources/nyakola-sains-12/gelombang-elektromagnetik.html',
+            'subtitle' => 'Spektrum dan sifat gelombang, Energi dan intensitas, dan Pemanfaatan dan keselamatan.',
+            'hook' => 'Cahaya Matahari menempuh sekitar 150 juta kilometer melewati ruang hampa untuk menghangatkan pagi kita. Namun ledakan sebesar apa pun di Matahari tidak terdengar sama sekali di Bumi.',
+            'summary' => 'Pahami rambatan medan listrik dan magnet tanpa medium serta hitung hubungan panjang gelombang dan frekuensi. Uji hukum kuadrat terbalik intensitas pancaran isotropik dan hubungan energi terhadap amplitudo gelombang. Bedakan radiasi non-ionisasi dan ionisasi, lalu terapkan prinsip waktu, jarak, dan perisai secara tepat.',
+            'goals' => [
+                'Pahami rambatan medan listrik dan magnet tanpa medium serta hitung hubungan panjang gelombang dan frekuensi.',
+                'Uji hukum kuadrat terbalik intensitas pancaran isotropik dan hubungan energi terhadap amplitudo gelombang.',
+                'Bedakan radiasi non-ionisasi dan ionisasi, lalu terapkan prinsip waktu, jarak, dan perisai secara tepat.',
+            ],
+        ],
+        'S12-06' => [
+            'slug' => 's12-06-fisika-modern',
+            'file' => 'resources/nyakola-sains-12/fisika-modern.html',
+            'subtitle' => 'Efek fotolistrik, Model atom dan tingkat energi, dan Inti atom dan peluruhan.',
+            'hook' => 'Ketika pelat logam tertentu disinari cahaya merah yang amat terang, jarum detektor arus tetap diam di angka nol. Namun begitu diganti cahaya ungu yang redup, elektron langsung terlepas seketika.',
+            'summary' => 'Uji teori foton E = hf, fungsi kerja logam, konversi satuan eV dan joule, serta syarat pelepasan elektron. Hitung tingkat energi atom hidrogen Bohr dan energi foton yang dipancarkan atau diserap saat elektron berpindah kulit. Pahami susunan nukleon inti atom, defek massa secara konseptual, serta hukum peluruhan waktu paruh.',
+            'goals' => [
+                'Uji teori foton E = hf, fungsi kerja logam, konversi satuan eV dan joule, serta syarat pelepasan elektron.',
+                'Hitung tingkat energi atom hidrogen Bohr dan energi foton yang dipancarkan atau diserap saat elektron berpindah kulit.',
+                'Pahami susunan nukleon inti atom, defek massa secara konseptual, serta hukum peluruhan waktu paruh.',
+            ],
+        ],
+        'S12-07' => [
+            'slug' => 's12-07-elektrokimia',
+            'file' => 'resources/nyakola-sains-12/elektrokimia.html',
+            'subtitle' => 'Reaksi redoks (bekal dan penyetaraan), Sel Volta, dan Elektrolisis dan korosi.',
+            'hook' => 'Mengapa paku besi yang dicelupkan ke larutan biru bisa tertutup tembaga?',
+            'summary' => 'Bekali diri dengan aturan biloks dan penyetaraan sederhana, lalu bedakan reaksi redoks dan bukan redoks. Tentukan anoda, katoda, arah elektron, spontanitas, dan tegangan E° sel Volta dari tabel potensial reduksi. Gunakan hukum Faraday I untuk menghitung massa endapan elektrolisis dan cegah karat lewat proteksi katodik.',
+            'goals' => [
+                'Bekali diri dengan aturan biloks dan penyetaraan sederhana, lalu bedakan reaksi redoks dan bukan redoks.',
+                'Tentukan anoda, katoda, arah elektron, spontanitas, dan tegangan E° sel Volta dari tabel potensial reduksi.',
+                'Gunakan hukum Faraday I untuk menghitung massa endapan elektrolisis dan cegah karat lewat proteksi katodik.',
+            ],
+        ],
+        'S12-08' => [
+            'slug' => 's12-08-bioteknologi',
+            'file' => 'resources/nyakola-sains-12/bioteknologi.html',
+            'subtitle' => 'DNA dan ekspresi gen, Rekayasa genetika, dan Fermentasi, manfaat, dan etika.',
+            'hook' => 'Bagaimana satu huruf basa DNA yang berubah bisa mengubah sifat suatu makhluk hidup?',
+            'summary' => 'Bekal singkat sel, DNA, dan gen, lalu periksa enam kasus transkripsi DNA ke mRNA serta hitungan kodon. Pahami plasmid, enzim restriksi, ligase, dan PCR, lalu susun lima langkah perakitan DNA rekombinan. Bandingkan fermentasi tertutup dan terbuka, hitung rendemen, lalu nilai enam aplikasi dari sisi bioetika.',
+            'goals' => [
+                'Bekal singkat sel, DNA, dan gen, lalu periksa enam kasus transkripsi DNA ke mRNA serta hitungan kodon.',
+                'Pahami plasmid, enzim restriksi, ligase, dan PCR, lalu susun lima langkah perakitan DNA rekombinan.',
+                'Bandingkan fermentasi tertutup dan terbuka, hitung rendemen, lalu nilai enam aplikasi dari sisi bioetika.',
+            ],
+        ],
+        'T12-01' => [
+            'slug' => 't12-01-artificial-intelligence-ai',
+            'file' => 'resources/nyakola-teknologi-12/artificial-intelligence.html',
+            'subtitle' => 'Aturan tertulis dan belajar dari data, Pencarian dan pengambilan keputusan, dan Bias, batas, dan tanggung jawab.',
+            'hook' => 'Kapan daftar aturan jika-maka cukup, dan kapan komputer perlu belajar dari contoh data?',
+            'summary' => 'Perbedaan aturan jika-maka, belajar dari contoh data berlabel, dan pendekatan gabungan; dilengkapi akurasi, presisi, serta recall sederhana. Cara komputer memilih jalur pada graf jalan kecil dengan biaya langkah g(n), perkiraan heuristik h(n), dan skor total f(n) = g(n) + h(n).',
+            'goals' => [
+                'Perbedaan aturan jika-maka, belajar dari contoh data berlabel, dan pendekatan gabungan; dilengkapi akurasi, presisi, serta recall sederhana.',
+                'Cara komputer memilih jalur pada graf jalan kecil dengan biaya langkah g(n), perkiraan heuristik h(n), dan skor total f(n) = g(n) + h(n).',
+                'Audit ketimpangan tingkat kesalahan antarkelompok (salah positif dan salah negatif), risiko halusinasi, privasi data, serta peran pengawas manusia.',
+            ],
+        ],
+        'T12-02' => [
+            'slug' => 't12-02-machine-learning-dasar',
+            'file' => 'resources/nyakola-teknologi-12/machine-learning-dasar.html',
+            'subtitle' => 'Data latih dan data uji, Regresi dan klasifikasi, dan Menilai model dan overfitting.',
+            'hook' => 'Mengapa ujian tidak boleh memakai soal latihan yang sama persis?',
+            'summary' => 'Pemisahan proporsi data latih dan uji, peran validasi, pencegahan kebocoran data, dan keharusan sampel yang representatif. Perbedaan keluaran angka kontinu (regresi dengan galat MAE) dan keluaran label kategori (klasifikasi biner dan multi-kelas dengan ambang atau tetangga terdekat).',
+            'goals' => [
+                'Pemisahan proporsi data latih dan uji, peran validasi, pencegahan kebocoran data, dan keharusan sampel yang representatif.',
+                'Perbedaan keluaran angka kontinu (regresi dengan galat MAE) dan keluaran label kategori (klasifikasi biner dan multi-kelas dengan ambang atau tetangga terdekat).',
+                'Pembacaan matriks kebingungan (akurasi, presisi, recall) serta diagnosis underfitting, model pas, dan overfitting lewat selisih galat latih dan uji.',
+            ],
+        ],
+        'T12-03' => [
+            'slug' => 't12-03-internet-of-things-lanjutan',
+            'file' => 'resources/nyakola-teknologi-12/iot-lanjutan.html',
+            'subtitle' => 'Publikasi dan langganan pesan, Keamanan alat dan data, dan Mengelola banyak alat.',
+            'hook' => 'Satu alat mengirim sekali. Bagaimana lima pengguna menerima hal yang berbeda?',
+            'summary' => 'Pola topik bertingkat dengan tanda tambah dan pagar, tingkat pengiriman, serta cara menangani pesan ganda dengan nomor pesan. Audit pertahanan perangkat: urutan kata sandi bawaan, perbandingan nomor versi per bagian, enkripsi jalur, dan enam kemampuan dasar NIST IR 8259A.',
+            'goals' => [
+                'Pola topik bertingkat dengan tanda tambah dan pagar, tingkat pengiriman, serta cara menangani pesan ganda dengan nomor pesan.',
+                'Audit pertahanan perangkat: urutan kata sandi bawaan, perbandingan nomor versi per bagian, enkripsi jalur, dan enam kemampuan dasar NIST IR 8259A.',
+                'Pembaruan bertahap agar cacat terlihat sebelum menyebar, perhitungan rata-rata kegagalan, waktu tunggu gejala, dan ambang berhenti.',
+            ],
+        ],
+        'T12-04' => [
+            'slug' => 't12-04-sistem-monitoring',
+            'file' => 'resources/nyakola-teknologi-12/sistem-monitoring.html',
+            'subtitle' => 'Memilih besaran dan ambang, Alarm dan alarm palsu, dan Panel pantau untuk keputusan.',
+            'hook' => 'Mengapa rata-rata harian bisa menipu ruang vaksin?',
+            'summary' => 'Memilih besaran utama, ambang atas atau bawah, interval pantau, serta membaca beda rata-rata dengan nilai puncak dan persentil ke-95. Menyaring derau memakai pita histeresis dan waktu tahan, membedakan alarm palsu dari alarm terlewat, lalu menghitung ketepatan alarm dan uptime.',
+            'goals' => [
+                'Memilih besaran utama, ambang atas atau bawah, interval pantau, serta membaca beda rata-rata dengan nilai puncak dan persentil ke-95.',
+                'Menyaring derau memakai pita histeresis dan waktu tahan, membedakan alarm palsu dari alarm terlewat, lalu menghitung ketepatan alarm dan uptime.',
+                'Mengelompokkan kartu prioritas utama, menandai status segar dan data basi, serta membaca tren waktu dan laju perubahan untuk keputusan cepat.',
+            ],
+        ],
+        'T12-05' => [
+            'slug' => 't12-05-analisis-data',
+            'file' => 'resources/nyakola-teknologi-12/analisis-data.html',
+            'subtitle' => 'Pertanyaan dan pemilihan sampel, Korelasi, sebab, dan variabel pengganggu, dan Menyampaikan ketidakpastian.',
+            'hook' => 'Jika 80% responden survei di kantin memilih es teh, apakah seluruh sekolah pasti sama?',
+            'summary' => 'Cara merumuskan pertanyaan survei yang jelas, memilih sampel acak atau berstrata, mengenali bias seleksi, dan menghitung proporsi sampel p̂ = x/n. Makna koefisien korelasi linear r, mengapa korelasi kuat tidak membuktikan sebab-akibat, serta cara mengidentifikasi dan mengontrol variabel pengganggu.',
+            'goals' => [
+                'Cara merumuskan pertanyaan survei yang jelas, memilih sampel acak atau berstrata, mengenali bias seleksi, dan menghitung proporsi sampel p̂ = x/n.',
+                'Makna koefisien korelasi linear r, mengapa korelasi kuat tidak membuktikan sebab-akibat, serta cara mengidentifikasi dan mengontrol variabel pengganggu.',
+                'Menghitung margin of error pendekatan 95% (MOE ≈ 1/√n atau 1,96√(p̂(1-p̂)/n)), menyusun selang [p̂ - MOE, p̂ + MOE], dan melaporkannya tanpa presisi palsu.',
+            ],
+        ],
+        'T12-06' => [
+            'slug' => 't12-06-sistem-tertanam-embedded-systems',
+            'file' => 'resources/nyakola-teknologi-12/sistem-tertanam.html',
+            'subtitle' => 'Waktu nyata dan interupsi, Anggaran memori dan daya, dan Keandalan dan pemulihan.',
+            'hook' => 'Tombol ditekan, tetapi alat tidak merasakannya. Ke mana sinyalnya?',
+            'summary' => 'Tentukan kapan sinyal cukup diperiksa di putaran utama, butuh interupsi, atau perlu rangkaian khusus. Hitung arus rata-rata, umur baterai, dan isi penyangga agar pos bekerja berbulan-bulan. Gunakan pengawas, angka pemeriksa, dan catatan alat untuk mendeteksi serta memulihkan gangguan.',
+            'goals' => [
+                'Tentukan kapan sinyal cukup diperiksa di putaran utama, butuh interupsi, atau perlu rangkaian khusus.',
+                'Hitung arus rata-rata, umur baterai, dan isi penyangga agar pos bekerja berbulan-bulan.',
+                'Gunakan pengawas, angka pemeriksa, dan catatan alat untuk mendeteksi serta memulihkan gangguan.',
+            ],
+        ],
+        'E11-01' => [
+            'slug' => 'e11-01-struktur-dan-material',
+            'file' => 'resources/nyakola-engineering-11/struktur-material.html',
+            'subtitle' => 'Beban dan gaya tumpuan, Memilih bahan, dan Rangka, tekuk, dan faktor keamanan.',
+            'hook' => 'Beban di ujung papan bisa mengangkat ujung lainnya. Kapan itu terjadi?',
+            'summary' => 'Hitung pembagian gaya pada dua tumpuan balok dan kenali kapan beban di ujung menjulur mengangkat tumpuan. Bandingkan kekuatan, kekakuan, keuletan, massa jenis, dan peredaman untuk memasangkan bahan dengan tugasnya. Rancang rangka segitiga penyangga tandon yang aman terhadap tarik, luluh, dan tekuk dengan batas massa.',
+            'goals' => [
+                'Hitung pembagian gaya pada dua tumpuan balok dan kenali kapan beban di ujung menjulur mengangkat tumpuan.',
+                'Bandingkan kekuatan, kekakuan, keuletan, massa jenis, dan peredaman untuk memasangkan bahan dengan tugasnya.',
+                'Rancang rangka segitiga penyangga tandon yang aman terhadap tarik, luluh, dan tekuk dengan batas massa.',
+            ],
+        ],
+        'E11-02' => [
+            'slug' => 'e11-02-sistem-mekanik',
+            'file' => 'resources/nyakola-engineering-11/sistem-mekanik.html',
+            'subtitle' => 'Poros, bantalan, dan torsi, Transmisi bertingkat dan efisiensi, dan Memilih penggerak.',
+            'hook' => 'Dua motor dayanya sama. Mengapa salah satunya butuh poros lebih tebal?',
+            'summary' => 'Hubungkan daya, putaran, dan torsi poros lalu periksa batas torsi serta batas putaran bantalannya. Susun dua tingkat transmisi dan hitung putaran akhir, torsi akhir, serta efisiensi totalnya. Hitung daya motor dari beban dan efisiensi, lalu pilih penggerak terkecil yang cukup dan aman.',
+            'goals' => [
+                'Hubungkan daya, putaran, dan torsi poros lalu periksa batas torsi serta batas putaran bantalannya.',
+                'Susun dua tingkat transmisi dan hitung putaran akhir, torsi akhir, serta efisiensi totalnya.',
+                'Hitung daya motor dari beban dan efisiensi, lalu pilih penggerak terkecil yang cukup dan aman.',
+            ],
+        ],
+        'E11-03' => [
+            'slug' => 'e11-03-robotika-dasar',
+            'file' => 'resources/nyakola-engineering-11/robotika-dasar.html',
+            'subtitle' => 'Derajat kebebasan dan ruang kerja, Penggerak dan sensor robot, dan Siklus indra, putusan, dan gerak.',
+            'hook' => 'Mengapa lengan dua sendi tidak selalu bisa menyentuh titik di dekat bahunya?',
+            'summary' => 'Hitung jangkauan minimum, jangkauan maksimum, dan koordinat ujung lengan robot dua sendi. Tentukan torsi beban berfaktor keamanan, jarak tempuh roda encoder, dan batas sensor jarak. Susun urutan indra, putusan, dan gerak serta hitung jarak meluncur akibat waktu respons.',
+            'goals' => [
+                'Hitung jangkauan minimum, jangkauan maksimum, dan koordinat ujung lengan robot dua sendi.',
+                'Tentukan torsi beban berfaktor keamanan, jarak tempuh roda encoder, dan batas sensor jarak.',
+                'Susun urutan indra, putusan, dan gerak serta hitung jarak meluncur akibat waktu respons.',
+            ],
+        ],
+        'E11-04' => [
+            'slug' => 'e11-04-sistem-otomasi-dasar',
+            'file' => 'resources/nyakola-engineering-11/sistem-otomasi-dasar.html',
+            'subtitle' => 'Kendali urutan, Logika saling kunci dan pengaman, dan Kendali umpan balik nyala-mati.',
+            'hook' => 'Programnya tidak berubah. Mengapa botol berikutnya kurang isi?',
+            'summary' => 'Susun urutan langkah mesin berdasarkan syarat tiap gerak dan pilih sensor atau pewaktu. Ramal keadaan motor dari pengunci, tombol berhenti normalnya tertutup, dan syarat aman. Atur ambang nyala dan mati pompa tandon dengan mempertimbangkan jeda dan keadaan terburuk.',
+            'goals' => [
+                'Susun urutan langkah mesin berdasarkan syarat tiap gerak dan pilih sensor atau pewaktu.',
+                'Ramal keadaan motor dari pengunci, tombol berhenti normalnya tertutup, dan syarat aman.',
+                'Atur ambang nyala dan mati pompa tandon dengan mempertimbangkan jeda dan keadaan terburuk.',
+            ],
+        ],
+        'E11-06' => [
+            'slug' => 'e11-06-energi-angin',
+            'file' => 'resources/nyakola-engineering-11/energi-angin.html',
+            'subtitle' => 'Daya angin dan pangkat tiga kecepatan, Batas Betz dan koefisien daya, dan Bilah, sudut pitch, dan lokasi.',
+            'hook' => 'Mengapa kecepatan angin naik dua kali membuat daya melonjak delapan kali?',
+            'summary' => 'Ukur bagaimana luas sapuan rotor dan pangkat tiga kecepatan menentukan daya angin. Uji klaim brosur turbin terhadap batas Betz 16/27 serta rugi mekanis dan generator. Rancang turbin desa dengan memilih jari-jari, lokasi menara, bilah, dan penggerak.',
+            'goals' => [
+                'Ukur bagaimana luas sapuan rotor dan pangkat tiga kecepatan menentukan daya angin.',
+                'Uji klaim brosur turbin terhadap batas Betz 16/27 serta rugi mekanis dan generator.',
+                'Rancang turbin desa dengan memilih jari-jari, lokasi menara, bilah, dan penggerak.',
+            ],
+        ],
+        'E11-07' => [
+            'slug' => 'e11-07-energi-air',
+            'file' => 'resources/nyakola-engineering-11/energi-air.html',
+            'subtitle' => 'Debit, tinggi jatuh efektif, dan rugi pipa, Turbin dan rantai efisiensi, dan Merancang PLTMH desa.',
+            'hook' => 'Dua sungai berdebit sama, mengapa daya di ujung pipa panjang lebih kecil?',
+            'summary' => 'Ukur bagaimana gesekan pipa memangkas tinggi jatuh efektif dan daya air. Lihat bagaimana efisiensi berantai menyusutkan daya air menjadi daya listrik. Rancang PLTMH desa yang memenuhi beban tanpa melanggar debit lingkungan.',
+            'goals' => [
+                'Ukur bagaimana gesekan pipa memangkas tinggi jatuh efektif dan daya air.',
+                'Lihat bagaimana efisiensi berantai menyusutkan daya air menjadi daya listrik.',
+                'Rancang PLTMH desa yang memenuhi beban tanpa melanggar debit lingkungan.',
+            ],
+        ],
+        'E12-02' => [
+            'slug' => 'e12-02-sistem-manajemen-energi',
+            'file' => 'resources/nyakola-engineering-12/sistem-manajemen-energi.html',
+            'subtitle' => 'Membaca profil beban, Mengatur sumber, baterai, dan beban, dan Pemantauan dan keputusan saat gangguan.',
+            'hook' => 'Mengapa dua gedung berkWh sama bisa butuh inverter berbeda?',
+            'summary' => 'Bandingkan profil beban rata dan memuncak meski energi hariannya sama. Atur aliran daya surya, baterai, dan jaringan luar agar beban siang dan malam terpenuhi. Hitung waktu otonomi baterai dengan batas SoC minimum untuk memilih beban yang dilepas.',
+            'goals' => [
+                'Bandingkan profil beban rata dan memuncak meski energi hariannya sama.',
+                'Atur aliran daya surya, baterai, dan jaringan luar agar beban siang dan malam terpenuhi.',
+                'Hitung waktu otonomi baterai dengan batas SoC minimum untuk memilih beban yang dilepas.',
+            ],
+        ],
+        'E12-03' => [
+            'slug' => 'e12-03-robotika-lanjutan',
+            'file' => 'resources/nyakola-engineering-12/robotika-lanjutan.html',
+            'subtitle' => 'Kinematika lengan robot, Perencanaan jalur, dan Robot dan keselamatan manusia.',
+            'hook' => 'Mengapa ada dua cara menekuk siku untuk menyentuh titik target yang sama persis?',
+            'summary' => 'Hitung kinematika maju dan invers hukum kosinus untuk membedakan siku atas, siku bawah, batas singular, dan titik tak terjangkau. Bandingkan jarak Manhattan dan Euclidean, hitung total biaya jalur grid, serta pastikan jarak bebas aman dari rak penghalang.',
+            'goals' => [
+                'Hitung kinematika maju dan invers hukum kosinus untuk membedakan siku atas, siku bawah, batas singular, dan titik tak terjangkau.',
+                'Bandingkan jarak Manhattan dan Euclidean, hitung total biaya jalur grid, serta pastikan jarak bebas aman dari rak penghalang.',
+                'Hitung jarak henti aman dari kecepatan, waktu respons, perlambatan, dan cadangan margin agar zona kerja bersama tetap aman.',
+            ],
+        ],
+        'E12-04' => [
+            'slug' => 'e12-04-sistem-kontrol-dan-otomasi',
+            'file' => 'resources/nyakola-engineering-12/sistem-kontrol-dan-otomasi.html',
+            'subtitle' => 'Umpan balik dan galat, Kendali proporsional, integral, dan derivatif, dan Kestabilan dan penyetelan.',
+            'hook' => 'Mengapa kendali suhu nyala-mati terus bergoyang di sekitar target?',
+            'summary' => 'Hitung galat antara target dan bacaan sensor, lalu bedakan lup terbuka, lup tertutup normal, dan umpan balik terbalik. Hitung sinyal kendali PID diskret dari suku P, I, dan D serta pasangkan gejala respons dengan parameter yang perlu diubah.',
+            'goals' => [
+                'Hitung galat antara target dan bacaan sensor, lalu bedakan lup terbuka, lup tertutup normal, dan umpan balik terbalik.',
+                'Hitung sinyal kendali PID diskret dari suku P, I, dan D serta pasangkan gejala respons dengan parameter yang perlu diubah.',
+                'Ukur lewat target, waktu mantap, dan galat mantap untuk menyetel Kp, Ki, dan Kd agar sistem stabil dalam batas rancangan.',
+            ],
+        ],
+        'E12-05' => [
+            'slug' => 'e12-05-smart-farming',
+            'file' => 'resources/nyakola-engineering-12/smart-farming.html',
+            'subtitle' => 'Kebutuhan air dan data lahan, Irigasi otomatis, dan Menilai hasil dan biaya.',
+            'hook' => 'Mengapa menyiram jadwal tetap pukul 07.00 bisa membuat tanaman busuk saat musim hujan?',
+            'summary' => 'Hitung kebutuhan air bersih dari luas bedeng, ET_c, dan hujan efektif lalu putuskan status siram tiap petak. Atur ambang ganda, durasi pompa dari debit, serta interlock tandon rendah dan tunda hujan. Bandingkan efisiensi air, penghematan bersih per musim, dan waktu balik modal tiap paket irigasi.',
+            'goals' => [
+                'Hitung kebutuhan air bersih dari luas bedeng, ET_c, dan hujan efektif lalu putuskan status siram tiap petak.',
+                'Atur ambang ganda, durasi pompa dari debit, serta interlock tandon rendah dan tunda hujan.',
+                'Bandingkan efisiensi air, penghematan bersih per musim, dan waktu balik modal tiap paket irigasi.',
+            ],
+        ],
+        'E12-06' => [
+            'slug' => 'e12-06-smart-home',
+            'file' => 'resources/nyakola-engineering-12/smart-home.html',
+            'subtitle' => 'Memetakan kebutuhan rumah, Aturan otomatis dan privasi, dan Hemat energi yang terukur.',
+            'hook' => 'Mengapa lampu teras atau pemanas air sering menyumbang tagihan besar meski hanya beberapa alat?',
+            'summary' => 'Hitung energi harian, porsi beban, dan daya bersama untuk mengenali beban utama, beban siaga, serta risiko batas MCB. Pasangkan fitur rumah dengan arsitektur gerbang lokal atau jaringan luar dan susun aturan bila-maka-kecuali yang aman. Bandingkan meteran kWh sebelum dan sesudah pada hari cuaca serupa, lalu hitung hemat bersih dan waktu balik modal.',
+            'goals' => [
+                'Hitung energi harian, porsi beban, dan daya bersama untuk mengenali beban utama, beban siaga, serta risiko batas MCB.',
+                'Pasangkan fitur rumah dengan arsitektur gerbang lokal atau jaringan luar dan susun aturan bila-maka-kecuali yang aman.',
+                'Bandingkan meteran kWh sebelum dan sesudah pada hari cuaca serupa, lalu hitung hemat bersih dan waktu balik modal.',
+            ],
+        ],
+        'E12-07' => [
+            'slug' => 'e12-07-sustainable-engineering',
+            'file' => 'resources/nyakola-engineering-12/sustainable-engineering.html',
+            'subtitle' => 'Daur hidup produk, Menimbang biaya, dampak, dan manfaat, dan Proyek rancang berkelanjutan.',
+            'hook' => 'Mengapa tas kain yang dipakai sekali justru bisa memiliki jejak karbon lebih besar dari kantong biasa?',
+            'summary' => 'Hitung total jejak karbon empat tahap dan bandingkan emisi per unit fungsional beserta tahap dominannya. Hitung TCO serta intensitas emisi lalu pasangkan lima strategi desain sirkular dengan masalah dominannya. Susun matriks keputusan berbobot dan rancang lampu halte surya yang lolos semua batas teknis dan biaya.',
+            'goals' => [
+                'Hitung total jejak karbon empat tahap dan bandingkan emisi per unit fungsional beserta tahap dominannya.',
+                'Hitung TCO serta intensitas emisi lalu pasangkan lima strategi desain sirkular dengan masalah dominannya.',
+                'Susun matriks keputusan berbobot dan rancang lampu halte surya yang lolos semua batas teknis dan biaya.',
+            ],
+        ],
+        'M12-01' => [
+            'slug' => 'm12-01-limit-fungsi',
+            'file' => 'resources/nyakola-matematika-12/limit-fungsi.html',
+            'subtitle' => 'Limit dari tabel dan grafik, Limit fungsi aljabar, dan Limit di tak hingga dan kekontinuan.',
+            'hook' => 'Rel putus di satu titik. Ke ketinggian mana ia menuju?',
+            'summary' => 'Amati rel yang putus di satu titik, lalu bedakan nilai yang dituju dari nilai fungsi di titik itu. Tangani bentuk 0/0 dengan memfaktorkan atau mengalikan sekawan, dan tambal rel yang berlubang. Bandingkan pangkat tertinggi untuk meramal perilaku jangka panjang dan periksa tiga syarat kontinu.',
+            'goals' => [
+                'Amati rel yang putus di satu titik, lalu bedakan nilai yang dituju dari nilai fungsi di titik itu.',
+                'Tangani bentuk 0/0 dengan memfaktorkan atau mengalikan sekawan, dan tambal rel yang berlubang.',
+                'Bandingkan pangkat tertinggi untuk meramal perilaku jangka panjang dan periksa tiga syarat kontinu.',
+            ],
+        ],
+        'M12-02' => [
+            'slug' => 'm12-02-turunan',
+            'file' => 'resources/nyakola-matematika-12/turunan.html',
+            'subtitle' => 'Laju perubahan sesaat, Aturan turunan, dan Garis singgung, naik, dan turun.',
+            'hook' => 'Saat kamu naik motor dan melirik jarum kecepatan, angka itu berubah setiap saat. Padahal selama satu perjalanan penuh, kecepatan rata-rata cuma satu bilangan. Dari mana asal angka tepat pada satu saat?',
+            'summary' => 'Persempit selang waktu dari tali busur ke garis singgung dan pasangkan grafik posisi dengan grafik kecepatannya. Gunakan aturan pangkat, hasil kali, rantai, sinus, kosinus, dan eksponensial untuk menurunkan fungsi dan memeriksa kekeliruan. Tentukan persamaan garis singgung, selang naik-turun, serta titik puncak dan lembah dari perubahan tanda turunan.',
+            'goals' => [
+                'Persempit selang waktu dari tali busur ke garis singgung dan pasangkan grafik posisi dengan grafik kecepatannya.',
+                'Gunakan aturan pangkat, hasil kali, rantai, sinus, kosinus, dan eksponensial untuk menurunkan fungsi dan memeriksa kekeliruan.',
+                'Tentukan persamaan garis singgung, selang naik-turun, serta titik puncak dan lembah dari perubahan tanda turunan.',
+            ],
+        ],
+        'M12-03' => [
+            'slug' => 'm12-03-integral',
+            'file' => 'resources/nyakola-matematika-12/integral.html',
+            'subtitle' => 'Antiturunan, Integral tentu dan luas, dan Penerapan luas dan akumulasi.',
+            'hook' => 'Bila laju sepeda diketahui tiap detik, di mana posisinya?',
+            'summary' => 'Balik proses turunan untuk menemukan keluarga kurva antiturunan lengkap dengan konstanta C dan titik awal. Hampiri luas di bawah kurva dengan pias Riemann, lalu hitung nilai eksaknya memakai Teorema Dasar Kalkulus. Bedakan luas bertanda dan luas geometris saat kurva memotong sumbu x untuk menghitung total perubahan nyata.',
+            'goals' => [
+                'Balik proses turunan untuk menemukan keluarga kurva antiturunan lengkap dengan konstanta C dan titik awal.',
+                'Hampiri luas di bawah kurva dengan pias Riemann, lalu hitung nilai eksaknya memakai Teorema Dasar Kalkulus.',
+                'Bedakan luas bertanda dan luas geometris saat kurva memotong sumbu x untuk menghitung total perubahan nyata.',
+            ],
+        ],
+        'M12-04' => [
+            'slug' => 'm12-04-optimasi',
+            'file' => 'resources/nyakola-matematika-12/optimasi.html',
+            'subtitle' => 'Titik kritis dan nilai ekstrem, Merumuskan masalah optimasi, dan Program linear dan kendala.',
+            'hook' => 'Mengapa kemiringan nol tidak selalu berarti titik puncak?',
+            'summary' => 'Temukan titik stasioner, lalu bedakan maksimum lokal, minimum lokal, dan titik belok mendatar. Ubah masalah kemasan atau pagar menjadi satu fungsi satu variabel lengkap dengan domain fisiknya. Gunakan garis kendala dan titik pojok daerah layak untuk memaksimalkan laba atau meminimalkan biaya.',
+            'goals' => [
+                'Temukan titik stasioner, lalu bedakan maksimum lokal, minimum lokal, dan titik belok mendatar.',
+                'Ubah masalah kemasan atau pagar menjadi satu fungsi satu variabel lengkap dengan domain fisiknya.',
+                'Gunakan garis kendala dan titik pojok daerah layak untuk memaksimalkan laba atau meminimalkan biaya.',
+            ],
+        ],
+        'M12-05' => [
+            'slug' => 'm12-05-probabilitas-lanjutan',
+            'file' => 'resources/nyakola-matematika-12/probabilitas-lanjutan.html',
+            'subtitle' => 'Permutasi dan kombinasi, Variabel acak dan distribusi binomial, dan Distribusi normal.',
+            'hook' => 'Kapan urutan AB berbeda dengan BA?',
+            'summary' => 'Bedakan kapan urutan penting (permutasi) dan tidak penting (kombinasi), lalu hitung banyak cara tanpa pengembalian. Hitung peluang tepat k sukses, nilai harapan, dan simpangan baku pada percobaan binomial yang saling bebas. Ubah nilai mentah menjadi skor Z bilangan bulat dan baca persentase sebaran dengan aturan empiris 68% - 95% - 99,7%.',
+            'goals' => [
+                'Bedakan kapan urutan penting (permutasi) dan tidak penting (kombinasi), lalu hitung banyak cara tanpa pengembalian.',
+                'Hitung peluang tepat k sukses, nilai harapan, dan simpangan baku pada percobaan binomial yang saling bebas.',
+                'Ubah nilai mentah menjadi skor Z bilangan bulat dan baca persentase sebaran dengan aturan empiris 68% - 95% - 99,7%.',
+            ],
+        ],
+        'M12-06' => [
+            'slug' => 'm12-06-pemodelan-matematika',
+            'file' => 'resources/nyakola-matematika-12/pemodelan-matematika.html',
+            'subtitle' => 'Dari masalah ke asumsi, Memilih dan mencocokkan model, dan Menguji dan memperbaiki model.',
+            'hook' => 'Mengapa model pertumbuhan penduduk yang akurat di tahun ke-5 bisa meleset jauh di tahun ke-50?',
+            'summary' => 'Pisahkan variabel bebas, variabel terikat, parameter, asumsi kunci, dan batas domain sebelum menulis rumus. Gunakan beda pertama, beda kedua, rasio berurutan, dan pola pelandaian untuk memilih model terbaik. Evaluasi model memakai residual, MAE, MAPE, pola sisaan, dan uji sensitivitas parameter ±10%.',
+            'goals' => [
+                'Pisahkan variabel bebas, variabel terikat, parameter, asumsi kunci, dan batas domain sebelum menulis rumus.',
+                'Gunakan beda pertama, beda kedua, rasio berurutan, dan pola pelandaian untuk memilih model terbaik.',
+                'Evaluasi model memakai residual, MAE, MAPE, pola sisaan, dan uji sensitivitas parameter ±10%.',
+            ],
+        ],
     ];
 
     /** Modul lama yang sudah ada dipetakan ke kode kurikulum. */
@@ -441,22 +885,14 @@ class CurriculumSeeder extends Seeder
     /**
      * Slot yang disiapkan tim untuk modul resmi. Tidak bisa diklaim lewat Studio Modul atau diisi arsip mentor.
      * Hanya mencegah klaim baru: karya mentor yang sudah ada di slot itu tidak disentuh.
-     * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini. Urutan gelombang: docs/master-production-roadmap.md.
+     * Setelah paketnya masuk PACKAGES, hapus kodenya dari sini.
      */
-    public const RESERVED = [
-        // Batch 10
-        'M12-01' => 'Limit Fungsi',
-        'T12-06' => 'Sistem Tertanam (Embedded Systems)',
-        'S11-05' => 'Suhu dan Kalor',
-        'E11-01' => 'Struktur dan Material',
-        'M12-02' => 'Turunan',
-        'E11-02' => 'Sistem Mekanik',
-        'S11-06' => 'Termodinamika',
-        'T12-03' => 'Internet of Things Lanjutan',
-        'S12-01' => 'Listrik Statis',
-        'E11-04' => 'Sistem Otomasi Dasar',
-        // Gelombang 3
-        'E11-07' => 'Energi Air (Mikrohidro)',
+    public const RESERVED = [];
+
+    /** Stub kosong lama bawaan DatabaseSeeder yang dialihkan saat paket resminya terbit. */
+    public const LEGACY_STUBS = [
+        'coastal-wind-turbine' => 'E11-06',
+        'smart-microgrid-scada' => 'E12-02',
     ];
 
     /** Modul paket resmi dengan pemeriksaan kesiapan ketat sebelum publikasi. */
@@ -464,6 +900,13 @@ class CurriculumSeeder extends Seeder
         'S11-01', 'S11-02', 'S11-03', 'S11-04',
         'M11-01', 'M11-02', 'M11-03', 'M11-04', 'M11-05', 'M11-06',
         'T11-01', 'T11-02', 'T11-03', 'T11-04', 'T11-05',
+        'S11-05', 'S11-06', 'S11-07', 'S11-08', 'S11-09', 'S12-01',
+        'S12-02', 'S12-03', 'S12-04', 'S12-05', 'S12-06', 'S12-07',
+        'S12-08', 'T12-01', 'T12-02', 'T12-03', 'T12-04', 'T12-05',
+        'T12-06', 'E11-01', 'E11-02', 'E11-03', 'E11-04', 'E11-06',
+        'E11-07', 'E12-02', 'E12-03', 'E12-04', 'E12-05', 'E12-06',
+        'E12-07', 'M12-01', 'M12-02', 'M12-03', 'M12-04', 'M12-05',
+        'M12-06',
     ];
 
     /** Modul bab lama yang resmi dan terbit. */
@@ -515,6 +958,7 @@ class CurriculumSeeder extends Seeder
     private function syncCurriculum(): void
     {
         $this->archiveSampleDraft();
+        $this->upgradeLegacyStubs();
 
         // Kunci identitas sebelum menulis konten atau soal, termasuk saat mengisi slot baru.
         foreach (self::PACKAGES as $code => $meta) {
@@ -642,6 +1086,47 @@ class CurriculumSeeder extends Seeder
             'simulation_config_json' => (array) $draft->simulation_config_json
                 + ['arsip' => ['rujukan_untuk' => self::SAMPLE_DRAFT['slot'], 'pada' => now()->toIso8601String()]],
         ])->save();
+    }
+
+    /** Stub kosong bawaan DatabaseSeeder (E11-06, E12-02) yang masih belum diubah dan siap dialihkan ke paket resmi. */
+    public static function legacyStubs(): array
+    {
+        $out = [];
+        foreach (self::LEGACY_STUBS as $oldSlug => $code) {
+            if (! isset(self::PACKAGES[$code])) {
+                continue;
+            }
+            $stub = Module::with('author')->where('slug', $oldSlug)->first();
+            if ($stub && $stub->status === 'coming_soon' && $stub->engine_type === 'coming_soon'
+                && empty($stub->package_path) && in_array($stub->code, [$code, 'EBT-04', 'EBT-05'], true)
+                && ($stub->author === null || $stub->author->email === 'tim@nyakola.id')
+                && ! $stub->chapters()->exists()) {
+                $out[$code] = $stub;
+            }
+        }
+
+        return $out;
+    }
+
+    /** Alihkan stub kosong bawaan (E11-06, E12-02) ke slug paket resminya tanpa menyentuh karya mentor. */
+    private function upgradeLegacyStubs(): void
+    {
+        foreach (self::legacyStubs() as $code => $stub) {
+            $targetSlug = self::PACKAGES[$code]['slug'];
+            $existing = Module::where('slug', $targetSlug)->where('id', '!=', $stub->id)->first();
+            if ($existing) {
+                if (! $stub->userProgress()->exists()) {
+                    $stub->delete();
+                }
+
+                continue;
+            }
+            $stub->forceFill([
+                'code' => $code,
+                'slug' => $targetSlug,
+                'author_id' => null,
+            ])->save();
+        }
     }
 
     private function importBank(Module $module): void
