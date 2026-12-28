@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\EmailLog;
 use App\Models\User;
+use App\Services\MentorAccountService;
 use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -57,28 +58,24 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:190', 'unique:users,email'],
-            'role' => ['required', 'in:student,mentor'],
-            'institution' => ['required_if:role,mentor', 'nullable', 'string', 'max:120'],
+            // Halaman ini khusus siswa. Mentor masuk lewat /gabung-mentor atau ditambahkan admin.
+            'role' => ['sometimes', 'in:student'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'consent' => ['accepted'],
         ], [
             'consent.accepted' => 'Centang persetujuan dulu. Kalau umurmu di bawah 18 tahun, minta izin orang tua atau walimu.',
             'email.unique' => 'Email ini sudah terdaftar. Coba masuk, atau pakai "Lupa kata sandi".',
-            'institution.required_if' => 'Tulis sekolah atau lembaga tempatmu mengajar.',
+            'role.in' => 'Pendaftaran di sini khusus siswa. Guru dan mentor mengajukan diri lewat halaman Gabung sebagai mentor.',
             'password.min' => 'Kata sandi minimal 8 karakter.',
             'password.confirmed' => 'Kedua kata sandi belum sama.',
         ]);
 
-        $requestedMentor = $data['role'] === 'mentor';
-
         $user = User::create([
             'name' => trim($data['name']),
             'email' => strtolower(trim($data['email'])),
-            'institution' => $data['institution'] ?? null,
             'role' => 'student',
-            'mentor_request_status' => $requestedMentor ? 'pending' : null,
             'password' => Hash::make($data['password']),
-            'avatar_code' => $requestedMentor ? 'aru-teaching' : 'raka-ready',
+            'avatar_code' => 'raka-ready',
             'is_demo' => false,
             'privacy_consent_at' => now(),
         ]);
@@ -89,29 +86,20 @@ class AuthController extends Controller
         NyakolaSystemService::logActivity(
             $user,
             'auth.register',
-            $requestedMentor
-                ? "Akun baru {$user->name} ({$user->institution}) mengajukan peran mentor."
-                : "Akun baru {$user->name} sebagai pelajar.",
+            "Akun baru {$user->name} sebagai pelajar.",
             'User',
             $user->id
         );
 
-        $mentorNote = $requestedMentor
-            ? '<p style="background:#FFF8D6;padding:12px 14px;border-left:4px solid #FED13A;border-radius:10px;margin:0 0 16px;font-size:13px;">Pengajuanmu sebagai <strong>guru/mentor</strong> sedang ditinjau admin. Setelah disetujui, menu Studio Modul terbuka di akunmu. Sambil menunggu, kamu bisa mencoba modul seperti pelajar.</p>'
-            : '';
-
         $welcomeHtml = '<div style="font-family:sans-serif;background:#FDF4E3;padding:28px;color:#123F30;border-radius:16px;">'
             .'<h2 style="margin:0 0 12px;font-size:22px;">Selamat datang, '.e($user->name).'</h2>'
             .'<p style="line-height:1.7;margin:0 0 16px;">Akunmu sudah siap. Langkah pertama: jawab beberapa pertanyaan singkat supaya kami bisa menyiapkan modul yang pas untukmu. Setelah itu, dasbor selalu menunjukkan satu langkah berikutnya.</p>'
-            .$mentorNote
             .'<p style="line-height:1.7;margin:0;">Sedikit setiap hari lebih baik daripada banyak sekali lalu berhenti. Sampai jumpa di modul pertamamu.</p>'
             .'</div>';
 
         NyakolaSystemService::sendAndLogEmail($user, 'welcome', 'Selamat datang di NYAKOLA', $welcomeHtml);
 
-        return $this->redirectByRole($user)->with('status', $requestedMentor
-            ? 'Akun dibuat. Pengajuan mentor sedang ditinjau admin.'
-            : 'Akun dibuat. Yuk kenalan sebentar.');
+        return $this->redirectByRole($user)->with('status', 'Akun dibuat. Yuk kenalan sebentar.');
     }
 
     public function showForgotPassword()
@@ -131,7 +119,7 @@ class AuthController extends Controller
 
     public function showResetPassword(Request $request, string $token)
     {
-        return view('auth.reset-password', ['token' => $token, 'email' => (string) $request->query('email', '')]);
+        return view('auth.reset-password', ['token' => $token, 'email' => (string) $request->query('email', ''), 'invite' => $request->boolean('undangan')]);
     }
 
     public function resetPassword(Request $request)
@@ -142,10 +130,14 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], ['password.min' => 'Kata sandi minimal 8 karakter.', 'password.confirmed' => 'Kedua kata sandi belum sama.']);
 
-        $status = Password::reset(
+        // Mentor baru membuat kata sandi pertamanya lewat undangan yang tokennya disimpan terpisah.
+        $broker = Password::broker($request->boolean('undangan') ? MentorAccountService::INVITE_BROKER : null);
+        $status = $broker->reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password): void {
                 $user->forceFill(['password' => Hash::make($password), 'remember_token' => Str::random(60)])->save();
+                // Kata sandi sudah dibuat, lewat undangan atau lupa sandi: undangannya tidak berlaku lagi.
+                DB::table('mentor_invite_tokens')->where('email', $user->email)->delete();
                 Auth::login($user, true);
             }
         );
@@ -240,17 +232,7 @@ class AuthController extends Controller
 
     protected function redirectByRole(User $user)
     {
-        if ($user->isAdmin() && Route::has('admin.dashboard')) {
-            return redirect()->route('admin.dashboard');
-        }
-        if ($user->isMentor() && Route::has('mentor.dashboard')) {
-            return redirect()->route('mentor.dashboard');
-        }
-        if (Route::has('dashboard')) {
-            return redirect()->route('dashboard');
-        }
-
-        return redirect()->route('modules.index');
+        return redirect()->to($user->homeUrl());
     }
 
     protected function roleLabel(string $role): string

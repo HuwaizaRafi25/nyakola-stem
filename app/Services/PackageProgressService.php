@@ -63,9 +63,9 @@ class PackageProgressService
             $missions = (int) $progress->missions_passed;
         }
 
+        // Syarat Paham sama dengan yang ditulis ke siswa. Skor keyakinan ditampilkan, tetapi bukan syarat.
         $passed = $post['done']
             && $post['pct'] >= 70
-            && $post['cbm'] >= 85
             && empty($post['critical'])
             && $topicsTotal > 0
             && $missions >= $topicsTotal;
@@ -235,6 +235,40 @@ class PackageProgressService
         }
         if (! empty($state['post']['done'])) {
             $collect($items->where('origin_phase', 'evaluasi'), $state['post']['answers'] ?? [], $state['post']['conf'] ?? [], 'evaluasi');
+        }
+
+        return $out;
+    }
+
+    /**
+     * Jawaban Cek awal dan Evaluasi yang sudah selesai dari satu siswa, dinilai dari kunci di bank soal.
+     * $items: soal paket berkunci external_id.
+     *
+     * @return list<array{phase: string, item: QuestionItem, answer: string, confidence: string, correct: bool}>
+     */
+    public function assessmentAnswers($items, UserModuleProgress $progress): array
+    {
+        $state = json_decode((string) $progress->package_state_json, true) ?: [];
+        $isOpen = ! empty($state['diag']['done']) || $progress->pre_score !== null;
+        $out = [];
+        foreach (['diag' => ['Cek awal', 'diagnostik'], 'post' => ['Evaluasi', 'evaluasi']] as $bucket => [$label, $origin]) {
+            if (empty($state[$bucket]['done']) || ($bucket === 'post' && ! $isOpen)) {
+                continue;
+            }
+            foreach ($items->where('origin_phase', $origin) as $id => $item) {
+                $answer = $this->indexToKey($state[$bucket]['answers'][$id] ?? null);
+                if ($answer === null) {
+                    continue;
+                }
+                $confidence = $state[$bucket]['conf'][$id] ?? null;
+                $out[] = [
+                    'phase' => $label,
+                    'item' => $item,
+                    'answer' => $answer,
+                    'confidence' => in_array($confidence, Confidence::LEVELS, true) ? $confidence : 'low',
+                    'correct' => $answer === ($item->answer_json['key'] ?? null),
+                ];
+            }
         }
 
         return $out;

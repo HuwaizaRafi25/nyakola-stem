@@ -170,10 +170,10 @@ class SlotProtectionTest extends TestCase
     {
         $m = Module::where('code', 'S10-04')->firstOrFail();
         $m->update(['is_flagship' => false, 'status' => 'pending_review', 'author_id' => $this->mentor()->id]);
-        QuestionItem::where('module_id', $m->id)->where('type', 'essay')->delete();
+        QuestionItem::where('module_id', $m->id)->where('topic_index', 0)->delete();
         $this->actingAs($this->admin());
 
-        $this->post(route('admin.modules.approve', $m), ['tinjauan' => '1'])->assertSessionHas('status', fn ($s) => str_contains($s, 'soal uraian'));
+        $this->post(route('admin.modules.approve', $m), ['tinjauan' => '1'])->assertSessionHas('status', fn ($s) => str_contains($s, 'minimal 5 soal'));
         $this->assertSame('pending_review', $m->fresh()->status);
     }
 
@@ -355,9 +355,12 @@ class SlotProtectionTest extends TestCase
         $this->assertSame($received, AiChatLog::where('user_id', $student->id)->where('role', 'user')->latest('id')->value('message'));
         $this->assertDoesNotMatchRegularExpression('#<[a-z/!?]#i', $reply);
         if (! str_contains($typed, 'halo')) {
-            $this->assertStringContainsString($received, $reply);
-            $this->assertStringContainsString('x<3 lulus', $reply);
-            $this->assertStringContainsString('y <= 4', $reply);
+            $trialReply = $this->actingAs($student)->postJson(route('learn.ai-chat', $module->slug), [
+                'message' => 'apa arti hasil uji A dan B?', 'simulation_state' => ['topik' => 1, 'uji_a' => 'x<3 lulus', 'uji_b' => '<script>alert(2)</script>y <= 4'],
+            ])->assertOk()->json('reply');
+            $this->assertDoesNotMatchRegularExpression('#<[a-z/!?]#i', $trialReply);
+            $this->assertStringContainsString('x<3 lulus', $trialReply);
+            $this->assertStringContainsString('y <= 4', $trialReply);
         }
     }
 

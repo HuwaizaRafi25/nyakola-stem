@@ -129,7 +129,7 @@
             } elseif ($authUser->isAdmin()) {
                 $adminTab = request('tab', 'ringkasan');
                 $navItems = [
-                    ['Kurasi', route('admin.dashboard'), request()->is('admin') && $adminTab !== 'modul'],
+                    ['Tinjauan', route('admin.dashboard'), request()->is('admin') && $adminTab !== 'modul'],
                     ['Semua modul', route('admin.dashboard', ['tab' => 'modul']), request()->is('admin') && $adminTab === 'modul'],
                     ['Ruang mentor', route('mentor.dashboard'), request()->is('mentor*')],
                     ['Katalog', route('modules.index'), request()->is('modul*')],
@@ -230,8 +230,8 @@
                         @endif
                     @else
                         <a href="{{ route('login') }}" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint/70 transition hc-ink">Masuk</a>
-                        {{-- Kuning hanya di beranda. Halaman lain sudah punya tombol utamanya sendiri. --}}
-                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
+                        {{-- Selalu kuning di semua halaman publik, supaya ajakan daftarnya tampil sama (DESIGN.md bagian 4a). --}}
+                        <a href="{{ route('register') }}" class="hidden sm:inline-flex items-center px-5 py-2.5 rounded-full nyakola-btn-primary text-sm">Daftar gratis</a>
                     @endauth
 
                     <button type="button" @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden w-11 h-11 rounded-full flex items-center justify-center text-nyakola-forest border border-nyakola-forest/15 hc-ink" aria-label="Buka menu" :aria-expanded="mobileMenuOpen">
@@ -254,7 +254,7 @@
                 @elseif(! request()->routeIs('login', 'register', 'password.*'))
                     <div class="pt-2 border-t border-nyakola-forest/10 grid grid-cols-2 gap-2">
                         <a href="{{ route('login') }}" class="block text-center py-3 rounded-xl bg-nyakola-mint text-nyakola-forest font-bold text-sm">Masuk</a>
-                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl {{ $isLanding ? 'nyakola-btn-primary' : 'nyakola-btn-secondary' }} text-sm">Daftar gratis</a>
+                        <a href="{{ route('register') }}" class="block text-center py-3 rounded-xl nyakola-btn-primary text-sm">Daftar gratis</a>
                     </div>
                 @endauth
             </div>
@@ -288,6 +288,9 @@
                             <li><a href="{{ route('modules.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Modul STEM</a></li>
                             <li><a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Balai Karsa</a></li>
                             <li><a href="{{ route('tentang') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Tentang</a></li>
+                            @unless($authUser?->isStaff())
+                                <li><a href="{{ route('mentor-apply.create') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Gabung sebagai mentor</a></li>
+                            @endunless
                             <li><a href="{{ route('privasi') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kebijakan privasi</a></li>
                         </ul>
                     </nav>

@@ -1,25 +1,34 @@
 {{--
     Latihan topik: soal paket fase latihan untuk topik ini, dinilai server satu per satu.
     Kunci dan pembahasan hanya dikirim untuk soal yang sudah diperiksa.
+    Tamu mengerjakannya sama seperti siswa; jawabannya hanya diingat di sesi.
     Butuh: $quizItems, $topicState, $quizOpen, $quizLockedText, $module, $topicNumber, $isPreview.
 --}}
 @php
     $checked = (array) ($topicState['quizChecked'] ?? []);
     $answers = (array) ($topicState['quizAns'] ?? []);
     $confs = (array) ($topicState['quizConf'] ?? []);
-    $quadrantLabels = \App\Support\Confidence::LABELS;
 @endphp
-<section id="latihan" class="space-y-5 scroll-mt-24" x-data="{ done: {{ collect($quizItems)->every(fn ($q) => !empty($checked[$q->external_id])) ? 'true' : 'false' }} }">
+<section id="latihan" class="space-y-5 scroll-mt-24">
     <div class="space-y-1.5">
         <span class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">Latihan topik ini</span>
         <h2 class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">{{ $quizItems->count() }} soal untuk memastikan kamu paham</h2>
         <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">Pilih jawaban dan seberapa yakin kamu, lalu periksa. Pembahasannya muncul setelah diperiksa.</p>
     </div>
 
-    @if(!$quizOpen)
-        <div class="p-5 rounded-2xl bg-nyakola-mint/50 border border-nyakola-fresh/15 text-sm text-nyakola-forest/85 leading-relaxed hc-panel">
-            {{ $quizLockedText ?? 'Latihan ini terbuka setelah misi mandiri dan refleksi topik ini selesai di studio.' }}
+    @guest
+        <div class="px-5 py-3.5 rounded-2xl bg-nyakola-cream border border-nyakola-forest/15 text-sm text-nyakola-forest leading-relaxed hc-panel hc-ink">
+            Kamu belajar sebagai tamu. Jawaban dan progresmu hanya diingat sementara di perangkat ini dan tidak pindah ke akun.
+            <a href="{{ route('login') }}" class="inline-block py-2 font-bold underline underline-offset-4">Masuk</a> atau
+            <a href="{{ route('register') }}" class="inline-block py-2 font-bold underline underline-offset-4">Daftar gratis</a>
+            supaya tersimpan permanen.
         </div>
+    @endguest
+
+    @if(!$quizOpen)
+        <p class="flex items-start gap-2.5 p-5 rounded-2xl bg-nyakola-mint/50 border border-nyakola-fresh/15 text-sm text-nyakola-forest/85 leading-relaxed hc-panel hc-ink">
+            <x-lock-icon class="w-4 h-4 mt-1" /> <span>{{ $quizLockedText }}</span>
+        </p>
     @else
         @foreach($quizItems as $i => $item)
             @php
@@ -37,7 +46,6 @@
                     result: @js($result),
                     busy: false,
                     error: '',
-                    labels: @js($quadrantLabels),
                     async check() {
                         if (!this.answer || !this.conf || this.busy) return;
                         this.busy = true; this.error = '';
@@ -47,7 +55,8 @@
                                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '' },
                                 body: JSON.stringify({ answer: this.answer, confidence: this.conf }),
                             });
-                            if (res.status === 401) { this.error = 'Masuk dulu agar jawabanmu tersimpan.'; return; }
+                            if (res.status === 419) { this.error = 'Sesimu sudah berakhir. Muat ulang halaman, lalu coba lagi.'; return; }
+                            if (res.status === 429) { this.error = 'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.'; return; }
                             const data = await res.json().catch(() => ({}));
                             if (!res.ok) { this.error = data.message || 'Gagal memeriksa. Periksa koneksi lalu coba lagi.'; return; }
                             this.result = data;
@@ -87,12 +96,14 @@
                             class="min-h-11 px-5 rounded-full bg-nyakola-forest text-nyakola-cream text-sm font-bold disabled:opacity-40">
                             <span x-text="busy ? 'Memeriksa…' : 'Periksa jawaban'"></span>
                         </button>
+                        <p class="text-xs text-nyakola-forest/70 leading-relaxed hc-muted" role="status"
+                            x-text="!answer ? 'Pilih jawaban dan tingkat keyakinanmu dulu.' : (!conf ? 'Pilih tingkat keyakinanmu dulu.' : 'Jawaban yang sudah diperiksa terkunci dan tidak bisa diubah lagi.')"></p>
                         <p class="text-sm text-nyakola-coral" x-show="error" x-text="error" role="alert"></p>
                     </div>
                 </template>
                 <template x-if="result">
                     <div class="p-4 rounded-2xl text-sm leading-relaxed space-y-1.5" :class="result.correct ? 'bg-nyakola-mint/70 text-nyakola-forest' : 'bg-nyakola-coral/10 text-nyakola-forest'" role="status">
-                        <p class="font-bold"><span x-text="result.correct ? '✓ Tepat.' : 'Belum tepat.'"></span> <span class="font-semibold" x-text="labels[result.quadrant] || ''"></span></p>
+                        <p class="font-bold"><span x-show="result.correct" aria-hidden="true">✓ </span><span x-text="result.feedback"></span></p>
                         <p x-show="!result.correct">Jawaban tepat: <strong x-text="result.key"></strong></p>
                         <p x-text="result.explanation"></p>
                     </div>

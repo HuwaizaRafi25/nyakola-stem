@@ -7,8 +7,8 @@
 {{-- ===================================================================== --}}
 <aside class="lg:w-16 bg-nyakola-forest text-nyakola-paper flex lg:flex-col items-center justify-between gap-2 px-2 lg:px-3 py-2 lg:py-4 shrink-0 z-30 shadow-lg">
     <div class="flex lg:flex-col items-center gap-1 lg:gap-3">
-        <a href="{{ $canManageModule ? route('mentor.modules.manage', $module) : route('learn.overview', $module->slug) }}"
-           title="{{ $canManageModule ? 'Kembali ke kelola modul' : 'Kembali ke ringkasan modul' }}" aria-label="{{ $canManageModule ? 'Kembali ke kelola modul' : 'Kembali ke ringkasan modul' }}"
+        <a href="{{ $canManageModule ? $module->manageUrl() : route('learn.overview', $module->slug) }}"
+           title="{{ $canManageModule ? ($module->isPackage() ? 'Kembali ke Studio Modul' : 'Kembali ke kelola modul') : 'Kembali ke ringkasan modul' }}" aria-label="{{ $canManageModule ? ($module->isPackage() ? 'Kembali ke Studio Modul' : 'Kembali ke kelola modul') : 'Kembali ke ringkasan modul' }}"
            class="w-11 h-11 lg:w-10 lg:h-10 rounded-xl bg-white/10 hover:bg-nyakola-yellow hover:text-nyakola-forest flex items-center justify-center transition font-bold text-sm">
             ←
         </a>

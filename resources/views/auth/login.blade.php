@@ -42,5 +42,6 @@
         </label>
         <button type="submit" class="w-full py-3.5 rounded-full nyakola-btn-primary text-sm">Masuk</button>
     </form>
+    <p class="text-sm text-nyakola-forest/75 hc-muted">Ingin bergabung sebagai mentor? <a href="{{ route('mentor-apply.create') }}" class="inline-flex items-center min-h-11 font-bold text-nyakola-fresh underline underline-offset-4 hover:text-nyakola-forest">Ajukan di sini →</a></p>
 @endcomponent
 @endsection

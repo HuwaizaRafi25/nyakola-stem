@@ -305,7 +305,7 @@ class ModuleRevisionTest extends TestCase
         $this->assertSame($before, $this->seen($m));
         $this->assertSame('draft', $rev->fresh()->status);
         $this->assertSame('revisi_ditolak', collect($m->fresh()->internal('riwayat'))->last()['jenis']);
-        $this->assertTrue(EmailLog::where('user_id', $mentor->id)->where('subject', 'like', '%perlu diperbaiki%')->exists());
+        $this->assertTrue(EmailLog::where('user_id', $mentor->id)->where('subject', 'like', '%perlu revisi%')->exists());
 
         $this->actingAs($mentor)->get(route('mentor.studio.show', $rev))->assertOk()->assertSee('Judulnya belum menggambarkan isi modul.');
         $this->post(route('mentor.studio.identity', $rev), ['title' => 'Judul kedua', 'subtitle' => 'Uji', 'summary' => 'Uji', 'mystery_hook' => 'Mengapa?', 'goals' => ['Satu', 'Dua']])->assertRedirect();
@@ -403,7 +403,7 @@ class ModuleRevisionTest extends TestCase
                 $this->assertSame(0, ActivityLog::where('target_type', 'Module')->where('target_id', $m->id)->where('actor_name', '!=', $this->admin()->name)->whereNotNull('ip_address')->count());
                 $this->assertDatabaseMissing('email_logs', ['recipient_email' => $mentor->email]);
             }
-            $this->get(route('modules.index', ['kelas' => 12]))->assertOk()->assertSee('Disusun mentor');
+            $this->get(route('modules.index', ['kelas' => 12]))->assertOk()->assertSee($m->title)->assertDontSee('Disusun mentor');
             $this->actingAs($this->admin())->get(route('mentor.studio.show', $m))->assertOk()->assertSee('Bu Sari '.$way)->assertSee('akunnya sudah dihapus');
         }
         $this->seed(CurriculumSeeder::class);

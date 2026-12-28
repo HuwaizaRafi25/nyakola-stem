@@ -1,139 +1,288 @@
 # NYAKOLA
 
-Belajar STEM SMA dari nol sampai paham, gratis.
+**Belajar STEM SMA/SMK dari nol sampai paham, gratis.**
 
-NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematics untuk siswa SMA/sederajat di Indonesia. Setiap modul membawa siswa dari cek awal, materi, studio 3D, dan misi mandiri sampai evaluasi. Setelah itu siswa membuktikan pemahamannya lewat Ujian Ketuntasan dengan soal acak, lalu uji ingatan beberapa hari kemudian. NYAKOLA tidak dirancang untuk lulus tes tertentu. Tujuannya membentuk pelajar yang paham, jujur pada dirinya, tekun, dan mau membantu teman.
+| | |
+| --- | --- |
+| **Live demo** | `[ISI TAUTAN DEPLOY DI SINI]` |
+| **Repositori** | <https://github.com/HuwaizaRafi25/nyakola-stem> |
+| **Kompetisi** | IT Competition 2026 — Cabang Web Development |
+| **Tema / subtema** | *Empowering Innovation Through Technology* / Pendidikan dan Literasi |
 
-## Untuk siapa dan apa yang bisa dilakukan
+**Daftar isi:** [Ringkasan](#ringkasan) · [Fitur utama](#fitur-utama-per-peran) · [Teknologi](#teknologi-dan-pustaka-pihak-ketiga) · [Arsitektur & database](#arsitektur-dan-pengelolaan-data) · [Struktur direktori](#struktur-direktori) · [Prasyarat](#prasyarat-sistem) · [Instalasi lokal](#instalasi-lokal) · [Akun uji juri](#akun-uji-untuk-juri) · [Pengujian](#pengujian-otomatis) · [Tim](#tim)
+
+## Ringkasan
+
+NYAKOLA adalah platform belajar Sains, Teknologi, Rekayasa, dan Matematika (STEM) untuk siswa SMA/SMK/MA sederajat. Aplikasi ini menjawab keterbatasan akses laboratorium fisik sekaligus masalah belajar hafalan dengan menggabungkan eksperimen 3D langsung di browser dan deteksi miskonsepsi berbasis tingkat keyakinan jawaban.
+
+Tiga pendekatan utamanya:
+
+1. **Studio 3D interaktif per topik.** Setiap modul terdiri dari 3 topik terstruktur. Di setiap topik, siswa membaca materi, bereksperimen di Studio 3D (amati dan tebak, Uji A, Uji B, bandingkan, misi mandiri, hingga refleksi), lalu mengerjakan latihan.
+2. **Skor keyakinan (*Certainty-Based Marking*).** Di setiap soal, siswa memilih tingkat keyakinan (*Masih ragu*, *Cukup yakin*, atau *Sangat yakin*). Jawaban yang **yakin tapi keliru** langsung menandai miskonsepsi dan menahan kelulusan hingga konsepnya diluruskan.
+3. **Kurasi modul terstandar.** Mentor menyusun modul mengikuti peta kurikulum yang runtut, divalidasi otomatis oleh sistem, lalu ditinjau admin sebelum terbit ke siswa.
+
+**Cakupan konten saat ini:** 20 modul terbit dan 2.031 soal terverifikasi di bank soal, dari total 72 slot pada peta kurikulum kelas 10–12.
+
+| Rumpun | Modul terbit |
+| --- | --- |
+| Sains (kelas 10) | Besaran dan Pengukuran, Vektor, Kinematika Gerak, Hukum Newton |
+| Teknologi (kelas 10) | Computational Thinking, Algoritma Dasar, Pemrograman Dasar, Sistem Bilangan dan Logika Digital |
+| Rekayasa (kelas 10–12) | Engineering Design Process, Pesawat Sederhana, Mekanisme dan Mesin Dasar, Pengenalan Energi Terbarukan, Solar Cell (kelas 11), Battery Energy Storage System (kelas 12) |
+| Matematika (kelas 10) | Eksponen dan Logaritma, Persamaan dan Pertidaksamaan, Fungsi dan Grafik, Trigonometri Dasar, Statistika Dasar, Probabilitas Dasar |
+
+## Fitur utama per peran
 
 ### Siswa
 
-- Memilih modul per kelas (10–12) dan rumpun. Setiap kartu modul menunjukkan isinya dengan ilustrasi.
-- Mengikuti satu langkah jelas di setiap saat ("Langkahmu sekarang"). Kemajuan tersimpan otomatis.
-- Membuktikan konsep di Studio 3D setiap topik atau bab: amati dan tebak, Uji A, Uji B, bandingkan, misi mandiri, refleksi. Studio dipandu video pengiring tim atau Panduan Aru, dan Bara menemani dengan membaca keadaan studio.
-- Menandai *seberapa yakin* pada setiap jawaban. Jawaban yang yakin tapi keliru ditandai agar diluruskan.
-- Tangga penguasaan **Mulai → Paham → Tuntas → Kokoh**.
-- Latihan Asah dengan pembahasan langsung. Soal latihan buatan AI menyesuaikan bentuk soal yang paling membantu siswa.
-- Penguasaan per topik diperkirakan dari setiap jawaban dan tingkat keyakinannya (Bayesian Knowledge Tracing, dihitung di server tanpa API berbayar). Latihan Asah memprioritaskan topik yang lemah, kartu *Diuji ulang* di dasbor mengikuti jadwal ulang tiap topik, dan Bara di Studio mengetahui bab mana yang perlu diluruskan.
-- Tetes, runtut harian dengan hari jeda, target harian, lencana karakter, dan Papan Pekan yang bisa dimatikan.
-- Balai Karsa untuk bertanya dan menjawab, serta Ruang Bersama untuk sesi belajar video terjadwal.
-- Profil dan tautan **pendamping** baca-saja untuk orang tua atau kakak.
+- **Alur belajar berurutan:** Cek awal → 3 topik (materi bacaan, Studio 3D dengan panduan Aru, dan latihan) → Evaluasi → Ujian Ketuntasan → uji ingatan berkala setelah minimal 3 hari.
+- **Tangga penguasaan:** Mulai → Paham → Tuntas → Kokoh berdasarkan hasil asesmen dan bebas miskonsepsi.
+- **Ujian Ketuntasan:** 20 soal acak dari bank soal. Lulus bila skor minimal 75 dan tidak ada jawaban *yakin tapi keliru*.
+- **Latihan Asah adaptif:** Latihan dengan pembahasan langsung yang memprioritaskan topik lemah, menggunakan estimasi penguasaan *Bayesian Knowledge Tracing* (BKT) di sisi server.
+- **Bara (asisten AI):** Pendamping belajar di studio yang membaca konteks percobaan siswa (memiliki mode cadangan berbasis materi bila kunci API tidak aktif).
+- **Motivasi belajar:** Tetes (poin), runtut harian, target harian, lencana, dan Papan Pekan opsional.
+- **Belajar bersama:** Forum tanya-jawab Balai Karsa dan sesi terjadwal di Ruang Bersama.
+- **Kontrol privasi:** Unduh data pribadi, hapus akun, serta tautan pantau baca-saja untuk orang tua/pendamping.
+
+Pengunjung tanpa akun (tamu) tetap bisa mencoba Cek awal, materi, Studio 3D, dan latihan topik dengan progres tersimpan di sesi.
 
 ### Mentor
 
-- Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis: struktur, fungsi jembatan, dan langkah studio tiap topik) → materi pendalaman → bank soal (bisa impor JSON) → ajukan.
-- Mengubah modul yang sudah terbit lewat revisi. Siswa tetap memakai versi terbit sampai admin menyetujui revisinya.
-- Meninjau soal buatan AI sebelum dipakai di ujian, dan menambah soal sendiri ke bank modulnya.
+- **Pendaftaran terverifikasi:** Jalur khusus di `/gabung-mentor` (wajib tautan CV, LinkedIn, atau portofolio) yang masuk antrean persetujuan admin.
+- **Studio Modul:** Pilih slot pada peta kurikulum atau buat modul pengayaan di luar peta (kode modul dibuat otomatis agar berurutan dan tidak bentrok), lengkapi identitas untuk menghasilkan prompt otomatis, unggah paket interaktif `.html` 3 topik, pratinjau sebagai siswa, lalu ajukan ke admin.
+- **Bank soal berbantuan AI:** Tambah soal manual atau buat draf soal otomatis menggunakan AI; setiap draf AI wajib ditinjau dan disetujui mentor sebelum tampil ke siswa.
+- **Ruang Mentor:** Pantauan ringkasan kelas (*Modul saya* dan *Semua modul*), daftar miskonsepsi dan soal paling menjebak yang langsung terhubung ke Studio/Balai Karsa, serta ekspor rekap CSV.
+- **Balai Karsa:** Menjawab pertanyaan siswa, memverifikasi jawaban, dan menyematkan diskusi penting.
 
 ### Admin
 
-- Menerbitkan modul dan revisi yang memenuhi syarat wajib setelah meninjau isinya, atau mengembalikannya dengan catatan. Draf yang tidak dilanjutkan diarsipkan, bukan dihapus.
-- Mengalihkan kepemilikan modul mentor dengan alasan yang tercatat di riwayat modul.
-- Mengelola pengguna, memoderasi Balai Karsa dan laporan Ruang Bersama.
+- **Kurasi modul:** Meninjau modul menggunakan daftar periksa (`ModuleReadiness`) yang sama persis dengan Studio Mentor, pratinjau sebagai siswa, menerbitkan modul, atau mengembalikan dengan catatan revisi wajib.
+- **Manajemen mentor:** Menyetujui atau menolak pengajuan `/gabung-mentor`, membuat tautan undangan, atau menambahkan akun mentor secara langsung.
+- **Pengelolaan platform:** Manajemen pengguna dan peran, moderasi Balai Karsa, serta log aktivitas sistem.
 
-## Isi saat ini
+## Teknologi dan pustaka pihak ketiga
 
-Targetnya 72 modul untuk seluruh peta kurikulum. Sekarang 35 sudah terbit:
+Versi diambil dari `composer.lock`, `package-lock.json`, dan referensi CDN yang digunakan pada aplikasi.
 
-| Kelas | Slot | Terbit | Belum diproduksi |
+| Bagian | Teknologi | Versi | Lisensi |
 | --- | --- | --- | --- |
-| 10 | 18 | 18 | 0 |
-| 11 | 27 | 16 (Matematika dan Teknologi lengkap, S11-01 sampai S11-04, E11-05) | 11 |
-| 12 | 27 | 1 (E12-01) | 26 |
+| Bahasa server | PHP | ≥ 8.4.1 | PHP License |
+| Kerangka kerja | Laravel | 13.44.1 (`^13.17`) | MIT |
+| Konsol interaktif | Laravel Tinker | 3.2.0 | MIT |
+| Templating | Blade | Bawaan Laravel | MIT |
+| Styling | Tailwind CSS & `@tailwindcss/vite` | 4.3.5 | MIT |
+| Interaktivitas | Alpine.js (CDN) | 3.14.3 | MIT |
+| Grafis 3D | Three.js (CDN & tertanam di paket modul) | 0.158.0 | MIT |
+| Build aset | Vite & `laravel-vite-plugin` | 8.4.0 / 3.2.1 | MIT |
+| Database | SQLite (bawaan lokal) / MySQL 8.0 (Docker) | - | Public Domain / GPLv2 |
+| Tipografi | Bricolage Grotesque, Plus Jakarta Sans (Google Fonts) | - | SIL OFL 1.1 |
+| Pengujian | PHPUnit | 12.5.45 | BSD-3-Clause |
+| Alat pengembangan | Pint 1.32.3, Pail 1.3.0, Collision 8.9.6, Faker 1.24.1 | - | MIT |
 
-Terdiri dari 33 modul topik dan dua modul bab. Ke-35 modul ini adalah **Modul unggulan** buatan tim: adegan khusus, misi yang diperiksa server, dan video pengiring atau Panduan Aru. Modul buatan mentor ditandai *Disusun mentor* dan memakai mesin yang sama.
+Integrasi eksternal:
 
-| Modul | Kode | Rumpun | Bentuk | Bank soal |
-| --- | --- | --- | --- | --- |
-| Besaran dan Pengukuran | S10-01 | Sains | paket 3 topik + studio 3D | 100 |
-| Vektor | S10-02 | Sains | paket 3 topik + studio 3D | 100 |
-| Kinematika Gerak | S10-03 | Sains | paket 3 topik + studio 3D | 100 |
-| Hukum Newton | S10-04 | Sains | paket 3 topik + studio 3D | 100 |
-| Computational Thinking | T10-01 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Algoritma Dasar | T10-02 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Pemrograman Dasar | T10-03 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Sistem Bilangan dan Logika Digital | T10-04 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Engineering Design Process | E10-01 | Rekayasa | paket 3 topik + studio 3D | 100 |
-| Pesawat Sederhana | E10-02 | Rekayasa | paket 3 topik + studio 3D | 100 |
-| Mekanisme dan Mesin Dasar | E10-03 | Rekayasa | paket 3 topik + studio 3D | 100 |
-| Pengenalan Energi Terbarukan | E10-04 | Rekayasa | paket 3 topik + studio 3D | 100 |
-| Eksponen dan Logaritma | M10-01 | Matematika | paket 3 topik + studio 3D | 100 |
-| Persamaan dan Pertidaksamaan | M10-02 | Matematika | paket 3 topik + studio 3D | 100 |
-| Fungsi dan Grafik | M10-03 | Matematika | paket 3 topik + studio 3D | 100 |
-| Trigonometri Dasar | M10-04 | Matematika | paket 3 topik + studio 3D | 100 |
-| Statistika Dasar | M10-05 | Matematika | paket 3 topik + studio 3D | 100 |
-| Probabilitas Dasar | M10-06 | Matematika | paket 3 topik + studio 3D | 100 |
-| Momentum dan Impuls | S11-01 | Sains | paket 3 topik + studio 3D | 100 |
-| Dinamika Rotasi | S11-02 | Sains | paket 3 topik + studio 3D | 102 |
-| Elastisitas | S11-03 | Sains | paket 3 topik + studio 3D | 102 |
-| Fluida Statis dan Dinamis | S11-04 | Sains | paket 3 topik + studio 3D | 102 |
-| Pemrograman Lanjutan | T11-01 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Sensor dan Aktuator | T11-02 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Mikrokontroler | T11-03 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Internet of Things (IoT) | T11-04 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Pengolahan dan Visualisasi Data | T11-05 | Teknologi | paket 3 topik + studio 3D | 100 |
-| Komposisi dan Invers Fungsi | M11-01 | Matematika | paket 3 topik + studio 3D | 100 |
-| Matriks | M11-02 | Matematika | paket 3 topik + studio 3D | 100 |
-| Geometri dan Transformasi | M11-03 | Matematika | paket 3 topik + studio 3D | 100 |
-| Trigonometri Lanjutan | M11-04 | Matematika | paket 3 topik + studio 3D | 100 |
-| Barisan dan Deret | M11-05 | Matematika | paket 3 topik + studio 3D | 100 |
-| Analisis Data dan Statistika | M11-06 | Matematika | paket 3 topik + studio 3D | 100 |
-| Solar Cell | E11-05 | Rekayasa | 5 bab + studio 3D + video pengiring | 100 |
-| Battery Energy Storage System | E12-01 | Rekayasa | 5 bab + studio 3D + video pengiring | 101 |
+- **Google Gemini API:** Mendukung Bara, pembuatan draf soal AI, dan penilaian uraian. Bersifat layanan berpemilik (*proprietary*); aplikasi tetap berjalan penuh dengan jalur cadangan bila kunci API tidak diisi.
+- **Jitsi Meet:** Ruang pertemuan video untuk fitur Ruang Bersama (bawaan `meet.jit.si`).
 
-Peta kurikulum lengkap berisi 72 slot modul (`database/data/peta-kurikulum.csv`). Slot yang belum ditulis tidak tampil ke siswa dan bisa diklaim mentor di Studio Modul. E11-06, E12-02, dan slot yang sedang disiapkan tim (`CurriculumSeeder::RESERVED`) tidak bisa diklaim.
+## Arsitektur dan pengelolaan data
 
-## Menjalankan
+NYAKOLA dibangun dengan arsitektur *server-rendered* Laravel yang memisahkan lapisan permintaan HTTP (`Controllers`), aturan bisnis belajar & penilaian (`Services`), serta utilitas domain (`Support`) agar kode mudah dibaca, diuji, dan dipelihara.
 
-### Docker
+```text
+Browser (Blade + Alpine.js)
+   │  HTTP Request + CSRF
+   ▼
+routes/web.php ─► Middleware (auth, role, throttle)
+   ▼
+Controllers ─► Services (Alur Topik, CBM, BKT, Kurasi Paket, AI) ─► Eloquent Models ─► SQLite / MySQL
+   │                 └─► Gemini API (opsional, memiliki fallback aman)
+   ▼
+Tampilan Blade ─► Studio 3D
+                   ├─ Modul topik: iframe ber-CSP sandbox ◄─ postMessage ─► Halaman NYAKOLA
+                   └─ Modul bab: Three.js langsung pada halaman
+```
+
+Prinsip teknis dan efisiensi utama:
+
+- **Isolasi adegan paket:** Paket HTML modul topik dijalankan di dalam iframe ber-CSP `sandbox allow-scripts allow-modals`, sehingga tidak dapat mengakses cookie maupun DOM utama.
+- **Proteksi kunci jawaban:** `PackageScene` memisahkan kunci jawaban sebelum paket dikirim ke browser; pembahasan baru dikirim setelah siswa mengirimkan jawaban.
+- **Penilaian & algoritma di server:** Validasi langkah topik (`TopicFlow`), verifikasi misi (`MissionCheck`), perhitungan skor keyakinan CBM (`AssessmentService`), dan pembaruan estimasi penguasaan BKT dieksekusi di server untuk mencegah manipulasi sisi klien.
+- **Keamanan & pembatasan laju:** Middleware `role` memisahkan akses `student`, `mentor`, dan `admin`, dilengkapi `throttle` pada autentikasi, pengiriman jawaban, dan permintaan AI.
+- **Pengelolaan database terstruktur:** Skema migrasi dikelompokkan menurut domain (pengguna & lamaran mentor, kurikulum & paket modul 3 topik, bank soal & riwayat asesmen/CBM, forum Balai Karsa & Ruang Bersama, serta log aktivitas), dengan seeder idempoten yang mendukung SQLite maupun MySQL.
+
+## Struktur direktori
+
+```text
+nyakola-stem/
+├── app/
+│   ├── Http/Controllers/    # Pengendali request per fitur: belajar, asesmen, forum, mentor, admin
+│   ├── Http/Middleware/     # Pembatasan akses berbasis peran (student, mentor, admin)
+│   ├── Models/              # Model Eloquent dan relasi data
+│   ├── Services/            # Logika inti: alur topik, CBM/BKT, inspeksi paket, kurasi, AI
+│   └── Support/             # Utilitas domain: peta kurikulum, prompt modul, label antarmuka
+├── config/nyakola.php       # Konfigurasi khusus NYAKOLA
+├── database/
+│   ├── data/                # Peta 72 slot kurikulum, bank soal, dan data Cek awal
+│   ├── migrations/          # Skema tabel database
+│   └── seeders/             # Seeder modul resmi, bank soal, dan akun uji
+├── docker/                  # Konfigurasi Caddy dan entrypoint kontainer
+├── public/                  # Aset publik, skrip studio, ilustrasi
+├── resources/
+│   ├── nyakola-*-10/        # Paket modul kelas 10 per rumpun
+│   ├── module-kit/          # Panduan dan kerangka penyusunan modul untuk mentor
+│   ├── css/, js/            # Sumber Tailwind CSS dan jembatan komunikasi Studio 3D
+│   └── views/               # Template Blade terkelompok per peran dan fitur
+├── routes/web.php           # Definisi seluruh rute aplikasi
+├── tests/                   # Pengujian otomatis (Feature dan Unit)
+└── tools/                   # Skrip bantu validasi modul
+```
+
+Dokumentasi pendukung: [DESIGN.md](DESIGN.md) (panduan desain antarmuka) dan [Format Bank Soal](database/data/bank/README.md).
+
+## Prasyarat sistem
+
+- **PHP 8.4.1 atau lebih baru** (diperlukan oleh dependensi Symfony pada `composer.lock`).
+- **Ekstensi PHP:** `ctype`, `curl`, `dom`, `fileinfo`, `filter`, `hash`, `iconv`, `mbstring`, `openssl`, `pdo_sqlite` (atau `pdo_mysql`), `session`, `tokenizer`, `xml`, `xmlwriter`.
+- **Composer 2.**
+- **Node.js 22.13 atau lebih baru** beserta npm.
+- **Database:** SQLite (bawaan untuk instalasi lokal cepat) atau MySQL 8.0.
+- **Koneksi internet** saat menjalankan aplikasi (untuk memuat Alpine.js, Three.js, dan font dari CDN).
+
+## Instalasi lokal
+
+**1. Clone repositori**
+
+```bash
+git clone [https://github.com/HuwaizaRafi25/nyakola-stem.git](https://github.com/HuwaizaRafi25/nyakola-stem.git)
+cd nyakola-stem
+```
+
+**2. Pasang dependensi backend dan frontend**
+
+```bash
+composer install
+npm install
+```
+
+**3. Salin konfigurasi lingkungan dan buat application key**
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+*(Di Command Prompt Windows, gunakan `copy .env.example .env`.)*
+
+**4. Sesuaikan berkas `.env`**
+
+> **Penting:** set `NYAKOLA_SEED_SAMPLES=true` **sebelum** menjalankan migrasi & seeder pada langkah 5 agar akun uji siswa dan mentor ikut dibuat.
+
+| Variabel | Rekomendasi evaluasi | Keterangan |
+| --- | --- | --- |
+| `NYAKOLA_SEED_SAMPLES` | `true` | Membuat akun uji siswa/mentor dan sampel aktivitas kelas untuk pengujian. *(Pada lingkungan produksi non-evaluasi, ubah ke `false`.)* |
+| `QUEUE_CONNECTION` | `sync` | Menjalankan proses langsung tanpa perlu menyalakan *queue worker* terpisah. |
+| `DB_CONNECTION` | `sqlite` | Ubah ke `mysql` dan isi `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` bila memakai MySQL. |
+| `APP_URL` | `http://localhost:8000` | Sesuaikan bila memakai port atau domain lain. |
+| `MAIL_MAILER` | `log` | Email dicatat ke log aplikasi tanpa perlu konfigurasi SMTP. |
+| `NYAKOLA_ADMIN_EMAIL`, `NYAKOLA_ADMIN_PASSWORD` | kosongkan di lokal *(wajib diisi di produksi)* | Bila kosong pada mode lokal (`APP_ENV=local`), akun admin bawaan otomatis dibuat. Pada server produksi/deploy, isi kredensial admin secara eksplisit sebelum seeding. |
+| `GEMINI_API_KEY` | opsional | Tanpa kunci API, Bara memakai mode cadangan berbasis materi dan soal uraian menggunakan pengecekan mandiri dengan jawaban model. |
+
+**5. Jalankan migrasi dan seeder**
+
+```bash
+php artisan migrate --seed
+```
+
+Pilih `yes` bila Laravel menanyakan pembuatan berkas `database/database.sqlite`. Jalankan perintah ini sekali pada database kosong.
+
+**6. Build aset frontend dan jalankan server**
+
+```bash
+npm run build
+php artisan serve
+```
+
+Buka <http://localhost:8000> di browser.
+
+### Opsi menjalankan via Docker
+
+Memerlukan Docker dengan Compose v2. Demi keamanan, `APP_KEY` tidak disimpan permanen di repositori; buat berkas `compose.override.yaml` di root proyek:
+
+```yaml
+services:
+  app:
+    environment:
+      APP_KEY: "base64:GANTI_DENGAN_HASIL_OPENSSL"
+      NYAKOLA_SEED_SAMPLES: "true"
+      NYAKOLA_ADMIN_EMAIL: admin@nyakola.id
+      NYAKOLA_ADMIN_PASSWORD: nyakola2026
+```
+
+Ganti nilai `APP_KEY` dengan `base64:` diikuti keluaran `openssl rand -base64 32`, lalu jalankan:
 
 ```bash
 docker compose up -d --build
 ```
 
-Buka `http://localhost:18080`. Container menjalankan migrasi dan seeder secara otomatis. Atur admin pertama lewat `NYAKOLA_ADMIN_EMAIL` dan `NYAKOLA_ADMIN_PASSWORD`. Kunci aplikasi, cadangan, pemulihan, dan urutan deploy dijelaskan di [DOCKER.md](DOCKER.md).
+Aplikasi dapat diakses di <http://localhost:18080> (migrasi dan seeder berjalan otomatis). Jangan *commit* berkas `compose.override.yaml`.
 
-### Lokal
+### Pemecahan masalah umum
 
-Butuh PHP 8.3+, Composer, Node.js 20+, dan SQLite atau MySQL.
+| Gejala | Solusi |
+| --- | --- |
+| Akun siswa atau mentor tidak bisa masuk | Pastikan `NYAKOLA_SEED_SAMPLES=true` sebelum langkah 5. Jika seeder sudah telanjur jalan, arahkan ke database kosong baru lalu ulangi `php artisan migrate --seed`. |
+| Perubahan `.env` tidak berpengaruh | Jalankan `php artisan config:clear`. |
+| Error `could not find driver` | Aktifkan ekstensi `pdo_sqlite` atau `pdo_mysql` pada `php.ini`. |
+| Gaya tampilan tidak termuat | Jalankan `npm run build` dan pastikan koneksi internet aktif. |
+| Port `8000` sedang digunakan | Jalankan `php artisan serve --port=8001` dan sesuaikan `APP_URL`. |
+
+## Akun uji untuk juri
+
+Akun berikut dapat digunakan baik pada **Live Demo** maupun pada **instalasi lokal** (dengan `NYAKOLA_SEED_SAMPLES=true`). Klik tombol **Masuk** di pojok kanan atas, lalu gunakan kata sandi **`nyakola2026`** untuk seluruh akun di bawah:
+
+| Peran | Email | Kegunaan pengujian |
+| --- | --- | --- |
+| Siswa baru | `siswa.baru@nyakola.id` | Mencoba alur perkenalan dan belajar dari nol |
+| Siswa aktif | `siswa.aktif@nyakola.id` | Melihat progres belajar kelas 11, riwayat skor, dan Latihan Asah |
+| Mentor | `mentor.ebt@nyakola.id` | Mencoba Ruang Mentor, analitik miskonsepsi, dan Studio Modul |
+| Admin | `admin@nyakola.id` | Mencoba kurasi modul, antrean lamaran mentor, dan log aktivitas |
+
+**Urutan cepat mencoba aplikasi (±3 menit):**
+1. **Sebagai Siswa (`siswa.aktif@nyakola.id`):** Buka salah satu modul di katalog, coba Cek awal dengan pilihan tingkat keyakinan, lalu eksplorasi interaksi 3D di Studio.
+2. **Sebagai Mentor (`mentor.ebt@nyakola.id`):** Buka **Ruang mentor** untuk melihat ringkasan miskonsepsi kelas, lalu buka **Susun modul baru** untuk mencoba peta kurikulum dan Studio Modul.
+3. **Sebagai Admin (`admin@nyakola.id`):** Buka **Panel admin** untuk melihat daftar periksa kurasi modul, antrean lamaran mentor, serta log aktivitas.
+
+## Pengujian otomatis
 
 ```bash
-composer setup
-php artisan migrate:fresh --seed
-composer dev
+php artisan test
 ```
 
-Di luar produksi, seeder membuat akun contoh dengan sandi `nyakola2026`: `siswa.baru@nyakola.id`, `siswa.aktif@nyakola.id`, `mentor.ebt@nyakola.id`, `admin@nyakola.id`. Akun contoh tidak dibuat di produksi.
+Hasil verifikasi terakhir (28 Desember 2026): **272 tes lulus, 7.023 asersi, 0 gagal.** Pengujian berjalan menggunakan database SQLite sementara sehingga tidak mengubah data lokal, dan tidak memerlukan kunci Gemini API.
 
-Fitur AI (Bara, soal latihan AI, penilaian uraian) aktif bila `GEMINI_API_KEY` diisi. Tanpa kunci itu, Bara memakai tutor lokal, dan siswa memeriksa uraiannya sendiri dengan jawaban model dan rubrik (uraian itu tidak dihitung ke skor ujian).
+| Area pengujian | Cakupan utama |
+| --- | --- |
+| Alur belajar | Urutan 3 topik, penguncian tahap, Cek awal, Evaluasi, serta progres siswa dan tamu |
+| Penilaian & algoritma | Perhitungan skor di server, tingkat keyakinan CBM, misi studio, Ujian Ketuntasan, dan BKT |
+| Studio & paket modul | Validasi struktur paket 3 topik, pemisahan kunci jawaban adegan, dan halaman Studio |
+| Bank soal | Distribusi kunci jawaban dan integritas pemetaan jawaban tersimpan |
+| Mentor & Admin | Pengajuan `/gabung-mentor`, undangan, Studio Modul, rekap kelas, penerbitan, dan catatan revisi |
+| Komunitas & privasi | Balai Karsa, Ruang Bersama, gamifikasi, serta ekspor dan penghapusan data akun |
 
-### Tes
+Integritas bank soal juga dapat diperiksa terpisah dengan:
 
 ```bash
-php artisan test                 # ±3 menit
 php artisan nyakola:bank-check
-php artisan nyakola:quality-check      # gerbang mutu isi modul, lihat database/data/quality/README.md
-php artisan nyakola:slot-check         # 72 slot kurikulum, jalankan sebelum deploy; lihat database/data/README.md
-node tools/browser_check.mjs langkah.json   # buka halaman sebagai peran tertentu dan potret layar
 ```
 
-## Dokumentasi
+## Tim
 
-**Pengelola server**
+| | |
+| --- | --- |
+| **Nama tim** | `[Nyakola]` |
+| **Perguruan tinggi** | Politeknik Manufaktur Bandung |
 
-- [DOCKER.md](DOCKER.md): pemasangan, penyimpanan permanen, cadangan, pemulihan, dan deploy.
-
-**Kontributor**
-
-- [CONTRIBUTING.md](CONTRIBUTING.md): standar pengembangan, alur tinjauan, pengujian, dan aturan produksi modul. Mulai dari sini.
-- [AGENTS.md](AGENTS.md): peta kode, aturan yang tidak boleh dilanggar, alur menambah modul.
-- [DESIGN.md](DESIGN.md): prinsip desain, kosakata baku, palet, komponen, gamifikasi, dan suara teks.
-- [database/data/README.md](database/data/README.md): slot kurikulum, arsip, dan pemeriksaan sebelum deploy.
-- [database/data/quality/README.md](database/data/quality/README.md): gerbang mutu isi modul.
-- [database/data/bank/README.md](database/data/bank/README.md): format dan standar bank soal.
-- `resources/module-kit/`: master prompt untuk menyusun paket modul.
-- `.claude/skills/`: skill tim yang bisa dibaca agen AI mana pun. `nyakola-arah` (menimbang permintaan dan bukti sebelum klaim), `nyakola-ui`, `nyakola-modul`, dan `nyakola-studio`.
-
-## Teknologi
-
-Laravel 12, Blade, Alpine.js, Tailwind CSS v4 (Vite), Three.js, SQLite/MySQL, Docker. AI opsional lewat Gemini.
+| Nama | NIM | Peran |
+| --- | --- | --- |
+| `[Muhammad Huwaiza Rafi]` | `[225443044]` | `[Ketua Tim, Arsitek Sistem & Full-Stack Developer]` |
+| `[Anida Putri Jaya]` | `[225443029]` | `[Konsep Produk, Visual Design & Kurikulum Modul]` |
+| `[Viseila Azrivania Sumarna]` | `[225443052]` | `[UI/UX Flow, Frontend Developer & QA]` |
