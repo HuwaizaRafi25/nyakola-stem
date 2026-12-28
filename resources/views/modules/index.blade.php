@@ -73,13 +73,13 @@
     {{-- Ajuan mentor (staf saja) --}}
     @if($isStaff && $pendingModules->isNotEmpty())
         <section class="space-y-4" aria-labelledby="pending-title">
-            <h2 id="pending-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">{{ $authUser->isAdmin() ? 'Menunggu kurasi' : 'Modul ajuanmu' }} <span class="text-sm font-semibold text-nyakola-forest/60">· {{ $pendingModules->count() }}</span></h2>
+            <h2 id="pending-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">{{ $authUser->isAdmin() ? 'Menunggu tinjauan' : 'Modul ajuanmu' }} <span class="text-sm font-semibold text-nyakola-forest/60">· {{ $pendingModules->count() }}</span></h2>
             <div class="grid md:grid-cols-2 gap-4">
                 @foreach($pendingModules as $pmod)
                     <article class="rounded-3xl bg-white border-2 border-nyakola-yellow/60 p-5 flex flex-col gap-3">
                         <div class="flex items-center justify-between gap-2 text-xs font-bold">
                             <span class="text-nyakola-fresh">{{ $pmod->code }} · {{ $pmod->placementLabel() }}</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-yellow/35 text-nyakola-forest">{{ $pmod->status === 'pending_review' ? 'Menunggu kurasi' : 'Draf' }}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-nyakola-yellow/35 text-nyakola-forest">{{ $pmod->status === 'pending_review' ? 'Menunggu tinjauan' : 'Draf' }}</span>
                         </div>
                         <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $pmod->title }}</h3>
                         <p class="text-xs text-nyakola-forest/65">Oleh {{ $pmod->author->name ?? 'Mentor' }}</p>

@@ -103,6 +103,7 @@ class ProfileController extends Controller
         'forum_replies' => 'jawaban_balai_karsa',
         'ai_chat_logs' => 'percakapan_bara',
         'study_session_participants' => 'ruang_bersama',
+        'mentor_applications' => 'lamaran_mentor',
     ];
 
     public function exportData(Request $request)
@@ -143,6 +144,9 @@ class ProfileController extends Controller
             // Log menyimpan nama dan email sebagai teks, jadi dihapus terpisah. Sisanya terhapus lewat kunci asing.
             DB::table('activity_logs')->where('user_id', $user->id)->delete();
             DB::table('email_logs')->where('user_id', $user->id)->delete();
+            // Lamaran mentor bisa dikirim sebelum punya akun, jadi dicocokkan lewat email.
+            DB::table('mentor_applications')->where('email', strtolower($user->email))->delete();
+            DB::table('mentor_invite_tokens')->where('email', $user->email)->delete();
             $user->delete();
         });
         NyakolaSystemService::logActivity(null, 'user.self_deleted', 'Satu akun menghapus dirinya sendiri lewat profil.');

@@ -4,10 +4,10 @@
 @component('auth.partials.shell', [
     'mascot' => 'bara-ready',
     'sideTitle' => 'Satu langkah lagi',
-    'sidePoints' => ['Setelah kata sandi diganti, kamu langsung masuk dan kembali ke dasbor.'],
+    'sidePoints' => [$invite ? 'Setelah kata sandi tersimpan, kamu langsung masuk ke Ruang mentor.' : 'Setelah kata sandi diganti, kamu langsung masuk dan kembali ke dasbor.'],
 ])
     <div class="space-y-2">
-        <h1 class="font-display font-extrabold text-3xl text-nyakola-forest leading-tight hc-ink">Buat kata sandi baru</h1>
+        <h1 class="font-display font-extrabold text-3xl text-nyakola-forest leading-tight hc-ink">{{ $invite ? 'Buat kata sandi pertamamu' : 'Buat kata sandi baru' }}</h1>
     </div>
 
     @if($errors->any())
@@ -17,6 +17,7 @@
     <form action="{{ route('password.update') }}" method="POST" class="space-y-5">
         @csrf
         <input type="hidden" name="token" value="{{ $token }}">
+        @if($invite)<input type="hidden" name="undangan" value="1">@endif
         <div class="space-y-1.5">
             <label for="email" class="block text-sm font-bold text-nyakola-forest hc-ink">Email</label>
             <input id="email" type="email" name="email" value="{{ old('email', $email) }}" autocomplete="email" required class="nyakola-input">

@@ -7,10 +7,8 @@
     $unreadIds = $unreadIds ?? [];
     $catLabel = fn ($c) => [
         'welcome' => 'Selamat datang', 'forum_reply' => 'Balai Karsa', 'mentor_reply' => 'Dari mentor',
-        'module_approval' => 'Kurasi modul', 'ruang_bersama' => 'Ruang Bersama', 'spaced_repetition_report' => 'Rapor belajar',
+        'module_approval' => 'Tinjauan modul', 'ruang_bersama' => 'Ruang Bersama', 'spaced_repetition_report' => 'Rapor belajar',
     ][$c] ?? 'Info';
-    $backUrl = $user->isAdmin() ? route('admin.dashboard') : ($user->isMentor() ? route('mentor.dashboard') : route('dashboard'));
-    $backLabel = $user->isAdmin() ? 'Kembali ke panel admin' : ($user->isMentor() ? 'Kembali ke ruang mentor' : 'Kembali ke dasbor');
 @endphp
 <div
     class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8"
@@ -27,25 +25,17 @@
         }
     }"
 >
-    {{-- Siswa kembali lewat menu Dasbor di navbar. --}}
-    @unless($user->isStudent())
-    <div class="flex flex-wrap items-center justify-between gap-3">
-        <a href="{{ $backUrl }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
-            <span>← {{ $backLabel }}</span>
+    {{-- Semua peran kembali lewat navbar. Admin punya saklar kotak surat pribadi dan sistem. --}}
+    @if($user->isAdmin())
+    <div class="flex items-center gap-2">
+        <a href="{{ route('emails.index') }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'pribadi' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
+            Kotak suratku
         </a>
-
-        @if($user->isAdmin())
-            <div class="flex items-center gap-2">
-                <a href="{{ route('emails.index') }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'pribadi' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
-                    Kotak suratku
-                </a>
-                <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'sistem' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
-                    Log email sistem
-                </a>
-            </div>
-        @endif
+        <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'sistem' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
+            Log email sistem
+        </a>
     </div>
-    @endunless
+    @endif
 
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-nyakola-forest/10 pb-8">
         <div class="flex items-center gap-4">

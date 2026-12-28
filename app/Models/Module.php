@@ -25,6 +25,7 @@ class Module extends Model
         'estimated_minutes',
         'order_index',
         'status',
+        'revision_note',
         'engine_type',
         'mystery_hook',
         'summary',
@@ -58,6 +59,20 @@ class Module extends Model
     {
         return $this->status === 'published'
             || ($user !== null && ($user->isAdmin() || ($user->isMentor() && $this->author_id === $user->id)));
+    }
+
+    /** Dikembalikan admin dengan catatan dan belum diajukan lagi. */
+    public function needsRevision(): bool
+    {
+        return $this->status === 'draft' && filled($this->revision_note);
+    }
+
+    /** Status modul untuk layar mentor. */
+    public function statusLabel(): string
+    {
+        return $this->needsRevision() ? 'Perlu revisi' : ([
+            'draft' => 'Draf', 'pending_review' => 'Menunggu tinjauan', 'published' => 'Terbit', 'coming_soon' => 'Rencana',
+        ][$this->status] ?? $this->status);
     }
 
     /** Penanda teknis internal untuk modul resmi tim NYAKOLA (dipakai seeder dan PackageImporter). Tidak ditampilkan ke siswa. */

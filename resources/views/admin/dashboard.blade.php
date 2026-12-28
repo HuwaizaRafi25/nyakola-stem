@@ -12,7 +12,7 @@
             </div>
             <div class="space-y-1">
                                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Panel admin</h1>
-                <p class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted">Kurasi modul, peran pengguna, moderasi Balai Karsa, dan log aktivitas.</p>
+                <p class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted">Tinjauan modul, lamaran mentor, peran pengguna, moderasi Balai Karsa, dan log aktivitas.</p>
             </div>
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -20,7 +20,7 @@
                 Kotak surat ({{ $health['emails_count'] }})
             </a>
             <a href="{{ route('mentor.dashboard') }}" class="px-5 py-2.5 rounded-full nyakola-btn-secondary text-xs">
-                Studio Modul
+                Ruang mentor
             </a>
         </div>
     </header>
@@ -38,8 +38,9 @@
             <nav class="nyakola-surface rounded-3xl p-3 flex lg:flex-col gap-1.5 overflow-x-auto" aria-label="Menu admin">
                 @php
                     $navItems = [
-                        'ringkasan' => 'Ringkasan & kurasi',
+                        'ringkasan' => 'Ringkasan & tinjauan',
                         'modul' => 'Semua modul',
+                        'mentor' => 'Lamaran Mentor',
                         'pengguna' => 'Pengguna & peran',
                         'forum' => 'Moderasi Balai Karsa',
                         'aktivitas' => 'Log aktivitas',
@@ -51,10 +52,9 @@
                         class="px-4 py-3 rounded-2xl text-xs font-bold whitespace-nowrap flex items-center justify-between gap-2 transition {{ $activeTab === $key ? 'bg-nyakola-forest text-nyakola-yellow shadow-sm' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}"
                     >
                         <span>{{ $label }}</span>
-                        @if($key === 'ringkasan' && ($health['pending_count'] + ($health['pending_mentors_count'] ?? 0)) > 0)
-                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $health['pending_count'] + ($health['pending_mentors_count'] ?? 0) }}</span>
-                        @elseif($key === 'pengguna' && ($health['pending_mentors_count'] ?? 0) > 0)
-                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $health['pending_mentors_count'] }}</span>
+                        @php $navBadge = ['ringkasan' => $health['pending_count'], 'mentor' => $health['pending_mentors_count']][$key] ?? 0; @endphp
+                        @if($navBadge > 0)
+                            <span class="px-2 py-0.5 rounded-full bg-nyakola-yellow text-nyakola-forest text-[10px] font-extrabold">{{ $navBadge }}</span>
                         @endif
                     </a>
                 @endforeach
@@ -67,7 +67,7 @@
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
                         <span class="text-[11px] font-bold uppercase text-nyakola-fresh">Modul terbit</span>
                         <p class="font-display font-extrabold text-2xl text-nyakola-forest hc-ink">{{ $health['modules_published'] }} / {{ $modules->count() }}</p>
-                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">{{ $health['pending_count'] }} menunggu kurasi</span>
+                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">{{ $health['pending_count'] }} menunggu tinjauan</span>
                     </div>
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
                         <span class="text-[11px] font-bold uppercase text-nyakola-fresh">Pengguna</span>
@@ -82,17 +82,21 @@
                     <div class="nyakola-surface rounded-3xl p-5 space-y-1">
                         <span class="text-[11px] font-bold uppercase text-nyakola-fresh">Layanan AI</span>
                         <p class="font-display font-extrabold text-sm text-nyakola-forest mt-1 hc-ink">{{ $health['gemini_ready'] ? 'Gemini (' . $health['gemini_model'] . ')' : 'Tanpa AI (bantuan bawaan)' }}</p>
-                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">Status: {{ $health['gemini_status'] }} • PHP {{ $health['php_version'] }}</span>
+                        <span class="text-[11px] text-nyakola-forest/65 hc-muted">Status: {{ \App\Support\StaffLabel::aiStatus($health['gemini_status']) }} • PHP {{ $health['php_version'] }}</span>
                     </div>
                 </div>
 
                 <div class="nyakola-surface-mint rounded-[2rem] p-7 sm:p-8 space-y-5">
                     <div>
-                                                <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Kiriman mentor yang menunggu kurasi</h2>
+                                                <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Kiriman mentor yang menunggu tinjauan</h2>
                     </div>
 
                     @forelse($pendingModules as $pm)
-                        <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hc-panel">
+                        @php
+                            $pmReady = $pendingChecks[$pm->id]['ready'];
+                            $pmRequired = collect($pendingChecks[$pm->id]['checks'])->where('required', true);
+                        @endphp
+                        <div class="p-5 rounded-2xl bg-nyakola-paper border border-nyakola-forest/15 space-y-4 hc-panel" data-kiriman="{{ $pm->code }}">
                             <div class="space-y-1">
                                 <div class="flex flex-wrap items-center gap-2 text-xs">
                                     <span class="font-bold text-nyakola-fresh">{{ $pm->code }}</span>
@@ -100,19 +104,39 @@
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $pm->title }}</h3>
                                 <p class="text-xs text-nyakola-forest/75 hc-muted">{{ $pm->summary }}</p>
-                                @if(! empty($pendingGaps[$pm->id]))
-                                    <p class="text-xs text-nyakola-forest hc-ink"><span class="font-bold text-nyakola-coral">Belum bisa terbit.</span> Kurang: {{ implode('; ', $pendingGaps[$pm->id]) }}.</p>
-                                @endif
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <a href="{{ route('learn.overview', $pm->slug) }}" class="inline-flex items-center min-h-11 px-4 rounded-full bg-nyakola-mint text-nyakola-forest text-sm font-bold">Pratinjau</a>
+                            <div class="rounded-2xl bg-nyakola-cream/70 p-4 space-y-2 hc-panel">
+                                <p class="text-xs font-bold text-nyakola-forest hc-ink">Syarat wajib · {{ $pmRequired->where('ok', true)->count() }}/{{ $pmRequired->count() }} terpenuhi{{ $pmReady ? '' : '. Belum bisa terbit.' }}</p>
+                                <ul class="grid sm:grid-cols-2 gap-x-5 gap-y-2">
+                                    @foreach($pmRequired as $c)
+                                        <li class="flex gap-2 text-xs" data-check="{{ $c['key'] }}" data-state="{{ $c['ok'] ? 'ok' : 'failed' }}">
+                                            <span class="shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold text-white {{ $c['ok'] ? 'bg-nyakola-fresh' : 'bg-nyakola-coral' }}" aria-hidden="true">{{ $c['ok'] ? '✓' : '!' }}</span>
+                                            <span class="min-w-0"><span class="font-semibold text-nyakola-forest hc-ink">{{ $c['label'] }}</span><span class="sr-only">{{ $c['ok'] ? ' (terpenuhi)' : ' (belum terpenuhi)' }}</span>
+                                                <span class="block text-nyakola-forest/70 hc-muted">{{ $c['detail'] }}</span></span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="{{ route('learn.overview', $pm->slug) }}" class="inline-flex items-center min-h-11 px-4 rounded-full bg-nyakola-mint text-nyakola-forest text-sm font-bold">Pratinjau sebagai siswa</a>
                                 <a href="{{ $pm->manageUrl() }}" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-sm font-semibold hover:bg-nyakola-mint transition hc-ink">Periksa di Studio</a>
-                                @if(empty($pendingGaps[$pm->id]))
+                                @if($pmReady)
                                     <form action="{{ route('admin.modules.approve', $pm->id) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">Terbitkan</button>
                                     </form>
                                 @endif
+                                <details class="basis-full" @if($errors->has('revision_note') && old('module_id') == $pm->id) open @endif>
+                                    <summary class="cursor-pointer inline-flex items-center min-h-11 text-sm font-bold text-nyakola-forest underline underline-offset-4 hc-ink">Kembalikan untuk revisi</summary>
+                                    <form method="POST" action="{{ route('admin.modules.return', $pm) }}" class="space-y-2 max-w-xl">
+                                        @csrf
+                                        <input type="hidden" name="module_id" value="{{ $pm->id }}">
+                                        <label class="block space-y-1"><span class="text-sm font-bold text-nyakola-forest hc-ink">Catatan revisi <x-field-mark /></span> <span class="block text-xs text-nyakola-forest/75 hc-muted">Mentor membaca catatan ini di Studio Modul. Sebutkan bagian yang perlu diperbaiki.</span>
+                                            <textarea name="revision_note" rows="3" required minlength="5" maxlength="1000" class="nyakola-input">{{ old('module_id') == $pm->id ? old('revision_note') : '' }}</textarea></label>
+                                        @if($errors->has('revision_note') && old('module_id') == $pm->id)<p class="text-xs font-semibold text-nyakola-forest hc-ink" role="alert">{{ $errors->first('revision_note') }}</p>@endif
+                                        <button class="min-h-11 px-5 rounded-full border border-nyakola-forest/25 text-sm font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">Kirim catatan revisi</button>
+                                    </form>
+                                </details>
                             </div>
                         </div>
                     @empty
@@ -120,41 +144,24 @@
                     @endforelse
                 </div>
 
-                @if(isset($pendingMentors) && $pendingMentors->isNotEmpty())
-                    <div class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-5 border-2 border-nyakola-yellow/60">
-                        <div>
-                                                        <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Pengajuan akun mentor ({{ $pendingMentors->count() }})</h2>
-                        </div>
-                        <div class="space-y-3">
-                            @foreach($pendingMentors as $pmUser)
-                                <div class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
-                                    <div>
-                                        <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $pmUser->name }}</span>
-                                        <span class="text-xs text-nyakola-forest/70 hc-muted">{{ $pmUser->email }} • {{ $pmUser->institution }}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2 shrink-0">
-                                        <form action="{{ route('admin.users.approve-mentor', $pmUser->id) }}" method="POST">
-                                            @csrf
-                                            <button type="submit" class="inline-flex items-center min-h-11 px-4 rounded-full nyakola-btn-secondary text-sm">Setujui sebagai mentor</button>
-                                        </form>
-                                        <form action="{{ route('admin.users.reject-mentor', $pmUser->id) }}" method="POST">
-                                            @csrf
-                                            <button type="submit" class="px-3.5 py-2 rounded-full bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-xs font-bold transition">Tolak</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
+                @if($health['pending_mentors_count'] > 0)
+                    <a href="{{ route('admin.dashboard', ['tab' => 'mentor']) }}" class="nyakola-surface rounded-[2rem] p-6 flex flex-wrap items-center justify-between gap-3 hover:bg-nyakola-mint transition hc-panel">
+                        <span class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $health['pending_mentors_count'] }} lamaran mentor menunggu tinjauan</span>
+                        <span class="text-sm font-bold text-nyakola-fresh hc-ink">Tinjau lamaran →</span>
+                    </a>
                 @endif
+            @endif
+
+            @if($activeTab === 'mentor')
+                @include('admin.partials.mentor-tab')
             @endif
 
             @if($activeTab === 'modul')
                 @php
-                    // Satu daftar per status. Terbit hanya lewat kurasi (ModuleReadiness), bukan dari sini.
+                    // Satu daftar per status. Terbit hanya lewat tinjauan (ModuleReadiness), bukan dari sini.
                     $groups = [
                         'published' => ['Terbit', 'Tampil di katalog untuk siswa.'],
-                        'pending_review' => ['Menunggu kurasi', 'Diajukan mentor. Periksa lalu terbitkan di tab Ringkasan & kurasi.'],
+                        'pending_review' => ['Menunggu tinjauan', 'Diajukan mentor. Periksa lalu terbitkan di tab Ringkasan & tinjauan.'],
                         'draft' => ['Draf', 'Sedang disusun mentor di Studio Modul.'],
                         'coming_soon' => ['Slot kosong', 'Slot kurikulum yang belum diambil mentor. Tidak tampil sebagai modul di katalog.'],
                     ];
@@ -218,28 +225,9 @@
             @endif
 
             @if($activeTab === 'pengguna')
-                @if(isset($pendingMentors) && $pendingMentors->isNotEmpty())
-                    <div class="nyakola-surface rounded-[2rem] p-7 space-y-4 border-2 border-nyakola-yellow/60">
-                        <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Antrean verifikasi mentor ({{ $pendingMentors->count() }})</h2>
-                        <div class="space-y-2.5">
-                            @foreach($pendingMentors as $pmUser)
-                                <div class="p-4 rounded-2xl bg-nyakola-cream/75 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
-                                    <div>
-                                        <span class="font-bold text-sm text-nyakola-forest block hc-ink">{{ $pmUser->name }}</span>
-                                        <span class="text-xs text-nyakola-forest/70 hc-muted">{{ $pmUser->email }} • {{ $pmUser->institution }}</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <form action="{{ route('admin.users.approve-mentor', $pmUser->id) }}" method="POST">@csrf<button type="submit" class="px-4 py-1.5 rounded-full nyakola-btn-primary text-xs">Setujui</button></form>
-                                        <form action="{{ route('admin.users.reject-mentor', $pmUser->id) }}" method="POST">@csrf<button type="submit" class="px-3.5 py-1.5 rounded-full bg-[#FCE6E2] text-nyakola-forest text-xs font-bold">Tolak</button></form>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
                 <div class="nyakola-surface-mint rounded-[2rem] p-7 space-y-4">
                     <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Tambah pengguna</h2>
+                    <p class="text-sm text-nyakola-forest/75 hc-muted">Untuk akun siswa dan admin. Mentor ditambahkan di <a href="{{ route('admin.dashboard', ['tab' => 'mentor']) }}" class="font-bold underline underline-offset-4">Lamaran Mentor</a>.</p>
                     <form action="{{ route('admin.users.store') }}" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
                         @csrf
                         <input type="text" name="name" value="{{ old('name') }}" required placeholder="Nama Lengkap" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
@@ -247,7 +235,6 @@
                         <input type="text" name="institution" value="{{ old('institution', 'Polman Bandung') }}" required class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                         <select name="role" class="px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
                             <option value="student" {{ old('role') === 'student' ? 'selected' : '' }}>Pelajar</option>
-                            <option value="mentor" {{ old('role') === 'mentor' ? 'selected' : '' }}>Mentor</option>
                             <option value="admin" {{ old('role') === 'admin' ? 'selected' : '' }}>Admin</option>
                         </select>
                         <div class="flex gap-2">
@@ -366,10 +353,10 @@
                                         <td class="py-3 pr-4 whitespace-nowrap text-nyakola-forest/65 hc-muted">{{ $log->created_at->translatedFormat('d M H:i') }}</td>
                                         <td class="py-3 px-3 whitespace-nowrap">
                                             <strong class="text-nyakola-forest block hc-ink">{{ $log->actor_name }}</strong>
-                                            <span class="text-[10px] uppercase font-bold text-nyakola-fresh">{{ $log->actor_role }}</span>
+                                            <span class="text-[10px] uppercase font-bold text-nyakola-fresh">{{ \App\Support\StaffLabel::role($log->actor_role) }}</span>
                                         </td>
-                                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-nyakola-mint font-mono text-[11px] font-bold text-nyakola-forest">{{ $log->action }}</span></td>
-                                        <td class="py-3 pl-3 text-nyakola-forest/85 leading-relaxed hc-ink">{{ $log->description }}</td>
+                                        <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-nyakola-mint text-[11px] font-bold text-nyakola-forest">{{ \App\Support\StaffLabel::action($log->action) }}</span></td>
+                                        <td class="py-3 pl-3 text-nyakola-forest/85 leading-relaxed hc-ink">{{ \App\Support\StaffLabel::logText($log->description) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -9,8 +9,8 @@ Paket HTML adalah bahan, bukan halaman yang dilihat siswa. Platform membaca data
 
 ## Sumber aturan
 
-- Paket HTML: `resources/module-kit/MASTER_PROMPT_NYAKOLA.txt`, bagian **STANDAR PLATFORM NYAKOLA** dan **BERKAS PENDAMPING WAJIB**. Kedua bagian itu mengalahkan bagian di atasnya.
-- Bank soal: `database/data/bank/README.md`.
+- Paket HTML: `resources/module-kit/MASTER_PROMPT_NYAKOLA.txt`, bagian **STANDAR PLATFORM NYAKOLA** dan **BERKAS PENDAMPING**. Kedua bagian itu mengalahkan bagian di atasnya. Berkas ini dibaca guru dan disalin ke chat AI, jadi perintah terminal dan path repo ditulis di sini, bukan di sana.
+- Bank soal: `database/data/bank/README.md` (versi untuk mentor: `resources/module-kit/FORMAT_BANK_SOAL.txt`; ubah keduanya bersamaan).
 - Acuan jadi: `resources/nyakola-sains-10/hukum-newton.html`, `resources/nyakola-sains-10/extra/hukum-newton.json`, `resources/nyakola-sains-10/studio/hukum-newton.json`, `database/data/bank/S10-04.json`.
 - Adegan, label, video pengiring, dan Panduan Aru: skill `nyakola-studio`.
 

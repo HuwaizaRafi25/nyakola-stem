@@ -1,6 +1,13 @@
 @extends('layouts.app')
 @php
     $title ??= 'Ruang mentor · NYAKOLA';
+    $draftCount = $myModules->where('status', 'draft')->count();
+    $statusLine = implode(' · ', array_filter([
+        $user->institution,
+        $draftCount ? $draftCount.' draf modul' : null,
+        $threadsToCheckCount ? $threadsToCheckCount.' pertanyaan menunggu di Balai Karsa' : 'Tidak ada pertanyaan yang menunggu',
+    ]));
+    $hasPublished = $myModules->contains('status', 'published');
 @endphp
 
 @section('content')
@@ -16,15 +23,12 @@
                     Halo, {{ $user->name }}
                 </h1>
                 <p class="text-xs sm:text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
-                    {{ $user->institution }} • Susun modul, lihat bagian mana yang paling sering membuat siswa keliru, dan bantu mereka di Balai Karsa.
+                    {{ $statusLine }}
                 </p>
             </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <a href="{{ route('mentor.export-cbm') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
-                Unduh rekap jawaban (.csv)
-            </a>
             <a href="{{ route('forum.index') }}" class="px-5 py-3 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">
                 Jawab di Balai Karsa
             </a>
@@ -34,26 +38,45 @@
         </div>
     </header>
 
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-fresh">Benar dan yakin</span>
-            <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['mastery'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Jawaban benar dengan "Sangat yakin"</span>
+    @php
+        $quadrants = $insights['quadrants'];
+        $cards = [
+            ['Benar dan yakin', $quadrants['mastery'], 'Benar dengan "Sangat yakin"', 'text-nyakola-fresh', false],
+            ['Benar tapi ragu', $quadrants['lucky_guess'], 'Perlu latihan agar yakin', 'text-nyakola-forest', false],
+            ['Salah dan ragu', $quadrants['knowledge_gap'], 'Sadar belum tahu, wajar dipelajari', 'text-nyakola-sky', false],
+            ['Yakin tapi keliru', $quadrants['critical_misconception'], 'Bahas lebih dulu di kelas', 'text-nyakola-yellow', true],
+        ];
+    @endphp
+    <section id="ringkasan-jawaban" class="scroll-mt-24 space-y-4" aria-labelledby="ringkasan-title">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="space-y-3">
+                <div>
+                    <h2 id="ringkasan-title" class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Ringkasan jawaban siswa</h2>
+                    <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">{{ number_format($insights['answers'], 0, ',', '.') }} jawaban · {{ \App\Services\ClassInsights::SOURCE_NOTE }}</p>
+                </div>
+                <nav class="inline-flex gap-1 p-1 rounded-full bg-nyakola-forest/5 hc-panel" aria-label="Cakupan ringkasan">
+                    @foreach(['saya' => 'Modul saya', 'semua' => 'Semua modul'] as $scopeKey => $scopeLabel)
+                        <a href="{{ route('mentor.dashboard', ['cakupan' => $scopeKey]) }}#ringkasan-jawaban" @if($scope === $scopeKey) aria-current="true" @endif
+                            class="inline-flex items-center min-h-11 px-5 rounded-full text-sm font-bold transition {{ $scope === $scopeKey ? 'bg-nyakola-forest text-nyakola-cream' : 'text-nyakola-forest hover:bg-nyakola-mint hc-ink' }}">{{ $scopeLabel }}</a>
+                    @endforeach
+                </nav>
+            </div>
+            <div class="space-y-1 lg:text-right">
+                <a href="{{ route('mentor.export-cbm', ['cakupan' => $scope]) }}" @unless($user->isAdmin()) aria-describedby="privasi-rekap" @endunless class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-surface text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">Unduh rekap jawaban (.csv)</a>
+                @unless($user->isAdmin())<p id="privasi-rekap" class="text-[11px] text-nyakola-forest/65 hc-muted">Nama siswa hanya tampil untuk modul yang kamu susun.</p>@endunless
+            </div>
         </div>
-        <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-forest">Benar tapi ragu</span>
-            <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['lucky_guess'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Perlu latihan agar yakin</span>
-        </div>
-        <div class="nyakola-surface rounded-3xl p-6 space-y-1">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-sky">Salah dan ragu</span>
-            <p class="font-display font-extrabold text-3xl text-nyakola-forest hc-ink">{{ $quadrants['knowledge_gap'] }}</p>
-            <span class="text-xs text-nyakola-forest/65 hc-muted">Sadar belum tahu, wajar dipelajari</span>
-        </div>
-        <div class="rounded-3xl bg-nyakola-forest text-nyakola-cream p-6 space-y-1 shadow-md">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-nyakola-yellow">Yakin tapi keliru</span>
-            <p class="font-display font-extrabold text-3xl text-white">{{ $quadrants['critical_misconception'] }}</p>
-            <span class="text-xs text-nyakola-mint/80">Prioritas dibahas: salah dengan "Sangat yakin"</span>
+        @unless($hasPublished)
+            <p class="text-xs text-nyakola-forest/70 hc-muted">{{ $scope === 'semua' ? 'Belum ada modul terbit milikmu, jadi ringkasan ini menampilkan semua modul.' : 'Belum ada modul terbit milikmu. Angkanya terisi setelah modulmu terbit dan dikerjakan siswa.' }}</p>
+        @endunless
+        <div class="grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-3 sm:gap-5">
+            @foreach($cards as [$cardLabel, $cardValue, $cardNote, $cardTone, $cardDark])
+                <div class="h-full flex flex-col rounded-3xl p-5 sm:p-6 {{ $cardDark ? 'bg-nyakola-forest border border-nyakola-forest' : 'nyakola-surface' }}">
+                    <span class="min-h-8 text-[11px] font-bold uppercase tracking-wider {{ $cardTone }}">{{ $cardLabel }}</span>
+                    <p class="font-display font-extrabold text-3xl {{ $cardDark ? 'text-white' : 'text-nyakola-forest hc-ink' }}">{{ $cardValue }}</p>
+                    <span class="mt-1 text-xs {{ $cardDark ? 'text-nyakola-mint/80' : 'text-nyakola-forest/65 hc-muted' }}">{{ $cardNote }}</span>
+                </div>
+            @endforeach
         </div>
     </section>
 
@@ -68,59 +91,36 @@
 
                 <div class="space-y-4">
                     @forelse($myModules as $mod)
-                        @php $canManageMod = $user->isAdmin() || $mod->author_id === $user->id; @endphp
-                        <div class="p-5 rounded-2xl bg-nyakola-cream/75 border {{ $mod->status === 'pending_review' ? 'border-nyakola-yellow border-2' : 'border-nyakola-forest/10' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4 hc-panel">
-                            <div class="space-y-1">
+                        <div class="p-5 rounded-2xl bg-nyakola-cream/75 border {{ $mod->needsRevision() ? 'border-nyakola-coral/60' : 'border-nyakola-forest/10' }} flex flex-col sm:flex-row sm:items-center justify-between gap-4 hc-panel">
+                            <div class="min-w-0 space-y-1">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="text-xs font-bold text-nyakola-fresh">{{ $mod->code }}</span>
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase {{ $mod->status === 'published' ? 'bg-nyakola-mint text-nyakola-forest' : 'bg-nyakola-yellow text-nyakola-forest' }}">
-                                        {{ $mod->status === 'published' ? 'Terbit' : ($mod->status === 'pending_review' ? 'Menunggu kurasi admin' : 'Draf') }}
-                                    </span>
-                                    <span class="text-[11px] text-nyakola-forest/60 hc-muted">{{ $mod->placementLabel() }} · {{ $mod->isPackage() ? 'Paket interaktif' : $mod->chapters_count.' bab · format lama' }}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold text-nyakola-forest {{ $mod->needsRevision() ? 'bg-[#FCE6E2]' : ($mod->status === 'published' ? 'bg-nyakola-mint' : 'bg-nyakola-forest/10') }}">{{ $mod->statusLabel() }}</span>
+                                    <span class="text-[11px] text-nyakola-forest/60 hc-muted">{{ $mod->placementLabel() }} · {{ $mod->isPackage() ? 'Paket interaktif' : 'Modul bab · '.$mod->chapters_count.' bab' }}</span>
                                 </div>
                                 <h3 class="font-display font-bold text-base text-nyakola-forest hc-ink">{{ $mod->title }}</h3>
+                                @if($mod->needsRevision())
+                                    <p class="text-xs text-nyakola-forest/80 leading-relaxed hc-ink"><strong>Catatan admin:</strong> {{ $mod->revision_note }}</p>
+                                @endif
                             </div>
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <a href="{{ route('learn.overview', $mod->slug) }}" class="px-3.5 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition">
-                                    Pratinjau
-                                </a>
-                                @if($canManageMod)
-                                    @if($mod->isPackage() || $mod->status === 'draft')
-                                        <a href="{{ route('mentor.studio.show', $mod) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Buka di Studio</a>
-                                    @else
-                                        <a href="{{ route('mentor.modules.manage', $mod->id) }}" class="px-4 py-2 rounded-full nyakola-btn-secondary text-xs">Kelola bab &amp; soal</a>
-                                    @endif
+                                <a href="{{ route('learn.overview', $mod->slug) }}" class="inline-flex items-center min-h-11 px-4 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition">Pratinjau</a>
+                                @if($mod->isPackage() || $mod->status === 'draft')
+                                    <a href="{{ route('mentor.studio.show', $mod) }}" class="inline-flex items-center min-h-11 px-4 rounded-full nyakola-btn-secondary text-xs">Buka di Studio</a>
+                                @else
+                                    <a href="{{ route('mentor.modules.manage', $mod->id) }}" class="inline-flex items-center min-h-11 px-4 rounded-full nyakola-btn-secondary text-xs">Kelola bab &amp; soal</a>
                                 @endif
                             </div>
                         </div>
                     @empty
-                        <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada modul. Pilih "Susun modul baru" untuk mengambil satu slot di peta kurikulum.</p>
+                        <div class="rounded-2xl bg-nyakola-cream/75 p-6 space-y-3 hc-panel">
+                            <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted">Kamu belum menyusun modul. Pilih satu slot di peta kurikulum untuk memulai.</p>
+                            <a href="{{ route('mentor.studio.create') }}" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">Susun modul baru</a>
+                        </div>
                     @endforelse
                 </div>
 
-                @if(isset($roadmapModules) && $roadmapModules->isNotEmpty())
-                    <div class="pt-4 border-t border-nyakola-forest/10 space-y-3" x-data="{ showRoadmap: false }">
-                        <button type="button" @click="showRoadmap = !showRoadmap" class="text-xs font-bold text-nyakola-fresh hover:underline">
-                            <span x-text="showRoadmap ? '▾ Sembunyikan' : '▸ Lihat'"></span> slot kurikulum yang belum disusun ({{ $roadmapModules->count() }})
-                        </button>
-                        <div x-show="showRoadmap" x-cloak class="space-y-2.5">
-                            @foreach($roadmapModules as $rm)
-                                @php $canManageRm = $user->isAdmin() || $rm->author_id === $user->id; @endphp
-                                <div class="p-4 rounded-2xl bg-nyakola-mint/45 border border-nyakola-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hc-panel">
-                                    <div>
-                                        <span class="text-[11px] font-bold text-nyakola-fresh">{{ $rm->code }} · {{ $rm->placementLabel() }}</span>
-                                        <h4 class="font-bold text-sm text-nyakola-forest hc-ink">{{ $rm->title }}</h4>
-                                    </div>
-                                    @if($rm->author_id === null)
-                                        <a href="{{ route('mentor.studio.create', ['kode' => $rm->code]) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-yellow transition shrink-0">Susun modul ini</a>
-                                    @elseif($canManageRm)
-                                        <a href="{{ route('mentor.studio.show', $rm) }}" class="px-3.5 py-1.5 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-yellow transition shrink-0">Buka di Studio</a>
-                                    @endif
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
+                <a href="{{ route('modules.index') }}" class="inline-flex items-center min-h-11 text-xs font-bold text-nyakola-fresh hover:underline underline-offset-4 hc-ink">Lihat modul lain sebagai referensi di Katalog →</a>
             </section>
 
             <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-5">
@@ -128,40 +128,41 @@
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Prioritas pembahasan kelas</span>
                         <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Miskonsepsi yang paling sering muncul</h2>
-                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Dari cek awal dan evaluasi {{ $user->isAdmin() ? 'semua modul bab' : 'modul bab yang kamu susun' }}, diurutkan dari yang paling sering.</p>
+                        <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">{{ $scope === 'saya' ? 'Modul saya' : 'Semua modul' }}, dari yang paling sering.</p>
                     </div>
                     <x-nyakola-art name="aru-surprised" alt="Temuan miskonsepsi kelas" class="w-11 h-11 shrink-0" />
                 </div>
 
                 <div class="space-y-3">
-                    @forelse($misconceptionHeatmap as $item)
-                        <div class="p-4 rounded-2xl bg-nyakola-cream/80 border-l-4 border-nyakola-forest flex items-start justify-between gap-4 hc-panel">
-                            <div class="space-y-1">
-                                <div class="flex items-center gap-2">
-                                    <span class="px-2 py-0.5 rounded bg-nyakola-mint font-mono text-[11px] font-bold text-nyakola-forest">{{ $item['tag'] }}</span>
-                                    <span class="text-xs font-semibold text-nyakola-fresh">{{ $item['module_code'] }}</span>
-                                </div>
-                                <p class="text-sm font-bold text-nyakola-forest hc-ink">{{ $item['title'] }}</p>
+                    @forelse($insights['misconceptions'] as $item)
+                        <div class="p-4 pb-2 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 hc-panel">
+                          <div class="flex items-start justify-between gap-4">
+                            <div class="min-w-0 space-y-1.5">
+                                <span class="block text-xs font-bold text-nyakola-fresh">{{ $item['module']->code }}@if($item['concept']) · {{ $item['concept'] }}@endif</span>
+                                @if($item['question'])<p class="text-sm text-nyakola-forest/80 leading-relaxed line-clamp-3 hc-muted"><span class="font-semibold">Soal:</span> {{ $item['question'] }}</p>@endif
+                                <p class="text-sm text-nyakola-forest leading-relaxed hc-ink"><span class="font-semibold">Letak kelirunya:</span> <strong>{{ $item['title'] }}</strong></p>
                             </div>
                             <div class="text-right shrink-0">
-                                <span class="px-3 py-1 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold block">{{ $item['total'] }} Kasus</span>
+                                <span class="px-3 py-1 rounded-full bg-nyakola-forest text-nyakola-yellow text-xs font-bold block">{{ $item['total'] }} kasus</span>
                                 <span class="text-[11px] text-nyakola-forest/70 block mt-1 hc-muted">{{ $item['critical'] }} sangat yakin</span>
                             </div>
+                          </div>
+                          @include('mentor.partials.insight-actions', ['module' => $item['module'], 'own' => $item['module']->author_id === $user->id])
                         </div>
                     @empty
-                        <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada catatan miskonsepsi di kelas.</p>
+                        <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada jawaban keliru yang tercatat. Daftar ini terisi setelah siswa menyelesaikan Cek awal, Evaluasi, atau ujian.</p>
                     @endforelse
                 </div>
             </section>
 
             <section class="nyakola-surface rounded-[2rem] p-7 sm:p-8 space-y-6">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Dari Ujian Ketuntasan dan Latihan Asah</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-nyakola-fresh">Ujian Ketuntasan · {{ $scope === 'saya' ? 'Modul saya' : 'Semua modul' }}</span>
                     <h2 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">Hasil ujian dan soal yang paling menjebak</h2>
                     <p class="text-xs text-nyakola-forest/70 mt-1 hc-muted">Soal yang sering dijawab salah dengan sangat yakin adalah bahan terbaik untuk dibahas di kelas atau di Ruang Bersama.</p>
                 </div>
 
-                @if($examByModule->isEmpty())
+                @if($insights['exams']->isEmpty())
                     <p class="text-sm text-nyakola-forest/70 hc-muted">Belum ada siswa yang mengerjakan Ujian Ketuntasan. Data muncul di sini setelah ujian pertama dikirim.</p>
                 @else
                     <div class="overflow-x-auto">
@@ -172,7 +173,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($examByModule as $row)
+                                @foreach($insights['exams'] as $row)
                                     <tr class="border-t border-nyakola-forest/10">
                                         <td class="py-2.5 pr-3 font-bold text-nyakola-forest">{{ $row['module']?->code }} <span class="font-normal text-nyakola-forest/70">{{ $row['module']?->title }}</span></td>
                                         <td class="py-2.5 pr-3">{{ $row['students'] }}</td>
@@ -186,17 +187,18 @@
                     </div>
                 @endif
 
-                @if($trickyItems->isNotEmpty())
+                @if($insights['tricky']->isNotEmpty())
                     <ol class="space-y-3">
-                        @foreach($trickyItems as $t)
-                            <li class="p-4 rounded-2xl bg-nyakola-cream/80 border-l-4 border-nyakola-coral space-y-1.5 hc-panel">
+                        @foreach($insights['tricky'] as $t)
+                            <li class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-1.5 hc-panel">
                                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                                     <span class="text-nyakola-fresh">{{ $t['item']->module?->code }}</span>
                                     <span class="px-2 py-0.5 rounded-full bg-nyakola-mint text-nyakola-forest">{{ $t['item']->typeLabel() }}</span>
-                                    @if($t['item']->concept_tag)<span class="text-nyakola-forest/60">{{ $t['item']->concept_tag }}</span>@endif
+                                    @if($trickyConcept = \App\Support\StaffLabel::concept($t['item']->concept_tag))<span class="text-nyakola-forest/60">{{ $trickyConcept }}</span>@endif
                                 </div>
                                 <p class="text-sm text-nyakola-forest leading-relaxed line-clamp-3 hc-ink">{{ $t['item']->stem }}</p>
                                 <p class="text-[11px] text-nyakola-forest/70 hc-muted">Salah {{ $t['wrong'] }} dari {{ $t['n'] }} jawaban · {{ $t['critical'] }} di antaranya sangat yakin</p>
+                                @if($t['item']->module)@include('mentor.partials.insight-actions', ['module' => $t['item']->module, 'own' => $t['item']->module->author_id === $user->id, 'bank' => true])@endif
                             </li>
                         @endforeach
                     </ol>

@@ -99,6 +99,13 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+        // Tautan atur kata sandi pertama untuk mentor yang akunnya dibuat admin (App\Services\MentorAccountService).
+        'mentor_invites' => [
+            'provider' => 'users',
+            'table' => 'mentor_invite_tokens',
+            'expire' => 7 * 24 * 60,
+            'throttle' => 0,
+        ],
     ],
 
     /*

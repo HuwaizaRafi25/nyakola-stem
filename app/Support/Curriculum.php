@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Module;
+
 /**
  * Peta kurikulum NYAKOLA: Kelas → Rumpun → Modul → Topik.
  * Kode modul: huruf rumpun + kelas + urutan, mis. S10-04 = Sains kelas 10 modul ke-4.
@@ -50,6 +52,38 @@ class Curriculum
         }
 
         return [self::strandFromLetter($m[1]), (int) $m[2], (int) $m[3]];
+    }
+
+    /**
+     * Kode berikutnya untuk modul di luar peta: urutan terbesar di peta kurikulum dan tabel modules, ditambah satu.
+     * null bila nomor dua digitnya sudah habis.
+     */
+    public static function nextCode(string $strand, int $grade): ?string
+    {
+        return self::nextCodes()[$strand][$grade];
+    }
+
+    /** @return array<string, array<int, ?string>> kode berikutnya per rumpun dan kelas */
+    public static function nextCodes(): array
+    {
+        $map = array_map(fn ($line) => str_getcsv($line)[0], file(database_path('data/peta-kurikulum.csv')));
+        $last = [];
+        foreach ([...$map, ...Module::whereNotNull('code')->pluck('code')] as $code) {
+            if ($parsed = self::parseCode((string) $code)) {
+                [$strand, $grade, $order] = $parsed;
+                $last[$strand][$grade] = max($last[$strand][$grade] ?? 0, $order);
+            }
+        }
+
+        $next = [];
+        foreach (self::STRANDS as $strand => $meta) {
+            foreach (array_keys(self::GRADES) as $grade) {
+                $order = ($last[$strand][$grade] ?? 0) + 1;
+                $next[$strand][$grade] = $order > 99 ? null : sprintf('%s%d-%02d', $meta['letter'], $grade, $order);
+            }
+        }
+
+        return $next;
     }
 
     /** note: yang dikerjakan di tahap ini. unlock: syarat meraih tahap ini, ditampilkan selama belum diraih. */

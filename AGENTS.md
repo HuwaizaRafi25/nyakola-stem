@@ -6,7 +6,7 @@ Panduan untuk siapa pun yang mengerjakan repo ini, manusia maupun agen AI (Claud
 
 Platform belajar STEM gratis untuk siswa SMA/SMK/sederajat di Indonesia. Siswa belajar modul per kelas (10–12) dan rumpun (Sains, Teknologi, Rekayasa, Matematika) sampai benar-benar paham: Cek awal, materi, Studio 3D, Misi mandiri, Evaluasi, lalu Ujian Ketuntasan dengan soal acak dan uji ingatan beberapa hari kemudian. NYAKOLA tidak dirancang untuk lulus tes tertentu. Tujuannya membentuk pelajar yang paham, jujur pada dirinya, tekun, dan mau membantu teman.
 
-Peran: **siswa**, **mentor** (menyusun modul di Studio Modul), **admin** (kurasi, terbitkan, moderasi), dan **pendamping** (orang tua/kakak, lewat tautan baca-saja dari profil siswa).
+Peran: **siswa**, **mentor** (menyusun modul di Studio Modul), **admin** (tinjau modul dan lamaran mentor, terbitkan, moderasi), dan **pendamping** (orang tua/kakak, lewat tautan baca-saja dari profil siswa).
 
 ## Cara bekerja di repo ini
 
@@ -78,8 +78,11 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 | Privasi | `resources/views/privasi.blade.php`, `users.privacy_consent_at`, `ProfileController::{exportData,destroy}`. Tabel baru berisi data per siswa masuk ke `ProfileController::PERSONAL_TABLES` dan diberi `cascadeOnDelete` ke `users` |
 | Ruang Bersama | `StudySessionController.php`, `resources/views/sessions/*`, `config/nyakola.php` (`meet_domain`) |
 | Balai Karsa | `ForumController.php`, `resources/views/forum/*` |
-| Panel admin | `AdminController.php`, `resources/views/admin/dashboard.blade.php` (terbit hanya lewat `approveModule` + `ModuleReadiness`) |
-| Studio Modul (mentor) | `ModuleStudioController.php`, `ModuleReadiness.php`, `ExtraMaterial.php`, `resources/views/mentor/studio*.blade.php`, `resources/module-kit/` |
+| Panel admin | `AdminController.php`, `resources/views/admin/dashboard.blade.php` (terbit hanya lewat `approveModule` + `ModuleReadiness`; `returnModule` mengembalikan kiriman dengan `modules.revision_note`, statusnya *Perlu revisi*) |
+| Jalur masuk mentor | `MentorApplicationController.php` (`/gabung-mentor`, antrean dan *Tambah Mentor* di tab `mentor`), `MentorAccountService.php` (satu-satunya pembuat akun mentor dan undangannya), `mentor_applications`. Tautan CV atau portofolio wajib di formulir lamaran. Undangan memakai broker sandi `mentor_invites` (7 hari) |
+| Label layar staf | `app/Support/StaffLabel.php`: aksi log, peran, status AI, dan konsep soal dalam bahasa Indonesia. Aksi `logActivity` baru wajib diberi label di sini. Tag seperti `TEMP_PARADOX` hanya untuk pengelompokan, tidak dicetak ke layar |
+| Angka kelas di Ruang mentor | `ClassInsights.php`: satu sumber untuk rekap CSV, empat kartu, miskonsepsi, dan hasil ujian. Cakupannya (`?cakupan=saya` atau `semua`) dipilih di `MentorController::insightScope` dan berlaku sama untuk semuanya. Panel admin tidak memakai cakupan ini |
+| Studio Modul (mentor) | `ModuleStudioController.php`, `ModuleReadiness.php`, `ExtraMaterial.php`, `app/Support/ModulePrompt.php` (prompt terisi dari Langkah 1), `QuestionGenerator::draft` (draf soal AI), `resources/views/mentor/studio*.blade.php`, `resources/module-kit/` |
 | Halaman galat | `resources/views/errors/*` (403/404/419/429 memakai `errors/partials/body`; 500/503 berdiri sendiri) |
 | Personalisasi | `app/Support/LearnerProfile.php`, `OnboardingController.php` |
 | Ilustrasi kartu modul | `app/Support/ModuleArt.php`, `components/module-art.blade.php`, animasi `ma-*` di `public/css/nyakola.css` |
@@ -93,15 +96,15 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 4. **Seeder aman diulang.** `CurriculumSeeder` dijalankan di setiap deploy (`docker/entrypoint.sh`). Ia tidak menimpa slot yang sudah diklaim mentor atau data siswa, dan memakai `updateOrCreate` dengan kunci stabil.
 5. **Soal sungguhan.** Setiap soal bank benar secara ilmiah, punya pembahasan, dan pengecohnya beralasan. Uraian dinilai Gemini menurut rubrik dan masuk ke skor. Tanpa `GEMINI_API_KEY` atau saat API gagal, uraian dikeluarkan dari skor; siswa memeriksa sendiri dengan jawaban model dan rubrik.
 6. **Satu atmosfer.** Ikuti DESIGN.md: palet, huruf, kosakata, satu tombol kuning per layar, tanpa pustaka tur pihak ketiga, teks UI berbahasa Indonesia.
-7. **Rahasia tetap rahasia.** `.env` tidak di-commit. Nilai kunci API tidak tampil di log atau UI.
+7. **Rahasia tetap rahasia.** `.env` tidak di-commit. Nilai kunci API tidak tampil di log atau UI. Tautan undangan mentor tidak disimpan di log email. Nama siswa hanya tampil ke mentor untuk modul yang ia susun; di rekap modul lain namanya diganti kode.
 8. **Waktu WIB.** `APP_TIMEZONE=Asia/Jakarta`. Runtut dan target harian bergantung padanya.
 9. **Mutu hanya naik.** Modul bab tetap modul bab; studio, Bara, video pengiring, dan label benda tidak dikurangi demi keseragaman. Yang lebih lemah dinaikkan.
 
 ## Menambah modul
 
-1. Mentor memilih slot kurikulum di **Studio Modul** (`/mentor/studio/baru`), mengisi identitas, dan memilih ilustrasi.
-2. Paket HTML disusun dengan `resources/module-kit/MASTER_PROMPT_NYAKOLA.txt` (bagian *STANDAR PLATFORM*), lalu diunggah. `PackageInspector` memeriksa struktur dan fungsi jembatan; `PackageImporter` menulis satu bab per topik dan soal paket.
-3. Materi pendalaman (langkah 2) dan bank soal (langkah 3, *Impor banyak soal*, ≥70 soal tambahan, ≥30% HOTS, ≥5 uraian) diunggah di Studio Modul. Untuk modul resmi, berkasnya ditaruh di `extra/<berkas>.json` dan `database/data/bank/<KODE>.json`, lalu diperiksa dengan `php artisan nyakola:bank-check <KODE>`.
+1. Mentor memilih slot kurikulum di **Studio Modul** (`/mentor/studio/baru`), atau membuat modul di luar peta dengan kode yang ditetapkan server (`Curriculum::nextCode`), mengisi identitas, dan memilih ilustrasi.
+2. Paket HTML disusun lewat chat AI dengan prompt yang terisi otomatis dari Langkah 1 (`resources/module-kit/MASTER_PROMPT_NYAKOLA.txt`, bagian *STANDAR PLATFORM*), lalu diunggah. Berkas di `resources/module-kit/` dibaca guru: jangan menulis perintah terminal atau path repo di sana. `PackageInspector` memeriksa struktur, fungsi jembatan, dan jumlah topik (harus tepat 3); `PackageImporter` menulis satu bab per topik dan soal paket.
+3. Materi pendalaman (langkah 2) dan bank soal (langkah 3, ≥70 soal tambahan, ≥30% HOTS, ≥5 uraian) disusun di Studio Modul. Soal bank ditulis lewat *+ Tambah soal* atau dibuat drafnya dengan AI (*Buat draf soal dengan AI*); impor JSON tidak tampil di layar mentor dan hanya dipakai tim lewat `BankImporter` dan seeder; draf berstatus *Perlu ditinjau* dan tidak tampil ke siswa sampai disetujui. Untuk modul resmi, berkasnya ditaruh di `extra/<berkas>.json` dan `database/data/bank/<KODE>.json`, lalu diperiksa dengan `php artisan nyakola:bank-check <KODE>`.
 4. Ajukan. Admin hanya bisa menerbitkan bila semua syarat wajib `ModuleReadiness` terpenuhi, termasuk *Studio tiap topik lengkap*.
 5. Untuk modul resmi yang ikut repo: daftarkan di `CurriculumSeeder::PACKAGES`, jalankan `node tools/studio_pass_sets.mjs resources/<folder>`, lalu `php artisan test --filter=TopicMissionTest`. Langkah adegan, label, dan video ada di skill [`nyakola-studio`](.claude/skills/nyakola-studio/SKILL.md).
 
@@ -119,7 +122,7 @@ Setiap modul tampil lewat halaman NYAKOLA dengan urutan yang sama: halaman modul
 - Repo memakai LF (`.gitattributes`). Di Windows, tulis berkas dengan `newline='\n'`.
 - Migrasi dibuat dengan `php artisan make:migration`. Sampai 27 Desember 2026 lewat, beri stempel `2026_12_28_000001`, `_000002`, dan seterusnya, berurutan setelah migrasi terakhir. Migrasi hanya mengubah skema; pengisian data ada di `CurriculumSeeder`. Migrasi yang sudah berjalan di server tidak diganti namanya.
 - `migrate:fresh` untuk database lokal dan tes. Server produksi dan database bersama hanya `migrate`.
-- Jalur lama yang sudah dicabut tetap dicabut: pembuatan modul "format lama" dari dasbor mentor, diskusi per modul (`/modul/{slug}/diskusi` diarahkan ke Balai Karsa), ubah status modul bebas di panel admin, dan pemutar paket utuh (`/modul/{slug}/belajar` diarahkan ke halaman modul).
+- Jalur lama yang sudah dicabut tetap dicabut: pembuatan modul "format lama" dari dasbor mentor, pendaftaran mentor lewat `/daftar`, diskusi per modul (`/modul/{slug}/diskusi` diarahkan ke Balai Karsa), ubah status modul bebas di panel admin, dan pemutar paket utuh (`/modul/{slug}/belajar` diarahkan ke halaman modul).
 - Folder `docs/` berisi bahan kerja tim dan tidak selalu ikut di-commit. Kode dan tes tidak bergantung padanya.
 
 ## Definisi selesai

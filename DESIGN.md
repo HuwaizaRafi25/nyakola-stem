@@ -40,6 +40,10 @@ Pakai istilah ini persis. Jangan menciptakan sinonim.
 | **Topik** / **Bab** | Satuan belajar di dalam modul. Modul topik punya Topik I–III, modul bab punya Bab 1–N. | Lesson, Unit |
 | **Video pengiring** / **Panduan Aru** | Pemandu di studio: video tim per topik bila ada; selain itu Aru memperagakan langkah Amati. | Tutorial, Walkthrough |
 | **Studio Modul** | Tempat mentor menyusun dan mengajukan modul paket. | Studio Mentor, Studio Buat Modul |
+| **Gabung sebagai mentor** | Halaman lamaran mentor (`/gabung-mentor`), terpisah dari pendaftaran siswa. Akun dibuat setelah admin menyetujui. Tautannya ada di `/daftar`, `/masuk`, `/tentang`, dan footer, bukan di navbar. | Daftar mentor |
+| **Draf → Menunggu tinjauan → Perlu revisi → Terbit** | Status modul untuk mentor dan admin. | Kurasi, Pending |
+| **Saran kualitas (opsional)** | Bagian Daftar periksa yang tidak menghalangi pengajuan. Hanya memuat saran yang bisa dipenuhi langsung di Studio Modul. | Standar mutu |
+| **Soal penalaran (HOTS)** | Soal level C4–C6: menganalisis kasus atau data, bukan sekadar hafalan. | HOTS tanpa penjelasan |
 | **Ruang mentor** | Dasbor mentor: modul yang disusun, kelas, dan pertanyaan yang perlu diperiksa. | Studio Mentor |
 | **Pendamping** | Orang tua atau kakak yang melihat kemajuan lewat tautan khusus. | Wali |
 
@@ -71,6 +75,9 @@ Aturan:
 - **Satu sumber "langkah berikutnya":** `App\Services\LearningJourney`. Dasbor dan halaman modul membaca dari sana; langkah di dalam studio topik dibaca dari `TopicFlow`. Logika langkah tidak ditulis ulang di view.
 - **Kemajuan selalu tersimpan otomatis.** Jangan menambah tombol "Simpan" untuk progres belajar.
 - **Tidak ada jalan buntu.** Setiap halaman hasil berakhir dengan tombol ke langkah berikutnya. Hasil Evaluasi mengarahkan ke Ujian Ketuntasan bila Paham, atau ke *Ulangi evaluasi* dan Latihan Asah bila belum (`LearningJourney::afterEvaluation`). Hasil Latihan Asah netral: *Latihan lagi* dan *Kembali ke ringkasan modul*. Setiap error menjelaskan apa yang bisa dilakukan.
+- **Tanpa jalan kembali ganda.** Halaman yang tujuannya sudah ada di navbar tidak memakai tautan `←` atau breadcrumb, termasuk halaman mentor dan admin. Tautan kembali hanya untuk halaman dalam yang tujuannya berbeda dari navbar.
+- **Daftar periksa tidak menghakimi.** Syarat yang belum diisi memakai lingkaran netral. Merah hanya untuk yang sudah diisi tetapi tidak lolos, atau setelah pengajuan ditolak.
+- **Angka menyebut sumbernya.** Rekap di Ruang mentor menulis sumbernya dalam satu baris pendek. Sakelar *Modul saya* / *Semua modul* berlaku sama untuk kartu, miskonsepsi, hasil ujian, dan berkas rekap. Setiap miskonsepsi menyebut soalnya dan punya tindak lanjut.
 - **Halaman staf dibedakan jelas.** Mentor/admin yang membuka modul melihat bar pratinjau mint yang sama di semua tahap (`learn/partials/preview-strip`), semua tahap terbuka, dan tidak menghasilkan progres atau tetes.
 - **Satu pengalaman modul.** Semua modul dirender platform dengan halaman, kosakata, warna, bar pratinjau, dan Studio NYAKOLA yang sama. Modul topik ditulis sebagai paket HTML; platform mengurai isinya menjadi topik dan hanya mengambil adegan 3D-nya untuk studio. Dua modul bab (E11-05, E12-01) tetap modul bab dengan studio lengkapnya. Modul baru masuk lewat Studio Modul dan baru terbit setelah lolos `ModuleReadiness`; panel admin hanya bisa menarik modul dari katalog atau menghapus draf.
 - **Mutu hanya naik.** Bila dua bagian berbeda mutu, yang lemah dinaikkan. Studio, Bara, video pengiring, dan label benda tidak dikurangi demi keseragaman.
@@ -104,6 +111,7 @@ Aturan:
 | `.nyakola-surface`, `.nyakola-surface-mint` | kartu dan panel |
 | `.nyakola-input` | semua input |
 | `<x-password-input id>` | semua kolom kata sandi, dengan tombol mata untuk menampilkan isinya |
+| `<x-field-mark>` / `<x-field-mark optional note>` | penanda kolom wajib (`*`) dan lencana *Opsional* di semua formulir mentor, admin, dan lamaran |
 | `<x-file-input name accept>` | semua unggahan berkas; tombol bawaan browser ("Choose File") tidak boleh tampil |
 | `<x-module-art :module>` | ilustrasi kartu modul: pulau megamendung mini dengan satu benda dari isi modul (adegan di `App\Support\ModuleArt::SCENES`, modul resmi dipetakan per kode). Bila tidak ada adegan yang benar-benar ada di modul, pakai adegan umum rumpun (`ModuleArt::GENERIC`). Adegan baru ditambahkan pengembang, bukan digambar ulang per modul |
 | `errors/partials/body` | halaman galat 403/404/419/429: maskot, apa yang terjadi, apa yang bisa dilakukan, tombol forest. 500/503 berdiri sendiri tanpa basis data |

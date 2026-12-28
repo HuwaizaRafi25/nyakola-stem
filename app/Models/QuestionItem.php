@@ -16,6 +16,9 @@ class QuestionItem extends Model
         'essay' => 'Uraian',
     ];
 
+    /** origin_phase untuk draf AI milik mentor: tidak tampil ke siswa sampai disetujui. */
+    public const PHASE_DRAFT = 'draf';
+
     protected $fillable = [
         'module_id', 'topic_index', 'external_id', 'origin_phase', 'type', 'stem', 'options_json', 'answer_json',
         'explanation', 'concept_tag', 'cognitive_level', 'is_hots', 'difficulty', 'source',

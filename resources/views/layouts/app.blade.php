@@ -129,7 +129,7 @@
             } elseif ($authUser->isAdmin()) {
                 $adminTab = request('tab', 'ringkasan');
                 $navItems = [
-                    ['Kurasi', route('admin.dashboard'), request()->is('admin') && $adminTab !== 'modul'],
+                    ['Tinjauan', route('admin.dashboard'), request()->is('admin') && $adminTab !== 'modul'],
                     ['Semua modul', route('admin.dashboard', ['tab' => 'modul']), request()->is('admin') && $adminTab === 'modul'],
                     ['Ruang mentor', route('mentor.dashboard'), request()->is('mentor*')],
                     ['Katalog', route('modules.index'), request()->is('modul*')],
@@ -288,6 +288,9 @@
                             <li><a href="{{ route('modules.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Modul STEM</a></li>
                             <li><a href="{{ route('forum.index') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Balai Karsa</a></li>
                             <li><a href="{{ route('tentang') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Tentang</a></li>
+                            @unless($authUser?->isStaff())
+                                <li><a href="{{ route('mentor-apply.create') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Gabung sebagai mentor</a></li>
+                            @endunless
                             <li><a href="{{ route('privasi') }}" class="inline-flex items-center min-h-11 lg:min-h-0 lg:py-0.5 hover:text-nyakola-forest hover:underline underline-offset-4 hc-muted">Kebijakan privasi</a></li>
                         </ul>
                     </nav>

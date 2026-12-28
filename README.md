@@ -21,7 +21,7 @@ NYAKOLA adalah platform belajar Science, Technology, Engineering, dan Mathematic
 
 ### Mentor
 
-- Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis: struktur, fungsi jembatan, dan langkah studio tiap topik) → materi pendalaman → bank soal (bisa impor JSON) → ajukan.
+- Studio Modul: pilih slot kurikulum → identitas dan ilustrasi → unggah paket (diperiksa otomatis: struktur, fungsi jembatan, dan langkah studio tiap topik) → materi pendalaman → bank soal (formulir atau draf AI) → ajukan.
 - Meninjau soal buatan AI sebelum dipakai di ujian, dan menambah soal sendiri ke bank modulnya.
 
 ### Admin
@@ -94,7 +94,7 @@ node tools/browser_check.mjs langkah.json   # buka halaman sebagai peran tertent
 - [AGENTS.md](AGENTS.md): peta kode, aturan yang tidak boleh dilanggar, alur menambah modul.
 - [DESIGN.md](DESIGN.md): prinsip desain, kosakata baku, palet, komponen, gamifikasi, dan suara teks.
 - [database/data/bank/README.md](database/data/bank/README.md): format dan standar bank soal.
-- `resources/module-kit/`: master prompt untuk menyusun paket modul.
+- `resources/module-kit/`: master prompt dan panduan format yang diunduh mentor dari Studio Modul.
 - `.claude/skills/`: skill tim yang bisa dibaca agen AI mana pun. `nyakola-arah` (menimbang permintaan dan bukti sebelum klaim), `nyakola-ui`, `nyakola-modul`, dan `nyakola-studio`.
 
 ## Teknologi

@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->trustProxies(at: '*');
+        // Pengguna yang sudah masuk dan membuka /login atau /daftar kembali ke halaman utama sesuai perannya.
+        $middleware->redirectUsersTo(fn ($request) => $request->user()->homeUrl());
         $middleware->alias([
             'role' => EnsureUserRole::class,
         ]);

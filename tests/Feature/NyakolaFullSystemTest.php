@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\ActivityLog;
 use App\Models\DiagnosticQuestion;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
@@ -79,9 +78,17 @@ class NyakolaFullSystemTest extends TestCase
         $this->assertEquals('pending_review', $microhydro->status);
 
         $emailsBefore = EmailLog::count();
-        $this->post("/admin/modul/{$microhydro->id}/setujui")->assertRedirect();
 
-        $this->assertEquals('published', $microhydro->fresh()->status);
+        // Kiriman format lama tidak punya paket tiga topik, jadi tidak lolos daftar periksa yang sama dengan Studio Modul.
+        $this->post("/admin/modul/{$microhydro->id}/setujui")->assertRedirect();
+        $this->assertEquals('pending_review', $microhydro->fresh()->status);
+        $this->assertSame($emailsBefore, EmailLog::count());
+
+        $complete = Module::where('code', 'S10-04')->firstOrFail();
+        $complete->update(['status' => 'pending_review', 'author_id' => $microhydro->author_id]);
+        $this->post("/admin/modul/{$complete->id}/setujui")->assertRedirect();
+
+        $this->assertEquals('published', $complete->fresh()->status);
         $this->assertGreaterThan($emailsBefore, EmailLog::count());
         $this->assertDatabaseHas('activity_logs', ['action' => 'module.published']);
     }
@@ -225,21 +232,9 @@ class NyakolaFullSystemTest extends TestCase
             'module_id' => $native->id,
         ]);
 
-        // 6. Mentor self-registration starts as pending student until Admin approves
+        // 6. Pengajuan mentor lama (akun siswa berstatus pending) masih bisa disetujui admin
         $this->post('/logout');
-        $this->post('/daftar', [
-            'name' => 'Calon Mentor Baru',
-            'email' => 'calon.mentor@nyakola.id',
-            'institution' => 'SMK Negeri 2 Bandung',
-            'role' => 'mentor',
-            'password' => 'secret123',
-            'password_confirmation' => 'secret123',
-            'prior_exposure' => 'praktisi_vokasi',
-            'consent' => '1',
-        ])->assertRedirect('/dashboard');
-
-        $calon = User::where('email', 'calon.mentor@nyakola.id')->firstOrFail();
-        $this->assertEquals('student', $calon->role);
+        $calon = User::factory()->create(['name' => 'Calon Mentor Lama', 'role' => 'student', 'mentor_request_status' => 'pending']);
         $this->assertEquals('pending', $calon->mentor_request_status);
 
         // Admin approves mentor request & cannot demote self

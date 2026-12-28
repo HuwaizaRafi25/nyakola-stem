@@ -461,7 +461,9 @@ class AssessmentService
 
     private function drillBank(Module $module): Builder
     {
-        return QuestionItem::where('module_id', $module->id)->whereIn('review_status', ['verified', 'unreviewed']);
+        // Soal latihan AI milik siswa boleh dipakai sebelum ditinjau; draf AI mentor tidak.
+        return QuestionItem::where('module_id', $module->id)->whereIn('review_status', ['verified', 'unreviewed'])
+            ->whereNot(fn ($q) => $q->where('review_status', 'unreviewed')->where('origin_phase', QuestionItem::PHASE_DRAFT));
     }
 
     /**

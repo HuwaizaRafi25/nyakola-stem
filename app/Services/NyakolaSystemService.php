@@ -38,14 +38,31 @@ class NyakolaSystemService
         User $recipient,
         string $category,
         string $subject,
-        string $bodyHtml
+        string $bodyHtml,
+        ?string $logHtml = null
+    ): EmailLog {
+        return self::sendAndLogEmailTo($recipient, $recipient->email, $recipient->name, $category, $subject, $bodyHtml, $logHtml);
+    }
+
+    /**
+     * Mengirim email, juga ke orang yang belum punya akun ($recipient null).
+     * $logHtml menggantikan isi yang disimpan bila emailnya memuat tautan rahasia.
+     */
+    public static function sendAndLogEmailTo(
+        ?User $recipient,
+        string $email,
+        string $name,
+        string $category,
+        string $subject,
+        string $bodyHtml,
+        ?string $logHtml = null
     ): EmailLog {
         $status = 'logged_local';
 
         if (config('mail.default') === 'smtp' && ! empty(config('mail.mailers.smtp.username'))) {
             try {
-                Mail::html($bodyHtml, function ($message) use ($recipient, $subject): void {
-                    $message->to($recipient->email, $recipient->name)->subject($subject);
+                Mail::html($bodyHtml, function ($message) use ($email, $name, $subject): void {
+                    $message->to($email, $name)->subject($subject);
                 });
                 $status = 'sent';
             } catch (\Throwable $e) {
@@ -55,12 +72,12 @@ class NyakolaSystemService
         }
 
         $log = EmailLog::create([
-            'user_id' => $recipient->id,
-            'recipient_email' => $recipient->email,
-            'recipient_name' => $recipient->name,
+            'user_id' => $recipient?->id,
+            'recipient_email' => $email,
+            'recipient_name' => $name,
             'category' => $category,
             'subject' => $subject,
-            'body_html' => $bodyHtml,
+            'body_html' => $logHtml ?? $bodyHtml,
             'delivery_status' => $status,
             'sent_at' => now(),
         ]);
@@ -68,7 +85,7 @@ class NyakolaSystemService
         self::logActivity(
             $recipient,
             'email.dispatched',
-            "Email kategori {$category} berjudul \"{$subject}\" dikirim ke {$recipient->email} ({$status}).",
+            "Email kategori {$category} berjudul \"{$subject}\" dikirim".($recipient ? " ke {$email}" : '')." ({$status}).",
             'EmailLog',
             $log->id
         );

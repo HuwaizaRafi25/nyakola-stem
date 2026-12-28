@@ -442,6 +442,6 @@ class StudentUxTest extends TestCase
         }
         $this->get(route('learn.overview', 'hukum-newton'))->assertOk()->assertDontSee('aria-label="Lokasi"', false);
 
-        $this->actingAs(User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail())->get(route('emails.index'))->assertSee('Kembali ke ruang mentor');
+        $this->actingAs(User::where('email', 'mentor.ebt@nyakola.id')->firstOrFail())->get(route('emails.index'))->assertOk()->assertDontSee('← Kembali');
     }
 }

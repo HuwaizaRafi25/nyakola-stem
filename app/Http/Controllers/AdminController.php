@@ -7,6 +7,7 @@ use App\Models\AiChatLog;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\ForumThread;
+use App\Models\MentorApplication;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserQuestionAttempt;
@@ -15,6 +16,7 @@ use App\Services\NyakolaSystemService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
@@ -30,15 +32,17 @@ class AdminController extends Controller
             ->get();
 
         $pendingModules = $modules->where('status', 'pending_review');
-        // Syarat wajib yang belum terpenuhi per kiriman, supaya admin tahu sebelum menekan Terbitkan.
+        // Daftar periksa yang sama persis dengan Studio Modul, supaya admin tahu sebelum menekan Terbitkan.
         $readiness = app(ModuleReadiness::class);
-        $pendingGaps = $pendingModules->mapWithKeys(fn (Module $m) => [
-            $m->id => $m->isPackage()
-                ? collect($readiness->check($m)['checks'])->where('required', true)->where('ok', false)->pluck('label')->all()
-                : [],
-        ]);
+        $pendingChecks = $pendingModules->mapWithKeys(fn (Module $m) => [$m->id => $readiness->check($m)]);
         $users = User::orderBy('id')->get();
         $pendingMentors = $users->where('mentor_request_status', 'pending')->where('role', 'student')->values();
+        $applications = MentorApplication::with(['user:id,name,email,role', 'reviewer:id,name'])->latest()->get();
+        $pendingApplications = $applications->where('status', 'pending')->sortBy('created_at')->values();
+        $reviewedApplications = $applications->where('status', '!=', 'pending')->sortByDesc('reviewed_at')->values();
+        // Email pelamar yang sudah punya akun, dan mentor yang belum membuat kata sandi dari tautan undangannya.
+        $usersByEmail = $users->keyBy(fn (User $u) => strtolower($u->email));
+        $openInvites = DB::table('mentor_invite_tokens')->pluck('email')->all();
         $forumCategories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
         $forumThreads = ForumThread::with(['category', 'user'])->withCount('replies')->latest()->take(20)->get();
         $activityLogs = ActivityLog::latest()->take(35)->get();
@@ -52,7 +56,7 @@ class AdminController extends Controller
             'users_count' => $users->count(),
             'modules_published' => $modules->where('status', 'published')->count(),
             'pending_count' => $pendingModules->count(),
-            'pending_mentors_count' => $pendingMentors->count(),
+            'pending_mentors_count' => $pendingMentors->count() + $pendingApplications->count(),
             'attempts_count' => UserQuestionAttempt::count(),
             'ai_logs_count' => AiChatLog::count(),
             'emails_count' => EmailLog::count(),
@@ -63,8 +67,12 @@ class AdminController extends Controller
             'activeTab',
             'modules',
             'pendingModules',
-            'pendingGaps',
+            'pendingChecks',
             'pendingMentors',
+            'pendingApplications',
+            'reviewedApplications',
+            'usersByEmail',
+            'openInvites',
             'users',
             'forumCategories',
             'forumThreads',
@@ -77,11 +85,11 @@ class AdminController extends Controller
     {
         $admin = Auth::user();
 
-        // Modul paket hanya terbit bila daftar periksa wajib terpenuhi, supaya siswa tidak bertemu modul setengah jadi.
-        if ($module->isPackage() && ! $readiness->check($module)['ready']) {
+        // Modul hanya terbit bila daftar periksa wajib terpenuhi, supaya siswa tidak bertemu modul setengah jadi.
+        if (! $readiness->check($module)['ready']) {
             return back()->with('status', "Modul {$module->code} belum memenuhi syarat wajib. Buka Studio Modul untuk melihat yang kurang.");
         }
-        $module->update(['status' => 'published']);
+        $module->update(['status' => 'published', 'revision_note' => null]);
         Cache::forget('nyakola_landing_stats');
 
         NyakolaSystemService::logActivity(
@@ -110,6 +118,28 @@ class AdminController extends Controller
         return back()->with('status', "Modul {$module->code} disetujui dan kini aktif untuk seluruh pelajar.");
     }
 
+    /** Mengembalikan kiriman ke mentor beserta catatan. Statusnya menjadi "Perlu revisi" sampai diajukan lagi. */
+    public function returnModule(Request $request, Module $module)
+    {
+        $data = $request->validate(['revision_note' => ['required', 'string', 'min:5', 'max:1000']], [
+            'revision_note.required' => 'Tulis apa yang perlu diperbaiki mentor.',
+            'revision_note.min' => 'Tulis catatan revisi sedikit lebih jelas.',
+        ]);
+        abort_unless($module->status === 'pending_review', 422, 'Hanya modul yang menunggu tinjauan yang bisa dikembalikan.');
+
+        $module->update(['status' => 'draft', 'revision_note' => trim($data['revision_note'])]);
+        NyakolaSystemService::logActivity(Auth::user(), 'module.returned', "Mengembalikan modul {$module->code} untuk direvisi.", 'Module', $module->id);
+        if ($module->author) {
+            NyakolaSystemService::sendAndLogEmail($module->author, 'module_approval', "Modul {$module->code} perlu revisi",
+                '<div style="font-family:sans-serif;background:#FDF4E3;padding:26px;color:#123F30;border-radius:14px;">'
+                .'<h2 style="margin:0 0 10px;">Modul '.e($module->code).' perlu revisi</h2>'
+                .'<p style="line-height:1.6;">Catatan admin: '.nl2br(e($module->revision_note)).'</p>'
+                .'<p style="line-height:1.6;margin:0;">Perbaiki di Studio Modul, lalu ajukan lagi.</p></div>');
+        }
+
+        return back()->with('status', "Modul {$module->code} dikembalikan ke mentor untuk direvisi.");
+    }
+
     /**
      * Satu-satunya perubahan status dari panel admin: menarik modul terbit kembali menjadi draf.
      * Menerbitkan selalu lewat approveModule supaya syarat ModuleReadiness tidak terlewati.
@@ -136,7 +166,7 @@ class AdminController extends Controller
     /** Menghapus draf atau kiriman mentor. Modul terbit dan slot kosong tidak bisa dihapus dari sini. */
     public function deleteModule(Module $module)
     {
-        abort_unless(in_array($module->status, ['draft', 'pending_review'], true), 422, 'Hanya draf dan modul yang menunggu kurasi yang bisa dihapus. Tarik modul terbit dari katalog dulu.');
+        abort_unless(in_array($module->status, ['draft', 'pending_review'], true), 422, 'Hanya draf dan modul yang menunggu tinjauan yang bisa dihapus. Tarik modul terbit dari katalog dulu.');
 
         $code = $module->code;
         $moduleId = $module->id;
