@@ -260,6 +260,27 @@ class ForumController extends Controller
         return back()->with('status', 'Tercatat. Topik yang banyak ditunggu jawabannya lebih mudah terlihat oleh mentor.');
     }
 
+    /** Apresiasi balasan yang membantu: satu kali per pengguna, tidak untuk balasan sendiri. */
+    public function thankReply(ForumReply $reply)
+    {
+        $user = Auth::user();
+        $targetUrl = route('forum.show', $reply->thread->slug).'#balasan-'.$reply->id;
+
+        if ($reply->user_id === $user->id) {
+            return redirect()->to($targetUrl)->with('status', 'Kamu tidak bisa menandai jawabanmu sendiri.');
+        }
+
+        $key = 'helpful:reply:'.$reply->id.':'.$user->id;
+        if (Cache::has($key)) {
+            return redirect()->to($targetUrl)->with('status', 'Terima kasihmu untuk jawaban ini sudah tercatat.');
+        }
+
+        Cache::forever($key, true);
+        $reply->increment('upvotes');
+
+        return redirect()->to($targetUrl)->with('status', 'Terima kasihmu tercatat. Ini ikut menyemangati penjawabnya.');
+    }
+
     public function summarizeThread(string $slug)
     {
         $thread = ForumThread::with(['user', 'replies.user'])->where('slug', $slug)->firstOrFail();

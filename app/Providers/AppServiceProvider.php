@@ -5,6 +5,7 @@ namespace App\Providers;
 use Carbon\Carbon;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -19,7 +20,10 @@ class AppServiceProvider extends ServiceProvider
         Carbon::setLocale('id');
         Carbon::getTranslator()->setMessages('id', ['ago' => ':time lalu']);
 
-        // Bilah dunia NYAKOLA di header: runtut, tetes hari ini, target, surat belum dibaca.
+        Paginator::defaultView('components.pagination');
+        Paginator::defaultSimpleView('components.pagination-simple');
+
+        // Bilah dunia NYAKOLA di header: runtut, tetes hari ini, target, surat belum dibaca, dan lencana baru untuk dirayakan.
         View::composer('layouts.app', function ($view): void {
             $user = auth()->user();
             if (! $user) {
@@ -27,6 +31,7 @@ class AppServiceProvider extends ServiceProvider
             }
             $unread = \App\Models\EmailLog::where('user_id', $user->id)->whereNull('read_at')->count();
             $world = ['unread' => $unread];
+            $celebrationBadges = collect();
             if ($user->isStudent() && ! $user->needsOnboarding()) {
                 $rewards = app(\App\Services\Gamification::class);
                 $world += [
@@ -34,8 +39,12 @@ class AppServiceProvider extends ServiceProvider
                     'today' => $rewards->tetesOn($user, $rewards->today()),
                     'goal' => max(1, (int) $user->daily_goal),
                 ];
+                if (request()->isMethod('GET') && ! request()->expectsJson() && ! request()->routeIs('learn.player.package')) {
+                    $celebrationBadges = $rewards->takeUnseen($user);
+                }
             }
             $view->with('world', $world);
+            $view->with('celebrationBadges', $celebrationBadges);
         });
 
         ResetPassword::toMailUsing(function ($notifiable, string $token) {

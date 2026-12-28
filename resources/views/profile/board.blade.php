@@ -12,7 +12,7 @@
     <header class="space-y-3">
         <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Papan Pekan</h1>
         <p class="text-sm sm:text-base text-nyakola-forest/75 leading-relaxed max-w-2xl hc-muted">
-            Siapa yang paling tekun pekan ini. Yang dihitung adalah tetes, yaitu usaha belajar, bukan nilai ujian. Papan dimulai ulang setiap Senin, jadi setiap pekan semua orang mulai dari nol.
+            Siapa yang paling tekun pekan ini. Yang dihitung adalah tetes—usaha belajar nyatamu, bukan nilai ujian. Papan dimulai ulang tiap Senin, jadi setiap pekan semua teman punya kesempatan yang sama.
         </p>
         <div class="flex flex-wrap items-center gap-3">
             <div class="inline-flex p-1 rounded-full bg-nyakola-forest/5" role="group" aria-label="Lingkup">

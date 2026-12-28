@@ -5,6 +5,9 @@
 @php
     $isSystem = ($scope ?? 'pribadi') === 'sistem';
     $unreadIds = $unreadIds ?? [];
+    $personalCount = $personalCount ?? 0;
+    $systemCount = $systemCount ?? 0;
+    $search = $search ?? '';
     $catLabel = fn ($c) => [
         'welcome' => 'Selamat datang', 'forum_reply' => 'Balai Karsa', 'mentor_reply' => 'Dari mentor',
         'module_approval' => 'Tinjauan modul', 'ruang_bersama' => 'Ruang Bersama', 'spaced_repetition_report' => 'Rapor belajar',
@@ -27,13 +30,25 @@
 >
     {{-- Semua peran kembali lewat navbar. Admin punya saklar kotak surat pribadi dan sistem. --}}
     @if($user->isAdmin())
-    <div class="flex items-center gap-2">
-        <a href="{{ route('emails.index') }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'pribadi' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
-            Kotak suratku
-        </a>
-        <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="px-4 py-2 rounded-full text-xs font-bold transition {{ ($scope ?? 'pribadi') === 'sistem' ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest' }}">
-            Log email sistem
-        </a>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+            <a href="{{ route('emails.index') }}" class="inline-flex items-center min-h-11 px-4 py-2 rounded-full text-xs font-bold transition {{ ! $isSystem ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hc-ink' }}">
+                Kotak suratku ({{ $personalCount }})
+            </a>
+            <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="inline-flex items-center min-h-11 px-4 py-2 rounded-full text-xs font-bold transition {{ $isSystem ? 'bg-nyakola-forest text-nyakola-yellow' : 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hc-ink' }}">
+                Log email sistem ({{ $systemCount }})
+            </a>
+        </div>
+        @if($isSystem)
+            <form method="GET" action="{{ route('emails.index') }}" class="flex gap-2">
+                <input type="hidden" name="cakupan" value="sistem">
+                <input type="search" name="cari" value="{{ $search }}" placeholder="Cari penerima atau subjek..." class="nyakola-input text-xs w-56">
+                <button type="submit" class="min-h-11 px-4 rounded-full nyakola-btn-secondary text-xs">Cari</button>
+                @if($search)
+                    <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="inline-flex items-center min-h-11 px-4 rounded-full border border-nyakola-forest/15 text-xs font-semibold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">Reset</a>
+                @endif
+            </form>
+        @endif
     </div>
     @endif
 
@@ -46,7 +61,7 @@
                 </h1>
                 <p class="text-sm text-nyakola-forest/75 max-w-2xl hc-muted">
                     {{ $isSystem
-                        ? 'Semua email yang dikirim NYAKOLA, untuk memeriksa pengiriman.'
+                        ? 'Semua email yang dikirim NYAKOLA ke seluruh pengguna, untuk memeriksa pengiriman.'
                         : 'Rapor belajar, balasan untuk pertanyaanmu, pengingat Ruang Bersama, dan kabar lain dari NYAKOLA.' }}
                 </p>
             </div>
@@ -57,12 +72,17 @@
     </div>
 
     @if($emails->isEmpty())
-        <div class="nyakola-surface rounded-[2rem] p-12 text-center space-y-3">
+        <div class="nyakola-surface rounded-[2rem] p-12 text-center space-y-4 hc-panel">
             <div class="w-20 h-20 mx-auto">
                 <x-nyakola-art name="bara-curious" alt="Belum ada surat" class="w-full h-full" />
             </div>
-            <p class="font-display font-bold text-lg text-nyakola-forest hc-ink">Belum ada surat</p>
-            <p class="text-sm text-nyakola-forest/70 hc-muted">Surat muncul di sini saat ada yang membalas pertanyaanmu, saat kamu mendaftar sesi Ruang Bersama, atau saat ada rapor belajar baru.</p>
+            <p class="font-display font-bold text-lg text-nyakola-forest hc-ink">{{ $search ? 'Tidak ada email yang cocok' : 'Belum ada surat' }}</p>
+            @if($user->isAdmin() && ! $isSystem && $systemCount > 0)
+                <p class="text-sm text-nyakola-forest/70 max-w-lg mx-auto hc-muted">Belum ada surat pribadi untuk akun admin ini. Seluruh {{ $systemCount }} catatan email yang dikirim sistem ke siswa dan mentor ada di Log email sistem.</p>
+                <a href="{{ route('emails.index', ['cakupan' => 'sistem']) }}" class="inline-flex items-center min-h-11 px-5 rounded-full nyakola-btn-secondary text-sm">Buka Log email sistem ({{ $systemCount }})</a>
+            @else
+                <p class="text-sm text-nyakola-forest/70 max-w-lg mx-auto hc-muted">Surat muncul di sini saat ada yang membalas pertanyaanmu, saat kamu mendaftar sesi Ruang Bersama, atau saat ada rapor belajar baru.</p>
+            @endif
         </div>
     @else
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -85,11 +105,15 @@
                         @if($isSystem)<p class="text-xs opacity-75">Kepada: {{ $mail->recipient_name }} ({{ $mail->recipient_email }})</p>@endif
                     </button>
                 @endforeach
+
+                @if($emails->hasPages())
+                    <div class="pt-2">{{ $emails->links() }}</div>
+                @endif
             </div>
 
             <div id="email-detail-panel" class="lg:col-span-7 scroll-mt-24">
                 @foreach($emails as $mail)
-                    <div x-show="activeId === {{ $mail->id }}" @if(!$loop->first) x-cloak @endif class="nyakola-surface rounded-[2rem] p-7 sm:p-9 space-y-6">
+                    <div x-show="activeId === {{ $mail->id }}" @if(!$loop->first) x-cloak @endif class="nyakola-surface rounded-[2rem] p-7 sm:p-9 space-y-6 hc-panel">
                         <div class="space-y-2 border-b border-nyakola-forest/10 pb-5">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <span class="px-3 py-1 rounded-full bg-nyakola-mint text-nyakola-forest text-xs font-bold">{{ $catLabel($mail->category) }}</span>

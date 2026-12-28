@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AiChatLog;
 use App\Models\AssessmentAttempt;
+use App\Models\ForumThread;
 use App\Models\QuestionItem;
 use App\Models\Module;
 use App\Models\User;
@@ -73,6 +74,28 @@ class LearningController extends Controller
         $isOpen = DiagnosticGate::isOpen($module, $user, $progress);
         $title = $module->code.' · '.$module->title.' · NYAKOLA';
 
+        $modulePeerCount = 0;
+        $modulePeers = collect();
+        $moduleThreads = collect();
+        if ($user) {
+            $peerQuery = UserModuleProgress::where('module_id', $module->id)
+                ->where('user_id', '!=', $user->id)
+                ->where('last_activity_at', '>=', now()->subDays(14));
+            $modulePeerCount = (clone $peerQuery)->count();
+            $modulePeers = User::whereIn('id', (clone $peerQuery)->latest('last_activity_at')->limit(12)->pluck('user_id'))
+                ->where('role', 'student')
+                ->where('leaderboard_visible', true)
+                ->take(4)
+                ->get(['id', 'name', 'avatar_code', 'institution']);
+            $moduleThreads = ForumThread::with('user')
+                ->withAnswerStatus()
+                ->where('module_id', $module->id)
+                ->orderByDesc('is_pinned')
+                ->latest()
+                ->take(2)
+                ->get();
+        }
+
         // Modul topik (asal paket): topik tampil sebagai bab, dengan status materi, misi, dan latihan per topik.
         $isTopicModule = $module->isPackage();
         $topicStatus = [];
@@ -120,7 +143,10 @@ class LearningController extends Controller
             'topicStatus',
             'evaluationOpen',
             'guestStep',
-            'cekCount'
+            'cekCount',
+            'modulePeerCount',
+            'modulePeers',
+            'moduleThreads'
         ));
     }
 

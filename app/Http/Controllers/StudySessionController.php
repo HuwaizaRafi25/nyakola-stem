@@ -226,6 +226,7 @@ class StudySessionController extends Controller
         foreach ($session->participants()->where('users.id', '!=', $session->host_id)->get() as $p) {
             $this->notify($p, $session, 'Sesi "'.$session->title.'" dibatalkan', 'Tuan rumah membatalkan sesi ini. Lihat sesi lain di Ruang Bersama.');
         }
+        NyakolaSystemService::logActivity($user, 'session.cancelled', "{$user->name} membatalkan sesi Ruang Bersama: {$session->title}.", 'StudySession', $session->id);
 
         return redirect()->route('sessions.index')->with('status', 'Sesi dibatalkan dan peserta sudah diberi tahu.');
     }

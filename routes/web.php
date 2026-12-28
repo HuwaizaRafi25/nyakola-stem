@@ -44,9 +44,13 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/kotak-surat', [AuthController::class, 'emailInbox'])->middleware('auth')->name('emails.index');
 
 // Profil, Papan Pekan, Pendamping.
+Route::get('/foto-profil/{file}', [ProfileController::class, 'avatar'])
+    ->where('file', 'u[0-9]+_[a-z0-9]{8}\.(jpg|jpeg|png|webp)')
+    ->name('profile.avatar');
 Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'show'])->name('profile.show');
     Route::post('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profil/sandi', [ProfileController::class, 'updatePassword'])->middleware('throttle:6,1,sandi')->name('profile.password');
     Route::post('/profil/pendamping', [ProfileController::class, 'createGuardianLink'])->middleware('throttle:6,1,pendamping')->name('profile.guardian.create');
     Route::delete('/profil/pendamping', [ProfileController::class, 'revokeGuardianLink'])->name('profile.guardian.revoke');
     Route::get('/profil/data-saya', [ProfileController::class, 'exportData'])->middleware('throttle:6,1')->name('profile.export');
@@ -125,6 +129,7 @@ Route::post('/balai-karsa', [ForumController::class, 'storeThread'])->middleware
 Route::get('/balai-karsa/{slug}', [ForumController::class, 'show'])->name('forum.show');
 Route::post('/balai-karsa/{slug}/balas', [ForumController::class, 'storeReply'])->middleware(['auth', 'throttle:15,1'])->name('forum.reply');
 Route::post('/balai-karsa/balasan/{reply}/terbaik', [ForumController::class, 'markBestReply'])->middleware('auth')->name('forum.best-reply');
+Route::post('/balai-karsa/balasan/{reply}/terbantu', [ForumController::class, 'thankReply'])->middleware(['auth', 'throttle:30,1'])->name('forum.reply-helpful');
 Route::post('/balai-karsa/topik/{thread}/upvote', [ForumController::class, 'upvoteThread'])->middleware(['auth', 'throttle:20,1'])->name('forum.upvote');
 Route::post('/balai-karsa/balasan/{reply}/verifikasi', [ForumController::class, 'verifyReply'])->middleware(['auth', 'role:mentor'])->name('forum.verify-reply');
 Route::post('/balai-karsa/topik/{thread}/sematkan', [ForumController::class, 'pinThread'])->middleware(['auth', 'role:mentor'])->name('forum.pin');
@@ -175,15 +180,18 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/lamaran/{application}/tolak', [MentorApplicationController::class, 'reject'])->name('applications.reject');
     Route::delete('/lamaran/{application}', [MentorApplicationController::class, 'destroy'])->name('applications.delete');
     Route::post('/pengguna', [AdminController::class, 'storeUser'])->name('users.store');
+    Route::patch('/pengguna/{targetUser}', [AdminController::class, 'updateUser'])->name('users.update');
     Route::post('/pengguna/{targetUser}/peran', [AdminController::class, 'updateUserRole'])->name('users.role');
     Route::post('/pengguna/{targetUser}/setujui-mentor', [AdminController::class, 'approveMentorRequest'])->name('users.approve-mentor');
     Route::post('/pengguna/{targetUser}/tolak-mentor', [AdminController::class, 'rejectMentorRequest'])->name('users.reject-mentor');
     Route::delete('/pengguna/{targetUser}', [AdminController::class, 'deleteUser'])->name('users.delete');
     Route::post('/forum/tema', [AdminController::class, 'storeForumCategory'])->name('forum.categories.store');
+    Route::patch('/forum/tema/{category}', [AdminController::class, 'updateForumCategory'])->name('forum.categories.update');
     Route::delete('/forum/tema/{category}', [AdminController::class, 'deleteForumCategory'])->name('forum.categories.delete');
     Route::post('/forum/topik/{thread}/sematkan', [AdminController::class, 'togglePinThread'])->name('forum.threads.pin');
     Route::post('/forum/topik/{thread}/kunci', [AdminController::class, 'toggleLockThread'])->name('forum.threads.lock');
     Route::delete('/forum/topik/{thread}', [AdminController::class, 'deleteThread'])->name('forum.threads.delete');
+    Route::post('/sesi/{session}/batal', [AdminController::class, 'cancelSession'])->name('sessions.cancel');
 });
 // Tautan lama paket Sains Kelas 10 diarahkan ke modul resminya di katalog.
 $legacyPackages = [

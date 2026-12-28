@@ -2,11 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Models\ActivityLog;
+use App\Models\EmailLog;
+use App\Models\ForumCategory;
 use App\Models\Module;
+use App\Models\StudySession;
 use App\Models\User;
+use App\Services\NyakolaSystemService;
 use App\Support\PackageScene;
 use Database\Seeders\CurriculumSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 /**
@@ -96,5 +102,101 @@ class AdminCurationTest extends TestCase
         $this->assertStringContainsString('topik=1', $guest);
         $this->assertSame($guest, PackageScene::url($module, null, 1));
         $this->get($guest)->assertOk();
+    }
+
+    public function test_admin_can_fully_update_user_profile_role_and_password(): void
+    {
+        $admin = $this->admin();
+        $student = User::factory()->create([
+            'name' => 'Siswa Lama',
+            'email' => 'siswa.lama@contoh.id',
+            'institution' => 'SMA 1',
+            'grade' => 10,
+            'role' => 'student',
+            'password' => Hash::make('sandilama123'),
+        ]);
+
+        $this->actingAs($admin)->patch(route('admin.users.update', $student), [
+            'name' => 'Siswa Baru',
+            'email' => 'SISWA.BARU2@contoh.id',
+            'institution' => 'SMK Negeri 2 Bandung',
+            'grade' => 11,
+            'role' => 'student',
+            'password' => 'sandibaru99',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $student->refresh();
+        $this->assertSame(['Siswa Baru', 'siswa.baru2@contoh.id', 'SMK Negeri 2 Bandung', 11, 'student'], [
+            $student->name, $student->email, $student->institution, $student->grade, $student->role,
+        ]);
+        $this->assertTrue(Hash::check('sandibaru99', $student->password));
+        $this->assertTrue(ActivityLog::where('action', 'user.updated')->where('target_id', $student->id)->exists());
+
+        // Admin tidak boleh menurunkan perannya sendiri.
+        $this->patch(route('admin.users.update', $admin), [
+            'name' => $admin->name,
+            'email' => $admin->email,
+            'role' => 'student',
+        ])->assertSessionHasErrors('role');
+        $this->assertSame('admin', $admin->fresh()->role);
+    }
+
+    public function test_admin_mailbox_button_opens_system_email_log_with_matching_count(): void
+    {
+        $admin = $this->admin();
+        $student = User::where('role', 'student')->firstOrFail();
+        NyakolaSystemService::sendAndLogEmail($student, 'welcome', 'Surat Uji Sistem', '<p>Isi surat</p>');
+        $total = EmailLog::count();
+
+        $this->actingAs($admin)->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee("Log email sistem ({$total})")
+            ->assertSee(route('emails.index', ['cakupan' => 'sistem']), false);
+
+        $this->get(route('emails.index', ['cakupan' => 'sistem']))
+            ->assertOk()
+            ->assertSee("Log email sistem ({$total})")
+            ->assertSee('Surat Uji Sistem');
+
+        $this->get(route('emails.index'))
+            ->assertOk()
+            ->assertSee('Kotak suratku (0)')
+            ->assertSee("Buka Log email sistem ({$total})");
+    }
+
+    public function test_admin_can_edit_forum_category_and_cancel_reported_study_session(): void
+    {
+        $admin = $this->admin();
+        $category = ForumCategory::firstOrFail();
+        $this->actingAs($admin)->patch(route('admin.forum.categories.update', $category), [
+            'name' => 'Fisika Terapan',
+            'description' => 'Diskusi konsep fisika dan penerapannya.',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame(['Fisika Terapan', 'Diskusi konsep fisika dan penerapannya.'], [
+            $category->fresh()->name, $category->fresh()->description,
+        ]);
+
+        $host = User::where('role', 'student')->firstOrFail();
+        $session = StudySession::create([
+            'host_id' => $host->id,
+            'kind' => 'bareng',
+            'title' => 'Belajar Gelombang Bareng',
+            'agenda' => 'Bahas soal latihan gelombang elektromagnetik bersama.',
+            'starts_at' => now()->addHours(2),
+            'duration_minutes' => 45,
+            'capacity' => 10,
+            'room_code' => 'Nyakola-UJI1-UJI2-UJI3',
+            'status' => 'scheduled',
+        ]);
+        NyakolaSystemService::logActivity($host, 'session.reported', 'Melaporkan sesi uji.', 'StudySession', $session->id);
+
+        $this->get(route('admin.dashboard', ['tab' => 'forum']))
+            ->assertOk()
+            ->assertSee('Belajar Gelombang Bareng')
+            ->assertSee('Dilaporkan');
+
+        $this->post(route('admin.sessions.cancel', $session))->assertRedirect();
+        $this->assertSame('cancelled', $session->fresh()->status);
+        $this->assertTrue(ActivityLog::where('action', 'session.cancelled')->where('target_id', $session->id)->exists());
     }
 }

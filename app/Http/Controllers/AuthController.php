@@ -217,17 +217,32 @@ class AuthController extends Controller
         /** @var User $user */
         $user = Auth::user();
         $scope = ($user->isAdmin() && $request->query('cakupan') === 'sistem') ? 'sistem' : 'pribadi';
+        $search = trim((string) $request->query('cari', ''));
+        $personalCount = EmailLog::where('user_id', $user->id)->count();
+        $systemCount = $user->isAdmin() ? EmailLog::count() : 0;
 
         $unreadIds = [];
         if ($user->isAdmin() && $scope === 'sistem') {
-            $emails = EmailLog::latest('sent_at')->take(40)->get();
+            $emails = EmailLog::query()
+                ->when($search !== '', fn ($q) => $q->where(fn ($w) => $w
+                    ->where('subject', 'like', "%{$search}%")
+                    ->orWhere('recipient_name', 'like', "%{$search}%")
+                    ->orWhere('recipient_email', 'like', "%{$search}%")))
+                ->latest('sent_at')
+                ->paginate(25)
+                ->withQueryString();
         } else {
-            $emails = EmailLog::where('user_id', $user->id)->latest('sent_at')->take(30)->get();
-            $unreadIds = $emails->whereNull('read_at')->pluck('id')->all();
-            EmailLog::where('user_id', $user->id)->whereNull('read_at')->update(['read_at' => now()]);
+            $emails = EmailLog::where('user_id', $user->id)
+                ->latest('sent_at')
+                ->paginate(25)
+                ->withQueryString();
+            $unreadIds = $emails->getCollection()->whereNull('read_at')->pluck('id')->all();
+            if ($unreadIds) {
+                EmailLog::whereIn('id', $unreadIds)->update(['read_at' => now()]);
+            }
         }
 
-        return view('emails.inbox', compact('emails', 'user', 'scope', 'unreadIds'));
+        return view('emails.inbox', compact('emails', 'user', 'scope', 'unreadIds', 'personalCount', 'systemCount', 'search'));
     }
 
     protected function redirectByRole(User $user)

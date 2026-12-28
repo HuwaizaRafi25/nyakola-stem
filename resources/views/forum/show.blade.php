@@ -43,10 +43,19 @@
             @endif
 
             <div class="pt-5 border-t border-nyakola-forest/10 flex flex-wrap items-center justify-between gap-4">
-                <span class="flex items-center gap-2 text-xs text-nyakola-forest/70 hc-muted">
-                    <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-7 h-7 rounded-full bg-nyakola-mint object-cover">
-                    <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong>
+                @php $askerPublic = $me && $thread->user?->isStudent() && $thread->user?->leaderboard_visible; @endphp
+                <span class="flex items-center gap-2.5 text-xs text-nyakola-forest/70 hc-muted">
+                    @if($askerPublic)
+                        <a href="{{ route('profile.public', $thread->user) }}" class="inline-flex items-center gap-2 hover:underline">
+                            <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-8 h-8 rounded-full bg-nyakola-mint object-cover">
+                            <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name }}</strong>
+                        </a>
+                    @else
+                        <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-8 h-8 rounded-full bg-nyakola-mint object-cover">
+                        <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong>
+                    @endif
                     @if($thread->user?->institution)<span>· {{ $thread->user->institution }}</span>@endif
+                    @if($thread->user?->isStudent() && $thread->user?->grade)<span>· Kelas {{ $thread->user->grade }}</span>@endif
                 </span>
                 <div class="flex flex-wrap items-center gap-2.5">
                     @if($canSummarize)
@@ -89,12 +98,23 @@
         <h2 id="replies-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink">{{ $thread->replies->count() }} jawaban</h2>
 
         @forelse($thread->replies as $reply)
-            @php $byMentor = $reply->isByMentor(); @endphp
+            @php
+                $byMentor = $reply->isByMentor();
+                $replyPublic = $me && $reply->user?->isStudent() && $reply->user?->leaderboard_visible;
+                $alreadyThanked = $me && \Illuminate\Support\Facades\Cache::has('helpful:reply:'.$reply->id.':'.$me->id);
+            @endphp
             <div id="balasan-{{ $reply->id }}" class="rounded-3xl p-6 space-y-3 scroll-mt-24 hc-panel {{ $byMentor ? 'bg-nyakola-mint/60' : 'bg-nyakola-paper' }} {{ $reply->is_best_answer ? 'border-2 border-nyakola-fresh' : ($byMentor ? 'border border-nyakola-fresh/35' : 'border border-nyakola-forest/10') }}">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <img src="{{ $avatarFile($reply->user->avatar_code ?? null) }}" alt="" class="w-7 h-7 rounded-full bg-nyakola-mint object-cover">
-                        <span class="font-bold text-sm text-nyakola-forest hc-ink">{{ $reply->user->name ?? 'Anggota' }}</span>
+                        @if($replyPublic)
+                            <a href="{{ route('profile.public', $reply->user) }}" class="inline-flex items-center gap-2 hover:underline">
+                                <img src="{{ $avatarFile($reply->user->avatar_code ?? null) }}" alt="" class="w-8 h-8 rounded-full bg-nyakola-mint object-cover">
+                                <span class="font-bold text-sm text-nyakola-forest hc-ink">{{ $reply->user->name }}</span>
+                            </a>
+                        @else
+                            <img src="{{ $avatarFile($reply->user->avatar_code ?? null) }}" alt="" class="w-8 h-8 rounded-full bg-nyakola-mint object-cover">
+                            <span class="font-bold text-sm text-nyakola-forest hc-ink">{{ $reply->user->name ?? 'Anggota' }}</span>
+                        @endif
                         @if($byMentor)
                             <span class="px-2.5 py-0.5 rounded-full border border-transparent bg-nyakola-forest text-nyakola-yellow text-[11px] font-bold hc-panel">Dijawab mentor</span>
                         @else
@@ -102,7 +122,10 @@
                             @if($reply->is_mentor_verified)<span class="px-2.5 py-0.5 rounded-full border border-transparent bg-nyakola-forest text-nyakola-cream text-[11px] font-bold hc-panel">✓ Diperiksa mentor</span>@endif
                         @endif
                         @if($reply->is_best_answer)<span class="px-2.5 py-0.5 rounded-full border border-nyakola-fresh bg-nyakola-paper text-nyakola-forest text-[11px] font-bold hc-panel">Pilihan penanya</span>@endif
-                        <span class="text-xs text-nyakola-forest/65 hc-muted">{{ $reply->created_at->diffForHumans() }}</span>
+                        @if($reply->user?->institution)
+                            <span class="text-xs text-nyakola-forest/55 hc-muted">· {{ $reply->user->institution }}</span>
+                        @endif
+                        <span class="text-xs text-nyakola-forest/65 hc-muted">· {{ $reply->created_at->diffForHumans() }}</span>
                     </div>
                     @if($canMark && ! $reply->is_best_answer && $reply->user_id !== $thread->user_id)
                         <form action="{{ route('forum.best-reply', $reply->id) }}" method="POST">
@@ -112,13 +135,26 @@
                     @endif
                 </div>
                 <p class="text-sm sm:text-base text-nyakola-forest/85 leading-relaxed whitespace-pre-line hc-ink">{{ $reply->body }}</p>
-                @if($isMentor && ! $byMentor)
-                    <form action="{{ route('forum.verify-reply', $reply->id) }}" method="POST" class="pt-1">
-                        @csrf
-                        <input type="hidden" name="verified" value="{{ $reply->is_mentor_verified ? 0 : 1 }}">
-                        <button type="submit" class="px-4 py-2 rounded-full bg-white border border-nyakola-forest/20 hover:border-nyakola-forest text-nyakola-forest text-xs font-bold transition hc-panel">{{ $reply->is_mentor_verified ? 'Batalkan verifikasi' : 'Verifikasi jawaban' }}</button>
-                    </form>
-                @endif
+                <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                    @if($me && $reply->user_id !== $me->id)
+                        <form action="{{ route('forum.reply-helpful', $reply->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center gap-1.5 min-h-9 px-3.5 py-1.5 rounded-full border text-xs font-bold transition hc-panel {{ $alreadyThanked ? 'bg-nyakola-mint border-nyakola-fresh text-nyakola-forest' : 'bg-white border-nyakola-forest/15 hover:border-nyakola-forest text-nyakola-forest' }}">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                                Terbantu{{ $reply->upvotes > 0 ? ' · '.$reply->upvotes : '' }}
+                            </button>
+                        </form>
+                    @elseif($reply->upvotes > 0)
+                        <span class="text-xs font-semibold text-nyakola-forest/65 hc-muted">{{ $reply->upvotes }} merasa terbantu</span>
+                    @endif
+                    @if($isMentor && ! $byMentor)
+                        <form action="{{ route('forum.verify-reply', $reply->id) }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="verified" value="{{ $reply->is_mentor_verified ? 0 : 1 }}">
+                            <button type="submit" class="px-4 py-2 rounded-full bg-white border border-nyakola-forest/20 hover:border-nyakola-forest text-nyakola-forest text-xs font-bold transition hc-panel">{{ $reply->is_mentor_verified ? 'Batalkan verifikasi' : 'Verifikasi jawaban' }}</button>
+                        </form>
+                    @endif
+                </div>
             </div>
         @empty
             <p class="text-sm text-nyakola-forest/70 hc-muted">{{ $isMentor ? 'Belum ada jawaban. Penjelasanmu akan menjadi yang pertama.' : 'Belum ada jawaban. Kalau kamu tahu sebagian jawabannya, tulis saja. Penjelasan sebagian pun membantu.' }}</p>

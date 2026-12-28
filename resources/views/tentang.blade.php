@@ -127,10 +127,10 @@
                 </div>
                 <div class="flex flex-col gap-5 max-w-prose lg:pt-9">
                     <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
-                        Bagi masyarakat adat Kampung Naga di Jawa Barat, <strong>nyakola</strong> bukan sekadar mengejar angka di rapor. Orang yang nyakola itu berilmu, peka terhadap alam, dan bijak membumikan ilmunya dalam kehidupan sehari-hari.
+                        Dari khazanah tutur Nusantara, <strong>nyakola</strong> punya arti jauh lebih dalam dari sekadar mengejar angka di rapor. Orang yang nyakola itu jernih nalarnya, peka terhadap alam sekitar, dan bijak membumikan ilmunya untuk sesama.
                     </p>
                     <p class="text-base text-nyakola-forest/85 leading-relaxed hc-muted">
-                        Semangat itu yang kami bawa ke bidang STEM. Literasi sains dan matematika pelajar Indonesia masih tertinggal, seperti terlihat dari skor PISA. Bukan karena pelajarnya tidak mampu, melainkan karena konsep sains sering berhenti di hafalan rumus, tanpa ruang praktik yang mudah diakses. NYAKOLA hadir untuk membuka ruang itu—dipandu semangat trilogi pendidikan Ki Hadjar Dewantara yang kami hidupkan lewat tiga teman belajar.
+                        Semangat itulah yang kami bawa ke ruang belajar STEM. Banyak pelajar di Indonesia bukan tidak mampu memahami sains dan matematika—sering kali mereka cuma belum punya ruang coba yang ramah, sehingga konsep berhenti di hafalan rumus. NYAKOLA membuka ruang itu agar pelajar dari Sabang sampai Merauke bisa bereksperimen sendiri, dipandu trilogi pendidikan Ki Hadjar Dewantara lewat tiga teman belajar.
                     </p>
                 </div>
             </div>
@@ -216,7 +216,7 @@
             </h2>
             <div class="flex flex-col gap-6 lg:pt-1.5">
                 <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">
-                    Akses ke laboratorium belajar yang baik tidak seharusnya terhalang biaya langganan mahal. NYAKOLA dirancang gratis tanpa iklan: simulasinya dibuat ringan agar berjalan langsung di browser perangkat standar tanpa membebani server, sehingga biaya operasional tetap rendah dan keberlanjutannya bisa dijaga lewat semangat kolaborasi pendidikan terbuka.
+                    Ruang praktik sains yang bagus tidak seharusnya terhalang biaya langganan mahal. NYAKOLA dirancang gratis tanpa iklan: simulasinya dibuat ringan agar lancar di browser perangkat standar tanpa membebani kuota, sehingga semua pelajar di Indonesia bisa belajar dengan setara.
                 </p>
                 <a href="{{ route('modules.index') }}" class="self-start inline-flex items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-base">Lihat semua modul →</a>
             </div>

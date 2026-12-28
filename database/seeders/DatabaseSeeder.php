@@ -13,6 +13,7 @@ use App\Models\ForumReply;
 use App\Models\ForumThread;
 use App\Models\LearningDay;
 use App\Models\Module;
+use App\Models\StudySession;
 use App\Models\TetesEvent;
 use App\Models\User;
 use App\Models\UserBadge;
@@ -211,7 +212,7 @@ class DatabaseSeeder extends Seeder
             'title' => 'Mengapa cahaya matahari bisa menggerakkan listrik tanpa mesin?',
             'reading_minutes' => 4,
             'body_narrative' => "Hampir seluruh pembangkit listrik konvensional—baik batubara, air, maupun gas—bekerja dengan satu prinsip mekanis yang sama: memutar turbin agar kumparan di dalam generator berputar menghasilkan listrik. Namun, sel surya (Photovoltaic) bekerja secara sunyi tanpa satu pun komponen yang bergerak.\n\nRahasianya terletak pada sifat alami cahaya. Cahaya matahari bukan sekadar gelombang hangat, melainkan aliran jutaan paket energi mikroskopis bernama foton. Ketika foton ini menumbuk material semikonduktor khusus seperti silikon kristalin, energinya mampu melepaskan elektron dari ikatan atomnya sehingga tercipta aliran listrik searah (DC).",
-            'local_analogy' => 'Bayangkan dua petak sawah terasering bertingkat di lereng pegunungan Priangan. Petak bawah (Silikon Tipe-P) menampung air, sedangkan petak atas (Silikon Tipe-N) berada di ketinggian lebih tinggi. Foton sinar matahari bertindak seperti tenaga yang menimba air dari petak bawah naik ke petak atas. Selama pintu saluran ditutup, air yang mengumpul di atas menghasilkan beda ketinggian yang disebut Tegangan (Volt). Begitu saluran ke kincir beban dibuka lewat kabel, air mengalir deras turun sebagai Arus Listrik (Ampere).',
+            'local_analogy' => 'Bayangkan dua petak sawah terasering bertingkat di lereng pegunungan Nusantara. Petak bawah (Silikon Tipe-P) menampung air, sedangkan petak atas (Silikon Tipe-N) berada di ketinggian lebih tinggi. Foton sinar matahari bertindak seperti tenaga yang menimba air dari petak bawah naik ke petak atas. Selama pintu saluran ditutup, air yang mengumpul di atas menghasilkan beda ketinggian yang disebut Tegangan (Volt). Begitu saluran ke kincir beban dibuka lewat kabel, air mengalir deras turun sebagai Arus Listrik (Ampere).',
             'key_takeaway' => 'Sel surya memanen partikel cahaya (foton) melalui efek fotovoltaik, bukan memanen suhu panas matahari.',
         ]);
 
@@ -403,7 +404,7 @@ class DatabaseSeeder extends Seeder
             'title' => 'Mengatasi sifat matahari yang putus-sambung dengan penyimpanan',
             'reading_minutes' => 4,
             'body_narrative' => "Panel surya hanya memproduksi energi pada siang hari saat sinar matahari tersedia, sementara kebutuhan vital manusia—penerangan rumah, ruang belajar, hingga pendingin vaksin Posyandu—terus berjalan di malam hari. Tanpa sistem penyimpanan energi (Energy Storage System), listrik surya tidak akan mampu menopang kemandirian desa.\n\nAudit lapangan pada proyek PLTS pedesaan menunjukkan fakta penting: sebagian besar kegagalan sistem dalam tahun pertama bukanlah kerusakan panel surya, melainkan kematian dini baterai akibat pengisian tanpa kendali dan pengosongan yang terlalu dalam.",
-            'local_analogy' => 'Dalam tradisi masyarakat Sunda di Kampung Naga, hasil panen padi tidak dihabiskan seketika, melainkan disimpan secara tertib di dalam Leuit (lumbung padi adat). Solar Charge Controller adalah penjaga pintu lumbung yang memastikan hasil panen listrik siang hari masuk dengan aman tanpa merusak struktur sel baterai, dan Battery Management System (BMS) memastikan warga selalu menyisakan cadangan minimal 20% agar lumbung tidak pernah kosong total.',
+            'local_analogy' => 'Di berbagai penjuru Nusantara—mulai dari lumbung padi di Jawa dan Bali, leuit di Tatar Sunda, sampai rangkiang di Minangkabau—hasil panen tidak langsung dihabiskan seketika, melainkan disimpan rapi untuk berjaga di musim paceklik. Solar Charge Controller berperan seperti penjaga pintu lumbung yang mengatur aliran listrik siang hari agar masuk dengan aman tanpa merusak sel baterai, sementara Battery Management System (BMS) memastikan cadangan minimal 20% selalu tersisa agar lumbung energi tidak pernah benar-benar kosong.',
             'key_takeaway' => 'Keandalan sebuah PLTS mandiri sangat ditentukan oleh manajemen pengisian (charger) dan kedisiplinan menjaga batas aman kapasitas baterai.',
         ]);
 
@@ -464,7 +465,7 @@ class DatabaseSeeder extends Seeder
             'title' => 'Menentukan kapasitas baterai untuk hari mendung dan umur pakai',
             'reading_minutes' => 4,
             'body_narrative' => "Di daerah pedesaan Indonesia yang sering mengalami hujan dua hari berturut-turut, merancang baterai hanya untuk satu malam saja membuat listrik desa padam ketika cuaca mendung. Insinyur energi terbarukan memperhitungkan Days of Autonomy (DoA) dan C-Rate pengisian aman.\n\nIstilah C-Rate menyatakan laju arus relatif terhadap kapasitas nominal (Ah). Baterai 100 Ah pada laju 0.2C aman diisi maksimal 0.2 × 100 = 20 Ampere. Selain itu, membandingkan biaya awal (CAPEX) dengan jumlah siklus hidup (LCOE per siklus) membuktikan bahwa teknologi LiFePO4 yang tahan ribuan siklus hingga DoD 80% jauh lebih hemat dalam jangka 5 tahun dibanding aki VRLA biasa.",
-            'local_analogy' => 'Menghitung Days of Autonomy mirip menyiapkan cadangan beras di Leuit untuk menghadapi masa paceklik hujan 2–3 hari berturut-turut, sementara C-Rate adalah batas kecepatan mengisi gentong agar tidak meluber dan retak.',
+            'local_analogy' => 'Menghitung Days of Autonomy mirip menyiapkan cadangan beras di lumbung untuk menghadapi hujan 2–3 hari berturut-turut, sementara C-Rate adalah batas kecepatan mengisi wadah agar tidak meluber dan rusak.',
             'process_steps_json' => [
                 'Rumus Kapasitas Mandiri (Ah): C_bank = (Energi_harian_Wh × Days_of_Autonomy) / (V_sistem × DoD_maks × η_sistem).',
                 'Batas Arus Aman (C-Rate): Untuk baterai 100 Ah dengan batas 0.2C–0.3C, arus dari MPPT idealnya dijaga pada rentang 18–25 Ampere.',
@@ -753,8 +754,20 @@ class DatabaseSeeder extends Seeder
             'password' => $password,
             'role' => 'mentor',
             'institution' => 'Polman Bandung — Pusat EBT RESD',
+            'bio' => 'Praktisi energi terbarukan dan pembimbing proyek rekayasa untuk pelajar SMA dan SMK.',
             'avatar_code' => 'aru-cendrawasih',
             'is_demo' => true,
+        ]);
+
+        $mentorSains = User::create([
+            'name' => 'Rina Kusuma, S.Pd.',
+            'email' => 'mentor.sains@nyakola.id',
+            'password' => $password,
+            'role' => 'mentor',
+            'institution' => 'SMAN 1 Yogyakarta',
+            'bio' => 'Pengajar Fisika dan Matematika SMA. Suka menemani siswa membongkar konsep dari kejadian sehari-hari.',
+            'avatar_code' => 'aru-happy',
+            'is_demo' => false,
         ]);
 
         $peer1 = User::create([
@@ -764,6 +777,8 @@ class DatabaseSeeder extends Seeder
             'role' => 'student',
             'institution' => 'SMAN 3 Bandung',
             'grade' => 10,
+            'focus_strand' => 'science',
+            'bio' => 'Suka eksperimen fisika dan lagi mendalami gerak serta kelistrikan dasar.',
             'onboarded_at' => now()->subDays(20),
             'avatar_code' => 'raka-komodo',
             'is_demo' => false,
@@ -776,8 +791,122 @@ class DatabaseSeeder extends Seeder
             'role' => 'student',
             'institution' => 'SMKN 2 Bandung',
             'grade' => 12,
+            'focus_strand' => 'engineering',
+            'bio' => 'Pelajar SMK yang senang merakit sistem kelistrikan dan berbagi catatan belajar.',
             'onboarded_at' => now()->subDays(30),
             'avatar_code' => 'aru-cendrawasih',
+            'is_demo' => false,
+        ]);
+
+        $fajar = User::create([
+            'name' => 'Fajar Hidayat',
+            'email' => 'fajar@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Makassar',
+            'grade' => 10,
+            'focus_strand' => 'science',
+            'bio' => 'Lagi ngejar materi mekanika dan senang ngoprek sensor Arduino di rumah.',
+            'onboarded_at' => now()->subDays(18),
+            'avatar_code' => 'raka-happy',
+            'is_demo' => false,
+        ]);
+
+        $kirana = User::create([
+            'name' => 'Kirana Putri Maharani',
+            'email' => 'kirana@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 5 Surabaya',
+            'grade' => 11,
+            'focus_strand' => 'mathematics',
+            'bio' => 'Paling suka latihan matriks dan statistika. Kadang masih suka ketukar tanda minus.',
+            'onboarded_at' => now()->subDays(16),
+            'avatar_code' => 'aru-curious',
+            'is_demo' => false,
+        ]);
+
+        $bagas = User::create([
+            'name' => 'Bagas Pratama Siregar',
+            'email' => 'bagas@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Medan',
+            'grade' => 10,
+            'focus_strand' => 'technology',
+            'bio' => 'Baru mulai belajar algoritma dan gerbang logika, target bikin proyek mini semester ini.',
+            'onboarded_at' => now()->subDays(14),
+            'avatar_code' => 'bara-ready',
+            'is_demo' => false,
+        ]);
+
+        $ayu = User::create([
+            'name' => 'Ni Luh Ayu Lestari',
+            'email' => 'ayu@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Denpasar',
+            'grade' => 11,
+            'focus_strand' => 'science',
+            'bio' => 'Senang diskusi fluida dan termodinamika. Yuk belajar bareng biar makin kebayang.',
+            'onboarded_at' => now()->subDays(22),
+            'avatar_code' => 'aru-reading',
+            'is_demo' => false,
+        ]);
+
+        $rafi = User::create([
+            'name' => 'Rafi Akbar Maulana',
+            'email' => 'rafi@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMKN 4 Pontianak',
+            'grade' => 12,
+            'focus_strand' => 'engineering',
+            'bio' => 'Anak SMK kelistrikan. Lagi dalami energi surya, baterai, dan sistem kontrol.',
+            'onboarded_at' => now()->subDays(25),
+            'avatar_code' => 'bara-thinking',
+            'is_demo' => false,
+        ]);
+
+        $salma = User::create([
+            'name' => 'Salma Azzahra',
+            'email' => 'salma@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Padang',
+            'grade' => 12,
+            'focus_strand' => 'mathematics',
+            'bio' => 'Pelan-pelan menuntaskan turunan, integral, dan listrik dinamis buat persiapan kuliah.',
+            'onboarded_at' => now()->subDays(19),
+            'avatar_code' => 'raka-reading',
+            'is_demo' => false,
+        ]);
+
+        $yohanes = User::create([
+            'name' => 'Yohanes Wenda',
+            'email' => 'yohanes@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 1 Jayapura',
+            'grade' => 11,
+            'focus_strand' => 'engineering',
+            'bio' => 'Tertarik banget sama energi angin dan mikrohidro untuk daerah pegunungan.',
+            'onboarded_at' => now()->subDays(15),
+            'avatar_code' => 'bara-happy',
+            'is_demo' => false,
+        ]);
+
+        $aulia = User::create([
+            'name' => 'Aulia Rahmawati',
+            'email' => 'aulia@nyakola.id',
+            'password' => $password,
+            'role' => 'student',
+            'institution' => 'SMAN 3 Yogyakarta',
+            'grade' => 10,
+            'focus_strand' => 'mathematics',
+            'bio' => 'Suka gambar grafik fungsi dan cari pola di soal peluang.',
+            'onboarded_at' => now()->subDays(11),
+            'avatar_code' => 'aru-happy',
             'is_demo' => false,
         ]);
 
@@ -986,70 +1115,27 @@ class DatabaseSeeder extends Seeder
             'upvotes' => 9,
         ]);
 
-        $t1 = ForumThread::create([
-            'forum_category_id' => $cats['proyek']->id,
-            'user_id' => $siswaAktif->id,
-            'slug' => 'perbandingan-baterai-lifepo4-vs-vrla-untuk-plts-desa',
-            'title' => 'Perbandingan Baterai LiFePO4 vs VRLA Gel untuk Proyek PLTS Posyandu Desa',
-            'body' => 'Halo rekan-rekan Balai Karsa, tim kami sedang merancang purwarupa PLTS 300 Wp untuk penerangan balai warga. Secara anggaran awal, baterai VRLA 100 Ah memang lebih murah dibanding LiFePO4. Namun melihat simulasi Depth of Discharge di Modul 02, VRLA hanya disarankan DoD 50% sedangkan LiFePO4 bisa aman di DoD 80% dengan ribuan siklus. Menurut rekan-rekan dan Bapak/Ibu Mentor, untuk jangka waktu 3 tahun mana yang sebenarnya lebih hemat?',
-            'is_pinned' => true,
-            'is_solved' => true,
-            'views_count' => 84,
-            'upvotes' => 16,
-            'ai_summary_text' => 'Diskusi menyimpulkan bahwa meski biaya awal VRLA lebih rendah, LiFePO4 lebih ekonomis untuk penggunaan di atas 2 tahun karena ketahanan DoD 80% dan jumlah siklus yang 4 hingga 5 kali lebih panjang.',
-            'cover_path' => 'images/nyakola/footer-eco-nusantara.webp',
-            'module_id' => $modulBattery->id,
-        ]);
-
-        ForumReply::create([
-            'forum_thread_id' => $t1->id,
-            'user_id' => $mentor->id,
-            'body' => 'Pertanyaan kalkulasi teknik yang sangat baik, Nadia. Gunakan indikator LCOE (Levelized Cost of Energy) per siklus. VRLA umumnya perlu diganti tiap 1.5 tahun di iklim tropis Indonesia, sedangkan LiFePO4 dengan BMS yang baik bertahan 5 hingga 8 tahun. Jadi untuk layanan vital seperti Posyandu, LiFePO4 jauh lebih berkelanjutan.',
-            'is_best_answer' => true,
-            'is_mentor_verified' => true,
-            'upvotes' => 14,
-        ]);
-
-        $t2 = ForumThread::create([
-            'forum_category_id' => $cats['konsep']->id,
-            'user_id' => $peer1->id,
-            'slug' => 'cara-mudah-memahami-c-rate-pada-spesifikasi-baterai',
-            'module_id' => $modulBattery->id,
-            'title' => 'Bagaimana Cara Mudah Memahami Istilah C-Rate (0.2C, 0.5C, 1C) pada Baterai?',
-            'body' => 'Saat membaca datasheet baterai di Modul 02, aku sering melihat rekomendasi pengisian maksimal 0.2C atau 0.5C. Cara menghitungnya dalam satuan Ampere bagaimana ya supaya tidak salah memilih arus MPPT?',
-            'is_solved' => true,
-            'views_count' => 52,
-            'upvotes' => 9,
-        ]);
-
-        ForumReply::create([
-            'forum_thread_id' => $t2->id,
-            'user_id' => $siswaAktif->id,
-            'body' => 'Gampang kok Rizky: huruf C itu mewakili kapasitas nominal Ah baterai. Jadi untuk baterai 100 Ah, laju 1C artinya 100 Ampere (penuh/habis dalam 1 jam). Kalau spesifikasi menyarankan arus pengisian aman 0.2C, berarti tinggal kalikan 0.2 × 100 Ah = 20 Ampere maksimal.',
-            'is_best_answer' => true,
-            'is_mentor_verified' => true,
-            'upvotes' => 12,
-        ]);
-
-        ForumThread::create([
-            'forum_category_id' => $cats['belajar']->id,
-            'user_id' => $peer2->id,
-            'slug' => 'cara-membagi-waktu-belajar-dengan-pr-sekolah',
-            'title' => 'Bagaimana cara kalian membagi waktu belajar dengan PR sekolah?',
-            'body' => 'Pulang sekolah sering sudah capek, lalu masih ada PR. Aku ingin tetap belajar sedikit setiap hari di sini, tapi sering lupa atau malas. Teman-teman biasanya belajar jam berapa dan berapa lama?',
-            'views_count' => 41,
-            'upvotes' => 11,
-        ]);
-
-        ForumThread::create([
-            'forum_category_id' => $cats['konsep']->id,
-            'user_id' => $siswaBaru->id,
-            'slug' => 'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem',
-            'title' => 'Kenapa penumpang terdorong ke depan saat angkot mengerem mendadak?',
-            'body' => 'Di topik pertama Hukum Newton dijelaskan soal kelembaman. Tapi aku masih bingung: kan tidak ada yang mendorong penumpang ke depan, kenapa badan kita tetap maju? Apakah ada gaya ke depan yang muncul saat mengerem?',
-            'views_count' => 29,
-            'upvotes' => 13,
-        ]);
+        $this->seedRichForum(
+            $cats,
+            $modulSolar,
+            $modulBattery,
+            [
+                'baru' => $siswaBaru,
+                'aktif' => $siswaAktif,
+                'mentor' => $mentor,
+                'rina' => $mentorSains,
+                'rizky' => $peer1,
+                'siti' => $peer2,
+                'fajar' => $fajar,
+                'kirana' => $kirana,
+                'bagas' => $bagas,
+                'ayu' => $ayu,
+                'rafi' => $rafi,
+                'salma' => $salma,
+                'yohanes' => $yohanes,
+                'aulia' => $aulia,
+            ]
+        );
 
         AiChatLog::create([
             'user_id' => $siswaAktif->id,
@@ -1112,7 +1198,550 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        $this->seedSampleWorld($siswaAktif, [$peer1, $peer2]);
+        $this->seedSampleWorld($siswaAktif, [$peer1, $peer2, $fajar, $kirana, $bagas, $ayu, $rafi, $salma, $yohanes, $aulia]);
+    }
+
+    /** Percakapan Balai Karsa yang realistis lintas kota dan rumpun STEM (2 halaman penuh). */
+    private function seedRichForum(array $cats, Module $modulSolar, Module $modulBattery, array $u): void
+    {
+        $addThread = function (array $attrs, array $replies = []) {
+            $createdAt = $attrs['created_at'] ?? now()->subDays(2);
+            unset($attrs['created_at']);
+            $thread = new ForumThread($attrs);
+            $thread->created_at = $createdAt;
+            $thread->updated_at = $createdAt;
+            $thread->save();
+
+            foreach ($replies as $idx => $r) {
+                $rAt = $createdAt->copy()->addHours(2 + $idx * 3);
+                $reply = new ForumReply([
+                    'forum_thread_id' => $thread->id,
+                    'user_id' => $r['user']->id,
+                    'body' => $r['body'],
+                    'is_best_answer' => (bool) ($r['best'] ?? false),
+                    'is_mentor_verified' => (bool) ($r['verified'] ?? $r['user']->isMentor()),
+                    'upvotes' => (int) ($r['upvotes'] ?? 0),
+                ]);
+                $reply->created_at = $rAt;
+                $reply->updated_at = $rAt;
+                $reply->save();
+            }
+
+            return $thread;
+        };
+
+        // 1. Disematkan · Proyek · Diskusi panjang 5 balasan
+        $addThread([
+            'forum_category_id' => $cats['proyek']->id,
+            'user_id' => $u['aktif']->id,
+            'slug' => 'perbandingan-baterai-lifepo4-vs-vrla-untuk-plts-desa',
+            'title' => 'Perbandingan Baterai LiFePO4 vs VRLA Gel untuk Proyek PLTS Posyandu Desa',
+            'body' => "Halo teman-teman Balai Karsa, tim kami lagi merancang purwarupa PLTS 300 Wp buat penerangan dan kulkas kecil Posyandu. Dari segi harga awal, baterai VRLA 100 Ah memang jauh lebih ramah di kantong dibanding LiFePO4.\n\nTapi habis nyoba simulasi Depth of Discharge di Modul E12-01, VRLA cuma aman dikuras sampai DoD 50%, sedangkan LiFePO4 kuat sampai DoD 80% dengan ribuan siklus. Kalau dihitung buat pemakaian 3–5 tahun, sebenarnya mana yang lebih hemat dan aman ya?",
+            'is_pinned' => true,
+            'is_solved' => true,
+            'views_count' => 148,
+            'upvotes' => 24,
+            'ai_summary_text' => 'Peserta sepakat bahwa meski biaya beli awal VRLA lebih murah, LiFePO4 jauh lebih ekonomis untuk pemakaian jangka panjang di atas 2 tahun karena kapasitas terpakainya lebih besar (DoD 80%), bobotnya jauh lebih ringan untuk logistik daerah terpencil, dan umur siklusnya 4–5 kali lebih panjang.',
+            'cover_path' => 'images/nyakola/footer-eco-nusantara.webp',
+            'module_id' => $modulBattery->id,
+            'created_at' => now()->subDays(9),
+        ], [
+            [
+                'user' => $u['rafi'],
+                'upvotes' => 7,
+                'body' => 'Di bengkel SMK-ku di Pontianak kemarin kami sempat bongkar PLTS kecil yang pakai VRLA 100 Ah. Baru jalan sekitar 14 bulan tegangannya sudah drop tiap jam 11 malam karena ternyata warga sering menyalakan beban sampai baterai hampir habis. Jadi kapasitas terpakai VRLA yang beneran aman itu cuma sekitar 50 Ah, artinya buat dapat energi bersih 80 Ah kamu butuh dua aki VRLA.',
+            ],
+            [
+                'user' => $u['yohanes'],
+                'upvotes' => 5,
+                'body' => 'Setuju sama Rafi. Tambahan satu lagi yang sering kelupaan: beratnya! Di daerah pegunungan Papua tempatku, bawa dua aki VRLA itu bisa lebih dari 60 kg, ongkos angkutnya saja sudah mahal. LiFePO4 kapasitas sama beratnya kurang dari separuhnya, jadi jauh lebih realistis buat lokasi yang akses jalannya belum mulus.',
+            ],
+            [
+                'user' => $u['aktif'],
+                'upvotes' => 3,
+                'body' => 'Wah baru kepikiran soal berat dan jumlah unitnya! Kalau butuh dua VRLA biar setara 1 LiFePO4, berarti selisih harga awalnya sebenarnya nggak sejauh yang kukira ya? Cuma yang bikin agak ragu, apakah semua controller MPPT cocok sama LiFePO4?',
+            ],
+            [
+                'user' => $u['mentor'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 19,
+                'body' => "Analisis Nadia, Rafi, dan Yohanes sudah tepat sekali. Dalam rekayasa energi, kita menilai baterai pakai biaya per siklus energi terpakai (LCOE), bukan harga beli di hari pertama.\n\n1. Untuk 80 Ah terpakai per malam, VRLA (DoD 50%) butuh minimal 160 Ah, sedangkan LiFePO4 (DoD 80%) cukup 100 Ah.\n2. Di suhu ruang tropis Indonesia (30–35°C), umur VRLA biasanya 1,5–2 tahun, sementara LiFePO4 dengan BMS aktif bisa bertahan 5–8 tahun.\n3. Soal MPPT: pastikan pilih MPPT yang punya profil pengisian LiFePO4 (tegangan serap 14,4V–14,6V dan tanpa mode equalization, karena mode equalization milik aki timbal justru merusak sel litium).",
+            ],
+            [
+                'user' => $u['aktif'],
+                'upvotes' => 6,
+                'body' => 'Detail tentang mode equalization itu super penting, Pak! Untung sempat nanya di sini sebelum beli komponennya. Aku jadikan pilihan penanya ya, makasih banyak Pak Hendra, Rafi, dan Yohanes!',
+            ],
+        ]);
+
+        // 2. Konsep · Hukum Newton · Diskusi panjang 5 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['baru']->id,
+            'slug' => 'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem',
+            'title' => 'Kenapa penumpang terdorong ke depan saat angkot mengerem mendadak?',
+            'body' => "Di topik pertama Hukum Newton dijelaskan soal kelembaman. Tapi aku masih agak bingung: pas angkot ngerem mendadak, kan nggak ada tangan atau benda yang mendorong badan kita dari belakang. Terus kenapa badan kita bisa ke depan? Apakah pas ngerem itu tiba-tiba muncul gaya dorong ke depan?",
+            'is_solved' => true,
+            'views_count' => 112,
+            'upvotes' => 18,
+            'created_at' => now()->subDays(8),
+        ], [
+            [
+                'user' => $u['fajar'],
+                'upvotes' => 8,
+                'body' => 'Dulu aku juga mikir gitu, Galih! Coba bayangin kamu lagi megang gelas berisi air sambil lari, lalu kaki kamu mendadak berhenti. Airnya tumpah ke depan bukan karena ada yang dorong dari belakang, tapi karena airnya masih mempertahankan gerak majunya sementara gelasnya berhenti duluan.',
+            ],
+            [
+                'user' => $u['baru'],
+                'upvotes' => 2,
+                'body' => 'Ohhh masuk akal juga analogi gelas airnya. Berarti pas kita ngerasa "terdorong" itu sebenarnya cuma kursi dan lantai angkotnya yang berhenti duluan, sedangkan badan atas kita lanjut meluncur ke depan ya?',
+            ],
+            [
+                'user' => $u['aulia'],
+                'upvotes' => 6,
+                'body' => 'Betul banget! Coba buka lagi Studio 3D topik 1 Hukum Newton terus perhatikan panah gayanya pas rem ditekan. Di situ kelihatan jelas nggak ada panah gaya ke depan sama sekali—yang ada cuma gaya gesek rem ke belakang pada kendaraan.',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 15,
+                'body' => "Tepat sekali penjelasan Fajar dan Aulia! Ini salah satu miskonsepsi paling klasik di fisika.\n\nKalau dilihat dari pinggir jalan (kerangka diam), TIDAK ADA gaya ke depan yang bekerja pada penumpang. Sebelum direm, angkot dan badanmu sama-sama melaju misalnya 40 km/jam. Saat rem bekerja, lantai dan kursi mendapat gaya ke belakang sehingga melambat. Badanmu cenderung mempertahankan kecepatan 40 km/jam sesuai Hukum I Newton (inersia), makanya badanmu tampak maju relatif terhadap kursi.\n\nItu juga alasan kenapa sabuk pengaman penting: dialah yang memberi gaya ke belakang pada badanmu agar ikut melambat bersama mobil.",
+            ],
+            [
+                'user' => $u['baru'],
+                'upvotes' => 4,
+                'body' => 'Baru bener-bener ngeh sekarang! Pantas saja di soal Cek awal tadi aku jawab "ada gaya dorong ke depan" dengan yakin ternyata salah. Makasih semuanya!',
+            ],
+        ]);
+
+        // 3. Konsep · Fluida · Diskusi sangat panjang 6 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['ayu']->id,
+            'slug' => 'kenapa-air-di-pipa-menyempit-tekanannya-malah-turun',
+            'title' => 'Kok air yang lewat pipa menyempit tekanannya malah turun, bukan naik?',
+            'body' => "Jujur bagian pipa Venturi di modul Fluida bikin kepalaku muter. Di logika sehari-hari, kalau selang air ujungnya dipencet biar sempit, semprotannya jadi makin kencang—jadi kupikir tekanannya pasti makin tinggi dong?\n\nTapi di percobaan Studio dan Hukum Bernoulli malah kebalik: di leher pipa yang sempit, kecepatan air naik tapi tekanannya justru paling rendah sampai bisa menyedot cairan dari tabung bawah. Gimana sih cara membayangkan biar ini masuk akal?",
+            'is_solved' => true,
+            'views_count' => 134,
+            'upvotes' => 21,
+            'created_at' => now()->subDays(7),
+        ], [
+            [
+                'user' => $u['kirana'],
+                'upvotes' => 9,
+                'body' => 'Sama persis, Ayu! Aku juga tadi di soal Cek awal pilih "tekanan naik" pakai tombol Sangat yakin, eh langsung kena merah. Ternyata kita sering tertukar antara "kecepatan semprotan" dengan "tekanan ke dinding pipa".',
+            ],
+            [
+                'user' => $u['rizky'],
+                'upvotes' => 7,
+                'body' => 'Cara mikir yang bikin aku langsung paham: bayangin massa air yang mau masuk dari pipa lebar ke leher sempit. Supaya airnya dipercepat (dari lambat ke cepat), HARUS ada dorongan lebih kuat dari belakang daripada dari depan. Artinya tekanan di pipa lebar (belakang) wajib lebih tinggi daripada tekanan di leher sempit (depan)!',
+            ],
+            [
+                'user' => $u['ayu'],
+                'upvotes' => 4,
+                'body' => 'Eh tunggu Rizky, keren banget cara mikir itu! Jadi kalau tekanan di bagian sempit justru lebih tinggi, airnya malah bakal ketahan dan melambat bukannya makin ngebut ya?',
+            ],
+            [
+                'user' => $u['rizky'],
+                'upvotes' => 6,
+                'body' => 'Nah iya! Itu langsung nyambung sama Hukum II Newton juga. Karena air butuh resultan gaya ke depan untuk bertambah cepat di bagian sempit, tekanan di bagian sempit harus lebih kecil daripada tekanan di bagian lebar.',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 18,
+                'body' => "Penjelasan Rizky memakai sebab-akibat gaya itu luar biasa jernih. Kamu juga bisa melihatnya dari kekekalan energi Bernoulli: energi total tiap satuan volume air itu tetap (tekanan + energi kinetik).\n\nSaat masuk pipa sempit, debit air tetap sehingga laju air wajib naik drastis. Tambahan energi kinetik itu tidak muncul dari udara kosong—ia \"dibayar\" dari penurunan energi tekanannya. Makanya di bagian leher sempit, tekanan terhadap dinding pipa turun cukup rendah untuk mengisap pupuk cair atau bahan bakar pada karburator.\n\nKalau ujung selang kamu pencet, yang terasa sakit di tanganmu itu tumbukan momentum air berkecepatan tinggi, bukan tekanan statis di dalam leher selangnya.",
+            ],
+            [
+                'user' => $u['ayu'],
+                'upvotes' => 5,
+                'body' => 'Akhirnya klik di kepala! Bagian "tambahan energi kinetik dibayar dari penurunan tekanan" bikin rumus Bernoulli nggak terasa hafalan lagi. Makasih Rizky, Kirana, dan Bu Rina!',
+            ],
+        ]);
+
+        // 4. Latihan soal · Matriks · Diskusi panjang 5 balasan
+        $addThread([
+            'forum_category_id' => $cats['soal']->id,
+            'user_id' => $u['kirana']->id,
+            'slug' => 'tips-biar-tidak-kebalik-urutan-perkalian-matriks',
+            'title' => 'Suka kebalik urutan perkalian matriks A × B sama B × A, ada cara cepat ngeceknya?',
+            'body' => "Pas ngerjain latihan Modul M11-02 (Matriks) tentang rekap stok koperasi, aku sering salah pasang posisi matriks: harusnya harga × jumlah atau jumlah × harga. Kadang ukurannya sama-sama 2×2 jadi nggak ketahuan salah posisi, tapi hasil akhirnya beda jauh. Teman-teman punya trik khusus biar nggak kebalik?",
+            'is_solved' => true,
+            'views_count' => 96,
+            'upvotes' => 15,
+            'created_at' => now()->subDays(6),
+        ], [
+            [
+                'user' => $u['salma'],
+                'upvotes' => 8,
+                'body' => 'Trik paling ampuh menurutku: tulis LABEL satuan di pinggir baris dan kolomnya! Misal matriks pertama barisnya = nama toko, kolomnya = jenis barang (buku, pulpen). Supaya nyambung, matriks kedua BARIS-nya wajib jenis barang (buku, pulpen) dan kolomnya = harga. Label yang ketemu di tengah harus sama persis.',
+            ],
+            [
+                'user' => $u['fajar'],
+                'upvotes' => 5,
+                'body' => 'Bener banget cara Salma. Aku juga biasain pakai jari: telunjuk kiri jalan mendatar menyusuri baris matriks kiri, telunjuk kanan jalan turun menyusuri kolom matriks kanan. Kalau item yang ditunjuk kiri (misal jumlah pulpen) nggak cocok sama yang ditunjuk kanan (misal harga buku), langsung ketahuan urutannya terbalik.',
+            ],
+            [
+                'user' => $u['kirana'],
+                'upvotes' => 3,
+                'body' => 'Ohh jadi kalau (Toko × Barang) dikali (Barang × Harga), hasilnya otomatis jadi (Toko × Harga) ya! Kalau kubalik jadi (Barang × Harga) × (Toko × Barang), bagian tengahnya "Harga" ketemu "Toko"—nggak nyambung sama sekali!',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 13,
+                'body' => 'Tepat sekali, Kirana! Itu adalah penerapan analisis dimensi dalam aljabar linear. Prinsip "label dalam harus cocok dan akan saling menghilangkan" bekerja bukan cuma untuk ukuran 2×2, tapi juga nanti di pemodelan data dan pemrograman. Coba terapkan cara tulis label ini di misi koperasi Studio M11-02, pasti jauh lebih cepat dan minim salah hitung.',
+            ],
+            [
+                'user' => $u['kirana'],
+                'upvotes' => 4,
+                'body' => 'Barusan dicoba di Latihan Asah 10 soal dan nol kesalahan posisi! Makasih banyak Salma, Fajar, dan Bu Rina.',
+            ],
+        ]);
+
+        // 5. Cara belajar · Diskusi panjang 5 balasan
+        $addThread([
+            'forum_category_id' => $cats['belajar']->id,
+            'user_id' => $u['siti']->id,
+            'slug' => 'cara-membagi-waktu-belajar-dengan-pr-sekolah',
+            'title' => 'Bagaimana cara kalian membagi waktu belajar dengan PR sekolah?',
+            'body' => "Pulang sekolah sore sering sudah capek, ditambah ada tugas praktik dan PR. Aku pengen banget tetap rutin belajar sedikit tiap hari di NYAKOLA supaya runtut nggak putus, tapi sering keburu ketiduran. Kalian biasanya nyelipin waktu belajar jam berapa dan strategi apa yang paling jalan?",
+            'is_solved' => true,
+            'views_count' => 121,
+            'upvotes' => 22,
+            'created_at' => now()->subDays(6)->addHours(5),
+        ], [
+            [
+                'user' => $u['aktif'],
+                'upvotes' => 10,
+                'body' => 'Aku dulu juga sering tumbang kalau nunggu malam banget, Siti. Sekarang aku pasang aturan kecil: habis Maghrib sebelum buka media sosial, aku kerjain 1 topik atau 1 misi studio dulu sekitar 15–20 menit. Karena pendek, rasanya nggak berat. Habis itu baru ngerjain PR sekolah.',
+            ],
+            [
+                'user' => $u['bagas'],
+                'upvotes' => 8,
+                'body' => 'Yang paling nolong aku justru nurunin target harian di Profil jadi "Santai (20 tetes)" pas pekan lagi banyak tugas sekolah. Ternyata efek psikologisnya gede banget: nggak merasa gagal tiap hari, runtut tetap aman, dan sering kali pas udah mulai malah keterusan sampai 40 tetes sendiri.',
+            ],
+            [
+                'user' => $u['yohanes'],
+                'upvotes' => 6,
+                'body' => 'Kalau aku kebalikannya Nadia—malam sering ngantuk, jadi aku ambil 15 menit pagi habis subuh sebelum berangkat sekolah. Otak masih segar, biasanya cukup buat 1 Latihan Asah 10 soal atau review kartu Diuji ulang.',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 16,
+                'body' => "Senang sekali membaca strategi kalian yang semuanya realistis. Dalam riset belajar, sesi pendek 15–20 menit yang rutin jauh lebih kuat menempel di memori jangka panjang dibanding belajar maraton 3 jam seminggu sekali.\n\nTiga kunci dari cerita teman-teman di atas: (1) kaitkan ke kebiasaan yang sudah ada (habis Maghrib atau pagi sebelum berangkat), (2) kecilkan target saat jadwal sekolah padat agar tidak berhenti total, dan (3) pakai modul yang kebetulan sedang dibahas guru di kelas supaya sekali jalan dapat dua manfaat.",
+            ],
+            [
+                'user' => $u['siti'],
+                'upvotes' => 5,
+                'body' => 'Ide nurunin target ke 20 tetes pas lagi padat tugas sama belajar 15 menit sebelum buka HP bakal langsung kucoba mulai malam ini. Makasih banyak teman-teman dan Bu Rina!',
+            ],
+        ]);
+
+        // 6. Konsep · C-Rate Baterai · 4 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['rizky']->id,
+            'slug' => 'cara-mudah-memahami-c-rate-pada-spesifikasi-baterai',
+            'module_id' => $modulBattery->id,
+            'title' => 'Bagaimana Cara Mudah Memahami Istilah C-Rate (0.2C, 0.5C, 1C) pada Baterai?',
+            'body' => 'Saat membaca datasheet baterai di Modul E12-01, aku sering melihat rekomendasi arus pengisian maksimal 0.2C atau 0.5C. Cara menerjemahkannya ke satuan Ampere gimana ya supaya tidak salah atur arus MPPT?',
+            'is_solved' => true,
+            'views_count' => 78,
+            'upvotes' => 14,
+            'created_at' => now()->subDays(5),
+        ], [
+            [
+                'user' => $u['aktif'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 12,
+                'body' => 'Gampang kok Rizky: huruf C itu mewakili kapasitas nominal Ah baterai. Jadi untuk baterai 100 Ah, laju 1C artinya arus 100 Ampere (habis atau penuh dalam 1 jam). Kalau spesifikasi menyarankan pengisian aman 0,2C, tinggal kalikan 0,2 × 100 Ah = 20 Ampere maksimal.',
+            ],
+            [
+                'user' => $u['rafi'],
+                'upvotes' => 6,
+                'body' => 'Tambahan praktis: untuk aki VRLA/timbal biasanya mentok aman di 0,1C sampai 0,2C biar nggak cepat panas dan kembung. Kalau LiFePO4 lebih lega, sering kali aman di 0,5C (misal 50 A untuk 100 Ah), meski tetap cek lembar spesifikasi pabriknya.',
+            ],
+            [
+                'user' => $u['mentor'],
+                'verified' => true,
+                'upvotes' => 9,
+                'body' => 'Jawaban Nadia dan tambahan Rafi tepat sekali. Ingat juga sisi waktunya: laju 0,2C berarti butuh sekitar 1 / 0,2 = 5 jam pengisian dari kosong ke penuh (ditambah sedikit waktu untuk tahap Constant Voltage di 20% terakhir).',
+            ],
+            [
+                'user' => $u['rizky'],
+                'upvotes' => 3,
+                'body' => 'Baru ngeh ternyata angka 1 dibagi C-Rate itu langsung jadi perkiraan jam pengisiannya juga. Jelas banget sekarang, makasih!',
+            ],
+        ]);
+
+        // 7. Konsep · Kinematika · 4 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['fajar']->id,
+            'slug' => 'beda-kelajuan-rata-rata-dan-kecepatan-rata-rata-bolak-balik',
+            'title' => 'Bedanya kelajuan rata-rata sama kecepatan rata-rata pas lintasan bolak-balik itu gimana sih?',
+            'body' => 'Tadi ada soal: seorang pelari muter lapangan 400 meter lalu balik tepat ke garis start dalam 80 detik. Di pembahasan, kelajuan rata-ratanya 5 m/s tapi kecepatan rata-ratanya 0 m/s. Masa orang capek-capek lari dibilang kecepatannya nol?',
+            'is_solved' => true,
+            'views_count' => 83,
+            'upvotes' => 13,
+            'created_at' => now()->subDays(5)->addHours(6),
+        ], [
+            [
+                'user' => $u['aulia'],
+                'upvotes' => 7,
+                'body' => 'Bayangin kamu jalan dari rumah ke warung 200 m lalu pulang lagi ke rumah. Kakimu tetap jalan total 400 m (itu jarak -> menghasilkan kelajuan 5 m/s). Tapi kalau dilihat posisi awal dan akhir, kamu balik ke titik yang sama, jadi perpindahannya nol -> kecepatan rata-ratanya nol.',
+            ],
+            [
+                'user' => $u['fajar'],
+                'upvotes' => 3,
+                'body' => 'Kalau angka di spidometer motor itu berarti kelajuan sesaat ya, bukan kecepatan rata-rata?',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 11,
+                'body' => 'Tepat sekali, Fajar! Spidometer hanya membaca besar laju pada detik itu tanpa peduli arah (kelajuan sesaat). Kecepatan selalu menyertakan arah (besaran vektor), makanya di fisika gerak ke kanan (+) dan gerak balik ke kiri (-) saling meniadakan ketika dihitung sebagai kecepatan rata-rata.',
+            ],
+            [
+                'user' => $u['fajar'],
+                'upvotes' => 3,
+                'body' => 'Siap Bu, sekarang bedanya jarak-kelajuan (skalar) dan perpindahan-kecepatan (vektor) langsung kebayang di kepala.',
+            ],
+        ]);
+
+        // 8. Latihan soal · Logika Digital · 4 balasan
+        $addThread([
+            'forum_category_id' => $cats['soal']->id,
+            'user_id' => $u['bagas']->id,
+            'slug' => 'cek-tabel-kebenaran-gerbang-nand-lampu-taman',
+            'title' => 'Bantu cek tabel kebenaran rangkaian gerbang NAND buat sensor lampu taman',
+            'body' => "Lagi nyoba soal rangkaian logika di Modul T10-04. Kalau input A = sensor gelap (1 = gelap) dan B = sensor gerak (1 = ada orang), terus keduanya masuk gerbang NAND, apakah tabelku ini benar?\nA=0, B=0 -> 1\nA=0, B=1 -> 1\nA=1, B=0 -> 0\nA=1, B=1 -> 0\nSoalnya pas kucoba di Studio kok baris ketiganya beda.",
+            'is_solved' => true,
+            'views_count' => 64,
+            'upvotes' => 9,
+            'created_at' => now()->subDays(4),
+        ], [
+            [
+                'user' => $u['rafi'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 10,
+                'body' => 'Ketemu letak kelirunya di baris ketiga, Bagas! NAND itu kebalikan dari AND. Di gerbang AND, kalau A=1 dan B=0 hasilnya 0. Begitu dibalik (NOT), hasilnya jadi 1. Jadi gerbang NAND cuma mengeluarkan 0 kalau SEMUA inputnya 1 (A=1 dan B=1).',
+            ],
+            [
+                'user' => $u['bagas'],
+                'upvotes' => 3,
+                'body' => 'Aduh iya, aku tadi langsung nebak asal ada 1 berarti jadi 0! Berarti kalau pengen lampu menyala HANYA saat gelap (1) DAN ada orang (1), aku harusnya pakai gerbang AND, atau NAND yang ditambah satu gerbang NOT lagi ya?',
+            ],
+            [
+                'user' => $u['mentor'],
+                'verified' => true,
+                'upvotes' => 8,
+                'body' => 'Betul sekali, Bagas! Di praktik elektronika, rangkaian NAND diikuti NOT sering dipakai karena chip IC gerbang NAND (seperti 7400) bersifat universal dan sangat murah. Keren karena kamu langsung menguji dugaanmu di Studio.',
+            ],
+            [
+                'user' => $u['bagas'],
+                'upvotes' => 2,
+                'body' => 'Sip, makasih Rafi dan Pak Hendra! Barusan lulus misi Studio T10-04.',
+            ],
+        ]);
+
+        // 9. Konsep · Suhu dan Kalor · 3 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['ayu']->id,
+            'slug' => 'kenapa-suhu-es-diam-di-nol-derajat-saat-mencair',
+            'title' => 'Kenapa pas es mencair suhunya diam di 0°C padahal kompornya masih menyala terus?',
+            'body' => 'Di grafik pemanasan es pada Modul S11-05, garisnya mendatar di 0°C cukup lama padahal kalor terus masuk. Kemanakah perginya energi panas dari kompor selama suhunya tidak naik?',
+            'is_solved' => true,
+            'views_count' => 71,
+            'upvotes' => 12,
+            'created_at' => now()->subDays(4)->addHours(7),
+        ], [
+            [
+                'user' => $u['rizky'],
+                'upvotes' => 6,
+                'body' => 'Energinya nggak hilang kok, Ayu. Selama es berubah jadi air cair, semua panas yang masuk dipakai buat memutus ikatan kristal es supaya molekul air bisa bergerak bebas. Itu yang disebut kalor laten lebur. Baru setelah semua es jadi air, panas selanjutnya dipakai menaikkan suhu lagi.',
+            ],
+            [
+                'user' => $u['rina'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 10,
+                'body' => 'Jawaban Rizky sangat tepat. Suhu mengukur energi kinetik rata-rata gerak molekul, sedangkan saat perubahan wujud energi panas diubah menjadi energi potensial untuk melonggarkan ikatan antarmolekul. Hal yang sama terjadi saat air mendidih di 100°C—membesarkan api kompor tidak membuat air lebih panas dari 100°C, hanya mempercepat penguapannya.',
+            ],
+            [
+                'user' => $u['ayu'],
+                'upvotes' => 4,
+                'body' => 'Ooh baru tahu juga soal air mendidih nggak bisa lewat 100°C meski api dibesarkan! Pantesan kalau masak mi, habis mendidih apinya cukup dikecilkan biar hemat gas.',
+            ],
+        ]);
+
+        // 10. Latihan soal · Probabilitas · 3 balasan
+        $addThread([
+            'forum_category_id' => $cats['soal']->id,
+            'user_id' => $u['aulia']->id,
+            'slug' => 'kenapa-jumlah-dua-dadu-paling-sering-tujuh',
+            'title' => 'Kenapa jumlah dua dadu paling sering keluar angka 7, bukan angka lain?',
+            'body' => 'Habis coba Studio Peluang (M10-06) melempar dua dadu 200 kali, puncak grafiknya selalu ngumpul di angka 7. Padahal kan tiap sisi dadu peluangnya sama 1/6?',
+            'is_solved' => true,
+            'views_count' => 59,
+            'upvotes' => 11,
+            'created_at' => now()->subDays(3),
+        ], [
+            [
+                'user' => $u['kirana'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 9,
+                'body' => 'Memang tiap pasangan (misal 1+1 atau 3+4) peluangnya sama yaitu 1/36, Aulia. Bedanya di BANYAK CARA bikin jumlah itu:\n- Jumlah 2 cuma punya 1 cara: (1,1)\n- Jumlah 7 punya 6 cara: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1).\nJadi peluang jumlah 7 itu 6/36 = 1/6, enam kali lebih sering dibanding jumlah 2 atau 12!',
+            ],
+            [
+                'user' => $u['rina'],
+                'verified' => true,
+                'upvotes' => 7,
+                'body' => 'Tepat sekali, Kirana. Membuat tabel 6×6 pasangan dadu merah dan dadu biru membantu kita tidak lupa bahwa (3,4) dan (4,3) adalah dua kejadian berbeda.',
+            ],
+            [
+                'user' => $u['aulia'],
+                'upvotes' => 3,
+                'body' => 'Pantesan! Kemarin aku ngira (3,4) dan (4,3) cuma dihitung sekali. Makasih Kirana dan Bu Rina.',
+            ],
+        ]);
+
+        // 11. Proyek · Energi Angin · 3 balasan
+        $addThread([
+            'forum_category_id' => $cats['proyek']->id,
+            'user_id' => $u['yohanes']->id,
+            'slug' => 'turbin-angin-sumbu-vertikal-untuk-angin-pantai-berubah-arah',
+            'title' => 'Di daerah pantai anginnya kencang tapi berubah arah, turbin sumbu vertikal lebih cocok nggak?',
+            'body' => 'Kelompok kami mau bikin miniatur pembangkit angin untuk tugas prakarya kelas 11. Di pinggir pantai dekat sekolah, arah angin sering berubah antara siang dan sore. Kalau pakai turbin sumbu vertikal (VAWT) kan bisa menangkap angin dari segala arah tanpa ekor pengarah. Apa kekurangannya dibanding turbin baling-baling biasa?',
+            'is_solved' => false,
+            'views_count' => 67,
+            'upvotes' => 10,
+            'created_at' => now()->subDays(3)->addHours(5),
+        ], [
+            [
+                'user' => $u['rafi'],
+                'upvotes' => 5,
+                'body' => 'Kelebihan VAWT memang nggak perlu mekanisme pengarah arah angin dan generatornya bisa ditaruh di bawah jadi gampang dirawat. Tapi waktu kami coba di bengkel, efisiensinya lebih rendah daripada turbin sumbu horizontal (HAWT) karena salah satu bilahnya selalu berputar melawan angin.',
+            ],
+            [
+                'user' => $u['mentor'],
+                'verified' => true,
+                'upvotes' => 11,
+                'body' => 'Catatan lapangan Rafi akurat. Untuk skala edukasi atau area berangin turbulen dekat gedung, VAWT tipe Savonius atau Darrieus sangat menarik karena torsi awalnya besar dan aman di kecepatan rendah. Namun bila angin pantai bertiup cukup stabil di atas 4 m/s dan targetmu daya maksimal, HAWT tiga bilah dengan sirip ekor (tail vane) tetap jauh lebih efisien mendekati batas Betz.',
+            ],
+            [
+                'user' => $u['yohanes'],
+                'upvotes' => 4,
+                'body' => 'Wah, berarti buat prototipe kami coba bandingkan data tegangan HAWT 3 bilah pakai sirip ekor lawan Savonius dari pipa PVC belah dua ya, Pak. Bakal seru buat laporan!',
+            ],
+        ]);
+
+        // 12. Konsep · Listrik Dinamis · 3 balasan
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['salma']->id,
+            'slug' => 'kenapa-nambah-lampu-paralel-arus-total-malah-makin-besar',
+            'title' => 'Pas nambah lampu paralel di rangkaian rumah, arus totalnya kok malah makin besar?',
+            'body' => 'Aku masih suka kagok di Modul S12-02: bukannya tiap lampu punya hambatan? Kok kalau kita nambah lampu lagi secara paralel, hambatan totalnya malah turun dan arus dari sumber listrik jadi makin gede?',
+            'is_solved' => true,
+            'views_count' => 74,
+            'upvotes' => 13,
+            'created_at' => now()->subDays(2)->addHours(2),
+        ], [
+            [
+                'user' => $u['rafi'],
+                'best' => true,
+                'verified' => true,
+                'upvotes' => 9,
+                'body' => 'Bayangin pintu keluar stadion, Salma. Satu pintu sempit bikin penonton antre (hambatan besar). Kalau kamu buka pintu kedua dan ketiga di sebelahnya (paralel), meski tiap pintu sama sempitnya, total orang yang bisa keluar per detik jadi tiga kali lebih banyak! Sama persis dengan jalur arus listrik.',
+            ],
+            [
+                'user' => $u['mentor'],
+                'verified' => true,
+                'upvotes' => 10,
+                'body' => 'Analogi pintu stadion dari Rafi sangat pas. Ini juga menjelaskan kenapa colokan listrik yang ditumpuk banyak peralatan berdaya besar (setrika, pemanas air, penanak nasi) bisa membuat MCB rumah turun: setiap alat menambah cabang paralel sehingga arus total di kabel utama melonjak melebihi batas aman.',
+            ],
+            [
+                'user' => $u['salma'],
+                'upvotes' => 4,
+                'body' => 'Langsung kebayang sama kasus MCB rumah anjlok pas nyalain setrika bareng dispenser! Makasih Rafi dan Pak Hendra.',
+            ],
+        ]);
+
+        // 13. Latihan soal · Turunan · 2 balasan (belum diverifikasi mentor, status Ada jawaban)
+        $addThread([
+            'forum_category_id' => $cats['soal']->id,
+            'user_id' => $u['salma']->id,
+            'slug' => 'kapan-pakai-aturan-rantai-pada-turunan-fungsi',
+            'title' => 'Bingung kapan pakai aturan rantai saat menurunkan fungsi berpangkat',
+            'body' => 'Kalau ketemu f(x) = (3x + 2)^4, aku sering lupa mengalikan turunan bagian dalamnya (angka 3). Ada patokan sederhana nggak kapan suatu fungsi wajib pakai aturan rantai?',
+            'is_solved' => false,
+            'views_count' => 42,
+            'upvotes' => 7,
+            'created_at' => now()->subDays(2)->addHours(10),
+        ], [
+            [
+                'user' => $u['kirana'],
+                'upvotes' => 6,
+                'body' => 'Aku pakai aturan "kupas bawang", Salma: setiap kali di dalam pangkat, akar, atau sin/cos isinya BUKAN cuma x polos (misalnya 3x + 2 atau x^2 - 1), pasti pakai aturan rantai. Turunkan kulit luarnya dulu -> 4(3x+2)^3, baru dikali turunan isinya -> 3. Jadi hasilnya 12(3x+2)^3.',
+            ],
+            [
+                'user' => $u['salma'],
+                'upvotes' => 2,
+                'body' => 'Cek "bukan x polos" itu gampang banget diingat! Aku catat di buku latihanku ya, makasih Kirana.',
+            ],
+        ]);
+
+        // 14. Menunggu jawaban (0 balasan) · Konsep · Fisika Modern
+        $addThread([
+            'forum_category_id' => $cats['konsep']->id,
+            'user_id' => $u['rafi']->id,
+            'slug' => 'kenapa-cahaya-merah-terang-tidak-memicu-efek-fotolistrik',
+            'title' => 'Di efek fotolistrik, kenapa cahaya merah yang sangat terang tetap tidak bisa mengeluarkan elektron?',
+            'body' => 'Aku baru mulai Modul S12-06 (Fisika Modern). Di Studio, saat intensitas cahaya merah dinaikkan sampai mentok, arus fotoelektronnya tetap 0 mA. Tapi begitu diganti cahaya biru yang redup saja, elektron langsung lepas. Kenapa intensitas besar tidak bisa menggantikan frekuensi?',
+            'is_solved' => false,
+            'views_count' => 27,
+            'upvotes' => 8,
+            'created_at' => now()->subHours(18),
+        ]);
+
+        // 15. Menunggu jawaban (0 balasan) · Proyek · IoT
+        $addThread([
+            'forum_category_id' => $cats['proyek']->id,
+            'user_id' => $u['bagas']->id,
+            'slug' => 'proyek-penyiram-tanaman-otomatis-sensor-kelembapan-tanah',
+            'title' => 'Ada yang pernah bikin penyiram tanaman otomatis pakai sensor kelembapan tanah?',
+            'body' => 'Aku lagi coba gabungin materi Modul T11-02 (Sensor) dan T11-04 (IoT) buat kebun cabai kecil di belakang rumah. Masalahnya probe sensor kelembapan murah yang resistif cepat berkarat kalau kena tanah basah terus. Ada rekomendasi tipe sensor yang lebih awet dan cara kalibrasinya?',
+            'is_solved' => false,
+            'views_count' => 19,
+            'upvotes' => 5,
+            'created_at' => now()->subHours(11),
+        ]);
+
+        // 16. Menunggu jawaban (0 balasan) · Cara belajar
+        $addThread([
+            'forum_category_id' => $cats['belajar']->id,
+            'user_id' => $u['aulia']->id,
+            'slug' => 'tips-membaca-soal-cerita-fisika-yang-panjang',
+            'title' => 'Tips biar nggak langsung panik pas lihat soal cerita fisika yang paragrafnya panjang',
+            'body' => 'Setiap ketemu soal cerita penalaran yang panjang (apalagi ada tabel atau grafik percobaan), aku sering langsung bingung harus mulai dari rumus yang mana. Biasanya kalian bikin sketsa dulu atau langsung tandai angka-angkanya?',
+            'is_solved' => false,
+            'views_count' => 15,
+            'upvotes' => 6,
+            'created_at' => now()->subHours(4),
+        ]);
     }
 
     /** Runtut, tetes, dan lencana contoh supaya dasbor, profil, dan Papan Pekan bisa dicoba. */
@@ -1149,7 +1778,7 @@ class DatabaseSeeder extends Seeder
             UserBadge::create(['user_id' => $aktif->id, 'badge' => $badge, 'awarded_at' => now()->subDays(11 - $i * 3), 'seen' => true]);
         }
 
-        // Teman sekelas Nadia, supaya Papan Pekan kelas 11 tidak kosong.
+        // Teman sekelas Nadia, supaya Papan Pekan kelas 11 (dan satu sekolah) hidup.
         $classmate = User::create([
             'name' => 'Dimas Arya Nugraha',
             'email' => 'dimas@nyakola.id',
@@ -1158,6 +1787,7 @@ class DatabaseSeeder extends Seeder
             'institution' => $aktif->institution,
             'grade' => 11,
             'focus_strand' => 'science',
+            'bio' => 'Lagi semangat beresin modul suhu, kalor, dan fluida bareng teman kelas.',
             'onboarded_at' => now()->subDays(9),
             'avatar_code' => 'raka-happy',
             'daily_goal' => 20,
@@ -1166,27 +1796,242 @@ class DatabaseSeeder extends Seeder
         $others = array_merge($peers, [$classmate]);
         foreach ($others as $n => $peer) {
             $sum = 0;
-            foreach ([0, 1, 2, 3] as $k) {
-                $daysAgo = $k * ($n + 1);
+            $today = now()->toDateString();
+            // Pastikan tiap pelajar punya minimal 1 aktivitas di pekan berjalan agar Papan Pekan kelas 10–12 selalu hidup.
+            $baseAmount = 18 + 7 * ($n % 4);
+            LearningDay::firstOrCreate(['user_id' => $peer->id, 'day' => $today], ['actions' => 2, 'tetes' => $baseAmount]);
+            TetesEvent::firstOrCreate(['user_id' => $peer->id, 'key' => 'contoh:'.$today], ['amount' => $baseAmount, 'reason' => 'belajar', 'label' => 'Belajar di NYAKOLA', 'day' => $today, 'created_at' => now()->subHours($n + 1)]);
+            $sum += $baseAmount;
+
+            foreach ([1, 2, 3, 4] as $k) {
+                $daysAgo = $k;
                 if (now()->subDays($daysAgo)->lt(now()->startOfWeek())) {
                     continue;
                 }
+                if (($n + $k) % 2 === 1) {
+                    continue;
+                }
                 $day = now()->subDays($daysAgo)->toDateString();
-                $amount = 12 + 9 * (($n + $k) % 3);
+                $amount = 14 + 8 * (($n + $k) % 3);
                 LearningDay::firstOrCreate(['user_id' => $peer->id, 'day' => $day], ['actions' => 2, 'tetes' => $amount]);
                 TetesEvent::firstOrCreate(['user_id' => $peer->id, 'key' => 'contoh:'.$day], ['amount' => $amount, 'reason' => 'belajar', 'label' => 'Belajar di NYAKOLA', 'day' => $day, 'created_at' => now()->subDays($daysAgo)]);
                 $sum += $amount;
             }
-            $peer->forceFill(['tetes_total' => $sum, 'streak_current' => 1, 'streak_longest' => 3, 'streak_last_day' => now()->toDateString(), 'leaderboard_visible' => true])->save();
+            $peer->forceFill([
+                'tetes_total' => $sum + 30 + ($n * 11),
+                'streak_current' => 2 + ($n % 5),
+                'streak_longest' => 4 + ($n % 6),
+                'streak_last_day' => $today,
+                'leaderboard_visible' => true,
+            ])->save();
+            UserBadge::firstOrCreate(['user_id' => $peer->id, 'badge' => 'langkah-pertama'], ['awarded_at' => now()->subDays(7), 'seen' => true]);
+            if ($n % 2 === 0) {
+                UserBadge::firstOrCreate(['user_id' => $peer->id, 'badge' => 'runtut-3'], ['awarded_at' => now()->subDays(3), 'seen' => true]);
+            }
         }
     }
 
-    /** Tautkan diskusi contoh ke modul paket (yang baru ada setelah CurriculumSeeder). */
+    /** Tautkan diskusi, sesi Ruang Bersama, dan progres teman ke modul resmi setelah CurriculumSeeder berjalan. */
     private function linkSampleThreads(): void
     {
-        $newton = Module::where('slug', 'hukum-newton')->value('id');
-        if ($newton) {
-            ForumThread::where('slug', 'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem')->update(['module_id' => $newton]);
+        $bySlug = Module::where('status', 'published')->pluck('id', 'slug');
+
+        $threadLinks = [
+            'kenapa-penumpang-terdorong-ke-depan-saat-angkot-mengerem' => 'hukum-newton',
+            'kenapa-air-di-pipa-menyempit-tekanannya-malah-turun' => 's11-04-fluida-statis-dan-dinamis',
+            'tips-biar-tidak-kebalik-urutan-perkalian-matriks' => 'm11-02-matriks',
+            'beda-kelajuan-rata-rata-dan-kecepatan-rata-rata-bolak-balik' => 'kinematika-gerak',
+            'cek-tabel-kebenaran-gerbang-nand-lampu-taman' => 't10-04-sistem-bilangan-dan-logika-digital',
+            'kenapa-suhu-es-diam-di-nol-derajat-saat-mencair' => 's11-05-suhu-dan-kalor',
+            'kenapa-jumlah-dua-dadu-paling-sering-tujuh' => 'm10-06-probabilitas-dasar',
+            'turbin-angin-sumbu-vertikal-untuk-angin-pantai-berubah-arah' => 'e11-06-energi-angin',
+            'kenapa-nambah-lampu-paralel-arus-total-malah-makin-besar' => 's12-02-listrik-dinamis',
+            'kapan-pakai-aturan-rantai-pada-turunan-fungsi' => 'm12-02-turunan',
+            'kenapa-cahaya-merah-terang-tidak-memicu-efek-fotolistrik' => 's12-06-fisika-modern',
+            'proyek-penyiram-tanaman-otomatis-sensor-kelembapan-tanah' => 't11-04-internet-of-things-iot',
+        ];
+        foreach ($threadLinks as $threadSlug => $moduleSlug) {
+            if (isset($bySlug[$moduleSlug])) {
+                ForumThread::where('slug', $threadSlug)->update(['module_id' => $bySlug[$moduleSlug]]);
+            }
+        }
+
+        // Progres belajar teman-teman di berbagai modul agar fitur "teman sedang menekuni modul ini" terasa hidup.
+        $users = User::whereIn('email', [
+            'mentor.ebt@nyakola.id', 'mentor.sains@nyakola.id', 'siswa.aktif@nyakola.id',
+            'rizky@nyakola.id', 'siti@nyakola.id', 'dimas@nyakola.id',
+            'fajar@nyakola.id', 'kirana@nyakola.id', 'bagas@nyakola.id',
+            'ayu@nyakola.id', 'rafi@nyakola.id', 'salma@nyakola.id',
+            'yohanes@nyakola.id', 'aulia@nyakola.id',
+        ])->get()->keyBy('email');
+
+        $peerActivity = [
+            ['fajar@nyakola.id', 'hukum-newton', 2, 1],
+            ['aulia@nyakola.id', 'hukum-newton', 3, 2],
+            ['rizky@nyakola.id', 'hukum-newton', 2, 2],
+            ['fajar@nyakola.id', 'kinematika-gerak', 2, 1],
+            ['bagas@nyakola.id', 't10-04-sistem-bilangan-dan-logika-digital', 3, 3],
+            ['aulia@nyakola.id', 'm10-06-probabilitas-dasar', 2, 1],
+            ['kirana@nyakola.id', 'm11-02-matriks', 3, 2],
+            ['ayu@nyakola.id', 's11-04-fluida-statis-dan-dinamis', 2, 2],
+            ['dimas@nyakola.id', 's11-05-suhu-dan-kalor', 2, 1],
+            ['yohanes@nyakola.id', 'solar-cell-photovoltaic', 4, 1],
+            ['kirana@nyakola.id', 'solar-cell-photovoltaic', 3, 1],
+            ['dimas@nyakola.id', 'battery-energy-storage', 3, 1],
+            ['rafi@nyakola.id', 'battery-energy-storage', 5, 1],
+            ['yohanes@nyakola.id', 'battery-energy-storage', 2, 0],
+            ['yohanes@nyakola.id', 'e11-06-energi-angin', 2, 1],
+            ['rafi@nyakola.id', 's12-02-listrik-dinamis', 3, 2],
+            ['salma@nyakola.id', 's12-02-listrik-dinamis', 2, 1],
+            ['siti@nyakola.id', 's12-02-listrik-dinamis', 3, 2],
+            ['salma@nyakola.id', 'm12-02-turunan', 2, 1],
+        ];
+        foreach ($peerActivity as $idx => [$email, $modSlug, $topicsDone, $missions]) {
+            $u = $users[$email] ?? null;
+            $modId = $bySlug[$modSlug] ?? null;
+            if (! $u || ! $modId) {
+                continue;
+            }
+            UserModuleProgress::firstOrCreate(
+                ['user_id' => $u->id, 'module_id' => $modId],
+                [
+                    'last_chapter_order' => $topicsDone,
+                    'pre_score' => 60 + ($idx % 3) * 10,
+                    'topics_total' => 3,
+                    'topics_done' => min(3, $topicsDone),
+                    'missions_passed' => $missions,
+                    'last_activity_at' => now()->subHours(3 + $idx * 4),
+                    'time_spent_seconds' => 600 + ($idx % 5) * 240,
+                ]
+            );
+        }
+
+        // Sesi Ruang Bersama: 4 jadwal mendatang + 2 sesi selesai berisi ringkasan nyata.
+        $mentorHendra = $users['mentor.ebt@nyakola.id'] ?? null;
+        $mentorRina = $users['mentor.sains@nyakola.id'] ?? null;
+        if (! $mentorHendra || ! $mentorRina) {
+            return;
+        }
+
+        $sessionsSpec = [
+            [
+                'code' => 'nyakola-newton-bedah',
+                'host' => $mentorRina,
+                'module' => 'hukum-newton',
+                'kind' => 'mentor',
+                'title' => 'Bedah tuntas diagram gaya & jebakan soal Hukum Newton',
+                'agenda' => 'Kita bahas bareng kenapa benda bergerak tetap tidak butuh gaya dorong bersih, cara menggambar gaya normal di bidang miring, lalu langsung latihan 3 soal penalaran bareng.',
+                'starts_at' => now()->addDay()->setTime(19, 0),
+                'duration' => 60,
+                'capacity' => 12,
+                'status' => 'scheduled',
+                'summary' => null,
+                'participants' => ['fajar@nyakola.id', 'aulia@nyakola.id', 'rizky@nyakola.id', 'bagas@nyakola.id'],
+                'joined' => false,
+            ],
+            [
+                'code' => 'nyakola-plts-klinik',
+                'host' => $mentorHendra,
+                'module' => 'solar-cell-photovoltaic',
+                'kind' => 'mentor',
+                'title' => 'Klinik proyek PLTS & hitung kapasitas baterai untuk sekolah',
+                'agenda' => 'Sesi tanya jawab terbuka soal pemilihan panel, selisih efisiensi PWM vs MPPT, dan cara menghitung kapasitas baterai agar tidak cepat drop saat hari mendung.',
+                'starts_at' => now()->addDays(2)->setTime(19, 30),
+                'duration' => 60,
+                'capacity' => 12,
+                'status' => 'scheduled',
+                'summary' => null,
+                'participants' => ['siswa.aktif@nyakola.id', 'rafi@nyakola.id', 'yohanes@nyakola.id', 'siti@nyakola.id'],
+                'joined' => false,
+            ],
+            [
+                'code' => 'nyakola-matriks-bareng',
+                'host' => $users['kirana@nyakola.id'],
+                'module' => 'm11-02-matriks',
+                'kind' => 'bareng',
+                'title' => 'Latihan bareng perkalian & invers matriks sebelum ulangan',
+                'agenda' => 'Bawa catatan modul M11-02. Kita kerjain bareng soal cerita koperasi dan determinan 2×2 biar nggak ketukar baris dan kolom lagi.',
+                'starts_at' => now()->addDays(3)->setTime(16, 0),
+                'duration' => 45,
+                'capacity' => 8,
+                'status' => 'scheduled',
+                'summary' => null,
+                'participants' => ['ayu@nyakola.id', 'dimas@nyakola.id', 'siswa.aktif@nyakola.id'],
+                'joined' => false,
+            ],
+            [
+                'code' => 'nyakola-listrik-kirchhoff',
+                'host' => $users['rafi@nyakola.id'],
+                'module' => 's12-02-listrik-dinamis',
+                'kind' => 'bareng',
+                'title' => 'Ngerjain soal rangkaian seri-paralel & Hukum Kirchhoff bareng',
+                'agenda' => 'Belajar santai membahas 5 soal rangkaian campuran dari bank soal. Cocok buat yang masih sering ragu menentukan arah loop arus.',
+                'starts_at' => now()->addDays(4)->setTime(19, 0),
+                'duration' => 50,
+                'capacity' => 8,
+                'status' => 'scheduled',
+                'summary' => null,
+                'participants' => ['salma@nyakola.id', 'siti@nyakola.id', 'yohanes@nyakola.id'],
+                'joined' => false,
+            ],
+            [
+                'code' => 'nyakola-bernoulli-rekap',
+                'host' => $mentorRina,
+                'module' => 's11-04-fluida-statis-dan-dinamis',
+                'kind' => 'mentor',
+                'title' => 'Bongkar miskonsepsi Hukum Bernoulli dan pipa Venturi',
+                'agenda' => 'Membuktikan lewat simulasi Studio mengapa tekanan di leher pipa justru turun ketika kelajuan fluida meningkat.',
+                'starts_at' => now()->subDays(3)->setTime(19, 0),
+                'duration' => 60,
+                'capacity' => 12,
+                'status' => 'completed',
+                'summary' => 'Kesimpulan sesi: (1) Debit tetap membuat kecepatan naik di penampang sempit; (2) Agar fluida bisa dipercepat masuk ke leher pipa, tekanan di belakang harus lebih besar daripada tekanan di leher; (3) Penurunan tekanan inilah yang mengisap cairan di alat penyemprot dan Venturi.',
+                'participants' => ['ayu@nyakola.id', 'kirana@nyakola.id', 'rizky@nyakola.id', 'dimas@nyakola.id'],
+                'joined' => true,
+            ],
+            [
+                'code' => 'nyakola-mppt-posyandu',
+                'host' => $users['siswa.aktif@nyakola.id'],
+                'module' => 'battery-energy-storage',
+                'kind' => 'bareng',
+                'title' => 'Diskusi misi Posyandu: kenapa MPPT jauh lebih hemat dari PWM',
+                'agenda' => 'Bandingin angka arus pengisian di Studio E12-01 dan hitung cadangan baterai 2 hari mendung.',
+                'starts_at' => now()->subDays(6)->setTime(16, 30),
+                'duration' => 45,
+                'capacity' => 8,
+                'status' => 'completed',
+                'summary' => 'Berhasil menyelesaikan misi Posyandu bersama! Kuncinya: PWM memaksa tegangan panel 32V turun ke 13,5V tanpa menaikkan arus, sedangkan MPPT mengonversi selisih tegangan itu menjadi tambahan arus pengisian sehingga baterai penuh jauh lebih cepat.',
+                'participants' => ['rafi@nyakola.id', 'yohanes@nyakola.id', 'dimas@nyakola.id'],
+                'joined' => true,
+            ],
+        ];
+
+        foreach ($sessionsSpec as $spec) {
+            if (! $spec['host']) {
+                continue;
+            }
+            $session = StudySession::firstOrCreate(
+                ['room_code' => $spec['code']],
+                [
+                    'host_id' => $spec['host']->id,
+                    'module_id' => $bySlug[$spec['module']] ?? null,
+                    'kind' => $spec['kind'],
+                    'title' => $spec['title'],
+                    'agenda' => $spec['agenda'],
+                    'starts_at' => $spec['starts_at'],
+                    'duration_minutes' => $spec['duration'],
+                    'capacity' => $spec['capacity'],
+                    'status' => $spec['status'],
+                    'summary' => $spec['summary'],
+                ]
+            );
+            $attach = [$spec['host']->id => ['joined_at' => $spec['joined'] ? $spec['starts_at'] : null]];
+            foreach ($spec['participants'] as $email) {
+                if (isset($users[$email])) {
+                    $attach[$users[$email]->id] = ['joined_at' => $spec['joined'] ? $spec['starts_at'] : null];
+                }
+            }
+            $session->participants()->syncWithoutDetaching($attach);
         }
     }
 }

@@ -199,7 +199,7 @@
                             <button type="button" @click="openProfile = !openProfile" :aria-expanded="openProfile"
                                     class="inline-flex items-center gap-2 pl-1 pr-3 py-1 rounded-full hover:bg-nyakola-mint/70 text-nyakola-forest text-sm font-bold transition hc-panel">
                                 <span class="w-8 h-8 rounded-full bg-nyakola-mint overflow-hidden flex items-center justify-center">
-                                    <x-nyakola-art :name="$authUser->avatar_code ?: 'raka-ready'" alt="" class="w-full h-full" />
+                                    <img src="{{ $authUser->avatarUrl() }}" alt="" class="w-full h-full object-cover">
                                 </span>
                                 <span class="max-w-[110px] truncate">{{ $authUser->firstName() }}</span>
                                 <svg class="w-3.5 h-3.5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
@@ -456,6 +456,63 @@
         <x-a11y-dock />
     @endif
 
+    {{-- Modal Perayaan Lencana Baru (global untuk siswa) --}}
+    @php $initialBadges = isset($celebrationBadges) ? $celebrationBadges->values()->all() : []; @endphp
+    <div
+        x-show="badgeModal.open"
+        x-cloak
+        x-transition.opacity
+        @keydown.window.escape="closeBadgeModal()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="badge-celebration-title"
+        class="fixed inset-0 z-[80] bg-nyakola-forest/70 backdrop-blur-xs flex items-center justify-center p-5"
+    >
+        <div @click.outside="closeBadgeModal()" class="relative max-w-md w-full rounded-[2rem] bg-nyakola-paper border-2 border-nyakola-yellow/70 p-7 sm:p-9 text-center space-y-5 shadow-2xl overflow-hidden hc-panel">
+            <div class="pointer-events-none absolute inset-x-0 top-14 h-28" aria-hidden="true">
+                <span class="nk-confetti bg-nyakola-yellow" style="--tx:-110px;--ty:-75px;--rot:140deg;animation-delay:.05s"></span>
+                <span class="nk-confetti bg-nyakola-fresh" style="--tx:-75px;--ty:-105px;--rot:-120deg;animation-delay:.1s"></span>
+                <span class="nk-confetti bg-nyakola-sky" style="--tx:-35px;--ty:-120px;--rot:90deg;animation-delay:.08s"></span>
+                <span class="nk-confetti bg-nyakola-coral" style="--tx:35px;--ty:-118px;--rot:-150deg;animation-delay:.06s"></span>
+                <span class="nk-confetti bg-nyakola-yellow" style="--tx:82px;--ty:-98px;--rot:170deg;animation-delay:.12s"></span>
+                <span class="nk-confetti bg-nyakola-leaf" style="--tx:118px;--ty:-68px;--rot:-90deg;animation-delay:.14s"></span>
+                <span class="nk-confetti bg-nyakola-fresh" style="--tx:-125px;--ty:10px;--rot:110deg;animation-delay:.16s"></span>
+                <span class="nk-confetti bg-nyakola-yellow" style="--tx:125px;--ty:14px;--rot:-130deg;animation-delay:.11s"></span>
+                <span class="nk-confetti bg-nyakola-sky" style="--tx:-90px;--ty:55px;--rot:80deg;animation-delay:.18s"></span>
+                <span class="nk-confetti bg-nyakola-coral" style="--tx:92px;--ty:52px;--rot:-80deg;animation-delay:.15s"></span>
+            </div>
+
+            <div class="relative mx-auto w-28 h-28 flex items-center justify-center">
+                <span class="nk-badge-halo absolute inset-0 rounded-full bg-nyakola-yellow/35 blur-md" aria-hidden="true"></span>
+                <div class="nk-badge-emblem relative w-24 h-24 rounded-3xl bg-nyakola-mint/80 border-2 border-nyakola-yellow flex items-center justify-center shadow-lg">
+                    <template x-if="currentBadge()">
+                        <span x-html="badgeSvg(currentBadge().icon)" class="w-16 h-16 inline-flex items-center justify-center"></span>
+                    </template>
+                </div>
+            </div>
+
+            <div class="space-y-2 relative">
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-nyakola-fresh">
+                    Lencana baru diraih<span x-show="badgeModal.items.length > 1" x-text="' · ' + (badgeModal.index + 1) + ' dari ' + badgeModal.items.length"></span>
+                </p>
+                <h3 id="badge-celebration-title" class="font-display font-extrabold text-2xl sm:text-3xl text-nyakola-forest leading-tight hc-ink" x-text="currentBadge()?.name || ''"></h3>
+                <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted" x-text="currentBadge()?.desc || ''"></p>
+                <p class="text-xs text-nyakola-forest/60 pt-1 hc-muted">Bukan kebetulan — lencana ini lahir dari langkah belajarmu sendiri.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2 relative">
+                <button type="button" @click="nextOrCloseBadge()" class="w-full sm:w-auto min-h-11 px-7 py-3 rounded-full nyakola-btn-primary text-sm" x-text="badgeModal.index + 1 < badgeModal.items.length ? 'Lencana berikutnya →' : 'Lanjut belajar'"></button>
+                <a href="{{ route('profile.show') }}#lencana" @click="closeBadgeModal()" class="w-full sm:w-auto inline-flex items-center justify-center min-h-11 px-5 py-3 rounded-full border border-nyakola-forest/20 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">Lihat semua lencana</a>
+            </div>
+
+            <div class="pt-1 flex items-center justify-center">
+                <button type="button" @click="toggleChime()" class="inline-flex items-center gap-1.5 min-h-11 px-3 text-[11px] font-semibold text-nyakola-forest/60 hover:text-nyakola-forest hc-muted">
+                    <span x-text="chimeEnabled ? 'Nada perayaan: aktif (klik untuk senyapkan)' : 'Nada perayaan: senyap (klik untuk aktifkan)'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
     {{-- Global Accessible Confirmation Modal --}}
     <div
         x-show="confirmDialog.open"
@@ -490,6 +547,12 @@
                 ...nyakolaA11y(),
                 mobileMenuOpen: false,
                 toasts: [],
+                chimeEnabled: true,
+                badgeModal: {
+                    open: false,
+                    items: @js($initialBadges),
+                    index: 0,
+                },
                 confirmDialog: {
                     open: false,
                     title: '',
@@ -498,12 +561,29 @@
                 },
                 init() {
                     this.loadPrefs();
+                    try {
+                        this.chimeEnabled = localStorage.getItem('nyakola_chime') !== 'off';
+                    } catch (e) {}
 
                     window.nyakolaToast = (title, message, type = 'info') => {
                         const id = Date.now() + Math.random();
                         this.toasts.push({ id, title, message, type });
                         setTimeout(() => this.dismissToast(id), type === 'error' ? 5600 : 4200);
                     };
+
+                    window.nyakolaCelebrateBadge = (items) => {
+                        const list = Array.isArray(items) ? items : [items];
+                        if (!list.length) return;
+                        this.badgeModal = { open: true, items: list, index: 0 };
+                        this.playCelebrationChime();
+                    };
+
+                    if (this.badgeModal.items.length > 0) {
+                        setTimeout(() => {
+                            this.badgeModal.open = true;
+                            this.playCelebrationChime();
+                        }, 280);
+                    }
 
                     window.addEventListener('nyakola-stop-speech', () => {
                         this.isSpeaking = false;
@@ -520,6 +600,63 @@
                             window.nyakolaToast('Periksa Masukan', @js($errors->first()), 'error');
                         }, 220);
                     @endif
+                },
+                currentBadge() {
+                    return this.badgeModal.items[this.badgeModal.index] || null;
+                },
+                nextOrCloseBadge() {
+                    if (this.badgeModal.index + 1 < this.badgeModal.items.length) {
+                        this.badgeModal.index += 1;
+                        this.playCelebrationChime();
+                    } else {
+                        this.closeBadgeModal();
+                    }
+                },
+                closeBadgeModal() {
+                    this.badgeModal.open = false;
+                },
+                toggleChime() {
+                    this.chimeEnabled = !this.chimeEnabled;
+                    try { localStorage.setItem('nyakola_chime', this.chimeEnabled ? 'on' : 'off'); } catch (e) {}
+                    if (this.chimeEnabled) this.playCelebrationChime();
+                },
+                playCelebrationChime() {
+                    if (!this.chimeEnabled || this.prefs.reducedMotion) return;
+                    try {
+                        const Ctx = window.AudioContext || window.webkitAudioContext;
+                        if (!Ctx) return;
+                        const ctx = new Ctx();
+                        const notes = [523.25, 659.25, 783.99, 1046.5];
+                        notes.forEach((freq, idx) => {
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            const start = ctx.currentTime + idx * 0.095;
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, start);
+                            gain.gain.setValueAtTime(0.001, start);
+                            gain.gain.exponentialRampToValueAtTime(0.08, start + 0.025);
+                            gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+                            osc.connect(gain);
+                            gain.connect(ctx.destination);
+                            osc.start(start);
+                            osc.stop(start + 0.45);
+                        });
+                    } catch (e) {}
+                },
+                badgeSvg(icon) {
+                    const paths = {
+                        sprout: '<path d="M24 33v-9M24 25c0-5-3.5-8-8-7.6 0 4.6 3.4 7.8 8 7.6ZM24 22c0-5 3.4-8 8-7.8 0 4.7-3.4 7.9-8 7.8Z"/>',
+                        drop: '<path d="M24 13c4.6 5.5 7.5 9.4 7.5 13a7.5 7.5 0 0 1-15 0c0-3.6 2.9-7.5 7.5-13Z"/>',
+                        star: '<path d="m24 13 3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 29.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1Z"/>',
+                        stone: '<path d="M14 31c0-7 4.6-13 11-13 5.6 0 9 4.4 9 9.6 0 3.2-2 5.4-5 5.4H17c-1.8 0-3-.8-3-2ZM21 25c1.6-1.6 4-2 6-1"/>',
+                        flask: '<path d="M20 13h8M21.5 13v7l-6 10.5c-.8 1.5.2 3.5 2 3.5h13c1.8 0 2.8-2 2-3.5l-6-10.5v-7M18.5 27h11"/>',
+                        scale: '<path d="M24 13v20M17 33h14M14 18h20M14 18l-4 8a4 4 0 0 0 8 0Zm20 0-4 8a4 4 0 0 0 8 0Z"/>',
+                        turn: '<path d="M16 22a8 8 0 1 1 2.4 8.6M16 15v7h7"/>',
+                        hand: '<path d="M16 26.5V20a2 2 0 0 1 4 0v-4a2 2 0 0 1 4 0v-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v9c0 4.4-3.6 8-8 8h-1.5c-2.5 0-4.4-1-5.8-3.2L16 27"/>',
+                        people: '<path d="M18.5 22a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM29.5 22a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM12 33c0-4 3-7 6.5-7s6.5 3 6.5 7M23 33c0-4 3-7 6.5-7S36 29 36 33"/>',
+                        leaf: '<path d="M16 32c0-10 6-16 16-16 0 10-6 16-16 16ZM16 32l9-9"/>',
+                    };
+                    return '<svg viewBox="0 0 48 48" class="w-16 h-16" aria-hidden="true"><path d="M24 3 41 12.5v23L24 45 7 35.5v-23Z" fill="#123F30"/><path d="M24 7.5 37.5 15v18L24 40.5 10.5 33V15Z" fill="none" stroke="#FED13A" stroke-opacity=".35" stroke-width="1.2"/><g stroke="#FED13A" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + (paths[icon] || paths.leaf) + '</g></svg>';
                 },
                 openConfirm(event, title, message) {
                     this.confirmDialog = {

@@ -3,11 +3,11 @@
 @section('content')
 @component('auth.partials.shell', [
     'mascot' => 'aru-happy',
-    'sideTitle' => 'Satu akun, satu perjalanan belajar',
+    'sideTitle' => 'Satu akun, satu perjalanan paham',
     'sidePoints' => [
-        'Gratis, tanpa iklan, tanpa batas modul.',
-        'Setelah daftar, kami tanya beberapa hal singkat supaya langkah pertamamu pas.',
-        'Kamu bisa belajar sendiri, bareng teman di Ruang Bersama, atau bertanya di Balai Karsa.',
+        'Gratis sepenuhnya—tanpa iklan, tanpa batas modul.',
+        'Habis daftar, ada beberapa pertanyaan singkat supaya langkah pertamamu langsung pas.',
+        'Bisa belajar sendiri sesuai ritmemu, ngobrol di Balai Karsa, atau belajar bareng di Ruang Bersama.',
     ],
 ])
     <div class="space-y-2">

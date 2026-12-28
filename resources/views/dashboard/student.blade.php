@@ -36,24 +36,6 @@
         </div>
     @endif
 
-    {{-- Lencana yang baru diraih: tampil sekali --}}
-    @if($newBadges->isNotEmpty())
-        <section aria-label="Lencana baru" class="rounded-3xl bg-nyakola-yellow/30 border border-nyakola-yellow p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-            <div class="flex -space-x-2 shrink-0">
-                @foreach($newBadges->take(3) as $b)
-                    <x-lencana :icon="$b['icon']" class="w-12 h-12 drop-shadow-sm" />
-                @endforeach
-            </div>
-            <div class="flex-1 min-w-0">
-                <p class="font-display font-bold text-nyakola-forest">
-                    {{ $newBadges->count() === 1 ? 'Lencana baru: '.$newBadges->first()['name'] : $newBadges->count().' lencana baru: '.$newBadges->pluck('name')->join(', ', ' dan ') }}
-                </p>
-                <p class="text-sm text-nyakola-forest/75">{{ $newBadges->first()['desc'] }}</p>
-            </div>
-            <a href="{{ route('profile.show') }}#lencana" class="shrink-0 inline-flex items-center min-h-11 text-xs font-bold px-5 py-2 rounded-full bg-nyakola-forest text-nyakola-yellow hover:bg-nyakola-forest/90">Lihat semua lencana</a>
-        </section>
-    @endif
-
     @if($streak['broken'])
         <div class="p-4 rounded-2xl bg-white border border-nyakola-forest/10 text-sm text-nyakola-forest/80 flex items-start gap-3">
             <x-runtut-icon :active="false" class="w-5 h-5 mt-0.5 shrink-0" />
@@ -115,10 +97,20 @@
                     @endif
                 </div>
                 @if($companions > 0)
-                    <p class="text-xs text-nyakola-mint/75 flex items-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.36-1.86M17 20H7m10 0v-2c0-.66-.13-1.28-.36-1.86M7 20H2v-2a3 3 0 015.36-1.86M7 20v-2c0-.66.13-1.28.36-1.86m0 0a5 5 0 019.28 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        {{ $companions }} pelajar lain juga sedang mempelajari modul ini pekan ini.
-                    </p>
+                    <div class="text-xs text-nyakola-mint/85 flex flex-wrap items-center gap-2.5 pt-1">
+                        @if(($companionUsers ?? collect())->isNotEmpty())
+                            <span class="flex -space-x-2 shrink-0">
+                                @foreach($companionUsers as $peer)
+                                    <a href="{{ route('profile.public', $peer) }}" title="{{ $peer->name }}{{ $peer->institution ? ' · '.$peer->institution : '' }}" class="inline-block rounded-full ring-2 ring-nyakola-forest hover:z-10 hover:scale-105 transition">
+                                        <img src="{{ $peer->avatarUrl() }}" alt="{{ $peer->firstName() }}" class="w-7 h-7 rounded-full object-cover bg-nyakola-mint">
+                                    </a>
+                                @endforeach
+                            </span>
+                        @else
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.36-1.86M17 20H7m10 0v-2c0-.66-.13-1.28-.36-1.86M7 20H2v-2a3 3 0 015.36-1.86M7 20v-2c0-.66.13-1.28.36-1.86m0 0a5 5 0 019.28 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        @endif
+                        <span>{{ $companions }} teman lain juga sedang menekuni modul ini.</span>
+                    </div>
                 @endif
             </div>
         </section>
@@ -281,6 +273,33 @@
         </div>
 
         <aside class="lg:col-span-4 space-y-6">
+            {{-- Teman sekelas pekan ini --}}
+            @if(($classBoard['rows'] ?? collect())->isNotEmpty())
+                <section aria-labelledby="peers-title" class="nyakola-surface rounded-[2rem] p-6 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 id="peers-title" class="font-display font-bold text-lg text-nyakola-forest hc-ink">Teman sekelas pekan ini</h2>
+                        <a href="{{ route('board') }}" class="inline-flex items-center min-h-11 text-xs font-bold text-nyakola-fresh hover:underline">Papan Pekan</a>
+                    </div>
+                    <p class="text-xs text-nyakola-forest/70 hc-muted">Teman sekelas dari berbagai kota. Klik profil mereka untuk melihat modul yang sedang ditekuni.</p>
+                    <ol class="space-y-2">
+                        @foreach($classBoard['rows'] as $row)
+                            @php $isMe = $row['user']->id === $user->id; @endphp
+                            <li>
+                                <a href="{{ $isMe ? route('profile.show') : route('profile.public', $row['user']) }}" class="flex items-center gap-3 p-2.5 rounded-2xl border transition hc-panel {{ $isMe ? 'bg-nyakola-mint/70 border-nyakola-fresh/40' : 'bg-white border-nyakola-forest/10 hover:border-nyakola-forest/30' }}">
+                                    <span class="w-6 text-center font-display font-extrabold text-xs text-nyakola-forest/65">{{ $row['rank'] }}</span>
+                                    <img src="{{ $row['user']->avatarUrl() }}" alt="" class="w-8 h-8 rounded-full bg-nyakola-mint object-cover shrink-0">
+                                    <span class="flex-1 min-w-0">
+                                        <span class="block text-xs font-bold text-nyakola-forest truncate hc-ink">{{ $row['user']->name }}{{ $isMe ? ' (Kamu)' : '' }}</span>
+                                        @if($row['user']->institution)<span class="block text-[11px] text-nyakola-forest/60 truncate hc-muted">{{ $row['user']->institution }}</span>@endif
+                                    </span>
+                                    <span class="text-xs font-bold text-nyakola-sky shrink-0 flex items-center gap-1"><x-tetes-icon class="w-3.5 h-3.5" /> {{ $row['tetes'] }}</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ol>
+                </section>
+            @endif
+
             {{-- Ruang Bersama --}}
             <section aria-labelledby="sessions-title" class="rounded-[2rem] bg-nyakola-sky/10 border border-nyakola-sky/25 p-6 space-y-4">
                 <div class="flex items-center justify-between">
@@ -292,7 +311,7 @@
                     @forelse($sessions as $s)
                         <a href="{{ route('sessions.show', $s) }}" class="block p-3.5 rounded-2xl bg-white hover:bg-nyakola-cream border border-nyakola-forest/10 transition hc-panel">
                             <span class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                                <span class="{{ $s->kind === 'mentor' ? 'text-nyakola-fresh' : 'text-nyakola-sky' }}">{{ $s->kind === 'mentor' ? 'Bersama mentor' : 'Belajar bareng' }}</span>
+                                <span class="{{ $s->kind === 'mentor' ? 'text-nyakola-fresh' : 'text-nyakola-sky' }}">{{ $s->kind === 'mentor' ? 'Bersama mentor' : 'Sesi teman' }}</span>
                                 <span class="text-nyakola-forest/60">{{ $s->isOpen() ? 'Sedang berlangsung' : $s->starts_at->translatedFormat('D, j M · H.i') }}</span>
                             </span>
                             <p class="text-sm font-bold text-nyakola-forest leading-snug line-clamp-2 hc-ink">{{ $s->title }}</p>

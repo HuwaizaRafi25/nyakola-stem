@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ForumReply;
+use App\Models\ForumThread;
+use App\Models\MentorApplication;
 use App\Models\Module;
 use App\Models\StudySession;
 use App\Models\User;
@@ -14,6 +16,7 @@ use App\Support\SafeText;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -31,8 +34,20 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
+        if ($user->isStaff()) {
+            return view('profile.show', [
+                'profileUser' => $user,
+                'own' => true,
+                'isStaffProfile' => true,
+                'staffStats' => $this->staffStats($user),
+                'avatars' => self::AVATARS,
+                'title' => ($user->isAdmin() ? 'Profil admin' : 'Profil mentor').' · NYAKOLA',
+            ]);
+        }
+
         return view('profile.show', $this->profileData($user, $rewards, $journey) + [
             'own' => true,
+            'isStaffProfile' => false,
             'avatars' => self::AVATARS,
             'goals' => Gamification::DAILY_GOALS,
             'guardianUrl' => $user->guardian_token ? route('guardian.show', $user->guardian_token) : null,
@@ -49,36 +64,114 @@ class ProfileController extends Controller
 
         return view('profile.show', $this->profileData($user, $rewards, $journey) + [
             'own' => false,
+            'isStaffProfile' => false,
             'title' => $user->name.' · NYAKOLA',
+        ]);
+    }
+
+    /** Melayani foto profil unggahan pengguna tanpa bergantung pada symlink storage:link di shared hosting. */
+    public function avatar(string $file)
+    {
+        $path = 'avatars/'.$file;
+        abort_unless(Storage::disk('public')->exists($path), 404);
+
+        return Storage::disk('public')->response($path, null, [
+            'Cache-Control' => 'public, max-age=604800',
         ]);
     }
 
     public function update(Request $request)
     {
         $user = $request->user();
-        $data = $request->validate([
+        $allowedAvatars = array_keys(self::AVATARS);
+        if ($user->hasUploadedAvatar()) {
+            $allowedAvatars[] = $user->avatar_code;
+        }
+
+        $rules = [
             'name' => ['required', 'string', 'max:120'],
             'bio' => ['nullable', 'string', 'max:160'],
             'institution' => ['nullable', 'string', 'max:120'],
-            'avatar_code' => ['required', 'in:'.implode(',', array_keys(self::AVATARS))],
-            'daily_goal' => ['required', 'in:'.implode(',', array_keys(Gamification::DAILY_GOALS))],
-            'leaderboard_visible' => ['nullable', 'boolean'],
+            'avatar_code' => ['nullable', 'in:'.implode(',', $allowedAvatars)],
+            'avatar_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_photo' => ['nullable', 'boolean'],
+        ];
+        if ($user->isStudent()) {
+            $rules['daily_goal'] = ['required', 'in:'.implode(',', array_keys(Gamification::DAILY_GOALS))];
+            $rules['leaderboard_visible'] = ['nullable', 'boolean'];
+        }
+
+        $data = $request->validate($rules, [
+            'avatar_photo.image' => 'Foto profil harus berupa file gambar (JPG, PNG, atau WebP).',
+            'avatar_photo.mimes' => 'Format foto profil yang didukung: JPG, PNG, atau WebP.',
+            'avatar_photo.max' => 'Ukuran foto profil maksimal 2 MB.',
         ]);
 
-        $user->update([
+        $avatarCode = $user->avatar_code ?: 'raka-ready';
+        if ($request->hasFile('avatar_photo')) {
+            $file = $request->file('avatar_photo');
+            $ext = match (strtolower((string) ($file->extension() ?: 'jpg'))) {
+                'png' => 'png',
+                'webp' => 'webp',
+                default => 'jpg',
+            };
+            $filename = 'u'.$user->id.'_'.Str::lower(Str::random(8)).'.'.$ext;
+            Storage::disk('public')->putFileAs('avatars', $file, $filename);
+            $this->deleteUploadedAvatar($user);
+            $avatarCode = 'up:'.$filename;
+        } elseif ($request->boolean('remove_photo')) {
+            $this->deleteUploadedAvatar($user);
+            $chosen = $data['avatar_code'] ?? null;
+            $avatarCode = ($chosen && isset(self::AVATARS[$chosen])) ? $chosen : 'raka-ready';
+        } elseif (! empty($data['avatar_code'])) {
+            if (isset(self::AVATARS[$data['avatar_code']]) && $user->hasUploadedAvatar()) {
+                $this->deleteUploadedAvatar($user);
+            }
+            $avatarCode = $data['avatar_code'];
+        }
+
+        $updates = [
             'name' => trim($data['name']),
-            'bio' => $data['bio'] ?? null,
-            'institution' => $data['institution'] ?? $user->institution,
-            'avatar_code' => $data['avatar_code'],
-            'daily_goal' => (int) $data['daily_goal'],
-            'leaderboard_visible' => $request->boolean('leaderboard_visible'),
-        ]);
+            'bio' => array_key_exists('bio', $data) ? (trim((string) $data['bio']) ?: null) : $user->bio,
+            'institution' => array_key_exists('institution', $data) ? (trim((string) $data['institution']) ?: null) : $user->institution,
+            'avatar_code' => $avatarCode,
+        ];
+
+        if ($user->isStudent()) {
+            $updates['daily_goal'] = (int) $data['daily_goal'];
+            $updates['leaderboard_visible'] = $request->boolean('leaderboard_visible');
+        }
+
+        $user->update($updates);
 
         return back()->with('status', 'Profil tersimpan.');
     }
 
+    public function updatePassword(Request $request)
+    {
+        $user = $request->user();
+        $data = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'new_password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'current_password.required' => 'Tulis kata sandi saat ini terlebih dulu.',
+            'current_password.current_password' => 'Kata sandi saat ini belum cocok.',
+            'new_password.required' => 'Tulis kata sandi baru.',
+            'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'new_password.confirmed' => 'Ulangi kata sandi baru belum cocok.',
+        ]);
+
+        $user->forceFill([
+            'password' => $data['new_password'],
+            'remember_token' => Str::random(60),
+        ])->save();
+
+        return back()->with('status', 'Kata sandi diperbarui.');
+    }
+
     public function createGuardianLink(Request $request)
     {
+        abort_unless($request->user()->isStudent(), 403);
         $request->user()->forceFill(['guardian_token' => Str::random(40)])->save();
 
         return back()->with('status', 'Tautan pendamping dibuat. Bagikan hanya kepada orang tua atau kakak yang mendampingimu.');
@@ -86,6 +179,7 @@ class ProfileController extends Controller
 
     public function revokeGuardianLink(Request $request)
     {
+        abort_unless($request->user()->isStudent(), 403);
         $request->user()->forceFill(['guardian_token' => null])->save();
 
         return back()->with('status', 'Tautan pendamping dimatikan. Tautan lama tidak bisa dibuka lagi.');
@@ -140,6 +234,7 @@ class ProfileController extends Controller
         );
 
         // Keluar dulu: logout menyimpan ulang token "ingat aku", yang akan menulis kembali baris yang sudah dihapus.
+        $this->deleteUploadedAvatar($user);
         Auth::logout();
         DB::transaction(function () use ($user) {
             // Log menyimpan nama dan email sebagai teks, jadi dihapus terpisah. Sisanya terhapus lewat kunci asing.
@@ -224,6 +319,46 @@ class ProfileController extends Controller
             ],
             'misconceptions' => $misconceptions,
             'moduleTotal' => Module::where('status', 'published')->count(),
+        ];
+    }
+
+    private function deleteUploadedAvatar(User $user): void
+    {
+        $file = $user->uploadedAvatarFile();
+        if ($file !== null) {
+            Storage::disk('public')->delete('avatars/'.$file);
+        }
+    }
+
+    /** Ringkasan nyata sesuai peran untuk halaman profil admin dan mentor. */
+    private function staffStats(User $user): array
+    {
+        if ($user->isAdmin()) {
+            return [
+                'published_modules' => Module::where('status', 'published')->count(),
+                'total_modules' => Module::count(),
+                'pending_modules' => Module::where('status', 'pending_review')->count(),
+                'pending_applications' => MentorApplication::where('status', 'pending')->count()
+                    + User::where('role', 'student')->where('mentor_request_status', 'pending')->count(),
+                'users_count' => User::count(),
+                'students_count' => User::where('role', 'student')->count(),
+                'mentors_count' => User::where('role', 'mentor')->count(),
+                'threads_count' => ForumThread::count(),
+                'replies_count' => ForumReply::count(),
+            ];
+        }
+
+        $authoredIds = $user->authoredModules()->pluck('id');
+
+        return [
+            'authored_published' => $user->authoredModules()->where('status', 'published')->count(),
+            'authored_total' => $authoredIds->count(),
+            'mentor_replies' => ForumReply::where('user_id', $user->id)->count(),
+            'verified_answers' => ForumReply::where('is_mentor_verified', true)->count(),
+            'hosted_sessions' => $user->hostedSessions()->count(),
+            'learners_count' => $authoredIds->isEmpty()
+                ? 0
+                : UserModuleProgress::whereIn('module_id', $authoredIds)->distinct('user_id')->count('user_id'),
         ];
     }
 }

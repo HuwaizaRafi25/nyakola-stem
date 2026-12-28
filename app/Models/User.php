@@ -185,17 +185,41 @@ class User extends Authenticatable
     }
 
     /**
-     * URL gambar avatar dari kode avatar (mis. "raka-happy"). Kode lama berbasis nama hewan
-     * ("raka-komodo", "bara-badak", "aru-cendrawasih", "tara-*") dipetakan ke gambar yang ada.
+     * URL gambar avatar dari kode avatar (mis. "raka-happy") atau unggahan foto sendiri ("up:<berkas>").
+     * Kode lama berbasis nama hewan ("raka-komodo", "bara-badak", "aru-cendrawasih", "tara-*") dipetakan ke gambar yang ada.
      */
     public static function avatarAsset(?string $code): string
     {
+        if (is_string($code) && str_starts_with($code, 'up:')) {
+            $uploaded = substr($code, 3);
+            if (preg_match('/^u\d+_[a-z0-9]{8}\.(jpg|jpeg|png|webp)$/', $uploaded)
+                && \Illuminate\Support\Facades\Storage::disk('public')->exists('avatars/'.$uploaded)) {
+                return route('profile.avatar', ['file' => $uploaded]);
+            }
+            $code = null;
+        }
+
         $code = $code ?: 'raka-ready';
         $code = preg_replace('/^tara-/', 'aru-', $code);
         $code = ['raka-komodo' => 'raka-main', 'bara-badak' => 'bara-main', 'aru-cendrawasih' => 'aru-main', 'raka-celebrate' => 'raka-proud'][$code] ?? $code;
         $file = 'images/nyakola/'.str_replace('-', '_', $code).'.webp';
 
         return asset(is_file(public_path($file)) ? $file : 'images/nyakola/raka_ready.webp');
+    }
+
+    public function hasUploadedAvatar(): bool
+    {
+        return is_string($this->avatar_code) && str_starts_with($this->avatar_code, 'up:');
+    }
+
+    public function uploadedAvatarFile(): ?string
+    {
+        if (! $this->hasUploadedAvatar()) {
+            return null;
+        }
+        $file = substr((string) $this->avatar_code, 3);
+
+        return preg_match('/^u\d+_[a-z0-9]{8}\.(jpg|jpeg|png|webp)$/', $file) ? $file : null;
     }
 
     public function avatarUrl(): string

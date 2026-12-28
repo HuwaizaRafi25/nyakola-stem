@@ -22,7 +22,7 @@
             <div class="space-y-1.5">
                 <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-nyakola-forest hc-ink">Balai Karsa</h1>
                 <p class="text-sm text-nyakola-forest/75 max-w-2xl leading-relaxed hc-muted">
-                    Tanyakan bagian yang belum jelas, atau bantu jawab pertanyaan teman. Jawaban yang diperiksa mentor diberi tanda, dan penanya bisa memilih jawaban yang paling membantunya.
+                    Tanyakan bagian yang masih bikin ragu, atau bantu mengurai pertanyaan teman dari berbagai kota. Jawaban yang sudah dicek mentor ditandai khusus, dan penanya bisa memilih jawaban yang paling membantu.
                 </p>
             </div>
         </div>
@@ -124,10 +124,18 @@
                         @endif
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-nyakola-forest/65 hc-muted">
+                        @php $authorPublic = auth()->check() && $thread->user?->isStudent() && $thread->user?->leaderboard_visible; @endphp
                         <span class="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-5 h-5 rounded-full bg-nyakola-mint object-cover">
-                            <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong>
-                            @if($thread->user?->isMentor())<span>· Mentor</span>@endif
+                            @if($authorPublic)
+                                <a href="{{ route('profile.public', $thread->user) }}" class="inline-flex items-center gap-1.5 hover:underline">
+                                    <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-5 h-5 rounded-full bg-nyakola-mint object-cover">
+                                    <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name }}</strong>
+                                </a>
+                            @else
+                                <img src="{{ $avatarFile($thread->user->avatar_code ?? null) }}" alt="" class="w-5 h-5 rounded-full bg-nyakola-mint object-cover">
+                                <strong class="text-nyakola-forest hc-ink">{{ $thread->user->name ?? 'Anggota' }}</strong>
+                            @endif
+                            @if($thread->user?->isMentor())<span>· Mentor</span>@elseif($thread->user?->institution)<span>· {{ $thread->user->institution }}</span>@endif
                             <span>· {{ $thread->created_at->diffForHumans() }}</span>
                         </span>
                         <span class="font-semibold">{{ $thread->replies_count }} balasan{{ $thread->upvotes ? " · ".$thread->upvotes." ingin tahu" : "" }}</span>

@@ -9,6 +9,7 @@ use App\Models\ForumCategory;
 use App\Models\ForumThread;
 use App\Models\MentorApplication;
 use App\Models\Module;
+use App\Models\StudySession;
 use App\Models\User;
 use App\Models\UserQuestionAttempt;
 use App\Services\ModuleArchive;
@@ -16,12 +17,14 @@ use App\Services\ModuleHistory;
 use App\Services\ModuleReadiness;
 use App\Services\ModuleRevision;
 use App\Services\NyakolaSystemService;
+use App\Support\StaffLabel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
@@ -39,7 +42,25 @@ class AdminController extends Controller
         $readiness = app(ModuleReadiness::class);
         $pendingChecks = $pendingModules->mapWithKeys(fn (Module $m) => [$m->id => $readiness->check($m)]);
         $pendingGaps = $pendingModules->mapWithKeys(fn (Module $m) => [$m->id => $readiness->gaps($m)]);
-        $users = User::orderBy('id')->get();
+        $users = User::withCount(['authoredModules', 'moduleProgress'])->orderBy('id')->get();
+        $userRoleCounts = [
+            'all' => $users->count(),
+            'student' => $users->where('role', 'student')->count(),
+            'mentor' => $users->where('role', 'mentor')->count(),
+            'admin' => $users->where('role', 'admin')->count(),
+        ];
+        $userSearch = trim((string) $request->query('cari_pengguna', ''));
+        $userRole = (string) $request->query('peran', '');
+        $filteredUsers = User::withCount(['authoredModules', 'moduleProgress'])
+            ->when(in_array($userRole, ['student', 'mentor', 'admin'], true), fn ($q) => $q->where('role', $userRole))
+            ->when($userSearch !== '', fn ($q) => $q->where(fn ($w) => $w
+                ->where('name', 'like', "%{$userSearch}%")
+                ->orWhere('email', 'like', "%{$userSearch}%")
+                ->orWhere('institution', 'like', "%{$userSearch}%")))
+            ->orderBy('id')
+            ->paginate(20, ['*'], 'hal_pengguna')
+            ->withQueryString();
+
         $pendingMentors = $users->where('mentor_request_status', 'pending')->where('role', 'student')->values();
         $applications = MentorApplication::with(['user:id,name,email,role', 'reviewer:id,name'])->latest()->get();
         $pendingApplications = $applications->where('status', 'pending')->sortBy('created_at')->values();
@@ -47,9 +68,50 @@ class AdminController extends Controller
         // Email pelamar yang sudah punya akun, dan mentor yang belum membuat kata sandi dari tautan undangannya.
         $usersByEmail = $users->keyBy(fn (User $u) => strtolower($u->email));
         $openInvites = DB::table('mentor_invite_tokens')->pluck('email')->all();
+
         $forumCategories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
-        $forumThreads = ForumThread::with(['category', 'user'])->withCount('replies')->latest()->take(20)->get();
-        $activityLogs = ActivityLog::latest()->take(35)->get();
+        $forumSearch = trim((string) $request->query('cari_topik', ''));
+        $forumThreads = ForumThread::with(['category', 'user'])
+            ->withCount('replies')
+            ->when($forumSearch !== '', fn ($q) => $q->where('title', 'like', "%{$forumSearch}%"))
+            ->orderByDesc('is_pinned')
+            ->latest()
+            ->paginate(15, ['*'], 'hal_topik')
+            ->withQueryString();
+
+        $reportedSessionIds = ActivityLog::where('action', 'session.reported')
+            ->where('target_type', 'StudySession')
+            ->pluck('target_id')
+            ->filter()
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values()
+            ->all();
+        $studySessions = StudySession::with(['host', 'module'])
+            ->withCount('participants')
+            ->where(function ($q) use ($reportedSessionIds): void {
+                $q->where(fn ($s) => $s->where('status', 'scheduled')->where('starts_at', '>=', now()->subHours(3)));
+                if ($reportedSessionIds) {
+                    $q->orWhereIn('id', $reportedSessionIds);
+                }
+            })
+            ->orderByRaw("case when status = 'scheduled' then 0 else 1 end")
+            ->orderBy('starts_at')
+            ->take(25)
+            ->get();
+
+        $logSearch = trim((string) $request->query('cari_log', ''));
+        $logRole = (string) $request->query('peran_log', '');
+        $activityLogs = ActivityLog::query()
+            ->when(in_array($logRole, ['student', 'mentor', 'admin', 'system'], true), fn ($q) => $logRole === 'system'
+                ? $q->whereNull('actor_role')
+                : $q->where('actor_role', $logRole))
+            ->when($logSearch !== '', fn ($q) => $q->where(fn ($w) => $w
+                ->where('actor_name', 'like', "%{$logSearch}%")
+                ->orWhere('description', 'like', "%{$logSearch}%")))
+            ->latest()
+            ->paginate(30, ['*'], 'hal_log')
+            ->withQueryString();
 
         $geminiStatus = Cache::get('nyakola_gemini_last_status', NyakolaSystemService::hasGeminiKey() ? 'configured' : 'unconfigured');
 
@@ -57,10 +119,12 @@ class AdminController extends Controller
             'gemini_ready' => NyakolaSystemService::isGeminiStatusHealthy((string) $geminiStatus),
             'gemini_status' => $geminiStatus,
             'gemini_model' => config('services.gemini.model', 'gemini-2.5-flash'),
+            'smtp_ready' => config('mail.default') === 'smtp' && ! empty(config('mail.mailers.smtp.username')),
             'users_count' => $users->count(),
             'modules_published' => $modules->where('status', 'published')->count(),
             'pending_count' => $pendingModules->count(),
             'pending_mentors_count' => $pendingMentors->count() + $pendingApplications->count(),
+            'reported_sessions_count' => StudySession::where('status', 'scheduled')->whereIn('id', $reportedSessionIds)->count(),
             'attempts_count' => UserQuestionAttempt::count(),
             'ai_logs_count' => AiChatLog::count(),
             'emails_count' => EmailLog::count(),
@@ -79,9 +143,18 @@ class AdminController extends Controller
             'usersByEmail',
             'openInvites',
             'users',
+            'filteredUsers',
+            'userRoleCounts',
+            'userSearch',
+            'userRole',
             'forumCategories',
             'forumThreads',
+            'forumSearch',
+            'studySessions',
+            'reportedSessionIds',
             'activityLogs',
+            'logSearch',
+            'logRole',
             'health'
         ));
     }
@@ -263,32 +336,96 @@ class AdminController extends Controller
 
     public function storeUser(Request $request)
     {
+        $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'unique:users,email'],
-            'institution' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190', 'unique:users,email'],
+            'institution' => ['nullable', 'string', 'max:120'],
+            'grade' => ['nullable', 'integer', 'in:10,11,12'],
             'role' => ['required', 'in:student,mentor,admin'],
-            'password' => ['required', 'min:6'],
+            'password' => ['required', 'string', 'min:8'],
+        ], [
+            'name.required' => 'Tulis nama lengkap pengguna.',
+            'email.required' => 'Tulis alamat email pengguna.',
+            'email.email' => 'Periksa lagi format emailnya.',
+            'email.unique' => 'Email ini sudah terdaftar di akun lain.',
+            'password.min' => 'Kata sandi minimal 8 karakter.',
         ]);
 
         $newUser = User::create([
-            'name' => $data['name'],
+            'name' => trim($data['name']),
             'email' => $data['email'],
-            'institution' => $data['institution'],
+            'institution' => trim((string) ($data['institution'] ?? '')) ?: null,
+            'grade' => $data['role'] === 'student' ? ($data['grade'] ?? null) : null,
             'role' => $data['role'],
             'password' => Hash::make($data['password']),
-            'avatar_code' => $data['role'] === 'mentor' ? 'aru-cendrawasih' : 'bara-badak',
+            'avatar_code' => $data['role'] === 'mentor' ? 'aru-ready' : ($data['role'] === 'admin' ? 'bara-ready' : 'raka-ready'),
         ]);
 
+        $roleLabel = StaffLabel::role($newUser->role);
         NyakolaSystemService::logActivity(
             Auth::user(),
             'user.created',
-            "Menambahkan akun pengguna {$newUser->name} ({$newUser->role}).",
+            "Menambahkan akun pengguna {$newUser->name} sebagai {$roleLabel}.",
             'User',
             $newUser->id
         );
 
-        return back()->with('status', "Akun {$newUser->name} berhasil ditambahkan.");
+        return back()->with('status', "Akun {$newUser->name} ({$roleLabel}) berhasil ditambahkan.");
+    }
+
+    public function updateUser(Request $request, User $targetUser)
+    {
+        $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190', Rule::unique('users', 'email')->ignore($targetUser->id)],
+            'institution' => ['nullable', 'string', 'max:120'],
+            'grade' => ['nullable', 'integer', 'in:10,11,12'],
+            'role' => ['required', 'in:student,mentor,admin'],
+            'password' => ['nullable', 'string', 'min:8'],
+        ], [
+            'name.required' => 'Tulis nama lengkap pengguna.',
+            'email.required' => 'Tulis alamat email pengguna.',
+            'email.email' => 'Periksa lagi format emailnya.',
+            'email.unique' => 'Email ini sudah dipakai akun lain.',
+            'password.min' => 'Kata sandi baru minimal 8 karakter.',
+        ]);
+
+        if ($targetUser->id === Auth::id() && $data['role'] !== 'admin') {
+            return back()->withInput()->withErrors([
+                'role' => 'Tidak dapat menurunkan peran akun admin yang sedang kamu pakai.',
+            ]);
+        }
+
+        $update = [
+            'name' => trim($data['name']),
+            'email' => $data['email'],
+            'institution' => trim((string) ($data['institution'] ?? '')) ?: null,
+            'grade' => $data['role'] === 'student' ? ($data['grade'] ?? null) : null,
+            'role' => $data['role'],
+        ];
+        if ($data['role'] === 'mentor' && $targetUser->mentor_request_status === 'pending') {
+            $update['mentor_request_status'] = 'approved';
+        }
+        $passwordChanged = ! empty($data['password']);
+        if ($passwordChanged) {
+            $update['password'] = Hash::make($data['password']);
+            $update['remember_token'] = Str::random(60);
+        }
+
+        $targetUser->update($update);
+
+        $roleLabel = StaffLabel::role($targetUser->role);
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'user.updated',
+            "Memperbarui data akun {$targetUser->name} ({$roleLabel})".($passwordChanged ? ' termasuk kata sandi.' : '.'),
+            'User',
+            $targetUser->id
+        );
+
+        return back()->with('status', "Data akun {$targetUser->name} berhasil diperbarui".($passwordChanged ? ' (kata sandi ikut diubah).' : '.'));
     }
 
     public function updateUserRole(Request $request, User $targetUser)
@@ -307,15 +444,16 @@ class AdminController extends Controller
         }
         $targetUser->update($update);
 
+        $roleLabel = StaffLabel::role($data['role']);
         NyakolaSystemService::logActivity(
             Auth::user(),
             'user.role_updated',
-            "Mengubah peran {$targetUser->name} menjadi {$data['role']}.",
+            "Mengubah peran {$targetUser->name} menjadi {$roleLabel}.",
             'User',
             $targetUser->id
         );
 
-        return back()->with('status', "Peran {$targetUser->name} diubah menjadi {$data['role']}.");
+        return back()->with('status', "Peran {$targetUser->name} diubah menjadi {$roleLabel}.");
     }
 
     public function approveMentorRequest(User $targetUser)
@@ -412,6 +550,31 @@ class AdminController extends Controller
         return back()->with('status', "Tema Balai Karsa \"{$cat->name}\" berhasil ditambahkan.");
     }
 
+    public function updateForumCategory(Request $request, ForumCategory $category)
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:80'],
+            'description' => ['nullable', 'string', 'max:250'],
+        ], [
+            'name.required' => 'Tulis nama tema Balai Karsa.',
+        ]);
+
+        $category->update([
+            'name' => trim($data['name']),
+            'description' => trim((string) ($data['description'] ?? '')) ?: null,
+        ]);
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'forum.category_updated',
+            "Memperbarui tema Balai Karsa: {$category->name}.",
+            'ForumCategory',
+            $category->id
+        );
+
+        return back()->with('status', "Tema Balai Karsa \"{$category->name}\" diperbarui.");
+    }
+
     public function deleteForumCategory(ForumCategory $category)
     {
         $name = $category->name;
@@ -476,6 +639,33 @@ class AdminController extends Controller
         );
 
         return back()->with('status', 'Topik diskusi berhasil dihapus.');
+    }
+
+    public function cancelSession(StudySession $session)
+    {
+        abort_if($session->status === 'cancelled', 422, 'Sesi ini sudah dibatalkan.');
+
+        $session->loadMissing(['host', 'participants']);
+        $session->update(['status' => 'cancelled']);
+
+        $recipients = $session->participants->push($session->host)->filter()->unique('id');
+        foreach ($recipients as $recipient) {
+            $html = '<div style="font-family:sans-serif;background:#FDF4E3;padding:24px;color:#123F30;border-radius:14px;">'
+                .'<h2 style="margin:0 0 10px;font-size:19px;">Sesi "'.e($session->title).'" dibatalkan admin</h2>'
+                .'<p style="line-height:1.6;margin:0;">Sesi Ruang Bersama ini dibatalkan oleh admin NYAKOLA. Kamu bisa bergabung atau membuat sesi lain di Ruang Bersama.</p>'
+                .'</div>';
+            NyakolaSystemService::sendAndLogEmail($recipient, 'ruang_bersama', 'Sesi "'.$session->title.'" dibatalkan', $html);
+        }
+
+        NyakolaSystemService::logActivity(
+            Auth::user(),
+            'session.cancelled',
+            "Admin membatalkan sesi Ruang Bersama: {$session->title}.",
+            'StudySession',
+            $session->id
+        );
+
+        return back()->with('status', "Sesi \"{$session->title}\" dibatalkan dan peserta sudah diberi tahu.");
     }
 
 }

@@ -4,5 +4,5 @@
     <input type="file" name="{{ $name }}" @if($accept) accept="{{ $accept }}" @endif @required($required)
         class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" @change="file = $event.target.files[0]?.name || ''">
     <span class="shrink-0 inline-flex items-center min-h-11 px-4 rounded-full bg-nyakola-forest text-nyakola-cream text-sm font-bold">Pilih berkas</span>
-    <span class="text-sm text-nyakola-forest/70 truncate hc-muted" x-text="file || @js($placeholder)">{{ $placeholder }}</span>
+    <span class="text-sm text-nyakola-forest/70 truncate min-w-0 hc-muted" x-text="file || @js($placeholder)">{{ $placeholder }}</span>
 </label>

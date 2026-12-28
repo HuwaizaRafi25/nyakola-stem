@@ -56,11 +56,21 @@ class StudentDashboardController extends Controller
             ->where('quadrant', 'critical_misconception')->pluck('id'))->take(4);
         $reviewItems = QuestionItem::with('module:id,slug,code,title')->whereIn('id', $criticalIds)->get();
 
-        // Teman seperjalanan: berapa pelajar lain yang belajar modul yang sama dalam 7 hari terakhir.
-        $companions = $stepModule
-            ? UserModuleProgress::where('module_id', $stepModule->id)->where('user_id', '!=', $user->id)
-                ->where('last_activity_at', '>=', now()->subDays(7))->count()
-            : 0;
+        // Teman seperjalanan: pelajar lain yang belajar modul yang sama dalam 14 hari terakhir.
+        $companionQuery = $stepModule
+            ? UserModuleProgress::where('module_id', $stepModule->id)
+                ->where('user_id', '!=', $user->id)
+                ->where('last_activity_at', '>=', now()->subDays(14))
+            : null;
+        $companions = $companionQuery ? (clone $companionQuery)->count() : 0;
+        $companionUsers = $companionQuery
+            ? User::whereIn('id', (clone $companionQuery)->latest('last_activity_at')->limit(12)->pluck('user_id'))
+                ->where('role', 'student')
+                ->where('leaderboard_visible', true)
+                ->take(4)
+                ->get(['id', 'name', 'avatar_code', 'institution'])
+            : collect();
+        $classBoard = $rewards->board($user, 'kelas', 3);
 
         $sessions = StudySession::with(['host', 'module'])->withCount('participants')
             ->where('status', 'scheduled')->where('starts_at', '>=', now()->subHours(2))
@@ -92,10 +102,11 @@ class StudentDashboardController extends Controller
             'weekTetes' => $rewards->weekTetes($user),
             'week' => $journey->week($user),
             'calibration' => $journey->calibration($user),
-            'newBadges' => $rewards->takeUnseen($user),
             'recall' => $journey->dueRecall($progressMap, $modules->keyBy('id')) ?? $journey->dueTopicReview($user, $modules->keyBy('id')),
             'slowPace' => LearnerProfile::slowPace($user),
             'companions' => $companions,
+            'companionUsers' => $companionUsers,
+            'classBoard' => $classBoard,
             'sessions' => $sessions,
             'threads' => $threads,
             'title' => 'Dasbor · NYAKOLA',

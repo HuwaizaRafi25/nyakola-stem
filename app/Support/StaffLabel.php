@@ -23,6 +23,7 @@ class StaffLabel
         'forum.best_answer_marked' => 'Pilihan penanya',
         'forum.category_created' => 'Tema ditambahkan',
         'forum.category_deleted' => 'Tema dihapus',
+        'forum.category_updated' => 'Tema diubah',
         'forum.reply_posted' => 'Jawaban baru',
         'forum.reply_unverified' => 'Pemeriksaan dibatalkan',
         'forum.reply_verified' => 'Jawaban diperiksa',
@@ -53,6 +54,7 @@ class StaffLabel
         'question.created' => 'Soal ditambahkan',
         'question.deleted' => 'Soal dihapus',
         'question.updated' => 'Soal diubah',
+        'session.cancelled' => 'Ruang Bersama dibatalkan',
         'session.created' => 'Ruang Bersama dibuat',
         'session.reported' => 'Ruang Bersama dilaporkan',
         'student.onboarded' => 'Perkenalan selesai',
@@ -62,6 +64,7 @@ class StaffLabel
         'user.mentor_rejected' => 'Mentor ditolak',
         'user.role_updated' => 'Peran diubah',
         'user.self_deleted' => 'Akun dihapus pemiliknya',
+        'user.updated' => 'Data akun diubah',
     ];
 
     public static function role(?string $role): string

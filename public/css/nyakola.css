@@ -460,3 +460,30 @@ body.reduced-motion .nyakola-bob, body.reduced-motion .na-art * { animation: non
 .nyakola-cal span[data-l="3"] { background: #398B60; }
 .nyakola-cal span[data-l="4"] { background: #123F30; }
 .nyakola-cal span[data-jeda="1"] { background: #CFE1F2; outline: 1px dashed #3B8EC9; }
+
+/* Popup perayaan lencana */
+@keyframes nk-badge-pop {
+    0% { opacity: 0; transform: scale(.72) rotate(-8deg); }
+    65% { opacity: 1; transform: scale(1.08) rotate(2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes nk-badge-halo {
+    0%, 100% { transform: scale(1); opacity: .55; }
+    50% { transform: scale(1.16); opacity: .9; }
+}
+@keyframes nk-confetti-burst {
+    0% { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0deg); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -90px)) scale(1) rotate(var(--rot, 160deg)); }
+}
+.nk-badge-emblem { animation: nk-badge-pop .65s cubic-bezier(.16, 1, .3, 1) both; }
+.nk-badge-halo { animation: nk-badge-halo 2.6s ease-in-out infinite; }
+.nk-confetti { position: absolute; width: 9px; height: 9px; border-radius: 3px; left: 50%; top: 50%; animation: nk-confetti-burst 1.5s cubic-bezier(.12, .85, .25, 1) forwards; }
+@media (prefers-reduced-motion: reduce) {
+    .nk-badge-emblem, .nk-badge-halo, .nk-confetti { animation: none !important; }
+    .nk-confetti { display: none !important; }
+}
+body.reduced-motion .nk-badge-emblem,
+body.reduced-motion .nk-badge-halo,
+body.reduced-motion .nk-confetti { animation: none !important; }
+body.reduced-motion .nk-confetti { display: none !important; }
