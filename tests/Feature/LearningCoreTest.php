@@ -185,6 +185,9 @@ class LearningCoreTest extends TestCase
     {
         $module = $this->newton();
         $trial = route('learn.topic.trial', [$module->slug, 1, 'A']);
+        // Akun contoh sudah punya progres di modul ini; yang diuji: tamu dan staf tidak menambah atau mengubahnya.
+        $snapshot = fn () => UserModuleProgress::where('module_id', $module->id)->orderBy('id')->get()->toArray();
+        $before = $snapshot();
 
         // Tamu mengikuti urutan yang sama dengan siswa, tetapi langkahnya hanya diingat di sesi.
         $this->postJson($trial, ['summary' => []])->assertStatus(409);
@@ -197,7 +200,7 @@ class LearningCoreTest extends TestCase
             ->assertRedirect(route('learn.simulation', ['slug' => $module->slug, 'topik' => 1]));
         $this->postJson($trial, ['summary' => []])->assertOk();
 
-        $this->assertSame(0, UserModuleProgress::where('module_id', $module->id)->count());
+        $this->assertSame($before, $snapshot());
     }
 
     public function test_learning_day_counts_real_steps_not_just_opening_the_module(): void

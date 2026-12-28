@@ -9,7 +9,20 @@
 | **Kompetisi** | IT Competition 2026 — Cabang Web Development |
 | **Tema / subtema** | *Empowering Innovation Through Technology* / Pendidikan dan Literasi |
 
-**Daftar isi:** [Ringkasan](#ringkasan) · [Fitur utama](#fitur-utama-per-peran) · [Teknologi](#teknologi-dan-pustaka-pihak-ketiga) · [Arsitektur & database](#arsitektur-dan-pengelolaan-data) · [Struktur direktori](#struktur-direktori) · [Prasyarat](#prasyarat-sistem) · [Instalasi lokal](#instalasi-lokal) · [Akun uji juri](#akun-uji-untuk-juri) · [Pengujian](#pengujian-otomatis) · [Tim](#tim)
+![Beranda NYAKOLA dengan cuplikan Studio 3D Solar Cell](.github/readme/beranda.png)
+
+**Daftar isi:** [Masalah & solusi](#masalah-dan-solusi) · [Ringkasan](#ringkasan) · [Tampilan](#tampilan-aplikasi) · [Alur belajar](#alur-belajar) · [Fitur utama](#fitur-utama-per-peran) · [Teknologi](#teknologi-dan-pustaka-pihak-ketiga) · [Arsitektur & database](#arsitektur-dan-pengelolaan-data) · [Struktur direktori](#struktur-direktori) · [Prasyarat](#prasyarat-sistem) · [Instalasi lokal](#instalasi-lokal) · [Akun uji juri](#akun-uji-untuk-juri) · [Pengujian](#pengujian-otomatis) · [Tim](#tim)
+
+## Masalah dan solusi
+
+| Masalah | Jawaban NYAKOLA |
+| --- | --- |
+| Praktikum STEM bergantung pada laboratorium dan alat yang tidak selalu tersedia. | Studio 3D di browser: siswa mengubah variabel, melihat angkanya berubah, lalu menyelesaikan misi. |
+| Belajar berhenti di hafalan, dan salah paham yang diyakini benar tidak ketahuan. | Setiap soal meminta tingkat keyakinan. Jawaban *yakin tapi keliru* menahan kelulusan sampai diluruskan. |
+| Halaman yang sudah dibaca belum berarti dipahami atau diingat. | Status datang dari bukti: Evaluasi, Ujian Ketuntasan bersoal acak, dan uji ingatan beberapa hari kemudian. |
+| Guru sulit melihat konsep mana yang perlu dibahas ulang. | Ruang mentor merangkum miskonsepsi dan soal paling menjebak. |
+
+**Pengguna:** siswa, mentor (guru atau penyusun modul), admin, dan pendamping (orang tua atau kakak).
 
 ## Ringkasan
 
@@ -21,7 +34,7 @@ Tiga pendekatan utamanya:
 2. **Skor keyakinan (*Certainty-Based Marking*).** Di setiap soal, siswa memilih tingkat keyakinan (*Masih ragu*, *Cukup yakin*, atau *Sangat yakin*). Jawaban yang **yakin tapi keliru** langsung menandai miskonsepsi dan menahan kelulusan hingga konsepnya diluruskan.
 3. **Kurasi modul terstandar.** Mentor menyusun modul mengikuti peta kurikulum yang runtut, divalidasi otomatis oleh sistem, lalu ditinjau admin sebelum terbit ke siswa.
 
-**Cakupan konten saat ini:** 72 modul terbit (70 modul topik + 2 modul bab) dan 7.281 soal terverifikasi di bank soal, mengisi penuh seluruh 72 slot peta kurikulum SMA/SMK kelas 10–12.
+**Cakupan konten saat ini:** 72 modul terbit (70 modul topik + 2 modul bab) dan 7.311 soal berpembahasan (5.181 soal bank, 2.100 soal paket modul, dan 30 soal modul bab), mengisi penuh seluruh 72 slot peta kurikulum SMA/SMK kelas 10–12.
 
 | Rumpun | Jumlah modul terbit | Cakupan kelas 10–12 |
 | --- | ---: | --- |
@@ -29,6 +42,46 @@ Tiga pendekatan utamanya:
 | Teknologi | 15 modul | Computational Thinking, Algoritma, Pemrograman, Sensor & Aktuator, Mikrokontroler, IoT, Artificial Intelligence, Machine Learning, Analisis Data, & Sistem Tertanam |
 | Rekayasa | 18 modul | Engineering Design Process, Pesawat Sederhana, Mekanisme, Solar Cell, Energi Angin & Air, Battery ESS, Robotika, Otomasi, Smart Farming, Smart Home, & Sustainable Engineering |
 | Matematika | 18 modul | Eksponen & Logaritma, Fungsi, Trigonometri, Statistika, Probabilitas, Matriks, Barisan & Deret, Limit, Turunan, Integral, Optimasi, & Pemodelan Matematika |
+
+## Tampilan aplikasi
+
+Diambil dari instalasi lokal dengan akun contoh.
+
+| Studio 3D: ubah variabel, lihat hasilnya | Ringkasan modul: satu langkah berikutnya |
+| --- | --- |
+| ![Studio 3D modul Solar Cell](.github/readme/studio.png) | ![Halaman ringkasan modul](.github/readme/modul.png) |
+| **Cek awal: memetakan yang sudah diketahui** | **Ruang mentor: ringkasan miskonsepsi** |
+| ![Soal Cek awal](.github/readme/cek-awal.png) | ![Ruang mentor](.github/readme/mentor.png) |
+
+<p align="center">
+  <img src=".github/readme/ponsel.png" width="260" alt="Studio 3D di layar ponsel 390 px">
+  <br><em>Studio yang sama di ponsel.</em>
+</p>
+
+## Alur belajar
+
+```mermaid
+flowchart LR
+    A[Cek awal<br/>tidak dinilai] --> B[3 topik atau N bab<br/>materi, Studio 3D, latihan]
+    B --> C{Evaluasi ≥70%<br/>tanpa yakin tapi keliru<br/>dan misi berhasil?}
+    C -- belum --> B
+    C -- ya --> D([Paham])
+    D --> E{Ujian Ketuntasan<br/>20 soal acak, ≥75%}
+    E -- belum --> B
+    E -- lulus --> F([Tuntas])
+    F -- uji ingatan setelah ≥3 hari --> G([Kokoh])
+```
+
+Penerbitan modul mentor:
+
+```mermaid
+flowchart LR
+    M[Mentor menyusun<br/>di Studio Modul] --> V[Pemeriksaan otomatis<br/>ModuleReadiness]
+    V -- belum lolos --> M
+    V -- lolos --> R[Admin meninjau]
+    R -- perlu revisi --> M
+    R -- disetujui --> T([Terbit ke siswa])
+```
 
 ## Fitur utama per peran
 
@@ -87,19 +140,36 @@ Integrasi eksternal:
 
 NYAKOLA dibangun dengan arsitektur *server-rendered* Laravel yang memisahkan lapisan permintaan HTTP (`Controllers`), aturan bisnis belajar & penilaian (`Services`), serta utilitas domain (`Support`) agar kode mudah dibaca, diuji, dan dipelihara.
 
-```text
-Browser (Blade + Alpine.js)
-   │  HTTP Request + CSRF
-   ▼
-routes/web.php ─► Middleware (auth, role, throttle)
-   ▼
-Controllers ─► Services (Alur Topik, CBM, BKT, Kurasi Paket, AI) ─► Eloquent Models ─► SQLite / MySQL
-   │                 └─► Gemini API (opsional, memiliki fallback aman)
-   ▼
-Tampilan Blade ─► Studio 3D
-                   ├─ Modul topik: iframe ber-CSP sandbox ◄─ postMessage ─► Halaman NYAKOLA
-                   └─ Modul bab: Three.js langsung pada halaman
+```mermaid
+flowchart TD
+    B[Browser: Blade + Alpine.js] -->|HTTP + CSRF| R[routes/web.php<br/>auth, role, throttle]
+    R --> C[Controllers]
+    C --> S[Services: alur topik, penilaian,<br/>BKT, kurasi paket]
+    S --> M[Eloquent Models] --> DB[(SQLite / MySQL)]
+    S -.opsional, ada cadangan.-> AI[Gemini API]
+    C --> V[Tampilan Blade]
+    V --> N[Studio modul bab<br/>Three.js di halaman]
+    V <-->|postMessage| I[Studio modul topik<br/>iframe ber-CSP sandbox]
 ```
+
+### Relasi data utama
+
+```mermaid
+erDiagram
+    users ||--o{ modules : menyusun
+    modules ||--o{ chapters : memuat
+    modules ||--o{ question_items : "bank soal"
+    users ||--o{ user_module_progress : memiliki
+    modules ||--o{ user_module_progress : dilacak
+    users ||--o{ assessment_attempts : mengerjakan
+    modules ||--o{ assessment_attempts : diuji
+    users ||--o{ user_topic_masteries : menguasai
+    users ||--o{ forum_threads : bertanya
+    forum_threads ||--o{ forum_replies : dijawab
+    users ||--o{ tetes_events : memperoleh
+```
+
+Database disertakan sebagai [migrasi](database/migrations/) dan [seeder](database/seeders/) beserta [data kurikulum dan bank soal](database/data/); satu perintah `php artisan migrate --seed` membangunnya lengkap.
 
 Prinsip teknis dan efisiensi utama:
 
@@ -257,7 +327,7 @@ Akun berikut dapat digunakan baik pada **Live Demo** maupun pada **instalasi lok
 php artisan test
 ```
 
-Hasil verifikasi terakhir (28 Desember 2026): **527 tes lulus, 101.747 asersi, 0 gagal.** Pengujian berjalan menggunakan database SQLite sementara sehingga tidak mengubah data lokal, dan tidak memerlukan kunci Gemini API.
+Hasil verifikasi terakhir (28 Desember 2026): **537 tes lulus, 0 gagal.** Pengujian berjalan menggunakan database SQLite sementara sehingga tidak mengubah data lokal, dan tidak memerlukan kunci Gemini API.
 
 | Area pengujian | Cakupan utama |
 | --- | --- |
