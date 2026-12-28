@@ -49,7 +49,8 @@ class MomentumIntegrationTest extends TestCase
         QuestionItem::where('module_id', $module->id)->delete();
         foreach ([PackageImporter::class, BankImporter::class] as $service) {
             $mock = \Mockery::mock($service, $service === PackageImporter::class
-                ? [app(\App\Services\PackageInspector::class)] : [])->makePartial();
+                ? [app(\App\Services\PackageInspector::class), app(\App\Services\SavedAnswerRemapper::class)]
+                : [app(\App\Services\SavedAnswerRemapper::class)])->makePartial();
             $mock->shouldReceive('import')->once()->withArgs(fn ($m, $path) => $m->is($module))
                 ->andReturn(['ok' => false, 'errors' => ['uji gagal']]);
             $this->app->instance($service, $mock);

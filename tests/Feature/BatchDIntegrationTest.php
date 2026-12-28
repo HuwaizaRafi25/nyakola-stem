@@ -130,7 +130,9 @@ class BatchDIntegrationTest extends TestCase
             foreach ([PackageImporter::class, BankImporter::class] as $service) {
                 $mock = \Mockery::mock(
                     $service,
-                    $service === PackageImporter::class ? [app(PackageInspector::class)] : []
+                    $service === PackageImporter::class
+                        ? [app(PackageInspector::class), app(\App\Services\SavedAnswerRemapper::class)]
+                        : [app(\App\Services\SavedAnswerRemapper::class)]
                 )->makePartial();
                 $mock->shouldReceive('import')->once()
                     ->withArgs(fn ($m) => $m->is($module))

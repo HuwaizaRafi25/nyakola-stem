@@ -7,6 +7,7 @@ use App\Http\Controllers\PackagePlayerController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\LearningController;
+use App\Http\Controllers\MentorApplicationController;
 use App\Http\Controllers\MentorController;
 use App\Http\Controllers\ModuleStudioController;
 use App\Http\Controllers\ProfileController;
@@ -20,6 +21,11 @@ Route::get('/', [PublicPageController::class, 'home'])->name('home');
 Route::get('/modul', [PublicPageController::class, 'modules'])->name('modules.index');
 Route::get('/tentang', [PublicPageController::class, 'about'])->name('tentang');
 Route::get('/privasi', [PublicPageController::class, 'privacy'])->name('privasi');
+
+// Lamaran mentor: terpisah dari pendaftaran siswa dan tidak membuat akun.
+Route::get('/gabung-mentor', [MentorApplicationController::class, 'create'])->name('mentor-apply.create');
+Route::post('/gabung-mentor', [MentorApplicationController::class, 'store'])->middleware('throttle:6,10,gabung-mentor')->name('mentor-apply.store');
+Route::get('/gabung-mentor/terkirim', [MentorApplicationController::class, 'sent'])->name('mentor-apply.sent');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -93,15 +99,17 @@ Route::post('/panduan-belajar', [LearningController::class, 'guideSeen'])->middl
 
 Route::get('/modul/{slug}/bab/{order}', [LearningController::class, 'chapter'])->name('learn.chapter');
 // Modul topik (asal paket): membaca topik membuka studionya, latihan topik dinilai server per soal.
-Route::post('/modul/{slug}/topik/{topik}/baca', [TopicStepController::class, 'read'])->middleware(['auth', 'throttle:60,1,topik'])->whereNumber('topik')->name('learn.topic.read');
-Route::post('/modul/{slug}/topik/{topik}/latihan/{item}', [TopicStepController::class, 'quiz'])->middleware(['auth', 'throttle:60,1,latihan'])->whereNumber(['topik', 'item'])->name('learn.topic.quiz');
-// Langkah studio modul topik. Siswa: urutan dijaga dan progres ditulis server. Tamu dan staf: dinilai tanpa disimpan.
-Route::prefix('/modul/{slug}/topik/{topik}')->whereNumber('topik')->middleware('throttle:120,1,studio')->group(function () {
-    Route::post('/prediksi', [TopicStepController::class, 'predict'])->name('learn.topic.predict');
-    Route::post('/uji/{which}', [TopicStepController::class, 'trial'])->whereIn('which', ['A', 'B'])->name('learn.topic.trial');
-    Route::post('/bandingkan', [TopicStepController::class, 'compare'])->name('learn.topic.compare');
-    Route::post('/misi', [TopicStepController::class, 'mission'])->name('learn.topic.mission');
-    Route::post('/refleksi', [TopicStepController::class, 'reflect'])->name('learn.topic.reflect');
+Route::post('/modul/{slug}/topik/{topik}/baca', [TopicStepController::class, 'read'])->middleware('throttle:300|60,1,topik')->block(5, 5)->whereNumber('topik')->name('learn.topic.read');
+Route::post('/modul/{slug}/topik/{topik}/latihan/{item}', [TopicStepController::class, 'quiz'])->middleware('throttle:300|60,1,latihan')->block(5, 5)->whereNumber(['topik', 'item'])->name('learn.topic.quiz');
+// Langkah studio modul topik. Siswa dan tamu: urutan dijaga server; progres tamu hanya di sesi. Staf: dinilai tanpa disimpan.
+// Batas tamu lebih longgar karena dihitung per alamat IP, dan satu kelas biasanya berbagi satu jaringan.
+// block() mencegah dua langkah yang dikirim bersamaan saling menimpa progres tamu di sesi.
+Route::prefix('/modul/{slug}/topik/{topik}')->whereNumber('topik')->middleware('throttle:600|120,1,studio')->group(function () {
+    Route::post('/prediksi', [TopicStepController::class, 'predict'])->block(5, 5)->name('learn.topic.predict');
+    Route::post('/uji/{which}', [TopicStepController::class, 'trial'])->whereIn('which', ['A', 'B'])->block(5, 5)->name('learn.topic.trial');
+    Route::post('/bandingkan', [TopicStepController::class, 'compare'])->block(5, 5)->name('learn.topic.compare');
+    Route::post('/misi', [TopicStepController::class, 'mission'])->block(5, 5)->name('learn.topic.mission');
+    Route::post('/refleksi', [TopicStepController::class, 'reflect'])->block(5, 5)->name('learn.topic.reflect');
 });
 Route::post('/modul/{slug}/waktu', [LearningController::class, 'trackTime'])->middleware(['auth', 'throttle:30,1'])->name('learn.track-time');
 
@@ -135,7 +143,7 @@ Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor
 
     // Studio Modul: identitas → paket → bank soal → pratinjau → ajukan kurasi.
     Route::get('/studio/baru', [ModuleStudioController::class, 'create'])->name('studio.create');
-    Route::get('/studio/kit/{file}', [ModuleStudioController::class, 'kit'])->whereIn('file', ['master-prompt', 'contoh-brief', 'referensi-hukum-newton', 'format-bank-soal', 'contoh-bank-soal', 'contoh-materi-pendalaman'])->name('studio.kit');
+    Route::get('/studio/kit/{file}', [ModuleStudioController::class, 'kit'])->whereIn('file', ['referensi-hukum-newton', 'contoh-materi-pendalaman'])->name('studio.kit');
     Route::post('/studio', [ModuleStudioController::class, 'store'])->name('studio.store');
     Route::get('/studio/{module}', [ModuleStudioController::class, 'show'])->name('studio.show');
     Route::post('/studio/{module}/identitas', [ModuleStudioController::class, 'updateIdentity'])->name('studio.identity');
@@ -143,6 +151,8 @@ Route::middleware(['auth', 'role:mentor,admin'])->prefix('mentor')->name('mentor
     Route::post('/studio/{module}/materi', [ModuleStudioController::class, 'uploadExtra'])->middleware('throttle:12,1,materi-unggah')->name('studio.extra');
     Route::post('/studio/{module}/soal', [ModuleStudioController::class, 'storeQuestion'])->name('studio.questions.store');
     Route::post('/studio/{module}/soal/impor', [ModuleStudioController::class, 'importQuestions'])->middleware('throttle:12,1,soal-impor')->name('studio.questions.import');
+    Route::post('/studio/{module}/soal/draf-ai', [ModuleStudioController::class, 'draftQuestions'])->middleware('throttle:10,1,soal-draf-ai')->name('studio.questions.draft');
+    Route::patch('/studio/{module}/soal/{item}', [ModuleStudioController::class, 'updateQuestion'])->name('studio.questions.update');
     Route::post('/studio/{module}/soal/{item}/tinjau', [ModuleStudioController::class, 'reviewQuestion'])->name('studio.questions.review');
     Route::delete('/studio/{module}/soal/{item}', [ModuleStudioController::class, 'deleteQuestion'])->name('studio.questions.delete');
     Route::post('/studio/{module}/ajukan', [ModuleStudioController::class, 'submit'])->name('studio.submit');
@@ -157,8 +167,13 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/modul/{module}/ubah', [AdminController::class, 'updateModule'])->name('modules.update');
     Route::delete('/modul/{module}', [AdminController::class, 'archiveModule'])->name('modules.archive');
     Route::post('/modul/{module}/kembalikan', [AdminController::class, 'restoreModule'])->name('modules.restore');
-    Route::post('/modul/{module}/tolak', [AdminController::class, 'returnModule'])->name('modules.return');
+    Route::post('/modul/{module}/revisi', [AdminController::class, 'returnModule'])->name('modules.return');
     Route::post('/modul/{module}/alihkan', [AdminController::class, 'transferModule'])->name('modules.transfer');
+    Route::post('/mentor', [MentorApplicationController::class, 'storeMentor'])->name('mentors.store');
+    Route::post('/mentor/{targetUser}/tautan-sandi', [MentorApplicationController::class, 'resendInvite'])->name('mentors.invite');
+    Route::post('/lamaran/{application}/setujui', [MentorApplicationController::class, 'approve'])->name('applications.approve');
+    Route::post('/lamaran/{application}/tolak', [MentorApplicationController::class, 'reject'])->name('applications.reject');
+    Route::delete('/lamaran/{application}', [MentorApplicationController::class, 'destroy'])->name('applications.delete');
     Route::post('/pengguna', [AdminController::class, 'storeUser'])->name('users.store');
     Route::post('/pengguna/{targetUser}/peran', [AdminController::class, 'updateUserRole'])->name('users.role');
     Route::post('/pengguna/{targetUser}/setujui-mentor', [AdminController::class, 'approveMentorRequest'])->name('users.approve-mentor');

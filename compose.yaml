@@ -31,7 +31,7 @@ services:
       NYAKOLA_ADMIN_EMAIL: ${NYAKOLA_ADMIN_EMAIL:-}
       NYAKOLA_ADMIN_PASSWORD: ${NYAKOLA_ADMIN_PASSWORD:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
     depends_on:
       db:
         condition: service_healthy

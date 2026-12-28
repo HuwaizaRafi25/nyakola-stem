@@ -14,19 +14,23 @@ use App\Services\PackageImporter;
 use App\Services\PackageInspector;
 use App\Services\QuestionGenerator;
 use App\Support\Curriculum;
+use App\Support\ModulePrompt;
 use Database\Seeders\CurriculumSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Studio Modul: satu tempat bagi mentor untuk membawa modul dari kode kurikulum sampai siap terbit.
- * Urutannya selalu sama: identitas → paket interaktif → bank soal → pratinjau → ajukan kurasi.
+ * Urutannya selalu sama: identitas → paket interaktif → bank soal → pratinjau → ajukan tinjauan.
  */
 class ModuleStudioController extends Controller
 {
+    private const DEFAULT_MINUTES = 90;
+
     public function __construct(
         private ModuleReadiness $readiness,
         private PackageInspector $inspector,
@@ -48,20 +52,17 @@ class ModuleStudioController extends Controller
 
         return view('mentor.studio-create', [
             'slots' => $slots,
+            'nextCodes' => Curriculum::nextCodes(),
             'preselect' => (string) $request->query('kode', ''),
             'title' => 'Susun modul baru · Studio Modul',
         ]);
     }
 
-    /** Kit produksi: prompt, contoh brief, dan modul acuan yang dipakai tim untuk menyusun paket. */
+    /** Berkas pendukung: modul acuan dan contoh materi pendalaman. Prompt disalin dari Langkah 2, terisi dari identitas modul. */
     public function kit(string $file)
     {
         $kit = [
-            'master-prompt' => ['resources/module-kit/MASTER_PROMPT_NYAKOLA.txt', 'text/plain; charset=UTF-8', null],
-            'contoh-brief' => ['resources/module-kit/BRIEF_TECHNOLOGY_10.txt', 'text/plain; charset=UTF-8', null],
             'referensi-hukum-newton' => ['resources/nyakola-sains-10/hukum-newton.html', 'text/html; charset=UTF-8', 'NYAKOLA_Referensi_Hukum_Newton.html'],
-            'format-bank-soal' => ['database/data/bank/README.md', 'text/markdown; charset=UTF-8', 'NYAKOLA_Format_Bank_Soal.md'],
-            'contoh-bank-soal' => ['database/data/bank/S10-04.json', 'application/json', 'NYAKOLA_Contoh_Bank_Soal_Hukum_Newton.json'],
             'contoh-materi-pendalaman' => ['resources/nyakola-sains-10/extra/hukum-newton.json', 'application/json', 'NYAKOLA_Contoh_Materi_Pendalaman_Hukum_Newton.json'],
         ][$file] ?? abort(404);
         $path = base_path($kit[0]);
@@ -77,10 +78,17 @@ class ModuleStudioController extends Controller
         /** @var User $user */
         $user = $request->user();
 
+        if ($request->input('mode') === 'luar') {
+            return $this->storeOutsideMap($request, $user);
+        }
+
         $data = $request->validate([
             'code' => ['required', 'string', 'regex:/^[STEMstem](1[0-2])-\d{2}$/'],
-            'title' => ['required', 'string', 'min:3', 'max:160'],
+            // Slot di peta sudah punya judul, jadi judul boleh kosong.
+            'title' => ['nullable', 'string', 'min:3', 'max:160'],
         ], [
+            'code.required' => 'Pilih satu slot di peta.',
+            'title.min' => 'Judul modul minimal 3 karakter.',
             'code.regex' => 'Kode mengikuti pola rumpun + kelas + urutan, mis. S10-05 atau M11-02.',
         ]);
         $code = strtoupper($data['code']);
@@ -96,9 +104,56 @@ class ModuleStudioController extends Controller
             return back()->withInput()->withErrors(['code' => "Kode {$code} sudah dipakai modul \"{$existing->title}\". Pilih slot lain atau hubungi admin."]);
         }
 
-        $attributes = [
+        $data['title'] = trim((string) ($data['title'] ?? '')) ?: (string) $existing?->title;
+        if ($data['title'] === '') {
+            return back()->withInput()->withErrors(['title' => 'Tulis judul modulnya.']);
+        }
+
+        $attributes = $this->draftAttributes($user, $data['title'], $strand, $grade);
+        if ($existing) {
+            $existing->update($attributes);
+            $module = $existing;
+        } else {
+            $module = $this->createDraft($attributes, $code);
+        }
+
+        return $this->draftStarted($user, $module);
+    }
+
+    /** Modul di luar peta: mentor memilih kelas dan rumpun, kodenya ditetapkan server. */
+    private function storeOutsideMap(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'grade' => ['required', Rule::in(array_keys(Curriculum::GRADES))],
+            'strand' => ['required', Rule::in(array_keys(Curriculum::STRANDS))],
+            'title' => ['required', 'string', 'min:3', 'max:160'],
+        ], [
+            'grade.*' => 'Pilih kelas 10, 11, atau 12.',
+            'strand.*' => 'Pilih rumpun modulnya.',
+            'title.required' => 'Tulis judul modulnya.',
+            'title.min' => 'Judul modul minimal 3 karakter.',
+            'title.max' => 'Judul modul maksimal 160 karakter.',
+        ]);
+        $grade = (int) $data['grade'];
+
+        // Dikunci supaya dua mentor yang mengirim bersamaan tidak mendapat kode yang sama.
+        $module = Cache::lock("kode-modul:{$data['strand']}:{$grade}", 10)->block(10, function () use ($user, $data, $grade): ?Module {
+            $code = Curriculum::nextCode($data['strand'], $grade);
+
+            return $code ? $this->createDraft($this->draftAttributes($user, trim($data['title']), $data['strand'], $grade), $code) : null;
+        });
+        if (! $module) {
+            return back()->withInput()->withErrors(['grade' => 'Nomor urut untuk kelas dan rumpun ini sudah habis. Pilih kelas atau rumpun lain, atau hubungi admin.']);
+        }
+
+        return $this->draftStarted($user, $module);
+    }
+
+    private function draftAttributes(User $user, string $title, string $strand, int $grade): array
+    {
+        return [
             'author_id' => $user->id,
-            'title' => $data['title'],
+            'title' => $title,
             'grade' => $grade,
             'strand' => $strand,
             'category' => Curriculum::strandLabel($strand),
@@ -106,22 +161,23 @@ class ModuleStudioController extends Controller
             'delivery' => 'package',
             'engine_type' => 'interactive_diagram',
         ];
+    }
 
-        if ($existing) {
-            $existing->update($attributes);
-            $module = $existing;
-        } else {
-            $module = Module::create($attributes + [
-                'code' => $code,
-                'slug' => Str::slug($data['title']).'-'.strtolower(Str::random(4)),
-                'subtitle' => '',
-                'summary' => '',
-            ]);
-        }
+    private function createDraft(array $attributes, string $code): Module
+    {
+        return Module::create($attributes + [
+            'code' => $code,
+            'slug' => Str::slug($attributes['title']).'-'.strtolower(Str::random(4)),
+            'subtitle' => '',
+            'summary' => '',
+        ]);
+    }
 
-        NyakolaSystemService::logActivity($user, 'module.studio_started', "{$user->name} mulai menyusun modul {$code} ({$data['title']}).", 'Module', $module->id);
+    private function draftStarted(User $user, Module $module)
+    {
+        NyakolaSystemService::logActivity($user, 'module.studio_started', "{$user->name} mulai menyusun modul {$module->code} ({$module->title}).", 'Module', $module->id);
 
-        return redirect()->route('mentor.studio.show', $module)->with('status', "Modul {$code} dibuat sebagai draf. Lengkapi langkah-langkah di bawah ini.");
+        return redirect()->route('mentor.studio.show', $module)->with('status', "Modul {$module->code} dibuat sebagai draf. Lengkapi langkah-langkah di bawah ini.");
     }
 
     public function show(Request $request, Module $module)
@@ -145,13 +201,17 @@ class ModuleStudioController extends Controller
             'aiAvailable' => $this->generator->available(),
             'uploadReport' => session('upload_report'),
             'extraReport' => session('extra_report'),
-            'importReport' => session('import_report'),
             'extraStatus' => $this->extra->status($module),
             'extraWritable' => $this->extra->writable($module),
             'editBlock' => $module->editBlock($request->user()),
             'revision' => $module->revision(),
             'changes' => $module->isRevision() && $module->revisionTarget() ? $this->revisions->diff($module) : null,
             'mentors' => $request->user()->isAdmin() ? User::where('role', 'mentor')->orderBy('name')->get(['id', 'name', 'institution']) : collect(),
+            'aiReport' => session('ai_report'),
+            // Draf yang sedang diubah: formulir soal terbuka dengan isinya.
+            'editing' => QuestionItem::where('module_id', $module->id)->where('review_status', 'unreviewed')->find((int) $request->query('ubah')),
+            'prompt' => ModulePrompt::for($module),
+            'submitFailed' => (bool) session('submit_failed'),
             'title' => $module->curriculumCode().' · Studio Modul',
         ]);
     }
@@ -177,11 +237,20 @@ class ModuleStudioController extends Controller
             'mystery_hook' => $data['mystery_hook'] ?? null,
             'summary' => (string) ($data['summary'] ?? ''),
             'learning_goals_json' => array_values(array_filter(array_map('trim', $data['goals'] ?? []))),
-            'estimated_minutes' => $data['estimated_minutes'] ?? null,
+            'estimated_minutes' => $data['estimated_minutes'] ?? self::DEFAULT_MINUTES,
             'illustration' => $data['illustration'] ?? null,
         ]);
 
-        return redirect()->to(route('mentor.studio.show', $module).'#langkah-1')->with('status', 'Identitas modul tersimpan.');
+        // Tombol "Simpan & kembali ke Ruang mentor" mengirim formulir yang sama, jadi perubahan yang belum disimpan ikut tersimpan.
+        if ($request->input('after') === 'dashboard') {
+            return redirect()->route('mentor.dashboard')->with('status', "Draf {$module->code} tersimpan. Lanjutkan kapan saja dari Ruang mentor.");
+        }
+
+        $identity = collect($this->readiness->check($module)['checks'])->firstWhere('key', 'identity');
+
+        return $identity['ok']
+            ? redirect()->to(route('mentor.studio.show', $module).'#langkah-2')->with('status', 'Identitas tersimpan. Prompt di Langkah 2 sudah siap disalin.')
+            : redirect()->to(route('mentor.studio.show', $module).'#langkah-1')->with('status', 'Draf tersimpan. '.$identity['detail']);
     }
 
     public function uploadPackage(Request $request, Module $module)
@@ -191,7 +260,7 @@ class ModuleStudioController extends Controller
         $request->validate([
             'package' => ['required', 'file', 'max:20480', 'extensions:html,htm'],
         ], [
-            'package.extensions' => 'Unggah satu berkas .html hasil produksi modul.',
+            'package.extensions' => 'Unggah satu berkas modul berakhiran .html yang kamu dapat dari chat AI.',
             'package.max' => 'Ukuran paket maksimal 20 MB.',
         ]);
 
@@ -247,7 +316,7 @@ class ModuleStudioController extends Controller
             ->with('status', $report['ok'] ? 'Materi pendalaman tersimpan. Lihat hasilnya lewat pratinjau.' : 'Materi pendalaman belum bisa dipakai. Perbaiki masalah yang tercantum lalu unggah ulang.');
     }
 
-    /** Impor soal dari berkas JSON berformat bank soal NYAKOLA. */
+    /** Impor soal dari berkas JSON berformat bank soal NYAKOLA. Dipakai tim; tidak ada tombolnya di Studio Modul. */
     public function importQuestions(Request $request, Module $module)
     {
         $this->authorizeStudio($request, $module);
@@ -276,13 +345,76 @@ class ModuleStudioController extends Controller
                 : 'Belum ada soal yang diimpor. Perbaiki masalah yang tercantum lalu unggah ulang.');
     }
 
+    /** Meminta draf soal ke Gemini. Hasilnya selalu "Perlu ditinjau". */
+    public function draftQuestions(Request $request, Module $module)
+    {
+        $this->authorizeStudio($request, $module);
+        $data = $request->validateWithBag('draft', [
+            'count' => ['required', 'in:5,10'],
+            'draft_topic' => ['nullable', 'integer', 'min:0', 'max:'.(PackageInspector::TOPIC_COUNT - 1)],
+            'draft_level' => ['required', 'in:dasar,hots'],
+            'draft_type' => ['required', Rule::in(['campuran', ...QuestionItem::TYPES])],
+        ]);
+
+        // Menyusun 10 soal bisa lebih lama dari batas waktu bawaan PHP. Jangan menurunkan batas CLI yang tidak terbatas.
+        if (PHP_SAPI !== 'cli' && function_exists('set_time_limit')) {
+            set_time_limit(90);
+        }
+        $count = (int) $data['count'];
+        $result = $this->generator->draft($module, isset($data['draft_topic']) ? (int) $data['draft_topic'] : null, $data['draft_level'], $data['draft_type'], $count, $request->user());
+        if ($result['status'] === 'ok') {
+            NyakolaSystemService::logActivity($request->user(), 'module.questions_drafted', "{$result['saved']} draf soal AI dibuat di modul {$module->code}.", 'Module', $module->id);
+        }
+
+        $message = match ($result['status']) {
+            'ok' => $result['saved'].' draf soal masuk dengan status Perlu ditinjau. Periksa kunci, angka, dan pembahasannya sebelum menyetujui.'
+                .($result['saved'] < $count ? ' '.($count - $result['saved']).' soal lain tidak disimpan karena belum memenuhi standar.' : ''),
+            'unavailable' => 'Bantuan AI belum aktif di server ini. Kamu tetap bisa memakai "+ Tambah soal".',
+            default => 'AI belum berhasil menyusun soal, mungkin sedang sibuk atau kuotanya habis. Coba lagi beberapa menit lagi, atau pakai "+ Tambah soal".',
+        };
+
+        return redirect()->to(route('mentor.studio.show', [$module] + ($result['status'] === 'ok' ? ['soal' => 'tinjau'] : [])).'#langkah-3')
+            ->with('ai_report', ['ok' => $result['status'] === 'ok', 'message' => $message]);
+    }
+
     public function storeQuestion(Request $request, Module $module)
     {
         $this->authorizeStudio($request, $module);
+        $attributes = $this->questionAttributes($request);
 
+        QuestionItem::create($attributes + [
+            'module_id' => $module->id,
+            'external_id' => 'M-'.strtoupper(Str::random(10)),
+            'origin_phase' => 'ujian',
+            'source' => 'mentor',
+            'review_status' => 'verified',
+            'created_by' => $request->user()->id,
+        ]);
+
+        return redirect()->to(route('mentor.studio.show', $module).'#langkah-3')->with('status', 'Soal ditambahkan ke bank dan langsung dapat dipakai di ujian.');
+    }
+
+    /** Memperbaiki soal yang masih menunggu tinjauan. Soal terverifikasi tidak diubah, karena mungkin sudah dijawab siswa. */
+    public function updateQuestion(Request $request, Module $module, QuestionItem $item)
+    {
+        $this->authorizeStudio($request, $module);
+        abort_unless($item->module_id === $module->id, 404);
+        abort_unless($item->review_status === 'unreviewed', 422, 'Hanya soal yang perlu ditinjau yang bisa diubah.');
+
+        $attributes = $this->questionAttributes($request);
+        $approve = $request->input('after') === 'approve';
+        $item->update($attributes + ($approve ? ['review_status' => 'verified', 'origin_phase' => 'ujian'] : []));
+
+        return redirect()->to(route('mentor.studio.show', [$module, 'soal' => 'tinjau']).'#langkah-3')
+            ->with('status', $approve ? 'Perubahan tersimpan. Soal disetujui dan masuk ke bank ujian.' : 'Perubahan tersimpan. Soal masih perlu ditinjau.');
+    }
+
+    /** Isi formulir soal yang sudah diperiksa, siap disimpan ke QuestionItem. */
+    private function questionAttributes(Request $request): array
+    {
         $data = $request->validate([
             'type' => ['required', Rule::in(array_keys(QuestionItem::TYPE_LABELS))],
-            'topic' => ['nullable', 'integer', 'between:0,4'],
+            'topic' => ['nullable', 'integer', 'between:0,'.(PackageInspector::TOPIC_COUNT - 1)],
             'stem' => ['required', 'string', 'min:12', 'max:2000'],
             'options' => ['array', 'max:6'],
             'options.*' => ['nullable', 'string', 'max:400'],
@@ -346,21 +478,10 @@ class ModuleStudioController extends Controller
                 'essay' => 'Isi jawaban model dan minimal dua kriteria rubrik (satu per baris).',
             };
 
-            return back()->withInput()->withErrors(['stem' => 'Soal belum lengkap. '.$hint]);
+            throw ValidationException::withMessages(['stem' => 'Soal belum lengkap. '.$hint]);
         }
 
-        QuestionItem::create($valid + [
-            'module_id' => $module->id,
-            'topic_index' => $data['topic'] ?? null,
-            'external_id' => 'M-'.strtoupper(Str::random(10)),
-            'origin_phase' => 'ujian',
-            'difficulty' => (int) $data['difficulty'],
-            'source' => 'mentor',
-            'review_status' => 'verified',
-            'created_by' => $request->user()->id,
-        ]);
-
-        return redirect()->to(route('mentor.studio.show', $module).'#langkah-3')->with('status', 'Soal ditambahkan ke bank modul ini.');
+        return $valid + ['topic_index' => $data['topic'] ?? null, 'difficulty' => (int) $data['difficulty']];
     }
 
     public function reviewQuestion(Request $request, Module $module, QuestionItem $item)
@@ -369,7 +490,8 @@ class ModuleStudioController extends Controller
         abort_unless($item->module_id === $module->id, 404);
 
         $data = $request->validate(['decision' => ['required', 'in:verified,rejected']]);
-        $item->update(['review_status' => $data['decision']]);
+        $item->update(['review_status' => $data['decision']]
+            + ($data['decision'] === 'verified' && $item->origin_phase === QuestionItem::PHASE_DRAFT ? ['origin_phase' => 'ujian'] : []));
 
         return back()->with('status', $data['decision'] === 'verified' ? 'Soal disetujui dan masuk ke bank ujian.' : 'Soal ditolak dan tidak akan dipakai lagi.');
     }
@@ -395,7 +517,7 @@ class ModuleStudioController extends Controller
         abort_unless($module->status === 'draft', 422, 'Hanya draf yang bisa diajukan.');
         $check = $this->readiness->check($module);
         if (! $check['ready']) {
-            return back()->with('status', 'Masih ada syarat wajib yang belum terpenuhi. Lihat tanda merah pada daftar periksa.');
+            return back()->with('submit_failed', true)->with('status', 'Masih ada syarat wajib yang belum terpenuhi. Lihat tanda merah pada daftar periksa.');
         }
 
         if ($module->isRevision() && ! $this->revisions->diff($module)['any']) {
@@ -405,11 +527,11 @@ class ModuleStudioController extends Controller
         // Nomor pengajuan membuat admin tidak bisa menyetujui halaman lama setelah kiriman ditarik dan diubah.
         $config = (array) $module->simulation_config_json;
         $config['pengajuan'] = ['nomor' => Str::random(20), 'pada' => now()->toIso8601String()];
-        $module->update(['status' => 'pending_review', 'simulation_config_json' => $config]);
+        $module->update(['status' => 'pending_review', 'revision_note' => null, 'simulation_config_json' => $config]);
         Cache::forget('nyakola_landing_stats');
 
         $what = $module->isRevision() ? 'Revisi modul '.$module->curriculumCode() : "Modul {$module->code}";
-        NyakolaSystemService::logActivity($request->user(), 'module.submitted', "{$what} ({$module->title}) diajukan untuk kurasi.", 'Module', $module->id);
+        NyakolaSystemService::logActivity($request->user(), 'module.submitted', "{$what} ({$module->title}) diajukan untuk ditinjau.", 'Module', $module->id);
 
         return back()->with('status', $module->isRevision()
             ? 'Revisi diajukan. Siswa tetap memakai versi terbit sampai admin menyetujui.'
@@ -420,7 +542,7 @@ class ModuleStudioController extends Controller
     public function withdraw(Request $request, Module $module)
     {
         $this->authorizeOwner($request, $module);
-        abort_unless($module->status === 'pending_review', 422, 'Modul ini tidak sedang menunggu kurasi.');
+        abort_unless($module->status === 'pending_review', 422, 'Modul ini tidak sedang menunggu tinjauan.');
 
         $module->update(['status' => 'draft']);
         NyakolaSystemService::logActivity($request->user(), 'module.withdrawn', 'Kiriman '.$module->curriculumCode()." ({$module->title}) ditarik penyusunnya untuk diubah.", 'Module', $module->id);

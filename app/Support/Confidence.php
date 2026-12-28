@@ -20,6 +20,22 @@ class Confidence
         'critical_misconception' => 'Yakin tapi keliru',
     ];
 
+    /** Umpan balik latihan topik: satu kalimat utuh per hasil dan keyakinan, jadi tidak digabung dengan awalan lain. */
+    public static function feedback(bool $correct, string $confidence): string
+    {
+        return $correct
+            ? match ($confidence) {
+                'high' => 'Tepat, dan kamu memang yakin.',
+                'medium' => 'Tepat. Cocokkan alasanmu dengan pembahasan supaya makin yakin.',
+                default => 'Tepat, meski kamu masih ragu. Pembahasan ini bisa menguatkan alasanmu.',
+            }
+            : match ($confidence) {
+                'high' => 'Yakin tapi keliru. Baca pembahasannya, lalu cek lagi bagian ini di materi.',
+                'medium' => 'Belum tepat. Cari bagian mana dari alasanmu yang perlu diluruskan.',
+                default => 'Belum tepat, dan kamu jujur kalau masih ragu. Pelajari pembahasannya.',
+            };
+    }
+
     public static function quadrant(bool $correct, string $confidence): string
     {
         return $correct

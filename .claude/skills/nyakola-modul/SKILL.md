@@ -34,6 +34,8 @@ Paket HTML adalah bahan, bukan halaman yang dilihat siswa. Platform membaca data
 - Uraian berkonteks Indonesia dan menuntut alasan. Rubrik 3–4 kriteria yang bisa diperiksa dan khusus untuk soal itu.
 - Tanda `<`, `<=`, dan `>=` ditulis biasa; pembaca paket menjaganya.
 - Soal paket tidak disalin dengan angka diganti.
+- Kunci tidak bisa ditebak dari bentuknya. Posisinya tersebar merata, tidak sama tiga kali berturut-turut, dan tidak seragam dalam satu studio topik. Panjang dan gaya bahasa pengecoh setara dengan kunci. Pilihan angka tetap urut, dan "Keduanya" atau "Tidak ada" di posisi terakhir. `AnswerKeyBalanceTest` memeriksanya untuk modul resmi.
+- Urutan pilihan soal resmi boleh diubah. Seeder memindahkan jawaban siswa yang tersimpan lewat `SavedAnswerRemapper`. Urutan soal di berkas bank tidak diubah, karena nomornya menjadi `external_id`. Untuk soal modul bab, tambahkan sidik versi lama ke `replaces` di `database/data/diagnostik/<KODE>.json`.
 
 ## Keadaan yang perlu diketahui
 

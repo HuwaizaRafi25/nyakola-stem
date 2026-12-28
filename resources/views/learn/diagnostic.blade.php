@@ -28,27 +28,31 @@
     </div>
 
     @if($lockedAt !== null)
-        {{-- Evaluasi modul topik: terbuka setelah misi mandiri di semua topik berhasil. --}}
+        {{-- Evaluasi modul topik: terbuka setelah misi dan latihan semua topik selesai, untuk yang masuk. $lockedAt 0: tinggal masuk. --}}
         <div class="nyakola-surface rounded-[2.25rem] p-8 sm:p-10 text-center space-y-5 hc-panel">
             <div class="w-28 h-28 mx-auto">
                 <x-nyakola-art name="raka-thinking" alt="Raka si Komodo" class="w-full h-full" />
             </div>
-            <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">{{ \App\Services\TopicFlow::EVALUATION_LOCKED }}</h1>
+            @php $lockedTopic = $lockedAt > 0 ? \App\Services\TopicFlow::topicLabel($lockedAt - 1) : null; @endphp
+            <h1 class="font-display font-bold text-2xl text-nyakola-forest hc-ink">{{ $lockedTopic ? \App\Services\TopicFlow::EVALUATION_LOCKED : 'Semua topik selesai. Evaluasi dikerjakan dengan akunmu.' }}</h1>
             <p class="text-sm text-nyakola-forest/75 leading-relaxed hc-muted">
-                @if($user)
-                    Evaluasi menguji seluruh modul. Selesaikan dulu misi di Topik {{ ['I', 'II', 'III', 'IV', 'V'][$lockedAt - 1] ?? $lockedAt }}, lalu kembali ke sini.
-                @else
-                    Masuk atau daftar dulu supaya misi dan jawabanmu tersimpan.
+                @if($lockedTopic)
+                    Evaluasi menguji seluruh modul. Selesaikan dulu misi dan latihan di {{ $lockedTopic }}, lalu kembali ke sini.
                 @endif
+                @guest
+                    Masuk atau daftar gratis untuk mengikuti Evaluasi dan menyimpan progresmu. Di akunmu, modul ini dimulai lagi dari Cek awal.
+                @endguest
             </p>
-            <div class="pt-2">
-                @if($user)
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                @if($lockedTopic)
                     <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $lockedAt]) }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">
-                        Lanjut ke Topik {{ ['I', 'II', 'III', 'IV', 'V'][$lockedAt - 1] ?? $lockedAt }} →
+                        Lanjut ke {{ $lockedTopic }} →
                     </a>
-                @else
-                    <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Masuk untuk melanjutkan →</a>
                 @endif
+                @guest
+                    <a href="{{ route('login') }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full text-sm font-bold {{ $lockedTopic ? 'bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink' : 'nyakola-btn-primary' }}">Masuk</a>
+                    <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center px-7 py-3.5 rounded-full text-sm font-bold bg-nyakola-paper border border-nyakola-forest/15 text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">Daftar gratis</a>
+                @endguest
             </div>
         </div>
     @elseif(! $hasQuestions)
@@ -124,7 +128,7 @@
                                 type="button"
                                 @click="confidences[currentQuestion.id] = 'low'"
                                 :class="confidences[currentQuestion.id] === 'low' ? 'bg-nyakola-yellow text-nyakola-forest font-extrabold border-nyakola-forest/30' : 'bg-nyakola-mint/60 text-nyakola-forest border-transparent hover:bg-nyakola-mint'"
-                                class="py-3 px-3 rounded-2xl border text-xs font-bold transition"
+                                class="min-h-11 py-3 px-3 rounded-2xl border text-xs font-bold transition"
                             >
                                 Masih ragu
                             </button>
@@ -132,7 +136,7 @@
                                 type="button"
                                 @click="confidences[currentQuestion.id] = 'medium'"
                                 :class="confidences[currentQuestion.id] === 'medium' ? 'bg-nyakola-yellow text-nyakola-forest font-extrabold border-nyakola-forest/30' : 'bg-nyakola-mint/60 text-nyakola-forest border-transparent hover:bg-nyakola-mint'"
-                                class="py-3 px-3 rounded-2xl border text-xs font-bold transition"
+                                class="min-h-11 py-3 px-3 rounded-2xl border text-xs font-bold transition"
                             >
                                 Cukup yakin
                             </button>
@@ -140,12 +144,14 @@
                                 type="button"
                                 @click="confidences[currentQuestion.id] = 'high'"
                                 :class="confidences[currentQuestion.id] === 'high' ? 'bg-nyakola-yellow text-nyakola-forest font-extrabold border-nyakola-forest/30' : 'bg-nyakola-mint/60 text-nyakola-forest border-transparent hover:bg-nyakola-mint'"
-                                class="py-3 px-3 rounded-2xl border text-xs font-bold transition"
+                                class="min-h-11 py-3 px-3 rounded-2xl border text-xs font-bold transition"
                             >
                                 Sangat yakin
                             </button>
                         </div>
                     </div>
+
+                    <p x-show="!canProceed()" role="status" class="text-xs sm:text-sm text-nyakola-forest/75 hc-muted" x-text="answers[currentQuestion.id] ? 'Pilih tingkat keyakinanmu dulu untuk lanjut.' : 'Pilih satu jawaban dulu untuk lanjut.'"></p>
 
                     <div class="pt-4 flex items-center justify-between gap-4">
                         <button
@@ -211,6 +217,24 @@
                         </div>
                     </div>
 
+                    @if($phase === 'post')
+                        {{-- Arahan dari LearningJourney::afterEvaluation. Tamu dan staf tidak punya status, jadi tidak ada arahan. --}}
+                        <template x-if="result.next">
+                            <section aria-labelledby="next-title" class="nyakola-surface rounded-3xl p-6 sm:p-7 space-y-4 hc-panel">
+                                <div class="space-y-1">
+                                    <h3 id="next-title" class="font-display font-bold text-xl text-nyakola-forest hc-ink" x-text="result.next.title"></h3>
+                                    <p class="text-sm text-nyakola-forest/80 leading-relaxed hc-muted" x-text="result.next.message"></p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <a :href="result.next.primary.url" class="inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-primary text-sm" x-text="result.next.primary.label"></a>
+                                    <template x-if="result.next.secondary">
+                                        <a :href="result.next.secondary.url" class="inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm" x-text="result.next.secondary.label"></a>
+                                    </template>
+                                </div>
+                            </section>
+                        </template>
+                    @endif
+
                     <div class="space-y-4">
                         <h3 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Pembahasan setiap soal</h3>
                         <template x-for="(item, idx) in result.feedback" :key="item.question_id">
@@ -236,8 +260,9 @@
                         </a>
                         <div class="flex flex-wrap items-center gap-3 ml-auto">
                             @if($phase === 'post')
-                                {{-- Status Paham dan langkah berikutnya dihitung LearningJourney di halaman modul. --}}
-                                <a href="{{ route('learn.overview', $module->slug) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Lihat langkah berikutnya →</a>
+                                {{-- Tombol kuningnya ada di kartu arahan di atas; di sini tujuan yang sama untuk yang selesai membaca pembahasan. --}}
+                                <a x-show="result.next" :href="result.next?.primary.url" class="inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm" x-text="result.next?.primary.label"></a>
+                                <a x-show="!result.next" href="{{ route('learn.overview', $module->slug) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Lihat langkah berikutnya →</a>
                             @else
                                 <a href="{{ route('learn.chapter', ['slug' => $module->slug, 'order' => $firstChap]) }}" class="px-7 py-3.5 rounded-full nyakola-btn-primary text-sm">Lanjut ke {{ $firstUnit }} →</a>
                             @endif
@@ -256,9 +281,9 @@
         intro="Kamu tidak perlu menghafal urutannya. Halaman ringkasan modul selalu menunjukkan langkahmu sekarang."
         cta="Mengerti, mulai cek awal"
         :steps="[
-            ['title' => 'Cek awal', 'body' => 'Beberapa soal singkat, tidak dinilai. Jawab sejujurnya, lalu pilih seberapa yakin kamu. Setelah selesai, seluruh isi modul terbuka.'],
-            ['title' => $isTopic ? 'Baca topik dan coba di studio' : 'Baca bab dan coba di studio', 'body' => ($isTopic ? 'Semua topik' : 'Semua bab').' bebas dibuka. Di studio, kamu mengubah keadaan sendiri dan menyelesaikan misi.'],
-            ['title' => 'Evaluasi → Paham', 'body' => 'Paham berarti skor minimal 70%, tidak ada jawaban yang yakin tapi keliru, dan misi studio berhasil.'],
+            ['title' => 'Cek awal', 'body' => 'Beberapa soal singkat, tidak dinilai. Jawab sejujurnya, lalu pilih seberapa yakin kamu. '.($isTopic ? 'Setelah selesai, Topik I terbuka.' : 'Setelah selesai, semua bab, studio, dan Evaluasi terbuka.')],
+            ['title' => $isTopic ? 'Baca topik dan coba di studio' : 'Baca bab dan coba di studio', 'body' => ($isTopic ? 'Topik terbuka berurutan: selesaikan misi studio dan soal latihannya untuk membuka topik berikutnya.' : 'Semua bab bebas dibuka. Di studio, kamu mengubah keadaan sendiri dan menyelesaikan misi.')],
+            ['title' => 'Evaluasi → Paham', 'body' => ($isTopic ? 'Evaluasi terbuka setelah semua topik selesai. ' : '').'Paham berarti skor minimal 70%, tidak ada jawaban yang yakin tapi keliru, dan misi studio berhasil.'],
             ['title' => 'Ujian Ketuntasan → Tuntas, lalu Kokoh', 'body' => 'Soalnya diacak dari bank soal. Beberapa hari kemudian kamu diuji ulang untuk memastikan pemahamanmu bertahan.'],
         ]" />
 @endif
@@ -279,10 +304,7 @@
                 return this.questions[this.currentIndex] || null;
             },
             selectAnswer(qId, optKey) {
-                this.answers[qId] = optKey;
-                if (!this.confidences[qId]) {
-                    this.confidences[qId] = 'medium';
-                }
+                this.answers[qId] = optKey; // keyakinan selalu dipilih siswa sendiri
             },
             canProceed() {
                 const q = this.currentQuestion;
@@ -306,6 +328,9 @@
                         })
                     });
                     const data = await res.json().catch(() => ({}));
+                    if (data.status === 'incomplete' && data.numbers?.length) {
+                        this.currentIndex = data.numbers[0] - 1;
+                    }
                     if (!res.ok || data.status !== 'ok') {
                         throw new Error(data.message || 'Gagal memproses jawaban diagnostik.');
                     }

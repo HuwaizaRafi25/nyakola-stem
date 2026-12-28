@@ -51,7 +51,18 @@ class TopicMap
             }
         }
 
-        return null;
+        return collect(self::chapterSet($code)['items'] ?? [])->firstWhere('question_text', $text)['topic_index'] ?? null;
+    }
+
+    /** Set soal Cek awal dan Evaluasi modul bab dari database/data/diagnostik/<KODE>.json. */
+    public static function chapterSet(?string $code): array
+    {
+        static $sets = [];
+        if (! isset(self::CHAPTER_QUESTIONS[$code])) {
+            return [];
+        }
+
+        return $sets[$code] ??= json_decode((string) file_get_contents(database_path("data/diagnostik/{$code}.json")), true, 512, JSON_THROW_ON_ERROR);
     }
 
     /**

@@ -19,8 +19,10 @@
     $quizUrl = $chapterUrl . '#latihan';
     $nextTopicUrl = $topicNumber < count($titles) ? route('learn.chapter', [$module->slug, $topicNumber + 1]) : null;
     $evaluationUrl = route('learn.diagnostic', ['slug' => $module->slug, 'fase' => 'akhir']);
-    if (! ($statuses[$k]['done'] ?? false)) {
+    if (! ($statuses[$k]['complete'] ?? false)) {
         $after = ['url' => $quizUrl, 'label' => 'Kerjakan latihan ' . $topicLabel . ' →'];
+    } elseif ($nextTopicUrl && ($statuses[$k + 1]['locked'] ?? null) !== null) {
+        $after = ['url' => route('learn.overview', $module->slug), 'label' => 'Lihat langkah berikutnya →'];
     } elseif ($nextTopicUrl) {
         $after = ['url' => $nextTopicUrl, 'label' => 'Lanjut ke Topik ' . ($roman[$k + 1] ?? $topicNumber + 1) . ' →'];
     } else {
@@ -168,7 +170,7 @@
                                 </p>
                             @elseif($isGuest)
                                 <p class="rounded-xl bg-nyakola-cream border border-nyakola-forest/15 px-3 py-2 text-xs text-nyakola-forest leading-relaxed hc-panel hc-ink">
-                                    Kamu bisa mencoba semua langkah. Supaya langkahmu tersimpan dan dihitung, <a href="{{ route('login') }}" class="font-bold underline">masuk</a> atau <a href="{{ route('register') }}" class="font-bold underline">daftar gratis</a>.
+                                    Sebagai tamu, langkahmu hanya diingat sementara di perangkat ini. Supaya tersimpan permanen, <a href="{{ route('login') }}" class="font-bold underline">masuk</a> atau <a href="{{ route('register') }}" class="font-bold underline">daftar gratis</a>.
                                 </p>
                             @endif
 
@@ -253,7 +255,7 @@
                                     <div x-show="trialDone('{{ $which }}')" x-cloak class="rounded-2xl border border-nyakola-fresh/30 bg-nyakola-mint/70 p-3.5 space-y-2 hc-panel">
                                         <p class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-fresh">Hasil Uji {{ $which }}</p>
                                         <p x-show="readings.{{ $which }}?.read" class="text-sm font-bold text-nyakola-forest hc-ink" x-text="readings.{{ $which }}?.read"></p>
-                                        <dl class="grid grid-cols-2 gap-1.5 text-xs">
+                                        <dl class="grid grid-cols-2 gap-1.5 text-xs" x-show="Object.keys(readings.{{ $which }}?.summary || {}).length">
                                             <template x-for="(value, label) in (readings.{{ $which }}?.summary || {})" :key="label">
                                                 <div class="rounded-lg bg-white px-2 py-1.5 hc-panel">
                                                     <dt class="text-[10px] text-nyakola-forest/65 hc-muted" x-text="label"></dt>
@@ -446,13 +448,7 @@
                             @endif
 
                             @if(! empty($content['misconception']))
-                                <div class="flex gap-2.5 items-start rounded-xl bg-white border border-nyakola-forest/15 p-3 hc-panel">
-                                    <x-nyakola-art name="bara-observing" alt="" class="w-10 h-10 object-contain shrink-0" />
-                                    <div class="text-xs leading-relaxed">
-                                        <p class="font-bold text-nyakola-forest hc-ink">Hati-hati salah paham</p>
-                                        <p class="text-nyakola-forest/80 hc-muted">{!! $content['misconception'] !!}</p>
-                                    </div>
-                                </div>
+                                <x-maskot-bicara art="bara-observing" name="Bara" label="Hati-hati salah paham">{!! $content['misconception'] !!}</x-maskot-bicara>
                             @endif
 
                             @if(! empty($content['limit']))
@@ -497,19 +493,35 @@
         </div>
 
         {{-- BAWAH: pilihan topik modul --}}
-        <footer class="lg:h-20 bg-[#FAF6EC] border-t border-nyakola-forest/15 px-3 sm:px-5 py-2 flex items-center gap-3 overflow-x-auto shrink-0 z-20 hc-panel" aria-label="Topik modul">
-            <div class="hidden md:flex flex-col shrink-0 pr-3 border-r border-nyakola-forest/15">
+        <footer class="lg:h-20 bg-[#FAF6EC] border-t border-nyakola-forest/15 px-3 sm:px-5 py-2 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3 shrink-0 z-20 hc-panel" aria-label="Topik modul">
+            <div class="hidden lg:flex flex-col shrink-0 pr-3 border-r border-nyakola-forest/15">
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-nyakola-forest/70 hc-muted">Topik modul ini</span>
                 <span class="font-display font-bold text-xs text-nyakola-forest hc-ink">{{ count($titles) }} topik</span>
             </div>
-            <div class="flex items-center gap-2 flex-1">
+            <div class="flex items-center gap-2 min-w-0 overflow-x-auto p-1 -m-1 lg:flex-1">
                 @foreach($titles as $i => $topicName)
                     @php
                         $st = $statuses[$i] ?? ['read' => false, 'studio' => false, 'done' => false];
                         $isHere = $i === $k;
-                        $note = $isHere ? 'Sedang dibuka' : ($st['done'] ? 'Selesai' : ($st['studio'] ? 'Latihan menunggu' : ($st['read'] || ! $writes ? 'Buka studionya' : 'Baca materinya dulu')));
+                        // Topik yang materinya belum dibaca dibuka lewat materinya dulu, bukan langsung ke studionya.
+                        $toStudio = $isHere || $isPreviewMode || $st['read'] || $st['done'];
+                        $lockedText = $isHere ? null : ($st['locked'] ?? null);
+                        $note = $isHere ? 'Sedang dibuka' : ($st['done'] ? 'Selesai' : ($st['studio'] ? 'Latihan menunggu' : ($toStudio ? 'Buka studionya' : 'Baca materi dulu')));
                     @endphp
-                    <a href="{{ route('learn.simulation', ['slug' => $module->slug, 'topik' => $i + 1]) }}"
+                    @if($lockedText !== null)
+                        <x-lock-tip :id="'strip-lock-'.($i + 1)" :text="\App\Services\TopicFlow::topicLabel($i).' masih terkunci. '.$lockedText" class="shrink-0">
+                        <button type="button" aria-disabled="true" aria-describedby="strip-lock-{{ $i + 1 }}"
+                                class="flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] rounded-xl border border-dashed border-nyakola-forest/25 bg-transparent text-left min-w-[175px] max-w-[240px] shrink-0 cursor-not-allowed hc-panel">
+                            <span class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-nyakola-forest/10 text-nyakola-forest/65"><x-lock-icon class="w-3.5 h-3.5" /></span>
+                            <span class="min-w-0">
+                                <span class="block text-[11px] font-bold text-nyakola-forest/65 truncate hc-muted">{{ $topicName }}</span>
+                                <span class="block text-[10px] text-nyakola-forest/65 truncate hc-muted">Terkunci</span>
+                            </span>
+                        </button>
+                        </x-lock-tip>
+                        @continue
+                    @endif
+                    <a href="{{ $toStudio ? route('learn.simulation', ['slug' => $module->slug, 'topik' => $i + 1]) : route('learn.chapter', [$module->slug, $i + 1]) }}"
                        @if($isHere) aria-current="page" @endif
                        class="flex items-center gap-2 px-2.5 py-1.5 min-h-[44px] rounded-xl border text-left transition min-w-[175px] max-w-[240px] shrink-0 {{ $isHere ? 'bg-white border-nyakola-coral ring-2 ring-nyakola-coral/25 shadow-sm' : 'bg-nyakola-paper/80 border-nyakola-forest/15 hover:bg-white' }} hc-panel">
                         <span class="w-7 h-7 rounded-lg flex items-center justify-center text-[11px] font-extrabold shrink-0 {{ $st['done'] ? 'bg-nyakola-fresh text-white' : ($isHere ? 'bg-nyakola-coral text-white' : 'bg-nyakola-forest text-nyakola-yellow') }}">{{ $st['done'] ? '✓' : ($roman[$i] ?? $i + 1) }}</span>
@@ -520,12 +532,17 @@
                     </a>
                 @endforeach
             </div>
-            <a href="{{ route('learn.overview', $module->slug) }}" class="hidden xl:inline-flex items-center gap-1 shrink-0 px-3.5 min-h-[44px] rounded-xl text-xs font-extrabold bg-white border border-nyakola-forest/20 text-nyakola-forest hover:bg-nyakola-mint transition hc-panel">← Ringkasan modul</a>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+                {{-- Setelah misi berhasil, tombol ini langsung menuju 5 soal latihan di halaman materi. --}}
+                <a href="{{ $chapterUrl }}" :href="t.missionPassed ? @js($quizUrl) : @js($chapterUrl)" class="inline-flex items-center px-4 min-h-[44px] rounded-xl text-xs font-extrabold bg-nyakola-forest text-nyakola-cream hover:bg-nyakola-fresh transition">← Kembali ke materi {{ $topicLabel }}</a>
+                <a href="{{ route('learn.overview', $module->slug) }}" class="inline-flex lg:hidden xl:inline-flex items-center px-3.5 min-h-[44px] rounded-xl text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-ink">Ringkasan modul</a>
+            </div>
         </footer>
     </div>
 </div>
 
-<x-page-guide key="studio-topik" :auto="! $isPreviewMode"
+{{-- Tidak terbuka sendiri: pengguna baru cukup melihat satu panduan, yaitu cara belajar di Cek awal. --}}
+<x-page-guide key="studio-topik" :auto="false"
     title="Cara memakai studio"
     :steps="[
         ['title' => 'Bar tujuan', 'body' => 'Kalimat di atas adegan selalu menyebut apa yang sedang kamu cari di langkah ini.'],

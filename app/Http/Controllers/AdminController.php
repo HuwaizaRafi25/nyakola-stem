@@ -7,6 +7,7 @@ use App\Models\AiChatLog;
 use App\Models\EmailLog;
 use App\Models\ForumCategory;
 use App\Models\ForumThread;
+use App\Models\MentorApplication;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\UserQuestionAttempt;
@@ -34,13 +35,18 @@ class AdminController extends Controller
             ->get();
 
         $pendingModules = $modules->where('status', 'pending_review');
-        // Syarat wajib yang belum terpenuhi per kiriman, supaya admin tahu sebelum menekan Terbitkan.
+        // Daftar periksa yang sama persis dengan Studio Modul, supaya admin tahu sebelum menekan Terbitkan.
         $readiness = app(ModuleReadiness::class);
-        $pendingGaps = $pendingModules->mapWithKeys(fn (Module $m) => [
-            $m->id => $readiness->gaps($m),
-        ]);
+        $pendingChecks = $pendingModules->mapWithKeys(fn (Module $m) => [$m->id => $readiness->check($m)]);
+        $pendingGaps = $pendingModules->mapWithKeys(fn (Module $m) => [$m->id => $readiness->gaps($m)]);
         $users = User::orderBy('id')->get();
         $pendingMentors = $users->where('mentor_request_status', 'pending')->where('role', 'student')->values();
+        $applications = MentorApplication::with(['user:id,name,email,role', 'reviewer:id,name'])->latest()->get();
+        $pendingApplications = $applications->where('status', 'pending')->sortBy('created_at')->values();
+        $reviewedApplications = $applications->where('status', '!=', 'pending')->sortByDesc('reviewed_at')->values();
+        // Email pelamar yang sudah punya akun, dan mentor yang belum membuat kata sandi dari tautan undangannya.
+        $usersByEmail = $users->keyBy(fn (User $u) => strtolower($u->email));
+        $openInvites = DB::table('mentor_invite_tokens')->pluck('email')->all();
         $forumCategories = ForumCategory::withCount('threads')->orderBy('order_index')->get();
         $forumThreads = ForumThread::with(['category', 'user'])->withCount('replies')->latest()->take(20)->get();
         $activityLogs = ActivityLog::latest()->take(35)->get();
@@ -54,7 +60,7 @@ class AdminController extends Controller
             'users_count' => $users->count(),
             'modules_published' => $modules->where('status', 'published')->count(),
             'pending_count' => $pendingModules->count(),
-            'pending_mentors_count' => $pendingMentors->count(),
+            'pending_mentors_count' => $pendingMentors->count() + $pendingApplications->count(),
             'attempts_count' => UserQuestionAttempt::count(),
             'ai_logs_count' => AiChatLog::count(),
             'emails_count' => EmailLog::count(),
@@ -65,8 +71,13 @@ class AdminController extends Controller
             'activeTab',
             'modules',
             'pendingModules',
+            'pendingChecks',
             'pendingGaps',
             'pendingMentors',
+            'pendingApplications',
+            'reviewedApplications',
+            'usersByEmail',
+            'openInvites',
             'users',
             'forumCategories',
             'forumThreads',
@@ -81,7 +92,7 @@ class AdminController extends Controller
 
         // Draf mentor terbit hanya setelah diajukan. Modul resmi yang ditarik dari katalog boleh diterbitkan kembali.
         abort_unless($module->status === 'pending_review' || ($module->status === 'draft' && $module->isFlagship()), 422,
-            'Hanya modul yang sudah diajukan untuk kurasi yang bisa diterbitkan.');
+            'Hanya modul yang sudah diajukan untuk ditinjau yang bisa diterbitkan.');
         // Berlaku untuk semua bentuk modul, supaya siswa tidak bertemu modul setengah jadi.
         if ($gaps = $readiness->gaps($module)) {
             return back()->with('status', "Modul {$module->curriculumCode()} belum bisa terbit. Kurang: ".implode('; ', $gaps).'.');
@@ -103,7 +114,7 @@ class AdminController extends Controller
         } else {
             $again = collect($module->internal('riwayat'))->contains(fn ($r) => in_array($r['jenis'] ?? '', ['terbit', 'terbit_lagi'], true));
             DB::transaction(function () use ($module, $history, $admin, $again): void {
-                $module->update(['status' => 'published']);
+                $module->update(['status' => 'published', 'revision_note' => null]);
                 if (! $module->isFlagship()) {
                     $history->add($module, $again ? 'terbit_lagi' : 'terbit', $admin, ['penyusun' => $module->authorName()]);
                 }
@@ -142,36 +153,38 @@ class AdminController extends Controller
         return $isRevision ? redirect()->route('mentor.studio.show', $module)->with('status', $done) : back()->with('status', $done);
     }
 
-    /** Mengembalikan kiriman ke penyusun beserta alasannya. Untuk revisi, versi terbit tetap dipakai siswa. */
+    /** Mengembalikan kiriman ke penyusun beserta catatan revisi. Untuk revisi, versi terbit tetap dipakai siswa. */
     public function returnModule(Request $request, Module $module, ModuleHistory $history)
     {
-        abort_unless($module->status === 'pending_review', 422, 'Modul ini tidak sedang menunggu kurasi.');
-        $data = $request->validate(['catatan' => ['required', 'string', 'min:10', 'max:1000']], [
-            'catatan.required' => 'Tulis apa yang perlu diperbaiki, supaya penyusunnya tahu langkah berikutnya.',
-            'catatan.min' => 'Tulis apa yang perlu diperbaiki, minimal 10 huruf.',
+        $field = $request->has('catatan') && ! $request->has('revision_note') ? 'catatan' : 'revision_note';
+        $data = $request->validate([$field => ['required', 'string', 'min:5', 'max:1000']], [
+            "{$field}.required" => 'Tulis apa yang perlu diperbaiki mentor.',
+            "{$field}.min" => 'Tulis catatan revisi sedikit lebih jelas.',
         ]);
+        abort_unless($module->status === 'pending_review', 422, 'Hanya modul yang menunggu tinjauan yang bisa dikembalikan.');
 
+        $note = trim($data[$field]);
         $live = $module->revisionTarget();
-        DB::transaction(function () use ($module, $live, $history, $data): void {
-            $history->add($module, $live ? 'revisi_ditolak' : 'dikembalikan', Auth::user(), ['catatan' => $data['catatan']]);
+        DB::transaction(function () use ($module, $live, $history, $note): void {
+            $history->add($module, $live ? 'revisi_ditolak' : 'dikembalikan', Auth::user(), ['catatan' => $note]);
             if ($live) {
-                $history->add($live, 'revisi_ditolak', Auth::user(), ['catatan' => $data['catatan']]);
+                $history->add($live, 'revisi_ditolak', Auth::user(), ['catatan' => $note]);
             }
-            $module->update(['status' => 'draft']);
+            $module->update(['status' => 'draft', 'revision_note' => $note]);
         });
         $code = $module->curriculumCode();
         $what = $live ? "Revisi modul {$code}" : "Modul {$code}";
-        NyakolaSystemService::logActivity(Auth::user(), 'module.returned', "{$what} dikembalikan ke penyusun.", 'Module', $live->id ?? $module->id);
+        NyakolaSystemService::logActivity(Auth::user(), 'module.returned', "{$what} dikembalikan ke penyusun untuk direvisi.", 'Module', $live->id ?? $module->id);
 
         if ($module->author) {
-            NyakolaSystemService::sendAndLogEmail($module->author, 'module_approval', "[NYAKOLA] {$what} perlu diperbaiki",
+            NyakolaSystemService::sendAndLogEmail($module->author, 'module_approval', "[NYAKOLA] {$what} perlu revisi",
                 '<div style="font-family:sans-serif;background:#FDF4E3;padding:26px;color:#123F30;border-radius:14px;">'
-                .'<h2 style="margin:0 0 10px;">'.e($what).' perlu diperbaiki</h2>'
-                .'<p style="line-height:1.6;">Catatan admin: '.nl2br(e($data['catatan'])).'</p>'
-                .'<p style="line-height:1.6;">'.($live ? 'Versi terbit tetap dipakai siswa. ' : '').'Perbaiki di Studio Modul, lalu ajukan lagi.</p></div>');
+                .'<h2 style="margin:0 0 10px;">'.e($what).' perlu revisi</h2>'
+                .'<p style="line-height:1.6;">Catatan admin: '.nl2br(e($note)).'</p>'
+                .'<p style="line-height:1.6;margin:0;">'.($live ? 'Versi terbit tetap dipakai siswa. ' : '').'Perbaiki di Studio Modul, lalu ajukan lagi.</p></div>');
         }
 
-        return back()->with('status', $what.' dikembalikan ke penyusun.'.($live ? ' Versi terbit tetap dipakai siswa.' : ''));
+        return back()->with('status', $what.' dikembalikan ke mentor untuk direvisi.'.($live ? ' Versi terbit tetap dipakai siswa.' : ''));
     }
 
     public function transferModule(Request $request, Module $module, ModuleHistory $history)
@@ -224,7 +237,7 @@ class AdminController extends Controller
         abort_if($module->isFlagship(), 422, 'Modul resmi tidak bisa diarsipkan dari panel ini.');
         abort_if($module->isArchived(), 422, 'Modul ini sudah menjadi arsip.');
         abort_if($module->isRevision() || $module->revision() !== null, 422, 'Modul ini punya revisi yang berjalan. Batalkan atau putuskan revisinya dulu.');
-        abort_unless(in_array($module->status, ['draft', 'pending_review'], true), 422, 'Hanya draf dan modul yang menunggu kurasi yang bisa diarsipkan. Tarik modul terbit dari katalog dulu.');
+        abort_unless(in_array($module->status, ['draft', 'pending_review'], true), 422, 'Hanya draf dan modul yang menunggu tinjauan yang bisa diarsipkan. Tarik modul terbit dari katalog dulu.');
 
         $code = $module->code;
         $archived = $archive->archive($module, Auth::user());

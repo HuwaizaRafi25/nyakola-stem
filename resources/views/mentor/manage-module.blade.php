@@ -2,31 +2,15 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 lg:py-16 space-y-8">
-    @php
-        $backRoute = auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard');
-        $backText = auth()->user()->isAdmin() ? 'Kembali ke semua modul' : 'Kembali ke ruang mentor';
-    @endphp
-    <div>
-        <a href="{{ $backRoute }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nyakola-paper border border-nyakola-forest/15 text-xs font-bold text-nyakola-forest hover:bg-nyakola-mint transition hc-panel hc-ink">
-            <span>← {{ $backText }}</span>
-        </a>
-    </div>
-
     <header class="flex flex-col md:flex-row md:items-center justify-between gap-5 border-b border-nyakola-forest/10 pb-8">
         <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-2xl bg-nyakola-mint/75 border border-nyakola-fresh/15 p-1.5 shrink-0 hidden sm:flex items-center justify-center">
                 <x-nyakola-art name="aru-digital" alt="Aru menyusun modul" class="w-full h-full" />
             </div>
             <div class="space-y-1.5">
-                <div class="flex items-center gap-2 text-xs font-semibold text-nyakola-forest/65 hc-muted">
-                    <a href="{{ auth()->user()->isAdmin() ? route('admin.dashboard', ['tab' => 'modul']) : route('mentor.dashboard') }}" class="hover:text-nyakola-forest">
-                        {{ auth()->user()->isAdmin() ? 'Panel admin' : 'Ruang mentor' }}
-                    </a>
-                    <span>/</span>
-                    <span class="text-nyakola-fresh font-bold">Kelola {{ $module->code }}</span>
-                </div>
+                <p class="text-xs font-bold uppercase tracking-[0.18em] text-nyakola-fresh">{{ $module->code }} · {{ $module->placementLabel() }}</p>
                 <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-nyakola-forest hc-ink">{{ $module->title }}</h1>
-                <p class="text-xs text-nyakola-forest/70 hc-muted">Status: <strong class="uppercase text-nyakola-fresh">{{ $module->status }}</strong> • Mesin: {{ $module->engine_type }}</p>
+                <p class="text-xs text-nyakola-forest/70 hc-muted">Modul bab · <strong class="text-nyakola-fresh">{{ $module->statusLabel() }}</strong></p>
             </div>
         </div>
 
@@ -119,7 +103,7 @@
                         <textarea name="local_analogy" rows="2" placeholder="Perumpamaan kontekstual kehidupan masyarakat Indonesia..." class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15"></textarea>
                     </div>
                     <div>
-                        <label class="font-bold block mb-1">Intisari Bab (Key Takeaway)</label>
+                        <label class="font-bold block mb-1">Intisari bab</label>
                         <input type="text" name="key_takeaway" placeholder="Satu kalimat kesimpulan terpenting bab ini" class="w-full px-3.5 py-2.5 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                     </div>
                     <button type="submit" class="w-full py-3 rounded-full nyakola-btn-secondary text-xs">Simpan Bab ke Modul</button>
@@ -129,19 +113,16 @@
 
         <section class="lg:col-span-6 space-y-6">
             <div class="nyakola-surface rounded-[2rem] p-7 space-y-5">
-                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Soal Cek awal ({{ $module->diagnosticQuestions->count() }})</h2>
+                <h2 class="font-display font-bold text-xl text-nyakola-forest hc-ink">Soal Cek awal dan Evaluasi ({{ $module->diagnosticQuestions->count() }})</h2>
                 <div class="space-y-3">
                     @forelse($module->diagnosticQuestions as $q)
                         @php
                             $qOptions = collect(is_array($q->options_json) ? $q->options_json : [])->keyBy('key');
-                            $firstWrong = collect(is_array($q->options_json) ? $q->options_json : [])->first(fn ($o) => ! empty($o['misconception_tag']));
-                            $qTag = $firstWrong['misconception_tag'] ?? 'CONCEPT_REVIEW';
-                            $qMisTitle = $firstWrong['misconception_title'] ?? '';
                         @endphp
                         <div x-data="{ editQ: false }" class="p-4 rounded-2xl bg-nyakola-cream/80 border border-nyakola-forest/10 space-y-3 hc-panel">
                             <div class="flex items-start justify-between gap-3">
                                 <div class="space-y-1">
-                                    <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $q->order_index }} • Kunci: {{ $q->correct_option }} @if(! empty($firstWrong['misconception_tag'])) • Tag: {{ $qTag }} @endif</span>
+                                    <span class="text-[11px] font-bold text-nyakola-fresh">Soal {{ $loop->iteration }} • {{ ['pre' => 'Cek awal', 'post' => 'Evaluasi'][$q->phase] ?? 'Cek awal dan Evaluasi' }} • Kunci: {{ $q->correct_option }}</span>
                                     <p class="text-xs font-semibold text-nyakola-forest leading-relaxed hc-ink">{{ $q->question_text }}</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
@@ -149,7 +130,7 @@
                                             class="px-2.5 py-1 rounded-lg bg-nyakola-mint text-nyakola-forest hover:bg-nyakola-forest hover:text-white text-[11px] font-bold transition">
                                         <span x-text="editQ ? 'Batal' : 'Ubah'"></span>
                                     </button>
-                                    <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus soal ini?', 'Soal CBM beserta riwayat opsi miskonsepsinya akan dihapus.')">
+                                    <form action="{{ route('mentor.questions.delete', $q->id) }}" method="POST" @submit.prevent="openConfirm($event, 'Hapus soal ini?', 'Soal beserta catatan miskonsepsinya akan dihapus.')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#FCE6E2] text-nyakola-forest hover:bg-nyakola-coral hover:text-white text-[11px] font-bold transition">
@@ -171,10 +152,7 @@
                                         @endphp
                                         <div class="p-2.5 rounded-xl bg-white/80 border border-nyakola-forest/10 space-y-1.5 hc-panel">
                                             <input type="text" name="option_{{ $lowerKey }}" value="{{ $optItem['text'] ?? '' }}" required placeholder="Pilihan {{ $optKey }}" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                                <input type="text" name="option_tags[{{ $optKey }}]" value="{{ $optItem['misconception_tag'] ?? '' }}" placeholder="Tag miskonsepsi opsi {{ $optKey }} (kosong jika kunci)" class="px-2.5 py-1 rounded-lg bg-nyakola-cream/50 border border-nyakola-forest/10 font-mono text-[11px] hc-panel">
-                                                <input type="text" name="option_titles[{{ $optKey }}]" value="{{ $optItem['misconception_title'] ?? '' }}" placeholder="Label miskonsepsi opsi {{ $optKey }}" class="px-2.5 py-1 rounded-lg bg-nyakola-cream/50 border border-nyakola-forest/10 text-[11px] hc-panel">
-                                            </div>
+                                            <input type="text" name="option_titles[{{ $optKey }}]" value="{{ $optItem['misconception_title'] ?? '' }}" placeholder="Bila dipilih padahal salah: miskonsepsinya apa?" aria-label="Miskonsepsi pilihan {{ $optKey }}" class="w-full px-2.5 py-1 rounded-lg bg-nyakola-cream/50 border border-nyakola-forest/10 text-[11px] hc-panel">
                                         </div>
                                     @endforeach
                                 </div>
@@ -184,8 +162,6 @@
                                             <option value="{{ $opt }}" {{ $q->correct_option === $opt ? 'selected' : '' }}>Kunci: {{ $opt }}</option>
                                         @endforeach
                                     </select>
-                                    <input type="text" name="misconception_tag" value="{{ $qTag }}" placeholder="Tag default" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 font-mono hc-panel">
-                                    <input type="text" name="misconception_title" value="{{ $qMisTitle }}" placeholder="Label default" class="px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">
                                 </div>
                                 <textarea name="scientific_explanation" rows="2" required placeholder="Pembahasan ilmiah" class="w-full px-3 py-1.5 rounded-lg bg-white border border-nyakola-forest/15 hc-panel">{{ $q->scientific_explanation }}</textarea>
                                 <div class="flex gap-2 justify-end">
@@ -195,7 +171,7 @@
                             </form>
                         </div>
                     @empty
-                        <p class="text-xs text-nyakola-forest/70 hc-muted">Belum ada soal diagnostik pada modul ini.</p>
+                        <p class="text-xs text-nyakola-forest/70 hc-muted">Belum ada soal Cek awal dan Evaluasi di modul ini.</p>
                     @endforelse
                 </div>
             </div>
@@ -214,15 +190,14 @@
                         <input type="text" name="option_c" required placeholder="Pilihan C" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                         <input type="text" name="option_d" required placeholder="Pilihan D" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                     </div>
-                    <div class="grid grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         <select name="correct_option" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-bold">
                             <option value="A">Kunci A</option>
                             <option value="B">Kunci B</option>
                             <option value="C">Kunci C</option>
                             <option value="D">Kunci D</option>
                         </select>
-                        <input type="text" name="misconception_tag" required placeholder="KODE_TAG" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15 font-mono">
-                        <input type="text" name="misconception_title" required placeholder="Label Miskonsepsi" class="px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
+                        <input type="text" name="misconception_title" required maxlength="180" aria-label="Miskonsepsi" placeholder="Miskonsepsi bila salah memilih" class="sm:col-span-2 px-3 py-2 rounded-xl bg-nyakola-paper border border-nyakola-forest/15">
                     </div>
                     <div>
                         <label class="font-bold block mb-1">Pembahasan</label>

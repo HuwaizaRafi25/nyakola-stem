@@ -4,8 +4,11 @@
  * Gayanya sama dengan ilustrasi NYAKOLA: warna rata bertingkat (cel shading) dan kontur hijau tua.
  * Kursor hanya memiringkan sudut pandang sedikit. Tidak ada seret, jadi gulir halaman dan klik tetap normal.
  *
+ * Bingkai pertamanya juga menjadi pratinjau 2D di public/images/nyakola/hero. Bila adegan, cahaya, atau kamera berubah,
+ * jalankan ulang tools/hero_poster.mjs supaya keduanya tetap sama.
+ *
  * Pemakaian: NyakolaHeroWorld.mount(elemen, { scenes: ['surya', ...], onScene(i), onReadout(teks), onProgress(0..1) })
- * mengembalikan { show(i), play(), pause(), isPlaying(), setActive(boolean) }. Butuh THREE (r158) di window.
+ * mengembalikan { ready, show(i), play(), pause(), isPlaying(), setActive(boolean) }; ready selesai setelah semua adegan siap digambar. Butuh THREE (r158) di window.
  */
 (function () {
     'use strict';
@@ -14,13 +17,13 @@
         forest: 0x123f30, fresh: 0x398b60, leaf: 0x68ac7b, yellow: 0xfed13a, cream: 0xfdf4e3,
         paper: 0xfffdf8, mint: 0xe9f2df, coral: 0xe66858, sky: 0x3b8ec9, sand: 0xf1e3c2, glass: 0x48584f,
     };
-    const SCENE_MS = 7200;
-    const OUT_MS = 380;
-    const IN_MS = 720;
+    const SCENE_MS = 8000;   // satu adegan, termasuk peralihannya
+    const FADE_MS = 1000;    // lama peralihan memudar
+    // Detik ke berapa tiap adegan paling mudah dibaca bila gambarnya diam.
+    const POSE = { surya: 4, tuas: 4, gerak: 4, logika: 7, dadu: 3 };
 
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     const easeOutBack = (t) => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-    const easeInBack = (t) => { const c = 1.4; return (c + 1) * t * t * t - c * t * t; };
     const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
     const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -38,6 +41,12 @@
         renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:pan-y;user-select:none;-webkit-user-drag:none;';
         renderer.domElement.draggable = false;
         container.appendChild(renderer.domElement);
+        // Salinan gambar adegan lama. Ia memudar keluar selagi adegan baru memudar masuk.
+        const ghost = document.createElement('canvas');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;mix-blend-mode:plus-lighter;';
+        container.style.isolation = 'isolate';
+        container.appendChild(ghost);
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -258,11 +267,12 @@
                 let power = 9;
                 let angle = 0;
                 update = (t, dt) => {
-                    const day = (Math.sin((t / 7.2) * Math.PI * 2 - Math.PI / 2) + 1) / 2;
+                    // Sekali lintas dari pagi ke sore selama adegan tampil.
+                    const day = (Math.sin((t / 16) * Math.PI * 2 - Math.PI / 2) + 1) / 2;
                     // Model yang sama dengan Topik I modul Solar Cell: arus = 9 A × cos(sudut datang).
                     const a = Math.PI * (0.1 + 0.8 * day);
                     sun.position.set(-Math.cos(a) * 2.4, 1.75 + Math.sin(a) * 1.25, -1.4);
-                    rays.rotation.z = t * 0.6;
+                    rays.rotation.z = t * 0.3;
                     angle = Math.round(Math.abs(a - Math.PI / 2) * 180 / Math.PI / 5) * 5;
                     power = 9 * Math.cos(angle * Math.PI / 180);
                     const share = power / 9;
@@ -298,13 +308,13 @@
                 add(part(box(2.0, 0.03, 0.04), C.fresh, { at: [0.5, 0.04, 0.55], outline: false }));
                 let ratio = 0;
                 update = (t) => {
-                    const cycle = (t % 4) / 4;
+                    const cycle = (t % 8) / 8;
                     const push = cycle < 0.45 ? easeInOut(cycle / 0.45) : cycle < 0.7 ? 1 : 1 - easeInOut((cycle - 0.7) / 0.3);
                     pivot.rotation.z = lerp(0.2, -0.2, push);
                     ratio = push;
                     const tip = new THREE.Vector3(2.0, 0.32, 0).applyEuler(pivot.rotation).add(pivot.position);
                     arrow.position.set(tip.x, tip.y + 0.45 + (1 - push) * 0.15, 0);
-                    arrow.scale.setScalar(0.75 + 0.25 * Math.sin(t * 6) * (push > 0.05 && push < 0.95 ? 1 : 0));
+                    arrow.scale.setScalar(0.75 + 0.25 * Math.sin(t * 3) * (push > 0.05 && push < 0.95 ? 1 : 0));
                 };
                 readout = () => (ratio > 0.5 ? 'Beban 300 N terangkat dengan gaya 150 N' : 'Lengan kuasa 2× lebih panjang dari lengan beban');
             }
@@ -337,7 +347,7 @@
                 motor.position.z = -0.5;
                 add(motor);
 
-                // Jejak setiap 0,3 detik: jaraknya sama untuk angkot, makin renggang untuk motor.
+                // Jejak setiap selang waktu yang sama: jaraknya sama untuk angkot, makin renggang untuk motor.
                 const marks = [0.5, -0.5].map((z, lane) => Array.from({ length: 9 }, () => {
                     const m = add(part(cyl(0.07, 0.07, 0.03, 12), lane ? C.coral : C.sky, { outline: 'thin', shadow: false }));
                     m.position.set(0, 0.08, z + (lane ? -0.32 : 0.36));
@@ -346,10 +356,10 @@
                 }));
                 const startX = -2.0;
                 const length = 4.0;
-                const travel = 2.7;
+                const travel = 5.2;
                 let speeds = [10, 0];
                 update = (t) => {
-                    const cycle = t % 4.2;
+                    const cycle = t % 8;
                     const u = clamp(cycle / travel, 0, 1);
                     angkot.position.x = startX + length * u;
                     motor.position.x = startX + length * u * u;
@@ -357,7 +367,7 @@
                     speeds = [10, Math.round(20 * u)];
                     marks.forEach((lane, li) => lane.forEach((m, i) => {
                         const k = (i + 1) / 9;
-                        m.visible = u >= k - 0.0001 && cycle < 4.0;
+                        m.visible = u >= k - 0.0001 && cycle < 7.9;
                         m.position.x = startX + length * (li ? k * k : k);
                     }));
                 };
@@ -418,11 +428,11 @@
 
                 const bits = [0, 0];
                 update = (t) => {
-                    const step = Math.floor(t / 1.5) % 4;
+                    const step = Math.floor(t / 2) % 4;
                     const next = [[0, 0], [1, 0], [0, 1], [1, 1]][step];
                     switches.forEach((s, i) => {
                         const want = next[i] ? -0.45 : 0.45;
-                        s.lever.rotation.z += (want - s.lever.rotation.z) * 0.18;
+                        s.lever.rotation.z += (want - s.lever.rotation.z) * 0.12;
                         s.led.material.emissiveIntensity = next[i] ? 0.9 : 0;
                         bits[i] = next[i];
                     });
@@ -430,7 +440,7 @@
                     wireA.emissiveIntensity = bits[0] ? 0.5 : 0;
                     wireB.emissiveIntensity = bits[1] ? 0.5 : 0;
                     wireOut.emissiveIntensity = on ? 0.5 : 0;
-                    bulbMat.emissiveIntensity += ((on ? 0.85 : 0) - bulbMat.emissiveIntensity) * 0.2;
+                    bulbMat.emissiveIntensity += ((on ? 0.85 : 0) - bulbMat.emissiveIntensity) * 0.12;
                     bulbMat.color.setHex(on ? C.yellow : C.paper);
                     lampLight.intensity = bulbMat.emissiveIntensity * 2.4;
                 };
@@ -485,20 +495,20 @@
                 let values = [3, 4];
                 const spins = dice.map(() => new THREE.Vector3());
                 update = (t) => {
-                    const n = Math.floor(t / 1.9);
-                    const u = (t % 1.9) / 1.9;
+                    const n = Math.floor(t / 4);
+                    const u = (t % 4) / 4;
                     if (n !== last) {
                         last = n;
                         values = [roll(), roll()];
                         counts[values[0] + values[1]]++;
                         spins.forEach((s) => s.set(Math.random() * 9 + 5, Math.random() * 6, Math.random() * 9 + 5));
                     }
-                    const land = easeOutBack(clamp(u / 0.45, 0, 1));
+                    const land = easeOutBack(clamp(u / 0.35, 0, 1));
                     dice.forEach((d, i) => {
                         const goal = toTop[values[i]];
-                        const left = 1 - clamp(u / 0.45, 0, 1);
+                        const left = 1 - clamp(u / 0.35, 0, 1);
                         d.rotation.set(goal[0] + spins[i].x * left, (i ? 0.5 : -0.3) + spins[i].y * left, goal[2] + spins[i].z * left);
-                        d.position.y = 0.28 + Math.sin(clamp(u / 0.45, 0, 1) * Math.PI) * 0.7 * (1 - land * 0.2);
+                        d.position.y = 0.28 + Math.sin(clamp(u / 0.35, 0, 1) * Math.PI) * 0.7 * (1 - land * 0.2);
                     });
                     const max = Math.max(...counts);
                     const hit = values[0] + values[1];
@@ -507,7 +517,7 @@
                         const bar = bars[s];
                         bar.scale.y = settled ? bar.scale.y + (h - bar.scale.y) * 0.15 : h;
                         bar.position.y = bar.scale.y / 2 + 0.05;
-                        bar.material.color.setHex(s === hit && u > 0.4 ? C.yellow : C.fresh);
+                        bar.material.color.setHex(s === hit && u > 0.35 ? C.yellow : C.fresh);
                     }
                     settled = true;
                 };
@@ -520,22 +530,24 @@
 
             group.visible = false;
             world.add(group);
-            return { group, update, readout, pieces: group.children.slice() };
+            return { group, update, readout, pose: POSE[key] || 4 };
         }
 
         const scenes = opts.scenes.map(makeScene);
 
         // ---------- Kamera dan kemiringan ----------
         const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
-        let distance = 12;
+        // Setengah bidang pandang yang selalu terlihat, dalam satuan adegan. Jarak kamera tetap dan hanya sudut bukaannya
+        // yang menyesuaikan layar, jadi gambar di semua ukuran panggung hanya berbeda skala, persis seperti pratinjau 2D.
+        const VIEW = { w: 3.75, h: 3.3 };
+        const distance = VIEW.h / Math.tan(THREE.MathUtils.degToRad(15));
+        const view = opts.view || VIEW;
         function frame() {
             const w = container.clientWidth || 1;
             const h = container.clientHeight || 1;
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
-            const v = THREE.MathUtils.degToRad(camera.fov / 2);
-            const hHalf = Math.atan(Math.tan(v) * camera.aspect);
-            distance = Math.max(3.75 / Math.tan(hHalf), 3.3 / Math.tan(v));
+            camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(view.h, view.w / camera.aspect) / distance));
             camera.updateProjectionMatrix();
         }
         function placeCamera() {
@@ -560,51 +572,47 @@
         let current = -1;
         let clock = 0;
         let sceneStart = 0;
-        let transition = null;
+        let fadeStart = null;
         let playing = true;
         let active = false;
         let raf = 0;
         let lastTime = 0;
         let lastReadout = 0;
 
-        function setPieces(s, k) { s.pieces.forEach((p, i) => { p.scale.setScalar(Math.max(0.0001, k(i))); }); }
+        const sceneTime = () => Math.min(clock - sceneStart, SCENE_MS / 1000 - 0.001);
 
-        function show(index, instant) {
+        function setFade(k) {
+            renderer.domElement.style.opacity = String(k);
+            ghost.style.opacity = String(1 - k);
+        }
+        function endFade() { fadeStart = null; setFade(1); }
+
+        function show(index) {
             index = ((index % scenes.length) + scenes.length) % scenes.length;
-            if (index === current && !instant) return;
+            if (index === current) return;
             const prev = scenes[current];
-            const next = scenes[index];
-            const from = current;
-            current = index;
-            sceneStart = clock;
-            opts.onScene(index);
-            if (instant || !prev) {
-                if (prev) prev.group.visible = false;
-                next.group.visible = true;
-                setPieces(next, () => 1);
-                transition = null;
-                return;
+            if (prev && playing && active) {
+                // Digambar dan disalin dalam satu langkah, karena isi kanvas WebGL hilang setelah bingkai selesai.
+                renderer.render(scene, camera);
+                ghost.width = renderer.domElement.width;
+                ghost.height = renderer.domElement.height;
+                ghost.getContext('2d').drawImage(renderer.domElement, 0, 0);
+                fadeStart = clock;
+                setFade(0);
+            } else {
+                endFade();
             }
-            transition = { prev, next, start: clock, from };
-            next.group.visible = false;
+            if (prev) prev.group.visible = false;
+            sunLight.intensity = 2.1;
+            current = index;
+            scenes[index].group.visible = true;
+            sceneStart = playing ? clock : clock - scenes[index].pose;
+            opts.onScene(index);
         }
 
-        function stepTransition() {
-            if (!transition) return;
-            const elapsed = (clock - transition.start) * 1000;
-            if (elapsed < OUT_MS) {
-                const k = easeInBack(clamp(elapsed / OUT_MS, 0, 1));
-                setPieces(transition.prev, () => 1 - k);
-                return;
-            }
-            transition.prev.group.visible = false;
-            transition.next.group.visible = true;
-            const e = elapsed - OUT_MS;
-            setPieces(transition.next, (i) => easeOutBack(clamp((e - i * 45) / IN_MS, 0, 1)));
-            if (e > IN_MS + transition.next.pieces.length * 45) {
-                setPieces(transition.next, () => 1);
-                transition = null;
-            }
+        function drift() {
+            world.position.y = Math.sin(clock * 0.9) * 0.05;
+            drifters.forEach((d) => { d.position.y = d.userData.y + Math.sin(clock * 0.7 + d.userData.phase) * 0.12; });
         }
 
         function render(dt) {
@@ -612,11 +620,14 @@
             tilt.y += (tilt.ty - tilt.y) * Math.min(1, dt * 3.2);
             if (coarse) { tilt.tx = Math.sin(clock * 0.35) * 0.55; tilt.ty = Math.sin(clock * 0.27) * 0.25; }
             placeCamera();
-            world.position.y = Math.sin(clock * 0.9) * 0.05;
-            drifters.forEach((d) => { d.position.y = d.userData.y + Math.sin(clock * 0.7 + d.userData.phase) * 0.12; d.position.x += Math.sin(clock * 0.2 + d.userData.phase) * 0.0012; });
+            drift();
+            drifters.forEach((d) => { d.position.x += Math.sin(clock * 0.2 + d.userData.phase) * 0.0012; });
             const s = scenes[current];
-            if (s) s.update(clock - sceneStart, dt);
-            stepTransition();
+            if (s) s.update(sceneTime(), dt);
+            if (fadeStart !== null) {
+                const k = clamp(((clock - fadeStart) * 1000) / FADE_MS, 0, 1);
+                k < 1 ? setFade(easeInOut(k)) : endFade();
+            }
             renderer.render(scene, camera);
             if (clock - lastReadout > 0.12 && s) { lastReadout = clock; opts.onReadout(s.readout()); }
         }
@@ -627,34 +638,58 @@
             const dt = Math.min(0.05, lastTime ? (now - lastTime) / 1000 : 0.016);
             lastTime = now;
             clock += dt;
-            if (!transition && (clock - sceneStart) * 1000 > SCENE_MS) show(current + 1);
-            opts.onProgress(transition ? 0 : clamp(((clock - sceneStart) * 1000) / SCENE_MS, 0, 1));
+            if ((clock - sceneStart) * 1000 >= SCENE_MS) {
+                if (scenes.length > 1) show(current + 1);
+                else sceneStart = clock;
+            }
+            opts.onProgress(clamp(((clock - sceneStart) * 1000) / SCENE_MS, 0, 1));
             render(dt);
             raf = requestAnimationFrame(loop);
         }
         function kick() { if (!raf && active && playing) { lastTime = 0; raf = requestAnimationFrame(loop); } }
 
-        // Diam: satu gambar dengan pose yang mudah dibaca.
+        // Diam: gambar berhenti di pose terakhir, tidak melompat ke waktu lain.
         function still() {
             const s = scenes[current];
             if (!s) return;
-            if (transition) { transition.prev.group.visible = false; transition.next.group.visible = true; setPieces(transition.next, () => 1); transition = null; }
+            endFade();
             placeCamera();
-            s.update(2.4, 0.016);
-            s.update(2.45, 0.05);
+            drift();
+            for (let i = 0; i < 40; i++) s.update(sceneTime(), 0); // tuas sakelar dan cahaya lampu sampai ke posisi akhirnya
             renderer.render(scene, camera);
             opts.onReadout(s.readout());
         }
 
         frame();
-        new ResizeObserver(() => { frame(); if (!playing || !active) still(); }).observe(container);
-        show(0, true);
+        show(0);
         still();
+        // Mengubah ukuran kanvas mengosongkan isinya, jadi langsung digambar ulang.
+        new ResizeObserver(() => { frame(); if (playing && active) renderer.render(scene, camera); else still(); }).observe(container);
+
+        // Setiap adegan digambar sekali di awal, satu per bingkai, supaya peralihan pertamanya tidak tersendat.
+        const nextFrame = () => new Promise((resolve) => setTimeout(resolve, 16));
+        async function warmUp() {
+            for (let i = 0; i < scenes.length; i++) {
+                if (i === current) continue;
+                await nextFrame();
+                const shown = scenes[current];
+                shown.group.visible = false;
+                scenes[i].group.visible = true;
+                renderer.render(scene, camera);
+                scenes[i].group.visible = false;
+                shown.group.visible = true;
+                renderer.render(scene, camera);
+            }
+        }
 
         return {
-            show(index) { show(index, !playing); if (!playing) still(); else kick(); },
-            play() { playing = true; sceneStart = clock; kick(); },
-            pause() { playing = false; still(); },
+            ready: warmUp(),
+            show(index) { show(index); if (!playing) still(); else kick(); },
+            play() { playing = true; kick(); },
+            pause() {
+                playing = false;
+                still();
+            },
             isPlaying: () => playing,
             setActive(value) { active = value; if (active) kick(); },
             count: scenes.length,

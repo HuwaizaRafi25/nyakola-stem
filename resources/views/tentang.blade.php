@@ -109,6 +109,7 @@
         [
             'title' => 'Studio Modul untuk mentor',
             'body' => 'Guru dan mentor memilih slot kurikulum, mengunggah paket modul yang diperiksa otomatis, lalu mengisi bank soal. Admin baru bisa menerbitkan setelah semua syarat wajibnya lengkap.',
+            'link' => ['mentor-apply.create', 'Gabung sebagai mentor →'],
         ],
     ];
 @endphp
@@ -191,6 +192,9 @@
                         <li class="flex flex-col gap-2 py-6 first:pt-0 last:pb-0">
                             <h3 class="font-display font-bold text-xl text-nyakola-forest leading-snug hc-ink">{{ $strength['title'] }}</h3>
                             <p class="text-base text-nyakola-forest/85 leading-relaxed max-w-prose hc-muted">{{ $strength['body'] }}</p>
+                            @if(isset($strength['link']) && ! auth()->user()?->isStaff())
+                                <a href="{{ route($strength['link'][0]) }}" class="self-start mt-2 inline-flex items-center min-h-11 px-6 py-3 rounded-full nyakola-btn-secondary text-sm">{{ $strength['link'][1] }}</a>
+                            @endif
                         </li>
                     @endforeach
                 </ul>

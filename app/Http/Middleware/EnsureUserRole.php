@@ -17,6 +17,11 @@ class EnsureUserRole
         }
 
         if (! in_array($user->role, $roles, true)) {
+            // Mentor dan admin yang membuka dasbor atau perkenalan siswa dibawa ke ruang kerjanya, bukan ke halaman galat.
+            if ($user->isStaff() && $request->isMethod('GET') && $request->routeIs('dashboard', 'onboarding.show')) {
+                return redirect()->to($user->homeUrl());
+            }
+
             abort(403, 'Akunmu tidak punya akses ke halaman ini. Kalau menurutmu ini keliru, hubungi admin sekolahmu.');
         }
 
